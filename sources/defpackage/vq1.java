@@ -1,42 +1,102 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import android.view.View;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
-public final class vq1 extends a87 {
-    public final gw1 f;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+public final class vq1 extends m28 {
+    public final int c;
+    public final SparseArray d;
+    public final boolean e;
+    public final List f;
+    public final pa7 g;
+    public final ib9 h;
+    public final pa7 i;
+    public final SparseIntArray j;
+    public final int k;
+    public final wqc l;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout m;
+    public final int[] n;
+    public final int o;
+    public final kw1 p;
 
-    public vq1(gw1 gw1Var, Context context, int i, k97 k97Var) {
-        super(context);
-        this.f = gw1Var;
-        this.a = null;
-        if (!k97Var.h4()) {
-            k97Var.P4();
+    public vq1(kw1 kw1Var, int i, SparseArray sparseArray, boolean z, List list, pa7 pa7Var, ib9 ib9Var, pa7 pa7Var2, SparseIntArray sparseIntArray, int i2, wqc wqcVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr, int i3) {
+        this.p = kw1Var;
+        this.c = i;
+        this.d = sparseArray;
+        this.e = z;
+        this.f = list;
+        this.g = pa7Var;
+        this.h = ib9Var;
+        this.i = pa7Var2;
+        this.j = sparseIntArray;
+        this.k = i2;
+        this.l = wqcVar;
+        this.m = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.n = iArr;
+        this.o = i3;
+    }
+
+    @Override
+    public final void a(wqc wqcVar, Object obj) {
+        wqcVar.removeView((View) obj);
+    }
+
+    @Override
+    public final int b() {
+        return this.c;
+    }
+
+    @Override
+    public final Object e(wqc wqcVar, int i) {
+        int i2;
+        TLRPC.ReactionCount reactionCount;
+        int i3;
+        SparseArray sparseArray = this.d;
+        View view = (View) sparseArray.get(i);
+        if (view != null) {
+            wqcVar.addView(view);
+            return view;
         }
-        wn4 wn4Var = new wn4(context, null);
-        this.c = wn4Var;
-        wn4Var.e(svb.G8, svb.i6, -1);
-        wn4Var.setViewType(13);
-        wn4Var.setIsSingleCell(false);
-        addView(wn4Var, n0f.c(-1.0f, -2));
-        db6 db6Var = new db6(context, null);
-        this.b = db6Var;
-        db6Var.setTextSize(1, 14.0f);
-        db6Var.setGravity(19);
-        qwb.X(db6Var, svb.E8, null);
-        qwb.G(db6Var, svb.Xc, null);
-        db6Var.setEllipsize(TextUtils.TruncateAt.END);
-        db6Var.setSingleLine();
-        db6Var.setLines(1);
-        db6Var.setMaxLines(1);
-        addView(db6Var, n0f.d(-1, -2.0f, 19, 12.0f, 0.0f, 12.0f, 0.0f));
-        TLRPC.TL_channels_getMessageAuthor tL_channels_getMessageAuthor = new TLRPC.TL_channels_getMessageAuthor();
-        tL_channels_getMessageAuthor.channel = qh7.s1(i).h1(-k97.B0(k97Var.k));
-        tL_channels_getMessageAuthor.id = k97Var.f1();
-        db6Var.setAlpha(0.0f);
-        ConnectionsManager.getInstance(i).sendRequest(tL_channels_getMessageAuthor, new o32(this, i, (byte) 3));
-        setBackground(svb.Y(svb.x0(null, svb.I5, false), 6, 0));
-        setEnabled(false);
+        if (this.e) {
+            i2 = i - 1;
+        } else {
+            i2 = i;
+        }
+        if (i2 >= 0) {
+            reactionCount = (TLRPC.ReactionCount) this.f.get(i2);
+        } else {
+            reactionCount = null;
+        }
+        TLRPC.ReactionCount reactionCount2 = reactionCount;
+        Context context = wqcVar.getContext();
+        kw1 kw1Var = this.p;
+        iw1 iw1Var = kw1Var.Da;
+        i3 = ((e) kw1Var).currentAccount;
+        vb9 vb9Var = new vb9(context, iw1Var, i3, this.g, reactionCount2, true);
+        ib9 ib9Var = this.h;
+        vb9Var.d(ib9Var.getSeenUsers());
+        vb9Var.H = new cf1(this, (byte) 7);
+        vb9Var.F = new q11(this, this.i, (byte) 16);
+        vb9Var.E = new yn0(this.j, i, this.k, this.l, this.m, this.n);
+        if (i2 < 0) {
+            vb9Var.setPredictiveCount(this.o);
+            ib9Var.setSeenCallback(new dx(vb9Var, (byte) 3));
+        }
+        wqcVar.addView(vb9Var);
+        sparseArray.put(i, vb9Var);
+        return vb9Var;
+    }
+
+    @Override
+    public final boolean f(View view, Object obj) {
+        if (view == obj) {
+            return true;
+        }
+        return false;
     }
 }

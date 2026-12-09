@@ -1,35 +1,23 @@
 package defpackage;
-public final class xfb implements Runnable {
-    public final byte a;
-    public final dgb b;
+public final class xfb implements uo3 {
+    public final egb a;
+    public final int b;
+    public final yfb c;
+    public final long d;
+    public final long e;
+    public final long f;
 
-    public xfb(dgb dgbVar, byte b) {
-        this.a = b;
-        this.b = dgbVar;
+    public xfb(egb egbVar, int i, yfb yfbVar, long j, long j2, long j3) {
+        this.a = egbVar;
+        this.b = i;
+        this.c = yfbVar;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        dgb dgbVar = this.b;
-        switch (b) {
-            case 0:
-                dgbVar.b();
-                return;
-            case 1:
-                ul.e3(new xfb(dgbVar, (byte) 0));
-                return;
-            case 2:
-                dgbVar.dismiss();
-                return;
-            default:
-                ax9 ax9Var = dgbVar.I;
-                if (ax9Var != null) {
-                    ax9Var.a(null);
-                    dgbVar.I = null;
-                }
-                dgbVar.dismiss();
-                return;
-        }
+    public final void a(java.lang.String r36, int[] r37, boolean r38) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xfb.a(java.lang.String, int[], boolean):void");
     }
 }

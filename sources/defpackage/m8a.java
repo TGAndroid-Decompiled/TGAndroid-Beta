@@ -1,336 +1,218 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class m8a extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
+import android.os.SystemClock;
+import android.view.animation.OvershootInterpolator;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+public final class m8a extends qt3 {
+    public int N;
+    public int O;
+    public ArrayList P;
+    public final ArrayList Q = new ArrayList();
+    public float R = 1.0f;
+    public final boolean S = be6.e(8200);
+    public final OvershootInterpolator T = new OvershootInterpolator(3.0f);
+    public final n8a U;
 
-    public m8a(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
+    public m8a(n8a n8aVar) {
+        this.U = n8aVar;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 1:
-                ((yia) obj).n = null;
-                return;
-            case 2:
-                ((oqa) obj).T1 = null;
-                return;
-            case 12:
-                lfc lfcVar = (lfc) obj;
-                AnimatorSet animatorSet = lfcVar.J;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    lfcVar.J = null;
-                    return;
+    public final void a(android.graphics.Canvas r12, long r13, int r15, int r16, float r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m8a.a(android.graphics.Canvas, long, int, int, float):void");
+    }
+
+    @Override
+    public final void b(Canvas canvas, Bitmap bitmap, Paint paint) {
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+    }
+
+    @Override
+    public final void c(Canvas canvas) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.Q;
+            if (i < arrayList.size()) {
+                u8a u8aVar = (u8a) arrayList.get(i);
+                if (!u8aVar.b) {
+                    if (u8aVar.a) {
+                        u8aVar.F.setBounds(u8aVar.G);
+                        u8aVar.F.draw(canvas);
+                    } else {
+                        ImageReceiver imageReceiver = u8aVar.r;
+                        if (imageReceiver != null) {
+                            imageReceiver.h(canvas, u8aVar.f[this.L]);
+                        }
+                    }
                 }
+                i++;
+            } else {
                 return;
-            case 13:
-                fic ficVar = (fic) obj;
-                AnimatorSet animatorSet2 = ficVar.j1;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    ficVar.j1 = null;
-                    return;
-                }
-                return;
-            case 14:
-                ujc ujcVar = (ujc) obj;
-                AnimatorSet animatorSet3 = ujcVar.o1;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    ujcVar.o1 = null;
-                    return;
-                }
-                return;
-            case 16:
-                m3d m3dVar = (m3d) obj;
-                AnimatorSet animatorSet4 = m3dVar.f;
-                if (animatorSet4 != null && animatorSet4.equals(animator)) {
-                    m3dVar.f = null;
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
+            }
         }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        eg5 eg5Var;
+    public final void d(Canvas canvas, float f) {
+        float f2;
         int i;
-        Drawable[] drawableArr;
         Drawable drawable;
-        byte b = this.a;
-        float f = 1.0f;
-        float f2 = 0.0f;
-        boolean z = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                n8a n8aVar = (n8a) obj;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = n8aVar.w;
-                if (z) {
-                    f2 = 1.0f;
-                }
-                n8aVar.M = f2;
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setBackScaleY(f2);
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(n63.g.getInterpolation(n8aVar.M));
-                int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
-                for (int i2 = 0; i2 < itemsCount; i2++) {
-                    float s = ul.s(n8aVar.M, i2, itemsCount, 4.0f);
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i2).setTranslationY((1.0f - s) * ul.M(-12.0f));
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i2).setAlpha(s);
-                }
-                n8aVar.O = null;
-                return;
-            case 1:
-                yia yiaVar = (yia) obj;
-                if (yiaVar.n != null && (eg5Var = yiaVar.r) != null) {
-                    if (!z) {
-                        eg5Var.setVisibility(4);
+        int i2;
+        m9a m9aVar = this.U.n3;
+        if (this.P != null) {
+            canvas.save();
+            canvas.translate(-this.O, 0.0f);
+            int i3 = 0;
+            float f3 = f;
+            int i4 = 0;
+            while (i4 < this.P.size()) {
+                u8a u8aVar = (u8a) this.P.get(i4);
+                if (!u8aVar.b) {
+                    float scaleX = u8aVar.getScaleX();
+                    int i5 = m9aVar.a0;
+                    if (i5 == 13) {
+                        scaleX *= 0.87f;
                     }
-                    yiaVar.n = null;
-                    return;
-                }
-                return;
-            case 2:
-                oqa oqaVar = (oqa) obj;
-                if (oqaVar.T1 != null) {
-                    oqaVar.T1 = null;
-                    if (!z) {
-                        oqaVar.E0.setVisibility(4);
-                        return;
+                    float f4 = u8aVar.O;
+                    if (f4 != 0.0f || (u8aVar.T > 0.0f && i5 != 3 && i5 != 4)) {
+                        if (i5 != 3 && i5 != 4) {
+                            f2 = u8aVar.T * 0.7f;
+                        } else {
+                            f2 = 1.0f;
+                        }
+                        scaleX *= ((1.0f - Math.max(f2, f4)) * 0.2f) + 0.8f;
                     }
-                    return;
-                }
-                return;
-            case 3:
-                sqa sqaVar = (sqa) obj;
-                ValueAnimator valueAnimator = sqaVar.B0;
-                if (valueAnimator != null && valueAnimator.equals(animator)) {
-                    if (!z) {
-                        f = 0.0f;
-                    }
-                    sqaVar.C0 = f;
-                    sqaVar.B0 = null;
-                    return;
-                }
-                return;
-            case 4:
-                hhb hhbVar = (hhb) obj;
-                if (z) {
-                    hhbVar.setVisibility(8);
-                }
-                hhbVar.c = null;
-                return;
-            case 5:
-                kjb kjbVar = (kjb) obj;
-                if (!z) {
-                    kjbVar.W0.setVisibility(8);
-                }
-                kjbVar.g2 = null;
-                return;
-            case 6:
-                dkb dkbVar = (dkb) obj;
-                dkbVar.J0.e();
-                if (z) {
-                    f2 = dkbVar.x.c;
-                }
-                dkbVar.f0 = f2;
-                dd8 currentPeerView = dkbVar.o0.getCurrentPeerView();
-                if (currentPeerView != null) {
-                    currentPeerView.invalidate();
-                }
-                dkbVar.w.invalidate();
-                dkbVar.v1 = null;
-                return;
-            case 7:
-                super.onAnimationEnd(animator);
-                uyb uybVar = (uyb) obj;
-                if (!z) {
-                    f = 0.0f;
-                }
-                uybVar.N = f;
-                uybVar.invalidate();
-                return;
-            case 8:
-                f1c f1cVar = (f1c) obj;
-                if (!z) {
-                    f = 0.0f;
-                }
-                f1cVar.E = f;
-                return;
-            case 9:
-                d9c d9cVar = (d9c) obj;
-                long j = d9cVar.f;
-                if (d9cVar.e0 == animator) {
-                    if (!z) {
-                        f = 0.0f;
-                    }
-                    d9cVar.V = f;
-                    d9cVar.m();
-                    d9cVar.W = false;
-                    ImageView imageView = d9cVar.I;
-                    int i3 = 2131231893;
-                    if (d9cVar.T) {
-                        i = 2131231893;
+                    if (m9aVar.R1 > 0 && SystemClock.elapsedRealtime() - m9aVar.R1 < m9aVar.e()) {
+                        i = 1;
                     } else {
-                        i = 2131231890;
+                        i = i3;
                     }
-                    imageView.setImageResource(i);
-                    ImageView imageView2 = d9cVar.H;
-                    if (!d9cVar.T) {
-                        i3 = 2131231891;
-                    }
-                    imageView2.setImageResource(i3);
-                    d9cVar.e0 = null;
-                    qh7.s1(d9cVar.e).a4.edit().putBoolean(ez6.n(j, "topicssidetabs"), d9cVar.U).putBoolean(ez6.n(j, "topicssidetabsb"), d9cVar.T).apply();
-                    Boolean bool = d9cVar.d0;
-                    if (bool != null && z != bool.booleanValue()) {
-                        boolean booleanValue = d9cVar.d0.booleanValue();
-                        d9cVar.d0 = null;
-                        d9cVar.a(booleanValue);
-                    }
-                    ul.e3(new wub(this, (byte) 11));
-                    return;
-                }
-                return;
-            case 10:
-                y8c y8cVar = (y8c) obj;
-                if (!z) {
-                    f = 0.0f;
-                }
-                y8cVar.G = f;
-                y8cVar.h();
-                return;
-            case 11:
-                c9c c9cVar = (c9c) obj;
-                if (!z) {
-                    f = 0.0f;
-                }
-                c9cVar.V = f;
-                c9cVar.h();
-                c9cVar.g();
-                return;
-            case 12:
-                lfc lfcVar = (lfc) obj;
-                AnimatorSet animatorSet = lfcVar.J;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (z) {
-                        lfcVar.e.setVisibility(4);
-                        return;
+                    if (i != 0 && m9aVar.P1 >= 0 && m9aVar.Q1 >= 0 && m9aVar.R1 > 0) {
+                        int S = RecyclerView.S(u8aVar);
+                        int i6 = m9aVar.P1;
+                        int i7 = S - i6;
+                        int i8 = m9aVar.Q1 - i6;
+                        if (i7 >= 0 && i7 < i8) {
+                            float a = r2f.a(((float) (SystemClock.elapsedRealtime() - m9aVar.R1)) / ((float) m9aVar.d()), 0.0f, 1.0f);
+                            float f5 = i7;
+                            float f6 = i8;
+                            float f7 = f6 / 4.0f;
+                            float s = bm.s(a, f5, f6, f7);
+                            scaleX *= (this.T.getInterpolation(bm.s(a, f5, f6, f7)) * 0.5f) + 0.5f;
+                            f3 = s;
+                        }
                     } else {
-                        lfcVar.b.setVisibility(4);
-                        return;
+                        f3 *= u8aVar.getAlpha();
+                    }
+                    Rect rect = bm.Q;
+                    rect.set(u8aVar.getPaddingLeft() + ((int) u8aVar.getX()), u8aVar.getPaddingTop(), (u8aVar.getWidth() + ((int) u8aVar.getX())) - u8aVar.getPaddingRight(), u8aVar.getHeight() - u8aVar.getPaddingBottom());
+                    if (!m9aVar.y1 && i == 0) {
+                        rect.offset(i3, (int) u8aVar.getTranslationY());
+                    }
+                    if (u8aVar.a) {
+                        drawable = m9aVar.getPremiumStar();
+                        int i9 = m9aVar.a0;
+                        if (i9 == 5 || i9 == 10 || i9 == 9 || i9 == 7) {
+                            rect.inset((int) ((-rect.width()) * 0.15f), (int) ((-rect.height()) * 0.15f));
+                        }
+                        drawable.setBounds(rect);
+                        drawable.setAlpha(255);
+                    } else if (!u8aVar.s && !u8aVar.R) {
+                        if ((u8aVar.e != null || m9aVar.a0 == 13) && !u8aVar.b && (drawable = u8aVar.F) != null) {
+                            drawable.setAlpha(255);
+                            drawable.setBounds(rect);
+                        }
+                    } else {
+                        ImageReceiver imageReceiver = u8aVar.h;
+                        if (imageReceiver != null) {
+                            imageReceiver.j0(rect);
+                        }
+                        drawable = null;
+                    }
+                    PorterDuffColorFilter porterDuffColorFilter = m9aVar.l1;
+                    if (porterDuffColorFilter != null) {
+                        Drawable drawable2 = u8aVar.F;
+                        if (drawable2 instanceof qm) {
+                            drawable2.setColorFilter(porterDuffColorFilter);
+                        }
+                    }
+                    float f8 = this.R;
+                    u8aVar.P = f8;
+                    u8aVar.Q = i4;
+                    if (scaleX == 1.0f && f8 >= 1.0f) {
+                        m(canvas, drawable, u8aVar, f3);
+                    } else {
+                        canvas.save();
+                        float f9 = u8aVar.T;
+                        if (f9 > 1.0f && (i2 = m9aVar.a0) != 3 && i2 != 4 && i2 != 6) {
+                            float U1 = bm.U1(1.0f, 0.85f, f9);
+                            canvas.scale(U1, U1, rect.centerX(), rect.centerY());
+                        }
+                        int i10 = m9aVar.a0;
+                        if (i10 != 6 && i10 != 13 && i10 != 14) {
+                            u8aVar.getHeight();
+                            float f10 = this.R;
+                            if (f10 < 1.0f) {
+                                canvas.scale(1.0f, f10, 0.0f, 0.0f);
+                                canvas.skew((1.0f - this.R) * (1.0f - ((i4 * 2.0f) / this.P.size())), 0.0f);
+                            }
+                        } else {
+                            canvas.scale(scaleX, scaleX, rect.centerX(), rect.centerY());
+                        }
+                        m(canvas, drawable, u8aVar, f3);
+                        canvas.restore();
                     }
                 }
+                i4++;
+                i3 = 0;
+            }
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void g() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.Q;
+            if (i < arrayList.size()) {
+                ys5 ys5Var = ((u8a) arrayList.get(i)).f[this.L];
+                if (ys5Var != null) {
+                    ys5Var.c();
+                }
+                i++;
+            } else {
+                this.U.n3.i0.invalidate();
                 return;
-            case 13:
-                fic ficVar = (fic) obj;
-                AnimatorSet animatorSet2 = ficVar.j1;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    if (!z) {
-                        ficVar.k1.setVisibility(4);
-                    }
-                    ficVar.j1 = null;
-                    return;
-                }
-                return;
-            case 14:
-                ujc ujcVar = (ujc) obj;
-                AnimatorSet animatorSet3 = ujcVar.o1;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    if (!z) {
-                        ujcVar.n1.setVisibility(4);
-                    }
-                    ujcVar.o1 = null;
-                    return;
-                }
-                return;
-            case 15:
-                juc jucVar = (juc) obj;
-                jucVar.w = null;
-                if (z) {
-                    TextView[] textViewArr = jucVar.h;
-                    TextView textView = textViewArr[0];
-                    textViewArr[0] = textViewArr[1];
-                    textViewArr[1] = textView;
-                    textView.setVisibility(8);
-                }
-                if (!jucVar.H && (drawable = (drawableArr = jucVar.e)[1]) != null) {
-                    drawableArr[0] = drawable;
-                    drawableArr[1] = null;
-                }
-                jucVar.H = false;
-                if (!jucVar.P) {
-                    jucVar.n = jucVar.r;
-                }
-                jucVar.s = 0.0f;
-                jucVar.invalidate();
-                return;
-            case 16:
-                m3d m3dVar = (m3d) obj;
-                AnimatorSet animatorSet4 = m3dVar.f;
-                if (animatorSet4 != null && animatorSet4.equals(animator)) {
-                    m3dVar.f = null;
-                    if (!z) {
-                        m3dVar.setBackgroundColor(0);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 17:
-                r5d r5dVar = (r5d) obj;
-                bu0 bu0Var = r5dVar.W;
-                if (!r5dVar.U) {
-                    bu0Var.setVisibility(8);
-                    bu0Var.setText("");
-                }
-                if (!z) {
-                    f = 0.0f;
-                }
-                r5dVar.V = f;
-                bu0Var.setAlpha(f);
-                r5dVar.invalidate();
-                if (r5dVar.U) {
-                    bu0Var.requestFocus();
-                    ul.G3(bu0Var);
-                    return;
-                }
-                bu0Var.clearFocus();
-                ul.v1(bu0Var);
-                return;
-            default:
-                ou ouVar = (ou) obj;
-                bu0 bu0Var2 = ouVar.c0;
-                if (!ouVar.a0) {
-                    bu0Var2.setVisibility(8);
-                }
-                if (!z) {
-                    f = 0.0f;
-                }
-                ouVar.b0 = f;
-                bu0Var2.setAlpha(f);
-                ouVar.j(ouVar.b0);
-                ouVar.S.setTranslationX(ul.M(56.0f) * ouVar.b0);
-                ouVar.P.setTranslationX(ul.M(112.0f) * ouVar.b0);
-                ouVar.invalidate();
-                return;
+            }
+        }
+    }
+
+    @Override
+    public final void i(long r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m8a.i(long):void");
+    }
+
+    public final void m(Canvas canvas, Drawable drawable, u8a u8aVar, float f) {
+        if (drawable != null) {
+            drawable.setAlpha((int) (f * 255.0f));
+            drawable.draw(canvas);
+            drawable.setColorFilter(this.U.n3.l1);
+        } else if ((u8aVar.s || u8aVar.R) && u8aVar.h != null) {
+            canvas.save();
+            ImageReceiver imageReceiver = u8aVar.h;
+            canvas.clipRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), u8aVar.h.x());
+            u8aVar.h.setAlpha(f);
+            u8aVar.h.h(canvas, null);
+            canvas.restore();
         }
     }
 }

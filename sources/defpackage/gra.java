@@ -1,20 +1,7 @@
 package defpackage;
-public final class gra extends cz2 {
-    public String a;
-    public era b;
-    public Object c;
-    public final hra d;
-    public int e;
-
-    public gra(hra hraVar, bz2 bz2Var) {
-        super(bz2Var);
-        this.d = hraVar;
-    }
-
+public final class gra extends pa7 {
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.e(null, null, this);
+    public final float H1() {
+        return this.m.h;
     }
 }

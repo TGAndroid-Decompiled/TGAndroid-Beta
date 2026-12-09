@@ -1,245 +1,201 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
+import j$.util.List;
 import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-public final class tvd implements ox7 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final yd4 f = new yd4("key", f10.n(pvb.p(kvd.class, new ftd(1))));
-    public static final yd4 g = new yd4("value", f10.n(pvb.p(kvd.class, new ftd(2))));
-    public static final xkd h = xkd.f;
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final s39 d = new s39(this, (byte) 3);
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
+public abstract class tvd extends gdd implements List, RandomAccess, j$.util.List {
+    public static final ztd n = new ztd(lzd.w, 0);
 
-    public tvd(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
-    }
-
-    public static int j(yd4 yd4Var) {
-        kvd kvdVar = (kvd) yd4Var.b(kvd.class);
-        if (kvdVar != null) {
-            return kvdVar.zza();
+    public static lzd A(int i, Object[] objArr) {
+        if (i == 0) {
+            return lzd.w;
         }
-        throw new RuntimeException("Field has no @Protobuf config");
+        return new lzd(i, objArr);
     }
 
-    @Override
-    public final ox7 a(yd4 yd4Var, Object obj) {
-        c(yd4Var, obj, true);
-        return this;
-    }
-
-    public final void b(yd4 yd4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
-            return;
+    public static lzd B(Object[] objArr) {
+        if (objArr.length == 0) {
+            return lzd.w;
         }
-        l((j(yd4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
-    }
-
-    public final void c(yd4 yd4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (!z || charSequence.length() != 0) {
-                    l((j(yd4Var) << 3) | 2);
-                    byte[] bytes = charSequence.toString().getBytes(e);
-                    l(bytes.length);
-                    this.a.write(bytes);
-                }
-            } else if (obj instanceof Collection) {
-                for (Object obj2 : (Collection) obj) {
-                    c(yd4Var, obj2, false);
-                }
-            } else if (obj instanceof Map) {
-                for (Map.Entry entry : ((Map) obj).entrySet()) {
-                    k(h, yd4Var, entry, false);
-                }
-            } else if (obj instanceof Double) {
-                b(yd4Var, ((Double) obj).doubleValue(), z);
-            } else if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (!z || floatValue != 0.0f) {
-                    l((j(yd4Var) << 3) | 5);
-                    this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                }
-            } else if (obj instanceof Number) {
-                i(yd4Var, ((Number) obj).longValue(), z);
-            } else if (obj instanceof Boolean) {
-                h(yd4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-            } else if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
-                    return;
-                }
-                l((j(yd4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
-            } else {
-                nx7 nx7Var = (nx7) this.b.get(obj.getClass());
-                if (nx7Var != null) {
-                    k(nx7Var, yd4Var, obj, z);
-                    return;
-                }
-                vkc vkcVar = (vkc) this.c.get(obj.getClass());
-                if (vkcVar != null) {
-                    s39 s39Var = this.d;
-                    s39Var.b = false;
-                    s39Var.d = yd4Var;
-                    s39Var.c = z;
-                    vkcVar.a(obj, s39Var);
-                } else if (obj instanceof xud) {
-                    h(yd4Var, ((xud) obj).zza(), true);
-                } else if (obj instanceof Enum) {
-                    h(yd4Var, ((Enum) obj).ordinal(), true);
-                } else {
-                    k(xkd.g, yd4Var, obj, z);
-                }
+        Object[] objArr2 = (Object[]) objArr.clone();
+        int length = objArr2.length;
+        for (int i = 0; i < length; i++) {
+            if (objArr2[i] == null) {
+                c9d.i(op9.k(i, "at index "));
+                return null;
             }
         }
+        return A(length, objArr2);
     }
 
     @Override
-    public final ox7 d(yd4 yd4Var, boolean z) {
-        h(yd4Var, z ? 1 : 0, true);
-        return this;
+    public final ztd listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            if (isEmpty()) {
+                return n;
+            }
+            return new ztd(this, i);
+        }
+        hu3.g(pef.c(i, size, "index"));
+        return null;
     }
 
     @Override
-    public final ox7 e(yd4 yd4Var, int i) {
-        h(yd4Var, i, true);
-        return this;
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final ox7 f(yd4 yd4Var, double d) {
-        b(yd4Var, d, true);
-        return this;
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final ox7 g(yd4 yd4Var, long j) {
-        i(yd4Var, j, true);
-        return this;
+    public boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
+        }
+        return false;
     }
 
-    public final void h(yd4 yd4Var, int i, boolean z) {
-        if (!z || i != 0) {
-            kvd kvdVar = (kvd) yd4Var.b(kvd.class);
-            if (kvdVar != null) {
-                int ordinal = kvdVar.zzb().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof List) {
+                List list = (List) obj;
+                int size = size();
+                if (size == list.size()) {
+                    if (list instanceof RandomAccess) {
+                        for (int i = 0; i < size; i++) {
+                            if (mef.a(get(i), list.get(i))) {
+                            }
                         }
-                        l((kvdVar.zza() << 3) | 5);
-                        this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
-                        return;
+                        return true;
                     }
-                    l(kvdVar.zza() << 3);
-                    l((i << 1) ^ (i >> 31));
-                    return;
-                }
-                l(kvdVar.zza() << 3);
-                l(i);
-                return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
-    }
-
-    public final void i(yd4 yd4Var, long j, boolean z) {
-        if (!z || j != 0) {
-            kvd kvdVar = (kvd) yd4Var.b(kvd.class);
-            if (kvdVar != null) {
-                int ordinal = kvdVar.zzb().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
+                    ztd listIterator = listIterator(0);
+                    Iterator it = list.iterator();
+                    while (true) {
+                        if (listIterator.hasNext()) {
+                            if (it.hasNext()) {
+                                if (!mef.a(listIterator.next(), it.next())) {
+                                    break;
+                                }
+                            } else {
+                                break;
+                            }
+                        } else if (!it.hasNext()) {
+                            return true;
                         }
-                        l((kvdVar.zza() << 3) | 1);
-                        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
-                        return;
                     }
-                    l(kvdVar.zza() << 3);
-                    m((j << 1) ^ (j >> 63));
-                    return;
-                }
-                l(kvdVar.zza() << 3);
-                m(j);
-                return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
-    }
-
-    public final void k(nx7 nx7Var, yd4 yd4Var, Object obj, boolean z) {
-        d76 d76Var = new d76((byte) 3);
-        d76Var.b = 0L;
-        try {
-            OutputStream outputStream = this.a;
-            this.a = d76Var;
-            nx7Var.a(obj, this);
-            this.a = outputStream;
-            long j = d76Var.b;
-            d76Var.close();
-            if (z && j == 0) {
-                return;
-            }
-            l((j(yd4Var) << 3) | 2);
-            m(j);
-            nx7Var.a(obj, this);
-        } catch (Throwable th) {
-            try {
-                d76Var.close();
-            } catch (Throwable th2) {
-                try {
-                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th, th2);
-                } catch (Exception unused) {
                 }
             }
-            throw th;
+            return false;
         }
+        return true;
     }
 
-    public final void l(int i) {
-        while (true) {
-            int i2 = ((i & (-128)) > 0L ? 1 : ((i & (-128)) == 0L ? 0 : -1));
-            int i3 = i & 127;
-            OutputStream outputStream = this.a;
-            if (i2 != 0) {
-                outputStream.write(i3 | 128);
-                i >>>= 7;
-            } else {
-                outputStream.write(i3);
-                return;
-            }
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
         }
+        return i;
     }
 
-    public final void m(long j) {
-        while (true) {
-            int i = (((-128) & j) > 0L ? 1 : (((-128) & j) == 0L ? 0 : -1));
-            int i2 = ((int) j) & 127;
-            OutputStream outputStream = this.a;
-            if (i != 0) {
-                outputStream.write(i2 | 128);
-                j >>>= 7;
-            } else {
-                outputStream.write(i2);
-                return;
+    public int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
             }
         }
+        return -1;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return listIterator(0);
+    }
+
+    public int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public int p(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void replaceAll(UnaryOperator unaryOperator) {
+        List.CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void sort(Comparator comparator) {
+        List.CC.$default$sort(this, comparator);
+    }
+
+    @Override
+    public final lic u() {
+        return listIterator(0);
+    }
+
+    public tvd y() {
+        if (size() <= 1) {
+            return this;
+        }
+        return new gvd(this);
+    }
+
+    @Override
+    public tvd subList(int i, int i2) {
+        pef.b(i, i2, size());
+        int i3 = i2 - i;
+        if (i3 == size()) {
+            return this;
+        }
+        if (i3 == 0) {
+            return lzd.w;
+        }
+        return new mvd(this, i, i3);
     }
 }

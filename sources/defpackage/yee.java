@@ -1,52 +1,48 @@
 package defpackage;
-public final class yee extends p0f {
-    private static final yee zzh;
-    private static volatile f9f zzi;
-    private int zzc;
-    private fee zzd;
-    private int zze;
-    private pee zzf;
-    private eee zzg;
+public final class yee extends j1f {
+    private static final yee zzd;
+    private static volatile z9f zze;
+    private g3f zzc = qaf.d;
 
     static {
-        ?? p0fVar = new p0f();
-        zzh = p0fVar;
-        p0f.g(yee.class, p0fVar);
+        yee yeeVar = new yee();
+        zzd = yeeVar;
+        j1f.g(yee.class, yeeVar);
     }
 
     @Override
     public final Object d(int i) {
-        f9f f9fVar;
-        switch (ofe.a[i - 1]) {
+        z9f z9fVar;
+        switch (hge.a[i - 1]) {
             case 1:
-                return new p0f();
+                return new yee();
             case 2:
-                return new l0f(zzh);
+                return new f1f(zzd);
             case 3:
-                return new u9f(zzh, "\u0001\u0004\u0000\u0001\u0001\u0011\u0004\u0000\u0000\u0000\u0001ဉ\u0000\u0002င\u0001\u0010ဉ\u0002\u0011ဉ\u0003", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg"});
+                return new oaf(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", qfe.class});
             case 4:
-                return zzh;
+                return zzd;
             case 5:
-                f9f f9fVar2 = zzi;
-                if (f9fVar2 == null) {
+                z9f z9fVar2 = zze;
+                if (z9fVar2 == null) {
                     synchronized (yee.class) {
-                        f9f f9fVar3 = zzi;
-                        f9fVar = f9fVar3;
-                        if (f9fVar3 == null) {
+                        z9f z9fVar3 = zze;
+                        z9fVar = z9fVar3;
+                        if (z9fVar3 == null) {
                             ?? obj = new Object();
-                            zzi = obj;
-                            f9fVar = obj;
+                            zze = obj;
+                            z9fVar = obj;
                         }
                     }
-                    return f9fVar;
+                    return z9fVar;
                 }
-                return f9fVar2;
+                return z9fVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                i8d.b();
+                c9d.b();
                 break;
         }
         return null;

@@ -1,17 +1,16 @@
 package defpackage;
-public final class b1e implements nx7 {
-    public static final b1e a = new Object();
+
+import android.os.Build;
+public abstract class b1e {
+    public static final int a;
 
     static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
         }
-        throw new ClassCastException();
+        a = i;
     }
 }

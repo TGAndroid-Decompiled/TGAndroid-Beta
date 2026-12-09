@@ -1,8 +1,11 @@
 package defpackage;
 
-import android.app.Notification;
-public abstract class ou7 {
-    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
-        return messagingStyle.addHistoricMessage(message);
-    }
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class ou7 {
+    public byte a;
+    public boolean b;
+    public boolean c;
+    public Path d;
+    public RectF e;
 }

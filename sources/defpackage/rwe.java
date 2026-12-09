@@ -1,17 +1,43 @@
 package defpackage;
-public final class rwe implements nx7 {
-    public static final rwe a = new Object();
 
-    static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)));
+import java.util.concurrent.Future;
+public abstract class rwe {
+    public static Object a(Future future) {
+        Object obj;
+        boolean z = false;
+        if (future.isDone()) {
+            while (true) {
+                try {
+                    obj = future.get();
+                    break;
+                } catch (InterruptedException unused) {
+                    z = true;
+                } catch (Throwable th) {
+                    if (z) {
+                        Thread.currentThread().interrupt();
+                    }
+                    throw th;
+                }
+            }
+            if (z) {
+                Thread.currentThread().interrupt();
+            }
+            return obj;
+        }
+        bqb.d(t8f.a("Future was expected to be done: %s", future));
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
+    public static pt5 b(RuntimeException runtimeException) {
+        ?? obj = new Object();
+        obj.m(runtimeException);
+        return obj;
+    }
+
+    public static qt5 c(Object obj) {
         if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+            return qt5.b;
         }
-        throw new ClassCastException();
+        return new qt5(obj);
     }
 }

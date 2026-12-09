@@ -1,8 +1,8 @@
 package defpackage;
 
-import android.hardware.biometrics.BiometricManager;
+import android.hardware.biometrics.BiometricPrompt;
 public abstract class hk0 {
-    public static int a(BiometricManager biometricManager, int i) {
-        return biometricManager.canAuthenticate(i);
+    public static void a(BiometricPrompt.Builder builder, int i) {
+        builder.setAllowedAuthenticators(i);
     }
 }

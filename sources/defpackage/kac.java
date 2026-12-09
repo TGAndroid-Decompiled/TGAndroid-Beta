@@ -1,78 +1,115 @@
 package defpackage;
+public final class kac {
+    public final bac a;
+    public final int b;
+    public final long[] c;
+    public final int[] d;
+    public final int e;
+    public final long[] f;
+    public final int[] g;
+    public final int[] h;
+    public final long i;
+    public final boolean j;
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class kac implements ro3 {
-    public final Integer a;
-    public final k97 b;
-    public final int c;
-    public final long d;
-    public final long e;
-
-    public kac(Integer num, k97 k97Var, int i, long j, long j2) {
-        this.a = num;
-        this.b = k97Var;
-        this.c = i;
-        this.d = j;
-        this.e = j2;
+    public kac(bac bacVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
+        boolean z2;
+        boolean z3;
+        if (iArr.length == jArr2.length) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        p5f.f(z2);
+        if (jArr.length == jArr2.length) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        p5f.f(z3);
+        p5f.f(iArr2.length == jArr2.length);
+        this.a = bacVar;
+        this.c = jArr;
+        this.d = iArr;
+        this.e = i;
+        this.f = jArr2;
+        this.g = iArr2;
+        this.h = iArr3;
+        this.j = z;
+        this.i = j;
+        this.b = i2;
+        if (iArr2.length > 0) {
+            int length = iArr2.length - 1;
+            iArr2[length] = iArr2[length] | 536870912;
+        }
     }
 
-    @Override
-    public final void a(String str, int[] iArr, boolean z) {
-        if (z) {
-            HashMap hashMap = mac.U;
-            Integer num = this.a;
-            hashMap.remove(num);
-            mac.T.remove(num);
+    public final int a(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
         }
-        k97 k97Var = this.b;
-        if (str == null) {
-            mac.r(k97Var);
-            return;
+        int i = 0;
+        if (this.j) {
+            return wkc.f(jArr, j, false);
         }
-        TLRPC.Message message = k97Var.k;
-        if (!z) {
-            if (TextUtils.isEmpty(str)) {
-                return;
-            }
-            message.voiceTranscription = str;
-            message.voiceTranscriptionWords = iArr;
-            message.voiceTranscriptionLocal = true;
-            message.voiceTranscriptionFinal = false;
-            message.voiceTranscriptionOpen = true;
-            mac.u(k97Var);
-            yt7.f(this.c).k(yt7.C1, k97Var, null, null, Boolean.TRUE, Boolean.FALSE);
-            return;
-        }
-        ul.f3(new ve(k97Var, message, str, iArr, this.c, this.d, (byte) 6), Math.max(0L, 350 - (SystemClock.elapsedRealtime() - this.e)));
-    }
-
-    public final void b(boolean z, String str, long j, long j2) {
-        md1 md1Var;
-        k97 k97Var = this.b;
-        Integer valueOf = Integer.valueOf(mac.v(k97Var));
-        if (!z) {
-            mac.q(valueOf);
-        } else if (mac.T.containsKey(valueOf)) {
-            mac.V.put(valueOf, k97Var);
-            md1 md1Var2 = mac.W;
-            if (md1Var2 == null) {
-                e S = LaunchActivity.S();
-                if (S != null && S.getContext() != null) {
-                    md1 md1Var3 = new md1(S, str, new eva((byte) 11));
-                    mac.W = md1Var3;
-                    md1Var = md1Var3;
-                } else {
-                    return;
-                }
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i2 = -1;
+        while (i <= length) {
+            int g = js8.g(length, i, 2, i);
+            if (jArr[iArr[g]] <= j) {
+                i = g + 1;
+                i2 = g;
             } else {
-                md1Var = md1Var2;
+                length = g - 1;
             }
-            md1Var.h(j, j2, true);
         }
+        if (i2 == -1) {
+            return -1;
+        }
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
+                i2--;
+            }
+        }
+        return iArr[i2];
+    }
+
+    public final int b(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
+        }
+        if (this.j) {
+            return wkc.b(jArr, j, true);
+        }
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i = 0;
+        int i2 = -1;
+        while (i <= length) {
+            int g = js8.g(length, i, 2, i);
+            if (jArr[iArr[g]] >= j) {
+                length = g - 1;
+                i2 = g;
+            } else {
+                i = g + 1;
+            }
+        }
+        if (i2 == -1) {
+            return -1;
+        }
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 < iArr.length - 1) {
+                int i3 = i2 + 1;
+                if (jArr[iArr[i3]] != j2) {
+                    break;
+                }
+                i2 = i3;
+            }
+        }
+        return iArr[i2];
     }
 }

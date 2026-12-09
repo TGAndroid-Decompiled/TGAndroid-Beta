@@ -1,17 +1,32 @@
 package defpackage;
-public final class o4f implements nx7 {
-    public static final o4f a = new Object();
 
-    static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)));
-    }
+import android.os.Build;
+import java.lang.reflect.Field;
+public abstract class o4f {
+    public static Boolean a;
+    public static int b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+    public static boolean a() {
+        Boolean bool;
+        int intValue;
+        Boolean bool2 = a;
+        if (bool2 != null) {
+            return bool2.booleanValue();
         }
-        throw new ClassCastException();
+        try {
+            Field declaredField = Build.VERSION.class.getDeclaredField("SEM_PLATFORM_INT");
+            declaredField.setAccessible(true);
+            intValue = ((Integer) declaredField.get(null)).intValue();
+        } catch (Exception unused) {
+            bool = Boolean.FALSE;
+            a = bool;
+        }
+        if (intValue < 100000) {
+            return false;
+        }
+        b = intValue - 90000;
+        bool = Boolean.TRUE;
+        a = bool;
+        return bool.booleanValue();
     }
 }

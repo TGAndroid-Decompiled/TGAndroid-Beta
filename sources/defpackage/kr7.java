@@ -1,52 +1,15 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class kr7 extends Drawable {
-    public final Paint a;
-    public final RectF b;
-    public final float c;
-    public float d;
-    public final float e;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+public final class kr7 {
+    public final WeakReference a;
+    public final Executor b;
+    public final fy2 c;
 
-    public kr7(float f, float f2, int i) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new RectF();
-        paint.setColor(i);
-        this.c = f;
-        this.e = f2;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float M = ul.M(4.0f) / this.e;
-        int r1 = svb.r1(this.d, 318767104);
-        Paint paint = this.a;
-        paint.setShadowLayer(M, 0.0f, 0.0f, r1);
-        float f = this.d;
-        float f2 = this.c;
-        canvas.drawRoundRect(rectF, f2 * f, f2 * f, paint);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public kr7(fy2 fy2Var, tc3 tc3Var, Executor executor) {
+        this.c = fy2Var;
+        this.a = new WeakReference(tc3Var);
+        this.b = executor;
     }
 }

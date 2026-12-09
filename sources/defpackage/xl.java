@@ -1,103 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Picture;
-import android.text.TextUtils;
-public abstract class xl extends ya6 implements wa4 {
-    public final xa4 R0;
-    public Picture S0;
-    public float T0;
-    public int U0;
-    public Paint V0;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.method.LinkMovementMethod;
+import android.view.MotionEvent;
+import android.widget.TextView;
+public final class xl extends LinkMovementMethod {
+    public final byte a;
 
-    public xl(Context context) {
-        super(context);
-        this.R0 = new xa4(0, this, n63.h, 320L, 1.0f);
-        this.U0 = 0;
+    public xl(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void J(float f, int i) {
-        if (f == 1.0f) {
-            if (this.S0 != null) {
-                this.S0 = null;
-                super.setLayerType(this.U0, this.V0);
-            }
-            invalidate();
-        }
-    }
-
-    @Override
-    public int getLayerType() {
-        return this.U0;
-    }
-
-    public final void n(Canvas canvas, float f, float f2) {
-        if (f >= 1.0f && f2 == 0.0f) {
-            super.onDraw(canvas);
-            return;
-        }
-        canvas.save();
-        canvas.translate(0.0f, f2);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (f * 255.0f));
-        super.onDraw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    public final boolean o(CharSequence charSequence, boolean z) {
-        CharSequence text = getText();
-        if (TextUtils.equals(text, charSequence)) {
-            return l(charSequence, false);
-        }
-        xa4 xa4Var = this.R0;
-        if (z && isAttachedToWindow() && isLaidOut() && getVisibility() == 0 && getAlpha() > 0.0f && getWidth() > 0 && getHeight() > 0 && !TextUtils.isEmpty(text)) {
-            Picture picture = new Picture();
-            n(picture.beginRecording(getWidth(), getHeight()), 1.0f, 0.0f);
-            picture.endRecording();
-            xa4Var.c(0.0f);
-            this.S0 = picture;
-            this.T0 = getTranslationX();
-            super.setLayerType(0, null);
-            xa4Var.a(1.0f);
-        } else {
-            xa4Var.c(1.0f);
-            if (this.S0 != null) {
-                this.S0 = null;
-                super.setLayerType(this.U0, this.V0);
-            }
-            invalidate();
-        }
-        invalidate();
-        return l(charSequence, false);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.S0 == null) {
-            super.onDraw(canvas);
-            return;
-        }
-        float f = this.R0.f;
-        int M = ul.M(6.0f);
-        canvas.save();
-        canvas.translate(this.T0 - getTranslationX(), (-M) * f);
-        float f2 = 1.0f - f;
-        canvas.saveLayerAlpha(0.0f, 0.0f, this.S0.getWidth(), this.S0.getHeight(), (int) (255.0f * f2));
-        canvas.drawPicture(this.S0);
-        canvas.restore();
-        canvas.restore();
-        n(canvas, f, M * f2);
-    }
-
-    @Override
-    public final void setLayerType(int i, Paint paint) {
-        this.U0 = i;
-        this.V0 = paint;
-        if (this.S0 == null) {
-            super.setLayerType(i, paint);
+    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                try {
+                    boolean onTouchEvent = super.onTouchEvent(textView, spannable, motionEvent);
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        Selection.removeSelection(spannable);
+                    }
+                    return onTouchEvent;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                    return false;
+                }
+            case 1:
+                try {
+                    boolean onTouchEvent2 = super.onTouchEvent(textView, spannable, motionEvent);
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        Selection.removeSelection(spannable);
+                    }
+                    return onTouchEvent2;
+                } catch (Exception e2) {
+                    mf4.g(e2, true);
+                    return false;
+                }
+            case 2:
+                try {
+                    return super.onTouchEvent(textView, spannable, motionEvent);
+                } catch (Exception e3) {
+                    mf4.g(e3, true);
+                    return false;
+                }
+            default:
+                try {
+                    boolean onTouchEvent3 = super.onTouchEvent(textView, spannable, motionEvent);
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        Selection.removeSelection(spannable);
+                    }
+                    return onTouchEvent3;
+                } catch (Exception e4) {
+                    mf4.g(e4, true);
+                    return false;
+                }
         }
     }
 }

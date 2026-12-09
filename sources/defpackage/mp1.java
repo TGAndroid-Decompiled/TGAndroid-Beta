@@ -1,32 +1,40 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class mp1 implements View.OnClickListener {
+import android.content.DialogInterface;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.LaunchActivity;
+public final class mp1 implements DialogInterface.OnCancelListener {
     public final byte a;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public final boolean[] b;
 
-    public mp1(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
+    public mp1(boolean[] zArr, byte b) {
         this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.b = zArr;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                zArr[0] = true;
                 return;
             case 1:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                String str = LaunchActivity.C1;
+                zArr[0] = true;
                 return;
             case 2:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                zArr[0] = true;
+                return;
+            case 3:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
+                zArr[0] = true;
                 return;
             default:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                zArr[0] = true;
                 return;
         }
     }

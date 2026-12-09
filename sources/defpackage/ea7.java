@@ -1,37 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-public final class ea7 extends qd2 {
-    public final bs Nd;
-
-    public ea7(bs bsVar, Context context, int i, f27 f27Var, nvb nvbVar) {
-        super(context, i, false, f27Var, nvbVar);
-        this.Nd = bsVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ea7 extends TLRPC.TL_messageMediaStory {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.id = inputSerializedData.readInt32(z);
+        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        ((ga7) this.Nd.d).f.invalidate();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int i5 = ga7.e0;
-        ((ga7) this.Nd.d).h(this);
-    }
-
-    @Override
-    public final void w3(k97 k97Var, f97 f97Var, boolean z, boolean z2, boolean z3, boolean z4) {
-        super.w3(k97Var, f97Var, z, z2, z3, z4);
-        int i = ga7.e0;
-        ((ga7) this.Nd.d).h(this);
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        super.invalidate(i, i2, i3, i4);
-        ((ga7) this.Nd.d).f.invalidate();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-946147809);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.id);
+        this.storyItem.serializeToStream(outputSerializedData);
     }
 }

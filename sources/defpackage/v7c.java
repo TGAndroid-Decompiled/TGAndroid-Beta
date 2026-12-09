@@ -1,38 +1,32 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.ArrayList;
-public final class v7c implements hkc {
-    public final f8c a;
-    public final String b;
-    public final long c;
-    public final Boolean d;
+import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
+public final class v7c extends yf9 {
+    public final byte a;
+    public final f8c b;
 
-    public v7c(f8c f8cVar, String str, long j, Boolean bool) {
-        this.a = f8cVar;
-        this.b = str;
-        this.c = j;
-        this.d = bool;
+    public v7c(f8c f8cVar, byte b) {
+        this.a = b;
+        this.b = f8cVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = (ArrayList) obj;
-        k6c k6cVar = (k6c) obj2;
-        Integer num = (Integer) obj3;
-        f8c f8cVar = this.a;
-        ArrayList arrayList2 = f8cVar.N;
-        boolean z = false;
-        f8cVar.O = 0;
-        if (this.b.equals(f8cVar.M)) {
-            if (this.c == f8cVar.V) {
-                if (Objects.equals(this.d, f8cVar.W)) {
-                    arrayList2.addAll(arrayList);
-                    f8cVar.Q = k6cVar;
-                    f8cVar.R = (k6cVar == null || arrayList2.size() >= num.intValue()) ? true : true;
-                    f8cVar.n();
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        et3 et3Var;
+        byte b = this.a;
+        f8c f8cVar = this.b;
+        switch (b) {
+            case 0:
+                f8cVar.z0();
+                return;
+            default:
+                if (Build.VERSION.SDK_INT >= 31 && (et3Var = f8cVar.i1) != null) {
+                    et3Var.f(i, i2);
+                    f8cVar.y0();
+                    return;
                 }
-            }
+                return;
         }
     }
 }

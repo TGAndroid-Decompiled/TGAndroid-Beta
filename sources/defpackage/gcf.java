@@ -1,17 +1,4 @@
 package defpackage;
-public final class gcf implements nx7 {
-    public static final gcf a = new Object();
-
-    static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class gcf {
+    public static volatile mwc a;
 }

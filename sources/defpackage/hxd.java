@@ -1,17 +1,15 @@
 package defpackage;
-public final class hxd implements nx7 {
-    public static final hxd a = new Object();
+public final class hxd extends Throwable {
+    public final byte a;
 
-    static {
-        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)), 3)), 4)));
+    public hxd(String str, byte b) {
+        super(str);
+        this.a = b;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Throwable fillInStackTrace() {
+        byte b = this.a;
+        return this;
     }
 }

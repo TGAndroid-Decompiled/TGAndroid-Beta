@@ -1,67 +1,69 @@
 package defpackage;
+public final class rr6 {
+    public int A;
+    public int B;
+    public int C;
+    public int D;
+    public int E;
+    public float F;
+    public float G;
+    public float H;
+    public float I;
+    public float J;
+    public float K;
+    public float L;
+    public float M;
+    public float N;
+    public float O;
+    public byte[] P;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public long U;
+    public long V;
+    public sec W;
+    public boolean X;
+    public boolean Y;
+    public boolean Z;
+    public boolean a;
+    public boolean a0;
+    public String b;
+    public boolean b0;
+    public String c;
+    public String c0;
+    public int d;
+    public jac d0;
+    public long e;
+    public ur4 e0;
+    public int f;
+    public int f0;
+    public int g;
+    public int h;
+    public int i;
+    public boolean j;
+    public byte[] k;
+    public iac l;
+    public byte[] m;
+    public st3 n;
+    public int o;
+    public int p;
+    public int q;
+    public int r;
+    public int s;
+    public int t;
+    public int u;
+    public float v;
+    public float w;
+    public float x;
+    public byte[] y;
+    public int z;
 
-import android.os.Handler;
-import android.os.Message;
-import android.os.SystemClock;
-import android.view.Surface;
-public final class rr6 implements Handler.Callback {
-    public final Handler a;
-    public final sr6 b;
-
-    public rr6(sr6 sr6Var, ar6 ar6Var) {
-        this.b = sr6Var;
-        Handler q = dkc.q(this);
-        this.a = q;
-        ar6Var.m(this, q);
-    }
-
-    public final void a(long j) {
-        boolean z;
-        Surface surface;
-        sr6 sr6Var = this.b;
-        bec becVar = sr6Var.c1;
-        if (this == sr6Var.Q1 && sr6Var.c0 != null) {
-            if (j == Long.MAX_VALUE) {
-                sr6Var.M0 = true;
-                return;
-            }
-            try {
-                sr6Var.I0(j);
-                foc focVar = sr6Var.L1;
-                if (!focVar.equals(foc.d) && !focVar.equals(sr6Var.M1)) {
-                    sr6Var.M1 = focVar;
-                    becVar.v(focVar);
-                }
-                sr6Var.O0.e++;
-                rmc rmcVar = sr6Var.f1;
-                if (rmcVar.e != 3) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                rmcVar.e = 3;
-                rmcVar.k.getClass();
-                rmcVar.g = dkc.T(SystemClock.elapsedRealtime());
-                if (z && (surface = sr6Var.v1) != null) {
-                    becVar.t(surface);
-                    sr6Var.y1 = true;
-                }
-                sr6Var.n0(j);
-            } catch (j84 e) {
-                sr6Var.N0 = e;
-            }
+    public final byte[] a(String str) {
+        byte[] bArr = this.m;
+        if (bArr != null) {
+            return bArr;
         }
-    }
-
-    @Override
-    public final boolean handleMessage(Message message) {
-        if (message.what != 0) {
-            return false;
-        }
-        int i = message.arg1;
-        int i2 = message.arg2;
-        String str = dkc.a;
-        a(((i & 4294967295L) << 32) | (i2 & 4294967295L));
-        return true;
+        throw c68.a("Missing CodecPrivate for codec " + str, null);
     }
 }

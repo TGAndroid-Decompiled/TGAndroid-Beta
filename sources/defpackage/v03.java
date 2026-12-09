@@ -1,47 +1,49 @@
 package defpackage;
 
-import android.util.Log;
-import j$.util.Objects;
-import java.io.File;
-import java.util.Collections;
-import java.util.List;
-public final class v03 {
-    public final t83 a;
-    public final f27 b;
+import android.content.Context;
+import android.view.View;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class v03 implements ve9 {
+    public final iwb a;
+    public final Context b;
+    public final y03 c;
 
-    public v03(t83 t83Var, ng4 ng4Var) {
-        this.a = t83Var;
-        this.b = new f27(ng4Var);
+    public v03(y03 y03Var, iwb iwbVar, Context context) {
+        this.c = y03Var;
+        this.a = iwbVar;
+        this.b = context;
     }
 
-    public final String a(String str) {
-        String substring;
-        f27 f27Var = this.b;
-        synchronized (f27Var) {
-            if (Objects.equals((String) f27Var.c, str)) {
-                return (String) f27Var.d;
-            }
-            u03 u03Var = f27.n;
-            File file = new File((File) ((ng4) f27Var.b).d, str);
-            file.mkdirs();
-            List g = ng4.g(file.listFiles(u03Var));
-            if (g.isEmpty()) {
-                substring = null;
-                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
-            } else {
-                substring = ((File) Collections.min(g, f27.r)).getName().substring(4);
-            }
-            return substring;
+    @Override
+    public final void d(int i, View view) {
+        TLRPC.TL_help_country tL_help_country;
+        y03 y03Var = this.c;
+        fu4 fu4Var = y03Var.Y1;
+        HashMap hashMap = y03Var.a2;
+        if (i == 0 || (tL_help_country = (TLRPC.TL_help_country) y03Var.U1.G(i - 1).H) == null) {
+            return;
         }
-    }
-
-    public final void b(String str) {
-        f27 f27Var = this.b;
-        synchronized (f27Var) {
-            if (!Objects.equals((String) f27Var.c, str)) {
-                f27.d0((ng4) f27Var.b, str, (String) f27Var.d);
-                f27Var.c = str;
+        boolean z = false;
+        if (hashMap.containsKey(tL_help_country.iso2)) {
+            fu4Var.c((mi5) hashMap.remove(tL_help_country.iso2));
+        } else {
+            int size = hashMap.size();
+            int i2 = y03Var.d2;
+            if (size >= i2) {
+                k10.v(kh6.a0(null, null, 2131746778, Integer.valueOf(i2)), new m41(y03Var.e2, this.a), 2131624069, 36);
+                return;
             }
+            mi5 mi5Var = new mi5(this.b, tL_help_country);
+            mi5Var.setOnClickListener(new s03(y03Var, (byte) 4));
+            fu4Var.a(mi5Var);
+            hashMap.put(tL_help_country.iso2, mi5Var);
+            z = true;
         }
+        if (view instanceof taa) {
+            ((taa) view).c(z, true);
+        }
+        y03Var.U1.O(true);
+        y03Var.V1.c(hashMap.size(), true);
     }
 }

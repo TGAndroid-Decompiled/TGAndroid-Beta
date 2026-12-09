@@ -1,30 +1,54 @@
 package defpackage;
-public final class vub implements Runnable {
-    public final byte a;
-    public final yub b;
-    public final xub c;
 
-    public vub(yub yubVar, xub xubVar, byte b) {
-        this.a = b;
-        this.b = yubVar;
-        this.c = xubVar;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public class vub extends Path {
+    public static ArrayList d;
+    public float a;
+    public final ArrayList b;
+    public int c;
+
+    private vub() {
+        this.a = 0.0f;
+        this.b = new ArrayList(1);
+        this.c = 0;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        xub xubVar = this.c;
-        yub yubVar = this.b;
-        switch (b) {
-            case 0:
-                yubVar.a(xubVar);
-                return;
-            case 1:
-                yubVar.a(xubVar);
-                return;
-            default:
-                yubVar.a(xubVar);
-                return;
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        RectF rectF;
+        ArrayList arrayList = d;
+        if (arrayList != null && arrayList.size() > 0) {
+            rectF = (RectF) d.remove(0);
+        } else {
+            rectF = new RectF();
         }
+        rectF.set(f, f2, f3, f4);
+        this.b.add(rectF);
+        this.c++;
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
+        }
+    }
+
+    @Override
+    public final void reset() {
+        super.reset();
+        ArrayList arrayList = d;
+        ArrayList arrayList2 = this.b;
+        if (arrayList == null) {
+            arrayList = new ArrayList(arrayList2.size());
+            d = arrayList;
+        }
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        this.c = 0;
+        this.a = 0.0f;
+    }
+
+    public vub(int i) {
+        this();
     }
 }

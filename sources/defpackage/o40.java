@@ -1,37 +1,16 @@
 package defpackage;
-public final class o40 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final Object e;
 
-    public o40(int i, long j, long j2, String str) {
-        this.a = (byte) 2;
-        this.b = i;
-        this.e = str;
-        this.c = j;
-        this.d = j2;
+import android.content.Context;
+public final class o40 implements fv3 {
+    public int a;
+
+    @Override
+    public final int a(Context context, String str, boolean z) {
+        return 0;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o40.run():void");
-    }
-
-    public o40(ug0 ug0Var, long j, long j2, int i, byte b) {
-        this.a = b;
-        this.e = ug0Var;
-        this.c = j;
-        this.d = j2;
-        this.b = i;
-    }
-
-    public o40(Object obj, int i, long j, long j2, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
+    public final int b(Context context, String str) {
+        return this.a;
     }
 }

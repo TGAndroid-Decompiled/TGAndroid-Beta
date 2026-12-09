@@ -1,23 +1,17 @@
 package defpackage;
+public final class yne implements sy7 {
+    public static final yne a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class yne extends c4 {
-    public static final Parcelable.Creator<yne> CREATOR = new tbe((byte) 17);
-    public final int a;
-    public final n2e b;
-
-    public yne(int i, n2e n2eVar) {
-        this.a = i;
-        this.b = n2eVar;
+    static {
+        kwb.y(kwb.p(dwd.class, new xtd(1)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u6f.k(parcel, 3, this.b, i);
-        u6f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

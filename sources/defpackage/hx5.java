@@ -1,13 +1,58 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class hx5 extends FrameLayout {
-    public TextView a;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicBoolean;
+public abstract class hx5 {
+    public static final tc a = new tc((byte) 1);
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(84.0f), 1073741824));
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == null) {
+            if (obj2 == null) {
+                return true;
+            }
+            return false;
+        }
+        return obj.equals(obj2);
+    }
+
+    public static int b(int i, int i2) {
+        if (i < i2) {
+            return -1;
+        }
+        if (i == i2) {
+            return 0;
+        }
+        return 1;
+    }
+
+    public static Task c(Task task, Task task2) {
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
+        lw2 lw2Var = new lw2(taskCompletionSource, new AtomicBoolean(false), cancellationTokenSource, (byte) 1);
+        tc tcVar = a;
+        task.continueWithTask(tcVar, lw2Var);
+        task2.continueWithTask(tcVar, lw2Var);
+        return taskCompletionSource.getTask();
+    }
+
+    public static void d(RuntimeException runtimeException, String str) {
+        StackTraceElement[] stackTrace = runtimeException.getStackTrace();
+        int length = stackTrace.length;
+        int i = -1;
+        for (int i2 = 0; i2 < length; i2++) {
+            if (str.equals(stackTrace[i2].getClassName())) {
+                i = i2;
+            }
+        }
+        runtimeException.setStackTrace((StackTraceElement[]) Arrays.copyOfRange(stackTrace, i + 1, length));
+    }
+
+    public static void e(String str) {
+        RuntimeException runtimeException = new RuntimeException(bh4.y("lateinit property ", str, " has not been initialized"));
+        d(runtimeException, hx5.class.getName());
+        throw runtimeException;
     }
 }

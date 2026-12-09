@@ -1,17 +1,26 @@
 package defpackage;
-public final class wd0 implements sd0 {
-    public final int a;
-    public final int b;
-    public final int c;
 
-    public wd0(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
+import java.util.ArrayList;
+public final class wd0 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public ArrayList f;
+    public ArrayList g;
+    public boolean h;
+    public int i;
+    public int j;
+    public int k;
+    public ArrayList l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
 
-    @Override
-    public final int getType() {
-        return 1751742049;
+    public final String toString() {
+        return "AvcDecoderConfigurationRecord{configurationVersion=" + this.a + ", avcProfileIndication=" + this.b + ", profileCompatibility=" + this.c + ", avcLevelIndication=" + this.d + ", lengthSizeMinusOne=" + this.e + ", hasExts=" + this.h + ", chromaFormat=" + this.i + ", bitDepthLumaMinus8=" + this.j + ", bitDepthChromaMinus8=" + this.k + ", lengthSizeMinusOnePaddingBits=" + this.m + ", numberOfSequenceParameterSetsPaddingBits=" + this.n + ", chromaFormatPaddingBits=" + this.o + ", bitDepthLumaMinus8PaddingBits=" + this.p + ", bitDepthChromaMinus8PaddingBits=" + this.q + '}';
     }
 }

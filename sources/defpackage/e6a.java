@@ -1,35 +1,45 @@
 package defpackage;
-public final class e6a {
-    public static final e6a c = new e6a(0, 0);
-    public final long a;
-    public final long b;
 
-    public e6a(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+import android.view.View;
+public final class e6a implements gz7, vd {
+    public final byte a;
+    public final h6a b;
+
+    public e6a(h6a h6aVar, byte b) {
+        this.a = b;
+        this.b = h6aVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final sbd f0(View view, sbd sbdVar) {
+        yv5 I0 = bm.I0(sbdVar, false);
+        h6a h6aVar = this.b;
+        h6aVar.e = I0;
+        h6aVar.c.setPadding(I0.a, I0.b, I0.c, I0.d);
+        h6aVar.b.requestLayout();
+        return sbd.b;
+    }
+
+    @Override
+    public final void m(de deVar, int i) {
+        byte b = this.a;
+        h6a h6aVar = this.b;
+        switch (b) {
+            case 1:
+                de deVar2 = h6aVar.d0;
+                if (deVar2 != null) {
+                    deVar2.dismiss();
+                    return;
+                }
+                return;
+            default:
+                de deVar3 = h6aVar.d0;
+                if (deVar3 != null) {
+                    deVar3.dismiss();
+                    h6aVar.d0 = null;
+                }
+                h6aVar.dismiss();
+                return;
         }
-        if (obj != null && e6a.class == obj.getClass()) {
-            e6a e6aVar = (e6a) obj;
-            if (this.a == e6aVar.a && this.b == e6aVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[timeUs=");
-        sb.append(this.a);
-        sb.append(", position=");
-        return ez6.p(sb, this.b, "]");
     }
 }

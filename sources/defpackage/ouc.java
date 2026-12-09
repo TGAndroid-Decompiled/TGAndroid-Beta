@@ -1,26 +1,32 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class ouc {
-    public float a;
-    public float b;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ouc implements RequestDelegate {
+    public final byte a;
+    public final VoIPService b;
+    public final ml7 c;
 
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = nuc.a[scalingType.ordinal()];
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3) {
-                    return 0.5625f;
-                }
-                hb8.i();
-                return 0.0f;
-            }
-            return 0.0f;
-        }
-        return 1.0f;
+    public ouc(VoIPService voIPService, ml7 ml7Var, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = ml7Var;
     }
 
-    public final android.graphics.Point b(boolean r8, int r9, int r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ouc.b(boolean, int, int, int, int):android.graphics.Point");
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        ml7 ml7Var = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startOutgoingCall$11(ml7Var, tLObject, tL_error);
+                return;
+            default:
+                voIPService.lambda$acceptIncomingCall$100(ml7Var, tLObject, tL_error);
+                return;
+        }
     }
 }

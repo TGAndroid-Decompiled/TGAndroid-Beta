@@ -1,58 +1,35 @@
 package defpackage;
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicBoolean;
-public abstract class dw5 {
-    public static final sc a = new sc((byte) 1);
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.r;
+public final class dw5 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final r b;
 
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == null) {
-            if (obj2 == null) {
-                return true;
-            }
-            return false;
-        }
-        return obj.equals(obj2);
+    public dw5(r rVar, byte b) {
+        this.a = b;
+        this.b = rVar;
     }
 
-    public static int b(int i, int i2) {
-        if (i < i2) {
-            return -1;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        r rVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
+                rVar.z0 = floatValue;
+                rVar.w.setTranslationY(floatValue + rVar.y0);
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rVar.B0 = floatValue2;
+                fx9 fx9Var = rVar.Q;
+                if (fx9Var != null) {
+                    fx9Var.y(floatValue2);
+                    return;
+                }
+                return;
         }
-        if (i == i2) {
-            return 0;
-        }
-        return 1;
-    }
-
-    public static Task c(Task task, Task task2) {
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        gw2 gw2Var = new gw2(taskCompletionSource, new AtomicBoolean(false), cancellationTokenSource, (byte) 1);
-        sc scVar = a;
-        task.continueWithTask(scVar, gw2Var);
-        task2.continueWithTask(scVar, gw2Var);
-        return taskCompletionSource.getTask();
-    }
-
-    public static void d(RuntimeException runtimeException, String str) {
-        StackTraceElement[] stackTrace = runtimeException.getStackTrace();
-        int length = stackTrace.length;
-        int i = -1;
-        for (int i2 = 0; i2 < length; i2++) {
-            if (str.equals(stackTrace[i2].getClassName())) {
-                i = i2;
-            }
-        }
-        runtimeException.setStackTrace((StackTraceElement[]) Arrays.copyOfRange(stackTrace, i + 1, length));
-    }
-
-    public static void e(String str) {
-        RuntimeException runtimeException = new RuntimeException(xg4.y("lateinit property ", str, " has not been initialized"));
-        d(runtimeException, dw5.class.getName());
-        throw runtimeException;
     }
 }

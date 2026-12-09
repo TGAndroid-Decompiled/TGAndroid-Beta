@@ -1,71 +1,35 @@
 package defpackage;
+public final class had {
+    public final l9d a;
+    public final iad[] b;
+    public final double c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final oad g;
+    public final boolean h;
+    public final boolean i;
 
-import android.os.Build;
-import android.view.WindowInsets;
-import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-public final class had extends WindowInsetsAnimation$Callback {
-    public final x9d a;
-    public List b;
-    public ArrayList c;
-    public final HashMap d;
-
-    public had(x9d x9dVar) {
-        super(0);
-        this.d = new HashMap();
-        this.a = x9dVar;
+    public had(l9d l9dVar, iad[] iadVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, oad oadVar, boolean z, boolean z2) {
+        this.g = oadVar;
+        this.h = z;
+        this.i = z2;
+        this.a = l9dVar;
+        this.b = iadVarArr;
+        this.c = d;
+        this.d = i;
+        this.e = i2;
+        this.f = i5;
     }
 
-    public final kad a(WindowInsetsAnimation windowInsetsAnimation) {
-        HashMap hashMap = this.d;
-        kad kadVar = (kad) hashMap.get(windowInsetsAnimation);
-        if (kadVar == null) {
-            kadVar = new kad(0, null, 0L);
-            if (Build.VERSION.SDK_INT >= 30) {
-                kadVar.a = new iad(windowInsetsAnimation);
+    public final boolean a() {
+        if (this.a.e()) {
+            for (iad iadVar : this.b) {
+                if (iadVar.a.e()) {
+                }
             }
-            hashMap.put(windowInsetsAnimation, kadVar);
+            return true;
         }
-        return kadVar;
-    }
-
-    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.b(a(windowInsetsAnimation));
-        this.d.remove(windowInsetsAnimation);
-    }
-
-    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.c(a(windowInsetsAnimation));
-    }
-
-    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList(list.size());
-            this.c = arrayList2;
-            this.b = DesugarCollections.unmodifiableList(arrayList2);
-        } else {
-            arrayList.clear();
-        }
-        for (int size = list.size() - 1; size >= 0; size--) {
-            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
-            kad a = a(windowInsetsAnimation);
-            a.a.d(windowInsetsAnimation.getFraction());
-            this.c.add(a);
-        }
-        zad h = zad.h(null, windowInsets);
-        this.a.d(h, this.b);
-        return h.g();
-    }
-
-    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        cxa e = this.a.e(a(windowInsetsAnimation), new cxa(bounds));
-        e.getClass();
-        ze3.d();
-        return ze3.a(((uu5) e.b).d(), ((uu5) e.c).d());
+        return false;
     }
 }

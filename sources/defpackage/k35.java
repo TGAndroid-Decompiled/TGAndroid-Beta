@@ -1,30 +1,113 @@
 package defpackage;
 
-import j$.util.Objects;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
 public final class k35 {
-    public final boolean a;
-    public final boolean b;
+    public final RenderNode e;
+    public final RenderNode f;
+    public final RenderNode g;
+    public final RenderNode h;
+    public final RenderNode i;
+    public ColorMatrixColorFilter j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public byte o;
+    public byte p;
+    public float s;
+    public float t;
+    public int u;
+    public int v;
+    public int w;
+    public int x;
+    public final RectF a = new RectF();
+    public final Rect b = new Rect();
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public int q = 1;
+    public final RectF r = new RectF();
 
-    public k35(boolean z, boolean z2) {
-        this.a = z;
-        this.b = z2;
+    public k35(int i) {
+        hm1.n();
+        RenderNode renderNode = new RenderNode("cap-" + i);
+        this.e = renderNode;
+        renderNode.setUseCompositingLayer(true, null);
+        hm1.n();
+        RenderNode renderNode2 = new RenderNode("glass-" + i);
+        this.f = renderNode2;
+        renderNode2.setRenderEffect(gz.o());
+        hm1.n();
+        this.g = new RenderNode("glass-frosted-" + i);
+        hm1.n();
+        RenderNode renderNode3 = new RenderNode("filtered-" + i);
+        this.h = renderNode3;
+        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(m35.v));
+        hm1.n();
+        this.i = new RenderNode("frosted-filtered-" + i);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final RenderNode a(int i) {
+        int F = js8.F(i);
+        if (F != 0) {
+            if (F != 1) {
+                if (F != 2) {
+                    if (F == 3) {
+                        return this.i;
+                    }
+                    jh6.j("Unknown source index: ".concat(bh4.B(i)));
+                    return null;
+                }
+                return this.g;
+            }
+            return this.f;
         }
-        if (!(obj instanceof k35)) {
-            return false;
-        }
-        k35 k35Var = (k35) obj;
-        if (this.a == k35Var.a && this.b == k35Var.b) {
-            return true;
-        }
-        return false;
+        return this.e;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b));
+    public final void b(int i, int i2, int i3) {
+        float max;
+        float f = 0.0f;
+        if (this.o != i) {
+            this.o = i;
+            float O = bm.O(7.0f);
+            if (O <= 0.0f) {
+                max = 0.0f;
+            } else {
+                max = Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
+            }
+            this.s = max;
+            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+        }
+        if (this.p != i2) {
+            this.p = i2;
+            float O2 = bm.O(36.0f);
+            if (O2 > 0.0f) {
+                f = Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f);
+            }
+            this.t = f;
+            RenderNode renderNode = this.g;
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            renderNode.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+            RenderNode renderNode2 = this.i;
+            float f2 = this.t;
+            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f2, f2, tileMode));
+        }
+        this.q = i3;
+    }
+
+    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
+        if (this.j != colorMatrixColorFilter) {
+            this.j = colorMatrixColorFilter;
+            RenderNode renderNode = this.h;
+            if (colorMatrixColorFilter == null) {
+                colorMatrixColorFilter = m35.v;
+            }
+            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
+        }
     }
 }

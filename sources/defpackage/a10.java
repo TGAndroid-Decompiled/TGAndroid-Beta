@@ -1,58 +1,73 @@
 package defpackage;
 
-import android.media.AudioRecord;
-import android.os.SystemClock;
-import org.telegram.utils.recorder.audio.d;
-public final class a10 implements Runnable {
-    public final byte a;
-    public final d b;
+import android.os.Build;
+import j$.util.Objects;
+import java.util.Set;
+public final class a10 {
+    public static final a10 d;
+    public final int a;
+    public final int b;
+    public final ou5 c;
 
-    public a10(d dVar, byte b) {
-        this.a = b;
-        this.b = dVar;
+    static {
+        a10 a10Var;
+        if (Build.VERSION.SDK_INT >= 33) {
+            ?? ut5Var = new ut5(4);
+            for (int i = 1; i <= 10; i++) {
+                ut5Var.c(Integer.valueOf(wkc.t(i)));
+            }
+            a10Var = new a10(2, ut5Var.g());
+        } else {
+            a10Var = new a10(2, 10);
+        }
+        d = a10Var;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                d dVar = this.b;
-                try {
-                    if (dVar.n) {
-                        dVar.f(null);
-                        return;
-                    }
-                    int minBufferSize = AudioRecord.getMinBufferSize(48000, 16, 2);
-                    if (minBufferSize <= 0) {
-                        minBufferSize = 7680;
-                    }
-                    int max = Math.max(minBufferSize << 1, 7680);
-                    AudioRecord audioRecord = new AudioRecord(0, 48000, 16, 2, max);
-                    dVar.p = audioRecord;
-                    if (audioRecord.getState() == 1) {
-                        dVar.p.startRecording();
-                        if (dVar.p.getRecordingState() == 3) {
-                            dVar.f.b("AudioRecord started: minBufferBytes=" + minBufferSize + ", bufferBytes=" + max + ", sessionId=" + dVar.p.getAudioSessionId());
-                            dVar.r = SystemClock.elapsedRealtime();
-                            p30 p30Var = dVar.g;
-                            ((k40) p30Var.c).i.post(new bu(p30Var, p30Var.a, (byte) 1));
-                            dVar.i.post(new a10(dVar, (byte) 2));
-                            return;
-                        }
-                        throw new IllegalStateException("Unable to start AudioRecord");
-                    }
-                    throw new IllegalStateException("Unable to initialize AudioRecord");
-                } catch (Throwable th) {
-                    dVar.f(d.a(th));
-                    return;
-                }
-            case 1:
-                this.b.f(null);
-                return;
-            case 2:
-            default:
-                this.b.c();
-                return;
+    public a10(int i, Set set) {
+        this.a = i;
+        ou5 q = ou5.q(set);
+        this.c = q;
+        lic n = q.n();
+        int i2 = 0;
+        while (n.hasNext()) {
+            i2 = Math.max(i2, Integer.bitCount(((Integer) n.next()).intValue()));
         }
+        this.b = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof a10)) {
+            return false;
+        }
+        a10 a10Var = (a10) obj;
+        if (this.a == a10Var.a && this.b == a10Var.b && Objects.equals(this.c, a10Var.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = ((this.a * 31) + this.b) * 31;
+        ou5 ou5Var = this.c;
+        if (ou5Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = ou5Var.hashCode();
+        }
+        return i + hashCode;
+    }
+
+    public final String toString() {
+        return "AudioProfile[format=" + this.a + ", maxChannelCount=" + this.b + ", channelMasks=" + this.c + "]";
+    }
+
+    public a10(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = null;
     }
 }

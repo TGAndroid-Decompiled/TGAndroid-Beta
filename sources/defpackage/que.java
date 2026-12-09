@@ -1,4 +1,18 @@
 package defpackage;
-public interface que {
-    byte[] a(int i, int i2, byte[] bArr);
+public enum que implements vld {
+    TYPE_UNKNOWN(0),
+    TYPE_THIN(1),
+    TYPE_THICK(2),
+    TYPE_GMV(3);
+    
+    public final byte a;
+
+    que(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
 }

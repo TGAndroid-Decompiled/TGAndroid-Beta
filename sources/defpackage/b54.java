@@ -1,29 +1,22 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class b54 extends FrameLayout {
-    public int a;
-
-    public b54(Context context) {
-        this(context, 8);
-    }
+public final class b54 extends vo6 {
+    public final byte g;
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
-    }
-
-    public void setHeight(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
+    public final void a(ozd ozdVar) {
+        switch (this.g) {
+            case 0:
+                ozdVar.e(this);
+                return;
+            case 1:
+                ozdVar.r(this);
+                return;
+            case 2:
+                ozdVar.t(this);
+                return;
+            default:
+                ozdVar.u(this);
+                return;
         }
-    }
-
-    public b54(Context context, int i) {
-        super(context);
-        this.a = i;
     }
 }

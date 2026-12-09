@@ -1,121 +1,138 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.PhotoViewer;
-public final class am extends ImageReceiver {
-    public final byte K1;
-    public final Object L1;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Calendar;
+import org.telegram.messenger.Utilities;
+public final class am {
+    public int c;
+    public final ArrayList a = new ArrayList();
+    public String b = "";
+    public boolean d = true;
 
-    public am(Object obj, byte b) {
-        super(null);
-        this.K1 = b;
-        this.L1 = obj;
-    }
-
-    @Override
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        Runnable runnable;
-        byte b = this.K1;
-        Object obj = this.L1;
-        switch (b) {
-            case 0:
-                jm jmVar = (jm) obj;
-                jmVar.j();
-                boolean h0 = super.h0(drawable, str, i, z, i2);
-                if (jmVar.m && C()) {
-                    jmVar.m = false;
-                    ul.e3(new c1(jmVar, (byte) 13));
+    public final String a(boolean z) {
+        int indexOf = this.b.indexOf(58);
+        if (indexOf >= 0) {
+            String substring = this.b.substring(0, indexOf);
+            if (this.c == 20) {
+                String[] split = substring.substring(2).split(";");
+                if (z) {
+                    return split[0];
                 }
-                return h0;
-            case 1:
-                boolean h02 = super.h0(drawable, str, i, z, i2);
-                ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
-                duration.addUpdateListener(new g0(this, (byte) 20));
-                duration.start();
-                return h02;
-            case 2:
-            case 3:
-            default:
-                return super.h0(drawable, str, i, z, i2);
-            case 4:
-                if (drawable != null && i != 1) {
-                    er8.t(((kh6) ((pc0) obj).I).h.animate().alpha(1.0f).translationY(0.0f), n63.k, 250L);
+                if (split.length > 1) {
+                    return split[split.length - 1];
                 }
-                return super.h0(drawable, str, i, z, i2);
-            case 5:
-                dd8 dd8Var = (dd8) obj;
-                boolean h03 = super.h0(drawable, str, i, z, i2);
-                if (i == 1 && (runnable = dd8Var.I0) != null) {
-                    runnable.run();
-                    dd8Var.I0 = null;
+                return "";
+            }
+            String[] split2 = substring.split(";");
+            for (int i = 0; i < split2.length; i++) {
+                if (split2[i].indexOf(61) < 0) {
+                    substring = split2[i];
                 }
-                return h03;
-            case 6:
-                boolean h04 = super.h0(drawable, str, i, z, i2);
-                ((PhotoViewer) obj).u1();
-                return h04;
+            }
+            return substring;
         }
+        return "";
     }
 
-    @Override
-    public final void invalidate() {
-        byte b = this.K1;
-        Object obj = this.L1;
-        switch (b) {
-            case 0:
-                ((jm) obj).j();
-                super.invalidate();
-                return;
-            case 2:
-                View view = ((z92) obj).b;
-                if (view != null) {
-                    view.invalidate();
-                    return;
-                }
-                return;
-            case 7:
-                super.invalidate();
-                a1d a1dVar = ((z0d) obj).d0;
-                int i = a1d.J1;
-                a1dVar.h0();
-                return;
-            default:
-                super.invalidate();
-                return;
+    public final String[] b() {
+        byte[] I;
+        int indexOf = this.b.indexOf(58);
+        if (indexOf < 0) {
+            return new String[0];
         }
-    }
-
-    @Override
-    public final void s0(int[] iArr) {
-        go8 go8Var;
-        switch (this.K1) {
-            case 3:
-                super.s0(iArr);
-                qd2 qd2Var = (qd2) this.L1;
-                int[] iArr2 = qd2Var.S0;
-                iArr2[0] = iArr[0];
-                iArr2[1] = iArr[1];
-                int M = ul.M(6.0f);
-                iArr2[3] = M;
-                iArr2[2] = M;
-                wd2 wd2Var = qd2Var.w2;
-                if (wd2Var != null && (go8Var = wd2Var.m) != null) {
-                    go8Var.b.s0(iArr2);
-                    return;
+        String substring = this.b.substring(0, indexOf);
+        String substring2 = this.b.substring(indexOf + 1);
+        String str = null;
+        String str2 = "UTF-8";
+        for (String str3 : substring.split(";")) {
+            String[] split = str3.split("=");
+            if (split.length == 2) {
+                if (split[0].equals("CHARSET")) {
+                    str2 = split[1];
+                } else if (split[0].equals("ENCODING")) {
+                    str = split[1];
                 }
-                return;
-            default:
-                super.s0(iArr);
-                return;
+            }
         }
+        String[] split2 = substring2.split(";");
+        for (int i = 0; i < split2.length; i++) {
+            if (!TextUtils.isEmpty(split2[i]) && str != null && str.equalsIgnoreCase("QUOTED-PRINTABLE") && (I = bm.I(bm.j1(split2[i]))) != null && I.length != 0) {
+                try {
+                    split2[i] = new String(I, str2);
+                } catch (Exception unused) {
+                }
+            }
+        }
+        return split2;
     }
 
-    public am(Object obj, View view, byte b) {
-        super(view);
-        this.K1 = b;
-        this.L1 = obj;
+    public final String c(boolean z) {
+        byte[] I;
+        StringBuilder sb = new StringBuilder();
+        int indexOf = this.b.indexOf(58);
+        if (indexOf < 0) {
+            return "";
+        }
+        if (sb.length() > 0) {
+            sb.append(", ");
+        }
+        String substring = this.b.substring(0, indexOf);
+        String substring2 = this.b.substring(indexOf + 1);
+        String str = null;
+        String str2 = "UTF-8";
+        for (String str3 : substring.split(";")) {
+            String[] split = str3.split("=");
+            if (split.length == 2) {
+                if (split[0].equals("CHARSET")) {
+                    str2 = split[1];
+                } else if (split[0].equals("ENCODING")) {
+                    str = split[1];
+                }
+            }
+        }
+        String[] split2 = substring2.split(";");
+        boolean z2 = false;
+        for (int i = 0; i < split2.length; i++) {
+            if (!TextUtils.isEmpty(split2[i])) {
+                if (str != null && str.equalsIgnoreCase("QUOTED-PRINTABLE") && (I = bm.I(bm.j1(split2[i]))) != null && I.length != 0) {
+                    try {
+                        split2[i] = new String(I, str2);
+                    } catch (Exception unused) {
+                    }
+                }
+                if (z2 && sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(split2[i]);
+                if (!z2) {
+                    if (split2[i].length() > 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                }
+            }
+        }
+        if (z) {
+            int i2 = this.c;
+            if (i2 == 0) {
+                return ze8.g().f(sb.toString());
+            }
+            if (i2 == 5) {
+                String[] split3 = sb.toString().split("T");
+                if (split3.length > 0) {
+                    String[] split4 = split3[0].split("-");
+                    if (split4.length == 3) {
+                        Calendar calendar = Calendar.getInstance();
+                        calendar.set(1, Utilities.z(split4[0]).intValue());
+                        calendar.set(2, Utilities.z(split4[1]).intValue() - 1);
+                        calendar.set(5, Utilities.z(split4[2]).intValue());
+                        return kh6.D0().C0().format(calendar.getTime());
+                    }
+                }
+            }
+        }
+        return sb.toString();
     }
 }

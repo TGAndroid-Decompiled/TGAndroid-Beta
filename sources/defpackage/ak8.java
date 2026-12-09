@@ -1,13 +1,98 @@
 package defpackage;
-public final class ak8 extends ee3 {
-    public final bk8 F;
 
-    public ak8(bk8 bk8Var) {
-        this.F = bk8Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.SurfaceView;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
+public final class ak8 extends gy {
+    public final byte h;
+    public final Object n;
+
+    public ak8(byte b, Context context, Object obj) {
+        super(context);
+        this.h = b;
+        this.n = obj;
     }
 
     @Override
-    public final void P(ef9 ef9Var) {
-        this.F.invalidate();
+    public final void draw(Canvas canvas) {
+        switch (this.h) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.f9;
+                super.draw(canvas);
+                return;
+            default:
+                super.draw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.h) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) this.n;
+                if (view == photoViewer.E3 && photoViewer.g4) {
+                    return true;
+                }
+                return super.drawChild(canvas, view, j);
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        byte b = this.h;
+        Object obj = this.n;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                ImageView imageView = photoViewer.x3;
+                if (imageView != null) {
+                    ViewGroup.LayoutParams layoutParams = imageView.getLayoutParams();
+                    layoutParams.width = getMeasuredWidth();
+                    layoutParams.height = getMeasuredHeight();
+                }
+                TextureView textureView = photoViewer.C2;
+                if (textureView instanceof cnc) {
+                    textureView.setPivotX(textureView.getMeasuredWidth() / 2);
+                    photoViewer.F2.setPivotX(photoViewer.C2.getMeasuredWidth() / 2);
+                } else {
+                    if (textureView != null) {
+                        textureView.setPivotX(0.0f);
+                    }
+                    SurfaceView surfaceView = photoViewer.D2;
+                    if (surfaceView != null) {
+                        surfaceView.setPivotX(0.0f);
+                    }
+                    photoViewer.F2.setPivotX(0.0f);
+                }
+                photoViewer.u();
+                return;
+            default:
+                super.onMeasure(i, i2);
+                p7d p7dVar = (p7d) obj;
+                if (p7dVar.f != null) {
+                    ViewGroup.LayoutParams layoutParams2 = p7dVar.d.getLayoutParams();
+                    layoutParams2.width = getMeasuredWidth();
+                    layoutParams2.height = getMeasuredHeight();
+                    ImageView imageView2 = p7dVar.e;
+                    if (imageView2 != null) {
+                        ViewGroup.LayoutParams layoutParams3 = imageView2.getLayoutParams();
+                        layoutParams3.width = getMeasuredWidth();
+                        layoutParams3.height = getMeasuredHeight();
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,12 +1,10 @@
 package defpackage;
+public final class w9d {
+    public final l9d a;
+    public final int b;
 
-import android.view.View;
-public interface w9d {
-    void Q();
-
-    View S();
-
-    void p(zad zadVar);
-
-    void x();
+    public w9d(l9d l9dVar, int i) {
+        this.a = l9dVar;
+        this.b = i;
+    }
 }

@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class ezd {
-    public boolean a() {
-        return false;
+public final class ezd implements sy7 {
+    public static final ezd a = new Object();
+
+    static {
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)), 4)));
     }
 
-    public abstract void c();
-
-    public abstract void d();
-
-    public void b() {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

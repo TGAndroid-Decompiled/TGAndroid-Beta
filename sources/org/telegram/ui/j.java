@@ -9,11 +9,11 @@ import android.webkit.CookieManager;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
-public final class j extends FrameLayout implements stb {
+public final class j extends FrameLayout implements oub {
     public final i a;
-    public final v6d b;
-    public tw c;
-    public tw d;
+    public final p7d b;
+    public yw c;
+    public yw d;
     public int e;
     public int f;
     public int h;
@@ -21,18 +21,18 @@ public final class j extends FrameLayout implements stb {
     public int r;
     public boolean s;
     public TL_iv.pageBlockEmbed w;
-    public final vx x;
+    public final ay x;
     public final o y;
 
-    public j(o oVar, Activity activity, vx vxVar) {
+    public j(o oVar, Activity activity, ay ayVar) {
         super(activity);
         this.y = oVar;
-        this.x = vxVar;
+        this.x = ayVar;
         setWillNotDraw(false);
         if (Looper.myLooper() == Looper.getMainLooper()) {
-            v6d v6dVar = new v6d(activity, false, new iv(this));
-            this.b = v6dVar;
-            addView(v6dVar);
+            p7d p7dVar = new p7d(activity, false, new nv(this));
+            this.b = p7dVar;
+            addView(p7dVar);
             oVar.O.add(this);
             i iVar = new i(this, activity);
             this.a = iVar;
@@ -43,8 +43,8 @@ public final class j extends FrameLayout implements stb {
             iVar.addJavascriptInterface(new ArticleViewer$BlockEmbedCell$TelegramWebviewProxy(this), "TelegramWebviewProxy");
             iVar.getSettings().setMixedContentMode(0);
             CookieManager.getInstance().setAcceptThirdPartyCookies(iVar, true);
-            iVar.setWebChromeClient(new jv(this, (byte) 0));
-            iVar.setWebViewClient(new kv(this, (byte) 0));
+            iVar.setWebChromeClient(new ov(this, (byte) 0));
+            iVar.setWebViewClient(new pv(this, (byte) 0));
             addView(iVar);
             return;
         }
@@ -62,38 +62,38 @@ public final class j extends FrameLayout implements stb {
                     iVar.destroy();
                 }
             } catch (Exception e) {
-                if4.g(e, true);
+                mf4.g(e, true);
             }
         }
         this.w = null;
-        v6d v6dVar = this.b;
-        if (v6dVar != null) {
-            v6dVar.b();
+        p7d p7dVar = this.b;
+        if (p7dVar != null) {
+            p7dVar.b();
         }
     }
 
     @Override
     public final void j(ArrayList arrayList) {
-        tw twVar = this.c;
-        if (twVar != null) {
-            arrayList.add(twVar);
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            arrayList.add(ywVar);
         }
-        tw twVar2 = this.d;
-        if (twVar2 != null) {
-            arrayList.add(twVar2);
+        yw ywVar2 = this.d;
+        if (ywVar2 != null) {
+            arrayList.add(ywVar2);
         }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        tw twVar = this.c;
-        if (twVar != null) {
-            twVar.k(this);
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            ywVar.k(this);
         }
-        tw twVar2 = this.d;
-        if (twVar2 != null) {
-            twVar2.k(this);
+        yw ywVar2 = this.d;
+        if (ywVar2 != null) {
+            ywVar2.k(this);
         }
     }
 
@@ -103,23 +103,23 @@ public final class j extends FrameLayout implements stb {
         if (!this.y.W) {
             this.w = null;
         }
-        tw twVar = this.c;
-        if (twVar != null) {
-            twVar.h(this);
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            ywVar.h(this);
         }
-        tw twVar2 = this.d;
-        if (twVar2 != null) {
-            twVar2.h(this);
+        yw ywVar2 = this.d;
+        if (ywVar2 != null) {
+            ywVar2.h(this);
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         if (this.w != null) {
-            tw twVar = this.c;
+            yw ywVar = this.c;
             o oVar = this.y;
             int i = 0;
-            if (twVar != null) {
+            if (ywVar != null) {
                 canvas.save();
                 canvas.translate(this.e, this.f);
                 o.s(oVar, canvas, this, 0);
@@ -141,7 +141,7 @@ public final class j extends FrameLayout implements stb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(fg6.M0(2131754863, null));
+        StringBuilder sb = new StringBuilder(kh6.M0(2131754863, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -160,10 +160,10 @@ public final class j extends FrameLayout implements stb {
             int i5 = this.n;
             iVar.layout(i5, 0, iVar.getMeasuredWidth() + i5, iVar.getMeasuredHeight());
         }
-        v6d v6dVar = this.b;
-        if (v6dVar != null && v6dVar.getParent() == this) {
+        p7d p7dVar = this.b;
+        if (p7dVar != null && p7dVar.getParent() == this) {
             int i6 = this.n;
-            v6dVar.layout(i6, 0, v6dVar.getMeasuredWidth() + i6, v6dVar.getMeasuredHeight());
+            p7dVar.layout(i6, 0, p7dVar.getMeasuredWidth() + i6, p7dVar.getMeasuredHeight());
         }
     }
 
@@ -174,11 +174,11 @@ public final class j extends FrameLayout implements stb {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        tw twVar = this.c;
+        yw ywVar = this.c;
         int i = this.e;
         int i2 = this.f;
         o oVar = this.y;
-        if (!o.i(oVar, this.x, motionEvent, this, twVar, i, i2)) {
+        if (!o.i(oVar, this.x, motionEvent, this, ywVar, i, i2)) {
             if (!o.i(oVar, this.x, motionEvent, this, this.d, this.e, this.f + this.h) && !super.onTouchEvent(motionEvent)) {
                 return false;
             }

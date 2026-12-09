@@ -1,26 +1,73 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ProxyListActivity;
-public final class e49 implements sd9, td {
-    public final ProxyListActivity a;
+import j$.util.Objects;
+public final class e49 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
 
-    public e49(ProxyListActivity proxyListActivity) {
-        this.a = proxyListActivity;
+    public e49(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
     }
 
-    @Override
-    public final boolean d(int i, View view) {
-        ProxyListActivity proxyListActivity = this.a;
-        if (i >= proxyListActivity.n && i < proxyListActivity.r) {
-            proxyListActivity.a.P(i);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof e49)) {
+            return false;
+        }
+        e49 e49Var = (e49) obj;
+        if (Objects.equals(this.a, e49Var.a) && Objects.equals(this.b, e49Var.b) && Objects.equals(this.c, e49Var.c) && Objects.equals(this.d, e49Var.d) && Objects.equals(this.e, e49Var.e)) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final void r(wd wdVar, int i) {
-        this.a.f0();
+    public final int hashCode() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5 = 0;
+        String str = this.a;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i6 = (527 + i) * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int i7 = (i6 + i2) * 31;
+        String str3 = this.c;
+        if (str3 != null) {
+            i3 = str3.hashCode();
+        } else {
+            i3 = 0;
+        }
+        int i8 = (i7 + i3) * 31;
+        String str4 = this.d;
+        if (str4 != null) {
+            i4 = str4.hashCode();
+        } else {
+            i4 = 0;
+        }
+        int i9 = (i8 + i4) * 31;
+        String str5 = this.e;
+        if (str5 != null) {
+            i5 = str5.hashCode();
+        }
+        return i9 + i5;
     }
 }

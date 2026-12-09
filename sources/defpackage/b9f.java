@@ -1,34 +1,17 @@
 package defpackage;
+
+import java.io.Serializable;
 public abstract class b9f {
-    public static boolean a(String str) {
-        if (str == null || str.length() == 0) {
-            return false;
-        }
-        int length = str.length();
-        for (int i = 0; i < length; i++) {
-            char charAt = str.charAt(i);
-            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
-                switch (charAt) {
-                    case ':':
-                    case ';':
-                    case '<':
-                    case '=':
-                    case '>':
-                    case '?':
-                    case '@':
-                        break;
-                    default:
-                        switch (charAt) {
-                            case '[':
-                            case '\\':
-                            case ']':
-                                break;
-                            default:
-                        }
-                }
+    public static znb a(znb znbVar) {
+        if (!(znbVar instanceof bob)) {
+            if (znbVar instanceof aob) {
+                return znbVar;
             }
-            return false;
+            if (znbVar instanceof Serializable) {
+                return new aob(znbVar);
+            }
+            return new bob(znbVar);
         }
-        return true;
+        return znbVar;
     }
 }

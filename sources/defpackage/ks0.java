@@ -1,29 +1,35 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class ks0 extends xfc {
-    public static final int b = 0;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class ks0 extends bo4 {
+    public final Paint V;
+    public final os0 W;
 
-    static {
-        xfc.h(new xfc());
+    public ks0(os0 os0Var, Context context) {
+        super(context, null);
+        this.W = os0Var;
+        this.V = new Paint();
     }
 
     @Override
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        ls0 ls0Var = (ls0) view;
-        lcc lccVar = (lcc) yfcVar.H;
-        ls0Var.a.setText(lccVar.b);
-        ls0Var.b.setText(lccVar.c);
-        if (ls0Var.c != z) {
-            ls0Var.invalidate();
-        }
-        ls0Var.c = z;
-        ls0Var.setWillNotDraw(!z);
+    public final int getColumnsCount() {
+        return this.W.d;
     }
 
     @Override
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        return new ls0(context);
+    public final int getViewType() {
+        setIsSingleCell(false);
+        return 27;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int w0 = nwb.w0(nwb.d6, this.W.a0.c);
+        Paint paint = this.V;
+        paint.setColor(w0);
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.onDraw(canvas);
     }
 }

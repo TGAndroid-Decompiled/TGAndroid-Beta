@@ -1,31 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class pe8 extends FrameLayout {
-    public final byte a;
-    public RectF b;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+public final class pe8 {
+    public final String a;
+    public final long b;
+    public final List c;
+    public final List d;
 
-    public pe8(Context context, byte b) {
-        super(context);
-        this.a = b;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                RectF rectF = this.b;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF, ul.M(4.0f), ul.M(4.0f), svb.i2);
-                return;
-            default:
-                RectF rectF2 = this.b;
-                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF2, ul.M(4.0f), ul.M(4.0f), svb.i2);
-                return;
-        }
+    public pe8(String str, long j, ArrayList arrayList, List list) {
+        this.a = str;
+        this.b = j;
+        this.c = DesugarCollections.unmodifiableList(arrayList);
+        this.d = DesugarCollections.unmodifiableList(list);
     }
 }

@@ -1,21 +1,44 @@
 package defpackage;
-public final class jg4 extends cz2 {
-    public lg4 a;
-    public sf4 b;
-    public boolean c;
-    public Object d;
-    public final lg4 e;
-    public int f;
 
-    public jg4(lg4 lg4Var, cz2 cz2Var) {
-        super(cz2Var);
-        this.e = lg4Var;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class jg4 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final String c;
+    public final pa7 d;
+    public final String e;
+    public boolean f;
+    public boolean g;
+
+    public jg4(int i, pa7 pa7Var, TLRPC.Document document, String str) {
+        this.a = i;
+        this.d = pa7Var;
+        this.b = document;
+        this.c = str;
+        this.e = TextUtils.isEmpty(str) ? hf4.s(null, document) : str;
+        a();
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.a(null, this);
+    public final void a() {
+        boolean z;
+        boolean z2 = false;
+        String str = this.c;
+        if (str != null) {
+            z = nq1.u(str);
+        } else {
+            z = false;
+        }
+        int i = this.a;
+        if (!z) {
+            hf4.H(i);
+            z = hf4.K(this.b).exists();
+        }
+        this.f = z;
+        String str2 = this.e;
+        if (!TextUtils.isEmpty(str2) && hf4.H(i).U(str2)) {
+            z2 = true;
+        }
+        this.g = z2;
     }
 }

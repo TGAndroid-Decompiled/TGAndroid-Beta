@@ -1,103 +1,221 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
-public final class mg8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final PhotoViewer b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+public final class mg8 extends FrameLayout {
+    public static final float O = bm.M(20.0f);
+    public static final float P = bm.M(30.0f);
+    public static final float Q = bm.M(30.0f);
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public boolean H;
+    public int I;
+    public Paint J;
+    public Paint K;
+    public boolean L;
+    public lg8 M;
+    public int N;
+    public PointF a;
+    public float b;
+    public float c;
+    public cva d;
+    public PointF e;
+    public float f;
+    public float h;
+    public float n;
+    public RectF r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    public mg8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    public static float a(float f) {
+        return (f * 3.1415927f) / 180.0f;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.i3.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.e9;
-                CropAreaView cropAreaView = photoViewer.D1.b.a;
-                float T1 = ul.T1(photoViewer.Z5, photoViewer.d6, photoViewer.k6);
-                float T12 = ul.T1(photoViewer.W5, photoViewer.b6, photoViewer.k6);
-                float T13 = ul.T1(photoViewer.X5, photoViewer.c6, photoViewer.k6);
-                cropAreaView.o0 = 0.0f;
-                cropAreaView.p0 = T1;
-                cropAreaView.q0 = T12;
-                cropAreaView.r0 = T13;
-                cropAreaView.invalidate();
-                return;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.e9;
-                photoViewer.M1.p0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.e9;
-                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.e9;
-                photoViewer.D2();
-                return;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.e9;
-                photoViewer.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 6:
-                Drawable[] drawableArr7 = PhotoViewer.e9;
-                zi8 zi8Var = photoViewer.M1;
-                if (zi8Var != null) {
-                    zi8Var.D0.invalidate();
+    public static float b(MotionEvent motionEvent) {
+        if (motionEvent.getPointerCount() != 2) {
+            return 0.0f;
+        }
+        float x = motionEvent.getX(0);
+        float y = motionEvent.getY(0);
+        float x2 = x - motionEvent.getX(1);
+        float y2 = y - motionEvent.getY(1);
+        return (float) Math.sqrt((y2 * y2) + (x2 * x2));
+    }
+
+    private PointF getActualCenterPoint() {
+        int i;
+        cva cvaVar = this.d;
+        float f = cvaVar.a;
+        float width = (this.e.x * f) + ((getWidth() - f) / 2.0f);
+        if (!this.L) {
+            i = bm.m;
+        } else {
+            i = 0;
+        }
+        float height = getHeight();
+        float f2 = cvaVar.b;
+        float y = nq1.y(height, f2, 2.0f, i);
+        float f3 = cvaVar.a;
+        return new PointF(width, (this.e.y * f3) + bh4.x(f3, f2, 2.0f, y));
+    }
+
+    private float getActualInnerRadius() {
+        cva cvaVar = this.d;
+        return Math.min(cvaVar.a, cvaVar.b) * this.f;
+    }
+
+    private float getActualOuterRadius() {
+        cva cvaVar = this.d;
+        return Math.min(cvaVar.a, cvaVar.b) * this.h;
+    }
+
+    public final void c(int r22, android.view.MotionEvent r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mg8.c(int, android.view.MotionEvent):void");
+    }
+
+    public final void d(int i, MotionEvent motionEvent) {
+        if (i != 1) {
+            if (i != 2) {
+                if (i == 3 || i == 4 || i == 5) {
+                    this.N = 1;
                     return;
                 }
                 return;
-            case 7:
-                Drawable[] drawableArr8 = PhotoViewer.e9;
-                photoViewer.M1.p0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 8:
-                Drawable[] drawableArr9 = PhotoViewer.e9;
-                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 9:
-                Drawable[] drawableArr10 = PhotoViewer.e9;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.Y5 = floatValue;
-                zi8 zi8Var2 = photoViewer.M1;
-                if (zi8Var2 != null && Math.abs(floatValue - zi8Var2.x1) > 0.1f) {
-                    zi8Var2.x1 = floatValue;
-                    zi8Var2.r0(zi8Var2.i0, zi8Var2.j0, zi8Var2.k0, zi8Var2.n0, zi8Var2.o0);
-                }
-                photoViewer.f0.invalidate();
-                return;
-            case 10:
-                Drawable[] drawableArr11 = PhotoViewer.e9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.H0();
-                return;
-            case 11:
-                Drawable[] drawableArr12 = PhotoViewer.e9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 12:
-                Drawable[] drawableArr13 = PhotoViewer.e9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 13:
-                Drawable[] drawableArr14 = PhotoViewer.e9;
-                photoViewer.X0[0].e(1, ((Float) valueAnimator.getAnimatedValue()).floatValue(), false);
-                return;
-            default:
-                Drawable[] drawableArr15 = PhotoViewer.e9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
+            }
+        } else {
+            this.x = b(motionEvent);
+            this.y = 1.0f;
+            this.N = 5;
         }
+        float b = b(motionEvent);
+        float B = k10.B(b - this.x, bm.p, 0.01f, this.y);
+        this.y = B;
+        float max = Math.max(0.1f, this.f * B);
+        this.f = max;
+        this.h = Math.max(max + 0.02f, this.h * this.y);
+        this.y = 1.0f;
+        this.x = b;
+        invalidate();
+        lg8 lg8Var = this.M;
+        if (lg8Var != null) {
+            PointF pointF = this.e;
+            float f = this.f;
+            float f2 = this.h;
+            wg8 wg8Var = ((pg8) lg8Var).a;
+            wg8Var.b0 = f2;
+            wg8Var.c0 = pointF;
+            wg8Var.d0 = f;
+            wg8Var.e0 = a(this.n) + 1.5707964f;
+            dj4 dj4Var = wg8Var.m0;
+            if (dj4Var != null) {
+                dj4Var.b(false, false, false);
+            }
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Paint paint;
+        Canvas canvas2 = canvas;
+        Paint paint2 = this.K;
+        RectF rectF = this.r;
+        Paint paint3 = paint2;
+        Paint paint4 = this.J;
+        super.onDraw(canvas);
+        PointF actualCenterPoint = getActualCenterPoint();
+        float actualInnerRadius = getActualInnerRadius();
+        float actualOuterRadius = getActualOuterRadius();
+        canvas2.translate(actualCenterPoint.x, actualCenterPoint.y);
+        int i = this.I;
+        int i2 = 0;
+        if (i == 0) {
+            canvas2.rotate(this.n);
+            float M = bm.M(6.0f);
+            float M2 = bm.M(12.0f);
+            float M3 = bm.M(1.5f);
+            int i3 = 0;
+            while (i3 < 30) {
+                float f = M2 + M;
+                float f2 = i3 * f;
+                float f3 = -actualInnerRadius;
+                float f4 = f2 + M2;
+                float f5 = M3 - actualInnerRadius;
+                canvas2.drawRect(f2, f3, f4, f5, paint4);
+                float f6 = ((-i3) * f) - M;
+                float f7 = f6 - M2;
+                canvas.drawRect(f7, f3, f6, f5, paint4);
+                float f8 = M3 + actualInnerRadius;
+                float f9 = actualInnerRadius;
+                canvas.drawRect(f2, f9, f4, f8, paint4);
+                canvas.drawRect(f7, f9, f6, f8, paint4);
+                i3++;
+                canvas2 = canvas;
+                actualInnerRadius = f9;
+            }
+            float M4 = bm.M(6.0f);
+            while (i2 < 64) {
+                float f10 = M4 + M;
+                float f11 = i2 * f10;
+                float f12 = -actualOuterRadius;
+                float f13 = M4 + f11;
+                float f14 = M3 - actualOuterRadius;
+                canvas.drawRect(f11, f12, f13, f14, paint4);
+                float f15 = ((-i2) * f10) - M;
+                float f16 = f15 - M4;
+                canvas.drawRect(f16, f12, f15, f14, paint4);
+                float f17 = M3 + actualOuterRadius;
+                float f18 = actualOuterRadius;
+                canvas.drawRect(f11, f18, f13, f17, paint4);
+                canvas.drawRect(f16, f18, f15, f17, paint4);
+                i2++;
+                actualOuterRadius = f18;
+            }
+            paint = paint4;
+        } else {
+            paint = paint4;
+            if (i == 1) {
+                float f19 = -actualInnerRadius;
+                rectF.set(f19, f19, actualInnerRadius, actualInnerRadius);
+                int i4 = 0;
+                while (i4 < 22) {
+                    Paint paint5 = paint3;
+                    RectF rectF2 = rectF;
+                    canvas.drawArc(rectF2, i4 * 16.35f, 10.2f, false, paint5);
+                    i4++;
+                    rectF = rectF2;
+                    paint3 = paint5;
+                }
+                RectF rectF3 = rectF;
+                Paint paint6 = paint3;
+                float f20 = -actualOuterRadius;
+                rectF3.set(f20, f20, actualOuterRadius, actualOuterRadius);
+                while (i2 < 64) {
+                    canvas.drawArc(rectF3, 5.62f * i2, 3.6f, false, paint6);
+                    i2++;
+                }
+            }
+        }
+        canvas.drawCircle(0.0f, 0.0f, bm.M(8.0f), paint);
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mg8.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public void setDelegate(lg8 lg8Var) {
+        this.M = lg8Var;
+    }
+
+    public void setType(int i) {
+        this.I = i;
+        invalidate();
     }
 }

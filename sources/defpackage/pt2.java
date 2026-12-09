@@ -1,40 +1,47 @@
 package defpackage;
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pt2 implements Runnable {
-    public final byte a;
-    public final ConferenceCall b;
-    public final long c;
-    public final TLObject d;
-    public final TLRPC.TL_error e;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Comparator;
+public final class pt2 extends w18 implements Serializable {
+    public final Comparator[] a;
 
-    public pt2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
-        this.d = tLObject;
-        this.e = tL_error;
+    public pt2(m61 m61Var, m61 m61Var2) {
+        this.a = new Comparator[]{m61Var, m61Var2};
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.d;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
-                return;
-            case 1:
-                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
-                return;
-            default:
-                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
-                return;
+    public final int compare(Object obj, Object obj2) {
+        int i = 0;
+        while (true) {
+            Comparator[] comparatorArr = this.a;
+            if (i >= comparatorArr.length) {
+                return 0;
+            }
+            int compare = comparatorArr[i].compare(obj, obj2);
+            if (compare != 0) {
+                return compare;
+            }
+            i++;
         }
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof pt2) {
+            return Arrays.equals(this.a, ((pt2) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return k10.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

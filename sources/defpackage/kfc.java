@@ -1,126 +1,42 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Rect;
-import android.os.Build;
-import android.util.Property;
-import android.view.View;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class kfc extends ScrollView {
-    public final int[] a;
-    public final Rect b;
-    public boolean c;
-    public final lfc d;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class kfc implements Runnable {
+    public final byte a;
+    public final TwoStepVerificationActivity b;
 
-    public kfc(lfc lfcVar, Context context) {
-        super(context);
-        this.d = lfcVar;
-        this.a = new int[2];
-        this.b = new Rect();
-        this.c = true;
+    public kfc(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = twoStepVerificationActivity;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.c = false;
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        a aVar;
-        boolean z;
-        boolean z2;
-        Integer num;
-        float f;
-        a aVar2;
-        super.onScrollChanged(i, i2, i3, i4);
-        lfc lfcVar = this.d;
-        TextView textView = lfcVar.c;
-        if (textView != null) {
-            int[] iArr = this.a;
-            textView.getLocationOnScreen(iArr);
-            int measuredHeight = lfcVar.c.getMeasuredHeight() + iArr[1];
-            aVar = ((e) lfcVar).actionBar;
-            if (measuredHeight < aVar.getBottom()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (lfcVar.c.getTag() == null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z != z2) {
-                TextView textView2 = lfcVar.c;
-                if (z) {
-                    num = null;
-                } else {
-                    num = 1;
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
+        switch (b) {
+            case 0:
+                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.I && (editTextBoldCursor = twoStepVerificationActivity.s) != null) {
+                    editTextBoldCursor.requestFocus();
+                    bm.H3(twoStepVerificationActivity.s);
+                    return;
                 }
-                textView2.setTag(num);
-                AnimatorSet animatorSet = lfcVar.L;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                    lfcVar.L = null;
-                }
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                lfcVar.L = animatorSet2;
-                e91 e91Var = lfcVar.E;
-                float f2 = 0.0f;
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                float[] fArr = {f};
-                Property property = View.ALPHA;
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(e91Var, property, fArr);
-                aVar2 = ((e) lfcVar).actionBar;
-                tta titleTextView = aVar2.getTitleTextView();
-                if (z) {
-                    f2 = 1.0f;
-                }
-                animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(titleTextView, property, f2));
-                lfcVar.L.setDuration(150L);
-                lfcVar.L.addListener(new tcb(this, (byte) 16));
-                lfcVar.L.start();
-            }
-        }
-    }
-
-    @Override
-    public final void requestChildFocus(View view, View view2) {
-        if (Build.VERSION.SDK_INT < 29 && view2 != null && !this.c) {
-            scrollToDescendant(view2);
-        }
-        super.requestChildFocus(view, view2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        this.c = true;
-        super.requestLayout();
-    }
-
-    @Override
-    public final void scrollToDescendant(View view) {
-        Rect rect = this.b;
-        view.getDrawingRect(rect);
-        offsetDescendantRectToMyCoords(view, rect);
-        rect.bottom = ul.M(120.0f) + rect.bottom;
-        int computeScrollDeltaToGetChildRectOnScreen = computeScrollDeltaToGetChildRectOnScreen(rect);
-        if (computeScrollDeltaToGetChildRectOnScreen < 0) {
-            computeScrollDeltaToGetChildRectOnScreen -= (getMeasuredHeight() - view.getMeasuredHeight()) / 2;
-        }
-        if (computeScrollDeltaToGetChildRectOnScreen != 0) {
-            smoothScrollBy(0, computeScrollDeltaToGetChildRectOnScreen);
+                return;
+            case 1:
+                kfc kfcVar = twoStepVerificationActivity.W;
+                bm.r(kfcVar);
+                bm.g3(kfcVar, 1500L);
+                twoStepVerificationActivity.V = true;
+                return;
+            case 2:
+                twoStepVerificationActivity.V = false;
+                twoStepVerificationActivity.w.a(0.0f);
+                return;
+            default:
+                twoStepVerificationActivity.D0();
+                return;
         }
     }
 }

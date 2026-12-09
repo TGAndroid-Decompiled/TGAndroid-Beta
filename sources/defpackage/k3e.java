@@ -1,18 +1,12 @@
 package defpackage;
+public final class k3e {
+    public final y2e a;
+    public final Integer b;
+    public final p3f c;
 
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcelable;
-public abstract class k3e {
-    public static Object a(Bundle bundle) {
-        if (Build.VERSION.SDK_INT >= 34) {
-            return t4.h(bundle);
-        }
-        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
-        if (Intent.class.isInstance(parcelable)) {
-            return parcelable;
-        }
-        return null;
+    public k3e(z0e z0eVar) {
+        this.a = (y2e) z0eVar.b;
+        this.b = (Integer) z0eVar.c;
+        this.c = (p3f) z0eVar.d;
     }
 }

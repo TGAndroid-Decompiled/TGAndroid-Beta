@@ -1,117 +1,79 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.os.Looper;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Collections;
-import java.util.Set;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import java.lang.reflect.Array;
 public abstract class g45 {
-    public final Context a;
-    public final String b;
-    public final lz c;
-    public final so d;
-    public final po e;
-    public final zo f;
-    public final Looper g;
-    public final int h;
-    public final afd i;
-    public final grf j;
-    public final m45 k;
+    public static final Paint a;
+    public static final LinearGradient b;
+    public static final Matrix c;
+    public static final RectF d;
+    public static int e;
+    public static int f;
+    public static final ColorFilter[][] g;
 
-    public g45(Context context, so soVar, po poVar, f45 f45Var) {
-        String str;
-        r4f.i(context, "Null context is not permitted.");
-        r4f.i(soVar, "Api must not be null.");
-        r4f.i(f45Var, "Settings must not be null; use Settings.DEFAULT_SETTINGS instead.");
-        Context applicationContext = context.getApplicationContext();
-        r4f.i(applicationContext, "The provided context did not have an application context.");
-        this.a = applicationContext;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30 && i >= 30) {
-            str = context.getAttributionTag();
+    static {
+        Paint paint = new Paint(1);
+        a = paint;
+        Paint paint2 = new Paint(1);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
+        b = linearGradient;
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
+        c = new Matrix();
+        d = new RectF();
+        paint.setShader(linearGradient);
+        paint2.setShader(linearGradient2);
+        paint2.setStyle(Paint.Style.STROKE);
+        e = -16733772;
+        f = -14774554;
+        g = (ColorFilter[][]) Array.newInstance(ColorFilter.class, 2, 49);
+    }
+
+    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
+        float f9;
+        int f10;
+        if (f7 <= 0.01f) {
+            return;
+        }
+        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
+        ColorFilter[][] colorFilterArr = g;
+        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
+        if (colorFilter == null) {
+            float f11 = round / 48.0f;
+            if (z) {
+                f10 = pp3.e(vo2.f(f11, -14717953, -7447553));
+            } else {
+                f10 = vo2.f(f11, e, f);
+            }
+            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
+            colorFilter = new PorterDuffColorFilter(f10, PorterDuff.Mode.SRC_IN);
+            colorFilterArr2[round] = colorFilter;
+        }
+        Paint paint = a;
+        paint.setColorFilter(colorFilter);
+        float f12 = f5 - f3;
+        Matrix matrix = c;
+        matrix.setScale(1.0f, 0.65f * f12);
+        matrix.postTranslate(0.0f, (f12 * 0.35f) + f3);
+        b.setLocalMatrix(matrix);
+        float f13 = f7 * 255.0f;
+        if (z) {
+            f9 = 0.26f;
         } else {
-            str = null;
+            f9 = 0.2f;
         }
-        this.b = str;
-        this.c = i >= 31 ? new lz(context.getAttributionSource()) : null;
-        this.d = soVar;
-        this.e = poVar;
-        this.g = f45Var.b;
-        this.f = new zo(soVar, poVar, str);
-        this.i = new afd(this);
-        m45 e = m45.e(applicationContext);
-        this.k = e;
-        this.h = e.n.getAndIncrement();
-        this.j = f45Var.a;
-        ag9 ag9Var = e.y;
-        ag9Var.sendMessage(ag9Var.obtainMessage(7, this));
-    }
-
-    public final f27 a() {
-        f27 f27Var = new f27((byte) 24);
-        Set set = Collections.EMPTY_SET;
-        kt ktVar = (kt) f27Var.b;
-        if (ktVar == null) {
-            ktVar = new kt(0);
-            f27Var.b = ktVar;
-        }
-        ktVar.addAll(set);
-        Context context = this.a;
-        f27Var.d = context.getClass().getName();
-        f27Var.c = context.getPackageName();
-        return f27Var;
-    }
-
-    public final Task b(xp4 xp4Var) {
-        r4f.i(((kfd) xp4Var.b).a.b, "Listener has already been released.");
-        cxa cxaVar = (cxa) xp4Var.c;
-        r4f.i((mc6) cxaVar.b, "Listener has already been released.");
-        kfd kfdVar = (kfd) xp4Var.b;
-        m45 m45Var = this.k;
-        m45Var.getClass();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        m45Var.c(taskCompletionSource, kfdVar.d, this);
-        ifd ifdVar = new ifd(new vfd(new jfd(kfdVar, cxaVar), taskCompletionSource), m45Var.r.get(), this);
-        ag9 ag9Var = m45Var.y;
-        ag9Var.sendMessage(ag9Var.obtainMessage(8, ifdVar));
-        return taskCompletionSource.getTask();
-    }
-
-    public final Task c(mc6 mc6Var, int i) {
-        r4f.i(mc6Var, "Listener key cannot be null.");
-        m45 m45Var = this.k;
-        m45Var.getClass();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        m45Var.c(taskCompletionSource, i, this);
-        ifd ifdVar = new ifd(new vfd(mc6Var, taskCompletionSource), m45Var.r.get(), this);
-        ag9 ag9Var = m45Var.y;
-        ag9Var.sendMessage(ag9Var.obtainMessage(13, ifdVar));
-        return taskCompletionSource.getTask();
-    }
-
-    public final void d(int i, mh0 mh0Var) {
-        mh0Var.l();
-        m45 m45Var = this.k;
-        m45Var.getClass();
-        ifd ifdVar = new ifd(new rfd(i, mh0Var), m45Var.r.get(), this);
-        ag9 ag9Var = m45Var.y;
-        ag9Var.sendMessage(ag9Var.obtainMessage(4, ifdVar));
-    }
-
-    public final Task e(int i, orb orbVar) {
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        m45 m45Var = this.k;
-        m45Var.getClass();
-        m45Var.c(taskCompletionSource, orbVar.c, this);
-        ifd ifdVar = new ifd(new yfd(i, orbVar, taskCompletionSource, this.j), m45Var.r.get(), this);
-        ag9 ag9Var = m45Var.y;
-        ag9Var.sendMessage(ag9Var.obtainMessage(4, ifdVar));
-        return taskCompletionSource.getTask();
-    }
-
-    public g45(Context context, so soVar, po poVar, grf grfVar) {
-        this(context, soVar, poVar, new f45(grfVar, Looper.getMainLooper()));
+        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + f9) * f13));
+        RectF rectF = d;
+        rectF.set(f2, f3, f4, f5);
+        canvas.drawRoundRect(rectF, f6, f6, paint);
     }
 }

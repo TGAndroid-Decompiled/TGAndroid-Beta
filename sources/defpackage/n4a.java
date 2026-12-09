@@ -1,13 +1,3 @@
 package defpackage;
-
-import org.telegram.ui.Components.NumberTextView;
-public final class n4a extends NumberTextView {
-    public static final int x = 0;
-    public int w;
-
-    @Override
-    public final void setTextColor(int i) {
-        super.setTextColor(i);
-        this.w = i;
-    }
+public abstract class n4a {
 }

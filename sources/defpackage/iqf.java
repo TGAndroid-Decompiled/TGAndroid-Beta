@@ -1,3 +1,84 @@
 package defpackage;
-public abstract class iqf {
+
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.TimeUnit;
+public class iqf extends AbstractExecutorService implements AutoCloseable, ExecutorService {
+    public final ExecutorService a;
+
+    public iqf(ExecutorService executorService) {
+        executorService.getClass();
+        this.a = executorService;
+    }
+
+    @Override
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
+    }
+
+    @Override
+    public void close() {
+        a3.i(this);
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
+    }
+
+    @Override
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override
+    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
+        return new zqf(Executors.callable(runnable, obj));
+    }
+
+    @Override
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override
+    public final Future submit(Runnable runnable) {
+        return (qd6) super.submit(runnable);
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        String valueOf = String.valueOf(this.a);
+        return obj + "[" + valueOf + "]";
+    }
+
+    @Override
+    public final Future submit(Runnable runnable, Object obj) {
+        return (qd6) super.submit(runnable, obj);
+    }
+
+    @Override
+    public final Future submit(Callable callable) {
+        return (qd6) super.submit(callable);
+    }
+
+    @Override
+    public final RunnableFuture newTaskFor(Callable callable) {
+        return new zqf(callable);
+    }
 }

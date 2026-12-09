@@ -1,51 +1,33 @@
 package defpackage;
 
-import android.util.Property;
-import android.view.View;
-public final class wy1 extends Property {
+import android.app.Dialog;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class wy1 implements ViewTreeObserver.OnPreDrawListener {
     public final byte a;
+    public final Dialog b;
+    public final ChatActivityEnterView c;
 
-    public wy1(Class cls, String str, byte b) {
-        super(cls, str);
+    public wy1(ChatActivityEnterView chatActivityEnterView, Dialog dialog, byte b) {
         this.a = b;
+        this.c = chatActivityEnterView;
+        this.b = dialog;
     }
 
     @Override
-    public final Object get(Object obj) {
-        switch (this.a) {
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        Dialog dialog = this.b;
+        ChatActivityEnterView chatActivityEnterView = this.c;
+        switch (b) {
             case 0:
-                return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
-            case 1:
-                return Float.valueOf(((qd2) obj).yd);
-            case 2:
-                return Float.valueOf(((ck8) obj).a);
-            case 3:
-                return Float.valueOf(((ib9) obj).w);
+                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
+                chatActivityEnterView.q0.postDelayed(new wj1(dialog, (byte) 16), 100L);
+                return true;
             default:
-                return Float.valueOf(((nyb) obj).h);
-        }
-    }
-
-    @Override
-    public final void set(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                ((View) obj).setTranslationY(((Integer) obj2).intValue());
-                return;
-            case 1:
-                ((qd2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
-                return;
-            case 2:
-                ((ck8) obj).b(((Float) obj2).floatValue());
-                return;
-            case 3:
-                ((ib9) obj).setTransitionProgress(((Float) obj2).floatValue());
-                return;
-            default:
-                nyb nybVar = (nyb) obj;
-                nybVar.h = ((Float) obj2).floatValue();
-                nybVar.invalidate();
-                return;
+                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
+                chatActivityEnterView.q0.postDelayed(new wj1(dialog, (byte) 16), 100L);
+                return true;
         }
     }
 }

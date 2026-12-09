@@ -1,36 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ao6 extends gf0 {
-    public final nvb H;
-    public final co6 I;
+import java.util.HashMap;
+public final class ao6 extends ocd {
+    public final HashMap l;
+    public final HashMap m;
 
-    public ao6(co6 co6Var, Context context, nvb nvbVar) {
-        super(context);
-        this.I = co6Var;
-        this.H = nvbVar;
+    public ao6(ai0 ai0Var) {
+        super(new jr6(ai0Var, false));
+        this.l = new HashMap();
+        this.m = new HashMap();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        co6 co6Var = this.I;
-        jeb jebVar = co6Var.O;
-        if (co6Var.r != null) {
-            float M2 = ul.M(1.0f);
-            jebVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
-            jebVar.a = false;
-            jebVar.b = false;
-            jebVar.v = true;
-            jebVar.o = false;
-            jebVar.J = this.H;
-            TL_stories.StoryItem storyItem = co6Var.r;
-            jebVar.d = storyItem;
-            meb.h(storyItem.dialogId, canvas, this.a, jebVar);
-            return;
+    public final qz6 c(n57 n57Var, j37 j37Var, long j) {
+        return this.k.c(n57Var, j37Var, j);
+    }
+
+    @Override
+    public final o0c h() {
+        return new zn6(((jr6) this.k).o, (byte) 0);
+    }
+
+    @Override
+    public final boolean j() {
+        return false;
+    }
+
+    @Override
+    public final void o(qz6 qz6Var) {
+        this.k.o(qz6Var);
+        n57 n57Var = (n57) this.m.remove(qz6Var);
+        if (n57Var != null) {
+            this.l.remove(n57Var);
         }
-        super.onDraw(canvas);
+    }
+
+    @Override
+    public final n57 z(n57 n57Var) {
+        return n57Var;
     }
 }

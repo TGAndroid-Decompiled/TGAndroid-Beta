@@ -1,12 +1,12 @@
 package defpackage;
-public final class lse {
-    public final Long a;
-    public final due b;
-    public final Boolean c;
-
-    public lse(g0e g0eVar) {
-        this.a = (Long) g0eVar.b;
-        this.b = (due) g0eVar.c;
-        this.c = (Boolean) g0eVar.d;
+public abstract class lse {
+    public static Exception a(i1 i1Var, String str, Exception exc) {
+        if (exc instanceof a43) {
+            return new a43(i1Var, str);
+        }
+        if (exc instanceof gz4) {
+            return new gz4(i1Var, str);
+        }
+        throw new Exception();
     }
 }

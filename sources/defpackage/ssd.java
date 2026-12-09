@@ -1,36 +1,26 @@
 package defpackage;
 
 import java.io.Serializable;
-import java.util.Comparator;
-public final class ssd extends oyd implements Serializable {
-    public final Comparator a;
+import java.util.Arrays;
+public final class ssd implements Serializable {
+    public final Object a;
 
-    public ssd(Comparator comparator) {
-        comparator.getClass();
-        this.a = comparator;
+    public ssd(Object obj) {
+        this.a = obj;
     }
 
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
-    }
-
-    @Override
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
         if (obj instanceof ssd) {
-            return this.a.equals(((ssd) obj).a);
+            return mef.a(this.a, ((ssd) obj).a);
         }
         return false;
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     public final String toString() {
-        return this.a.toString();
+        return bh4.y("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

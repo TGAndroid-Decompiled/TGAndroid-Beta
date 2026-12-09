@@ -20,18 +20,18 @@ import java.util.HashMap;
 import java.util.HashSet;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionBar.e implements ut7 {
+public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionBar.e implements zu7 {
     public final int[] E;
     public final int[] F;
     public final int[] G;
     public boolean H;
     public final ArrayList I;
     public final ArrayList J;
-    public ce9 a;
+    public hf9 a;
     public int addExceptionRow;
-    public b81 b;
-    public j54 c;
-    public hw7 d;
+    public g81 b;
+    public n54 c;
+    public mx7 d;
     public int deleteExceptionsRow;
     public AnimatorSet e;
     public boolean f;
@@ -59,9 +59,9 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
         super(null);
         this.h = true;
         this.y = new HashMap();
-        this.E = new int[]{2131743210, 2131745039, 2131743209, 2131748467, 2131747496};
-        this.F = new int[]{2131747856, 2131747493, 2131747494, 2131754251};
-        this.G = new int[]{2131747558, 2131747554, 2131747554, 2131747556, 2131747557, 2131747556};
+        this.E = new int[]{2131743201, 2131745030, 2131743200, 2131748458, 2131747487};
+        this.F = new int[]{2131747847, 2131747484, 2131747485, 2131754251};
+        this.G = new int[]{2131747549, 2131747545, 2131747545, 2131747547, 2131747548, 2131747547};
         this.newRow = -1;
         this.showRow = -1;
         this.importantRow = -1;
@@ -84,16 +84,16 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
         if (arrayList != null) {
             int size = arrayList.size();
             for (int i2 = 0; i2 < size; i2++) {
-                kw7 kw7Var = (kw7) this.x.get(i2);
-                this.y.put(Long.valueOf(kw7Var.d), kw7Var);
+                px7 px7Var = (px7) this.x.get(i2);
+                this.y.put(Long.valueOf(px7Var.d), px7Var);
             }
         }
         ArrayList arrayList3 = this.w;
         if (arrayList3 != null) {
             int size2 = arrayList3.size();
             for (int i3 = 0; i3 < size2; i3++) {
-                kw7 kw7Var2 = (kw7) this.w.get(i3);
-                this.y.put(Long.valueOf(kw7Var2.d), kw7Var2);
+                px7 px7Var2 = (px7) this.w.get(i3);
+                this.y.put(Long.valueOf(px7Var2.d), px7Var2);
             }
         }
         if (z) {
@@ -102,9 +102,9 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
     }
 
     public static boolean d0(int i, long j) {
-        SharedPreferences sharedPreferences = qh7.s1(i).Z3;
+        SharedPreferences sharedPreferences = xi7.s1(i).Z3;
         if (sharedPreferences.contains("stories_" + j)) {
-            return ez6.v("stories_", j, sharedPreferences, true);
+            return j07.v("stories_", j, sharedPreferences, true);
         }
         if (sharedPreferences.contains("EnableAllStories")) {
             return sharedPreferences.getBoolean("EnableAllStories", true);
@@ -113,11 +113,11 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
     }
 
     public static boolean j0(int i, long j) {
-        ArrayList arrayList = new ArrayList(yw6.d0(i).j1);
-        Collections.sort(arrayList, Comparator$CC.comparingDouble(new bw7((byte) 1)));
+        ArrayList arrayList = new ArrayList(dy6.d0(i).j1);
+        Collections.sort(arrayList, Comparator$CC.comparingDouble(new gx7((byte) 1)));
         int i2 = -1;
         for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            if (ai3.n(((TLRPC.TL_topPeer) arrayList.get(i3)).peer) == j) {
+            if (gi3.n(((TLRPC.TL_topPeer) arrayList.get(i3)).peer) == j) {
                 i2 = i3;
             }
         }
@@ -130,26 +130,26 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(svb.I6));
-        hashSet.add(Integer.valueOf(svb.G6));
-        hashSet.add(Integer.valueOf(svb.z6));
-        hashSet.add(Integer.valueOf(svb.f7));
-        hashSet.add(Integer.valueOf(svb.U7));
-        hashSet.add(Integer.valueOf(svb.T7));
-        hashSet.add(Integer.valueOf(svb.S7));
-        hashSet.add(Integer.valueOf(svb.R7));
-        hashSet.add(Integer.valueOf(svb.Q7));
-        hashSet.add(Integer.valueOf(svb.P7));
-        hashSet.add(Integer.valueOf(svb.O7));
-        hashSet.add(Integer.valueOf(svb.J7));
-        hashSet.add(Integer.valueOf(svb.y6));
-        hashSet.add(Integer.valueOf(svb.m6));
-        hashSet.add(Integer.valueOf(svb.L6));
-        hashSet.add(Integer.valueOf(svb.d7));
-        hashSet.add(Integer.valueOf(svb.t8));
-        hashSet.add(Integer.valueOf(svb.A8));
-        hashSet.add(Integer.valueOf(svb.v8));
-        hashSet.add(Integer.valueOf(svb.s8));
+        hashSet.add(Integer.valueOf(nwb.I6));
+        hashSet.add(Integer.valueOf(nwb.G6));
+        hashSet.add(Integer.valueOf(nwb.z6));
+        hashSet.add(Integer.valueOf(nwb.f7));
+        hashSet.add(Integer.valueOf(nwb.U7));
+        hashSet.add(Integer.valueOf(nwb.T7));
+        hashSet.add(Integer.valueOf(nwb.S7));
+        hashSet.add(Integer.valueOf(nwb.R7));
+        hashSet.add(Integer.valueOf(nwb.Q7));
+        hashSet.add(Integer.valueOf(nwb.P7));
+        hashSet.add(Integer.valueOf(nwb.O7));
+        hashSet.add(Integer.valueOf(nwb.J7));
+        hashSet.add(Integer.valueOf(nwb.y6));
+        hashSet.add(Integer.valueOf(nwb.m6));
+        hashSet.add(Integer.valueOf(nwb.L6));
+        hashSet.add(Integer.valueOf(nwb.d7));
+        hashSet.add(Integer.valueOf(nwb.t8));
+        hashSet.add(Integer.valueOf(nwb.A8));
+        hashSet.add(Integer.valueOf(nwb.v8));
+        hashSet.add(Integer.valueOf(nwb.s8));
     }
 
     @Override
@@ -157,65 +157,65 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
         setHasOwnBackground(true);
         this.f = false;
         this.simpleActionBar.setBackButtonImage(2131231246);
-        ata ataVar = this.simpleActionBar;
+        xta xtaVar = this.simpleActionBar;
         if (this.s == -1) {
-            ataVar.setTitle(fg6.M0(2131747587, "NotificationsExceptions"));
+            xtaVar.setTitle(kh6.M0(2131747578, "NotificationsExceptions"));
         } else {
-            ataVar.setTitle(fg6.M0(2131747599, "Notifications"));
+            xtaVar.setTitle(kh6.M0(2131747590, "Notifications"));
         }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new mw5(this, (byte) 12));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new rx5(this, (byte) 12));
         ArrayList arrayList = this.x;
         if (arrayList != null && !arrayList.isEmpty()) {
-            hta a = this.simpleActionBar.D().a(0, 2131232510);
+            eua a = this.simpleActionBar.E().a(0, 2131232512);
             a.N();
-            a.E0 = new u20(this, (byte) 18);
-            a.setSearchFieldHint(fg6.M0(2131745509, "Search"));
+            a.E0 = new z20(this, (byte) 18);
+            a.setSearchFieldHint(kh6.M0(2131745500, "Search"));
         }
-        this.d = new hw7(this, context);
+        this.d = new mx7(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        j54 j54Var = new j54(context, null);
-        this.c = j54Var;
-        j54Var.setTextSize(18);
-        this.c.setText(fg6.M0(2131747890, "NoExceptions"));
+        n54 n54Var = new n54(context, null);
+        this.c = n54Var;
+        n54Var.setTextSize(18);
+        this.c.setText(kh6.M0(2131747881, "NoExceptions"));
         this.c.c();
-        ce9 ce9Var = new ce9(context, null);
-        this.a = ce9Var;
-        ce9Var.y1();
+        hf9 hf9Var = new hf9(context, null);
+        this.a = hf9Var;
+        hf9Var.y1();
         this.a.setEmptyView(this.c);
         this.a.setSectionsDrawBackground(true);
-        this.a.setLayoutManager(new l96(1, false));
+        this.a.setLayoutManager(new ra6(1, false));
         this.a.setVerticalScrollBarEnabled(false);
-        frameLayout.addView(this.a, n0f.c(-1.0f, -1));
-        frameLayout.addView(this.c, n0f.c(-1.0f, -1));
-        ce9 ce9Var2 = this.a;
-        b81 b81Var = new b81(this, context, (byte) 1);
-        this.b = b81Var;
-        ce9Var2.setAdapter(b81Var);
-        this.a.setOnItemClickListener(new ir6(this, context));
-        dw7 dw7Var = new dw7(this);
-        dw7Var.c = (short) 150;
-        dw7Var.e = (short) 350;
-        dw7Var.f = (short) 0;
-        dw7Var.g = (short) 0;
-        dw7Var.d = (short) 0;
-        dw7Var.C = false;
-        dw7Var.i = new OvershootInterpolator(1.1f);
-        dw7Var.o = n63.h;
-        dw7Var.m = false;
-        this.a.setItemAnimator(dw7Var);
-        this.a.setOnScrollListener(new wr7(this, (byte) 1));
+        frameLayout.addView(this.a, k1f.c(-1.0f, -1));
+        frameLayout.addView(this.c, k1f.c(-1.0f, -1));
+        hf9 hf9Var2 = this.a;
+        g81 g81Var = new g81(this, context, (byte) 1);
+        this.b = g81Var;
+        hf9Var2.setAdapter(g81Var);
+        this.a.setOnItemClickListener(new ns6(this, context));
+        ix7 ix7Var = new ix7(this);
+        ix7Var.c = (short) 150;
+        ix7Var.e = (short) 350;
+        ix7Var.f = (short) 0;
+        ix7Var.g = (short) 0;
+        ix7Var.d = (short) 0;
+        ix7Var.C = false;
+        ix7Var.i = new OvershootInterpolator(1.1f);
+        ix7Var.o = t63.h;
+        ix7Var.m = false;
+        this.a.setItemAnimator(ix7Var);
+        this.a.setOnScrollListener(new no7(this, (byte) 2));
         return this.fragmentView;
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yt7.h0) {
-            b81 b81Var = this.b;
-            if (b81Var != null) {
-                b81Var.f();
+        if (i == dv7.h0) {
+            g81 g81Var = this.b;
+            if (g81Var != null) {
+                g81Var.f();
             }
-        } else if (i == yt7.U0) {
+        } else if (i == dv7.U0) {
             o0();
         }
     }
@@ -224,28 +224,28 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.NotificationsCustomSettingsActivity.e0():void");
     }
 
-    public final void f0(kw7 kw7Var, View view) {
-        String p = xv7.p(kw7Var.d, 0L, false);
+    public final void f0(px7 px7Var, View view) {
+        String p = cx7.p(px7Var.d, 0L, false);
         SharedPreferences.Editor edit = getNotificationsSettings().edit();
         edit.remove("stories_" + p).commit();
         ArrayList arrayList = this.w;
         if (arrayList != null) {
-            arrayList.remove(kw7Var);
+            arrayList.remove(px7Var);
         }
         ArrayList arrayList2 = this.x;
         if (arrayList2 != null) {
-            arrayList2.remove(kw7Var);
+            arrayList2.remove(px7Var);
         }
-        if (j0(this.currentAccount, kw7Var.d)) {
-            kw7Var.f = true;
-            kw7Var.c = 0;
-            this.w.add(kw7Var);
+        if (j0(this.currentAccount, px7Var.d)) {
+            px7Var.f = true;
+            px7Var.c = 0;
+            this.w.add(px7Var);
         }
-        if (view instanceof ric) {
-            ric ricVar = (ric) view;
-            ricVar.f(kw7Var, null, ricVar.T);
+        if (view instanceof kjc) {
+            kjc kjcVar = (kjc) view;
+            kjcVar.f(px7Var, null, kjcVar.T);
         }
-        getNotificationsController().c0(kw7Var.d, 0L, false);
+        getNotificationsController().c0(px7Var.d, 0L, false);
         q0(true);
     }
 
@@ -272,33 +272,33 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
             i = getNotificationsSettings().getInt("GroupLed", -16776961);
         }
         for (int i3 = 0; i3 < 9; i3++) {
-            if (qsb.f[i3] == i) {
-                return qsb.e[i3];
+            if (mtb.f[i3] == i) {
+                return mtb.e[i3];
             }
         }
         return i;
     }
 
     @Override
-    public final ce9 getListViewForSimpleGlass() {
+    public final hf9 getListViewForSimpleGlass() {
         return this.a;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        xb2 xb2Var = new xb2(this, (byte) 5);
-        arrayList.add(new swb(this.a, 16, new Class[]{vj5.class, osb.class, qsb.class, iub.class, ric.class, jv7.class}, (Paint) null, (Drawable[]) null, (rwb) null, svb.d6));
-        int i = svb.M6;
-        arrayList.add(new swb(this.a, 0, new Class[]{osb.class}, new String[]{"checkBox"}, (Drawable[]) null, (rwb) null, i));
-        int i2 = svb.N6;
-        arrayList.add(new swb(this.a, 0, new Class[]{osb.class}, new String[]{"checkBox"}, (Drawable[]) null, (rwb) null, i2));
-        arrayList.add(new swb(this.a, 0, new Class[]{ric.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, xb2Var, svb.n6));
-        arrayList.add(new swb(this.a, 0, new Class[]{jv7.class}, new String[]{"checkBox"}, (Drawable[]) null, (rwb) null, i));
-        arrayList.add(new swb(this.a, 0, new Class[]{jv7.class}, new String[]{"checkBox"}, (Drawable[]) null, (rwb) null, i2));
-        arrayList.add(new swb(this.a, 262144, new Class[]{ksb.class}, new String[]{"textView"}, (Drawable[]) null, (rwb) null, svb.u6));
-        arrayList.add(new swb(this.a, 262144, new Class[]{ksb.class}, new String[]{"textView"}, (Drawable[]) null, (rwb) null, svb.p7));
-        arrayList.add(new swb(this.a, 262144, new Class[]{ksb.class}, new String[]{"imageView"}, (Drawable[]) null, (rwb) null, svb.v6));
+        cc2 cc2Var = new cc2(this, (byte) 5);
+        arrayList.add(new nxb(this.a, 16, new Class[]{zk5.class, ktb.class, mtb.class, evb.class, kjc.class, ow7.class}, (Paint) null, (Drawable[]) null, (mxb) null, nwb.d6));
+        int i = nwb.M6;
+        arrayList.add(new nxb(this.a, 0, new Class[]{ktb.class}, new String[]{"checkBox"}, (Drawable[]) null, (mxb) null, i));
+        int i2 = nwb.N6;
+        arrayList.add(new nxb(this.a, 0, new Class[]{ktb.class}, new String[]{"checkBox"}, (Drawable[]) null, (mxb) null, i2));
+        arrayList.add(new nxb(this.a, 0, new Class[]{kjc.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, cc2Var, nwb.n6));
+        arrayList.add(new nxb(this.a, 0, new Class[]{ow7.class}, new String[]{"checkBox"}, (Drawable[]) null, (mxb) null, i));
+        arrayList.add(new nxb(this.a, 0, new Class[]{ow7.class}, new String[]{"checkBox"}, (Drawable[]) null, (mxb) null, i2));
+        arrayList.add(new nxb(this.a, 262144, new Class[]{gtb.class}, new String[]{"textView"}, (Drawable[]) null, (mxb) null, nwb.u6));
+        arrayList.add(new nxb(this.a, 262144, new Class[]{gtb.class}, new String[]{"textView"}, (Drawable[]) null, (mxb) null, nwb.p7));
+        arrayList.add(new nxb(this.a, 262144, new Class[]{gtb.class}, new String[]{"imageView"}, (Drawable[]) null, (mxb) null, nwb.v6));
         return arrayList;
     }
 
@@ -319,7 +319,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
             i = getNotificationsSettings().getInt("popupGroup", 0);
         }
         int[] iArr = this.F;
-        return fg6.M0(iArr[Utilities.j(i, iArr.length - 1, 0)], null);
+        return kh6.M0(iArr[Utilities.j(i, iArr.length - 1, 0)], null);
     }
 
     public final String i0() {
@@ -347,7 +347,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
             i = getNotificationsSettings().getInt("priority_group", 1);
         }
         int[] iArr = this.G;
-        return fg6.M0(iArr[Utilities.j(i, iArr.length - 1, 0)], null);
+        return kh6.M0(iArr[Utilities.j(i, iArr.length - 1, 0)], null);
     }
 
     @Override
@@ -359,14 +359,14 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.NotificationsCustomSettingsActivity.k0(android.content.Context, android.view.View, int, float, float):void");
     }
 
-    public final void l0(kw7 kw7Var, View view) {
+    public final void l0(px7 px7Var, View view) {
         this.simpleActionBar.x(true);
-        p0(kw7Var, view, true);
+        p0(px7Var, view, true);
     }
 
-    public final void m0(kw7 kw7Var, View view) {
+    public final void m0(px7 px7Var, View view) {
         this.simpleActionBar.x(true);
-        p0(kw7Var, view, false);
+        p0(px7Var, view, false);
     }
 
     public final void n0(java.util.ArrayList r29) {
@@ -376,12 +376,12 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
     public final void o0() {
         ArrayList arrayList;
         if (this.s == 3) {
-            yw6.d0(this.currentAccount).P0(true);
-            arrayList = new ArrayList(yw6.d0(this.currentAccount).j1);
+            dy6.d0(this.currentAccount).P0(true);
+            arrayList = new ArrayList(dy6.d0(this.currentAccount).j1);
         } else {
             arrayList = null;
         }
-        getMessagesStorage().a.b(new sj7(this, arrayList, (byte) 23));
+        getMessagesStorage().a.b(new sk7(this, arrayList, (byte) 26));
     }
 
     @Override
@@ -392,7 +392,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
             Uri uri = (Uri) intent.getParcelableExtra("android.intent.extra.ringtone.PICKED_URI");
             if (uri != null && (ringtone = RingtoneManager.getRingtone(getParentActivity(), uri)) != null) {
                 if (uri.equals(Settings.System.DEFAULT_NOTIFICATION_URI)) {
-                    str = fg6.M0(2131744953, "SoundDefault");
+                    str = kh6.M0(2131744944, "SoundDefault");
                 } else {
                     str = ringtone.getTitle(getParentActivity());
                 }
@@ -438,7 +438,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
             getNotificationsController().g(i3);
             edit.commit();
             getNotificationsController().b0(i3);
-            ef9 L = this.a.L(i);
+            ig9 L = this.a.L(i);
             if (L != null) {
                 this.b.t(L, i);
             }
@@ -471,19 +471,19 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
     @Override
     public final void onPause() {
         super.onPause();
-        getNotificationCenter().n(this, yt7.h0);
-        getNotificationCenter().n(this, yt7.U0);
+        getNotificationCenter().n(this, dv7.h0);
+        getNotificationCenter().n(this, dv7.U0);
     }
 
     @Override
     public final void onResume() {
         super.onResume();
-        b81 b81Var = this.b;
-        if (b81Var != null) {
-            b81Var.f();
+        g81 g81Var = this.b;
+        if (g81Var != null) {
+            g81Var.f();
         }
-        getNotificationCenter().b(this, yt7.h0);
-        getNotificationCenter().b(this, yt7.U0);
+        getNotificationCenter().b(this, dv7.h0);
+        getNotificationCenter().b(this, dv7.U0);
     }
 
     @Override
@@ -492,49 +492,49 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
             super.onThemeColorsChanged();
             r0();
         } catch (Exception e) {
-            if4.g(e, true);
+            mf4.g(e, true);
         }
     }
 
-    public final void p0(kw7 kw7Var, View view, boolean z) {
+    public final void p0(px7 px7Var, View view, boolean z) {
         int i;
-        String p = xv7.p(kw7Var.d, 0L, false);
+        String p = cx7.p(px7Var.d, 0L, false);
         SharedPreferences.Editor edit = getNotificationsSettings().edit();
-        boolean j0 = j0(this.currentAccount, kw7Var.d);
+        boolean j0 = j0(this.currentAccount, px7Var.d);
         if (z) {
             i = Integer.MAX_VALUE;
         } else {
             i = 0;
         }
-        kw7Var.c = i;
-        if (kw7Var.f) {
-            kw7Var.f = false;
-            edit.putBoolean(f10.i("stories_", p), !z).commit();
+        px7Var.c = i;
+        if (px7Var.f) {
+            px7Var.f = false;
+            edit.putBoolean(k10.i("stories_", p), !z).commit();
             ArrayList arrayList = this.w;
             if (arrayList != null) {
-                arrayList.remove(kw7Var);
+                arrayList.remove(px7Var);
             }
             ArrayList arrayList2 = this.x;
             if (arrayList2 == null) {
                 arrayList2 = new ArrayList();
                 this.x = arrayList2;
             }
-            arrayList2.add(0, kw7Var);
+            arrayList2.add(0, px7Var);
         } else if (j0) {
-            edit.putBoolean(f10.i("stories_", p), !z).commit();
+            edit.putBoolean(k10.i("stories_", p), !z).commit();
         } else {
             Boolean bool = this.n;
             if (!z ? !(bool == null || !bool.booleanValue()) : !(bool != null && bool.booleanValue())) {
-                f0(kw7Var, view);
+                f0(px7Var, view);
                 return;
             }
-            edit.putBoolean(f10.i("stories_", p), !z).commit();
+            edit.putBoolean(k10.i("stories_", p), !z).commit();
         }
-        if (view instanceof ric) {
-            ric ricVar = (ric) view;
-            ricVar.f(kw7Var, null, ricVar.T);
+        if (view instanceof kjc) {
+            kjc kjcVar = (kjc) view;
+            kjcVar.f(px7Var, null, kjcVar.T);
         }
-        getNotificationsController().c0(kw7Var.d, 0L, false);
+        getNotificationsController().c0(px7Var.d, 0L, false);
         q0(true);
     }
 
@@ -572,82 +572,82 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
         SharedPreferences notificationsSettings = getNotificationsSettings();
         int i5 = this.s;
         if (i5 != -1) {
-            String M0 = fg6.M0(2131747519, null);
-            ?? maVar = new ma(0, true);
-            maVar.e = M0;
-            arrayList4.add(maVar);
+            String M0 = kh6.M0(2131747510, null);
+            ?? naVar = new na(0, true);
+            naVar.e = M0;
+            arrayList4.add(naVar);
             if (i5 == 3) {
                 this.newRow = arrayList4.size();
-                arrayList4.add(fw7.b(101, fg6.M0(2131747514, null), notificationsSettings.getBoolean("EnableAllStories", false)));
+                arrayList4.add(kx7.b(101, kh6.M0(2131747505, null), notificationsSettings.getBoolean("EnableAllStories", false)));
                 if (!notificationsSettings.getBoolean("EnableAllStories", false)) {
                     this.importantRow = arrayList4.size();
-                    String M02 = fg6.M0(2131747516, null);
+                    String M02 = kh6.M0(2131747507, null);
                     if (this.r && ((bool = this.n) == null || !bool.booleanValue())) {
                         z3 = true;
                     } else {
                         z3 = false;
                     }
-                    arrayList4.add(fw7.b(102, M02, z3));
+                    arrayList4.add(kx7.b(102, M02, z3));
                 }
-                arrayList4.add(fw7.d(-1, fg6.M0(2131744317, null)));
+                arrayList4.add(kx7.d(-1, kh6.M0(2131744308, null)));
             } else if (i5 != 4 && i5 != 5) {
                 if (i5 == 1) {
-                    i3 = 2131747513;
+                    i3 = 2131747504;
                 } else if (i5 == 0) {
-                    i3 = 2131747517;
+                    i3 = 2131747508;
                 } else {
-                    i3 = 2131747518;
+                    i3 = 2131747509;
                 }
                 this.showRow = arrayList4.size();
-                arrayList4.add(fw7.b(100, fg6.M0(i3, null), getNotificationsController().v(i5)));
-                arrayList4.add(fw7.d(-1, null));
+                arrayList4.add(kx7.b(100, kh6.M0(i3, null), getNotificationsController().v(i5)));
+                arrayList4.add(kx7.d(-1, null));
             } else {
                 this.messagesRow = arrayList4.size();
-                String M03 = fg6.M0(2131747515, null);
+                String M03 = kh6.M0(2131747506, null);
                 if (!notificationsSettings.getBoolean("EnableReactionsMessages", true)) {
-                    i = 2131747521;
+                    i = 2131747512;
                 } else if (notificationsSettings.getBoolean("EnableReactionsMessagesContacts", false)) {
-                    i = 2131747523;
+                    i = 2131747514;
                 } else {
-                    i = 2131747522;
+                    i = 2131747513;
                 }
-                String M04 = fg6.M0(i, null);
+                String M04 = kh6.M0(i, null);
                 boolean z4 = notificationsSettings.getBoolean("EnableReactionsMessages", true);
-                ?? maVar2 = new ma(6, true);
-                maVar2.c = 103;
-                maVar2.d = 2131232224;
-                maVar2.e = M03;
-                maVar2.f = M04;
-                maVar2.i = z4;
-                arrayList4.add(maVar2);
+                ?? naVar2 = new na(6, true);
+                naVar2.c = 103;
+                naVar2.d = 2131232226;
+                naVar2.e = M03;
+                naVar2.f = M04;
+                naVar2.i = z4;
+                arrayList4.add(naVar2);
                 this.storiesRow = arrayList4.size();
-                String M05 = fg6.M0(2131747512, null);
+                String M05 = kh6.M0(2131747503, null);
                 if (!notificationsSettings.getBoolean("EnableReactionsStories", true)) {
-                    i2 = 2131747521;
+                    i2 = 2131747512;
                 } else if (notificationsSettings.getBoolean("EnableReactionsStoriesContacts", false)) {
-                    i2 = 2131747523;
+                    i2 = 2131747514;
                 } else {
-                    i2 = 2131747522;
+                    i2 = 2131747513;
                 }
-                String M06 = fg6.M0(i2, null);
+                String M06 = kh6.M0(i2, null);
                 boolean z5 = notificationsSettings.getBoolean("EnableReactionsStories", true);
-                ?? maVar3 = new ma(6, true);
-                maVar3.c = 104;
-                maVar3.d = 2131232399;
-                maVar3.e = M05;
-                maVar3.f = M06;
-                maVar3.i = z5;
-                arrayList4.add(maVar3);
-                arrayList4.add(fw7.d(-1, null));
+                ?? naVar3 = new na(6, true);
+                naVar3.c = 104;
+                naVar3.d = 2131232401;
+                naVar3.e = M05;
+                naVar3.f = M06;
+                naVar3.i = z5;
+                arrayList4.add(naVar3);
+                arrayList4.add(kx7.d(-1, null));
             }
-            String M07 = fg6.M0(2131745656, null);
-            ?? maVar4 = new ma(0, true);
-            maVar4.e = M07;
-            arrayList4.add(maVar4);
+            String M07 = kh6.M0(2131745647, null);
+            ?? naVar4 = new na(0, true);
+            naVar4.e = M07;
+            arrayList4.add(naVar4);
             arrayList4.size();
             if (i5 == 3) {
                 this.showSenderRow = arrayList4.size();
-                arrayList4.add(fw7.b(0, fg6.M0(2131747608, null), !notificationsSettings.getBoolean("EnableHideStoriesSenders", false)));
+                arrayList4.add(kx7.b(0, kh6.M0(2131747599, null), !notificationsSettings.getBoolean("EnableHideStoriesSenders", false)));
             } else if (i5 != 4 && i5 != 5) {
                 if (i5 != 0) {
                     if (i5 != 1) {
@@ -663,15 +663,15 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
                     z2 = notificationsSettings.getBoolean("EnablePreviewGroup", true);
                 }
                 this.previewRow = arrayList4.size();
-                arrayList4.add(fw7.b(0, fg6.M0(2131748281, null), z2));
+                arrayList4.add(kx7.b(0, kh6.M0(2131748272, null), z2));
             } else {
                 this.showSenderRow = arrayList4.size();
-                arrayList4.add(fw7.b(0, fg6.M0(2131747608, null), notificationsSettings.getBoolean("EnableReactionsPreview", true)));
+                arrayList4.add(kx7.b(0, kh6.M0(2131747599, null), notificationsSettings.getBoolean("EnableReactionsPreview", true)));
             }
             this.soundRow = arrayList4.size();
-            String M08 = fg6.M0(2131744956, "Sound");
+            String M08 = kh6.M0(2131744947, "Sound");
             SharedPreferences notificationsSettings2 = getNotificationsSettings();
-            String M09 = fg6.M0(2131744953, "SoundDefault");
+            String M09 = kh6.M0(2131744944, "SoundDefault");
             arrayList = arrayList3;
             if (i5 != 0) {
                 if (i5 != 1) {
@@ -699,24 +699,24 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
             if (j2 != 0) {
                 TLRPC.Document c = getMediaDataController().A0.c(j2);
                 if (c == null) {
-                    string = fg6.M0(2131751637, "CustomSound");
+                    string = kh6.M0(2131751637, "CustomSound");
                 } else {
-                    string = pw7.g0(c, df4.C(c));
+                    string = ux7.g0(c, hf4.C(c));
                 }
             } else if (string.equals("NoSound")) {
-                string = fg6.M0(2131747830, "NoSound");
+                string = kh6.M0(2131747821, "NoSound");
             } else if (string.equals("Default")) {
-                string = fg6.M0(2131744953, "SoundDefault");
+                string = kh6.M0(2131744944, "SoundDefault");
             }
-            arrayList4.add(fw7.c(3, M08, string));
+            arrayList4.add(kx7.c(3, M08, string));
             if (this.H) {
                 this.lightColorRow = arrayList4.size();
-                String M010 = fg6.M0(2131748733, "LedColor");
+                String M010 = kh6.M0(2131748724, "LedColor");
                 int g0 = g0();
-                ?? maVar5 = new ma(3, true);
-                maVar5.e = M010;
-                maVar5.h = g0;
-                arrayList4.add(maVar5);
+                ?? naVar5 = new na(3, true);
+                naVar5.e = M010;
+                naVar5.h = g0;
+                arrayList4.add(naVar5);
                 if (i5 != 0) {
                     if (i5 != 1) {
                         if (i5 != 2) {
@@ -739,78 +739,78 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
                     i4 = notificationsSettings.getInt("vibrate_group", 0);
                 }
                 this.vibrateRow = arrayList4.size();
-                String M011 = fg6.M0(2131743211, "Vibrate");
+                String M011 = kh6.M0(2131743202, "Vibrate");
                 int[] iArr = this.E;
-                arrayList4.add(fw7.c(1, M011, fg6.M0(iArr[Utilities.j(i4, iArr.length - 1, 0)], null)));
+                arrayList4.add(kx7.c(1, M011, kh6.M0(iArr[Utilities.j(i4, iArr.length - 1, 0)], null)));
                 if (i5 == 1 || i5 == 0) {
                     this.popupRow = arrayList4.size();
-                    arrayList4.add(fw7.c(2, fg6.M0(2131746773, "PopupNotification"), h0()));
+                    arrayList4.add(kx7.c(2, kh6.M0(2131746764, "PopupNotification"), h0()));
                 }
                 this.priorityRow = arrayList4.size();
-                arrayList4.add(fw7.c(4, fg6.M0(2131747581, "NotificationsImportance"), i0()));
-                String M012 = fg6.M0(2131747520, null);
-                ?? maVar6 = new ma(8, true);
-                maVar6.e = M012;
-                maVar6.d = 0;
-                arrayList4.add(maVar6);
+                arrayList4.add(kx7.c(4, kh6.M0(2131747572, "NotificationsImportance"), i0()));
+                String M012 = kh6.M0(2131747511, null);
+                ?? naVar6 = new na(8, true);
+                naVar6.e = M012;
+                naVar6.d = 0;
+                arrayList4.add(naVar6);
             } else {
-                String M013 = fg6.M0(2131747511, null);
-                ?? maVar7 = new ma(8, true);
-                maVar7.e = M013;
-                maVar7.d = 1;
-                arrayList4.add(maVar7);
+                String M013 = kh6.M0(2131747502, null);
+                ?? naVar7 = new na(8, true);
+                naVar7.e = M013;
+                naVar7.d = 1;
+                arrayList4.add(naVar7);
             }
             arrayList4.size();
-            arrayList4.add(fw7.d(-2, null));
+            arrayList4.add(kx7.d(-2, null));
         } else {
             arrayList = arrayList3;
         }
         if (i5 != 4 && i5 != 5) {
             if (i5 != -1) {
                 this.addExceptionRow = arrayList4.size();
-                String M014 = fg6.M0(2131747598, "NotificationsAddAnException");
-                ?? maVar8 = new ma(7, true);
-                maVar8.c = 6;
-                maVar8.d = 2131232107;
-                maVar8.e = M014;
-                arrayList4.add(maVar8);
+                String M014 = kh6.M0(2131747589, "NotificationsAddAnException");
+                ?? naVar8 = new na(7, true);
+                naVar8.c = 6;
+                naVar8.d = 2131232109;
+                naVar8.e = M014;
+                arrayList4.add(naVar8);
             }
             arrayList4.size();
             if (this.w != null && this.h) {
                 for (int i6 = 0; i6 < this.w.size(); i6++) {
-                    ?? maVar9 = new ma(2, true);
-                    maVar9.g = (kw7) this.w.get(i6);
-                    arrayList4.add(maVar9);
+                    ?? naVar9 = new na(2, true);
+                    naVar9.g = (px7) this.w.get(i6);
+                    arrayList4.add(naVar9);
                 }
             }
             if (this.x != null) {
                 for (int i7 = 0; i7 < this.x.size(); i7++) {
-                    ?? maVar10 = new ma(2, true);
-                    maVar10.g = (kw7) this.x.get(i7);
-                    arrayList4.add(maVar10);
+                    ?? naVar10 = new na(2, true);
+                    naVar10.g = (px7) this.x.get(i7);
+                    arrayList4.add(naVar10);
                 }
             }
             arrayList4.size();
             if (i5 != -1 || ((arrayList2 = this.x) != null && !arrayList2.isEmpty())) {
-                arrayList4.add(fw7.d(-3, null));
+                arrayList4.add(kx7.d(-3, null));
             }
             ArrayList arrayList5 = this.x;
             if (arrayList5 != null && !arrayList5.isEmpty()) {
                 this.deleteExceptionsRow = arrayList4.size();
-                String M015 = fg6.M0(2131747590, "NotificationsDeleteAllException");
-                ?? maVar11 = new ma(7, true);
-                maVar11.c = 7;
-                maVar11.d = 0;
-                maVar11.e = M015;
-                arrayList4.add(maVar11);
+                String M015 = kh6.M0(2131747581, "NotificationsDeleteAllException");
+                ?? naVar11 = new na(7, true);
+                naVar11.c = 7;
+                naVar11.d = 0;
+                naVar11.e = M015;
+                arrayList4.add(naVar11);
             }
         }
-        b81 b81Var = this.b;
-        if (b81Var != null) {
+        g81 g81Var = this.b;
+        if (g81Var != null) {
             if (z) {
-                b81Var.E(arrayList, arrayList4);
+                g81Var.E(arrayList, arrayList4);
             } else {
-                b81Var.f();
+                g81Var.f();
             }
         }
     }
@@ -820,48 +820,48 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
         View P;
         try {
             if (this.a != null) {
-                int x0 = svb.x0(null, svb.y6, false);
-                int x02 = svb.x0(null, svb.Xl, false);
+                int x0 = nwb.x0(null, nwb.y6, false);
+                int x02 = nwb.x0(null, nwb.Xl, false);
                 for (int i = 0; i < 4; i++) {
                     if (i == 0) {
                         attachedScrapChildCount = this.a.getChildCount();
                     } else {
-                        ce9 ce9Var = this.a;
+                        hf9 hf9Var = this.a;
                         if (i == 1) {
-                            attachedScrapChildCount = ce9Var.getHiddenChildCount();
+                            attachedScrapChildCount = hf9Var.getHiddenChildCount();
                         } else if (i == 2) {
-                            attachedScrapChildCount = ce9Var.getCachedChildCount();
+                            attachedScrapChildCount = hf9Var.getCachedChildCount();
                         } else {
-                            attachedScrapChildCount = ce9Var.getAttachedScrapChildCount();
+                            attachedScrapChildCount = hf9Var.getAttachedScrapChildCount();
                         }
                     }
                     for (int i2 = 0; i2 < attachedScrapChildCount; i2++) {
                         if (i == 0) {
                             P = this.a.getChildAt(i2);
                         } else {
-                            ce9 ce9Var2 = this.a;
+                            hf9 hf9Var2 = this.a;
                             if (i == 1) {
-                                P = ce9Var2.X(i2);
+                                P = hf9Var2.X(i2);
                             } else if (i == 2) {
-                                P = ce9Var2.Q(i2);
+                                P = hf9Var2.Q(i2);
                             } else {
-                                P = ce9Var2.P(i2);
+                                P = hf9Var2.P(i2);
                             }
                         }
-                        if (P instanceof ric) {
-                            ric ricVar = (ric) P;
-                            ricVar.b0 = true;
-                            ricVar.R = x0;
-                            ricVar.S = x02;
+                        if (P instanceof kjc) {
+                            kjc kjcVar = (kjc) P;
+                            kjcVar.b0 = true;
+                            kjcVar.R = x0;
+                            kjcVar.S = x02;
                             if (i != 0) {
-                                ((ric) P).i(0);
+                                ((kjc) P).i(0);
                             }
                         }
                     }
                 }
             }
         } catch (Exception e) {
-            if4.g(e, true);
+            mf4.g(e, true);
         }
     }
 

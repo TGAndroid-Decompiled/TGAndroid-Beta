@@ -1,32 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class g42 implements m42 {
-    public final byte a;
-    public final kx2 b;
+import android.content.Context;
+import android.view.View;
+public final class g42 extends sa6 {
+    public final h42 r;
 
-    public g42(kx2 kx2Var, byte b) {
-        this.a = b;
-        this.b = kx2Var;
+    public g42(h42 h42Var, Context context) {
+        super(context);
+        this.r = h42Var;
     }
 
     @Override
-    public final String run() {
-        byte b = this.a;
-        kx2 kx2Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = kx2Var.e;
-                if (arrayList.isEmpty()) {
-                    return "";
-                }
-                return ud8.g().f((String) arrayList.get(0));
-            default:
-                ArrayList arrayList2 = kx2Var.e;
-                if (arrayList2.isEmpty()) {
-                    return "";
-                }
-                return ud8.g().f((String) arrayList2.get(0));
-        }
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        s42 s42Var = (s42) this.r.V;
+        return op9.f(8.0f, s42Var.L.getPaddingTop() - s42Var.d.T.c, k);
+    }
+
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

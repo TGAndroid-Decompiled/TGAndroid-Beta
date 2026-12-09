@@ -1,89 +1,178 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class nx5 extends sjc {
-    public float f;
-    public float h;
-    public final Paint n;
-    public float r;
-    public ou9 s;
-    public final vx5 w;
+import java.io.Serializable;
+import java.util.AbstractList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
+public final class nx5 extends AbstractList implements RandomAccess, Serializable {
+    public final int[] a;
+    public final int b;
+    public final int c;
 
-    public nx5(vx5 vx5Var, Context context) {
-        super(vx5Var, context);
-        this.w = vx5Var;
-        this.n = new Paint();
+    public nx5(int i, int i2, int[] iArr) {
+        this.a = iArr;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        vx5 vx5Var = this.w;
-        vx5Var.L1.setTranslationY(ul.M(64.0f) + ul.M(6.0f) + (vx5Var.t1 - vx5Var.r0));
-        float f = vx5Var.e2 + vx5Var.k2;
-        pab pabVar = vx5Var.p1;
-        if (pabVar.getVisibility() != 0) {
-            this.f = f;
-            this.h = f;
-        } else {
-            float f2 = this.h;
-            if (f2 != f) {
-                this.h = f;
-                this.r = (f - this.f) * 0.10666667f;
-            } else {
-                f = f2;
+    public final boolean contains(Object obj) {
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            int i = this.b;
+            while (true) {
+                if (i < this.c) {
+                    if (this.a[i] == intValue) {
+                        break;
+                    }
+                    i++;
+                } else {
+                    i = -1;
+                    break;
+                }
+            }
+            if (i != -1) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof nx5) {
+            nx5 nx5Var = (nx5) obj;
+            int size = size();
+            if (nx5Var.size() != size) {
+                return false;
+            }
+            for (int i = 0; i < size; i++) {
+                if (this.a[this.b + i] != nx5Var.a[nx5Var.b + i]) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        return super.equals(obj);
+    }
+
+    @Override
+    public final Object get(int i) {
+        p5f.j(i, size());
+        return Integer.valueOf(this.a[this.b + i]);
+    }
+
+    @Override
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = this.b; i2 < this.c; i2++) {
+            i = (i * 31) + this.a[i2];
+        }
+        return i;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            int i = this.b;
+            int i2 = i;
+            while (true) {
+                if (i2 < this.c) {
+                    if (this.a[i2] == intValue) {
+                        break;
+                    }
+                    i2++;
+                } else {
+                    i2 = -1;
+                    break;
+                }
+            }
+            if (i2 >= 0) {
+                return i2 - i;
             }
         }
-        float f3 = this.f;
-        if (f3 != f) {
-            float f4 = this.r;
-            float f5 = f3 + f4;
-            this.f = f5;
-            if (f4 > 0.0f && f5 > f) {
-                this.f = f;
-            } else if (f4 < 0.0f && f5 < f) {
-                this.f = f;
-            } else {
-                invalidate();
+        return -1;
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return false;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        int i;
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            int i2 = this.c;
+            while (true) {
+                i2--;
+                i = this.b;
+                if (i2 >= i) {
+                    if (this.a[i2] == intValue) {
+                        break;
+                    }
+                } else {
+                    i2 = -1;
+                    break;
+                }
+            }
+            if (i2 >= 0) {
+                return i2 - i;
             }
         }
-        pabVar.setTranslationY(vx5Var.t1 + this.f);
-        super.dispatchDraw(canvas);
+        return -1;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        vx5 vx5Var = this.w;
-        if (view == vx5Var.L1) {
-            canvas.save();
-            canvas.clipRect(0.0f, view.getY() - ul.M(4.0f), getMeasuredWidth(), view.getY() + vx5Var.a2 + 1.0f);
-            canvas.drawColor(qo2.o(svb.x0(null, svb.d6, false), (int) (vx5Var.X1 * 255.0f)));
-            int o = qo2.o(svb.x0(null, svb.d7, false), (int) (vx5Var.X1 * 255.0f));
-            Paint paint = this.n;
-            paint.setColor(o);
-            canvas.drawRect(0.0f, view.getY() + vx5Var.a2, getMeasuredWidth(), view.getY() + vx5Var.a2 + 1.0f, paint);
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
+    public final Object set(int i, Object obj) {
+        Integer num = (Integer) obj;
+        p5f.j(i, size());
+        int i2 = this.b + i;
+        int[] iArr = this.a;
+        int i3 = iArr[i2];
+        num.getClass();
+        iArr[i2] = num.intValue();
+        return Integer.valueOf(i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.c - this.b;
+    }
+
+    @Override
+    public final List subList(int i, int i2) {
+        p5f.n(i, i2, size());
+        if (i == i2) {
+            return Collections.EMPTY_LIST;
         }
-        return super.drawChild(canvas, view, j);
+        int i3 = this.b;
+        return new nx5(i + i3, i3 + i2, this.a);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ou9 ou9Var = this.s;
-        if (ou9Var != null) {
-            ((ylc) ou9Var.b).b = true;
-        }
-    }
-
-    @Override
-    public final void onViewAdded(View view) {
-        if (view == this.w.j2 && this.s == null) {
-            this.s = new ou9(view);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(size() * 5);
+        sb.append('[');
+        int[] iArr = this.a;
+        int i = this.b;
+        sb.append(iArr[i]);
+        while (true) {
+            i++;
+            if (i < this.c) {
+                sb.append(", ");
+                sb.append(iArr[i]);
+            } else {
+                sb.append(']');
+                return sb.toString();
+            }
         }
     }
 }

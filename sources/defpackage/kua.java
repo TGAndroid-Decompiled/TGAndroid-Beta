@@ -1,400 +1,331 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-public class kua extends FrameLayout implements kvb {
-    public float E;
-    public int F;
-    public boolean G;
-    public final fp5 H;
-    public jb I;
-    public int J;
-    public boolean K;
-    public kva L;
-    public hua M;
-    public iua N;
-    public hua O;
-    public boolean P;
-    public float Q;
-    public final dm7 R;
-    public final kna S;
-    public final Rect a;
-    public Drawable b;
-    public boolean c;
-    public Drawable d;
-    public boolean e;
-    public int f;
+import androidx.media3.decoder.SimpleDecoderOutputBuffer;
+import java.util.ArrayDeque;
+import java.util.concurrent.Executor;
+public abstract class kua implements wb3 {
+    public final ch4 a;
+    public final bc3[] e;
+    public final dc3[] f;
+    public int g;
     public int h;
-    public jua n;
-    public final ArrayList r;
-    public boolean s;
-    public b4d w;
-    public float x;
-    public float y;
+    public bc3 i;
+    public zb3 j;
+    public boolean k;
+    public boolean l;
+    public int m;
+    public Executor o;
+    public jua p;
+    public jua q;
+    public final Object b = new Object();
+    public long n = -9223372036854775807L;
+    public final ArrayDeque c = new ArrayDeque();
+    public final ArrayDeque d = new ArrayDeque();
 
-    public kua(Context context, fp5 fp5Var) {
-        super(context);
-        this.a = new Rect();
-        this.r = new ArrayList();
-        this.s = true;
-        this.E = 1.0f;
-        this.G = true;
-        this.Q = 1.0f;
-        this.R = new Object();
-        this.S = new kna(this, (byte) 9);
-        setWillNotDraw(false);
-        this.H = fp5Var;
-        this.I = null;
-    }
-
-    public static void O(View view, int i, int i2) {
-        ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-        if (layoutParams.width == i && layoutParams.height == i2 && view.getWidth() == i && view.getHeight() == i2) {
-            return;
+    public kua(bc3[] bc3VarArr, dc3[] dc3VarArr) {
+        this.e = bc3VarArr;
+        this.g = bc3VarArr.length;
+        for (int i = 0; i < this.g; i++) {
+            this.e[i] = f();
         }
-        layoutParams.width = i;
-        layoutParams.height = i2;
-        view.requestLayout();
-        view.measure(View.MeasureSpec.makeMeasureSpec(i, 1073741824), View.MeasureSpec.makeMeasureSpec(i2, 1073741824));
-        view.layout(view.getLeft(), view.getTop(), view.getLeft() + i, view.getTop() + i2);
+        this.f = dc3VarArr;
+        this.h = dc3VarArr.length;
+        for (int i2 = 0; i2 < this.h; i2++) {
+            this.f[i2] = g();
+        }
+        ch4 ch4Var = new ch4(this);
+        this.a = ch4Var;
+        ch4Var.start();
     }
 
-    public final void E() {
-        int i;
-        if (this.M != null) {
-            Drawable drawable = this.b;
-            if ((drawable instanceof em7) && ((em7) drawable).k() && this.w == null && this.d == null && this.L == null) {
-                i = 2;
+    @Override
+    public final void a(long j) {
+        boolean z;
+        synchronized (this.b) {
+            if (this.g != this.e.length && !this.k) {
+                z = false;
             } else {
-                i = 0;
+                z = true;
             }
-            if (this.M.getLayerType() != i) {
-                this.M.setLayerType(i, null);
+            p5f.p(z);
+            this.n = j;
+        }
+    }
+
+    @Override
+    public final Object d() {
+        boolean z;
+        bc3 bc3Var;
+        synchronized (this.b) {
+            zb3 zb3Var = this.j;
+            if (zb3Var == null) {
+                if (this.i == null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                p5f.p(z);
+                int i = this.g;
+                if (i == 0) {
+                    bc3Var = null;
+                } else {
+                    bc3[] bc3VarArr = this.e;
+                    int i2 = i - 1;
+                    this.g = i2;
+                    bc3Var = bc3VarArr[i2];
+                }
+                this.i = bc3Var;
+            } else {
+                throw zb3Var;
+            }
+        }
+        return bc3Var;
+    }
+
+    public bc3 f() {
+        return new bc3(1, 0);
+    }
+
+    @Override
+    public final void flush() {
+        synchronized (this.b) {
+            this.k = true;
+            this.m = 0;
+            bc3 bc3Var = this.i;
+            if (bc3Var != null) {
+                n(bc3Var, false);
+                this.i = null;
+            }
+            while (!this.c.isEmpty()) {
+                n((bc3) this.c.removeFirst(), false);
+            }
+            while (!this.d.isEmpty()) {
+                ((dc3) this.d.removeFirst()).release();
             }
         }
     }
 
-    public final void F() {
-        if (!this.e && !this.c) {
-            b4d b4dVar = this.w;
-            if (b4dVar != null) {
-                b4dVar.b(false);
-                this.w = null;
-                this.E = 1.0f;
-                this.x = 0.0f;
-                this.y = 0.0f;
+    public dc3 g() {
+        return new SimpleDecoderOutputBuffer(new nw3(this, (byte) 18));
+    }
+
+    public zb3 h(Throwable th) {
+        return new Exception("Unexpected decode error", th);
+    }
+
+    public abstract zb3 i(bc3 bc3Var, dc3 dc3Var, boolean z);
+
+    public final boolean j() {
+        zb3 h;
+        boolean z;
+        synchronized (this.b) {
+            while (!this.l) {
+                if (!this.c.isEmpty() && this.h > 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    break;
+                }
+                this.b.wait();
             }
-        } else {
-            if (this.w == null) {
-                b4d b4dVar2 = new b4d(getContext());
-                this.w = b4dVar2;
-                b4dVar2.n = new rqa(this, (byte) 1);
-                if (getMeasuredWidth() != 0 && getMeasuredHeight() != 0) {
-                    b4d b4dVar3 = this.w;
-                    int measuredWidth = getMeasuredWidth();
-                    int measuredHeight = getMeasuredHeight();
-                    b4dVar3.getClass();
-                    this.E = b4d.a(measuredWidth, measuredHeight);
+            if (this.l) {
+                return false;
+            }
+            bc3 bc3Var = (bc3) this.c.removeFirst();
+            dc3[] dc3VarArr = this.f;
+            int i = this.h - 1;
+            this.h = i;
+            dc3 dc3Var = dc3VarArr[i];
+            boolean z2 = this.k;
+            this.k = false;
+            if (bc3Var.isEndOfStream()) {
+                dc3Var.addFlag(4);
+            } else {
+                dc3Var.timeUs = bc3Var.e;
+                if (bc3Var.isFirstSample()) {
+                    dc3Var.addFlag(134217728);
+                }
+                if (!l(bc3Var.e)) {
+                    dc3Var.shouldBeSkipped = true;
+                }
+                try {
+                    h = i(bc3Var, dc3Var, z2);
+                } catch (OutOfMemoryError e) {
+                    h = h(e);
+                } catch (RuntimeException e2) {
+                    h = h(e2);
+                }
+                if (h != null) {
+                    synchronized (this.b) {
+                        this.j = h;
+                    }
+                    return false;
                 }
             }
-            if (!this.G) {
-                this.w.b(true);
+            synchronized (this.b) {
+                if (this.k) {
+                    dc3Var.release();
+                } else {
+                    boolean z3 = dc3Var.shouldBeSkipped;
+                    int i2 = this.m;
+                    if (z3) {
+                        this.m = i2 + 1;
+                        dc3Var.release();
+                    } else {
+                        dc3Var.skippedOutputBufferCount = i2;
+                        this.m = 0;
+                        this.d.addLast(dc3Var);
+                        jua juaVar = this.p;
+                        Executor executor = this.o;
+                        if (juaVar != null && executor != null) {
+                            executor.execute(juaVar);
+                        }
+                    }
+                }
+                n(bc3Var, true);
             }
+            return true;
         }
-        ul.e3(this.S);
     }
 
-    public final void G(Canvas canvas) {
-        if (this.M != null && svb.G1 && wc6.e(32)) {
-            if (this.L == null) {
-                kva kvaVar = new kva(1);
-                this.L = kvaVar;
-                kvaVar.g = -1;
-                kvaVar.c();
+    @Override
+    public final dc3 c() {
+        synchronized (this.b) {
+            zb3 zb3Var = this.j;
+            if (zb3Var == null) {
+                if (this.d.isEmpty()) {
+                    return null;
+                }
+                return (dc3) this.d.removeFirst();
             }
-            this.L.b(canvas, this.M);
+            throw zb3Var;
         }
     }
 
-    public boolean H() {
-        return !(this instanceof tg1);
-    }
-
-    public boolean I() {
-        return !(this instanceof tg1);
-    }
-
-    public int J() {
-        int i;
-        View rootView = getRootView();
-        Rect rect = this.a;
-        getWindowVisibleDisplayFrame(rect);
-        if (rect.bottom == 0 && rect.top == 0) {
-            return 0;
-        }
-        int height = rootView.getHeight();
-        if (rect.top != 0) {
-            i = ul.m;
-        } else {
-            i = 0;
-        }
-        int max = Math.max(0, ((height - i) - ul.q1(rootView)) - (rect.bottom - rect.top));
-        this.f = max;
-        return max;
-    }
-
-    public void K() {
+    public final boolean l(long j) {
         boolean z;
-        if (this.w != null) {
-            this.E = b4d.a(getMeasuredWidth(), getMeasuredHeight());
+        synchronized (this.b) {
+            long j2 = this.n;
+            if (j2 != -9223372036854775807L && j < j2) {
+                z = false;
+            } else {
+                z = true;
+            }
         }
-        if (this.n == null && this.r.isEmpty()) {
-            return;
+        return z;
+    }
+
+    @Override
+    public final void e(bc3 bc3Var) {
+        boolean z;
+        synchronized (this.b) {
+            zb3 zb3Var = this.j;
+            if (zb3Var == null) {
+                if (bc3Var == this.i) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                p5f.f(z);
+                this.c.addLast(bc3Var);
+                if (!this.c.isEmpty() && this.h > 0) {
+                    this.b.notify();
+                }
+                this.i = null;
+            } else {
+                throw zb3Var;
+            }
         }
-        this.f = J();
-        Point point = ul.q;
-        if (point.x > point.y) {
+    }
+
+    public final void n(bc3 bc3Var, boolean z) {
+        bc3Var.clear();
+        int i = this.g;
+        this.g = i + 1;
+        this.e[i] = bc3Var;
+        jua juaVar = this.q;
+        Executor executor = this.o;
+        if (z && juaVar != null && executor != null) {
+            executor.execute(juaVar);
+        }
+    }
+
+    public final void o(dc3 dc3Var) {
+        synchronized (this.b) {
+            dc3Var.clear();
+            dc3[] dc3VarArr = this.f;
+            int i = this.h;
+            this.h = i + 1;
+            dc3VarArr[i] = dc3Var;
+            if (!this.c.isEmpty() && this.h > 0) {
+                this.b.notify();
+            }
+        }
+    }
+
+    public final void p(final vb3 vb3Var, Executor executor) {
+        synchronized (this.b) {
+            this.o = executor;
+            this.p = new Runnable() {
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    vb3 vb3Var2 = vb3Var;
+                    switch (b) {
+                        case 0:
+                            vb3Var2.a();
+                            return;
+                        default:
+                            vb3Var2.b();
+                            return;
+                    }
+                }
+            };
+            this.q = new Runnable() {
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    vb3 vb3Var2 = vb3Var;
+                    switch (b) {
+                        case 0:
+                            vb3Var2.a();
+                            return;
+                        default:
+                            vb3Var2.b();
+                            return;
+                    }
+                }
+            };
+        }
+    }
+
+    public final void q(int i) {
+        boolean z;
+        int i2 = this.g;
+        bc3[] bc3VarArr = this.e;
+        if (i2 == bc3VarArr.length) {
             z = true;
         } else {
             z = false;
         }
-        post(new ga8((byte) 12, this, z));
-    }
-
-    public final void P(Drawable drawable) {
-        if (this.b == drawable) {
-            return;
-        }
-        if (this.M == null) {
-            hua huaVar = new hua(this, getContext(), (byte) 0);
-            this.M = huaVar;
-            addView(huaVar, 0, n0f.c(-1.0f, -1));
-            iua iuaVar = new iua(this, getContext());
-            this.N = iuaVar;
-            addView(iuaVar, 1, new FrameLayout.LayoutParams(0, 0, 51));
-            this.O = this.N.a;
-            E();
-        }
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof em7) {
-            ((em7) drawable2).r(null);
-            ((em7) this.b).q(null);
-        }
-        if (drawable instanceof em7) {
-            em7 em7Var = (em7) drawable;
-            em7Var.s(this.M);
-            em7Var.r(this.S);
-            em7Var.q(this.O);
-        }
-        if (this.P) {
-            Drawable drawable3 = this.b;
-            if (drawable3 instanceof z92) {
-                ((z92) drawable3).g(this.M);
-            }
-        }
-        this.b = drawable;
-        if (this.P && (drawable instanceof z92)) {
-            ((z92) drawable).f(this.M);
-        }
-        if (this.P) {
-            Drawable drawable4 = this.b;
-            if (drawable4 instanceof em7) {
-                ((em7) drawable4).m();
-            }
-        }
-        if (this.P) {
-            Drawable drawable5 = this.b;
-            if (drawable5 instanceof em7) {
-                ((em7) drawable5).l();
-            }
-        }
-        N(this.b);
-        F();
-        this.M.invalidate();
-        E();
-    }
-
-    public boolean Q() {
-        return !(this instanceof yba);
-    }
-
-    public Drawable getBackgroundImage() {
-        return this.b;
-    }
-
-    public int getBackgroundSizeY() {
-        int i;
-        if (this.b instanceof z92) {
-            i = this.F;
-        } else {
-            i = 0;
-        }
-        return getMeasuredHeight() - i;
-    }
-
-    public int getBackgroundTranslationY() {
-        Drawable drawable = this.b;
-        if (drawable instanceof em7) {
-            return this.F;
-        }
-        if (drawable instanceof z92) {
-            return this.F;
-        }
-        return 0;
-    }
-
-    public int getBottomPadding() {
-        return 0;
-    }
-
-    public int getHeightWithKeyboard() {
-        return getMeasuredHeight() + this.f;
-    }
-
-    public int getKeyboardHeight() {
-        return this.f;
-    }
-
-    public Drawable getNewDrawable() {
-        return svb.s0();
-    }
-
-    public boolean getNewDrawableMotion() {
-        return svb.h0;
-    }
-
-    @Override
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.P = true;
-        Drawable drawable = this.b;
-        if (drawable instanceof em7) {
-            ((em7) drawable).r(this.S);
-            E();
-        }
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof z92) {
-            ((z92) drawable2).f(this.M);
-        }
-        Drawable drawable3 = this.b;
-        if (drawable3 instanceof em7) {
-            ((em7) drawable3).l();
-        }
-        Drawable drawable4 = this.d;
-        if (drawable4 instanceof z92) {
-            ((z92) drawable4).f(this.M);
-        }
-        Drawable drawable5 = this.d;
-        if (drawable5 instanceof em7) {
-            ((em7) drawable5).l();
+        p5f.p(z);
+        for (bc3 bc3Var : bc3VarArr) {
+            bc3Var.b(i);
         }
     }
 
     @Override
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.P = false;
-        Drawable drawable = this.b;
-        if (drawable instanceof em7) {
-            ((em7) drawable).r(null);
+    public void release() {
+        synchronized (this.b) {
+            this.l = true;
+            this.b.notify();
         }
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof z92) {
-            ((z92) drawable2).g(this.M);
+        try {
+            this.a.join();
+        } catch (InterruptedException unused) {
+            Thread.currentThread().interrupt();
         }
-        Drawable drawable3 = this.d;
-        if (drawable3 instanceof z92) {
-            ((z92) drawable3).g(this.M);
-        }
-        Drawable drawable4 = this.b;
-        if (drawable4 instanceof em7) {
-            ((em7) drawable4).m();
-        }
-        Drawable drawable5 = this.d;
-        if (drawable5 instanceof em7) {
-            ((em7) drawable5).m();
-        }
-    }
-
-    @Override
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        K();
-    }
-
-    public void setBackgroundTranslation(int i) {
-        if (i != this.F) {
-            this.F = i;
-            hua huaVar = this.M;
-            if (huaVar != null) {
-                huaVar.invalidate();
-            }
-        }
-    }
-
-    public void setBottomClip(int i) {
-        if (i != this.h) {
-            this.h = i;
-            hua huaVar = this.M;
-            if (huaVar != null) {
-                huaVar.invalidate();
-            }
-        }
-    }
-
-    public void setDelegate(jua juaVar) {
-        this.n = juaVar;
-    }
-
-    public void setEmojiKeyboardHeight(int i) {
-        if (this.J != i) {
-            this.J = i;
-            hua huaVar = this.M;
-            if (huaVar != null) {
-                huaVar.invalidate();
-            }
-        }
-    }
-
-    public void setOccupyStatusBar(boolean z) {
-        this.s = z;
-    }
-
-    public void setSkipBackgroundDrawing(boolean z) {
-        if (this.K != z) {
-            this.K = z;
-            hua huaVar = this.M;
-            if (huaVar != null) {
-                huaVar.invalidate();
-            }
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != getBackgroundImage() && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
-
-    public void L() {
-    }
-
-    public void N(Drawable drawable) {
-    }
-
-    public void addColorKeys(HashSet hashSet) {
-    }
-
-    public void updateColors() {
     }
 }

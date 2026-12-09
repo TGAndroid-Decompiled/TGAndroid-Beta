@@ -17,7 +17,7 @@ public abstract class JLatexMathAndroid {
         if (context != null) {
             return context;
         }
-        i8d.i("Please call `#init(Context)` method to initialize jLatexMath");
+        c9d.i("Please call `#init(Context)` method to initialize jLatexMath");
         return null;
     }
 
@@ -26,7 +26,7 @@ public abstract class JLatexMathAndroid {
             AssetManager assets = context().getAssets();
             return assets.open("org/scilab/forge/jlatexmath/" + str);
         } catch (IOException e) {
-            fpb.d(e);
+            bqb.f(e);
             return null;
         }
     }

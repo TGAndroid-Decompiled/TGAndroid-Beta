@@ -1,95 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-public final class h6b extends t2b {
-    public Paint[] r;
-    public final short s;
-    public final byte w;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class h6b implements View.OnClickListener {
+    public final byte a = 1;
+    public final boolean[] b;
+    public final zkc c;
+    public final l61 d;
+    public final EditTextBoldCursor e;
+    public final vy0[] f;
 
-    public h6b(Context context, int i, int i2) {
-        super(context);
-        this.s = i;
-        this.w = i2;
-        c();
+    public h6b(boolean[] zArr, zkc zkcVar, l61 l61Var, EditTextBoldCursor editTextBoldCursor, vy0[] vy0VarArr) {
+        this.b = zArr;
+        this.c = zkcVar;
+        this.d = l61Var;
+        this.e = editTextBoldCursor;
+        this.f = vy0VarArr;
     }
 
     @Override
-    public final void a() {
-        int i;
-        int f;
-        float f2;
-        int i2;
-        int i3;
-        s2b s2bVar = new s2b(this.s);
-        this.a = s2bVar;
-        s2bVar.N = 105;
-        int i4 = 0;
-        s2bVar.L = false;
-        s2bVar.G = false;
-        s2bVar.J = true;
-        s2bVar.H = true;
-        s2bVar.I = false;
-        s2bVar.m = true;
-        s2bVar.h = true;
-        byte b = this.w;
-        if (b == 1) {
-            s2bVar.k = ul.M(24.0f);
-        }
-        if (b == 2) {
-            i = 40;
-        } else {
-            i = 20;
-        }
-        this.r = new Paint[i];
-        while (true) {
-            Paint[] paintArr = this.r;
-            if (i4 >= paintArr.length) {
-                break;
-            }
-            paintArr[i4] = new Paint(1);
-            if (b == 2) {
-                if (i4 >= 20) {
-                    f2 = (i4 - 20) / 19.0f;
-                    i2 = -1005568;
-                    i3 = -2062336;
-                } else if (i4 % 5 == 0) {
-                    f = -2340;
-                } else {
-                    f2 = i4 / 19.0f;
-                    i2 = -10645;
-                    i3 = -20165;
+    public final void onClick(View view) {
+        byte b = this.a;
+        long j = 0;
+        vy0[] vy0VarArr = this.f;
+        EditTextBoldCursor editTextBoldCursor = this.e;
+        l61 l61Var = this.d;
+        zkc zkcVar = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    String obj = editTextBoldCursor.getText().toString();
+                    zArr[0] = true;
+                    l61Var.setLoading(true);
+                    if (!TextUtils.isEmpty(obj)) {
+                        j = Long.parseLong(obj);
+                    }
+                    zkcVar.a(Long.valueOf(j), new j6b(editTextBoldCursor, vy0VarArr, (byte) 2));
+                    return;
                 }
-                f = qo2.f(f2, i2, i3);
-            } else {
-                f = qo2.f(i4 / (this.r.length - 1), -371690, -14281);
-            }
-            this.r[i4].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
-            i4++;
+                return;
+            default:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    l61Var.setLoading(true);
+                    zkcVar.a(0L, new n0b(zArr, editTextBoldCursor, vy0VarArr, (byte) 9));
+                    return;
+                }
+                return;
         }
-        s2b s2bVar2 = this.a;
-        s2bVar2.l = new d32(this, (byte) 9);
-        s2bVar2.r = (byte) 17;
-        s2bVar2.s = (byte) 18;
-        s2bVar2.t = (byte) 19;
-        if (b == 2) {
-            s2bVar2.M = true;
-            s2bVar2.r = (byte) 9;
-            s2bVar2.s = (byte) 11;
-            s2bVar2.t = (byte) 13;
-            s2bVar2.o = 1.6f;
-            s2bVar2.x = (short) 1400;
-            s2bVar2.y = (short) 1600;
-            s2bVar2.K = true;
-        }
-        s2bVar2.P = svb.G6;
-        s2bVar2.c();
     }
 
-    @Override
-    public final int getStarsRectWidth() {
-        return getMeasuredWidth();
+    public h6b(boolean[] zArr, zkc zkcVar, EditTextBoldCursor editTextBoldCursor, l61 l61Var, vy0[] vy0VarArr) {
+        this.b = zArr;
+        this.c = zkcVar;
+        this.e = editTextBoldCursor;
+        this.d = l61Var;
+        this.f = vy0VarArr;
     }
 }

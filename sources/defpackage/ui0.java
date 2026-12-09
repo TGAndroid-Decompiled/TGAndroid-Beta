@@ -1,83 +1,54 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.TextView;
-public final class ui0 extends View {
-    public Bitmap a;
-    public Bitmap b;
-    public Paint c;
-    public byte d;
-    public int e;
-    public ti0 f;
+import android.util.Log;
+import java.util.Locale;
+public final class ui0 {
+    public int a;
+    public String b;
+    public String c;
 
-    public int getRating() {
-        return this.e;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        Bitmap bitmap;
-        Paint paint = this.c;
-        for (int i2 = 0; i2 < this.d; i2++) {
-            if (i2 < this.e) {
-                i = svb.m5;
-            } else {
-                i = svb.t5;
-            }
-            paint.setColor(svb.x0(null, i, false));
-            if (i2 < this.e) {
-                bitmap = this.a;
-            } else {
-                bitmap = this.b;
-            }
-            canvas.drawBitmap(bitmap, ul.M(48.0f) * i2, 0.0f, paint);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.d;
-        setMeasuredDimension(to9.y(16.0f, b - 1, ul.M(32.0f) * b), ul.M(32.0f));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i;
-        int i2;
-        float M = ul.M(-8.0f);
-        boolean z = false;
-        for (int i3 = 0; i3 < this.d; i3++) {
-            if (motionEvent.getX() > M && motionEvent.getX() < ul.M(48.0f) + M && this.e != (i = i3 + 1)) {
-                this.e = i;
-                ti0 ti0Var = this.f;
-                if (ti0Var != null) {
-                    View view = ((hn0) ti0Var).a;
-                    if (i > 0) {
-                        z = true;
-                    }
-                    view.setEnabled(z);
-                    TextView textView = (TextView) view;
-                    if (i < 4) {
-                        i2 = 2131747929;
-                    } else {
-                        i2 = 2131745313;
-                    }
-                    textView.setText(fg6.M0(i2, null).toUpperCase());
+    public ui0(String str, String... strArr) {
+        String sb;
+        if (strArr.length == 0) {
+            sb = "";
+        } else {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append('[');
+            for (String str2 : strArr) {
+                if (sb2.length() > 1) {
+                    sb2.append(",");
                 }
-                invalidate();
-                return true;
+                sb2.append(str2);
             }
-            M += ul.M(48.0f);
+            sb2.append("] ");
+            sb = sb2.toString();
         }
-        return true;
+        this.c = sb;
+        this.b = str;
+        int i = 2;
+        o5f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+        while (i <= 7 && !Log.isLoggable(this.b, i)) {
+            i++;
+        }
+        this.a = i;
     }
 
-    public void setOnRatingChangeListener(ti0 ti0Var) {
-        this.f = ti0Var;
+    public final void a(String str, Object... objArr) {
+        if (this.a <= 3) {
+            Log.d(this.b, b(str, objArr));
+        }
+    }
+
+    public final String b(String str, Object... objArr) {
+        if (objArr.length > 0) {
+            str = String.format(Locale.US, str, objArr);
+        }
+        return this.c.concat(str);
+    }
+
+    public ui0(String str, int i, String str2) {
+        this.b = str;
+        this.a = i;
+        this.c = str2;
     }
 }

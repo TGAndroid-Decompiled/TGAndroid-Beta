@@ -1,14 +1,17 @@
 package defpackage;
+public final class u7f implements sy7 {
+    public static final u7f a = new Object();
 
-import android.text.Spannable;
-public abstract class u7f {
-    public static void a(Spannable spannable, Object obj, int i, int i2) {
-        Object[] spans;
-        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
-            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
-                spannable.removeSpan(obj2);
-            }
+    static {
+        kwb.y(kwb.p(dwd.class, new xtd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        spannable.setSpan(obj, i, i2, 33);
+        throw new ClassCastException();
     }
 }

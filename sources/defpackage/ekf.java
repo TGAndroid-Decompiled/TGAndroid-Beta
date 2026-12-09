@@ -1,33 +1,24 @@
 package defpackage;
-public final class ekf extends xrf {
-    private static final ekf zzb;
-    private int zzd;
-    private int zze;
 
-    static {
-        ?? xrfVar = new xrf();
-        zzb = xrfVar;
-        xrf.e(ekf.class, xrfVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ekf extends c4 {
+    public static final Parcelable.Creator<ekf> CREATOR = new ydf((byte) 11);
+    public final float a;
+    public final int b;
+
+    public ekf(float f, int i) {
+        this.a = f;
+        this.b = i;
     }
 
     @Override
-    public final Object h(int i, xrf xrfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new wrf(zzb);
-                }
-                return new xrf();
-            }
-            return new utf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", lff.s});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 1, 4);
+        parcel.writeFloat(this.a);
+        r7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        r7f.s(parcel, r);
     }
 }

@@ -1,21 +1,19 @@
 package defpackage;
 
-import java.io.Serializable;
-public enum kyd {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(iqd.class, iqd.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class kyd extends w0f {
+    public final TaskCompletionSource b;
 
-    kyd(Class cls, Serializable serializable) {
-        this.a = cls;
+    public kyd(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
+    }
+
+    @Override
+    public final void t(sje sjeVar) {
+        i9f.a(sjeVar.a, Boolean.TRUE, this.b);
+    }
+
+    @Override
+    public final void zze() {
     }
 }

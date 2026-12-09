@@ -1,29 +1,22 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class ux9 implements td, by7 {
-    public final hy9 a;
+import org.telegram.messenger.voip.NativeInstance;
+public final class ux9 implements o11, NativeInstance.BroadcastStateCallback {
+    public final cy9 a;
+    public final NativeInstance b;
 
-    public ux9(hy9 hy9Var) {
-        this.a = hy9Var;
+    public ux9(cy9 cy9Var, NativeInstance nativeInstance) {
+        this.a = cy9Var;
+        this.b = nativeInstance;
     }
 
     @Override
-    public final void r(wd wdVar, int i) {
-        if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().hangUp(1);
-        }
-        this.a.dismiss();
-        yt7.e().k(yt7.w2, new Object[0]);
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        bm.f3(new mb1(this.a, this.b, z2, z, (byte) 5));
     }
 
     @Override
-    public final zad w0(View view, zad zadVar) {
-        uu5 g = zadVar.a.g(647);
-        hy9 hy9Var = this.a;
-        hy9Var.R = g;
-        hy9Var.f.requestLayout();
-        return zad.b;
+    public final void onRejoinRequested() {
+        bm.f3(new hj9(this.a, this.b, (byte) 29));
     }
 }

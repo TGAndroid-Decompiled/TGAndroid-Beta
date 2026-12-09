@@ -1,31 +1,72 @@
 package defpackage;
 
-import org.telegram.messenger.PushListenerController;
-public final class l59 implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class l59 extends AnimatorListenerAdapter {
     public final byte a;
-    public final String b;
-    public final String c;
-    public final long d;
+    public final m59 b;
 
-    public l59(String str, String str2, long j, byte b) {
+    public l59(m59 m59Var, byte b) {
         this.a = b;
-        this.b = str;
-        this.c = str2;
-        this.d = j;
+        this.b = m59Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        long j = this.d;
-        String str = this.c;
-        String str2 = this.b;
+        m59 m59Var = this.b;
         switch (b) {
-            case 0:
-                PushListenerController.c(j, str2, str);
+            case 1:
+                AnimatorSet animatorSet = m59Var.s;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    m59Var.s = null;
+                    m59Var.getClass();
+                    return;
+                }
+                return;
+            case 2:
+                AnimatorSet animatorSet2 = m59Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    m59Var.s = null;
+                    return;
+                }
                 return;
             default:
-                PushListenerController.h(j, str2, str);
+                super.onAnimationCancel(animator);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        m59 m59Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = m59Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    m59Var.h = null;
+                }
+                dv7.e().k(102, 512);
+                return;
+            case 1:
+                AnimatorSet animatorSet2 = m59Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    m59Var.s = null;
+                    if (m59Var.x) {
+                        m59Var.setLayerType(0, null);
+                    }
+                }
+                dv7.e().k(102, 512);
+                return;
+            default:
+                AnimatorSet animatorSet3 = m59Var.s;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    m59Var.s = null;
+                    bm.f3(new o39(this, (byte) 2));
+                }
+                dv7.e().k(102, 512);
                 return;
         }
     }

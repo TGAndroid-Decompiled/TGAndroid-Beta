@@ -1,116 +1,46 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.RectF;
-import android.util.Property;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.view.animation.DecelerateInterpolator;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.r;
-public final class nu1 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final qd2 b;
-    public final pu1 c;
+import org.telegram.tgnet.TLRPC;
+public final class nu1 extends xk8 {
+    public final pa7 a;
+    public final hu6 b;
+    public final ou1 c;
 
-    public nu1(pu1 pu1Var, qd2 qd2Var, byte b) {
-        this.a = b;
-        this.c = pu1Var;
-        this.b = qd2Var;
+    public nu1(ou1 ou1Var, pa7 pa7Var, hu6 hu6Var) {
+        this.c = ou1Var;
+        this.a = pa7Var;
+        this.b = hu6Var;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        int[] iArr;
-        float f;
-        byte b = this.a;
-        qd2 qd2Var = this.b;
-        float f2 = 0.0f;
-        pu1 pu1Var = this.c;
-        switch (b) {
-            case 0:
-                MediaController.z().r0(false);
-                qd2Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                ImageReceiver photoImage = qd2Var.getPhotoImage();
-                float f3 = photoImage.N0;
-                gw1 gw1Var = pu1Var.R;
-                RectF cameraRect = gw1Var.q3.getCameraRect();
-                float width = f3 / cameraRect.width();
-                qd2Var.getTransitionParams().y0 = true;
-                qd2Var.setAlpha(0.0f);
-                qd2Var.setTimeAlpha(0.0f);
-                qd2Var.getLocationOnScreen(r10);
-                int[] iArr2 = {(int) ((photoImage.L0 - qd2Var.getAnimationOffsetX()) + iArr2[0]), (int) (((photoImage.M0 + qd2Var.getPaddingTop()) - qd2Var.getTranslationY()) + iArr2[1])};
-                iv5 cameraContainer = gw1Var.q3.getCameraContainer();
-                cameraContainer.getLocationOnScreen(new int[2]);
-                cameraContainer.setPivotX(cameraRect.left - iArr[0]);
-                cameraContainer.setPivotY(cameraRect.top - iArr[1]);
-                AnimatorSet animatorSet = new AnimatorSet();
-                cameraContainer.setImageReceiver(photoImage);
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(cameraContainer, View.SCALE_X, width);
-                ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(cameraContainer, View.SCALE_Y, width);
-                ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(cameraContainer, View.TRANSLATION_Y, iArr2[1] - cameraRect.top);
-                View buttonsLayout = gw1Var.q3.getButtonsLayout();
-                Property property = View.ALPHA;
-                animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ObjectAnimator.ofFloat(buttonsLayout, property, 0.0f), ObjectAnimator.ofInt(gw1Var.q3.getPaint(), lo.b, 0), ObjectAnimator.ofFloat(gw1Var.q3.getMuteImageView(), property, 0.0f));
-                animatorSet.setInterpolator(n63.h);
-                ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(cameraContainer, View.TRANSLATION_X, iArr2[0] - cameraRect.left);
-                ofFloat4.setInterpolator(n63.f);
-                animatorSet2.playTogether(ofFloat4, animatorSet);
-                animatorSet2.setDuration(300L);
-                r rVar = gw1Var.q3;
-                if (rVar != null) {
-                    rVar.setIsMessageTransition(true);
-                }
-                animatorSet2.addListener(new v5(this, cameraContainer, (byte) 9));
-                animatorSet2.start();
-                return true;
-            default:
-                gw1 gw1Var2 = pu1Var.R;
-                qd2Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                g97 g97Var = qd2Var.getMessageObject().N1;
-                if (g97Var != null) {
-                    gw1Var2.F6.add(qd2Var);
-                    ImageReceiver photoImage2 = qd2Var.getPhotoImage();
-                    float f4 = photoImage2.N0;
-                    if (g97Var.h) {
-                        f = 1.0f;
-                    } else {
-                        f = g97Var.c / f4;
-                    }
-                    qd2Var.getTransitionParams().y0 = true;
-                    qd2Var.getLocationInWindow(r9);
-                    int[] iArr3 = {0, (int) (iArr3[1] - qd2Var.getTranslationY())};
-                    if (gw1Var2.a0.Z0()) {
-                        iArr3[1] = ul.M(48.0f) + iArr3[1];
-                    }
-                    AnimatorSet animatorSet3 = new AnimatorSet();
-                    in inVar = new in("p1", (byte) 8);
-                    ou1 ou1Var = new ou1(this, (byte) 0);
-                    AnimatorSet animatorSet4 = new AnimatorSet();
-                    animatorSet4.playTogether(ObjectAnimator.ofFloat(g97Var, inVar, f, 1.0f), ObjectAnimator.ofFloat(g97Var, new ou1(this, (byte) 1), 0.0f, 1.0f));
-                    float f5 = g97Var.a;
-                    float f6 = iArr3[0];
-                    if (!g97Var.h) {
-                        f2 = photoImage2.r();
-                    }
-                    animatorSet3.playTogether(ObjectAnimator.ofFloat(g97Var, ou1Var, f5, f6 + f2), animatorSet4);
-                    animatorSet3.setInterpolator(n63.h);
-                    animatorSet3.setDuration(460L);
-                    animatorSet3.addListener(new f91(this, (byte) 10));
-                    animatorSet3.start();
-                    ou1 ou1Var2 = new ou1(this, (byte) 2);
-                    AnimatorSet animatorSet5 = new AnimatorSet();
-                    animatorSet5.playTogether(ObjectAnimator.ofFloat(g97Var, ou1Var2, 0.0f, 1.0f));
-                    animatorSet5.setDuration(100L);
-                    animatorSet5.setStartDelay(150L);
-                    animatorSet5.setInterpolator(new DecelerateInterpolator());
-                    animatorSet5.start();
-                }
-                return true;
+    public final void L(int i, gnc gncVar, boolean z, int i2, int i3, boolean z2) {
+        tu1 tu1Var = this.c.a;
+        pa7 pa7Var = this.a;
+        pa7Var.q = true;
+        hu6 hu6Var = this.b;
+        if (hu6Var.h == null && !hu6Var.b) {
+            TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
+            TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+            tL_photos_updateProfilePhoto.id = tL_inputPhoto;
+            TLRPC.Photo photo = pa7Var.k.action.photo;
+            tL_inputPhoto.id = photo.id;
+            tL_inputPhoto.access_hash = photo.access_hash;
+            tL_inputPhoto.file_reference = photo.file_reference;
+            tu1Var.R.getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new km(this, pa7Var, (byte) 17));
+            return;
         }
+        kw1 kw1Var = tu1Var.R;
+        mu1 mu1Var = new mu1(pa7Var, (byte) 0);
+        jq5 parentLayout = kw1Var.getParentLayout();
+        int currentAccount = kw1Var.getCurrentAccount();
+        mt5 mt5Var = new mt5(0, true, true);
+        mt5Var.a = kw1Var;
+        mt5Var.s(hu6Var);
+        mt5Var.b = new zn(currentAccount, mu1Var, parentLayout, mt5Var);
+    }
+
+    @Override
+    public final el8 M(pa7 pa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.a.R.fb.M(this.a, fileLocation, i, z, false);
     }
 }

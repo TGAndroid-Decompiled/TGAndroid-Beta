@@ -1,42 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class rr3 extends TLRPC.TL_document {
-    public final TLRPC.ThemeSettings a;
-    public final TLRPC.Document b;
-    public final rvb c;
-    public final qvb d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+public final class rr3 extends View {
+    public boolean a;
+    public final Paint b;
+    public final nz8 c;
 
-    public rr3(TLRPC.ThemeSettings themeSettings) {
-        this.a = themeSettings;
-        rvb P0 = svb.P0(svb.q0(themeSettings));
-        this.c = P0;
-        P0.getClass();
-        qvb qvbVar = new qvb();
-        rvb.g(qvbVar, themeSettings);
-        qvbVar.b = P0;
-        this.d = qvbVar;
-        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
-        if (wallPaper instanceof TLRPC.TL_wallPaper) {
-            TLRPC.Document document = ((TLRPC.TL_wallPaper) wallPaper).document;
-            this.b = document;
-            this.id = document.id;
-            this.access_hash = document.access_hash;
-            this.file_reference = document.file_reference;
-            this.user_id = document.user_id;
-            this.date = document.date;
-            this.file_name = document.file_name;
-            this.mime_type = document.mime_type;
-            this.size = document.size;
-            this.thumbs = document.thumbs;
-            this.version = document.version;
-            this.dc_id = document.dc_id;
-            this.key = document.key;
-            this.iv = document.iv;
-            this.attributes = document.attributes;
-            return;
+    public rr3(Context context, nz8 nz8Var) {
+        super(context);
+        this.b = new Paint();
+        this.c = nz8Var;
+        setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        boolean z = this.a;
+        nz8 nz8Var = this.c;
+        Paint paint = this.b;
+        if (z) {
+            paint.setColor(vo2.f(0.2f, -16777216, nwb.w0(nwb.jh, nz8Var)));
+        } else {
+            paint.setColor(nwb.w0(nwb.d7, nz8Var));
         }
-        this.id = -2147483648L;
-        this.dc_id = Integer.MIN_VALUE;
+        canvas.drawLine(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop(), paint);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), getPaddingBottom() + getPaddingTop() + 1);
+    }
+
+    public void setForceDarkTheme(boolean z) {
+        this.a = z;
     }
 }

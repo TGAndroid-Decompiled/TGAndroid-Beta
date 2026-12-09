@@ -1,36 +1,43 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class ole implements Comparator {
-    public static final ole a;
-    public static final ole[] b;
+import java.math.RoundingMode;
+public abstract class ole {
+    public static final int[] a;
 
     static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new ole[]{r0};
-    }
-
-    public static ole[] values() {
-        return (ole[]) b.clone();
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        byte[] bArr = (byte[]) obj;
-        byte[] bArr2 = (byte[]) obj2;
-        int min = Math.min(bArr.length, bArr2.length);
-        for (int i = 0; i < min; i++) {
-            int i2 = (bArr[i] & 255) - (bArr2[i] & 255);
-            if (i2 != 0) {
-                return i2;
-            }
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
+        try {
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        return bArr.length - bArr2.length;
-    }
-
-    @Override
-    public final String toString() {
-        return "UnsignedBytes.lexicographicalComparator() (pure Java version)";
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[RoundingMode.UP.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
     }
 }

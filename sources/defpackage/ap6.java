@@ -1,121 +1,61 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.SystemClock;
-import android.view.Choreographer;
-import android.view.PixelCopy;
-import android.view.Surface;
-import android.view.SurfaceView;
-import android.view.View;
-import android.view.ViewGroup;
-public final class ap6 {
-    public final Runnable a;
-    public SurfaceView d;
-    public Bitmap e;
-    public Bitmap f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public final Handler b = new Handler(Looper.getMainLooper());
-    public final Paint c = new Paint(2);
-    public final ou4 m = new ou4(this, (byte) 1);
-    public final pa6 n = new pa6(this, (byte) 16);
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+public final class ap6 extends ReplacementSpan {
+    public final String a;
+    public final boolean b;
+    public final TextPaint c;
+    public final Paint d;
+    public final float e;
+    public final cp6 f;
 
-    public ap6(Runnable runnable) {
-        this.a = runnable;
+    public ap6(cp6 cp6Var, int i, boolean z) {
+        this.f = cp6Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.d = new Paint(1);
+        String valueOf = String.valueOf(i);
+        this.a = valueOf;
+        this.b = z;
+        textPaint.setTextSize(bm.O(11.0f));
+        textPaint.setTypeface(bm.o());
+        this.e = Math.max(bm.M(7.333f), textPaint.measureText(valueOf)) + bm.M(10.0f);
     }
 
-    public static View b(View view, Class cls) {
-        if (cls.isInstance(view)) {
-            return (View) cls.cast(view);
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float M = f + bm.M(5.0f);
+        float M2 = ((i3 + i5) / 2.0f) + bm.M(1.0f);
+        float M3 = bm.M(17.333f) / 2.0f;
+        if (this.b) {
+            i6 = nwb.Di;
+        } else {
+            i6 = nwb.U9;
         }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i = 0; i < viewGroup.getChildCount(); i++) {
-                View b = b(viewGroup.getChildAt(i), cls);
-                if (b != null) {
-                    return b;
-                }
-            }
-            return null;
-        }
-        return null;
+        cp6 cp6Var = this.f;
+        int themedColor = cp6Var.getThemedColor(i6);
+        Paint paint2 = this.d;
+        paint2.setColor(themedColor);
+        int themedColor2 = cp6Var.getThemedColor(nwb.s8);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(themedColor2);
+        RectF rectF = bm.P;
+        float f2 = this.e;
+        rectF.set(M, M2 - M3, M + f2, M2 + M3);
+        canvas.drawRoundRect(rectF, M3, M3, paint2);
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        float A = lu2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, M2);
+        String str = this.a;
+        canvas.drawText(str, ((f2 - textPaint.measureText(str)) / 2.0f) + M, A, textPaint);
     }
 
-    public final void a(Canvas canvas, RectF rectF, float f) {
-        Bitmap bitmap = this.e;
-        if (bitmap != null && !bitmap.isRecycled() && f > 0.0f) {
-            Paint paint = this.c;
-            paint.setAlpha((int) (Math.min(1.0f, f) * 255.0f));
-            canvas.drawBitmap(bitmap, (Rect) null, rectF, paint);
-        }
-    }
-
-    public final void c() {
-        this.l = SystemClock.uptimeMillis() + 1500;
-        if (this.k) {
-            this.b.removeCallbacks(this.n);
-            this.k = false;
-        }
-        d();
-    }
-
-    public final void d() {
-        if (this.g && !this.i && this.d != null && !this.j && !this.k) {
-            if (SystemClock.uptimeMillis() < this.l) {
-                this.j = true;
-                Choreographer.getInstance().postFrameCallback(this.m);
-                return;
-            }
-            this.k = true;
-            this.b.postDelayed(this.n, 400L);
-        }
-    }
-
-    public final void e() {
-        Surface surface;
-        if (this.g && !this.i) {
-            if (!this.h) {
-                SurfaceView surfaceView = this.d;
-                if (Build.VERSION.SDK_INT >= 24 && surfaceView != null && surfaceView.isAttachedToWindow() && surfaceView.getWidth() > 0 && surfaceView.getHeight() > 0 && (surface = surfaceView.getHolder().getSurface()) != null && surface.isValid()) {
-                    int max = Math.max(1, surfaceView.getWidth() / 4);
-                    int max2 = Math.max(1, surfaceView.getHeight() / 4);
-                    Bitmap bitmap = this.f;
-                    if (bitmap == null || bitmap.getWidth() != max || this.f.getHeight() != max2) {
-                        this.f = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
-                    }
-                    Bitmap bitmap2 = this.f;
-                    this.h = true;
-                    try {
-                        PixelCopy.request(surfaceView, bitmap2, new cl(this, bitmap2, (byte) 2), this.b);
-                    } catch (Exception e) {
-                        this.h = false;
-                        if4.g(e, true);
-                    }
-                }
-            }
-            d();
-        }
-    }
-
-    public final void f() {
-        if (this.j) {
-            Choreographer.getInstance().removeFrameCallback(this.m);
-            this.j = false;
-        }
-        if (this.k) {
-            this.b.removeCallbacks(this.n);
-            this.k = false;
-        }
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) Math.ceil(bm.M(5.0f) + this.e);
     }
 }

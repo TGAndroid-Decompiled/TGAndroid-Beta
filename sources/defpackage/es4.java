@@ -1,104 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class es4 extends FrameLayout implements wa4, kvb {
-    public ShapeDrawable a;
-    public final nvb b;
-    public final nab c;
-    public final TextView d;
-    public final in0 e;
+import android.view.View;
+import android.view.ViewConfiguration;
+public abstract class es4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
+    public final float a;
+    public final int b;
+    public final int c;
+    public final View d;
+    public ds4 e;
+    public ds4 f;
+    public boolean h;
+    public int n;
+    public final int[] r = new int[2];
 
-    public es4(Context context, nvb nvbVar) {
-        super(context);
-        this.e = new in0(0, this, n63.h, 380L, false);
-        this.b = nvbVar;
-        nab nabVar = new nab(nvbVar, context, false);
-        this.c = nabVar;
-        addView(nabVar, n0f.d(45, 45.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 10.0f);
-        textView.setGravity(17);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setSingleLine();
-        addView(textView, n0f.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 5.0f));
-        updateColors();
+    public es4(View view) {
+        this.d = view;
+        view.setLongClickable(true);
+        view.addOnAttachStateChangeListener(this);
+        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+        int tapTimeout = ViewConfiguration.getTapTimeout();
+        this.b = tapTimeout;
+        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (z && this.a == null) {
-            this.a = svb.b0(ul.M(10.0f), qo2.o(svb.w0(svb.Ll, this.b), 25));
+    public final void a() {
+        ds4 ds4Var = this.f;
+        View view = this.d;
+        if (ds4Var != null) {
+            view.removeCallbacks(ds4Var);
         }
-        in0 in0Var = this.e;
-        if (in0Var.f == z && !z2) {
-            return;
+        ds4 ds4Var2 = this.e;
+        if (ds4Var2 != null) {
+            view.removeCallbacks(ds4Var2);
         }
-        in0Var.a(z, z2);
+    }
+
+    public abstract usa b();
+
+    public abstract boolean c();
+
+    public boolean d() {
+        usa b = b();
+        if (b != null && b.a()) {
+            b.dismiss();
+            return true;
+        }
+        return true;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(svb.Ll));
+    public final boolean onTouch(android.view.View r13, android.view.MotionEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.es4.onTouch(android.view.View, android.view.MotionEvent):boolean");
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            in0 in0Var = this.e;
-            if (in0Var.e > 0.0f) {
-                shapeDrawable.setBounds(0, 0, getWidth(), getHeight());
-                it3.b(canvas, this.a, ul.T1(0.9f, 1.0f, in0Var.e));
-            }
+    public final void onViewDetachedFromWindow(View view) {
+        this.h = false;
+        this.n = -1;
+        ds4 ds4Var = this.e;
+        if (ds4Var != null) {
+            this.d.removeCallbacks(ds4Var);
         }
-        super.dispatchDraw(canvas);
     }
 
     @Override
-    public final boolean isSelected() {
-        return this.e.f;
-    }
-
-    @Override
-    public final void q(int i, float f, float f2, xa4 xa4Var) {
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            shapeDrawable.setAlpha((int) (f * 255.0f));
-        }
-        invalidate();
-    }
-
-    public void setPack(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        TLRPC.Document document;
-        this.d.setText(tL_messages_stickerSet.set.short_name);
-        if (!tL_messages_stickerSet.documents.isEmpty()) {
-            document = tL_messages_stickerSet.documents.get(0);
-        } else {
-            document = null;
-        }
-        this.c.d(document, null, null, null, false, false);
-    }
-
-    @Override
-    public final void updateColors() {
-        ShapeDrawable shapeDrawable = this.a;
-        nvb nvbVar = this.b;
-        if (shapeDrawable != null) {
-            svb.C1(qo2.o(svb.w0(svb.Ll, nvbVar), 25), shapeDrawable);
-            this.a.setAlpha((int) (this.e.e * 255.0f));
-            invalidate();
-        }
-        this.d.setTextColor(qo2.o(svb.w0(svb.Ll, nvbVar), 229));
-    }
-
-    @Override
-    public final void J(float f, int i) {
+    public final void onViewAttachedToWindow(View view) {
     }
 }

@@ -1,83 +1,64 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class fhd extends rhc implements ListIterator {
-    public final int b;
-    public int c;
-    public final ihd d;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class fhd extends h55 {
+    public final xsb F;
 
-    public fhd(ihd ihdVar, int i) {
-        super((byte) 2);
-        int size = ihdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = ihdVar;
-            return;
+    public fhd(Context context, Looper looper, rg4 rg4Var, xsb xsbVar, n55 n55Var, o55 o55Var) {
+        super(270, rg4Var, n55Var, o55Var, context, looper);
+        this.F = xsbVar;
+    }
+
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        du3.g(jcf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        if (queryLocalInterface instanceof wgd) {
+            return (wgd) queryLocalInterface;
         }
-        return false;
+        return new add(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
     }
 
     @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
+    public final ib4[] f() {
+        return xrd.c;
+    }
+
+    @Override
+    public final Bundle h() {
+        xsb xsbVar = this.F;
+        xsbVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = xsbVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
         }
-        return false;
+        return bundle;
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ka5.n();
-        return null;
+    public final int i() {
+        return 203400000;
     }
 
     @Override
-    public final int nextIndex() {
-        return this.c;
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
     }
 
     @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ka5.n();
-        return null;
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
     }
 
     @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final boolean p() {
+        return true;
     }
 }

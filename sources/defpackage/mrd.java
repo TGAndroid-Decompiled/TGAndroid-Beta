@@ -1,13 +1,56 @@
 package defpackage;
-public abstract class mrd {
-    public static final eb4 a;
-    public static final eb4[] b;
 
-    static {
-        eb4 eb4Var = new eb4("sms_code_autofill", 2L);
-        eb4 eb4Var2 = new eb4("sms_code_browser", 2L);
-        eb4 eb4Var3 = new eb4("sms_retrieve", 1L);
-        a = eb4Var3;
-        b = new eb4[]{eb4Var, eb4Var2, eb4Var3, new eb4("user_consent", 3L)};
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+public abstract class mrd {
+    public static final Object a = new Object();
+    public static jxc b;
+
+    public static void a(Context context) {
+        if (b == null) {
+            jxc jxcVar = new jxc(context);
+            b = jxcVar;
+            synchronized (jxcVar.a) {
+                jxcVar.g = true;
+            }
+        }
+    }
+
+    public static void b(Intent intent) {
+        synchronized (a) {
+            if (b != null && intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false)) {
+                intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+                b.c();
+            }
+        }
+    }
+
+    public static void c(Context context, kcd kcdVar, Intent intent) {
+        synchronized (a) {
+            a(context);
+            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
+            if (!booleanExtra) {
+                b.a();
+            }
+            kcdVar.b(intent).addOnCompleteListener(new j1c(intent, (byte) 15));
+        }
+    }
+
+    public static ComponentName d(Context context, Intent intent) {
+        synchronized (a) {
+            a(context);
+            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
+            ComponentName startService = context.startService(intent);
+            if (startService == null) {
+                return null;
+            }
+            if (!booleanExtra) {
+                b.a();
+            }
+            return startService;
+        }
     }
 }

@@ -1,45 +1,29 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 import org.telegram.ui.o;
-public final class eu implements RequestDelegate {
-    public final byte a = 0;
-    public final long b;
-    public final int c;
-    public final ut7 d;
+public final class eu implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final o b;
 
-    public eu(qh7 qh7Var, long j, int i) {
-        this.d = qh7Var;
-        this.b = j;
-        this.c = i;
+    public eu(o oVar, byte b) {
+        this.a = b;
+        this.b = oVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ut7 ut7Var = this.d;
+        o oVar = this.b;
         switch (b) {
             case 0:
-                ul.e3(new nc7((o) ut7Var, tLObject, this.c, this.b, (byte) 2));
+                oVar.V(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 return;
             default:
-                qh7 qh7Var = (qh7) ut7Var;
-                HashMap hashMap = qh7Var.m5;
-                hashMap.remove(this.b + "_" + this.c);
-                if (tL_error == null && tLObject != null) {
-                    qh7Var.Z3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oVar.a1 = floatValue;
+                oVar.r0.setTranslationY(((1.0f - floatValue) * bm.M(51.0f)) + oVar.q0);
                 return;
         }
-    }
-
-    public eu(o oVar, int i, long j) {
-        this.d = oVar;
-        this.c = i;
-        this.b = j;
     }
 }

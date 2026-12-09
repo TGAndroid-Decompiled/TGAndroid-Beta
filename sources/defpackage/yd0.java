@@ -1,120 +1,109 @@
 package defpackage;
-
-import java.util.List;
-public final class yd0 implements ia4 {
+public class yd0 implements w6a {
     public final byte a;
-    public final r48 b;
-    public final aua c;
+    public final long b;
+    public final Object c;
 
-    public yd0(byte b) {
-        this.a = b;
-        switch (b) {
+    public yd0(long j, long j2) {
+        y6a y6aVar;
+        this.a = (byte) 2;
+        this.b = j;
+        if (j2 == 0) {
+            y6aVar = y6a.c;
+        } else {
+            y6aVar = new y6a(0L, j2);
+        }
+        this.c = new v6a(y6aVar, y6aVar);
+    }
+
+    @Override
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
             case 1:
-                this.b = new r48(4);
-                this.c = new aua(-1, -1, "image/webp");
-                return;
+                return true;
             default:
-                this.b = new r48(4);
-                this.c = new aua(-1, -1, "image/avif");
-                return;
-        }
-    }
-
-    @Override
-    public final ia4 a() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final int b(ja4 ja4Var, z21 z21Var) {
-        byte b = this.a;
-        aua auaVar = this.c;
-        switch (b) {
-            case 0:
-                return auaVar.b(ja4Var, z21Var);
-            default:
-                return auaVar.b(ja4Var, z21Var);
-        }
-    }
-
-    @Override
-    public final boolean c(ja4 ja4Var) {
-        byte b = this.a;
-        r48 r48Var = this.b;
-        switch (b) {
-            case 0:
-                hd3 hd3Var = (hd3) ja4Var;
-                hd3Var.a(4, false);
-                r48Var.K(4);
-                hd3Var.d(r48Var.a, 0, 4, false);
-                if (r48Var.C() == 1718909296) {
-                    r48Var.K(4);
-                    hd3Var.d(r48Var.a, 0, 4, false);
-                    if (r48Var.C() == 1635150182) {
-                        return true;
-                    }
-                }
-                return false;
-            default:
-                r48Var.K(4);
-                hd3 hd3Var2 = (hd3) ja4Var;
-                hd3Var2.d(r48Var.a, 0, 4, false);
-                if (r48Var.C() == 1380533830) {
-                    hd3Var2.a(4, false);
-                    r48Var.K(4);
-                    hd3Var2.d(r48Var.a, 0, 4, false);
-                    if (r48Var.C() == 1464156752) {
-                        return true;
-                    }
-                }
                 return false;
         }
     }
 
     @Override
-    public final void d(long j, long j2) {
+    public final boolean d() {
         byte b = this.a;
-        aua auaVar = this.c;
+        return false;
+    }
+
+    @Override
+    public final v6a f(long j) {
+        long j2;
+        long j3;
+        byte b = this.a;
+        int i = 1;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                auaVar.d(j, j2);
-                return;
+                ae0 ae0Var = (ae0) obj;
+                v6a b2 = ae0Var.i[0].b(j);
+                while (true) {
+                    sj2[] sj2VarArr = ae0Var.i;
+                    if (i < sj2VarArr.length) {
+                        v6a b3 = sj2VarArr[i].b(j);
+                        if (b3.a.b < b2.a.b) {
+                            b2 = b3;
+                        }
+                        i++;
+                    } else {
+                        return b2;
+                    }
+                }
+            case 1:
+                on4 on4Var = (on4) obj;
+                on4Var.k.getClass();
+                i37 i37Var = on4Var.k;
+                long[] jArr = (long[]) i37Var.b;
+                long[] jArr2 = (long[]) i37Var.c;
+                int f = wkc.f(jArr, wkc.j((on4Var.e * j) / 1000000, 0L, on4Var.j - 1), false);
+                if (f == -1) {
+                    j3 = 0;
+                    j2 = 0;
+                } else {
+                    j2 = jArr[f];
+                    j3 = jArr2[f];
+                }
+                int i2 = on4Var.e;
+                long j4 = (j2 * 1000000) / i2;
+                long j5 = this.b;
+                y6a y6aVar = new y6a(j4, j3 + j5);
+                if (j4 != j && f != jArr.length - 1) {
+                    int i3 = f + 1;
+                    return new v6a(y6aVar, new y6a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
+                }
+                return new v6a(y6aVar, y6aVar);
             default:
-                auaVar.d(j, j2);
-                return;
+                return (v6a) obj;
         }
     }
 
     @Override
-    public final List e() {
-        byte b = this.a;
-        ws5 ws5Var = ys5.b;
-        return ig9.e;
-    }
-
-    @Override
-    public final void f(ka4 ka4Var) {
-        byte b = this.a;
-        aua auaVar = this.c;
-        switch (b) {
+    public final long h() {
+        switch (this.a) {
             case 0:
-                auaVar.f(ka4Var);
-                return;
+                return this.b;
+            case 1:
+                return ((on4) this.c).b();
             default:
-                auaVar.f(ka4Var);
-                return;
+                return this.b;
         }
     }
 
-    @Override
-    public final void release() {
-        byte b = this.a;
+    public yd0(long j) {
+        this(j, 0L);
+        this.a = (byte) 2;
     }
 
-    private final void g() {
-    }
-
-    private final void h() {
+    public yd0(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 }

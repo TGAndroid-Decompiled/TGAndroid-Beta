@@ -1,18 +1,20 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-public final class u0d extends View {
-    public final a1d a;
+import android.view.MotionEvent;
+public final class u0d extends fo3 {
+    public final v0d M;
 
-    public u0d(a1d a1dVar, Context context) {
+    public u0d(v0d v0dVar, Context context) {
         super(context);
-        this.a = a1dVar;
+        this.M = v0dVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        this.a.s(canvas);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.M.y && super.onTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
     }
 }

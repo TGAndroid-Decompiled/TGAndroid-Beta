@@ -1,31 +1,88 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class cab implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final fab b;
+import java.util.Locale;
+import org.telegram.tgnet.tl.TL_stats;
+public final class cab {
+    public String A;
+    public boolean B;
+    public boolean C;
+    public String D;
+    public String E;
+    public String F;
+    public boolean G;
+    public boolean H;
+    public String a;
+    public String b;
+    public String c;
+    public boolean d;
+    public String e;
+    public String f;
+    public String g;
+    public boolean h;
+    public String i;
+    public String j;
+    public String k;
+    public boolean l;
+    public String m;
+    public String n;
+    public String o;
+    public String p;
+    public String q;
+    public boolean r;
+    public boolean s;
+    public String t;
+    public String u;
+    public String v;
+    public boolean w;
+    public boolean x;
+    public String y;
+    public String z;
 
-    public cab(fab fabVar, byte b) {
-        this.a = b;
-        this.b = fabVar;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        fab fabVar = this.b;
-        switch (b) {
-            case 0:
-                fabVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fabVar.invalidate();
-                return;
-            case 1:
-                fabVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                fabVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fabVar.invalidate();
-                return;
+    public static uga a(TL_stats.TL_statsAbsValueAndPrev tL_statsAbsValueAndPrev) {
+        float abs;
+        boolean z;
+        double d = tL_statsAbsValueAndPrev.current;
+        double d2 = tL_statsAbsValueAndPrev.previous;
+        int i = (int) (d - d2);
+        if (d2 == 0.0d) {
+            abs = 0.0f;
+        } else {
+            abs = Math.abs((i / ((float) d2)) * 100.0f);
         }
+        String p0 = bm.p0((int) tL_statsAbsValueAndPrev.current, 0);
+        boolean z2 = true;
+        String str = "";
+        if (i != 0 && abs != 0.0f) {
+            int i2 = (int) abs;
+            if (abs == i2) {
+                Locale locale = Locale.ENGLISH;
+                if (i > 0) {
+                    str = "+";
+                }
+                str = (str + bm.p0(i, 0)) + " (" + i2 + "%)";
+            } else {
+                Locale locale2 = Locale.ENGLISH;
+                if (i > 0) {
+                    str = "+";
+                }
+                str = String.format(locale2, "%s (%.1f%s)", str + bm.p0(i, 0), Float.valueOf(abs), "%");
+            }
+        }
+        if (i >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (i == 0 && tL_statsAbsValueAndPrev.current == 0.0d) {
+            z2 = false;
+        }
+        Boolean valueOf = Boolean.valueOf(z);
+        Boolean valueOf2 = Boolean.valueOf(z2);
+        uga ugaVar = new uga((byte) 16, false);
+        ugaVar.b = p0;
+        ugaVar.e = str;
+        ugaVar.c = valueOf;
+        ugaVar.d = valueOf2;
+        return ugaVar;
     }
 }

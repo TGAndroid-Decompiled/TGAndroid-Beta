@@ -1,28 +1,17 @@
 package defpackage;
-public final class yhe extends rhc {
-    public boolean b;
-    public final Object c;
+public final class yhe implements sy7 {
+    public static final yhe a = new Object();
 
-    public yhe(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.b) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.b) {
-            this.b = true;
-            return this.c;
-        }
-        ka5.n();
-        return null;
+        throw new ClassCastException();
     }
 }

@@ -1,17 +1,28 @@
 package defpackage;
-public final class lce implements nx7 {
-    public static final lce a = new Object();
 
-    static {
-        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)));
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class lce implements IInterface {
+    public final IBinder a;
+
+    public lce(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
+        }
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

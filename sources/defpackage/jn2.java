@@ -1,129 +1,155 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
-import android.view.View;
-import android.widget.TextView;
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class jn2 extends xfc {
-    public static final int b = 0;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.RectF;
+import android.net.Uri;
+import android.view.TextureView;
+import org.telegram.messenger.ImageReceiver;
+public final class jn2 {
+    public int a;
+    public final gn b;
+    public final ImageReceiver c;
+    public in2 d;
+    public TextureView e;
+    public boolean f;
+    public zm2 h;
+    public boolean m;
+    public pgb n;
+    public ValueAnimator o;
+    public final kn2 p;
+    public volatile long g = -1;
+    public boolean i = false;
+    public final RectF j = new RectF();
+    public final RectF k = new RectF();
+    public float l = 1.0f;
 
-    static {
-        xfc.h(new xfc());
+    public jn2(kn2 kn2Var) {
+        this.p = kn2Var;
+        this.b = new gn(kn2Var, 0L, 1200L, t63.g);
+        this.c = new ImageReceiver(kn2Var);
     }
 
-    @Override
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        boolean z2;
+    public final void a(pgb pgbVar) {
+        String str;
         float f;
-        kn2 kn2Var = (kn2) view;
-        boolean z3 = false;
-        if (yfcVar.v == 1) {
-            z2 = true;
-        } else {
-            z2 = false;
+        in2 in2Var = this.d;
+        if (in2Var != null) {
+            in2Var.pause();
+            this.d.release(null);
+            this.d = null;
         }
-        kn2Var.setGrid(z2);
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) yfcVar.H;
-        TextView textView = kn2Var.d;
-        TextView textView2 = kn2Var.c;
-        gf0 gf0Var = kn2Var.b;
-        sr5 sr5Var = null;
-        if (TextUtils.isEmpty(nftitem.name)) {
-            textView2.setText(fg6.M0(2131742769, null));
-        } else {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nftitem.name);
-            int indexOf = nftitem.name.indexOf(35);
-            if (indexOf >= 0) {
-                spannableStringBuilder.setSpan(new CharacterStyle(), indexOf, spannableStringBuilder.length(), 33);
-            }
-            textView2.setText(spannableStringBuilder);
+        TextureView textureView = this.e;
+        if (textureView != null) {
+            bm.E2(textureView);
+            this.e = null;
         }
-        String b2 = kn2.b(nftitem, "Model");
-        String b3 = kn2.b(nftitem, "Backdrop");
-        if (!TextUtils.isEmpty(b2) && !TextUtils.isEmpty(b3)) {
-            textView.setText(fg6.V(null, null, 2131742767, b2, b3));
+        this.f = false;
+        this.n = pgbVar;
+        StringBuilder sb = new StringBuilder();
+        Point point = bm.q;
+        sb.append((int) Math.ceil(point.x / bm.p));
+        sb.append("_");
+        sb.append((int) Math.ceil(point.y / bm.p));
+        if (pgbVar != null && pgbVar.K) {
+            str = "_g";
         } else {
-            textView.setText(nftitem.description);
+            str = "";
         }
-        sr5 c = kn2.c(nftitem, !kn2Var.f);
-        int w0 = svb.w0(svb.y6, kn2Var.a);
-        Drawable mutate = kn2Var.getContext().getResources().getDrawable(2131232868).mutate();
-        mutate.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-        if (kn2Var.f) {
-            f = 11.0f;
-        } else {
-            f = 8.0f;
-        }
-        ShapeDrawable b0 = svb.b0(ul.M(f), svb.r1(0.1f, w0));
-        uo2 uo2Var = new uo2(b0, mutate);
-        kn2Var.h = mutate;
-        kn2Var.n = b0;
-        kn2Var.r = w0;
-        if (c != null) {
-            if (kn2Var.f) {
-                if (nftitem.image_small != null && nftitem.image != null) {
-                    sr5Var = kn2.c(nftitem, true);
-                }
-                gf0Var.a.Z(c, "160_160", sr5Var, "100_100", uo2Var, 0L, null, nftitem, 0);
-                gf0Var.f();
+        String k = k10.k(sb, str, "_exif");
+        pgb pgbVar2 = this.n;
+        kn2 kn2Var = this.p;
+        ImageReceiver imageReceiver = this.c;
+        if (pgbVar2 == null) {
+            imageReceiver.f();
+        } else if (pgbVar2.K) {
+            Bitmap bitmap = pgbVar2.M0;
+            if (bitmap != null) {
+                imageReceiver.f0(bitmap);
             } else {
-                gf0Var.n(c, "46_46", uo2Var, nftitem);
+                Bitmap bitmap2 = pgbVar2.b1;
+                if (bitmap2 != null) {
+                    imageReceiver.f0(bitmap2);
+                } else {
+                    String str2 = pgbVar2.N;
+                    if (str2 != null) {
+                        imageReceiver.e0(str2, k, null, null, 0L);
+                    } else {
+                        imageReceiver.f();
+                    }
+                }
             }
+            TextureView textureView2 = new TextureView(kn2Var.getContext());
+            this.e = textureView2;
+            kn2Var.addView(textureView2);
+            in2 in2Var2 = new in2(this, (byte) 0);
+            this.d = in2Var2;
+            in2Var2.allowMultipleInstances(true);
+            this.d.with(this.e);
+            this.d.preparePlayer(Uri.fromFile(this.n.L), false, 1.0f);
+            in2 in2Var3 = this.d;
+            if (!kn2Var.w0) {
+                pgb pgbVar3 = this.n;
+                if (!pgbVar3.Y && kn2Var.o0) {
+                    f = pgbVar3.P;
+                    in2Var3.setVolume(f);
+                    if (!kn2Var.o0 && !kn2Var.r0) {
+                        this.d.pause();
+                    } else {
+                        this.d.play();
+                    }
+                }
+            }
+            f = 0.0f;
+            in2Var3.setVolume(f);
+            if (!kn2Var.o0) {
+            }
+            this.d.play();
         } else {
-            gf0Var.setImageDrawable(uo2Var);
+            imageReceiver.e0(pgbVar2.L.getAbsolutePath(), k, null, null, 0L);
         }
-        if (z && !kn2Var.f) {
-            z3 = true;
-        }
-        kn2Var.e = z3;
-        kn2Var.updateColors();
         kn2Var.invalidate();
     }
 
-    @Override
-    public final boolean c(yfc yfcVar, yfc yfcVar2) {
-        if (e(yfcVar, yfcVar2)) {
-            TL_wallet.nftItem nftitem = (TL_wallet.nftItem) yfcVar.H;
-            TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) yfcVar2.H;
-            if (nftitem != nftitem2) {
-                if (nftitem == null || nftitem2 == null || !Objects.equals(nftitem.name, nftitem2.name) || !Objects.equals(nftitem.image, nftitem2.image) || !Objects.equals(nftitem.image_small, nftitem2.image_small) || !Objects.equals(nftitem.description, nftitem2.description) || !Objects.equals(nftitem.attributes, nftitem2.attributes) || !Objects.equals(nftitem.extra, nftitem2.extra)) {
-                    return false;
-                }
-                return true;
+    public final void b(zm2 zm2Var, boolean z) {
+        zm2 zm2Var2 = this.h;
+        if (zm2Var != null) {
+            this.h = zm2Var;
+        }
+        ValueAnimator valueAnimator = this.o;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.o = null;
+        }
+        RectF rectF = this.k;
+        kn2 kn2Var = this.p;
+        if (z) {
+            boolean z2 = this.i;
+            RectF rectF2 = this.j;
+            if (!z2) {
+                kn2Var.k(rectF2, zm2Var);
+            } else {
+                bm.Y1(this.l, rectF2, rectF, rectF2);
             }
-            return true;
+            if (zm2Var == null) {
+                kn2Var.k(rectF, zm2Var2);
+            } else {
+                kn2Var.j(rectF, zm2Var);
+            }
+            this.l = 0.0f;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.o = ofFloat;
+            ofFloat.addUpdateListener(new kf0(this, (byte) 3));
+            this.o.addListener(new ni2(this, (byte) 1));
+            this.o.setInterpolator(t63.h);
+            this.o.setDuration(360L);
+            this.o.start();
+        } else {
+            kn2Var.j(rectF, zm2Var);
+            this.l = 1.0f;
         }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        return new kn2(context, nvbVar);
-    }
-
-    @Override
-    public final boolean e(yfc yfcVar, yfc yfcVar2) {
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) yfcVar.H;
-        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) yfcVar2.H;
-        if (nftitem != null && nftitem2 != null) {
-            return TextUtils.equals(nftitem.address, nftitem2.address);
-        }
-        if (nftitem == nftitem2) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
+        kn2Var.invalidate();
+        this.i = true;
     }
 }

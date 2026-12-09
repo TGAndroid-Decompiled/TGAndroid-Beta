@@ -1,42 +1,69 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class cs2 implements w0a {
-    public final byte a;
-    public final Object b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class cs2 extends c4 {
+    public static final Parcelable.Creator<cs2> CREATOR = new eud((byte) 6);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    public cs2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public cs2(int i, int i2, int i3, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof cs2)) {
+            return false;
+        }
+        cs2 cs2Var = (cs2) obj;
+        if (this.a != cs2Var.a || this.b != cs2Var.b || this.c != cs2Var.c || this.d != cs2Var.d) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        int i2 = this.b;
+        int length2 = String.valueOf(i2).length();
+        int i3 = this.c;
+        int length3 = String.valueOf(i3).length();
+        boolean z = this.d;
+        StringBuilder sb = new StringBuilder(length + 55 + length2 + 19 + length3 + 13 + String.valueOf(z).length() + 1);
+        sb.append("ComplianceOptions{callerProductId=");
+        sb.append(i);
+        sb.append(", dataOwnerProductId=");
+        sb.append(i2);
+        sb.append(", processingReason=");
+        sb.append(i3);
+        sb.append(", isUserData=");
+        sb.append(z);
+        sb.append("}");
+        return sb.toString();
     }
 
     @Override
-    public final Bundle c() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Bundle bundle = new Bundle();
-                es2 es2Var = ((ks2) obj).x;
-                es2Var.getClass();
-                HashMap hashMap = es2Var.b;
-                bundle.putIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS", new ArrayList<>(hashMap.values()));
-                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS", new ArrayList<>(hashMap.keySet()));
-                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS", new ArrayList<>(es2Var.d));
-                bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) es2Var.g.clone());
-                return bundle;
-            case 1:
-                ns4 ns4Var = (ns4) obj;
-                do {
-                } while (ns4.v(ns4Var.t()));
-                ns4Var.L.e(k76.ON_STOP);
-                return new Bundle();
-            case 2:
-                return ((pt4) obj).Y();
-            default:
-                return q0a.a((q0a) obj);
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        r7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        r7f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        r7f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        r7f.s(parcel, r);
     }
 }

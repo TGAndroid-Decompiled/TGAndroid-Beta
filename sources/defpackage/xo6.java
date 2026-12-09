@@ -1,149 +1,75 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-public final class xo6 extends LinkedHashMap {
-    public static final xo6 b;
-    public boolean a = true;
+import android.os.Build;
+public final class xo6 implements Runnable {
+    public final byte a;
+    public final cp6 b;
 
-    static {
-        xo6 xo6Var = new xo6();
-        b = xo6Var;
-        xo6Var.a = false;
-    }
-
-    public final void b() {
-        if (this.a) {
-            return;
-        }
-        i8d.b();
-    }
-
-    public final xo6 c() {
-        if (isEmpty()) {
-            return new xo6();
-        }
-        ?? linkedHashMap = new LinkedHashMap(this);
-        linkedHashMap.a = true;
-        return linkedHashMap;
+    public xo6(cp6 cp6Var, byte b) {
+        this.a = b;
+        this.b = cp6Var;
     }
 
     @Override
-    public final void clear() {
-        b();
-        super.clear();
-    }
-
-    @Override
-    public final Set entrySet() {
-        if (isEmpty()) {
-            return Collections.EMPTY_SET;
-        }
-        return super.entrySet();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        if (obj instanceof Map) {
-            Map map = (Map) obj;
-            if (this != map) {
-                if (size() == map.size()) {
-                    for (Map.Entry entry : entrySet()) {
-                        if (map.containsKey(entry.getKey())) {
-                            Object value = entry.getValue();
-                            Object obj2 = map.get(entry.getKey());
-                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
-                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
-                                continue;
-                            } else {
-                                equals = value.equals(obj2);
-                                continue;
-                            }
-                            if (!equals) {
-                                return false;
-                            }
-                        } else {
-                            return false;
-                        }
-                    }
-                    return true;
+    public final void run() {
+        v45 v45Var;
+        y45[] y45VarArr;
+        byte b = this.a;
+        cp6 cp6Var = this.b;
+        switch (b) {
+            case 0:
+                if (Build.VERSION.SDK_INT >= 31 && (v45Var = cp6Var.X) != null) {
+                    v45Var.c.d = 0L;
+                    cp6Var.Y.c.d = 0L;
+                    cp6Var.d0();
+                    return;
                 }
-                return false;
-            }
-            return true;
+                return;
+            case 1:
+                bm.E2(cp6Var.U);
+                return;
+            case 2:
+                cp6Var.p0();
+                return;
+            case 3:
+                ta1.k0(cp6Var);
+                return;
+            case 4:
+                cp6Var.q0();
+                return;
+            case 5:
+                new sr7(cp6Var, cp6Var.getParentActivity()).show();
+                return;
+            case 6:
+                cp6Var.presentFragment(new ta1(lu2.k("needFinishFragment", false)));
+                return;
+            case 7:
+                cp6Var.h0();
+                return;
+            case 8:
+                cp6Var.i0(false);
+                return;
+            default:
+                if (cp6Var.getParentActivity() != null && (y45VarArr = cp6Var.O) != null) {
+                    y45 y45Var = y45VarArr[5];
+                    float width = ((y45Var.getWidth() / 2.0f) + (cp6Var.b.getWidth() - ((y45Var.getX() + cp6Var.J.getX()) + y45Var.getWidth()))) / bm.p;
+                    yl5 yl5Var = new yl5(cp6Var.getParentActivity(), 3);
+                    cp6Var.U = yl5Var;
+                    yl5Var.setTranslationY(bm.M(4.0f) + (-cp6Var.P));
+                    cp6Var.U.setPadding(bm.M(7.33f), 0, bm.M(7.33f), 0);
+                    cp6Var.U.q(false);
+                    cp6Var.U.j(true);
+                    cp6Var.U.u(kh6.M0(2131743887, null));
+                    cp6Var.U.o(1.0f, (-width) + 7.33f);
+                    cp6Var.b.addView(cp6Var.U, k1f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
+                    yl5 yl5Var2 = cp6Var.U;
+                    yl5Var2.r0 = new xo6(cp6Var, (byte) 1);
+                    yl5Var2.d = 8000L;
+                    yl5Var2.w();
+                    am5.r.b();
+                    return;
+                }
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            Object key = entry.getKey();
-            int i2 = 1;
-            if (key instanceof byte[]) {
-                byte[] bArr = (byte[]) key;
-                int length = bArr.length;
-                Charset charset = yv5.a;
-                hashCode = length;
-                for (byte b2 : bArr) {
-                    hashCode = (hashCode * 31) + b2;
-                }
-                if (hashCode == 0) {
-                    hashCode = 1;
-                }
-            } else {
-                hashCode = key.hashCode();
-            }
-            Object value = entry.getValue();
-            if (value instanceof byte[]) {
-                byte[] bArr2 = (byte[]) value;
-                int length2 = bArr2.length;
-                Charset charset2 = yv5.a;
-                int i3 = length2;
-                for (byte b3 : bArr2) {
-                    i3 = (i3 * 31) + b3;
-                }
-                if (i3 != 0) {
-                    i2 = i3;
-                }
-            } else {
-                i2 = value.hashCode();
-            }
-            i += hashCode ^ i2;
-        }
-        return i;
-    }
-
-    @Override
-    public final Object put(Object obj, Object obj2) {
-        b();
-        Charset charset = yv5.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override
-    public final void putAll(Map map) {
-        b();
-        for (Object obj : map.keySet()) {
-            Charset charset = yv5.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        b();
-        return super.remove(obj);
     }
 }

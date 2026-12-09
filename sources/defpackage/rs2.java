@@ -1,64 +1,142 @@
 package defpackage;
 
+import android.app.Dialog;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
-public final class rs2 implements v39 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.window.OnBackInvokedDispatcher;
+public class rs2 extends Dialog implements b96, s1a {
+    public d96 a;
+    public final oy b;
+    public final oz7 c;
 
-    public rs2(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public rs2(Context context, int i) {
+        super(context, i);
+        this.b = new oy(this);
+        this.c = new oz7(new ab2(this, (byte) 15));
+    }
+
+    public static final void b(rs2 rs2Var) {
+        super.onBackPressed();
+    }
+
+    public final void a() {
+        Window window = getWindow();
+        window.getClass();
+        View decorView = window.getDecorView();
+        decorView.getClass();
+        decorView.setTag(2131296731, this);
+        Window window2 = getWindow();
+        window2.getClass();
+        View decorView2 = window2.getDecorView();
+        decorView2.getClass();
+        decorView2.setTag(2131296732, this);
+        Window window3 = getWindow();
+        window3.getClass();
+        View decorView3 = window3.getDecorView();
+        decorView3.getClass();
+        decorView3.setTag(2131296733, this);
     }
 
     @Override
-    public final Object get() {
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                as2 as2Var = (as2) obj;
-                return as2Var.f.d0(new vn2(as2Var, (ss2) obj2));
-            case 1:
-                return new dk5((Context) obj2, (String) obj);
-            default:
-                ol4 ol4Var = (ol4) obj2;
-                Context context = (Context) obj;
-                String d = ol4Var.d();
-                e59 e59Var = (e59) ol4Var.d.b(e59.class);
-                ?? obj3 = new Object();
-                int i = Build.VERSION.SDK_INT;
-                if (i >= 24) {
-                    if (i >= 24) {
-                        context = oi0.d(context);
-                    } else {
-                        context = null;
-                    }
-                }
-                SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.common.prefs:".concat(d), 0);
-                boolean z = true;
-                if (sharedPreferences.contains("firebase_data_collection_default_enabled")) {
-                    z = sharedPreferences.getBoolean("firebase_data_collection_default_enabled", true);
-                } else {
-                    try {
-                        PackageManager packageManager = context.getPackageManager();
-                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_data_collection_default_enabled")) {
-                            z = applicationInfo.metaData.getBoolean("firebase_data_collection_default_enabled");
-                        }
-                    } catch (PackageManager.NameNotFoundException unused) {
-                    }
-                }
-                obj3.a = z;
-                return obj3;
+    public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        view.getClass();
+        a();
+        super.addContentView(view, layoutParams);
+    }
+
+    @Override
+    public final np g() {
+        return (np) this.b.d;
+    }
+
+    @Override
+    public final d96 m() {
+        d96 d96Var = this.a;
+        if (d96Var == null) {
+            d96 d96Var2 = new d96(this);
+            this.a = d96Var2;
+            return d96Var2;
         }
+        return d96Var;
+    }
+
+    @Override
+    public final void onBackPressed() {
+        this.c.a();
+    }
+
+    @Override
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        if (Build.VERSION.SDK_INT >= 33) {
+            OnBackInvokedDispatcher onBackInvokedDispatcher = getOnBackInvokedDispatcher();
+            onBackInvokedDispatcher.getClass();
+            oz7 oz7Var = this.c;
+            oz7Var.getClass();
+            oz7Var.e = onBackInvokedDispatcher;
+            oz7Var.b(oz7Var.g);
+        }
+        this.b.g(bundle);
+        d96 d96Var = this.a;
+        if (d96Var == null) {
+            d96Var = new d96(this);
+            this.a = d96Var;
+        }
+        d96Var.e(r86.ON_CREATE);
+    }
+
+    @Override
+    public final Bundle onSaveInstanceState() {
+        Bundle onSaveInstanceState = super.onSaveInstanceState();
+        onSaveInstanceState.getClass();
+        this.b.h(onSaveInstanceState);
+        return onSaveInstanceState;
+    }
+
+    @Override
+    public final void onStart() {
+        super.onStart();
+        d96 d96Var = this.a;
+        if (d96Var == null) {
+            d96Var = new d96(this);
+            this.a = d96Var;
+        }
+        d96Var.e(r86.ON_RESUME);
+    }
+
+    @Override
+    public void onStop() {
+        d96 d96Var = this.a;
+        if (d96Var == null) {
+            d96Var = new d96(this);
+            this.a = d96Var;
+        }
+        d96Var.e(r86.ON_DESTROY);
+        this.a = null;
+        super.onStop();
+    }
+
+    @Override
+    public void setContentView(View view) {
+        view.getClass();
+        a();
+        super.setContentView(view);
+    }
+
+    @Override
+    public void setContentView(int i) {
+        a();
+        super.setContentView(i);
+    }
+
+    @Override
+    public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        view.getClass();
+        a();
+        super.setContentView(view, layoutParams);
     }
 }

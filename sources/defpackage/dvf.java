@@ -1,19 +1,11 @@
 package defpackage;
-public final class dvf extends kkd {
-    public final transient Object[] e;
-
-    public dvf(Object[] objArr) {
-        super((byte) 5);
-        this.e = objArr;
+public final class dvf implements xx7 {
+    public static void a(long j) {
+        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dvf.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return 1;
+    public final String d(int i) {
+        return kh6.G(i + 1, "Minutes", new Object[0]);
     }
 }

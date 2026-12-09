@@ -1,45 +1,38 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.voip.VoIPService;
-public final class rb5 implements ly0 {
-    public final td5 a;
+import android.content.DialogInterface;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class rb5 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final xe5 b;
 
-    public rb5(td5 td5Var) {
-        this.a = td5Var;
+    public rb5(xe5 xe5Var, byte b) {
+        this.a = b;
+        this.b = xe5Var;
     }
 
     @Override
-    public final void a() {
-        CountDownLatch groupCallBottomSheetLatch;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && (groupCallBottomSheetLatch = sharedInstance.getGroupCallBottomSheetLatch()) != null) {
-            groupCallBottomSheetLatch.countDown();
-        }
-        td5 td5Var = this.a;
-        if (td5Var.v3 == 6) {
-            SharedPreferences e1 = qh7.e1();
-            if (!e1.getBoolean("reminderhint", false)) {
-                e1.edit().putBoolean("reminderhint", true).commit();
-                if (td5Var.c2 == null) {
-                    vk5 vk5Var = new vk5(td5Var.getContext(), 8);
-                    td5Var.c2 = vk5Var;
-                    vk5Var.setAlpha(0.0f);
-                    td5Var.c2.setVisibility(4);
-                    td5Var.c2.setShowingDuration(4000L);
-                    td5Var.b.addView(td5Var.c2, n0f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
-                    td5Var.c2.setText(fg6.M0(2131743032, null));
-                    td5Var.c2.b();
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        xe5 xe5Var = this.b;
+        switch (b) {
+            case 0:
+                e S = LaunchActivity.S();
+                if (xe5Var.n2 && (S instanceof kw1)) {
+                    ((kw1) S).ia(true, true);
+                    return;
                 }
-                td5Var.c2.setExtraTranslationY(-ul.m);
-                td5Var.c2.c(td5Var.r1);
-            }
+                return;
+            case 1:
+                xe5Var.dismiss();
+                return;
+            case 2:
+                xe5Var.g2 = null;
+                return;
+            default:
+                xe5Var.u3 = null;
+                return;
         }
-    }
-
-    @Override
-    public final boolean b() {
-        return true;
     }
 }

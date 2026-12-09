@@ -1,51 +1,261 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Color;
 import android.os.Build;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-public final class yd implements by7, fsa {
-    public final byte a;
-    public final FrameLayout b;
+import java.util.WeakHashMap;
+public final class yd extends ce {
+    public wd k;
+    public FrameLayout l;
+    public FrameLayout m;
+    public ValueAnimator n;
+    public final de o;
 
-    public yd(FrameLayout frameLayout, byte b) {
-        this.a = b;
-        this.b = frameLayout;
+    public yd(de deVar) {
+        super(deVar);
+        this.o = deVar;
     }
 
     @Override
-    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 1:
-                ce9 ce9Var = (ce9) recyclerView;
-                yl0.a(ce9Var, canvas, rectF, ce9Var, frameLayout);
-                return;
-            default:
-                ce9 ce9Var2 = (ce9) recyclerView;
-                yl0.a(ce9Var2, canvas, rectF, ce9Var2, frameLayout);
-                return;
+    public final void c() {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            this.n = null;
+            valueAnimator.cancel();
         }
     }
 
     @Override
-    public final zad w0(View view, zad zadVar) {
-        Rect rect = new Rect();
-        int i = Build.VERSION.SDK_INT;
-        wad wadVar = zadVar.a;
-        if (i >= 30) {
-            uu5 f = wadVar.f(527);
-            rect.set(f.a, f.b, f.c, f.d);
+    public final ValueAnimator e() {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f = this.k.b;
+        y0 y0Var = new y0(this, r1, (byte) 1);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+        ofFloat.addUpdateListener(new g0(y0Var, (byte) 5));
+        ofFloat.setDuration(220L).setInterpolator(t63.g);
+        this.n = ofFloat;
+        ValueAnimator[] valueAnimatorArr = {ofFloat};
+        return ofFloat;
+    }
+
+    @Override
+    public final View f() {
+        de deVar = this.o;
+        this.k = new FrameLayout(deVar.getContext());
+        FrameLayout frameLayout = new FrameLayout(deVar.getContext());
+        this.l = frameLayout;
+        this.k.addView(frameLayout, k1f.c(-1.0f, -1));
+        this.k.setOnClickListener(new View.OnClickListener(this) {
+            public final yd b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                yd ydVar = this.b;
+                switch (b) {
+                    case 0:
+                        de deVar2 = ydVar.o;
+                        if (deVar2.h1 && deVar2.i1 && deVar2.isShowing()) {
+                            deVar2.cancel();
+                            return;
+                        }
+                        return;
+                    default:
+                        de deVar3 = ydVar.o;
+                        new o7b(deVar3.getContext(), deVar3.P0).show();
+                        return;
+                }
+            }
+        });
+        if (deVar.X0 == null) {
+            qf0 qf0Var = new qf0(njc.t0, deVar.P0, deVar.getContext());
+            deVar.X0 = qf0Var;
+            w7f.a(qf0Var);
+            deVar.X0.setOnClickListener(new View.OnClickListener(this) {
+                public final yd b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onClick(View view) {
+                    byte b = r2;
+                    yd ydVar = this.b;
+                    switch (b) {
+                        case 0:
+                            de deVar2 = ydVar.o;
+                            if (deVar2.h1 && deVar2.i1 && deVar2.isShowing()) {
+                                deVar2.cancel();
+                                return;
+                            }
+                            return;
+                        default:
+                            de deVar3 = ydVar.o;
+                            new o7b(deVar3.getContext(), deVar3.P0).show();
+                            return;
+                    }
+                }
+            });
+        }
+        bm.E2(deVar.Y0);
+        bm.E2(deVar.X0);
+        FrameLayout frameLayout2 = new FrameLayout(deVar.getContext());
+        this.m = frameLayout2;
+        frameLayout2.setClipChildren(false);
+        this.m.addView(deVar.X0, k1f.c(-2.0f, -2));
+        this.l.addView(deVar.Y0, k1f.e(-2, -2, 17));
+        this.l.addView(this.m, k1f.d(-2, -2.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
+        wd wdVar = this.k;
+        m0 m0Var = new m0(this, (byte) 8);
+        WeakHashMap weakHashMap = aqc.a;
+        spc.i(wdVar, m0Var);
+        deVar.W0 = this.l;
+        return this.k;
+    }
+
+    @Override
+    public final float h() {
+        wd wdVar = this.k;
+        if (wdVar == null) {
+            return 0.0f;
+        }
+        return (Color.alpha(wdVar.a) / 255.0f) * this.k.b;
+    }
+
+    @Override
+    public final View i() {
+        return this.l;
+    }
+
+    @Override
+    public final View j() {
+        return this.m;
+    }
+
+    @Override
+    public final void l(Window window, boolean z) {
+        scf tbdVar;
+        boolean z2;
+        if (z) {
+            bm.T(window);
+            de deVar = this.o;
+            Activity X = bm.X(deVar.getContext());
+            if (X != null && X.getWindow() != null) {
+                Window window2 = X.getWindow();
+                sm9 sm9Var = new sm9(window2.getDecorView());
+                int i = Build.VERSION.SDK_INT;
+                if (i >= 35) {
+                    tbdVar = new vbd(window2, sm9Var);
+                } else if (i >= 30) {
+                    tbdVar = new vbd(window2, sm9Var);
+                } else if (i >= 26) {
+                    tbdVar = new tbd(window2, sm9Var);
+                } else {
+                    tbdVar = new tbd(window2, sm9Var);
+                }
+                int systemUiVisibility = window2.getDecorView().getSystemUiVisibility();
+                boolean z3 = true;
+                if (!tbdVar.c() && (systemUiVisibility & 8192) == 0) {
+                    z2 = false;
+                } else {
+                    z2 = true;
+                }
+                bm.q3(window, z2);
+                if (!tbdVar.b() && !bm.P0(window2)) {
+                    z3 = false;
+                }
+                bm.l3(deVar, z3);
+            }
+        }
+    }
+
+    @Override
+    public final boolean m() {
+        if (Build.VERSION.SDK_INT < 30 && this.o.R0) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void n(int i) {
+        de deVar = this.o;
+        ViewGroup.LayoutParams layoutParams = deVar.Y0.getLayoutParams();
+        if (layoutParams != null && layoutParams.width != i) {
+            layoutParams.width = i;
+            deVar.Y0.requestLayout();
+        }
+    }
+
+    @Override
+    public final void o(View view) {
+        this.o.setContentView(view, new ViewGroup.LayoutParams(-1, -1));
+    }
+
+    @Override
+    public final void p(WindowManager.LayoutParams layoutParams, boolean z) {
+        float f;
+        de deVar = this.o;
+        float f2 = 0.0f;
+        if (deVar.N0) {
+            f = deVar.O0;
         } else {
-            rect.set(wadVar.i().a, wadVar.i().b, wadVar.i().c, wadVar.i().d);
+            f = 0.0f;
         }
-        FrameLayout frameLayout = this.b;
-        frameLayout.setPadding(rect.left, rect.top, rect.right, rect.bottom + ul.n);
-        frameLayout.requestLayout();
-        return zadVar;
+        wd wdVar = this.k;
+        wdVar.a = vo2.o(-16777216, (int) (255.0f * f));
+        wdVar.invalidate();
+        layoutParams.width = -1;
+        layoutParams.height = -1;
+        int i = layoutParams.flags & (-3);
+        layoutParams.flags = i;
+        if (!z) {
+            f2 = f;
+        }
+        layoutParams.dimAmount = f2;
+        layoutParams.flags = (-2147483392) | i;
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 < 30) {
+            layoutParams.flags = i | (-2147417856);
+        }
+        bm.m(layoutParams);
+        if (i2 >= 30) {
+            ssa.e(layoutParams);
+        }
+        deVar.Y0.getLayoutParams().width = deVar.e();
+        if (z) {
+            this.i = true;
+            layoutParams.windowAnimations = 2131755178;
+        }
+    }
+
+    @Override
+    public final void q() {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f = this.k.b;
+        y0 y0Var = new y0(this, r1, (byte) 1);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 1.0f);
+        ofFloat.addUpdateListener(new g0(y0Var, (byte) 5));
+        ofFloat.setDuration(220L).setInterpolator(t63.g);
+        this.n = ofFloat;
+        ValueAnimator[] valueAnimatorArr = {ofFloat};
+        ofFloat.start();
     }
 }

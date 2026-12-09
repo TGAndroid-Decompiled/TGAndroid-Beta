@@ -1,10 +1,7 @@
 package defpackage;
-public interface hmb {
-    public static final esf B = new esf((byte) 26);
-
-    boolean j(or4 or4Var);
-
-    jmb v(or4 or4Var);
-
-    int y(or4 or4Var);
+public final class hmb extends b8f {
+    public static final hmb b = new b8f();
+    public static final hmb c = new b8f();
+    public static final hmb d = new b8f();
+    public static final hmb e = new b8f();
 }

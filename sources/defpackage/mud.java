@@ -1,16 +1,27 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class mud implements e6e, IInterface {
-    public final IBinder a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class mud {
+    public static final int a = 0;
 
-    public mud(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        mud.class.getClassLoader();
     }
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 }

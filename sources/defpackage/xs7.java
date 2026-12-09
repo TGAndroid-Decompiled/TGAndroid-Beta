@@ -1,58 +1,27 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class xs7 implements Runnable {
-    public final byte a;
-    public final ys7 b;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.graphics.Path;
+public final class xs7 extends mz8 implements tz5 {
+    private final Path b;
+    public final Matrix c;
 
-    public xs7(ys7 ys7Var, byte b) {
-        this.a = b;
-        this.b = ys7Var;
+    public xs7(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = new Matrix();
     }
 
     @Override
-    public final void run() {
-        int i;
-        byte b = this.a;
-        ys7 ys7Var = this.b;
-        switch (b) {
-            case 0:
-                ys7Var.f = null;
-                Utilities.e.b(new sj7(ys7Var, new ArrayList(ys7Var.b.entrySet()), (byte) 15));
-                return;
-            default:
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                try {
-                    File a = ys7Var.a();
-                    if (a.exists()) {
-                        SerializedData serializedData = new SerializedData(a);
-                        if (serializedData.readInt32(false) == 1) {
-                            i = serializedData.readInt32(false);
-                        } else {
-                            i = 0;
-                        }
-                        for (int i2 = 0; i2 < i; i2++) {
-                            String readString = serializedData.readString(false);
-                            ?? obj = new Object();
-                            obj.a = serializedData.readString(false);
-                            TLRPC.TL_textWithEntities TLdeserialize = TLRPC.TL_textWithEntities.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                            obj.b = TLdeserialize;
-                            if (readString != null && TLdeserialize != null) {
-                                linkedHashMap.put(readString, obj);
-                            }
-                        }
-                        serializedData.cleanup();
-                    }
-                } catch (Exception e) {
-                    if4.g(e, true);
-                }
-                ul.e3(new sj7(ys7Var, linkedHashMap, (byte) 16));
-                return;
+    public final void d(rz5 rz5Var) {
+        if (getAlpha() > 0.0f && (getBackground() instanceof qm0)) {
+            float scaleX = getScaleX();
+            float scaleY = getScaleY();
+            Matrix matrix = this.c;
+            matrix.setScale(scaleX, scaleY);
+            ((qm0) getBackground()).m().transform(matrix, this.b);
+            rz5Var.a(this.b);
         }
     }
 }

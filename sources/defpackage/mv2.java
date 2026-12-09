@@ -1,84 +1,39 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.net.Uri;
-import android.util.Log;
-import java.util.HashMap;
-public final class mv2 implements lld {
-    public String a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class mv2 implements Runnable {
+    public final byte a;
+    public final zkc b;
+    public final TLObject c;
+    public final TLRPC.TL_error d;
 
-    public mv2(String str) {
-        this.a = str;
-    }
-
-    public static mv2 a(r48 r48Var) {
-        String str;
-        String str2;
-        r48Var.O(2);
-        int A = r48Var.A();
-        int i = A >> 1;
-        int A2 = ((A & 1) << 5) | ((r48Var.A() >> 3) & 31);
-        if (i != 4 && i != 5 && i != 7 && i != 8) {
-            if (i == 9) {
-                str = "dvav";
-            } else if (i == 10) {
-                str = "dav1";
-            } else {
-                return null;
-            }
-        } else {
-            str = "dvhe";
-        }
-        StringBuilder sb = new StringBuilder(str);
-        String str3 = ".";
-        if (i >= 10) {
-            str2 = ".";
-        } else {
-            str2 = ".0";
-        }
-        sb.append(str2);
-        sb.append(i);
-        if (A2 < 10) {
-            str3 = ".0";
-        }
-        sb.append(str3);
-        sb.append(A2);
-        return new mv2(sb.toString());
+    public mv2(zkc zkcVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = zkcVar;
+        this.c = tLObject;
+        this.d = tL_error;
     }
 
     @Override
-    public final Object zzp() {
-        Object obj;
-        boolean z;
-        String str = this.a;
-        ContentResolver contentResolver = ljd.g.getContentResolver();
-        Uri uri = tuf.a;
-        synchronized (tuf.class) {
-            tuf.c(contentResolver);
-            obj = tuf.k;
-        }
-        HashMap hashMap = tuf.g;
-        Boolean bool = Boolean.FALSE;
-        Boolean bool2 = (Boolean) tuf.a(hashMap, str, bool);
-        if (bool2 != null) {
-            z = bool2.booleanValue();
-        } else {
-            String b = tuf.b(contentResolver, str);
-            boolean z2 = false;
-            if (b != null && !b.equals("")) {
-                if (tuf.c.matcher(b).matches()) {
-                    bool = Boolean.TRUE;
-                    z2 = true;
-                } else if (!tuf.d.matcher(b).matches()) {
-                    Log.w("Gservices", f10.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
+    public final void run() {
+        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.d;
+        TLObject tLObject = this.c;
+        zkc zkcVar = this.b;
+        switch (b) {
+            case 0:
+                zkcVar.a(tLObject, tL_error);
+                return;
+            default:
+                if (tLObject instanceof TLRPC.TL_payments_starsRevenueStats) {
+                    tL_starsRevenueStatus = ((TLRPC.TL_payments_starsRevenueStats) tLObject).status;
+                } else {
+                    tL_starsRevenueStatus = null;
                 }
-                tuf.e(obj, hashMap, str, bool);
-                z = z2;
-            }
-            bool = bool2;
-            tuf.e(obj, hashMap, str, bool);
-            z = z2;
+                zkcVar.a(tL_starsRevenueStatus, tL_error);
+                return;
         }
-        return Boolean.valueOf(z);
     }
 }

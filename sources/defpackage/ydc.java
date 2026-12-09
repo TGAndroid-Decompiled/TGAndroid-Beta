@@ -1,70 +1,72 @@
 package defpackage;
-public final class ydc {
-    public final byte[] a = new byte[10];
-    public boolean b;
-    public int c;
-    public long d;
-    public int e;
-    public int f;
-    public int g;
 
-    public final void a(p9c p9cVar, o9c o9cVar) {
-        if (this.c > 0) {
-            p9cVar.a(this.d, this.e, this.f, this.g, o9cVar);
-            this.c = 0;
-        }
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class ydc extends yf9 {
+    public final byte a = 0;
+    public int b;
+    public final Object c;
+
+    public ydc(jo0 jo0Var, int i) {
+        this.c = jo0Var;
+        this.b = i;
     }
 
-    public final void b(p9c p9cVar, long j, int i, int i2, int i3, o9c o9cVar) {
-        boolean z;
-        if (this.g <= i2 + i3) {
-            z = true;
-        } else {
-            z = false;
-        }
-        u4f.o("TrueHD chunk samples must be contiguous in the sample queue.", z);
-        if (this.b) {
-            int i4 = this.c;
-            int i5 = i4 + 1;
-            this.c = i5;
-            if (i4 == 0) {
-                this.d = j;
-                this.e = i;
-                this.f = 0;
-            }
-            this.f += i2;
-            this.g = i3;
-            if (i5 >= 16) {
-                a(p9cVar, o9cVar);
-            }
-        }
-    }
-
-    public final void c(ja4 ja4Var) {
-        char c;
-        if (!this.b) {
-            int i = 0;
-            byte[] bArr = this.a;
-            ja4Var.b(0, 10, bArr);
-            ja4Var.j();
-            if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
-                byte b = bArr[7];
-                if ((b & 254) == 186) {
-                    if ((b & 255) == 187) {
-                        i = 1;
-                    }
-                    if (i != 0) {
-                        c = '\t';
-                    } else {
-                        c = '\b';
-                    }
-                    i = 40 << ((bArr[c] >> 4) & 7);
+    @Override
+    public final void a(RecyclerView recyclerView, int i) {
+        i2d i2dVar;
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    this.b = 0;
+                    return;
                 }
-            }
-            if (i == 0) {
                 return;
-            }
-            this.b = true;
+            default:
+                if (i == 1 && (i2dVar = ((ozc) ((jo0) this.c).c).o0) != null) {
+                    i2dVar.a();
+                    return;
+                }
+                return;
         }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                bec becVar = (bec) obj;
+                pec pecVar = becVar.j1;
+                this.b += i2;
+                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > bm.M(96.0f)) {
+                    View findFocus = pecVar.findFocus();
+                    if (findFocus == null) {
+                        findFocus = pecVar;
+                    }
+                    bm.w1(findFocus);
+                }
+                if (i2 != 0 && pecVar.c()) {
+                    becVar.k1 = pecVar.getContentTopOffset();
+                    becVar.b.invalidate();
+                    return;
+                }
+                return;
+            default:
+                int i3 = this.b;
+                ozc ozcVar = (ozc) ((jo0) obj).c;
+                if (i3 == 0) {
+                    ozcVar.I0();
+                    return;
+                } else {
+                    recyclerView.post(new wxc(ozcVar, (byte) 9));
+                    return;
+                }
+        }
+    }
+
+    public ydc(bec becVar) {
+        this.c = becVar;
     }
 }

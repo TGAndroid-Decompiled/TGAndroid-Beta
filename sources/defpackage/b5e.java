@@ -1,59 +1,83 @@
 package defpackage;
-public final class b5e implements y7e {
-    public final zvd a;
-    public final mbe b;
-    public final osd c;
 
-    public b5e(mbe mbeVar, osd osdVar, zvd zvdVar) {
-        this.b = mbeVar;
-        osdVar.getClass();
-        this.c = osdVar;
-        this.a = zvdVar;
-    }
+import java.util.ListIterator;
+public final class b5e extends lic implements ListIterator {
+    public final int b;
+    public int c;
+    public final j5e d;
 
-    @Override
-    public final Object a() {
-        return ((xvd) this.a.a(5)).c();
-    }
-
-    @Override
-    public final void b(Object obj) {
-        this.b.getClass();
-        ((zvd) obj).zzjp.d = false;
-        this.c.getClass();
-        gu2.t(obj);
-        throw null;
-    }
-
-    @Override
-    public final void c(java.lang.Object r7, byte[] r8, int r9, int r10, defpackage.ynd r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b5e.c(java.lang.Object, byte[], int, int, ynd):void");
-    }
-
-    @Override
-    public final void d(zvd zvdVar, zvd zvdVar2) {
-        j8e.a(this.b, zvdVar, zvdVar2);
-    }
-
-    @Override
-    public final int e(zvd zvdVar) {
-        this.b.getClass();
-        return zvdVar.zzjp.hashCode();
-    }
-
-    @Override
-    public final boolean f(zvd zvdVar, zvd zvdVar2) {
-        this.b.getClass();
-        if (!zvdVar.zzjp.equals(zvdVar2.zzjp)) {
-            return false;
+    public b5e(j5e j5eVar, int i) {
+        super((byte) 11);
+        int size = j5eVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = j5eVar;
+            return;
         }
-        return true;
+        hu3.g(mff.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final boolean g(Object obj) {
-        this.c.getClass();
-        gu2.t(obj);
-        throw null;
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        pb5.o();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        pb5.o();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

@@ -1,66 +1,65 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class jl extends ClickableSpan {
+import android.graphics.Bitmap;
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
+public final class jl implements PixelCopy.OnPixelCopyFinishedListener {
     public final byte a;
-    public final Runnable b;
+    public final Object b;
+    public final Object c;
 
-    public jl(Runnable runnable, byte b) {
+    public jl(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                runnable.run();
-                return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                runnable.run();
-                return;
-            case 3:
-                runnable.run();
-                return;
-            case 4:
-                runnable.run();
-                return;
-            default:
-                runnable.run();
-                return;
-        }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
+    public final void onPixelCopyFinished(int i) {
+        boolean z;
         switch (this.a) {
             case 0:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(textPaint.linkColor);
+                boolean[] zArr = (boolean[]) this.b;
+                CountDownLatch countDownLatch = (CountDownLatch) this.c;
+                if (i == 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                zArr[0] = z;
+                countDownLatch.countDown();
                 return;
             case 1:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 3:
-                textPaint.setUnderlineText(false);
-                return;
-            case 4:
-                textPaint.setUnderlineText(false);
+                zs0 zs0Var = (zs0) this.b;
+                Bitmap bitmap = (Bitmap) this.c;
+                zs0Var.getClass();
+                if (i == 0) {
+                    float f = 0.0f;
+                    for (int i2 = 0; i2 < 16; i2++) {
+                        for (int i3 = 0; i3 < 4; i3++) {
+                            f += bm.B(bitmap.getPixel(i2, i3));
+                        }
+                    }
+                    float f2 = f / 64.0f;
+                    bitmap.recycle();
+                    if (Math.abs(f2 - zs0Var.r) >= 0.02f) {
+                        zs0Var.r = f2;
+                        zs0Var.checkSystemBarColors();
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                textPaint.setUnderlineText(false);
+                hq6 hq6Var = (hq6) this.b;
+                Bitmap bitmap2 = (Bitmap) this.c;
+                hq6Var.h = false;
+                if (!hq6Var.i && i == 0) {
+                    hq6Var.f = hq6Var.e;
+                    hq6Var.e = bitmap2;
+                    hq6Var.a.run();
+                    return;
+                }
                 return;
         }
     }

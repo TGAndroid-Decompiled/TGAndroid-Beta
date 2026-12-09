@@ -1,136 +1,40 @@
 package defpackage;
+public final class jd4 implements Runnable {
+    public final byte a;
+    public final int[] b;
+    public final int c;
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-public final class jd4 {
-    public final rd4 a;
-    public final int b;
-    public final String c;
-    public final ArrayList d = new ArrayList();
-    public final dy3 e = new dy3(this, (byte) 17);
-
-    public jd4(int i, String str) {
-        this.b = i;
-        this.c = kd4.i(i);
-        this.a = new rd4(new du3((byte) 23), str, this);
+    public jd4(int[] iArr, int i) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.b = iArr;
     }
 
-    public final void a() {
-        LinkedHashMap linkedHashMap;
-        HashMap hashMap;
-        int i;
-        int i2;
-        long j;
-        String str;
-        ul.r(this.e);
-        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
-        int i3 = 0;
-        kd4.a(kd4.j.i(0, 0, elapsedRealtime, true));
-        LinkedHashMap linkedHashMap2 = new LinkedHashMap();
-        HashMap hashMap2 = new HashMap();
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList.get(i4);
-            i4++;
-            od4 od4Var = (od4) obj;
-            TLRPC.InputPeer j2 = kd4.j(this.b, od4Var.c, 0L, od4Var.a, od4Var.b);
-            if (j2 != null) {
-                StringBuilder sb = new StringBuilder();
-                sb.append(od4Var.c);
-                if (j2 instanceof TLRPC.TL_inputPeerChannelFromMessage) {
-                    str = "/" + od4Var.a + ":" + od4Var.b;
-                } else {
-                    str = "";
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                od4.j.f(i, iArr[0], 0, false);
+                return;
+            case 1:
+                bm.f3(new jd4((byte) 2, i, iArr));
+                return;
+            default:
+                int i2 = iArr[0];
+                if (i2 != 0) {
+                    od4.a(od4.j.f(i, i2, 0, false));
+                    return;
                 }
-                sb.append(str);
-                String sb2 = sb.toString();
-                if (!linkedHashMap2.containsKey(sb2)) {
-                    linkedHashMap2.put(sb2, new ArrayList());
-                }
-                ((ArrayList) linkedHashMap2.get(sb2)).add(od4Var);
-                hashMap2.put(sb2, j2);
-            }
+                return;
         }
-        arrayList.clear();
-        Iterator it = linkedHashMap2.keySet().iterator();
-        while (it.hasNext()) {
-            String str2 = (String) it.next();
-            List list = (List) linkedHashMap2.get(str2);
-            ArrayList arrayList2 = new ArrayList();
-            int i5 = i3;
-            while (i5 < list.size()) {
-                int i6 = i5 + 100;
-                arrayList2.add(list.subList(i5, Math.min(list.size(), i6)));
-                i5 = i6;
-            }
-            int size2 = arrayList2.size();
-            int i7 = i3;
-            while (i7 < size2) {
-                Object obj2 = arrayList2.get(i7);
-                i7++;
-                TLRPC.TL_messages_reportReadMetrics tL_messages_reportReadMetrics = new TLRPC.TL_messages_reportReadMetrics();
-                tL_messages_reportReadMetrics.peer = (TLRPC.InputPeer) hashMap2.get(str2);
-                tL_messages_reportReadMetrics.metrics = new ArrayList<>();
-                for (od4 od4Var2 : (List) obj2) {
-                    TLRPC.TL_inputMessageReadMetric tL_inputMessageReadMetric = new TLRPC.TL_inputMessageReadMetric();
-                    int i8 = od4Var2.e;
-                    ld4 ld4Var = od4Var2.j;
-                    tL_inputMessageReadMetric.msg_id = i8;
-                    Iterator it2 = it;
-                    tL_inputMessageReadMetric.view_id = od4Var2.d;
-                    tL_inputMessageReadMetric.time_in_view_ms = od4Var2.f;
-                    tL_inputMessageReadMetric.active_time_in_view_ms = od4Var2.g;
-                    tL_inputMessageReadMetric.height_to_viewport_ratio_permille = od4Var2.h;
-                    tL_inputMessageReadMetric.seen_range_ratio_permille = od4Var2.i;
-                    tL_inputMessageReadMetric.flags = 24;
-                    tL_inputMessageReadMetric.surface = od4Var2.k;
-                    tL_inputMessageReadMetric.event_time = od4Var2.l;
-                    if (ld4Var != null) {
-                        String str3 = ld4Var.c;
-                        if (str3 != null) {
-                            i = 4;
-                        } else {
-                            i = 0;
-                        }
-                        Long l = ld4Var.a;
-                        if (l != null) {
-                            i2 = 3;
-                        } else {
-                            i2 = 0;
-                        }
-                        tL_inputMessageReadMetric.flags = 24 | i | i2;
-                        if (l != null) {
-                            j = l.longValue();
-                        } else {
-                            j = 0;
-                        }
-                        linkedHashMap = linkedHashMap2;
-                        hashMap = hashMap2;
-                        tL_inputMessageReadMetric.recommendation_id = j;
-                        tL_inputMessageReadMetric.recommendation_rank = ld4Var.b;
-                        tL_inputMessageReadMetric.recommendation_role = str3;
-                    } else {
-                        linkedHashMap = linkedHashMap2;
-                        hashMap = hashMap2;
-                    }
-                    tL_messages_reportReadMetrics.metrics.add(tL_inputMessageReadMetric);
-                    linkedHashMap2 = linkedHashMap;
-                    hashMap2 = hashMap;
-                    it = it2;
-                }
-                kd4.k(this.c, this.b, tL_messages_reportReadMetrics, new sg2((byte) 0), elapsedRealtime + 3600);
-                linkedHashMap2 = linkedHashMap2;
-                hashMap2 = hashMap2;
-                i3 = 0;
-                it = it;
-            }
-        }
+    }
+
+    public jd4(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = iArr;
+        this.c = i;
     }
 }

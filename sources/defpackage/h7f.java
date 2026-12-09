@@ -1,19 +1,17 @@
 package defpackage;
+public final class h7f implements sy7 {
+    public static final h7f a = new Object();
 
-import android.os.Parcel;
-import android.os.RemoteException;
-public abstract class h7f {
-    public static void a(po5 po5Var) {
-        if (po5Var != null) {
-            try {
-                oo5 oo5Var = (oo5) po5Var;
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                obtain.writeInt(0);
-                oo5Var.a.transact(3006, obtain, null, 1);
-                obtain.recycle();
-            } catch (RemoteException unused) {
-            }
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

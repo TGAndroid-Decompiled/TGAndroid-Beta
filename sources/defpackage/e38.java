@@ -1,35 +1,70 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class e38 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final q38 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.widget.TextView;
+public final class e38 extends TextView {
+    public boolean a;
+    public Drawable b;
 
-    public e38(q38 q38Var, byte b) {
-        this.a = b;
-        this.b = q38Var;
+    public e38(Context context) {
+        super(context);
+        setTextColor(-1);
+        setTextSize(1, 14.0f);
+        setCurrent(false);
+        setEllipsize(TextUtils.TruncateAt.END);
+        setSingleLine();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        q38 q38Var = this.b;
-        switch (b) {
-            case 0:
-                q38Var.B1 = 0.0f;
-                q38Var.z1.setAlpha(1.0f);
-                q38Var.z1.setVisibility(8);
-                q38Var.z1.k();
-                return;
-            case 1:
-                q38Var.T1.setTranslationY(0.0f);
-                return;
-            default:
-                q38Var.W1 = false;
-                q38Var.T1.setTranslationY(0.0f);
-                q38Var.n0();
-                return;
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, bm.M(-1.0f));
+        super.onDraw(canvas);
+        canvas.restore();
+        if (this.a) {
+            int E = js8.E(16.0f, getHeight(), 2);
+            boolean z = kh6.a0;
+            Drawable drawable = this.b;
+            if (z) {
+                drawable.setBounds(bm.M(7.0f), E, bm.M(23.0f), bm.M(16.0f) + E);
+            } else {
+                drawable.setBounds(getWidth() - bm.M(23.0f), E, getWidth() - bm.M(7.0f), bm.M(16.0f) + E);
+            }
+            this.b.draw(canvas);
         }
+    }
+
+    public void setCurrent(boolean z) {
+        float f;
+        this.a = z;
+        if (z) {
+            float f2 = 12.0f;
+            if (kh6.a0) {
+                f = 27.0f;
+            } else {
+                f = 12.0f;
+            }
+            int M = bm.M(f);
+            int M2 = bm.M(6.0f);
+            if (!kh6.a0) {
+                f2 = 27.0f;
+            }
+            setPadding(M, M2, bm.M(f2), bm.M(6.0f));
+            setBackground(ewb.d(0, ewb.b(1090519039), bm.M(32.0f)));
+        } else {
+            setPadding(bm.M(24.0f), bm.M(14.0f), bm.M(24.0f), bm.M(14.0f));
+            setBackground(ewb.d(0, ewb.b(-14145495), 0.0f));
+        }
+        if (this.a && this.b == null) {
+            Drawable drawable = getContext().getDrawable(2131232548);
+            this.b = drawable;
+            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        }
+        invalidate();
     }
 }

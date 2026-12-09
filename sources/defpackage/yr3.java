@@ -1,35 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-public final class yr3 extends oh0 {
-    public ds3 d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class yr3 extends ReplacementSpan {
+    public int b;
+    public final Paint a = new Paint(1);
+    public float c = 3.0f;
+    public float d = 3.0f;
 
     @Override
-    public final ie9 a() {
-        ds3 ds3Var = new ds3(uic.t0, this.a);
-        this.d = ds3Var;
-        ds3Var.r = this;
-        return ds3Var;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int color = paint.getColor();
+        Paint paint2 = this.a;
+        if (color != 0) {
+            paint2.setColor(paint.getColor());
+        }
+        canvas.drawCircle(f + (bm.O(this.c) / 2.0f), ((i5 - i3) / 2) + this.b, bm.O(this.d) / 2.0f, paint2);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ds3 ds3Var = this.d;
-        Context context = getContext();
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        ArrayList arrayList = ds3Var.f;
-        fs3 fs3Var = new fs3(context, ds3Var.c);
-        int i3 = 0;
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            fs3Var.a((es3) arrayList.get(i4));
-            fs3Var.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(measuredHeight, Integer.MIN_VALUE));
-            ((es3) arrayList.get(i4)).e = i3;
-            i3 += fs3Var.getMeasuredHeight();
-        }
-        ds3Var.n = i3;
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return bm.M(this.c);
     }
 }

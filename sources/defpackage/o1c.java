@@ -1,6 +1,9 @@
 package defpackage;
-public final class o1c extends vy5 {
-    public o1c() {
-        super(6, (byte) 2);
-    }
+
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+public interface o1c {
+    void setSupportCompoundDrawablesTintList(ColorStateList colorStateList);
+
+    void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode);
 }

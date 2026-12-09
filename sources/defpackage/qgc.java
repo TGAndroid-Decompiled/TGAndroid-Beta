@@ -1,81 +1,152 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
-import org.telegram.tgnet.tl.TL_update;
-public final class qgc extends TLObject {
-    public final boolean a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final String f;
-    public final rgc i;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.view.animation.DecelerateInterpolator;
+public final class qgc extends oab {
+    public final int a = njc.t0;
+    public boolean b = false;
+    public final float[] c = new float[3];
+    public final float[] d = {0.0f, 150.0f, 300.0f};
+    public final float[] e = {0.0f, 0.0f, 0.0f};
+    public long f = 0;
+    public boolean g = false;
+    public final DecelerateInterpolator h = new DecelerateInterpolator();
+    public boolean i;
+    public final Paint j;
 
-    public qgc(rgc rgcVar, NativeByteBuffer nativeByteBuffer) {
-        this.i = rgcVar;
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 2058772876) {
-            this.b = nativeByteBuffer.readInt64(true);
-            this.d = nativeByteBuffer.readInt32(true);
-            this.e = nativeByteBuffer.readString(true);
-            this.f = nativeByteBuffer.readString(true);
-        } else if (readInt32 == 2058772877) {
-            this.c = nativeByteBuffer.readInt64(true);
-            this.d = nativeByteBuffer.readInt32(true);
-            this.e = nativeByteBuffer.readString(true);
-            this.f = nativeByteBuffer.readString(true);
-        } else {
-            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
+    public qgc(boolean z) {
+        if (z) {
+            this.j = new Paint(1);
         }
-    }
-
-    public final long a() {
-        rgc rgcVar = this.i;
-        return (qh7.s1(rgcVar.a).n4.t3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(rgcVar.a).getCurrentTime()) - this.d;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z = this.a;
-        String str = this.f;
-        String str2 = this.e;
-        int i = this.d;
-        if (z) {
-            outputSerializedData.writeInt32(2058772877);
-            outputSerializedData.writeInt64(this.c);
-            outputSerializedData.writeInt32(i);
-            outputSerializedData.writeString(str2);
-            outputSerializedData.writeString(str);
-            return;
+    public final void b(int i) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColor(i);
         }
-        outputSerializedData.writeInt32(2058772876);
-        outputSerializedData.writeInt64(this.b);
-        outputSerializedData.writeInt32(i);
-        outputSerializedData.writeString(str2);
-        outputSerializedData.writeString(str);
     }
 
-    public qgc(rgc rgcVar, TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
-        this.i = rgcVar;
-        this.b = tL_updateNewAuthorization.hash;
-        this.d = tL_updateNewAuthorization.date;
-        this.e = tL_updateNewAuthorization.device;
-        this.f = tL_updateNewAuthorization.location;
+    @Override
+    public final void c(boolean z) {
+        this.b = z;
     }
 
-    public qgc(rgc rgcVar, TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
-        this.i = rgcVar;
-        this.a = true;
-        long j = tL_updateNewBotConnection.bot_id;
-        this.c = j;
-        this.b = j;
-        this.d = tL_updateNewBotConnection.date;
-        this.e = tL_updateNewBotConnection.device;
-        this.f = tL_updateNewBotConnection.location;
+    @Override
+    public final void d() {
+        this.f = System.currentTimeMillis();
+        this.g = true;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        int M;
+        int i;
+        int i2 = getBounds().left;
+        if (this.b) {
+            M = bm.M(8.5f);
+            i = getBounds().top;
+        } else {
+            M = bm.M(9.3f);
+            i = getBounds().top;
+        }
+        int i3 = M + i;
+        Paint paint = this.j;
+        if (paint == null) {
+            paint = nwb.c2;
+            paint.setAlpha(255);
+        }
+        float f = i3;
+        float[] fArr = this.c;
+        canvas.drawCircle(bm.M(3.0f) + i2, f, fArr[0] * bm.p, paint);
+        canvas.drawCircle(bm.M(9.0f) + i2, f, fArr[1] * bm.p, paint);
+        canvas.drawCircle(bm.M(15.0f) + i2, f, fArr[2] * bm.p, paint);
+        f();
+    }
+
+    @Override
+    public final void e() {
+        for (int i = 0; i < 3; i++) {
+            this.e[i] = 0.0f;
+            this.c[i] = 1.33f;
+        }
+        float[] fArr = this.d;
+        fArr[0] = 0.0f;
+        fArr[1] = 150.0f;
+        fArr[2] = 300.0f;
+        this.g = false;
+    }
+
+    public final void f() {
+        if (this.g) {
+            if (dv7.f(this.a).g() && !this.i) {
+                bm.g3(new psb(this, (byte) 23), 100L);
+                return;
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.f;
+            this.f = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            for (int i = 0; i < 3; i++) {
+                float[] fArr = this.e;
+                float f = fArr[i] + ((float) j);
+                fArr[i] = f;
+                float[] fArr2 = this.d;
+                float f2 = f - fArr2[i];
+                int i2 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
+                float[] fArr3 = this.c;
+                if (i2 > 0) {
+                    int i3 = (f2 > 320.0f ? 1 : (f2 == 320.0f ? 0 : -1));
+                    DecelerateInterpolator decelerateInterpolator = this.h;
+                    if (i3 <= 0) {
+                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
+                    } else if (f2 <= 640.0f) {
+                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
+                    } else if (f2 >= 800.0f) {
+                        fArr[i] = 0.0f;
+                        fArr2[i] = 0.0f;
+                        fArr3[i] = 1.33f;
+                    } else {
+                        fArr3[i] = 1.33f;
+                    }
+                } else {
+                    fArr3[i] = 1.33f;
+                }
+            }
+            a();
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(18.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColorFilter(colorFilter);
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

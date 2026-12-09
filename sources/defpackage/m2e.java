@@ -1,35 +1,17 @@
 package defpackage;
-public final class m2e extends ffe {
-    private static final m2e zzb;
-    private int zzd;
-    private q3e zze;
-    private q3e zzf;
-    private int zzg;
+public final class m2e implements sy7 {
+    public static final m2e a = new Object();
 
     static {
-        ?? ffeVar = new ffe();
-        zzb = ffeVar;
-        ffe.k(m2e.class, ffeVar);
+        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new hde(zzb);
-                }
-                return new ffe();
-            }
-            return new xne(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", b4e.b});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

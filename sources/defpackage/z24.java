@@ -1,22 +1,12 @@
 package defpackage;
-public final class z24 extends y5f {
-    public final w44 a;
-
-    public z24(w44 w44Var) {
-        this.a = w44Var;
-    }
-
+public final class z24 extends kw1 {
     @Override
-    public final void a() {
-        w44 w44Var = this.a;
-        w44Var.g0 = false;
-        w44Var.Q.I1();
-    }
-
-    @Override
-    public final void b() {
-        w44 w44Var = this.a;
-        w44Var.Q.I1();
-        w44Var.g0 = true;
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        ys1 ys1Var;
+        super.onTransitionAnimationEnd(z, z2);
+        if (z && (ys1Var = this.a0) != null) {
+            ys1Var.g2();
+            this.a0.postDelayed(new ux3(this, (byte) 8), 100L);
+        }
     }
 }

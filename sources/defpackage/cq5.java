@@ -1,50 +1,40 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class cq5 implements pk7 {
-    public final byte[] a;
-    public final String b;
-    public final String c;
+import org.telegram.tgnet.TLRPC;
+public interface cq5 {
+    boolean a();
 
-    public cq5(byte[] bArr, String str, String str2) {
-        this.a = bArr;
-        this.b = str;
-        this.c = str2;
-    }
+    void b(boolean z, boolean z2);
 
-    @Override
-    public final or4 a() {
-        return null;
-    }
+    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
 
-    @Override
-    public final void b(zx6 zx6Var) {
-        String str = this.b;
-        if (str != null) {
-            zx6Var.a = str;
-        }
-    }
+    float getAlpha();
 
-    @Override
-    public final byte[] c() {
-        return null;
-    }
+    float getCheckBoxTranslation();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && cq5.class == obj.getClass()) {
-            return Arrays.equals(this.a, ((cq5) obj).a);
-        }
-        return false;
-    }
+    float getDeltaBottom();
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.a);
-    }
+    int getHeight();
 
-    public final String toString() {
-        return to9.l(pvb.l("ICY: title=\"", this.b, "\", url=\"", this.c, "\", rawMetadata.length=\""), this.a.length, "\"");
-    }
+    int getMeasuredHeight();
+
+    pa7 getMessageObject();
+
+    float getPivotX();
+
+    float getScaleX();
+
+    float getScaleY();
+
+    float getSlidingOffsetX();
+
+    float getX();
+
+    float getY();
+
+    boolean i();
+
+    boolean k();
+
+    boolean l();
 }

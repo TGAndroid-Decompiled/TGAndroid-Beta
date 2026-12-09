@@ -1,137 +1,117 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-public final class wj5 extends jhc {
-    public boolean e;
+import j$.util.DesugarCollections;
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+public final class wj5 extends h2 {
+    public static final so4 E;
+    public static final so4 F;
+    public static final so4 G;
+    public static final so4 x;
+    public static final so4 y;
+    public String e;
+    public String f;
+    public long h;
+    public long n;
+    public long r;
+    public boolean s;
+    public long w;
 
-    @Override
-    public final void Z(ArrayList arrayList, hhc hhcVar) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        cta ctaVar = (cta) eqd.i.a();
-        bta btaVar = (bta) eqd.j.a();
-        arrayList.add(yfc.v(fg6.M0(2131749087, null)));
-        yfc y = yfc.y(11, fg6.M0(2131749086, null));
-        boolean z4 = false;
-        if (ctaVar == cta.b) {
-            z = true;
-        } else {
-            z = false;
-        }
-        y.M(z);
-        arrayList.add(y);
-        yfc y2 = yfc.y(10, fg6.M0(2131749085, null));
-        if (ctaVar == cta.a) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        y2.M(z2);
-        arrayList.add(y2);
-        arrayList.add(yfc.D(fg6.M0(2131749084, null)));
-        arrayList.add(yfc.v(fg6.M0(2131749080, null)));
-        yfc y3 = yfc.y(20, fg6.M0(2131749079, null));
-        if (btaVar == bta.a) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        y3.M(z3);
-        arrayList.add(y3);
-        yfc y4 = yfc.y(21, fg6.M0(2131749078, null));
-        if (btaVar == bta.b) {
-            z4 = true;
-        }
-        y4.M(z4);
-        arrayList.add(y4);
-        arrayList.add(yfc.D(null));
-        arrayList.add(yfc.v(fg6.M0(2131749083, null)));
-        yfc i = yfc.i(30, fg6.M0(2131749082, null));
-        i.M(this.e);
-        arrayList.add(i);
-        arrayList.add(yfc.D(fg6.M0(2131749081, null)));
+    static {
+        cb4 cb4Var = new cb4(wj5.class, "HandlerBox.java");
+        x = cb4Var.e(cb4Var.d("getHandlerType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        y = cb4Var.e(cb4Var.d("setName", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "name", "void"));
+        E = cb4Var.e(cb4Var.d("setHandlerType", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "handlerType", "void"));
+        F = cb4Var.e(cb4Var.d("getName", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        cb4Var.e(cb4Var.d("getHumanReadableTrackType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        G = cb4Var.e(cb4Var.d("toString", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        HashMap hashMap = new HashMap();
+        hashMap.put("odsm", "ObjectDescriptorStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("crsm", "ClockReferenceStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("sdsm", "SceneDescriptionStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("m7sm", "MPEG7Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("ocsm", "ObjectContentInfoStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("ipsm", "IPMP Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("mjsm", "MPEG-J Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("mdir", "Apple Meta Data iTunes Reader");
+        hashMap.put("mp7b", "MPEG-7 binary XML");
+        hashMap.put("mp7t", "MPEG-7 XML");
+        hashMap.put("vide", "Video Track");
+        hashMap.put("soun", "Sound Track");
+        hashMap.put("hint", "Hint Track");
+        hashMap.put("appl", "Apple specific");
+        hashMap.put("meta", "Timed Metadata track - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        DesugarCollections.unmodifiableMap(hashMap);
     }
 
     @Override
-    public final CharSequence a0() {
-        return fg6.M0(2131749077, null);
-    }
-
-    @Override
-    public final void b0(yfc yfcVar, View view) {
-        cta ctaVar;
-        bta btaVar;
-        int i = yfcVar.d;
-        if (i != 10 && i != 11) {
-            if (i != 20 && i != 21) {
-                if (i != 30) {
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.w = lze.g(byteBuffer);
+        this.e = lze.b(byteBuffer);
+        this.h = lze.g(byteBuffer);
+        this.n = lze.g(byteBuffer);
+        this.r = lze.g(byteBuffer);
+        if (byteBuffer.remaining() > 0) {
+            byte[] bArr = new byte[byteBuffer.remaining()];
+            byteBuffer.get(bArr);
+            try {
+                String str = new String(bArr, "UTF-8");
+                this.f = str;
+                if (str.endsWith("\u0000")) {
+                    this.f = lu2.m(1, 0, this.f);
+                    this.s = true;
                     return;
                 }
-                this.e = !this.e;
-                this.simpleActionBar.getDoneButton().a(this.e, true);
-            } else {
-                if (i == 21) {
-                    btaVar = bta.b;
-                } else {
-                    btaVar = bta.a;
-                }
-                eqd.j.b(btaVar);
-                d0();
+                this.s = false;
+                return;
+            } catch (UnsupportedEncodingException e) {
+                throw new Error(e);
             }
+        }
+        this.s = false;
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt((int) this.w);
+        byteBuffer.put(fz5.d(this.e));
+        byteBuffer.putInt((int) this.h);
+        byteBuffer.putInt((int) this.n);
+        byteBuffer.putInt((int) this.r);
+        String str = this.f;
+        if (str != null) {
+            byteBuffer.put(xbf.a(str));
+        }
+        if (this.s) {
+            byteBuffer.put((byte) 0);
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        int b;
+        boolean z = this.s;
+        String str = this.f;
+        if (z) {
+            b = xbf.b(str) + 25;
         } else {
-            if (i == 10) {
-                ctaVar = cta.a;
-            } else {
-                ctaVar = cta.b;
-            }
-            eqd.i.b(ctaVar);
-            d0();
+            b = xbf.b(str) + 24;
         }
-        this.a.h3.O(true);
+        return b;
     }
 
-    @Override
-    public final boolean c0(yfc yfcVar, View view) {
-        return false;
-    }
-
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.fragmentView = super.createView(context);
-        this.a.y1();
-        this.a.setSectionsDrawBackground(true);
-        d0();
-        return this.fragmentView;
-    }
-
-    public final void d0() {
-        ata ataVar = this.simpleActionBar;
-        dta dtaVar = ataVar.n;
-        if (dtaVar != null) {
-            ataVar.removeView(dtaVar);
-            ataVar.n = null;
-            ataVar.s();
-            ataVar.requestLayout();
-        }
-        this.simpleActionBar.C(1, fg6.M0(2131745619, null), null, null).a(this.e, false);
-    }
-
-    @Override
-    public final ce9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final String toString() {
+        uga b = cb4.b(G, this, this);
+        gk9.a().getClass();
+        gk9.b(b);
+        StringBuilder sb = new StringBuilder("HandlerBox[handlerType=");
+        nq1.s(cb4.b(x, this, this));
+        sb.append(this.e);
+        sb.append(";name=");
+        nq1.s(cb4.b(F, this, this));
+        return k10.k(sb, this.f, "]");
     }
 }

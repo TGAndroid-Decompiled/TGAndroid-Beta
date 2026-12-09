@@ -1,23 +1,73 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.os.Parcel;
-import android.os.Parcelable;
-public final class zfd extends c4 {
-    public static final Parcelable.Creator<zfd> CREATOR = new eed((byte) 11);
-    public final int a;
-    public final mgd b;
+import android.os.RemoteException;
+import android.view.View;
+import j$.util.Objects;
+public final class zfd {
+    public final byte a;
+    public final d6c b;
 
-    public zfd(int i, mgd mgdVar) {
-        this.a = i;
-        this.b = mgdVar;
+    public zfd(d6c d6cVar, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                Objects.requireNonNull(d6cVar);
+                this.b = d6cVar;
+                return;
+            default:
+                Objects.requireNonNull(d6cVar);
+                this.b = d6cVar;
+                return;
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u6f.k(parcel, 2, this.b, i);
-        u6f.s(parcel, r);
+    public final int a() {
+        switch (this.a) {
+            case 0:
+                return 1;
+            default:
+                return 5;
+        }
+    }
+
+    public final void b() {
+        byte b = this.a;
+        d6c d6cVar = this.b;
+        switch (b) {
+            case 0:
+                kv9 kv9Var = (kv9) d6cVar.b;
+                pu puVar = (pu) kv9Var.b;
+                gaf gafVar = (gaf) kv9Var.c;
+                try {
+                    Bundle bundle = new Bundle();
+                    Parcel R = gafVar.R();
+                    oud.b(R, bundle);
+                    gafVar.V(R, 2);
+                    kvd.b(bundle, null);
+                    Parcel Q = gafVar.Q(gafVar.R(), 8);
+                    nq5 T = uy7.T(Q.readStrongBinder());
+                    Q.recycle();
+                    kv9Var.d = (View) uy7.U(T);
+                    puVar.removeAllViews();
+                    puVar.addView((View) kv9Var.d);
+                    return;
+                } catch (RemoteException e) {
+                    c9d.j(e);
+                    return;
+                }
+            default:
+                kv9 kv9Var2 = (kv9) d6cVar.b;
+                kv9Var2.getClass();
+                try {
+                    gaf gafVar2 = (gaf) kv9Var2.c;
+                    gafVar2.V(gafVar2.R(), 3);
+                    return;
+                } catch (RemoteException e2) {
+                    c9d.j(e2);
+                    return;
+                }
+        }
     }
 }

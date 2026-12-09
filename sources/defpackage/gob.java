@@ -1,46 +1,73 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class gob extends h2 {
-    public static final xu4 f;
-    public static final xu4 h;
-    public long[] e;
+import android.app.Activity;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.content.res.XmlResourceParser;
+import android.util.Xml;
+import android.view.InflateException;
+import android.view.Menu;
+import android.view.MenuInflater;
+import java.io.IOException;
+import org.xmlpull.v1.XmlPullParserException;
+public final class gob extends MenuInflater {
+    public static final Class[] e;
+    public static final Class[] f;
+    public final Object[] a;
+    public final Object[] b;
+    public final Context c;
+    public Object d;
 
     static {
-        ya4 ya4Var = new ya4(gob.class, "SyncSampleBox.java");
-        ya4Var.e(ya4Var.d("getSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "[J"));
-        f = ya4Var.e(ya4Var.d("toString", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "java.lang.String"));
-        h = ya4Var.e(ya4Var.d("setSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "[J", "sampleNumber", "void"));
+        Class[] clsArr = {Context.class};
+        e = clsArr;
+        f = clsArr;
     }
 
-    @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = z3e.a(pye.g(byteBuffer));
-        this.e = new long[a];
-        for (int i = 0; i < a; i++) {
-            this.e[i] = pye.g(byteBuffer);
+    public gob(Context context) {
+        super(context);
+        this.c = context;
+        Object[] objArr = {context};
+        this.a = objArr;
+        this.b = objArr;
+    }
+
+    public static Object a(Object obj) {
+        if (obj instanceof Activity) {
+            return obj;
         }
-    }
-
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.length);
-        for (long j : this.e) {
-            byteBuffer.putInt((int) j);
+        if (obj instanceof ContextWrapper) {
+            return a(((ContextWrapper) obj).getBaseContext());
         }
+        return obj;
+    }
+
+    public final void b(android.content.res.XmlResourceParser r17, android.util.AttributeSet r18, android.view.Menu r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gob.b(android.content.res.XmlResourceParser, android.util.AttributeSet, android.view.Menu):void");
     }
 
     @Override
-    public final long getContentSize() {
-        return (this.e.length << 2) + 8;
-    }
-
-    public final String toString() {
-        z6d b = ya4.b(f, this, this);
-        bj9.a().getClass();
-        bj9.b(b);
-        return to9.l(new StringBuilder("SyncSampleBox[entryCount="), this.e.length, "]");
+    public final void inflate(int i, Menu menu) {
+        if (!(menu instanceof y77)) {
+            super.inflate(i, menu);
+            return;
+        }
+        XmlResourceParser xmlResourceParser = null;
+        try {
+            try {
+                xmlResourceParser = this.c.getResources().getLayout(i);
+                b(xmlResourceParser, Xml.asAttributeSet(xmlResourceParser), menu);
+                xmlResourceParser.close();
+            } catch (IOException e2) {
+                throw new InflateException("Error inflating menu XML", e2);
+            } catch (XmlPullParserException e3) {
+                throw new InflateException("Error inflating menu XML", e3);
+            }
+        } catch (Throwable th) {
+            if (xmlResourceParser != null) {
+                xmlResourceParser.close();
+            }
+            throw th;
+        }
     }
 }

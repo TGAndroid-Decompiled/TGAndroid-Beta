@@ -1,33 +1,33 @@
 package defpackage;
+public final class dh0 extends fh0 {
+    public final char[] e;
 
-import android.app.Dialog;
-import android.view.View;
-public interface dh0 {
-    void a(boolean z);
+    public dh0(ch0 ch0Var) {
+        super(ch0Var, (Character) null);
+        boolean z;
+        this.e = new char[512];
+        char[] cArr = ch0Var.b;
+        if (cArr.length == 16) {
+            z = true;
+        } else {
+            z = false;
+        }
+        p5f.f(z);
+        for (int i = 0; i < 256; i++) {
+            char[] cArr2 = this.e;
+            cArr2[i] = cArr[i >>> 4];
+            cArr2[i | 256] = cArr[i & 15];
+        }
+    }
 
-    void b(boolean z);
-
-    View d();
-
-    void dismiss();
-
-    int e(int i);
-
-    boolean f();
-
-    void g(int i);
-
-    boolean i();
-
-    h41 j();
-
-    void n(Runnable runnable);
-
-    void p();
-
-    boolean t();
-
-    boolean u(Dialog dialog);
-
-    boolean x();
+    @Override
+    public final void b(StringBuilder sb, byte[] bArr, int i) {
+        p5f.n(0, i, bArr.length);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
+        }
+    }
 }

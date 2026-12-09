@@ -1,53 +1,70 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class p05 implements mkc {
-    public final byte a;
-    public final z05 b;
+import android.graphics.Color;
+public final class p05 implements im0 {
+    public float a;
+    public final Object b;
 
-    public p05(z05 z05Var, byte b) {
-        this.a = b;
-        this.b = z05Var;
+    public p05(wm0 wm0Var) {
+        this.a = 1.0f;
+        this.b = wm0Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        TL_account.TL_birthday tL_birthday;
-        byte b = this.a;
-        z05 z05Var = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).getClass();
-                z05Var.dismiss();
-                return;
-            case 1:
-                ArrayList arrayList = z05Var.d2;
-                arrayList.clear();
-                arrayList.addAll((List) obj);
-                return;
-            default:
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
-                updatebirthday.flags |= 1;
-                updatebirthday.birthday = tL_birthday2;
-                TLRPC.UserFull Y1 = qh7.s1(z05Var.a).Y1(uic.h(z05Var.a).e());
-                if (Y1 != null) {
-                    tL_birthday = Y1.birthday;
-                    Y1.flags2 |= 32;
-                    Y1.birthday = tL_birthday2;
-                } else {
-                    tL_birthday = null;
-                }
-                ConnectionsManager.getInstance(z05Var.a).sendRequest(updatebirthday, new io0(z05Var, Y1, tL_birthday, (byte) 27), 1024);
-                qh7.s1(z05Var.a).j2();
-                qh7.s1(z05Var.a).w4(0L, "BIRTHDAY_SETUP");
-                yt7.f(z05Var.a).k(110, new Object[0]);
-                z05Var.e2.O(true);
-                return;
+    public final int C0() {
+        wm0 wm0Var = (wm0) this.b;
+        return wm0Var.a(wm0Var.d);
+    }
+
+    @Override
+    public final int E1() {
+        wm0 wm0Var = (wm0) this.b;
+        int a = wm0Var.a(wm0Var.b);
+        if (this.a >= 1.0f) {
+            return a;
         }
+        return vo2.o(a, Math.round(Math.max(0.0f, this.a) * Color.alpha(a)));
+    }
+
+    @Override
+    public final float G0() {
+        return ((wm0) this.b).r;
+    }
+
+    @Override
+    public final float I0() {
+        return ((wm0) this.b).n;
+    }
+
+    @Override
+    public final int U() {
+        wm0 wm0Var = (wm0) this.b;
+        return wm0Var.a(wm0Var.c);
+    }
+
+    @Override
+    public final int Z1() {
+        wm0 wm0Var = (wm0) this.b;
+        return wm0Var.a(wm0Var.e);
+    }
+
+    @Override
+    public final int p0() {
+        return 0;
+    }
+
+    @Override
+    public final float q1() {
+        return 0.0f;
+    }
+
+    @Override
+    public final int r1() {
+        return 0;
+    }
+
+    public p05(np5 np5Var, float f) {
+        this.b = np5Var;
+        this.a = f;
     }
 }

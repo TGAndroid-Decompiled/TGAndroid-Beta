@@ -1,6 +1,10 @@
 package defpackage;
+public final class xec {
+    public final String a;
+    public final byte[] b;
 
-import org.telegram.tgnet.TLRPC;
-public interface xec {
-    void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP);
+    public xec(String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
+    }
 }

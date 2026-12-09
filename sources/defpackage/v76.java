@@ -1,17 +1,33 @@
 package defpackage;
-public final class v76 {
-    public l76 a;
-    public r76 b;
 
-    public final void a(u76 u76Var, k76 k76Var) {
-        l76 a = k76Var.a();
-        l76 l76Var = this.a;
-        l76Var.getClass();
-        if (a.compareTo(l76Var) < 0) {
-            l76Var = a;
+import android.window.OnBackInvokedCallback;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
+public final class v76 implements OnBackInvokedCallback {
+    public final LaunchActivity a;
+
+    public v76(LaunchActivity launchActivity) {
+        this.a = launchActivity;
+    }
+
+    public final void onBackInvoked() {
+        boolean R1 = bm.R1();
+        LaunchActivity launchActivity = this.a;
+        if (R1) {
+            launchActivity.onBackPressed();
+        } else if (!launchActivity.d0(true)) {
+        } else {
+            ActionBarLayout actionBarLayout = launchActivity.p0;
+            if (actionBarLayout != null) {
+                if (!actionBarLayout.j1) {
+                    actionBarLayout.G();
+                    return;
+                }
+                actionBarLayout.j1 = false;
+                actionBarLayout.d(false);
+                return;
+            }
+            launchActivity.onBackPressed();
         }
-        this.a = l76Var;
-        this.b.b(u76Var, k76Var);
-        this.a = a;
     }
 }

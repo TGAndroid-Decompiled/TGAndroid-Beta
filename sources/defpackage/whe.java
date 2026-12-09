@@ -1,17 +1,12 @@
 package defpackage;
-public final class whe implements nx7 {
-    public static final whe a = new Object();
+public final class whe {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public whe(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 }

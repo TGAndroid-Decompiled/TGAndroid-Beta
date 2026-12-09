@@ -1,31 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class mj6 implements RequestDelegate {
-    public final byte a;
-    public final vj6 b;
-    public final String c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class mj6 extends c4 {
+    public static final Parcelable.Creator<mj6> CREATOR = new rid((byte) 8);
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
 
-    public mj6(vj6 vj6Var, String str, byte b) {
-        this.a = b;
-        this.b = vj6Var;
-        this.c = str;
+    public mj6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+        this.e = z5;
+        this.f = z6;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        String str = this.c;
-        vj6 vj6Var = this.b;
-        switch (b) {
-            case 0:
-                ul.e3(new oj6(vj6Var, tL_error, str, tLObject));
-                return;
-            default:
-                ul.e3(new oj6(vj6Var, tL_error, tLObject, str));
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        r7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        r7f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        r7f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        r7f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        r7f.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        r7f.s(parcel, r);
     }
 }

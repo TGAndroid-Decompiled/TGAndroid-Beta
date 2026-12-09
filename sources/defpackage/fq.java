@@ -1,5 +1,8 @@
 package defpackage;
+public final class fq {
+    public final gq a;
 
-import android.widget.PopupWindow;
-public final class fq extends PopupWindow {
+    public fq(gq gqVar) {
+        this.a = gqVar;
+    }
 }

@@ -1,0 +1,170 @@
+package defpackage;
+
+import android.net.Uri;
+import android.os.Handler;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+public final class hm5 {
+    public final vab a;
+    public final a55 b;
+    public final uc3 c;
+    public final cu5 d;
+    public final cu5 e;
+    public final cu5 f;
+    public final cu5 g;
+    public final HashSet h;
+    public final HashSet i;
+    public final kpb j;
+    public boolean k;
+    public String l;
+    public cu5 m;
+
+    public hm5(xu9 xu9Var, wd3 wd3Var, a55 a55Var, uc3 uc3Var) {
+        this.a = new vab(new c35(xu9Var, (byte) 12));
+        this.b = a55Var;
+        this.c = uc3Var;
+        cu5 c = wd3Var.c(0);
+        c.getClass();
+        this.d = c;
+        cu5 c2 = wd3Var.c(1);
+        c2.getClass();
+        this.e = c2;
+        cu5 c3 = wd3Var.c(2);
+        c3.getClass();
+        this.f = c3;
+        cu5 c4 = wd3Var.c(3);
+        c4.getClass();
+        this.g = c4;
+        p5f.p(!c.isEmpty());
+        dn5 dn5Var = (dn5) c.get(0);
+        dn5Var.getClass();
+        this.h = new HashSet(dn5Var.a());
+        this.i = new HashSet();
+        this.j = new kpb(new Handler(wkc.z(), null));
+        this.l = ((dn5) c.get(0)).d;
+    }
+
+    public static Uri.Builder b(Uri uri, sab sabVar) {
+        Uri.Builder clearQuery = uri.buildUpon().clearQuery();
+        String str = sabVar.a;
+        if (str != null) {
+            clearQuery.authority(str);
+        }
+        TreeMap treeMap = new TreeMap();
+        for (String str2 : uri.getQueryParameterNames()) {
+            String queryParameter = uri.getQueryParameter(str2);
+            queryParameter.getClass();
+            treeMap.put(str2, queryParameter);
+        }
+        treeMap.putAll(sabVar.b);
+        for (Map.Entry entry : treeMap.entrySet()) {
+            clearQuery.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
+        }
+        return clearQuery;
+    }
+
+    public static void d(rab rabVar, List list, zt5 zt5Var, zt5 zt5Var2) {
+        Uri build;
+        sab sabVar = rabVar.c;
+        gu5 gu5Var = sabVar.d;
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            dn5 dn5Var = (dn5) it.next();
+            Uri uri = (Uri) dn5Var.b.get(rabVar.a);
+            String str = dn5Var.a.b;
+            uri.getClass();
+            if (gu5Var.containsKey(str)) {
+                build = (Uri) gu5Var.get(str);
+                build.getClass();
+            } else {
+                build = b(uri, sabVar).build();
+            }
+            if (build != null) {
+                zt5Var.c(build);
+                zt5Var2.c(uri);
+            }
+        }
+    }
+
+    public final boolean a(long j) {
+        if (this.k && this.m != null) {
+            String str = this.l;
+            e(j);
+            if (!this.l.equals(str)) {
+                this.i.add(str);
+                this.j.a.postDelayed(new ui5(this, str, (byte) 5), j);
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void c(long j) {
+        boolean z;
+        Uri uri;
+        String str = this.l;
+        wd3 wd3Var = (wd3) this.b.b;
+        int i = (j > (-9223372036854775807L) ? 1 : (j == (-9223372036854775807L) ? 0 : -1));
+        if (i == 0 && wd3Var.J == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        for (vd3 vd3Var : wd3Var.d.values()) {
+            if (i != 0) {
+                uri = vd3Var.a.b();
+            } else {
+                uri = null;
+            }
+            if (uri == null) {
+                vd3Var.f(str, z);
+            } else {
+                vd3Var.a(j, uri, str);
+            }
+        }
+    }
+
+    public final void e(long j) {
+        String str = this.l;
+        au5 listIterator = this.m.listIterator(0);
+        while (true) {
+            if (!listIterator.hasNext()) {
+                break;
+            }
+            String str2 = (String) listIterator.next();
+            if (j == -9223372036854775807L || !str2.equals(str)) {
+                if (this.h.contains(str2) && !this.i.contains(str2)) {
+                    this.l = str2;
+                    break;
+                }
+            }
+        }
+        if (!this.l.equals(str)) {
+            c(j);
+        }
+    }
+
+    public final void f() {
+        vab vabVar = this.a;
+        j37 j37Var = vabVar.i;
+        if (j37Var != null) {
+            j37Var.h0(null);
+            vabVar.i = null;
+        }
+        kpb kpbVar = vabVar.h;
+        if (kpbVar != null) {
+            kpbVar.f();
+            vabVar.h = null;
+        }
+        vabVar.e = null;
+        vabVar.g = null;
+        vabVar.f = null;
+        vabVar.j = false;
+        this.j.f();
+        this.k = false;
+    }
+}

@@ -1,28 +1,77 @@
 package defpackage;
 
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-public abstract class bpc {
-    public static CharSequence a(View view) {
-        return view.getAccessibilityPaneTitle();
+public final class bpc extends View {
+    public final Paint a;
+    public final ho b;
+    public boolean c;
+
+    public bpc(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = true;
+        paint.setColor(Integer.MIN_VALUE);
+        ho hoVar = new ho(false, true, true);
+        this.b = hoVar;
+        hoVar.n(0.2f, 200L, t63.h);
+        hoVar.w(bm.M(13.0f));
+        hoVar.u(-1);
+        hoVar.x(bm.o());
+        hoVar.setCallback(this);
+        hoVar.b = 1;
+        StringBuilder sb = new StringBuilder(8);
+        sb.append("00:00:00");
+        if (!TextUtils.equals(sb, hoVar.i)) {
+            hoVar.a();
+            hoVar.t(sb, false, true);
+        }
     }
 
-    public static boolean b(View view) {
-        return view.isAccessibilityHeading();
+    public final void a(boolean z) {
+        if (!this.c && z) {
+            return;
+        }
+        this.c = false;
+        animate().cancel();
+        if (z) {
+            js8.t(animate().translationY(bm.M(6.0f)).alpha(0.0f).scaleX(0.8f).scaleY(0.8f), t63.h, 220L);
+            return;
+        }
+        setTranslationY(bm.M(6.0f));
+        setScaleX(0.8f);
+        setScaleY(0.8f);
+        setAlpha(0.0f);
     }
 
-    public static boolean c(View view) {
-        return view.isScreenReaderFocusable();
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        ho hoVar = this.b;
+        float c = hoVar.c();
+        RectF rectF = bm.P;
+        rectF.set(((getWidth() - c) / 2.0f) - bm.M(6.0f), bm.M(2.0f), ((getWidth() + c) / 2.0f) + bm.M(6.0f), bm.M(23.0f));
+        canvas.drawRoundRect(rectF, bm.M(5.0f), bm.M(5.0f), this.a);
+        hoVar.setBounds((int) rectF.left, ((int) rectF.top) - bm.M(1.0f), (int) rectF.right, (int) rectF.bottom);
+        hoVar.draw(canvas);
     }
 
-    public static void d(View view, boolean z) {
-        view.setAccessibilityHeading(z);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(25.0f), 1073741824));
     }
 
-    public static void e(View view, CharSequence charSequence) {
-        view.setAccessibilityPaneTitle(charSequence);
-    }
-
-    public static void f(View view, boolean z) {
-        view.setScreenReaderFocusable(z);
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.b != drawable && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

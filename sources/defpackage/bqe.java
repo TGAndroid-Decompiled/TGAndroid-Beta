@@ -1,16 +1,14 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class bqe {
-    public static final byte[] a;
+import java.util.concurrent.Executor;
+public final class bqe {
+    public static final bqe d = new bqe(null, null);
+    public final Runnable a;
+    public final Executor b;
+    public bqe c;
 
-    static {
-        Charset.forName("US-ASCII");
-        Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        a = bArr;
-        ByteBuffer.wrap(bArr);
+    public bqe(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

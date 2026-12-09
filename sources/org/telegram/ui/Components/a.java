@@ -9,13 +9,13 @@ import android.widget.FrameLayout;
 public final class a extends FrameLayout {
     public final Paint a;
     public final RectF b;
-    public final nvb c;
+    public final iwb c;
     public final ChatActivityEnterView d;
 
-    public a(ChatActivityEnterView chatActivityEnterView, Activity activity, nvb nvbVar) {
+    public a(ChatActivityEnterView chatActivityEnterView, Activity activity, iwb iwbVar) {
         super(activity);
         this.d = chatActivityEnterView;
-        this.c = nvbVar;
+        this.c = iwbVar;
         this.a = new Paint(1);
         this.b = new RectF();
     }
@@ -24,18 +24,18 @@ public final class a extends FrameLayout {
     public final void dispatchDraw(Canvas canvas) {
         ChatActivityEnterView chatActivityEnterView = this.d;
         if (!chatActivityEnterView.b1 && !chatActivityEnterView.S7) {
-            cy1 cy1Var = chatActivityEnterView.T0;
+            hy1 hy1Var = chatActivityEnterView.T0;
             float f = 1.0f;
-            if (cy1Var != null && cy1Var.getVisibility() == 0) {
+            if (hy1Var != null && hy1Var.getVisibility() == 0) {
                 f = 1.0f - chatActivityEnterView.T0.getAlpha();
             }
-            float O = ul.O(19.0f);
-            int I0 = chatActivityEnterView.I0(svb.Pe);
+            float O = bm.O(19.0f);
+            int I0 = chatActivityEnterView.I0(nwb.Pe);
             Paint paint = this.a;
             paint.setColor(I0);
-            float O2 = ul.O(3.0f);
-            float O3 = ul.O(38.0f);
-            float measuredWidth = (getMeasuredWidth() - ul.O(38.0f)) - O2;
+            float O2 = bm.O(3.0f);
+            float O3 = bm.O(38.0f);
+            float measuredWidth = (getMeasuredWidth() - bm.O(38.0f)) - O2;
             float measuredHeight = (getMeasuredHeight() - O3) - O2;
             float measuredWidth2 = getMeasuredWidth() - O2;
             float measuredHeight2 = getMeasuredHeight() - O2;

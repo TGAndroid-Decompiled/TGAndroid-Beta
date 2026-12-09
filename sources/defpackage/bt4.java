@@ -1,76 +1,162 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.RectF;
 import android.graphics.Shader;
-public final class bt4 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public RadialGradient g;
-    public final int i;
-    public int j;
-    public int k;
-    public int l;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
-    public final int m = svb.Mh;
-    public final int n = svb.Nh;
-    public final int o = svb.Oh;
-    public final int p = svb.Ph;
-    public final int q = svb.Xh;
-    public final int r = svb.Yh;
-    public final int s = svb.Zh;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class bt4 extends FrameLayout {
+    public final RectF a;
+    public final FragmentContextView b;
 
-    public bt4(int i) {
-        this.i = i;
-        a();
+    public bt4(FragmentContextView fragmentContextView, Context context) {
+        super(context);
+        this.b = fragmentContextView;
+        this.a = new RectF();
     }
 
-    public final void a() {
-        int i = this.i;
-        if (i == 0) {
-            int x0 = svb.x0(null, this.m, false);
-            this.j = x0;
-            int x02 = svb.x0(null, this.n, false);
-            this.k = x02;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{x0, x02}, (float[]) null, Shader.TileMode.CLAMP);
-        } else if (i == 1) {
-            int x03 = svb.x0(null, this.o, false);
-            this.j = x03;
-            int x04 = svb.x0(null, this.p, false);
-            this.k = x04;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{x03, x04}, (float[]) null, Shader.TileMode.CLAMP);
-        } else if (i == 3) {
-            int x05 = svb.x0(null, this.q, false);
-            this.j = x05;
-            int x06 = svb.x0(null, this.s, false);
-            this.l = x06;
-            int x07 = svb.x0(null, this.r, false);
-            this.k = x07;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{x05, x06, x07}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        int M;
+        super.dispatchDraw(canvas);
+        FragmentContextView fragmentContextView = this.b;
+        e eVar = fragmentContextView.h;
+        ho hoVar = fragmentContextView.j0;
+        if (fragmentContextView.U == 4 && fragmentContextView.h0) {
+            int M2 = bm.M(24.0f) + ((int) Math.ceil(hoVar.c()));
+            if (M2 != fragmentContextView.f0) {
+                LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, M2, 0.0f, new int[]{-10121218, -6983683}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                fragmentContextView.d0 = linearGradient;
+                fragmentContextView.c0.setShader(linearGradient);
+                fragmentContextView.f0 = M2;
+            }
+            ue2 groupCall = fragmentContextView.n.getGroupCall();
+            if (eVar != null && groupCall != null && groupCall.k()) {
+                long currentTimeMillis = (groupCall.b.schedule_date * 1000) - eVar.getConnectionsManager().getCurrentTimeMillis();
+                f = 1.0f;
+                if (currentTimeMillis >= 0) {
+                    if (currentTimeMillis < 5000) {
+                        f = 1.0f - (((float) currentTimeMillis) / 5000.0f);
+                    } else {
+                        f = 0.0f;
+                    }
+                }
+                if (currentTimeMillis < 6000) {
+                    invalidate();
+                }
+            } else {
+                f = 0.0f;
+            }
+            fragmentContextView.e0.reset();
+            fragmentContextView.e0.postTranslate((-fragmentContextView.f0) * 0.7f * f, 0.0f);
+            fragmentContextView.d0.setLocalMatrix(fragmentContextView.e0);
+            int measuredWidth = (getMeasuredWidth() - M2) - bm.M(10.0f);
+            float f2 = measuredWidth;
+            float M3 = bm.M(10.0f);
+            RectF rectF = this.a;
+            rectF.set(f2, M3, measuredWidth + M2, bm.M(28.0f) + M);
+            canvas.save();
+            float a = fragmentContextView.k0.a(0.1f);
+            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+            canvas.translate(f2, M3);
+            RectF rectF2 = bm.P;
+            rectF2.set(0.0f, 0.0f, M2, bm.M(28.0f));
+            canvas.drawRoundRect(rectF2, bm.M(16.0f), bm.M(16.0f), fragmentContextView.c0);
+            canvas.translate(bm.M(12.0f), bm.M(6.0f));
+            hoVar.setBounds(0, 0, bm.q.x, bm.M(16.0f));
+            hoVar.draw(canvas);
+            canvas.restore();
         }
     }
 
-    public final void b(Paint paint) {
-        int i = this.i;
-        if (i != 0 && i != 1 && i != 3) {
-            paint.setShader(null);
-            paint.setColor(svb.x0(null, svb.Qh, false));
-        } else if (!wc6.e(512)) {
-            paint.setShader(null);
-            int i2 = this.j;
-            int i3 = this.k;
-            if (i == 3) {
-                paint.setColor(qo2.f(0.5f, qo2.f(0.5f, i2, i3), this.l));
-            } else {
-                paint.setColor(qo2.f(0.5f, i2, i3));
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        u02 u02Var;
+        ue2 groupCall;
+        int i;
+        int i2;
+        FragmentContextView fragmentContextView = this.b;
+        if (fragmentContextView.U == 4 && fragmentContextView.h0 && fragmentContextView.k0 != null) {
+            boolean contains = this.a.contains(motionEvent.getX(), motionEvent.getY());
+            if (motionEvent.getAction() == 0) {
+                fragmentContextView.k0.c(contains);
+            } else if (motionEvent.getAction() == 2) {
+                if (!contains) {
+                    fragmentContextView.k0.c(false);
+                }
+            } else if (motionEvent.getAction() == 1) {
+                if (contains) {
+                    at4 at4Var = fragmentContextView.m0;
+                    e eVar = fragmentContextView.h;
+                    if (eVar != null && (u02Var = fragmentContextView.n) != null && (groupCall = u02Var.getGroupCall()) != null && groupCall.b != null) {
+                        if (fragmentContextView.S0 != 0) {
+                            eVar.getConnectionsManager().cancelRequest(fragmentContextView.S0, true);
+                            fragmentContextView.S0 = 0;
+                        }
+                        TL_phone.toggleGroupCallStartSubscription togglegroupcallstartsubscription = new TL_phone.toggleGroupCallStartSubscription();
+                        togglegroupcallstartsubscription.call = groupCall.h(groupCall.a);
+                        TLRPC.GroupCall groupCall2 = groupCall.b;
+                        boolean z = !fragmentContextView.i0;
+                        fragmentContextView.i0 = z;
+                        groupCall2.schedule_start_subscribed = z;
+                        togglegroupcallstartsubscription.subscribed = z;
+                        fragmentContextView.S0 = eVar.getConnectionsManager().sendRequest(togglegroupcallstartsubscription, null);
+                        if (fragmentContextView.l0) {
+                            bm.r(at4Var);
+                            fragmentContextView.l0 = false;
+                        }
+                        at4Var.run();
+                        m41 b0 = m41.b0(eVar);
+                        if (fragmentContextView.i0) {
+                            i = 2131624192;
+                            i2 = 2131748515;
+                        } else {
+                            i = 2131624191;
+                            i2 = 2131748516;
+                        }
+                        lu2.u(null, i2, b0, i, 36);
+                    }
+                }
+                fragmentContextView.k0.c(false);
+            } else if (motionEvent.getAction() == 3) {
+                fragmentContextView.k0.c(false);
             }
         } else {
-            paint.setShader(this.g);
+            e61 e61Var = fragmentContextView.k0;
+            if (e61Var != null) {
+                e61Var.c(false);
+            }
         }
+        e61 e61Var2 = fragmentContextView.k0;
+        if ((e61Var2 != null && e61Var2.i) || super.dispatchTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        FragmentContextView fragmentContextView = this.b;
+        rd0 rd0Var = fragmentContextView.b0;
+        if (rd0Var != null && rd0Var.getVisibility() == 0) {
+            fragmentContextView.b0.invalidate();
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.b.j0 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

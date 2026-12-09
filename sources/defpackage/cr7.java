@@ -1,18 +1,14 @@
 package defpackage;
 
-import android.content.Context;
-public final class cr7 implements nkc {
-    public final rr7 a;
-    public final boolean b;
+import android.view.View;
+public interface cr7 {
+    void k(int i, View view);
 
-    public cr7(rr7 rr7Var, boolean z) {
-        this.a = rr7Var;
-        this.b = z;
-    }
+    void m(View view, int i, int i2, int i3, int i4, int i5);
 
-    @Override
-    public final Object a(Object obj) {
-        boolean z = this.b;
-        return this.a.h1((Context) obj, z);
-    }
+    boolean n(View view, View view2, int i, int i2);
+
+    void q(View view, View view2, int i, int i2);
+
+    void r(View view, int i, int i2, int[] iArr, int i3);
 }

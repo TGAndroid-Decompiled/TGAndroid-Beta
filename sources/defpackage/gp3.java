@@ -1,43 +1,31 @@
 package defpackage;
+public final class gp3 implements Runnable {
+    public final byte a;
+    public final lp3 b;
+    public final String c;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.style.ReplacementSpan;
-public final class gp3 extends ReplacementSpan {
-    public final Paint a;
-    private final Path b;
-    public final float c;
-
-    public gp3() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        this.c = 3.25f;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(ul.O(1.25f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public gp3(lp3 lp3Var, String str, byte b) {
+        this.a = b;
+        this.b = lp3Var;
+        this.c = str;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float M = f + ul.M(3.0f);
-        float textSize = i4 - (paint.getTextSize() * 0.36f);
-        int color = paint.getColor();
-        Paint paint2 = this.a;
-        paint2.setColor(color);
-        this.b.rewind();
-        Path path = this.b;
-        float f2 = this.c;
-        path.moveTo(M, textSize - ul.M(f2));
-        this.b.lineTo(ul.M(f2) + M, textSize);
-        this.b.lineTo(M, textSize + ul.M(f2));
-        canvas.drawPath(this.b, paint2);
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return ul.M(this.c + 3.0f + 1.0f);
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        lp3 lp3Var = this.b;
+        switch (b) {
+            case 0:
+                lp3Var.D(str);
+                return;
+            default:
+                lp3Var.L = str;
+                io3 io3Var = new io3(dcc.A0(dcc.F0(str, null, null, false)), 0L, null, false);
+                io3Var.e = str;
+                io3Var.f = 2131232502;
+                lp3Var.c(io3Var);
+                return;
+        }
     }
 }

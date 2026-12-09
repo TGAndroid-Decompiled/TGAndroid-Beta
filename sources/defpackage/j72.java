@@ -1,29 +1,44 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class j72 implements wx4 {
-    public final WeakReference a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.TextView;
+public final class j72 extends TextView {
+    public float a;
+    public boolean b;
+    public final Paint c;
 
-    public j72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.a = new WeakReference(chatAttachAlertPhotoLayout);
+    public j72(Context context, Paint paint) {
+        super(context);
+        this.c = paint;
+        this.a = 0.0f;
     }
 
     @Override
-    public final void a(tx4 tx4Var, int[] iArr) {
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a.get();
-        if (chatAttachAlertPhotoLayout == null) {
-            xx4.a().c(this);
-            return;
-        }
-        boolean z = ChatAttachAlertPhotoLayout.J1;
-        if (chatAttachAlertPhotoLayout.S != null) {
-            if (tx4Var == chatAttachAlertPhotoLayout.i1 && chatAttachAlertPhotoLayout.j1 == null) {
-                return;
+    public final void onDraw(Canvas canvas) {
+        int i = (int) ((this.a * 130.0f) + 125.0f);
+        Paint paint = this.c;
+        paint.setAlpha(i);
+        boolean z = this.b;
+        float f = this.a;
+        if (!z) {
+            float f2 = f - 0.026666667f;
+            this.a = f2;
+            if (f2 <= 0.0f) {
+                this.a = 0.0f;
+                this.b = true;
             }
-            chatAttachAlertPhotoLayout.j1 = tx4Var;
-            ul.r(chatAttachAlertPhotoLayout.k1);
-            chatAttachAlertPhotoLayout.g0();
+        } else {
+            float f3 = f + 0.026666667f;
+            this.a = f3;
+            if (f3 >= 1.0f) {
+                this.a = 1.0f;
+                this.b = false;
+            }
         }
+        super.onDraw(canvas);
+        canvas.drawCircle(bm.M(14.0f), getMeasuredHeight() / 2, bm.M(4.0f), paint);
+        invalidate();
     }
 }

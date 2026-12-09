@@ -1,96 +1,101 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-public final class k1b extends Drawable {
-    public Drawable g;
-    public int h;
-    public int i;
-    public final Paint b = new Paint(1);
-    public final Shader[] c = new Shader[2];
-    public final Matrix d = new Matrix();
-    public final zm e = new zm(1.0f, new kna(this, (byte) 18), 0, 420, n63.h);
-    public final RectF f = new RectF();
-    public final boolean a = true;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.LaunchActivity;
+public final class k1b extends nma {
+    public final h3b Q2;
 
-    public final void a(int i, int i2) {
-        if (this.h == i && this.i == i2) {
-            return;
-        }
-        Shader[] shaderArr = this.c;
-        shaderArr[0] = shaderArr[1];
-        if (!this.a) {
-            this.h = i;
-            this.i = i2;
-            shaderArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        } else {
-            this.h = i;
-            this.i = i2;
-            shaderArr[1] = new RadialGradient(0.0f, 0.0f, ul.M(340.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        }
-        this.e.e(true, 0.0f);
-        invalidateSelf();
+    public k1b(h3b h3bVar, Context context, String str, String str2, iwb iwbVar) {
+        super(context, null, null, str, null, false, str2, null, false, false, true, null, iwbVar);
+        this.Q2 = h3bVar;
+        this.R1 = true;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.f;
-        rectF.set(bounds);
-        rectF.right = rectF.width() + rectF.left;
-        int i = 0;
-        float e = this.e.e(false, 1.0f);
-        while (true) {
-            Shader[] shaderArr = this.c;
-            if (i >= shaderArr.length) {
-                break;
-            }
-            if (shaderArr[i] != null) {
-                float pow = (float) Math.pow(1.0f - Math.abs(i - e), 0.25d);
-                if (pow > 0.0f) {
-                    Matrix matrix = this.d;
-                    matrix.reset();
-                    if (this.a) {
-                        matrix.postTranslate(rectF.centerX(), ul.M(145.0f));
+    public final void G0(wn6 wn6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String str;
+        if (z) {
+            m41 j = j();
+            if (wn6Var.m() == 1) {
+                long j2 = wn6Var.j(0);
+                if (j2 == njc.h(this.a).n) {
+                    e41 G = j.G(2131624188, 5000, bm.V2(kh6.a0(null, null, 2131748621, new Object[0])));
+                    G.s = false;
+                    G.u = true;
+                    G.j();
+                } else {
+                    int i2 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
+                    int i3 = this.a;
+                    if (i2 < 0) {
+                        TLRPC.Chat M0 = xi7.s1(i3).M0(Long.valueOf(-j2));
+                        if (tL_forumTopic != null) {
+                            str = tL_forumTopic.title;
+                        } else {
+                            str = M0.title;
+                        }
+                        e41 G2 = j.G(2131624029, 5000, bm.V2(kh6.a0(null, null, 2131748625, str)));
+                        G2.s = false;
+                        G2.u = true;
+                        G2.j();
                     } else {
-                        matrix.postScale(getBounds().width() / 100.0f, 1.0f);
+                        e41 G3 = j.G(2131624029, 5000, bm.V2(kh6.a0(null, null, 2131748625, xi7.s1(i3).X1(Long.valueOf(j2)).first_name)));
+                        G3.s = false;
+                        G3.u = true;
+                        G3.j();
                     }
-                    shaderArr[i].setLocalMatrix(matrix);
-                    Shader shader = shaderArr[i];
-                    Paint paint = this.b;
-                    paint.setShader(shader);
-                    paint.setAlpha((int) (pow * 255.0f));
-                    canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
                 }
+            } else {
+                e41 Q = j.Q(2131624029, 36, bm.V2(kh6.G(wn6Var.m(), "LinkSharedToManyChats", Integer.valueOf(wn6Var.m()))));
+                Q.s = false;
+                Q.u = true;
+                Q.j();
             }
-            i++;
-        }
-        if (this.g != null) {
-            canvas.save();
-            canvas.translate(rectF.centerX(), ul.M(145.0f));
-            lya.a(canvas, 0, this.g, rectF.width(), ul.M(290.0f), 2.0f, 1.0f);
-            canvas.restore();
+            try {
+                this.c.performHapticFeedback(3);
+            } catch (Exception unused) {
+            }
         }
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void H0(View view) {
+        zjb zjbVar;
+        LaunchActivity launchActivity = LaunchActivity.H1;
+        if (launchActivity != null) {
+            if (view instanceof qma) {
+                zjbVar = bkb.b((qma) view);
+            } else {
+                zjbVar = null;
+            }
+            ArrayList arrayList = new ArrayList();
+            h3b h3bVar = this.Q2;
+            pa7 pa7Var = h3bVar.y2;
+            if (pa7Var != null) {
+                arrayList.add(pa7Var);
+            } else if (h3bVar.m1() instanceof TL_stars.TL_starGiftUnique) {
+                long e = njc.h(h3bVar.a).e();
+                TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
+                tL_messageService.peer_id = xi7.s1(h3bVar.a).y1(e);
+                tL_messageService.from_id = xi7.s1(h3bVar.a).y1(e);
+                tL_messageService.date = ConnectionsManager.getInstance(h3bVar.a).getCurrentTime();
+                TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = new TLRPC.TL_messageActionStarGiftUnique();
+                tL_messageActionStarGiftUnique.gift = (TL_stars.TL_starGiftUnique) h3bVar.m1();
+                tL_messageActionStarGiftUnique.upgrade = true;
+                tL_messageService.action = tL_messageActionStarGiftUnique;
+                pa7 pa7Var2 = new pa7(h3bVar.a, tL_messageService, false, false);
+                pa7Var2.M5();
+                arrayList.add(pa7Var2);
+            } else {
+                return;
+            }
+            gkb D = gkb.D(launchActivity, h3bVar.a);
+            D.S = new jv1(h3bVar, D, view, (byte) 1);
+            D.U(zjbVar, pgb.x(arrayList));
+        }
     }
 }

@@ -1,7 +1,17 @@
 package defpackage;
+public final class b0e implements sy7 {
+    public static final b0e a = new Object();
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-public interface b0e extends Future {
-    void c(Runnable runnable, Executor executor);
+    static {
+        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,37 +1,63 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.view.View;
-import java.lang.ref.WeakReference;
-public final class pm implements rm {
-    public final WeakReference a;
-    public final boolean b;
-    public Layout c;
-    public um d;
-    public Rect e;
-    public jm f;
-    public ux3 h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public class pm extends Drawable {
+    public final Drawable a;
+    public final int b;
+    public final int c;
+    public int d = 255;
 
-    public pm(View view, boolean z) {
-        this.a = new WeakReference(view);
-        this.b = z;
+    public pm(int i, int i2, Drawable drawable) {
+        this.a = drawable;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void invalidate() {
-        View view = (View) this.a.get();
-        if (view == null) {
-            return;
+    public void draw(Canvas canvas) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            drawable.setAlpha(this.d);
+            drawable.draw(canvas);
         }
-        if (this.b && view.getParent() != null) {
-            ((View) view.getParent()).invalidate();
-        } else {
-            view.invalidate();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.c;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override
+    public final int getOpacity() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getOpacity();
+        }
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.d = i;
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setAlpha(i);
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
         }
     }
 }

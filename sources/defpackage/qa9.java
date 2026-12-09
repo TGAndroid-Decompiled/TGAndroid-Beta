@@ -1,128 +1,128 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
+import android.content.Context;
 import android.view.View;
-import j$.util.Objects;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class qa9 {
-    public final ImageReceiver a;
-    public jm b;
-    public wb9 e;
-    public View f;
-    public boolean g;
-    public boolean i;
-    public int j;
-    public PorterDuffColorFilter k;
-    public final Rect c = new Rect();
-    public final int d = uic.t0;
-    public float h = 1.0f;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class qa9 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final RadioButton c;
+    public byte d;
 
-    public qa9(View view) {
-        this.f = view;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.A1 = true;
-    }
-
-    public final void a(Canvas canvas) {
-        jm jmVar = this.b;
-        Rect rect = this.c;
-        if (jmVar != null) {
-            am amVar = jmVar.k;
-            if (amVar != null) {
-                amVar.q0((int) (rect.width() * 0.1f));
-            }
-            this.b.setColorFilter(this.k);
-            this.b.setBounds(rect);
-            this.b.setAlpha((int) (this.h * 255.0f));
-            this.b.draw(canvas);
-            return;
-        }
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(rect.left, rect.top, rect.width(), rect.height());
-        imageReceiver.setAlpha(this.h);
-        imageReceiver.h(canvas, null);
-    }
-
-    public final void b(boolean z) {
-        this.g = z;
-        ImageReceiver imageReceiver = this.a;
-        if (z) {
-            imageReceiver.I();
-            jm jmVar = this.b;
-            if (jmVar != null) {
-                jmVar.b(this.f);
-                return;
-            }
-            return;
-        }
-        imageReceiver.K();
-        jm jmVar2 = this.b;
-        if (jmVar2 != null) {
-            jmVar2.o(this.f);
-        }
-    }
-
-    public final void c(Rect rect) {
-        this.c.set(rect);
-    }
-
-    public final void d(int i) {
-        if (this.j != i) {
-            this.j = i;
-            this.k = new PorterDuffColorFilter(this.j, PorterDuff.Mode.SRC_ATOP);
-            View view = this.f;
-            if (view != null) {
-                view.invalidate();
-            }
-        }
-    }
-
-    public final void e(wb9 wb9Var) {
-        String str;
+    public qa9(Context context, iwb iwbVar) {
+        super(context);
         int i;
-        if (!Objects.equals(this.e, wb9Var)) {
-            ImageReceiver imageReceiver = this.a;
-            imageReceiver.f();
-            jm jmVar = this.b;
-            if (jmVar != null) {
-                jmVar.o(this.f);
-                this.b = null;
-            }
-            this.e = wb9Var;
-            boolean z = this.i;
-            if (z) {
-                str = "60_60_firstframe";
-            } else {
-                str = "60_60";
-            }
-            if (wb9Var.f != null) {
-                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) yw6.d0(this.d).r.get(wb9Var.f);
-                if (tL_availableReaction != null) {
-                    imageReceiver.Z(sr5.b(tL_availableReaction.select_animation), str, null, null, sr3.f(tL_availableReaction.select_animation, svb.m6, 0.2f, null), 0L, "tgs", wb9Var, 0);
-                    return;
-                }
-                return;
-            }
-            if (z) {
-                i = 13;
-            } else {
-                i = 1;
-            }
-            jm jmVar2 = new jm(i, uic.t0, wb9Var.g);
-            this.b = jmVar2;
-            if (this.g) {
-                jmVar2.b(this.f);
-            }
-            jm jmVar3 = this.b;
-            this.j = -16777216;
-            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP);
-            this.k = porterDuffColorFilter;
-            jmVar3.setColorFilter(porterDuffColorFilter);
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        this.d = (byte) 50;
+        RadioButton radioButton = new RadioButton(context);
+        this.c = radioButton;
+        radioButton.setSize(bm.M(20.0f));
+        lxb.O(radioButton, nwb.D5, nwb.E5, iwbVar);
+        boolean z = kh6.a0;
+        if (z) {
+            i = 5;
+        } else {
+            i = 3;
         }
+        int i9 = i | 48;
+        if (z) {
+            i2 = 0;
+        } else {
+            i2 = 18;
+        }
+        addView(radioButton, k1f.d(22, 22.0f, i9, i2, 14.0f, z ? 18 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        lxb.X(textView, nwb.j5, iwbVar);
+        js8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (kh6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView.setGravity(i3 | 16);
+        boolean z2 = kh6.a0;
+        if (z2) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i10 = i4 | 48;
+        if (z2) {
+            i5 = 21;
+        } else {
+            i5 = 51;
+        }
+        float f = i5;
+        if (z2) {
+            i6 = 51;
+        } else {
+            i6 = 21;
+        }
+        addView(textView, k1f.d(-2, -2.0f, i10, f, 13.0f, i6, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        lxb.X(textView2, nwb.y6, iwbVar);
+        textView2.setTextSize(1, 14.0f);
+        if (kh6.a0) {
+            i7 = 5;
+        } else {
+            i7 = 3;
+        }
+        textView2.setGravity(i7 | 16);
+        textView2.setVisibility(8);
+        boolean z3 = kh6.a0;
+        int i11 = (z3 ? 5 : 3) | 48;
+        if (z3) {
+            i8 = 21;
+        } else {
+            i8 = 51;
+        }
+        addView(textView2, k1f.d(-2, -2.0f, i11, i8, 37.0f, z3 ? 51 : 21, 0.0f));
+    }
+
+    public final void a(int i, int i2) {
+        this.c.b(i, i2);
+    }
+
+    public final void b(CharSequence charSequence, boolean z) {
+        this.a.setText(charSequence);
+        this.b.setVisibility(8);
+        this.c.a(z, false);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.c.f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        TextView textView = this.b;
+        if (textView.getVisibility() == 0) {
+            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - bm.M(72.0f), 1073741824), i2);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        int M = bm.M(this.d);
+        if (textView.getVisibility() == 0) {
+            i3 = textView.getMeasuredHeight() + bm.M(4.0f);
+        } else {
+            i3 = 0;
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, 1073741824));
     }
 }

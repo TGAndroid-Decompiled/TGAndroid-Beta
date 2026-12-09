@@ -1,73 +1,158 @@
 package defpackage;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-public final class zk3 extends UndoView {
-    public final xl3 k0;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+public final class zk3 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final bm3 c;
 
-    public zk3(xl3 xl3Var, Activity activity) {
-        super(activity);
-        this.k0 = xl3Var;
+    public zk3(bm3 bm3Var, boolean z, byte b) {
+        this.a = b;
+        this.c = bm3Var;
+        this.b = z;
     }
 
     @Override
-    public final boolean a() {
-        int i = 0;
-        while (true) {
-            wl3[] wl3VarArr = this.k0.f0;
-            if (i < wl3VarArr.length) {
-                if (wl3VarArr[i].y.k()) {
-                    return false;
-                }
-                i++;
-            } else {
-                return true;
-            }
-        }
-    }
-
-    @Override
-    public final void g(int i, long j) {
-        if (i != 1 && i != 27) {
-            return;
-        }
-        xl3 xl3Var = this.k0;
-        xl3Var.U4(true, true);
-        if (xl3Var.T1 != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 < xl3Var.T1.size()) {
-                    if (((TLRPC.Dialog) xl3Var.T1.get(i2)).id == j) {
-                        break;
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                bm3 bm3Var = this.c;
+                bm3Var.r3.e();
+                if (bm3Var.y1 == animator) {
+                    am3[] am3VarArr = bm3Var.f0;
+                    if (this.b) {
+                        am3VarArr[0].a.h1();
+                    } else {
+                        xl3 xl3Var = am3VarArr[0].a;
+                        if (xl3Var.h1) {
+                            xl3Var.h1 = false;
+                            xl3Var.P0(false);
+                        }
                     }
-                    i2++;
-                } else {
-                    i2 = -1;
-                    break;
+                    bm3Var.y1 = null;
+                    return;
                 }
-            }
-            if (i2 >= 0) {
-                xl3Var.f0[0].d.f();
-                ul.e3(new wj7(this, i2, (TLRPC.Dialog) xl3Var.T1.remove(i2), (byte) 18));
-            } else {
-                xl3Var.U4(false, true);
-            }
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
-        xl3Var.H2();
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        xl3 xl3Var = this.k0;
-        UndoView[] undoViewArr = xl3Var.z0;
-        if (this == undoViewArr[0]) {
-            UndoView undoView = undoViewArr[1];
-            if (undoView == null || undoView.getVisibility() != 0) {
-                xl3Var.w1 = Math.max(0.0f, (ul.M(8.0f) + getMeasuredHeight()) - f);
-                xl3Var.u5();
-            }
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        t7 t7Var;
+        byte b = this.a;
+        int i2 = 0;
+        float f = 0.0f;
+        boolean z = this.b;
+        bm3 bm3Var = this.c;
+        switch (b) {
+            case 0:
+                bm3Var.r3.e();
+                if (bm3Var.y1 == animator) {
+                    bm3Var.U4(false, true);
+                    if (z) {
+                        bm3Var.f0[0].a.h1();
+                        qk3 qk3Var = bm3Var.F0;
+                        if (qk3Var != null) {
+                            qk3Var.setVisibility(8);
+                        }
+                        bm3Var.t3 = true;
+                        Activity parentActivity = bm3Var.getParentActivity();
+                        i = ((e) bm3Var).classGuid;
+                        bm.Y2(parentActivity, i);
+                        bm3Var.k0.setVisibility(8);
+                        tk3 tk3Var = bm3Var.H3;
+                        if (tk3Var != null) {
+                            tk3Var.setVisibility(8);
+                        }
+                    } else {
+                        bm3Var.u3 = false;
+                        il3 il3Var = bm3Var.D0;
+                        if (il3Var != null) {
+                            il3Var.setVisibility(8);
+                        }
+                        ol3 ol3Var = bm3Var.Y;
+                        if (ol3Var != null) {
+                            ol3Var.d();
+                        }
+                        il3 il3Var2 = bm3Var.D0;
+                        if (il3Var2 != null) {
+                            il3Var2.D0.clear();
+                            il3Var2.L();
+                        }
+                        xl3 xl3Var = bm3Var.f0[0].a;
+                        if (xl3Var.h1) {
+                            xl3Var.h1 = false;
+                            xl3Var.P0(false);
+                        }
+                        bm3Var.t3 = false;
+                        tk3 tk3Var2 = bm3Var.H3;
+                        if (tk3Var2 != null) {
+                            tk3Var2.setVisibility(0);
+                        }
+                    }
+                    View view = bm3Var.fragmentView;
+                    if (view != null) {
+                        view.requestLayout();
+                    }
+                    if (z) {
+                        f = 1.0f;
+                    }
+                    bm3Var.X4(f);
+                    bm3Var.f0[0].a.setVerticalScrollBarEnabled(true);
+                    il3 il3Var3 = bm3Var.D0;
+                    if (il3Var3 != null) {
+                        il3Var3.setBackground(null);
+                    }
+                    bm3Var.y1 = null;
+                    return;
+                }
+                return;
+            case 1:
+                bm3Var.V3 = null;
+                if (!z && (t7Var = bm3Var.n0) != null) {
+                    t7Var.setVisibility(8);
+                    return;
+                }
+                return;
+            default:
+                bm3Var.J = null;
+                bm3Var.L = z;
+                if (!z && !bm3Var.M) {
+                    bm3Var.F0.setVisibility(8);
+                }
+                if (!z) {
+                    bm3Var.W4(0.0f);
+                    bm3Var.A3 = bm.M(81.0f);
+                } else {
+                    bm3Var.A3 = -bm.M(81.0f);
+                    bm3Var.W4(-bm3Var.q3());
+                }
+                while (true) {
+                    am3[] am3VarArr = bm3Var.f0;
+                    if (i2 < am3VarArr.length) {
+                        am3 am3Var = am3VarArr[i2];
+                        if (am3Var != null) {
+                            am3Var.a.requestLayout();
+                        }
+                        i2++;
+                    } else {
+                        View view2 = bm3Var.fragmentView;
+                        if (view2 != null) {
+                            view2.requestLayout();
+                            return;
+                        }
+                        return;
+                    }
+                }
+                break;
         }
     }
 }

@@ -1,17 +1,19 @@
 package defpackage;
-public final class akd {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+public final class akd extends dld {
+    public final transient Object[] e;
 
-    public akd(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+    public akd(Object[] objArr) {
+        super((byte) 6);
+        this.e = objArr;
     }
 
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(ez6.o(String.valueOf(obj), "=", String.valueOf(this.c), pvb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    @Override
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.akd.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return 1;
     }
 }

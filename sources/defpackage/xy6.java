@@ -1,84 +1,89 @@
 package defpackage;
 
-import android.media.MediaRoute2Info;
-import android.media.MediaRouter2;
-import android.media.MediaRouter2$TransferCallback;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
-public final class xy6 extends MediaRouter2$TransferCallback {
-    public final yy6 a;
+import android.net.Uri;
+import j$.util.Objects;
+public class xy6 {
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public final Uri a;
+    public final String b;
+    public final String c;
+    public final int d;
+    public final int e;
+    public final String f;
+    public final String g;
 
-    public xy6(yy6 yy6Var) {
-        this.a = yy6Var;
+    static {
+        String str = wkc.a;
+        h = "0";
+        i = "1";
+        j = "2";
+        k = "3";
+        l = "4";
+        m = "5";
+        n = "6";
     }
 
-    public final void onStop(MediaRouter2.RoutingController routingController) {
-        yy6 yy6Var = this.a;
-        o07 o07Var = (o07) yy6Var.w.remove(routingController);
-        if (o07Var != null) {
-            z35 z35Var = (z35) yy6Var.s.b;
-            if (o07Var == z35Var.e) {
-                x07 c = z35Var.c();
-                if (z35Var.e() != c) {
-                    z35Var.j(c, 2);
-                    return;
-                }
-                return;
-            }
-            int i = z35.F;
-            return;
-        }
-        Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
+    public xy6(wy6 wy6Var) {
+        this.a = wy6Var.a;
+        this.b = wy6Var.b;
+        this.c = wy6Var.c;
+        this.d = wy6Var.d;
+        this.e = wy6Var.e;
+        this.f = wy6Var.f;
+        this.g = wy6Var.g;
     }
 
-    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
-        x07 x07Var;
-        yy6 yy6Var = this.a;
-        yy6Var.w.remove(routingController);
-        if (routingController2 == yy6Var.r.getSystemController()) {
-            z35 z35Var = (z35) yy6Var.s.b;
-            x07 c = z35Var.c();
-            if (z35Var.e() != c) {
-                z35Var.j(c, 3);
-                return;
-            }
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
-        if (selectedRoutes.isEmpty()) {
-            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
-            return;
+        if (!(obj instanceof xy6)) {
+            return false;
         }
-        int i = 0;
-        String id = eg6.f(selectedRoutes.get(0)).getId();
-        yy6Var.w.put(routingController2, new uy6(yy6Var, routingController2, id));
-        z35 z35Var2 = (z35) yy6Var.s.b;
-        ArrayList arrayList = z35Var2.j;
-        int size = arrayList.size();
-        while (true) {
-            if (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                x07Var = (x07) obj;
-                if (x07Var.c() == z35Var2.r && TextUtils.equals(id, x07Var.b)) {
-                    break;
-                }
-            } else {
-                x07Var = null;
-                break;
-            }
+        xy6 xy6Var = (xy6) obj;
+        if (this.a.equals(xy6Var.a) && Objects.equals(this.b, xy6Var.b) && Objects.equals(this.c, xy6Var.c) && this.d == xy6Var.d && this.e == xy6Var.e && Objects.equals(this.f, xy6Var.f) && Objects.equals(this.g, xy6Var.g)) {
+            return true;
         }
-        if (x07Var == null) {
-            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4 = this.a.hashCode() * 31;
+        int i2 = 0;
+        String str = this.b;
+        if (str == null) {
+            hashCode = 0;
         } else {
-            z35Var2.j(x07Var, 3);
+            hashCode = str.hashCode();
         }
-        yy6Var.r(routingController2);
-    }
-
-    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
-        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
+        int i3 = (hashCode4 + hashCode) * 31;
+        String str2 = this.c;
+        if (str2 == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = str2.hashCode();
+        }
+        int i4 = (((((i3 + hashCode2) * 31) + this.d) * 31) + this.e) * 31;
+        String str3 = this.f;
+        if (str3 == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = str3.hashCode();
+        }
+        int i5 = (i4 + hashCode3) * 31;
+        String str4 = this.g;
+        if (str4 != null) {
+            i2 = str4.hashCode();
+        }
+        return i5 + i2;
     }
 }

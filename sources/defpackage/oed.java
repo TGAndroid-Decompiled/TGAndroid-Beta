@@ -1,19 +1,36 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-public final class oed extends icf {
-    public final WeakReference a;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class oed implements Runnable {
+    private final TaskCompletionSource a;
 
-    public oed(ped pedVar) {
-        this.a = new WeakReference(pedVar);
+    public oed() {
+        this.a = null;
+    }
+
+    public void a(Exception exc) {
+        TaskCompletionSource taskCompletionSource = this.a;
+        if (taskCompletionSource != null) {
+            taskCompletionSource.trySetException(exc);
+        }
+    }
+
+    public abstract void b();
+
+    public final TaskCompletionSource c() {
+        return this.a;
     }
 
     @Override
-    public final void a() {
-        ped pedVar = (ped) this.a.get();
-        if (pedVar == null) {
-            return;
+    public final void run() {
+        try {
+            b();
+        } catch (Exception e) {
+            a(e);
         }
-        pedVar.g();
+    }
+
+    public oed(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
     }
 }

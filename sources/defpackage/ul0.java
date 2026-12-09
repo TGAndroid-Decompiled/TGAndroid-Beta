@@ -1,13 +1,9 @@
 package defpackage;
-public final class ul0 extends j74 {
-    public final Thread w;
-
-    public ul0(Thread thread) {
-        this.w = thread;
-    }
+public final class ul0 extends y1 {
+    public final sl0 a = new vo6();
 
     @Override
-    public final Thread m() {
-        return this.w;
+    public final ql0 e() {
+        return this.a;
     }
 }

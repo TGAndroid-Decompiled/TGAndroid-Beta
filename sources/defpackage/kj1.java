@@ -1,84 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class kj1 extends g99 {
-    public final byte r;
-    public final Object s;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class kj1 implements RequestDelegate {
+    public final byte a;
+    public final rj1 b;
 
-    public kj1(byte b, Context context, Object obj) {
-        super(context);
-        this.r = b;
-        this.s = obj;
+    public kj1(rj1 rj1Var, byte b) {
+        this.a = b;
+        this.b = rj1Var;
     }
 
     @Override
-    public final void invalidate() {
-        byte b = this.r;
-        Object obj = this.s;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        rj1 rj1Var = this.b;
         switch (b) {
             case 0:
-                super.invalidate();
-                ((nj1) obj).h.invalidate();
+                bm.f3(new i41(rj1Var, tLObject, (byte) 27));
                 return;
             case 1:
-            default:
-                super.invalidate();
+                bm.f3(new i41(rj1Var, tL_error, (byte) 26));
                 return;
             case 2:
-                super.invalidate();
-                ((yd5) obj).invalidate();
-                return;
-            case 3:
-                super.invalidate();
-                ((gh5) obj).e.invalidate();
-                return;
-            case 4:
-                super.invalidate();
-                ((uk6) obj).h.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.r) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                if (((jg2) this.s).C1) {
-                    accessibilityNodeInfo.setText(fg6.M0(2131754746, null));
-                    return;
-                } else {
-                    accessibilityNodeInfo.setText(fg6.M0(2131754745, null));
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    bm.f3(new ij1(rj1Var, (byte) 3));
                     return;
                 }
+                return;
             default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                return;
-        }
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        byte b = this.r;
-        Object obj = this.s;
-        switch (b) {
-            case 0:
-                super.invalidate(i, i2, i3, i4);
-                ((nj1) obj).h.invalidate();
-                return;
-            case 1:
-            case 2:
-            default:
-                super.invalidate(i, i2, i3, i4);
-                return;
-            case 3:
-                super.invalidate(i, i2, i3, i4);
-                ((gh5) obj).e.invalidate();
-                return;
-            case 4:
-                super.invalidate(i, i2, i3, i4);
-                ((uk6) obj).h.invalidate();
+                bm.f3(new cw0(rj1Var, tL_error, tLObject, (byte) 20));
                 return;
         }
     }

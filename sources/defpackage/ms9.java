@@ -1,3 +1,3 @@
 package defpackage;
-public interface ms9 {
+public final class ms9 extends ts9 {
 }

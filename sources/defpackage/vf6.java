@@ -1,35 +1,30 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public final class vf6 implements Runnable {
-    public final byte a;
-    public final fg6 b;
-    public final String c;
-    public final v36 d;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class vf6 implements VideoSink {
+    public volatile VideoSink a;
+    public volatile int b;
+    public volatile int c;
+    public final l66 d = new l66(this, (byte) 8);
+    public final wf6 e;
 
-    public vf6(fg6 fg6Var, String str, v36 v36Var, byte b) {
-        this.a = b;
-        this.b = fg6Var;
-        this.c = str;
-        this.d = v36Var;
+    public vf6(wf6 wf6Var) {
+        this.e = wf6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        v36 v36Var = this.d;
-        String str = this.c;
-        fg6 fg6Var = this.b;
-        switch (b) {
-            case 0:
-                ul.e3(new vf6(fg6Var, str, v36Var, (byte) 1));
-                return;
-            default:
-                SharedPreferences.Editor edit = qh7.e1().edit();
-                edit.putBoolean("langpack_patched" + str, true).apply();
-                v36Var.run();
-                fg6Var.Q = false;
-                return;
+    public final void onFrame(VideoFrame videoFrame) {
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.b || rotatedHeight != this.c) {
+            this.b = rotatedWidth;
+            this.c = rotatedHeight;
+            bm.f3(this.d);
+        }
+        VideoSink videoSink = this.a;
+        if (videoSink != null) {
+            videoSink.onFrame(videoFrame);
         }
     }
 }

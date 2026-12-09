@@ -1,86 +1,88 @@
 package defpackage;
 
-import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class cv0 implements fkc {
-    public final byte a;
-    public final uw0 b;
-    public final sw0 c;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class cv0 implements vd {
+    public final byte a = 1;
+    public final long b;
+    public final int c;
+    public final long d;
+    public final Object e;
+    public final Object f;
 
-    public cv0(uw0 uw0Var, sw0 sw0Var, byte b) {
-        this.a = b;
-        this.b = uw0Var;
-        this.c = sw0Var;
+    public cv0(long j, g0b g0bVar, int i, long j2, o66 o66Var) {
+        this.b = j;
+        this.e = g0bVar;
+        this.c = i;
+        this.d = j2;
+        this.f = o66Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        yv0 yv0Var;
-        String str;
+    public final void m(de deVar, int i) {
         byte b = this.a;
-        sw0 sw0Var = this.c;
-        uw0 uw0Var = this.b;
+        Object obj = this.f;
+        Object obj2 = this.e;
         switch (b) {
             case 0:
-                String str2 = (String) obj2;
-                uw0Var.u(sw0Var, "emoji_status_access_requested", uw0.x(str2, "status"));
-                if (((Boolean) obj).booleanValue() && "allowed".equalsIgnoreCase(str2) && (yv0Var = uw0Var.c) != null) {
-                    yv0Var.a();
+                boolean[] zArr = (boolean[]) obj2;
+                zu0 zu0Var = (zu0) obj;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    TL_bots.setCustomVerification setcustomverification = new TL_bots.setCustomVerification();
+                    setcustomverification.enabled = false;
+                    setcustomverification.flags |= 1;
+                    int i2 = this.c;
+                    setcustomverification.bot = xi7.s1(i2).o1(this.b);
+                    setcustomverification.peer = xi7.s1(i2).j1(this.d);
+                    ConnectionsManager.getInstance(i2).sendRequest(setcustomverification, new km(zArr, zu0Var, (byte) 7));
                     return;
                 }
                 return;
-            case 1:
-                Boolean bool = (Boolean) obj;
-                Boolean bool2 = (Boolean) obj2;
-                if (uw0Var.c != null && bool.booleanValue()) {
-                    uw0Var.c.w(bool2.booleanValue());
-                }
-                uw0Var.l0.i(new dv0(uw0Var, sw0Var, (byte) 1));
-                return;
-            case 2:
-                String str3 = (String) obj2;
-                if (((Boolean) obj).booleanValue()) {
-                    xp0 xp0Var = uw0Var.k0;
-                    xp0Var.e = true;
-                    xp0Var.i();
-                }
-                uw0Var.s(sw0Var);
-                return;
-            case 3:
-                Boolean bool3 = (Boolean) obj;
-                String str4 = (String) obj2;
-                if (bool3.booleanValue()) {
-                    uw0Var.k0.e = true;
-                }
-                try {
-                    JSONObject jSONObject = new JSONObject();
-                    if (bool3.booleanValue()) {
-                        str = "authorized";
-                    } else {
-                        str = "failed";
-                    }
-                    jSONObject.put("status", str);
-                    jSONObject.put("token", str4);
-                    uw0Var.u(sw0Var, "biometry_auth_requested", jSONObject);
-                    return;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    return;
-                }
             default:
-                String str5 = (String) obj;
-                TLRPC.Document document = (TLRPC.Document) obj2;
-                if (str5 == null) {
-                    uw0Var.u(sw0Var, "emoji_status_set", null);
-                    yv0 yv0Var2 = uw0Var.c;
-                    if (yv0Var2 != null) {
-                        yv0Var2.d(document);
-                        return;
-                    }
+                final g0b g0bVar = (g0b) obj2;
+                final o66 o66Var = (o66) obj;
+                final e S = LaunchActivity.S();
+                if (S != null) {
+                    final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+                    final long j = this.b;
+                    final int i3 = this.c;
+                    final long j2 = this.d;
+                    rfc rfcVar = new rfc() {
+                        @Override
+                        public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+                            g0b g0bVar2 = g0bVar;
+                            int i4 = i3;
+                            long j3 = j2;
+                            e eVar = e.this;
+                            g00 g00Var = new g00(g0bVar2, i4, j3, eVar, o66Var, (byte) 4);
+                            int currentAccount = eVar.getCurrentAccount();
+                            boolean[] zArr2 = c75.a;
+                            if (zArr2[currentAccount]) {
+                                return;
+                            }
+                            zArr2[currentAccount] = true;
+                            c75.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, g00Var);
+                        }
+                    };
+                    twoStepVerificationActivity.a0 = (byte) 1;
+                    twoStepVerificationActivity.c0 = rfcVar;
+                    twoStepVerificationActivity.x0(new s65(S, twoStepVerificationActivity, (byte) 1));
                     return;
                 }
-                uw0Var.u(sw0Var, "emoji_status_failed", uw0.x(str5, "error"));
                 return;
         }
+    }
+
+    public cv0(boolean[] zArr, int i, long j, long j2, zu0 zu0Var) {
+        this.e = zArr;
+        this.c = i;
+        this.b = j;
+        this.d = j2;
+        this.f = zu0Var;
     }
 }

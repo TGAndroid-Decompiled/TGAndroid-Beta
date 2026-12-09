@@ -1,8 +1,8 @@
 package defpackage;
-public interface xf3 extends rz5 {
-    Object await(bz2 bz2Var);
 
-    Object getCompleted();
-
-    Throwable getCompletionExceptionOrNull();
+import android.media.MediaFormat;
+public final class xf3 implements lnc {
+    @Override
+    public final void b(long j, long j2, ur4 ur4Var, MediaFormat mediaFormat) {
+    }
 }

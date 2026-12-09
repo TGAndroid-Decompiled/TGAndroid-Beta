@@ -1,30 +1,27 @@
 package defpackage;
+public final class yha {
+    public static final double f = Math.random();
+    public static final int g = 0;
+    public final sl4 a;
+    public final bm4 b;
+    public final bja c;
+    public final h74 d;
+    public final tz2 e;
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.SessionsActivity;
-public final class yha extends UndoView {
-    public final SessionsActivity k0;
-
-    public yha(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.k0 = sessionsActivity;
+    public yha(sl4 sl4Var, bm4 bm4Var, bja bjaVar, h74 h74Var, tz2 tz2Var) {
+        sl4Var.getClass();
+        bm4Var.getClass();
+        bjaVar.getClass();
+        h74Var.getClass();
+        tz2Var.getClass();
+        this.a = sl4Var;
+        this.b = bm4Var;
+        this.c = bjaVar;
+        this.d = h74Var;
+        this.e = tz2Var;
     }
 
-    @Override
-    public final void d(int i, boolean z) {
-        int i2;
-        if (!z && getCurrentInfoObject() != null) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
-            TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
-            resetauthorization.hash = tL_authorization.hash;
-            i2 = ((e) this.k0).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(resetauthorization, new iq7(this, tL_authorization, (byte) 22));
-        }
-        super.d(i, z);
+    public final java.lang.Object a(defpackage.hz2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yha.a(hz2):java.lang.Object");
     }
 }

@@ -1,93 +1,91 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class yrc implements View.OnClickListener {
-    public final byte a;
-    public final msc b;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
+public class yrc {
+    public static long g;
+    public final reb a;
+    public final int b;
+    public final long c;
+    public int d;
+    public boolean e;
+    public final inc f = new inc(this, (byte) 8);
 
-    public yrc(msc mscVar, byte b) {
-        this.a = b;
-        this.b = mscVar;
+    public yrc(int i, long j, reb rebVar) {
+        this.b = i;
+        this.a = rebVar;
+        this.c = j;
     }
 
-    @Override
-    public final void onClick(View view) {
-        VoIPService sharedInstance;
-        byte b = this.a;
-        int i = 1;
-        msc mscVar = this.b;
-        switch (b) {
-            case 0:
-                if (VoIPService.getSharedInstance() != null) {
-                    ul.r(mscVar.S0);
-                    mscVar.R0 = false;
-                    VoIPService.getSharedInstance().hangUp();
-                    return;
-                }
-                return;
-            case 1:
-                if (mscVar.n0 && mscVar.m0 && System.currentTimeMillis() - mscVar.K0 > 500) {
-                    ul.r(mscVar.S0);
-                    mscVar.R0 = false;
-                    mscVar.K0 = System.currentTimeMillis();
-                    mscVar.a0.setRelativePosition(mscVar.Z);
-                    mscVar.b0 = true;
-                    mscVar.H0 = true;
-                    mscVar.q0 = mscVar.p0;
-                    mscVar.y();
-                    return;
-                }
-                return;
-            case 2:
-                if (mscVar.H0 && System.currentTimeMillis() - mscVar.K0 > 500) {
-                    ul.r(mscVar.S0);
-                    mscVar.R0 = false;
-                    mscVar.K0 = System.currentTimeMillis();
-                    mscVar.Z.setRelativePosition(mscVar.a0);
-                    mscVar.b0 = false;
-                    mscVar.H0 = false;
-                    mscVar.q0 = mscVar.p0;
-                    mscVar.y();
-                    return;
-                }
-                return;
-            case 3:
-                if (System.currentTimeMillis() - mscVar.K0 >= 500) {
-                    mscVar.K0 = System.currentTimeMillis();
-                    boolean z = mscVar.C0;
-                    if (!z && mscVar.B0) {
-                        mscVar.c(!z);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 4:
-                if (System.currentTimeMillis() - mscVar.K0 >= 500) {
-                    mscVar.K0 = System.currentTimeMillis();
-                    if (mscVar.B0) {
-                        mscVar.c(!mscVar.C0);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 5:
-                if (mscVar.L.getTag() != null && (sharedInstance = VoIPService.getSharedInstance()) != null) {
-                    mscVar.s();
-                    if (sharedInstance.isBluetoothOn()) {
-                        i = 2;
-                    } else if (sharedInstance.isSpeakerphoneOn()) {
-                        i = 0;
-                    }
-                    sharedInstance.toggleSpeakerphoneOrShowRouteSheet(mscVar.b, false, Integer.valueOf(i));
-                    return;
-                }
-                return;
-            default:
-                mscVar.g();
-                return;
+    public void a(ArrayList arrayList) {
+        TL_stories.PeerStories x = this.a.x(this.c);
+        if (x != null && x.stories != null) {
+            int i = 0;
+            while (i < x.stories.size()) {
+                i = bh4.g(x.stories.get(i).id, i, 1, arrayList);
+            }
         }
+    }
+
+    public final void b(boolean z) {
+        if (this.e == z) {
+            return;
+        }
+        if (z) {
+            this.e = true;
+            c();
+            return;
+        }
+        this.e = false;
+        bm.r(this.f);
+        ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
+        this.d = 0;
+    }
+
+    public final void c() {
+        if (!this.e) {
+            return;
+        }
+        long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
+        if (currentTimeMillis > 0) {
+            inc incVar = this.f;
+            bm.r(incVar);
+            bm.g3(incVar, currentTimeMillis);
+            return;
+        }
+        if (this.d == 0) {
+            TL_stories.TL_stories_getStoriesViews tL_stories_getStoriesViews = new TL_stories.TL_stories_getStoriesViews();
+            a(tL_stories_getStoriesViews.id);
+            if (!tL_stories_getStoriesViews.id.isEmpty()) {
+                int i = this.b;
+                tL_stories_getStoriesViews.peer = xi7.s1(i).j1(this.c);
+                this.d = ConnectionsManager.getInstance(i).sendRequest(tL_stories_getStoriesViews, new u0b(this, tL_stories_getStoriesViews, (byte) 22));
+                return;
+            }
+        }
+        this.d = 0;
+        this.e = false;
+    }
+
+    public boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
+        if (tL_stories_storyViews != null && tL_stories_storyViews.views != null) {
+            long j = this.c;
+            reb rebVar = this.a;
+            TL_stories.PeerStories x = rebVar.x(j);
+            if (x != null && !x.stories.isEmpty()) {
+                for (int i = 0; i < tL_stories_storyViews.views.size(); i++) {
+                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
+                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
+                            x.stories.get(i2).views = tL_stories_storyViews.views.get(i);
+                        }
+                    }
+                }
+                cfb cfbVar = rebVar.k;
+                cfbVar.b.a.b(new bfb(cfbVar, x, (byte) 0));
+                return true;
+            }
+        }
+        return false;
     }
 }

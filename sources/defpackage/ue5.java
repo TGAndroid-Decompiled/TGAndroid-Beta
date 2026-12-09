@@ -1,77 +1,83 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-public final class ue5 extends AnimatorListenerAdapter {
-    public final byte a = 1;
-    public final View b;
-    public final ViewGroup c;
-    public final FrameLayout d;
-    public final Object e;
-    public final Object f;
+public final class ue5 extends Drawable {
+    public long b;
+    public boolean d;
+    public final View e;
+    public final Paint a = new Paint(1);
+    public float c = 1.0f;
 
-    public ue5(ctb ctbVar, l87 l87Var, qd2 qd2Var, ts1 ts1Var, gw1 gw1Var) {
-        this.f = ctbVar;
-        this.b = l87Var;
-        this.c = qd2Var;
-        this.d = ts1Var;
-        this.e = gw1Var;
+    public ue5(View view) {
+        this.e = view;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.e;
-        FrameLayout frameLayout = this.d;
-        ViewGroup viewGroup = this.c;
-        View view = this.b;
-        Object obj2 = this.f;
-        switch (b) {
-            case 0:
-                ld ldVar = (ld) viewGroup;
-                WindowManager windowManager = (WindowManager) obj;
-                ye5 ye5Var = (ye5) view;
-                if (ye5Var.getParent() != null) {
-                    ye5Var.setVisibility(8);
-                    ldVar.setVisibility(8);
-                    frameLayout.setVisibility(8);
-                    windowManager.removeView(ye5Var);
-                    windowManager.removeView(ldVar);
-                    windowManager.removeView(frameLayout);
-                    windowManager.removeView((d91) obj2);
-                    return;
-                }
-                return;
-            default:
-                ctb ctbVar = (ctb) obj2;
-                ctbVar.E.e();
-                l87 l87Var = (l87) view;
-                l87Var.a.remove(ctbVar);
-                l87Var.a();
-                l87Var.c.invalidate();
-                qd2 qd2Var = (qd2) viewGroup;
-                qd2Var.setEnterTransitionInProgress(false);
-                qd2Var.getTransitionParams().E0.set(qd2Var.getBackgroundDrawableLeft(), qd2Var.getBackgroundDrawableTop(), qd2Var.getBackgroundDrawableRight(), qd2Var.getBackgroundDrawableBottom());
-                ts1 ts1Var = (ts1) frameLayout;
-                ts1Var.setTextTransitionIsRunning(false);
-                ts1Var.getEditField().setAlpha(1.0f);
-                gw1 gw1Var = (gw1) obj;
-                ((bf2[]) gw1Var.c0.b)[0].c.setAlpha(1.0f);
-                ((bf2[]) gw1Var.c0.b)[0].d.setAlpha(1.0f);
-                um.release((View) null, ctbVar.I);
-                return;
+    public final void draw(Canvas canvas) {
+        int M;
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        View view = this.e;
+        if (view instanceof qua) {
+            M = bm.M(1.0f) + centerY;
+            centerX -= bm.M(3.0f);
+        } else {
+            M = bm.M(2.0f) + centerY;
         }
+        Paint paint = this.a;
+        paint.setColor(-1147527);
+        paint.setAlpha((int) (this.c * 255.0f));
+        canvas.drawCircle(centerX, M, bm.M(4.0f), paint);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.b;
+        if (j > 17) {
+            j = 17;
+        }
+        this.b = elapsedRealtime;
+        boolean z = this.d;
+        if (!z) {
+            float f = (((float) j) / 2000.0f) + this.c;
+            this.c = f;
+            if (f >= 1.0f) {
+                this.c = 1.0f;
+                this.d = true;
+            }
+        } else if (z) {
+            float f2 = this.c - (((float) j) / 2000.0f);
+            this.c = f2;
+            if (f2 < 0.5f) {
+                this.c = 0.5f;
+                this.d = false;
+            }
+        }
+        view.invalidate();
     }
 
-    public ue5(ye5 ye5Var, ld ldVar, FrameLayout frameLayout, WindowManager windowManager, d91 d91Var) {
-        this.b = ye5Var;
-        this.c = ldVar;
-        this.d = frameLayout;
-        this.e = windowManager;
-        this.f = d91Var;
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,26 +1,21 @@
 package defpackage;
-public final class la3 extends pnb implements av4 {
-    public Throwable a;
-    public byte b;
-    public final sa3 c;
+public final class la3 extends hz2 {
+    public Object a;
+    public xa3 b;
+    public vr2 c;
+    public Object d;
+    public final xa3 e;
+    public int f;
 
-    public la3(sa3 sa3Var, bz2 bz2Var) {
-        super(1, bz2Var);
-        this.c = sa3Var;
+    public la3(xa3 xa3Var, hz2 hz2Var) {
+        super(hz2Var);
+        this.e = xa3Var;
     }
 
     @Override
-    public final bz2 create(bz2 bz2Var) {
-        return new la3(this.c, bz2Var);
-    }
-
-    @Override
-    public final Object invoke(Object obj) {
-        return ((la3) create((bz2) obj)).invokeSuspend(chc.a);
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.la3.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.d(null, this);
     }
 }

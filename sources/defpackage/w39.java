@@ -1,53 +1,101 @@
 package defpackage;
 
-import java.util.Locale;
-public final class w39 implements sw7, uw7 {
-    public final byte a;
-    public final c49 b;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
+public abstract class w39 {
+    public static final ol9 a = new Object();
+    public static final Object b = new Object();
+    public static um7 c = null;
 
-    public w39(c49 c49Var, byte b) {
-        this.a = b;
-        this.b = c49Var;
+    public static long a(Context context) {
+        PackageManager packageManager = context.getApplicationContext().getPackageManager();
+        if (Build.VERSION.SDK_INT >= 33) {
+            return u39.a(packageManager, context).lastUpdateTime;
+        }
+        return packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
     }
 
-    @Override
-    public final String d(int i) {
-        byte b = this.a;
-        c49 c49Var = this.b;
-        switch (b) {
-            case 0:
-                if (c49Var.P) {
-                    return fg6.a0("MilesShort", null, 2131748171, Integer.valueOf(i));
-                }
-                return fg6.a0("KMetersShort", null, 2131748808, Integer.valueOf(i));
-            default:
-                if (c49Var.P) {
-                    if (i == 1) {
-                        return fg6.a0("FootsShort", null, 2131750554, 250);
-                    }
-                    if (i > 1) {
-                        i--;
-                    }
-                    Locale locale = Locale.US;
-                    return to9.k(i, ".");
-                } else if (i == 1) {
-                    return fg6.a0("MetersShort", null, 2131748186, 50);
-                } else {
-                    if (i > 1) {
-                        i--;
-                    }
-                    return fg6.a0("MetersShort", null, 2131748186, Integer.valueOf(i * 100));
-                }
-        }
+    public static um7 b() {
+        um7 um7Var = new um7((byte) 24);
+        c = um7Var;
+        a.k(um7Var);
+        return c;
     }
 
-    @Override
-    public final void h(ww7 ww7Var, int i) {
-        c49 c49Var = this.b;
-        try {
-            c49Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
+    public static void c(Context context, boolean z) {
+        boolean z2;
+        boolean z3;
+        v39 a2;
+        int i;
+        if (z || c == null) {
+            synchronized (b) {
+                if (!z) {
+                    if (c != null) {
+                        return;
+                    }
+                }
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 28 && i2 != 30) {
+                    File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
+                    long length = file.length();
+                    int i3 = 0;
+                    if (file.exists() && length > 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
+                    long length2 = file2.length();
+                    if (file2.exists() && length2 > 0) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    try {
+                        long a3 = a(context);
+                        File file3 = new File(context.getFilesDir(), "profileInstalled");
+                        if (file3.exists()) {
+                            try {
+                                a2 = v39.a(file3);
+                            } catch (IOException unused) {
+                                b();
+                                return;
+                            }
+                        } else {
+                            a2 = null;
+                        }
+                        if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
+                            i3 = i;
+                        } else if (z2) {
+                            i3 = 1;
+                        } else if (z3) {
+                            i3 = 2;
+                        }
+                        if (z && z3 && i3 != 1) {
+                            i3 = 2;
+                        }
+                        if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
+                            i3 = 3;
+                        }
+                        v39 v39Var = new v39(1, i3, a3, length2);
+                        if (a2 == null || !a2.equals(v39Var)) {
+                            try {
+                                v39Var.b(file3);
+                            } catch (IOException unused2) {
+                            }
+                        }
+                        b();
+                        return;
+                    } catch (PackageManager.NameNotFoundException unused3) {
+                        b();
+                        return;
+                    }
+                }
+                b();
+            }
         }
-        c49Var.c(true);
     }
 }

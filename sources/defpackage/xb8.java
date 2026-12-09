@@ -1,420 +1,282 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
 import java.util.ArrayList;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Components.r;
-public final class xb8 implements e02 {
-    public final dd8 a;
+import java.util.HashSet;
+public final class xb8 extends View implements fwb {
+    public final iwb a;
+    public final Paint b;
+    public final byte c;
+    public final int d;
+    public boolean e;
+    public wb8[] f;
+    public final int[] h;
+    public final Paint n;
+    public boolean r;
+    public int s;
+    public glc w;
+    public wb8 x;
 
-    public xb8(dd8 dd8Var) {
-        this.a = dd8Var;
+    public xb8(int i, int i2, iwb iwbVar, Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        this.h = new int[]{5, 3, 1, 0, 2, 4, 6, -1};
+        this.n = new Paint(1);
+        this.r = true;
+        this.s = 0;
+        this.c = i;
+        this.d = i2;
+        this.a = iwbVar;
     }
 
-    @Override
-    public final vv1 D() {
-        return null;
-    }
-
-    @Override
-    public final int I0() {
-        return this.a.getHeight();
-    }
-
-    @Override
-    public final TL_stories.StoryItem K0() {
-        return this.a.o1.a;
-    }
-
-    @Override
-    public final boolean L0(long j) {
-        dd8 dd8Var = this.a;
-        cd8 cd8Var = dd8Var.o1;
-        TL_stories.StoryItem storyItem = cd8Var.a;
-        if (storyItem != null && (storyItem.media instanceof TLRPC.TL_messageMediaVideoStream)) {
-            TL_phone.saveDefaultSendAs savedefaultsendas = new TL_phone.saveDefaultSendAs();
-            savedefaultsendas.call = ((TLRPC.TL_messageMediaVideoStream) cd8Var.a.media).call;
-            savedefaultsendas.send_as = qh7.s1(dd8Var.c2).j1(j);
-            ConnectionsManager.getInstance(dd8Var.c2).sendRequest(savedefaultsendas, null);
-            ne6 ne6Var = dd8Var.j0.B0;
-            if (ne6Var != null) {
-                TLRPC.Peer y1 = qh7.s1(dd8Var.c2).y1(j);
-                TLRPC.GroupCall groupCall = ne6Var.s;
-                if (groupCall != null) {
-                    groupCall.flags = TLObject.setFlag(groupCall.flags, 2097152, true);
-                    ne6Var.s.default_send_as = y1;
-                }
-            }
-            dd8Var.b0(true);
-            dd8Var.B1.F2(true);
-            dd8Var.B1.Q(true);
-            dd8Var.W0(false);
-        }
-        return true;
-    }
-
-    @Override
-    public final void O1() {
-        String str;
-        int i;
-        dd8 dd8Var = this.a;
-        if (dd8Var.e1) {
-            dd8Var.S0();
-            return;
-        }
-        if (dd8Var.w2 == null) {
-            vk5 vk5Var = new vk5(9, dd8Var.b0, dd8Var.getContext(), false);
-            dd8Var.w2 = vk5Var;
-            vk5Var.setVisibility(8);
-            dd8Var.addView(dd8Var.w2, n0f.d(-2, -2.0f, 51, 10.0f, 0.0f, 10.0f, 0.0f));
-        }
-        int i2 = (dd8Var.b1 > 0L ? 1 : (dd8Var.b1 == 0L ? 0 : -1));
-        int i3 = dd8Var.c2;
-        if (i2 >= 0) {
-            str = ijc.k(qh7.s1(i3).X1(Long.valueOf(dd8Var.b1)), true);
-        } else {
-            TLRPC.Chat M0 = qh7.s1(i3).M0(Long.valueOf(-dd8Var.b1));
-            if (M0 != null) {
-                str = M0.title;
-            } else {
-                str = "";
-            }
-        }
-        vk5 vk5Var2 = dd8Var.w2;
-        if (dd8Var.B1.d1) {
-            i = 2131743191;
-        } else {
-            i = 2131743114;
-        }
-        vk5Var2.setText(ul.U2(fg6.a0(null, null, i, str)));
-        dd8Var.w2.c(dd8Var.B1.getAudioVideoButtonContainer());
-    }
-
-    @Override
-    public final boolean Q0() {
-        iw9 iw9Var;
-        r rVar = this.a.j2;
-        if (rVar != null && (iw9Var = rVar.S) != null) {
-            int i = iw9Var.a;
-            if (i == 4 || i == 5 || i == 6) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final void R1(int i, int i2, int i3, long j, long j2, boolean z) {
-        dd8 dd8Var = this.a;
-        boolean z2 = false;
-        if (dd8Var.j2 == null && CameraView.isCameraAllowed()) {
-            dd8Var.j2 = new r(dd8Var.getContext(), new fc8(dd8Var), dd8Var.b0, false);
-            dd8Var.addView(dd8Var.j2, Math.min(dd8Var.indexOfChild(dd8Var.B1.getRecordCircle()), dd8Var.indexOfChild(dd8Var.B1.D2)), n0f.e(-1, -1, 51));
-        }
-        r rVar = dd8Var.j2;
-        if (rVar != null) {
-            if (i == 0) {
-                rVar.v();
-            } else if (i != 1 && i != 3 && i != 4) {
-                if (i != 2) {
-                    if (i != 5) {
-                        return;
-                    }
-                } else {
-                    z2 = true;
-                }
-                rVar.f(z2);
-            } else {
-                rVar.u(i, i2, i3, j, j2, z);
-            }
-        }
-    }
-
-    @Override
-    public final void T0(CharSequence charSequence, boolean z, boolean z2) {
-        dd8 dd8Var = this.a;
-        if (dd8Var.D2 == null) {
-            yb8 yb8Var = new yb8(dd8Var, dd8Var.getContext(), dd8Var.b1, dd8Var.j0.f, dd8Var.b0);
-            dd8Var.D2 = yb8Var;
-            yb8Var.p(new zb8(dd8Var));
-            dd8Var.addView(dd8Var.D2, n0f.e(-1, -1, 83));
-        }
-        if (dd8Var.D2.getAdapter() != null) {
-            dd8Var.D2.setDialogId(dd8Var.b1);
-            boolean z3 = dd8Var.o1.f;
-            yb8 yb8Var2 = dd8Var.D2;
-            if (z3) {
-                g67 adapter = yb8Var2.getAdapter();
-                if (adapter.k0 == 0 && adapter.v0 == 0 && adapter.u0 == 0 && adapter.F0 == 0) {
-                    adapter.x0 = null;
-                    adapter.G = null;
-                    ArrayList arrayList = adapter.B0;
-                    if (arrayList != null) {
-                        arrayList.clear();
-                    }
-                    ArrayList arrayList2 = adapter.S;
-                    if (arrayList2 != null) {
-                        arrayList2.clear();
-                    }
-                    adapter.U = null;
-                    adapter.V = null;
-                    ArrayList arrayList3 = adapter.y;
-                    if (arrayList3 != null) {
-                        arrayList3.clear();
-                    }
-                    ArrayList arrayList4 = adapter.J;
-                    if (arrayList4 != null) {
-                        arrayList4.clear();
-                    }
-                    ArrayList arrayList5 = adapter.K;
-                    if (arrayList5 != null) {
-                        arrayList5.clear();
-                    }
-                    ArrayList arrayList6 = adapter.N;
-                    if (arrayList6 != null) {
-                        arrayList6.clear();
-                    }
-                    ArrayList arrayList7 = adapter.O;
-                    if (arrayList7 != null) {
-                        arrayList7.clear();
-                    }
-                    adapter.f();
-                }
-            } else {
-                g67 adapter2 = yb8Var2.getAdapter();
-                qh7.s1(dd8Var.c2).X1(Long.valueOf(dd8Var.b1));
-                TLRPC.Chat M0 = qh7.s1(dd8Var.c2).M0(Long.valueOf(-dd8Var.b1));
-                adapter2.getClass();
-                adapter2.m0 = M0;
-                dd8Var.D2.getAdapter().U(charSequence, dd8Var.B1.getCursorPosition(), null, false, false);
-            }
-        }
-        dd8Var.invalidate();
-    }
-
-    @Override
-    public final void U0() {
-        r rVar = this.a.j2;
-        if (rVar != null) {
-            rVar.y();
-        }
-    }
-
-    @Override
-    public final boolean V0() {
-        TLRPC.User X1;
-        dd8 dd8Var = this.a;
-        if (dd8Var.b1 >= 0 && (X1 = qh7.s1(dd8Var.c2).X1(Long.valueOf(dd8Var.b1))) != null && !ijc.D(X1) && !X1.bot) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void Y0() {
-        this.a.B0();
-    }
-
-    @Override
-    public final void b1() {
-        this.a.requestLayout();
-    }
-
-    @Override
-    public final void b2() {
-        this.a.D0();
-    }
-
-    @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final boolean e0() {
-        return true;
-    }
-
-    @Override
-    public final boolean g1() {
-        return false;
-    }
-
-    @Override
-    public final int i() {
-        return 0;
-    }
-
-    @Override
-    public final TLRPC.Peer j() {
-        ne6 ne6Var;
-        boolean z;
-        dkb dkbVar = this.a.j0;
-        if (dkbVar != null && (ne6Var = dkbVar.B0) != null) {
-            TLRPC.GroupCall groupCall = ne6Var.s;
-            if (groupCall == null) {
-                z = false;
-            } else {
-                z = !groupCall.messages_enabled;
-            }
-            if (!z) {
-                return ne6Var.l();
-            }
-            return null;
-        }
-        return null;
-    }
-
-    @Override
-    public final void v(CharSequence charSequence, boolean z, int i, int i2, long j) {
+    public final void a(int i, boolean z) {
         boolean z2;
-        dd8 dd8Var = this.a;
-        if (dd8Var.g2) {
-            ul.f3(new bu(this, j, (byte) 23), 200L);
-            return;
-        }
-        if (j <= 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        dd8Var.U(z2);
-    }
-
-    @Override
-    public final TLRPC.TL_channels_sendAsPeers w() {
-        ne6 ne6Var;
-        boolean z;
-        dd8 dd8Var = this.a;
-        if (dd8Var.o1.f) {
-            dkb dkbVar = dd8Var.j0;
-            if (dkbVar != null && (ne6Var = dkbVar.B0) != null) {
-                TLRPC.GroupCall groupCall = ne6Var.s;
-                if (groupCall == null) {
-                    z = false;
+        this.s = i;
+        if (this.f != null) {
+            int i2 = 0;
+            while (true) {
+                wb8[] wb8VarArr = this.f;
+                if (i2 < wb8VarArr.length) {
+                    wb8 wb8Var = wb8VarArr[i2];
+                    if (wb8Var.o == i) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    wb8Var.m = z2;
+                    if (!z) {
+                        wb8Var.n.f(z2, true);
+                    }
+                    wb8Var.r.invalidate();
+                    i2++;
                 } else {
-                    z = !groupCall.messages_enabled;
-                }
-                if (z) {
-                    return null;
+                    return;
                 }
             }
-            return dd8Var.n3;
-        }
-        return null;
-    }
-
-    @Override
-    public final void x(float f, int i) {
-        r rVar = this.a.j2;
-        if (rVar != null) {
-            rVar.h(f, i);
         }
     }
 
     @Override
-    public final void B(boolean z) {
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.f != null) {
+            int i = 0;
+            while (true) {
+                wb8[] wb8VarArr = this.f;
+                if (i >= wb8VarArr.length) {
+                    break;
+                }
+                wb8VarArr[i].a(canvas);
+                i++;
+            }
+        }
+        if (this.r) {
+            int w0 = nwb.w0(nwb.d7, this.a);
+            Paint paint = this.n;
+            paint.setColor(w0);
+            canvas.drawRect(bm.M(21.0f), getMeasuredHeight() - 1, getMeasuredWidth() - bm.M(21.0f), getMeasuredHeight(), paint);
+        }
     }
 
     @Override
-    public final void C() {
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xb8.dispatchTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public int getColorId() {
+        return this.s;
     }
 
     @Override
-    public final void C0(int i) {
+    public final void onMeasure(int i, int i2) {
+        oi7 oi7Var;
+        int size;
+        int i3;
+        boolean z;
+        int i4;
+        boolean z2;
+        int size2 = View.MeasureSpec.getSize(i);
+        xi7 s1 = xi7.s1(this.d);
+        byte b = this.c;
+        if (b == 1) {
+            oi7Var = s1.H3;
+        } else {
+            oi7Var = s1.I3;
+        }
+        if (oi7Var == null) {
+            size = 0;
+        } else {
+            size = oi7Var.c.size();
+        }
+        int i5 = 8;
+        byte b2 = 2;
+        if (b == 2) {
+            size = 8;
+        }
+        if (b != 2 && b == 1) {
+            i5 = 7;
+        }
+        float f = size2;
+        float f2 = i5;
+        float f3 = i5 + 1;
+        float min = Math.min(bm.M(54.0f), f / ((f3 * 0.28947f) + f2));
+        float min2 = Math.min(0.28947f * min, bm.M(8.0f));
+        float min3 = Math.min(0.31578946f * min, bm.M(11.33f));
+        boolean z3 = true;
+        setMeasuredDimension(size2, (int) (((i3 + 1) * min3) + ((size / i5) * min)));
+        wb8[] wb8VarArr = this.f;
+        if (wb8VarArr == null || wb8VarArr.length != size) {
+            this.f = new wb8[size];
+            int i6 = 0;
+            while (i6 < size) {
+                this.f[i6] = new wb8(this);
+                if (b == b2) {
+                    wb8 wb8Var = this.f[i6];
+                    int i7 = this.h[i6];
+                    wb8Var.o = i7;
+                    if (i7 < 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    wb8Var.h = z;
+                    if (i7 < 0) {
+                        i4 = nwb.c8;
+                    } else {
+                        int[] iArr = nwb.r8;
+                        i4 = iArr[i7 % iArr.length];
+                    }
+                    int w0 = nwb.w0(i4, this.a);
+                    wb8Var.g = false;
+                    wb8Var.f = false;
+                    wb8Var.a.setColor(w0);
+                } else if (oi7Var != null) {
+                    ArrayList arrayList = oi7Var.c;
+                    if (i6 >= 0 && i6 < arrayList.size()) {
+                        this.f[i6].o = ((ni7) arrayList.get(i6)).c;
+                        this.f[i6].b((ni7) arrayList.get(i6));
+                    }
+                }
+                i6++;
+                b2 = 2;
+            }
+        }
+        float f4 = ((f - ((f3 * min2) + (f2 * min))) / 2.0f) + min2;
+        if (this.f != null) {
+            int i8 = 0;
+            float f5 = f4;
+            float f6 = min3;
+            while (i8 < this.f.length) {
+                RectF rectF = bm.P;
+                rectF.set(f5, f6, f5 + min, f6 + min);
+                this.f[i8].p.set(rectF);
+                rectF.inset((-min2) / 2.0f, (-min3) / 2.0f);
+                this.f[i8].q.set(rectF);
+                wb8 wb8Var2 = this.f[i8];
+                if (wb8Var2.o == this.s) {
+                    z2 = z3;
+                } else {
+                    z2 = false;
+                }
+                wb8Var2.m = z2;
+                boolean z4 = z3;
+                wb8Var2.n.f(z2, z4);
+                wb8Var2.r.invalidate();
+                if (i8 % i5 == i5 - 1) {
+                    f6 += min + min3;
+                    f5 = f4;
+                } else {
+                    f5 = min + min2 + f5;
+                }
+                i8++;
+                z3 = z4;
+            }
+        }
+    }
+
+    public void setCloseAsLock(boolean z) {
+        this.e = z;
+    }
+
+    public void setDivider(boolean z) {
+        this.r = z;
+        invalidate();
+    }
+
+    public void setOnColorClick(glc glcVar) {
+        this.w = glcVar;
     }
 
     @Override
-    public final void G1() {
+    public final void updateColors() {
+        oi7 oi7Var;
+        boolean z;
+        int i;
+        if (this.f == null) {
+            return;
+        }
+        xi7 s1 = xi7.s1(this.d);
+        byte b = this.c;
+        if (b == 1) {
+            oi7Var = s1.H3;
+        } else {
+            oi7Var = s1.I3;
+        }
+        int i2 = 0;
+        while (true) {
+            wb8[] wb8VarArr = this.f;
+            if (i2 < wb8VarArr.length) {
+                iwb iwbVar = this.a;
+                int[] iArr = this.h;
+                if (b == 2) {
+                    wb8 wb8Var = wb8VarArr[i2];
+                    int i3 = iArr[i2];
+                    wb8Var.o = i3;
+                    if (i3 < 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    wb8Var.h = z;
+                    if (i3 < 0) {
+                        i = nwb.c8;
+                    } else {
+                        int[] iArr2 = nwb.r8;
+                        i = iArr2[i3 % iArr2.length];
+                    }
+                    int w0 = nwb.w0(i, iwbVar);
+                    wb8Var.g = false;
+                    wb8Var.f = false;
+                    wb8Var.a.setColor(w0);
+                } else if (i2 < 7 && b == 1) {
+                    wb8 wb8Var2 = wb8VarArr[i2];
+                    int i4 = iArr[i2];
+                    wb8Var2.o = i4;
+                    int w02 = nwb.w0(nwb.r8[i4], iwbVar);
+                    wb8Var2.g = false;
+                    wb8Var2.f = false;
+                    wb8Var2.a.setColor(w02);
+                } else if (oi7Var != null) {
+                    ArrayList arrayList = oi7Var.c;
+                    if (i2 >= 0 && i2 < arrayList.size()) {
+                        this.f[i2].o = ((ni7) arrayList.get(i2)).c;
+                        this.f[i2].b((ni7) arrayList.get(i2));
+                    }
+                }
+                i2++;
+            } else {
+                invalidate();
+                return;
+            }
+        }
     }
 
     @Override
-    public final void N1(int i) {
-    }
-
-    @Override
-    public final void P1(boolean z) {
-    }
-
-    @Override
-    public final void Q() {
-    }
-
-    @Override
-    public final void W1() {
-    }
-
-    @Override
-    public final void Y1() {
-    }
-
-    @Override
-    public final void Z0() {
-    }
-
-    @Override
-    public final void c() {
-    }
-
-    @Override
-    public final void d() {
-    }
-
-    @Override
-    public final void f1(CharSequence charSequence) {
-    }
-
-    @Override
-    public final void h0() {
-    }
-
-    @Override
-    public final void k1() {
-    }
-
-    @Override
-    public final void l() {
-    }
-
-    @Override
-    public final void n(float f) {
-    }
-
-    @Override
-    public final void o(boolean z) {
-    }
-
-    @Override
-    public final void o0() {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void s() {
-    }
-
-    @Override
-    public final void s1() {
-    }
-
-    @Override
-    public final void y() {
-    }
-
-    @Override
-    public final void y0() {
-    }
-
-    @Override
-    public final void d1(View view, CharSequence charSequence, boolean z) {
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

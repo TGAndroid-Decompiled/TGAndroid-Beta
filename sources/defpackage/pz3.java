@@ -1,144 +1,35 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.concurrent.locks.ReentrantReadWriteLock;
-public final class pz3 {
-    public static final Object i = new Object();
-    public static volatile pz3 j;
-    public final ReentrantReadWriteLock a;
-    public final kt b;
-    public volatile byte c;
-    public final Handler d;
-    public final hk e;
-    public final oz3 f;
-    public final boolean g;
-    public final jd3 h;
+public final class pz3 extends jte {
+    public final nk a;
 
-    public pz3(ar4 ar4Var) {
-        ReentrantReadWriteLock reentrantReadWriteLock = new ReentrantReadWriteLock();
-        this.a = reentrantReadWriteLock;
-        this.c = (byte) 3;
-        oz3 oz3Var = ar4Var.a;
-        this.f = oz3Var;
-        boolean z = ar4Var.b;
-        this.g = z;
-        this.h = ar4Var.c;
-        this.d = new Handler(Looper.getMainLooper());
-        this.b = new kt(0);
-        hk hkVar = new hk(this);
-        this.e = hkVar;
-        reentrantReadWriteLock.writeLock().lock();
-        if (!z) {
-            try {
-                this.c = (byte) 0;
-            } catch (Throwable th) {
-                this.a.writeLock().unlock();
-                throw th;
-            }
-        }
-        reentrantReadWriteLock.writeLock().unlock();
-        if (b() == 0) {
-            try {
-                oz3Var.b(new lz3(hkVar));
-            } catch (Throwable th2) {
-                d(th2);
-            }
-        }
+    public pz3(nk nkVar) {
+        this.a = nkVar;
     }
 
-    public static pz3 a() {
-        pz3 pz3Var;
-        boolean z;
-        synchronized (i) {
-            pz3Var = j;
-            if (pz3Var != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (!z) {
-                throw new IllegalStateException("EmojiCompat is not initialized.\n\nYou must initialize EmojiCompat prior to referencing the EmojiCompat instance.\n\nThe most likely cause of this error is disabling the EmojiCompatInitializer\neither explicitly in AndroidManifest.xml, or by including\nandroidx.emoji2:emoji2-bundled.\n\nAutomatic initialization is typically performed by EmojiCompatInitializer. If\nyou are not expecting to initialize EmojiCompat manually in your application,\nplease check to ensure it has not been removed from your APK's manifest. You can\ndo this in Android Studio using Build > Analyze APK.\n\nIn the APK Analyzer, ensure that the startup entry for\nEmojiCompatInitializer and InitializationProvider is present in\n AndroidManifest.xml. If it is missing or contains tools:node=\"remove\", and you\nintend to use automatic configuration, verify:\n\n  1. Your application does not include emoji2-bundled\n  2. All modules do not contain an exclusion manifest rule for\n     EmojiCompatInitializer or InitializationProvider. For more information\n     about manifest exclusions see the documentation for the androidx startup\n     library.\n\nIf you intend to use emoji2-bundled, please call EmojiCompat.init. You can\nlearn more in the documentation for BundledEmojiCompatConfig.\n\nIf you intended to perform manual configuration, it is recommended that you call\nEmojiCompat.init immediately on application startup.\n\nIf you still cannot resolve this issue, please open a bug with your specific\nconfiguration to help improve error message.");
-            }
-        }
-        return pz3Var;
+    @Override
+    public final void a(Throwable th) {
+        ((tz3) this.a.b).d(th);
     }
 
-    public final int b() {
-        this.a.readLock().lock();
-        try {
-            return this.c;
-        } finally {
-            this.a.readLock().unlock();
-        }
-    }
-
-    public final void c() {
-        boolean z;
-        if (this.g) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            if (b() == 1) {
-                return;
-            }
-            this.a.writeLock().lock();
-            try {
-                if (this.c == 0) {
-                    return;
-                }
-                this.c = (byte) 0;
-                this.a.writeLock().unlock();
-                hk hkVar = this.e;
-                pz3 pz3Var = (pz3) hkVar.b;
-                try {
-                    pz3Var.f.b(new lz3(hkVar));
-                    return;
-                } catch (Throwable th) {
-                    pz3Var.d(th);
-                    return;
-                }
-            } finally {
-                this.a.writeLock().unlock();
-            }
-        }
-        fpb.c("Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading");
-    }
-
-    public final void d(Throwable th) {
+    @Override
+    public final void b(t7d t7dVar) {
+        nk nkVar = this.a;
+        nkVar.c = t7dVar;
+        nkVar.a = new jj2((t7d) nkVar.c, new pl2((byte) 19), ((tz3) nkVar.b).h);
+        tz3 tz3Var = (tz3) nkVar.b;
         ArrayList arrayList = new ArrayList();
-        this.a.writeLock().lock();
+        tz3Var.a.writeLock().lock();
         try {
-            this.c = (byte) 2;
-            arrayList.addAll(this.b);
-            this.b.clear();
-            this.a.writeLock().unlock();
-            this.d.post(new nz3(arrayList, this.c, th));
-        } catch (Throwable th2) {
-            this.a.writeLock().unlock();
-            throw th2;
-        }
-    }
-
-    public final java.lang.CharSequence e(int r11, int r12, java.lang.CharSequence r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pz3.e(int, int, java.lang.CharSequence):java.lang.CharSequence");
-    }
-
-    public final void f(mz3 mz3Var) {
-        w4f.a(mz3Var, "initCallback cannot be null");
-        this.a.writeLock().lock();
-        try {
-            if (this.c != 1 && this.c != 2) {
-                this.b.add(mz3Var);
-            } else {
-                this.d.post(new nz3(Arrays.asList(mz3Var), this.c, null));
-            }
-        } finally {
-            this.a.writeLock().unlock();
+            tz3Var.c = (byte) 1;
+            arrayList.addAll(tz3Var.b);
+            tz3Var.b.clear();
+            tz3Var.a.writeLock().unlock();
+            tz3Var.d.post(new rz3(arrayList, tz3Var.c, null));
+        } catch (Throwable th) {
+            tz3Var.a.writeLock().unlock();
+            throw th;
         }
     }
 }

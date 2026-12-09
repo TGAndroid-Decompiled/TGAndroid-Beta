@@ -1,32 +1,24 @@
 package defpackage;
 
+import android.graphics.PointF;
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
 public final class sid extends c4 {
-    public static final Parcelable.Creator<sid> CREATOR = new yhd((byte) 11);
-    public final long a;
+    public static final Parcelable.Creator<sid> CREATOR = new eud((byte) 4);
+    public final PointF[] a;
+    public final int b;
 
-    public sid(long j) {
-        this.a = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof sid) || this.a != ((sid) obj).a) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
+    public sid(PointF[] pointFArr, int i) {
+        this.a = pointFArr;
+        this.b = i;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        u6f.s(parcel, r);
+        int r = r7f.r(parcel, 20293);
+        r7f.o(parcel, 2, this.a, i);
+        r7f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        r7f.s(parcel, r);
     }
 }

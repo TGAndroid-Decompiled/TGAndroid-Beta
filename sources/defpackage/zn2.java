@@ -1,72 +1,69 @@
 package defpackage;
+public final class zn2 {
+    public final int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public final ao2 j;
 
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.p;
-public final class zn2 extends EditTextBoldCursor {
-    public final byte N1;
-    public final int O1;
-    public final p P1;
-
-    public zn2(p pVar, Context context, int i, byte b) {
-        super(context);
-        this.N1 = b;
-        this.P1 = pVar;
-        this.O1 = i;
+    public zn2(ao2 ao2Var, int i, int i2) {
+        this.j = ao2Var;
+        this.a = i;
+        this.b = i2;
+        a();
     }
 
-    @Override
-    public final boolean getGlobalVisibleRect(Rect rect, Point point) {
-        switch (this.N1) {
-            case 1:
-                boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
-                rect.bottom = ul.M(40.0f) + rect.bottom;
-                return globalVisibleRect;
-            default:
-                return super.getGlobalVisibleRect(rect, point);
+    public final void a() {
+        ao2 ao2Var = this.j;
+        int[] iArr = (int[]) ao2Var.b;
+        int[] iArr2 = (int[]) ao2Var.c;
+        int i = Integer.MAX_VALUE;
+        int i2 = Integer.MIN_VALUE;
+        int i3 = Integer.MIN_VALUE;
+        int i4 = 0;
+        int i5 = Integer.MAX_VALUE;
+        int i6 = Integer.MAX_VALUE;
+        int i7 = Integer.MIN_VALUE;
+        for (int i8 = this.a; i8 <= this.b; i8++) {
+            int i9 = iArr[i8];
+            i4 += iArr2[i9];
+            int i10 = (i9 >> 10) & 31;
+            int i11 = (i9 >> 5) & 31;
+            int i12 = i9 & 31;
+            if (i10 > i7) {
+                i7 = i10;
+            }
+            if (i10 < i) {
+                i = i10;
+            }
+            if (i11 > i2) {
+                i2 = i11;
+            }
+            if (i11 < i5) {
+                i5 = i11;
+            }
+            if (i12 > i3) {
+                i3 = i12;
+            }
+            if (i12 < i6) {
+                i6 = i12;
+            }
         }
+        this.d = i;
+        this.e = i7;
+        this.f = i5;
+        this.g = i2;
+        this.h = i6;
+        this.i = i3;
+        this.c = i4;
     }
 
-    @Override
-    public final void invalidate() {
-        switch (this.N1) {
-            case 1:
-                super.invalidate();
-                this.P1.F[this.O1 - 1].invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.N1) {
-            case 0:
-                EditTextBoldCursor[] editTextBoldCursorArr = this.P1.F;
-                if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
-                    int i = this.O1 + 1;
-                    if (editTextBoldCursorArr[i].isFocused()) {
-                        ul.G3(editTextBoldCursorArr[i]);
-                    } else {
-                        editTextBoldCursorArr[i].requestFocus();
-                    }
-                }
-                return false;
-            default:
-                if (getAlpha() != 1.0f) {
-                    return false;
-                }
-                if (!isFocused()) {
-                    requestFocus();
-                    return false;
-                }
-                ul.G3(this);
-                return super.onTouchEvent(motionEvent);
-        }
+    public final int b() {
+        return ((this.i - this.h) + 1) * ((this.g - this.f) + 1) * ((this.e - this.d) + 1);
     }
 }

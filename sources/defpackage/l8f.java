@@ -1,17 +1,19 @@
 package defpackage;
-public final class l8f implements nx7 {
-    public static final l8f a = new Object();
 
-    static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+import java.nio.ByteBuffer;
+public abstract class l8f {
+    public final xl7 a(zl7 zl7Var) {
+        boolean z;
+        ByteBuffer byteBuffer = zl7Var.c;
+        byteBuffer.getClass();
+        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        throw new ClassCastException();
+        p5f.f(z);
+        return b(zl7Var, byteBuffer);
     }
+
+    public abstract xl7 b(zl7 zl7Var, ByteBuffer byteBuffer);
 }

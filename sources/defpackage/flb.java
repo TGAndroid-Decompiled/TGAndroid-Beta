@@ -1,10 +1,13 @@
 package defpackage;
-public final class flb {
-    public final ou9 a;
-    public final ilb b;
+public final class flb implements xd0 {
+    public final ur4 a;
 
-    public flb(ou9 ou9Var, ilb ilbVar) {
-        this.b = ilbVar;
-        this.a = ou9Var;
+    public flb(ur4 ur4Var) {
+        this.a = ur4Var;
+    }
+
+    @Override
+    public final int getType() {
+        return 1718776947;
     }
 }

@@ -1,63 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class qqc extends View {
-    public pqc a;
-    public int b;
-    public final RectF c;
-    public CharSequence d;
-    public hsb e;
-    public boolean f;
-    public yja h;
-    public final zm n;
-    public final sqc r;
+import android.graphics.Canvas;
+import android.graphics.Outline;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.os.Build;
+import android.os.Looper;
+import android.view.ViewOutlineProvider;
+public abstract class qqc {
+    public static final sj a = new sj((byte) 20);
+    public static final sj b = new sj((byte) 21);
+    private static Path c;
+    public static Outline d;
+    public static Rect e;
 
-    public qqc(sqc sqcVar, Context context) {
-        super(context);
-        this.r = sqcVar;
-        this.c = new RectF();
-        this.n = new zm(360L, this, n63.h);
-    }
-
-    @Override
-    public int getId() {
-        return this.a.a;
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qqc.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        boolean z;
-        int i;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        pqc pqcVar = this.a;
-        if (pqcVar != null && (i = this.r.H) != -1 && pqcVar.a == i) {
-            z = true;
-        } else {
-            z = false;
-        }
-        accessibilityNodeInfo.setSelected(z);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        pqc pqcVar = this.a;
-        sqc sqcVar = this.r;
-        setMeasuredDimension(ul.M(sqcVar.r << 1) + pqcVar.a(sqcVar.c) + sqcVar.J, View.MeasureSpec.getSize(i2));
-    }
-
-    public void setReordering(boolean z) {
-        if (this.f == z) {
+    public static void a(Canvas canvas, pb8 pb8Var, io7 io7Var) {
+        Path path;
+        Outline outline;
+        Rect rect;
+        ViewOutlineProvider outlineProvider = pb8Var.getOutlineProvider();
+        if (!canvas.isHardwareAccelerated() && Build.VERSION.SDK_INT >= 24 && pb8Var.getClipToOutline() && outlineProvider != null) {
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                if (c == null) {
+                    c = new Path();
+                    d = new Outline();
+                    e = new Rect();
+                }
+                path = c;
+                outline = d;
+                rect = e;
+                outline.setEmpty();
+                rect.setEmpty();
+            } else {
+                path = new Path();
+                outline = new Outline();
+                rect = new Rect();
+            }
+            Path path2 = path;
+            outlineProvider.getOutline(pb8Var, outline);
+            path2.rewind();
+            if (!outline.isEmpty() && outline.getRect(rect)) {
+                float radius = outline.getRadius();
+                int i = (radius > 0.0f ? 1 : (radius == 0.0f ? 0 : -1));
+                float f = rect.left;
+                float f2 = rect.top;
+                if (i > 0) {
+                    path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
+                } else {
+                    path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
+                }
+                int save = canvas.save();
+                canvas.clipPath(path2);
+                io7Var.a(canvas);
+                canvas.restoreToCount(save);
+                return;
+            }
+            io7Var.a(canvas);
             return;
         }
-        this.f = z;
-        invalidate();
+        io7Var.a(canvas);
     }
 }

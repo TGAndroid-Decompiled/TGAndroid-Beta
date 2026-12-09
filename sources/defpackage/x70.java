@@ -1,10 +1,10 @@
 package defpackage;
+public final class x70 implements sy7 {
+    public static final x70 a = new Object();
+    public static final ce4 b = ce4.c("assignments");
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class x70 implements RequestDelegate {
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void a(Object obj, Object obj2) {
+        ((ty7) obj2).a(b, ((sa0) ((d23) obj)).a);
     }
 }

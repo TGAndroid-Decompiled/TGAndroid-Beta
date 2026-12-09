@@ -1,56 +1,66 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class zw7 implements ThreadFactory {
-    public final byte a;
-    public final ThreadFactory b;
-    public final Serializable c;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
+public final class zw7 {
+    public final int a;
+    public final long b;
+    public final boolean c;
+    public final String d;
+    public final TLRPC.User e;
+    public final TLRPC.Chat f;
+    public final qv7 g;
+    public final long h;
+    public final String i;
+    public final long[] j;
+    public final int k;
+    public final Uri l;
+    public final byte m;
+    public final boolean n;
+    public final boolean o;
+    public final boolean p;
+    public final byte q;
+    public final cx7 r;
 
-    public zw7(yi0 yi0Var) {
-        this.a = (byte) 1;
-        this.b = Executors.defaultThreadFactory();
-        this.c = new AtomicInteger(1);
+    public zw7(cx7 cx7Var, int i, long j, boolean z, String str, TLRPC.User user, TLRPC.Chat chat, qv7 qv7Var, long j2, String str2, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
+        this.r = cx7Var;
+        this.h = j2;
+        this.i = str2;
+        this.j = jArr;
+        this.k = i2;
+        this.l = uri;
+        this.m = i3;
+        this.n = z2;
+        this.o = z3;
+        this.p = z4;
+        this.q = i4;
+        this.a = i;
+        this.d = str;
+        this.e = user;
+        this.f = chat;
+        this.g = qv7Var;
+        this.b = j;
+        this.c = z;
     }
 
-    @Override
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        Serializable serializable = this.c;
-        ThreadFactory threadFactory = this.b;
-        switch (b) {
-            case 0:
-                Thread newThread = threadFactory.newThread(new rz9(runnable, (byte) 2));
-                int andIncrement = ((AtomicInteger) serializable).getAndIncrement();
-                StringBuilder sb = new StringBuilder(String.valueOf(andIncrement).length() + 14);
-                sb.append("GAC_Executor[");
-                sb.append(andIncrement);
-                sb.append("]");
-                newThread.setName(sb.toString());
-                return newThread;
-            case 1:
-                Thread newThread2 = threadFactory.newThread(runnable);
-                int andIncrement2 = ((AtomicInteger) serializable).getAndIncrement();
-                newThread2.setName("PlayBillingLibrary-" + andIncrement2);
-                return newThread2;
-            default:
-                Thread newThread3 = threadFactory.newThread(new rz9(runnable, (byte) 2));
-                newThread3.setName((String) serializable);
-                return newThread3;
+    public final void a() {
+        qv7 qv7Var = this.g;
+        boolean z = o21.a;
+        int i = this.a;
+        if (z) {
+            StringBuilder m = op9.m(i, "show dialog notification with id ", " ");
+            m.append(this.b);
+            m.append(" user=");
+            m.append(this.e);
+            m.append(" chat=");
+            m.append(this.f);
+            mf4.l(m.toString());
         }
-    }
-
-    public zw7() {
-        this.a = (byte) 0;
-        this.c = new AtomicInteger();
-        this.b = Executors.defaultThreadFactory();
-    }
-
-    public zw7(String str) {
-        this.a = (byte) 2;
-        this.b = Executors.defaultThreadFactory();
-        this.c = str;
+        try {
+            cx7.m0.e(null, i, qv7Var.b());
+        } catch (SecurityException e) {
+            mf4.g(e, true);
+            this.r.P(qv7Var, this.b, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
+        }
     }
 }

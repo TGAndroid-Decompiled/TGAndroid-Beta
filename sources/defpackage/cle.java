@@ -1,17 +1,14 @@
 package defpackage;
-public final class cle implements nx7 {
-    public static final cle a = new Object();
+public enum cle {
+    DEFAULT(0),
+    UNMETERED_ONLY(1),
+    UNMETERED_OR_DAILY(2),
+    FAST_IF_RADIO_AWAKE(3),
+    NEVER(4);
+    
+    public final byte a;
 
-    static {
-        pvb.y(pvb.q(oxd.class, new gwd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    cle(int i) {
+        this.a = i;
     }
 }

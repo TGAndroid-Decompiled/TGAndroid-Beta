@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class rtd {
-    public static final int a = 0;
+public final class rtd implements sy7 {
+    public static final rtd a = new Object();
 
     static {
-        rtd.class.getClassLoader();
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

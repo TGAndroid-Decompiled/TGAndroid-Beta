@@ -1,17 +1,34 @@
 package defpackage;
-public final class c78 extends d6 {
-    public final r78 a;
 
-    public c78(r78 r78Var) {
-        this.a = r78Var;
+import org.telegram.ui.LaunchActivity;
+public final class c78 extends b78 {
+    public final d78 k0;
+
+    public c78(d78 d78Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.k0 = d78Var;
     }
 
     @Override
-    public final void b(int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c78.b(int):void");
+    public final void h(float f) {
+        LaunchActivity launchActivity = LaunchActivity.H1;
+        if (launchActivity == null) {
+            return;
+        }
+        ot3 ot3Var = launchActivity.y0;
+        ot3Var.setScaleX(bm.U1(1.0f, 1.25f, f));
+        ot3Var.setScaleY(bm.U1(1.0f, 1.25f, f));
     }
 
-    public final boolean c(defpackage.k58 r34, defpackage.et4 r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c78.c(k58, et4):boolean");
+    @Override
+    public final void j() {
+        d78.a(this.k0);
+        LaunchActivity launchActivity = LaunchActivity.H1;
+        if (launchActivity == null) {
+            return;
+        }
+        ot3 ot3Var = launchActivity.y0;
+        ot3Var.setScaleX(1.0f);
+        ot3Var.setScaleY(1.0f);
     }
 }

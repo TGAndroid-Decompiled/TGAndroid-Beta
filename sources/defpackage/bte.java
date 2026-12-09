@@ -1,21 +1,17 @@
 package defpackage;
+public final class bte implements sy7 {
+    public static final bte a = new Object();
 
-import java.lang.reflect.Method;
-public abstract class bte {
-    public static void a(Throwable th, Throwable th2) {
-        th.getClass();
-        th2.getClass();
-        if (th != th2) {
-            Integer num = ez5.a;
-            if (num != null && num.intValue() < 19) {
-                Method method = zl8.a;
-                if (method != null) {
-                    method.invoke(th, th2);
-                    return;
-                }
-                return;
-            }
-            th.addSuppressed(th2);
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

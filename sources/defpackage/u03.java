@@ -1,40 +1,35 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.io.File;
-import java.io.FilenameFilter;
-import java.util.ArrayList;
-public final class u03 implements FilenameFilter {
+import j$.util.function.BiConsumer$CC;
+import java.util.List;
+import java.util.function.BiConsumer;
+public final class u03 implements BiConsumer {
     public final byte a;
+    public final wz0 b;
 
-    public u03(byte b) {
+    public u03(wz0 wz0Var, byte b) {
         this.a = b;
+        this.b = wz0Var;
     }
 
     @Override
-    public final boolean accept(File file, String str) {
-        switch (this.a) {
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        wz0 wz0Var = this.b;
+        switch (b) {
             case 0:
-                return str.startsWith("aqs.");
-            case 1:
-                return str.startsWith(".ae");
-            case 2:
-                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i = 0; i < 2; i++) {
-                    Object obj = objArr[i];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
-                }
-                return DesugarCollections.unmodifiableList(arrayList).contains(str);
-            case 3:
-                return str.startsWith("event");
+                String str = (String) obj;
+                ((y03) wz0Var).S1.addAll((List) obj2);
+                return;
             default:
-                if (!str.startsWith("event") || str.endsWith("_")) {
-                    return false;
-                }
-                return true;
+                String str2 = (String) obj;
+                ((raa) wz0Var).b2.addAll((List) obj2);
+                return;
         }
+    }
+
+    public final BiConsumer andThen(BiConsumer biConsumer) {
+        byte b = this.a;
+        return BiConsumer$CC.$default$andThen(this, biConsumer);
     }
 }

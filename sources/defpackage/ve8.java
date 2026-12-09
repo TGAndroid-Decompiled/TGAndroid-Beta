@@ -1,85 +1,78 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.drawable.BitmapDrawable;
-import android.net.Uri;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class ve8 extends e {
-    public Bitmap a;
-    public BitmapDrawable b;
-    public is5 c;
-    public ue8 d;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+import j$.util.Objects;
+public final class ve8 {
+    public CharSequence a;
+    public IconCompat b;
+    public String c;
+    public String d;
     public boolean e;
     public boolean f;
 
-    @Override
-    public final View createView(Context context) {
-        this.actionBar.setBackgroundColor(-13421773);
-        this.actionBar.K(-12763843, false);
-        this.actionBar.setTitleColor(-1);
-        this.actionBar.L(-1, false);
-        this.actionBar.setBackButtonImage(2131231246);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(fg6.M0(2131751656, null));
-        this.actionBar.setActionBarMenuOnItemClick(new mw5(this, (byte) 19));
-        this.actionBar.x().h(1, 2131231248, ul.M(56.0f), fg6.M0(2131751312, null));
-        ue8 ue8Var = new ue8(this, context);
-        this.d = ue8Var;
-        this.fragmentView = ue8Var;
-        ue8Var.H = getArguments().getBoolean("freeform", false);
-        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        return this.fragmentView;
+    public static ve8 a(Bundle bundle) {
+        IconCompat iconCompat;
+        Bundle bundle2 = bundle.getBundle("icon");
+        CharSequence charSequence = bundle.getCharSequence("name");
+        if (bundle2 != null) {
+            iconCompat = IconCompat.a(bundle2);
+        } else {
+            iconCompat = null;
+        }
+        String string = bundle.getString("uri");
+        String string2 = bundle.getString("key");
+        boolean z = bundle.getBoolean("isBot");
+        boolean z2 = bundle.getBoolean("isImportant");
+        ?? obj = new Object();
+        obj.a = charSequence;
+        obj.b = iconCompat;
+        obj.c = string;
+        obj.d = string2;
+        obj.e = z;
+        obj.f = z2;
+        return obj;
     }
 
-    @Override
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return false;
+    public final Bundle b() {
+        Bundle bundle;
+        Bundle bundle2 = new Bundle();
+        bundle2.putCharSequence("name", this.a);
+        IconCompat iconCompat = this.b;
+        if (iconCompat != null) {
+            bundle = iconCompat.l();
+        } else {
+            bundle = null;
+        }
+        bundle2.putBundle("icon", bundle);
+        bundle2.putString("uri", this.c);
+        bundle2.putString("key", this.d);
+        bundle2.putBoolean("isBot", this.e);
+        bundle2.putBoolean("isImportant", this.f);
+        return bundle2;
     }
 
-    @Override
-    public final boolean onFragmentCreate() {
-        int max;
-        if (this.a == null) {
-            String string = getArguments().getString("photoPath");
-            Uri uri = (Uri) getArguments().getParcelable("photoUri");
-            if (string == null) {
-                if (uri == null) {
-                    return false;
-                }
-            } else if (!iq1.u(string)) {
+    public final boolean equals(Object obj) {
+        if (obj == null || !(obj instanceof ve8)) {
+            return false;
+        }
+        ve8 ve8Var = (ve8) obj;
+        String str = this.d;
+        String str2 = ve8Var.d;
+        if (str == null && str2 == null) {
+            if (!Objects.equals(Objects.toString(this.a), Objects.toString(ve8Var.a)) || !Objects.equals(this.c, ve8Var.c) || !Boolean.valueOf(this.e).equals(Boolean.valueOf(ve8Var.e)) || !Boolean.valueOf(this.f).equals(Boolean.valueOf(ve8Var.f))) {
                 return false;
             }
-            if (ul.Q1()) {
-                max = ul.M(520.0f);
-            } else {
-                Point point = ul.q;
-                max = Math.max(point.x, point.y);
-            }
-            float f = max;
-            Bitmap H = rr5.H(string, uri, f, f, true);
-            this.a = H;
-            if (H == null) {
-                return false;
-            }
+            return true;
         }
-        this.b = new BitmapDrawable(this.a);
-        super.onFragmentCreate();
-        return true;
+        return Objects.equals(str, str2);
     }
 
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        Bitmap bitmap = this.a;
-        if (bitmap != null && !this.e) {
-            bitmap.recycle();
-            this.a = null;
+    public final int hashCode() {
+        String str = this.d;
+        if (str != null) {
+            return str.hashCode();
         }
-        this.b = null;
+        return Objects.hash(this.a, this.c, Boolean.valueOf(this.e), Boolean.valueOf(this.f));
     }
 }

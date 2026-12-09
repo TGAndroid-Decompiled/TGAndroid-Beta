@@ -1,78 +1,79 @@
 package defpackage;
 
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class jt0 implements hm1 {
-    @Override
-    public final long a() {
-        return 0L;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class jt0 implements Runnable {
+    public final byte a = 2;
+    public final Object b;
+    public final long c;
+    public final int d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
+
+    public jt0(int i, TLRPC.TL_error tL_error, zt0 zt0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, g00 g00Var, e eVar, long j) {
+        this.d = i;
+        this.b = tL_error;
+        this.e = zt0Var;
+        this.f = tL_inputCheckPasswordSRP;
+        this.h = twoStepVerificationActivity;
+        this.n = g00Var;
+        this.r = eVar;
+        this.c = j;
     }
 
     @Override
-    public final long c() {
-        return 0L;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jt0.run():void");
     }
 
-    @Override
-    public final boolean f() {
-        return true;
+    public jt0(fs5 fs5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
+        this.b = fs5Var;
+        this.d = i;
+        this.e = str;
+        this.f = inputFile;
+        this.h = inputEncryptedFile;
+        this.n = bArr;
+        this.r = bArr2;
+        this.c = j;
     }
 
-    @Override
-    public final boolean h0(km1 km1Var, float f, float f2) {
-        return false;
+    public jt0(TLObject tLObject, int i, de deVar, Context context, long j, iwb iwbVar, kv0 kv0Var, p pVar) {
+        this.b = tLObject;
+        this.d = i;
+        this.e = deVar;
+        this.f = context;
+        this.c = j;
+        this.h = iwbVar;
+        this.n = kv0Var;
+        this.r = pVar;
     }
 
-    @Override
-    public final e v() {
-        return null;
+    public jt0(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, zt0 zt0Var, g00 g00Var, int i) {
+        this.e = tL_error;
+        this.b = tLObject;
+        this.f = twoStepVerificationActivity;
+        this.h = eVar;
+        this.c = j;
+        this.n = zt0Var;
+        this.r = g00Var;
+        this.d = i;
     }
 
-    @Override
-    public final void D(long j) {
-    }
-
-    @Override
-    public final void I(km1 km1Var) {
-    }
-
-    @Override
-    public final void W(km1 km1Var) {
-    }
-
-    @Override
-    public final void h(km1 km1Var) {
-    }
-
-    @Override
-    public final void n(km1 km1Var) {
-    }
-
-    @Override
-    public final void w(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override
-    public final void j(km1 km1Var, String str) {
-    }
-
-    @Override
-    public final void y(km1 km1Var, int i) {
-    }
-
-    @Override
-    public final void e0(km1 km1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override
-    public final void l(km1 km1Var, int i, int i2) {
-    }
-
-    @Override
-    public final void p(km1 km1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override
-    public final void x(km1 km1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    public jt0(LaunchActivity launchActivity, TLObject tLObject, int i, String str, String str2, TLRPC.User user, String str3, long j) {
+        this.e = launchActivity;
+        this.b = tLObject;
+        this.d = i;
+        this.f = str;
+        this.h = str2;
+        this.n = user;
+        this.r = str3;
+        this.c = j;
     }
 }

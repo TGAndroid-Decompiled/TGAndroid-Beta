@@ -1,140 +1,69 @@
 package defpackage;
+public final class xo2 implements tv4 {
+    public final byte a;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class xo2 extends FrameLayout {
-    public final ImageView a;
-    public final zn b;
-    public final Paint c;
-    public final Paint d;
-    public boolean e;
-    public int f;
-    public float h;
-    public ValueAnimator n;
-
-    public xo2(Context context, em0 em0Var) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.h = 1.0f;
-        b7f.a(this);
-        zn znVar = new zn(false, true, true);
-        this.b = znVar;
-        znVar.u(-9866632);
-        znVar.w(ul.M(9.0f));
-        znVar.setCallback(this);
-        znVar.x(ul.p1("fonts/num.otf"));
-        znVar.K = true;
-        paint.setColor(-14670806);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        FrameLayout frameLayout = new FrameLayout(context);
-        klb klbVar = new klb();
-        klbVar.a = em0Var;
-        klbVar.a();
-        klbVar.g.setColor(-14670806);
-        klbVar.invalidateSelf();
-        klbVar.f = ul.M(1.0f);
-        frameLayout.setBackground(klbVar);
-        addView(frameLayout, n0f.e(40, 40, 17));
-        ImageView k = xg4.k(context, 2131231785);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        k.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(k, n0f.e(20, 20, 17));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setImageResource(2131231786);
-        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(imageView, n0f.e(20, 20, 17));
-        imageView.setPivotX(ul.M(10.27f));
-        imageView.setPivotY(ul.M(9.58f));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (z2 && this.e == z) {
-            return;
-        }
-        this.e = z;
-        float f = 180.0f;
-        ImageView imageView = this.a;
-        if (z2) {
-            ViewPropertyAnimator animate = imageView.animate();
-            if (z) {
-                f = 0.0f;
-            }
-            er8.t(animate.rotation(f), n63.h, 420L);
-            return;
-        }
-        if (z) {
-            f = 0.0f;
-        }
-        imageView.setRotation(f);
+    public xo2(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        super.dispatchDraw(canvas);
-        float f = this.h;
-        zn znVar = this.b;
-        float i = znVar.i() * f;
-        float max = Math.max(ul.M(12.0f), znVar.c() + ul.M(6.0f));
-        canvas.save();
-        RectF rectF = ul.P;
-        rectF.set(getWidth() - max, 0.0f, getWidth(), ul.M(13.0f));
-        canvas.scale(i, i, rectF.centerX(), rectF.centerY());
-        rectF.inset(-ul.M(2.0f), -ul.M(2.0f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.d);
-        rectF.set(getWidth() - max, 0.0f, getWidth(), ul.M(13.0f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.c);
-        canvas.translate(((max - znVar.c()) / 2.0f) + rectF.left, ul.M(7.0f));
-        znVar.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    public void setCount(int i) {
-        String E;
-        if (i <= 0) {
-            E = "";
-        } else {
-            E = fg6.E(i, ',');
+    public final Object invoke(Object obj, Object obj2) {
+        yo2 yo2Var;
+        switch (this.a) {
+            case 0:
+                String str = (String) obj;
+                rz2 rz2Var = (rz2) obj2;
+                str.getClass();
+                rz2Var.getClass();
+                if (str.length() == 0) {
+                    return rz2Var.toString();
+                }
+                return str + ", " + rz2Var;
+            case 1:
+                tz2 tz2Var = (tz2) obj;
+                rz2 rz2Var2 = (rz2) obj2;
+                tz2Var.getClass();
+                rz2Var2.getClass();
+                tz2 minusKey = tz2Var.minusKey(rz2Var2.getKey());
+                g54 g54Var = g54.a;
+                if (minusKey != g54Var) {
+                    pl2 pl2Var = pl2.b;
+                    wz2 wz2Var = (wz2) minusKey.get(pl2Var);
+                    if (wz2Var == null) {
+                        yo2Var = new yo2(rz2Var2, minusKey);
+                    } else {
+                        tz2 minusKey2 = minusKey.minusKey(pl2Var);
+                        if (minusKey2 == g54Var) {
+                            return new yo2(wz2Var, rz2Var2);
+                        }
+                        yo2Var = new yo2(wz2Var, new yo2(rz2Var2, minusKey2));
+                    }
+                    return yo2Var;
+                }
+                return rz2Var2;
+            case 2:
+                rz2 rz2Var3 = (rz2) obj2;
+                return Boolean.valueOf(((Boolean) obj).booleanValue());
+            case 3:
+                return ((tz2) obj).plus((rz2) obj2);
+            case 4:
+                return ((tz2) obj).plus((rz2) obj2);
+            case 5:
+                rz2 rz2Var4 = (rz2) obj2;
+                return Integer.valueOf(((Integer) obj).intValue() + 1);
+            case 6:
+                rz2 rz2Var5 = (rz2) obj2;
+                return obj;
+            case 7:
+                if (obj == null) {
+                    rz2 rz2Var6 = (rz2) obj2;
+                    return null;
+                }
+                ffc.d();
+                return null;
+            default:
+                rz2 rz2Var7 = (rz2) obj2;
+                return (tzb) obj;
         }
-        this.b.t(E, true, true);
-        if (this.f != i) {
-            ValueAnimator valueAnimator = this.n;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.n = null;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.n = ofFloat;
-            ofFloat.addUpdateListener(new lt1(this, (byte) 17));
-            this.n.addListener(new ji2(this, (byte) 2));
-            f10.o(2.5f, this.n);
-            this.n.setDuration(200L);
-            this.n.start();
-            this.f = i;
-        }
-        invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.b && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

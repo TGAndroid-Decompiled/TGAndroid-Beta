@@ -1,20 +1,14 @@
 package defpackage;
-public final class h0c extends l1a implements Runnable {
-    public final long f;
+public final class h0c {
+    public long a;
+    public final long b;
 
-    public h0c(long j, bz2 bz2Var) {
-        super(bz2Var, bz2Var.getContext());
-        this.f = j;
+    public h0c(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final String D() {
-        return super.D() + "(timeMillis=" + this.f + ')';
-    }
-
-    @Override
-    public final void run() {
-        tqe.b(this.d);
-        i(new g0c("Timed out waiting for " + this.f + " ms", this));
+    public final String toString() {
+        return "Entry{count=" + this.a + ", delta=" + this.b + '}';
     }
 }

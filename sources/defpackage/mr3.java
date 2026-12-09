@@ -1,18 +1,28 @@
 package defpackage;
-public final class mr3 extends vz5 {
-    public final lr3 e;
 
-    public mr3(lr3 lr3Var) {
-        this.e = lr3Var;
+import android.view.DisplayCutout;
+public final class mr3 {
+    public final DisplayCutout a;
+
+    public mr3(DisplayCutout displayCutout) {
+        this.a = displayCutout;
     }
 
-    @Override
-    public final boolean k() {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && mr3.class == obj.getClass()) {
+            return this.a.equals(((mr3) obj).a);
+        }
         return false;
     }
 
-    @Override
-    public final void l(Throwable th) {
-        this.e.dispose();
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "DisplayCutoutCompat{" + this.a + "}";
     }
 }

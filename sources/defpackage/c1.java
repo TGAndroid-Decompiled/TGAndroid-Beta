@@ -9,21 +9,21 @@ public final class c1 implements Runnable {
     }
 
     private final void a() {
-        ny nyVar = (ny) this.b;
-        synchronized (nyVar.a) {
-            if (nyVar.m) {
+        sy syVar = (sy) this.b;
+        synchronized (syVar.a) {
+            if (syVar.m) {
                 return;
             }
-            long j = nyVar.l - 1;
-            nyVar.l = j;
+            long j = syVar.l - 1;
+            syVar.l = j;
             int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
             if (i > 0) {
                 return;
             }
             if (i < 0) {
-                nyVar.c(new IllegalStateException());
+                syVar.c(new IllegalStateException());
             } else {
-                nyVar.a();
+                syVar.a();
             }
         }
     }

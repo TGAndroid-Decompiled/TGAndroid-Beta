@@ -1,46 +1,12 @@
 package defpackage;
-public final class eef {
-    public final byte a;
-
-    public static int a(long j, byte[] bArr, int i, int i2) {
-        int i3;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    byte a = mdf.a(j, bArr);
-                    byte a2 = mdf.a(j + 1, bArr);
-                    eef eefVar = udf.a;
-                    if (i > -12 || a > -65 || a2 > -65) {
-                        return -1;
-                    }
-                    i ^= a << 8;
-                    i3 = a2 << 16;
-                } else {
-                    ka5.h();
-                    return 0;
-                }
-            } else {
-                byte a3 = mdf.a(j, bArr);
-                eef eefVar2 = udf.a;
-                if (i > -12 || a3 > -65) {
-                    return -1;
-                }
-                i3 = a3 << 8;
-            }
-            return i ^ i3;
+public abstract class eef {
+    public static int a(Object obj) {
+        int hashCode;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
         }
-        eef eefVar3 = udf.a;
-        if (i > -12) {
-            return -1;
-        }
-        return i;
-    }
-
-    public final int b(java.lang.String r26, byte[] r27, int r28, int r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eef.b(java.lang.String, byte[], int, int):int");
-    }
-
-    public final boolean c(int r23, int r24, byte[] r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eef.c(int, int, byte[]):boolean");
+        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
     }
 }

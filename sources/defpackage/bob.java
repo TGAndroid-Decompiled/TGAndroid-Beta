@@ -1,30 +1,39 @@
 package defpackage;
+public final class bob implements znb {
+    public static final t50 d = new t50((byte) 7);
+    public final Object a = new Object();
+    public volatile znb b;
+    public Object c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class bob extends ww7 {
-    public final cob z0;
-
-    public bob(cob cobVar, Context context) {
-        super(13, null, context);
-        this.z0 = cobVar;
+    public bob(znb znbVar) {
+        this.b = znbVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int x0 = svb.x0(null, svb.j5, false);
-        cob cobVar = this.z0;
-        Paint paint = cobVar.e;
-        if (x0 != cobVar.a) {
-            cobVar.a = x0;
-            setTextColor(x0);
+    public final Object get() {
+        znb znbVar = this.b;
+        t50 t50Var = d;
+        if (znbVar != t50Var) {
+            synchronized (this.a) {
+                if (this.b != t50Var) {
+                    Object obj = this.b.get();
+                    this.c = obj;
+                    this.b = t50Var;
+                    return obj;
+                }
+            }
         }
-        super.onDraw(canvas);
-        float M = ul.M(31.0f);
-        paint.setColor(svb.x0(null, svb.h7, false));
-        canvas.drawLine(ul.M(2.0f), M, getMeasuredWidth() - ul.M(2.0f), M, paint);
-        float measuredHeight = getMeasuredHeight() - ul.M(31.0f);
-        canvas.drawLine(ul.M(2.0f), measuredHeight, getMeasuredWidth() - ul.M(2.0f), measuredHeight, paint);
+        return this.c;
+    }
+
+    public final String toString() {
+        Object obj = this.b;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (obj == d) {
+            obj = "<supplier that returned " + this.c + ">";
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

@@ -1,46 +1,37 @@
 package defpackage;
-
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class u4c extends be9 {
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public t4c e;
-    public int f;
-    public final v4c h;
-
-    public u4c(v4c v4cVar) {
-        this.h = v4cVar;
+public enum u4c extends g5c {
+    public u4c() {
+        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
     }
 
     @Override
-    public final boolean D(ef9 ef9Var) {
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override
-    public final void t(ef9 ef9Var, int i) {
-        ArrayList arrayList = this.c;
-        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
-        String str = (String) this.d.get(i);
-        jh5 jh5Var = (jh5) ef9Var.a;
-        String str2 = chat.title;
-        boolean z = true;
-        if (i == arrayList.size() - 1) {
-            z = false;
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        char d = ul1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    b3c b3cVar = g5c.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            q2cVar.m(this);
+                            q2cVar.c = g5c.D0;
+                            return;
+                        }
+                        q2cVar.l(this);
+                        q2cVar.j();
+                        q2cVar.c = b3cVar;
+                        return;
+                    }
+                    q2cVar.j();
+                    q2cVar.c = b3cVar;
+                    return;
+                }
+                q2cVar.m(this);
+                q2cVar.c = g5c.B0;
+                return;
+            }
+            q2cVar.m(this);
+            q2cVar.c = g5c.A0;
         }
-        jh5Var.e(chat, str2, str, z);
-        jh5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
-    }
-
-    @Override
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        return new ef9(new jh5(viewGroup.getContext(), 1, 0, false));
     }
 }

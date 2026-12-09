@@ -1,113 +1,100 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import android.os.SystemClock;
 import android.util.Log;
-import org.telegram.utils.twidget.n;
-import org.telegram.utils.twidget.o;
-import org.telegram.utils.twidget.x;
-public final class c9d implements ServiceConnection, IBinder.DeathRecipient {
-    public final x E;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-    public volatile tp5 d;
-    public int e;
-    public int f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public long s;
-    public volatile int w;
-    public final long x = SystemClock.uptimeMillis();
-    public final p5d y = new p5d(this, (byte) 7);
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import com.google.android.recaptcha.internal.zzdm;
+import com.google.android.recaptcha.internal.zzsw;
+import com.google.android.recaptcha.internal.zzsx;
+import java.io.IOException;
+public final class c9d implements Continuation {
+    public static void b() {
+        throw new UnsupportedOperationException();
+    }
 
-    public c9d(x xVar, int i, boolean z, boolean z2) {
-        this.E = xVar;
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+    public static void c(int i, int i2) {
+        throw new IllegalArgumentException("Length too large: " + i + i2);
+    }
+
+    public static void d(int i, int i2, Object obj) {
+        StringBuilder sb = new StringBuilder(i);
+        sb.append(obj);
+        sb.append(i2);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static void e(int i, int i2, Throwable th) {
+        throw new zzdm(i, i2, th);
+    }
+
+    public static void f(int i, Object obj) {
+        String obj2 = obj.toString();
+        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj2));
+    }
+
+    public static void g(int i, String str) {
+        throw new IllegalStateException(str + i);
+    }
+
+    public static void h(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static void i(String str) {
+        throw new NullPointerException(str);
+    }
+
+    public static void j(Throwable th) {
+        throw new RuntimeException(th);
+    }
+
+    public static void k() {
+        throw new zzsw("Protocol message tag had invalid wire type.");
+    }
+
+    public static void l(int i, int i2) {
+        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
+    }
+
+    public static void m(String str) {
+        throw new IOException(str);
+    }
+
+    public static void n(String str) {
+        throw new zzsx(str);
     }
 
     @Override
-    public final void binderDied() {
-        this.E.r(this, "died");
-    }
-
-    @Override
-    public final void onBindingDied(ComponentName componentName) {
-        this.E.r(this, "died");
-    }
-
-    @Override
-    public final void onNullBinding(ComponentName componentName) {
-        this.E.r(this, "no binding");
-    }
-
-    @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        tp5 tp5Var;
-        String str;
-        synchronized (this.E.a) {
-            if (this.n) {
-                return;
-            }
-            try {
-                iBinder.linkToDeath(this, 0);
-                int i = n.b;
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
-                if (queryLocalInterface != null && (queryLocalInterface instanceof tp5)) {
-                    tp5Var = (tp5) queryLocalInterface;
-                } else {
-                    ?? obj = new Object();
-                    obj.a = iBinder;
-                    tp5Var = obj;
-                }
-                try {
-                    try {
-                        tp5Var.v(o.b());
-                        this.d = tp5Var;
-                        if (j21.a) {
-                            StringBuilder sb = new StringBuilder("process ");
-                            sb.append(this.a);
-                            sb.append(" up in ");
-                            sb.append(SystemClock.uptimeMillis() - this.x);
-                            sb.append(" ms");
-                            if (this.b) {
-                                str = " (app zygote)";
-                            } else {
-                                str = "";
-                            }
-                            sb.append(str);
-                            Log.d("WidgetEngine", sb.toString());
-                        }
-                        if (this.r) {
-                            try {
-                                tp5Var.L();
-                            } catch (RemoteException unused) {
-                            }
-                        }
-                        this.E.a.notifyAll();
-                    } catch (RuntimeException e) {
-                        String message = e.getMessage();
-                        if (message != null && message.startsWith("Widget engine: libtwidget did not load")) {
-                            this.E.t("Widget engine: libtwidget did not load", message);
-                        }
-                        this.E.p(this);
-                    }
-                } catch (RemoteException unused2) {
-                }
-            } catch (RemoteException unused3) {
-            }
+    public final Object then(Task task) {
+        int i;
+        Task forException;
+        String message;
+        task.getClass();
+        kg4 kg4Var = kg4.e;
+        boolean isSuccessful = task.isSuccessful();
+        ui0 ui0Var = ded.b;
+        if (isSuccessful) {
+            ui0Var.a("Successfully completed the operation", new Object[0]);
+            Task forResult = Tasks.forResult(kg4Var.invoke(task.getResult()));
+            forResult.getClass();
+            return forResult;
         }
-    }
-
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.E.r(this, "died");
+        Log.e(ui0Var.b, ui0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
+        Exception exception = task.getException();
+        if (exception != null && (message = exception.getMessage()) != null && rlb.f(0, 2, message, "test_number_token is invalid") >= 0) {
+            ui0Var.a("Backend rejected the test number token.", new Object[0]);
+            forException = Tasks.forException(new ol4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
+        } else {
+            if (exception instanceof ap) {
+                i = ((ap) exception).getStatus().a;
+            } else {
+                i = 55501;
+            }
+            forException = Tasks.forException(new ol4(i, "Failed to fetch the Verification Support Info"));
+        }
+        forException.getClass();
+        return forException;
     }
 }

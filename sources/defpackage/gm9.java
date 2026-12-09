@@ -1,33 +1,32 @@
 package defpackage;
+public abstract class gm9 {
+    public final float a;
+    public final float b;
 
-import android.content.Context;
-import android.view.View;
-public final class gm9 extends xfc {
-    public static final int b = 0;
-
-    static {
-        xfc.h(new xfc());
+    public gm9(float f, float f2) {
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        hm9 hm9Var = (hm9) view;
-        ql0 ql0Var = (ql0) yfcVar.H;
-        hm9Var.a = ql0Var;
-        hm9Var.F = (fm9) yfcVar.I;
-        hm9Var.c(ql0Var);
-        hm9Var.i();
+    public static float a(gm9 gm9Var, gm9 gm9Var2) {
+        return n2f.a(gm9Var.a, gm9Var.b, gm9Var2.a, gm9Var2.b);
     }
 
-    @Override
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        hm9 hm9Var = new hm9(i, nvbVar, context);
-        hm9Var.setBackground(new vn9(svb.w0(svb.d6, nvbVar)));
-        return hm9Var;
-    }
-
-    @Override
-    public final boolean f() {
+    public final boolean equals(Object obj) {
+        if (obj instanceof gm9) {
+            gm9 gm9Var = (gm9) obj;
+            if (this.a == gm9Var.a && this.b == gm9Var.b) {
+                return true;
+            }
+        }
         return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
+    }
+
+    public final String toString() {
+        return "(" + this.a + ',' + this.b + ')';
     }
 }

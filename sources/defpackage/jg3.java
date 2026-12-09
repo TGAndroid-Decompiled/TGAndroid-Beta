@@ -1,67 +1,138 @@
 package defpackage;
+public final class jg3 implements Runnable {
+    public final byte a;
+    public final lg3 b;
+    public final Runnable c;
+    public final xu9 d;
 
-import java.nio.ByteBuffer;
-public final class jg3 extends nta implements amb {
-    public final String r;
-    public final jmb s;
-
-    public jg3(String str, jmb jmbVar) {
-        super(new fmb[2], new gmb[2]);
-        this.r = str;
-        q(1024);
-        this.s = jmbVar;
+    public jg3(lg3 lg3Var, Runnable runnable, xu9 xu9Var, byte b) {
+        this.a = b;
+        this.b = lg3Var;
+        this.c = runnable;
+        this.d = xu9Var;
     }
 
     @Override
-    public final wb3 f() {
-        return new fmb();
-    }
-
-    @Override
-    public final yb3 g() {
-        return new sta(this);
-    }
-
-    @Override
-    public final String getName() {
-        return this.r;
-    }
-
-    @Override
-    public final ub3 h(Throwable th) {
-        return new Exception("Unexpected decode error", th);
-    }
-
-    @Override
-    public final ub3 i(wb3 wb3Var, yb3 yb3Var, boolean z) {
-        fmb fmbVar = (fmb) wb3Var;
-        gmb gmbVar = (gmb) yb3Var;
-        try {
-            ByteBuffer byteBuffer = fmbVar.c;
-            byteBuffer.getClass();
-            byte[] array = byteBuffer.array();
-            int limit = byteBuffer.limit();
-            jmb jmbVar = this.s;
-            if (z) {
-                jmbVar.reset();
-            }
-            zlb o = jmbVar.o(0, limit, array);
-            long j = fmbVar.e;
-            long j2 = fmbVar.r;
-            gmbVar.timeUs = j;
-            gmbVar.a = o;
-            if (j2 != Long.MAX_VALUE) {
-                j = j2;
-            }
-            gmbVar.b = j;
-            gmbVar.shouldBeSkipped = false;
-            return null;
-        } catch (bmb e) {
-            return e;
+    public final void run() {
+        byte b = this.a;
+        final xu9 xu9Var = this.d;
+        final Runnable runnable = this.c;
+        lg3 lg3Var = this.b;
+        switch (b) {
+            case 0:
+                lg3Var.a.execute(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        xu9 xu9Var2 = xu9Var;
+                        Runnable runnable2 = runnable;
+                        switch (b2) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((ng3) xu9Var2.b).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((ng3) xu9Var2.b).l(e2);
+                                    return;
+                                }
+                            default:
+                                ng3 ng3Var = (ng3) xu9Var2.b;
+                                try {
+                                    runnable2.run();
+                                    ng3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    ng3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
+            case 1:
+                lg3Var.a.execute(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        xu9 xu9Var2 = xu9Var;
+                        Runnable runnable2 = runnable;
+                        switch (b2) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((ng3) xu9Var2.b).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((ng3) xu9Var2.b).l(e2);
+                                    return;
+                                }
+                            default:
+                                ng3 ng3Var = (ng3) xu9Var2.b;
+                                try {
+                                    runnable2.run();
+                                    ng3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    ng3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
+            default:
+                lg3Var.a.execute(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        xu9 xu9Var2 = xu9Var;
+                        Runnable runnable2 = runnable;
+                        switch (b2) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((ng3) xu9Var2.b).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((ng3) xu9Var2.b).l(e2);
+                                    return;
+                                }
+                            default:
+                                ng3 ng3Var = (ng3) xu9Var2.b;
+                                try {
+                                    runnable2.run();
+                                    ng3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    ng3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
         }
-    }
-
-    @Override
-    public final void b(long j) {
     }
 }

@@ -1,12 +1,46 @@
 package defpackage;
 
-import android.content.Intent;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class qbd {
-    public final Intent a;
-    public final TaskCompletionSource b = new TaskCompletionSource();
-
-    public qbd(Intent intent) {
-        this.a = intent;
+import android.view.WindowInsets;
+public abstract class qbd {
+    public static int a(int i) {
+        int statusBars;
+        int i2 = 0;
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i & i3) != 0) {
+                if (i3 != 1) {
+                    if (i3 != 2) {
+                        if (i3 != 4) {
+                            if (i3 != 8) {
+                                if (i3 != 16) {
+                                    if (i3 != 32) {
+                                        if (i3 != 64) {
+                                            if (i3 == 128) {
+                                                statusBars = WindowInsets.Type.displayCutout();
+                                            }
+                                        } else {
+                                            statusBars = WindowInsets.Type.tappableElement();
+                                        }
+                                    } else {
+                                        statusBars = WindowInsets.Type.mandatorySystemGestures();
+                                    }
+                                } else {
+                                    statusBars = WindowInsets.Type.systemGestures();
+                                }
+                            } else {
+                                statusBars = WindowInsets.Type.ime();
+                            }
+                        } else {
+                            statusBars = WindowInsets.Type.captionBar();
+                        }
+                    } else {
+                        statusBars = WindowInsets.Type.navigationBars();
+                    }
+                } else {
+                    statusBars = WindowInsets.Type.statusBars();
+                }
+                i2 |= statusBars;
+            }
+        }
+        return i2;
     }
 }

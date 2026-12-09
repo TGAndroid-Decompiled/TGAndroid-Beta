@@ -1,22 +1,26 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-public final class sp {
-    public int a;
-    public int b;
-    public byte c;
-    public int d;
-    public rp e;
-    public View f;
-    public View g;
-    public u67 h;
-    public ac6 i;
-    public az2 j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public Bundle p;
+import android.content.res.Configuration;
+import android.os.LocaleList;
+public abstract class sp {
+    public static void a(Configuration configuration, Configuration configuration2, Configuration configuration3) {
+        LocaleList locales = configuration.getLocales();
+        LocaleList locales2 = configuration2.getLocales();
+        if (!locales.equals(locales2)) {
+            configuration3.setLocales(locales2);
+            configuration3.locale = configuration2.locale;
+        }
+    }
+
+    public static mh6 b(Configuration configuration) {
+        return mh6.b(configuration.getLocales().toLanguageTags());
+    }
+
+    public static void c(mh6 mh6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(mh6Var.a.a()));
+    }
+
+    public static void d(Configuration configuration, mh6 mh6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(mh6Var.a.a()));
+    }
 }

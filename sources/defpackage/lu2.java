@@ -1,74 +1,213 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Set;
-import org.telegram.tgnet.TLRPC;
-public final class lu2 extends yt2 {
-    public final Set d;
-    public final int e;
-    public volatile Set f;
-
-    public lu2(String str, Set set, int i) {
-        super(str);
-        Set unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(set));
-        this.d = unmodifiableSet;
-        this.e = i;
-        this.f = unmodifiableSet;
+import android.app.Activity;
+import android.os.Bundle;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.SQLite.SQLiteDatabase;
+public abstract class lu2 {
+    public static float A(float f, float f2, float f3, float f4) {
+        return f4 - ((f + f2) / f3);
     }
 
-    @Override
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        String str;
-        if (!(jSONValue instanceof TLRPC.TL_jsonArray)) {
-            return false;
-        }
-        TLRPC.TL_jsonArray tL_jsonArray = (TLRPC.TL_jsonArray) jSONValue;
-        HashSet hashSet = new HashSet();
-        int size = tL_jsonArray.value.size();
-        for (int i = 0; i < size; i++) {
-            TLRPC.JSONValue jSONValue2 = tL_jsonArray.value.get(i);
-            if ((jSONValue2 instanceof TLRPC.TL_jsonString) && (str = ((TLRPC.TL_jsonString) jSONValue2).value) != null) {
-                hashSet.add(str);
+    public static float B(float f, float f2, float f3, float f4) {
+        return Math.max(f4, (f - f2) / f3);
+    }
+
+    public static void C(ut3 ut3Var, ut3 ut3Var2) {
+        if (ut3Var != ut3Var2) {
+            if (ut3Var2 != null) {
+                ut3Var2.d(null);
+            }
+            if (ut3Var != null) {
+                ut3Var.c(null);
             }
         }
-        if (hashSet.equals(this.f)) {
-            return false;
-        }
-        this.f = DesugarCollections.unmodifiableSet(hashSet);
-        editor.putStringSet(e(), new HashSet(hashSet));
-        return true;
     }
 
-    @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e == 2 && !this.f.equals(this.d)) {
-            this.f = this.d;
-            editor.remove(e());
-            return true;
+    public static boolean a(int i, int i2, int i3) {
+        switch (i) {
+            case 1:
+                if (((i2 + i3) & 1) == 0) {
+                    return true;
+                }
+                return false;
+            case 2:
+                if ((i2 & 1) == 0) {
+                    return true;
+                }
+                return false;
+            case 3:
+                if (i3 % 3 == 0) {
+                    return true;
+                }
+                return false;
+            case 4:
+                if ((i2 + i3) % 3 == 0) {
+                    return true;
+                }
+                return false;
+            case 5:
+                if ((((i3 / 3) + (i2 / 2)) & 1) == 0) {
+                    return true;
+                }
+                return false;
+            case 6:
+                if ((i2 * i3) % 6 == 0) {
+                    return true;
+                }
+                return false;
+            case 7:
+                if ((i2 * i3) % 6 < 3) {
+                    return true;
+                }
+                return false;
+            default:
+                if (((((i2 * i3) % 3) + i2 + i3) & 1) == 0) {
+                    return true;
+                }
+                return false;
         }
-        return false;
     }
 
-    @Override
-    public final void d(SharedPreferences sharedPreferences) {
-        Set unmodifiableSet;
-        try {
-            Set<String> stringSet = sharedPreferences.getStringSet(e(), null);
-            if (stringSet == null) {
-                unmodifiableSet = this.d;
-            } else {
-                unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(stringSet));
+    public static mu2 b() {
+        ?? au2Var = new au2();
+        au2Var.d = Collections.EMPTY_SET;
+        return au2Var;
+    }
+
+    public static su2 c() {
+        return new au2();
+    }
+
+    public static mu2 d() {
+        return new au2();
+    }
+
+    public static mu2 e() {
+        ?? au2Var = new au2();
+        au2Var.d = Collections.EMPTY_SET;
+        return au2Var;
+    }
+
+    public static byte f(int i) {
+        byte b = 1;
+        if (i != 1) {
+            b = 2;
+            if (i != 2) {
+                b = 3;
+                if (i != 3) {
+                    if (i == 4) {
+                        return (byte) 4;
+                    }
+                    throw null;
+                }
             }
-            this.f = unmodifiableSet;
-        } catch (ClassCastException e) {
-            if4.g(e, true);
-            this.f = this.d;
         }
+        return b;
     }
 
-    public final String toString() {
-        return this.a + "=" + this.f;
+    public static float g(float f, float f2, float f3, float f4) {
+        return (f * f2) + f3 + f4;
+    }
+
+    public static float h(float f, float f2, float f3, float f4, float f5) {
+        return Math.max(f5, Math.min(f4, (f - f2) / f3));
+    }
+
+    public static int i(int i, int i2, String str) {
+        return (str.hashCode() + i) * i2;
+    }
+
+    public static int j(int i, int i2, ArrayList arrayList) {
+        return i2 - (arrayList.size() + i);
+    }
+
+    public static Bundle k(String str, boolean z) {
+        Bundle bundle = new Bundle();
+        bundle.putBoolean(str, z);
+        return bundle;
+    }
+
+    public static LinearLayout l(Activity activity, int i) {
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(i);
+        return linearLayout;
+    }
+
+    public static String m(int i, int i2, String str) {
+        return str.substring(i2, str.length() - i);
+    }
+
+    public static String n(String str, StringBuilder sb) {
+        return str + ((Object) sb);
+    }
+
+    public static StringBuilder o(String str, int i, String str2, int i2, String str3) {
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(i);
+        sb.append(str2);
+        sb.append(i2);
+        sb.append(str3);
+        return sb;
+    }
+
+    public static void p() {
+    }
+
+    public static void q(float f, int i, int i2, TextView textView, String str) {
+        textView.setTextSize(i, f);
+        textView.setText(kh6.M0(i2, str));
+    }
+
+    public static void r(mm3 mm3Var, int i, ArrayList arrayList) {
+        arrayList.add(new km3(mm3Var, i));
+    }
+
+    public static void s(TextView textView, int i, float f) {
+        textView.setTextSize(i, f);
+        textView.setTypeface(bm.o());
+    }
+
+    public static void t(Object obj) {
+        if (obj == null) {
+            return;
+        }
+        ffc.d();
+    }
+
+    public static void u(String str, int i, m41 m41Var, int i2, int i3) {
+        m41Var.Q(i2, i3, kh6.M0(i, str)).j();
+    }
+
+    public static void v(StringBuilder sb, int i, String str, int i2, String str2) {
+        sb.append(i);
+        sb.append(str);
+        sb.append(i2);
+        sb.append(str2);
+    }
+
+    public static void w(SQLiteDatabase sQLiteDatabase, String str) {
+        sQLiteDatabase.executeFast(str).stepThis().dispose();
+    }
+
+    public static void x(SQLiteDatabase sQLiteDatabase, String str, String str2) {
+        sQLiteDatabase.executeFast(str).stepThis().dispose();
+        sQLiteDatabase.executeFast(str2).stepThis().dispose();
+    }
+
+    public static void y(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3) {
+        sQLiteDatabase.executeFast(str).stepThis().dispose();
+        sQLiteDatabase.executeFast(str2).stepThis().dispose();
+        sQLiteDatabase.executeFast(str3).stepThis().dispose();
+    }
+
+    public static void z(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3, String str4) {
+        sQLiteDatabase.executeFast(str).stepThis().dispose();
+        sQLiteDatabase.executeFast(str2).stepThis().dispose();
+        sQLiteDatabase.executeFast(str3).stepThis().dispose();
+        sQLiteDatabase.executeFast(str4).stepThis().dispose();
     }
 }

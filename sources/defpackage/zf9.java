@@ -1,8 +1,9 @@
 package defpackage;
-public interface zf9 {
-    int a();
 
-    void b(yf9 yf9Var);
-
-    void c();
+import java.util.ArrayList;
+public final class zf9 {
+    public final ArrayList a = new ArrayList();
+    public byte b = 20;
+    public long c = 0;
+    public long d = 0;
 }

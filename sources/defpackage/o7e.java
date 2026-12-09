@@ -2,23 +2,23 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.gms.wearable.ConnectionConfiguration;
 public final class o7e extends c4 {
-    public static final Parcelable.Creator<o7e> CREATOR = new u2e((byte) 21);
+    public static final Parcelable.Creator<o7e> CREATOR = new n3e((byte) 12);
     public final int a;
-    public final ConnectionConfiguration b;
+    public final boolean b;
 
-    public o7e(int i, ConnectionConfiguration connectionConfiguration) {
+    public o7e(int i, boolean z) {
         this.a = i;
-        this.b = connectionConfiguration;
+        this.b = z;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 2, 4);
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 2, 4);
         parcel.writeInt(this.a);
-        u6f.k(parcel, 3, this.b, i);
-        u6f.s(parcel, r);
+        r7f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        r7f.s(parcel, r);
     }
 }

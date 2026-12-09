@@ -1,77 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class y16 extends FrameLayout implements kvb {
-    public final tta a;
-    public final md0 b;
-    public boolean c;
-    public int d;
-    public final z16 e;
+import android.app.Activity;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+public final class y16 extends kw1 {
+    public boolean Vd;
+    public final boolean Wd;
+    public final long Xd;
+    public final z16 Yd;
 
-    public y16(z16 z16Var, Context context) {
-        super(context);
-        this.e = z16Var;
-        int i = svb.i6;
-        this.d = svb.x0(null, i, false);
-        tta ttaVar = new tta(context);
-        this.a = ttaVar;
-        ttaVar.setTextSize(16);
-        ttaVar.setEllipsizeByGradient(true);
-        ttaVar.setRightPadding(ul.M(68.0f));
-        qwb.W(ttaVar, svb.j5, null);
-        addView(ttaVar, n0f.d(0, -2.0f, 19, 19.0f, 0.0f, 19.0f, 0.0f));
-        md0 md0Var = new md0(context, false);
-        this.b = md0Var;
-        md0Var.a.a = true;
-        md0Var.setStyle(11);
-        md0Var.setAvatarsTextSize(ul.M(22.0f));
-        addView(md0Var, n0f.d(56, -1.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
-        setBackground(svb.Y(svb.x0(null, i, false), 0, 4));
+    public y16(z16 z16Var, Bundle bundle, boolean z, long j) {
+        super(bundle);
+        this.Yd = z16Var;
+        this.Wd = z;
+        this.Xd = j;
+        this.Vd = false;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        View view = (View) getParent();
-        if (view != null && view.getWidth() > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), 1073741824);
-        }
-        this.c = true;
-        tta ttaVar = this.a;
-        ttaVar.setVisibility(8);
-        super.onMeasure(i, i2);
-        ttaVar.setVisibility(0);
-        ttaVar.getLayoutParams().width = getMeasuredWidth();
-        this.c = false;
-        this.e.g();
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.c) {
+    public final void Jd(long j, TLRPC.Chat chat) {
+        boolean z;
+        if (!bm.F1(getParentActivity())) {
             return;
         }
-        super.requestLayout();
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int x0 = svb.x0(null, svb.i6, false);
-            if (x0 != this.d) {
-                this.d = x0;
-                svb.H1(getBackground(), x0, true);
-                invalidate();
-            }
-        } catch (Exception e) {
-            if4.g(e, true);
+        Activity parentActivity = getParentActivity();
+        int i = this.currentAccount;
+        long j2 = -j;
+        TLRPC.User f = getUserConfig().f();
+        if (chat.admin_rights != null) {
+            z = true;
+        } else {
+            z = false;
         }
+        esb.c(parentActivity, i, j2, f, null, z, chat.creator, this.Yd.H0);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (!this.Vd && this.Wd) {
+            this.Vd = true;
+            xi7 messagesController = getMessagesController();
+            long j = this.Xd;
+            TLRPC.Chat M0 = messagesController.M0(Long.valueOf(j));
+            if (we2.h(M0)) {
+                e41 K = m41.b0(this).K(2131623990, kh6.M0(2131748809, null), kh6.M0(2131748808, null), new tg2(this, j, M0, (byte) 25));
+                K.s = false;
+                K.k(true);
+                return;
+            }
+            e41 Q = m41.b0(this).Q(2131623990, 36, kh6.M0(2131748809, null));
+            Q.s = false;
+            Q.k(true);
+        }
     }
 }

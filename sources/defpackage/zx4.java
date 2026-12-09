@@ -1,10 +1,4 @@
 package defpackage;
-
-import androidx.recyclerview.widget.RecyclerView;
-public final class zx4 {
-    public boolean a;
-    public int b;
-    public int c;
-    public RecyclerView d;
-    public int e;
+public interface zx4 {
+    void c(Object obj, xx4 xx4Var, int[] iArr);
 }

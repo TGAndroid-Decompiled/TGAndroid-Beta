@@ -1,114 +1,52 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class dl2 extends Drawable {
-    public final Drawable a;
-    private Path b;
-    public final RectF c;
-    public final RectF d;
-    public boolean e;
-    public final float[] f;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class dl2 extends c4 {
+    public static final Parcelable.Creator<dl2> CREATOR = new e37((byte) 28);
+    public final int a;
+    public final String b;
 
-    public dl2(Drawable drawable) {
-        bo boVar = new bo(this, (byte) 3);
-        this.c = new RectF();
-        this.d = new RectF();
-        this.e = false;
-        this.f = new float[8];
-        Drawable drawable2 = this.a;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
-        }
-        this.a = drawable;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-            this.a.setCallback(boVar);
-        }
+    public dl2(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    public final void a() {
-        if (!this.e) {
-            return;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        Path path = this.b;
-        if (path == null) {
-            this.b = new Path();
-        } else {
-            path.rewind();
+        if (!(obj instanceof dl2)) {
+            return false;
         }
-        Rect bounds = getBounds();
-        RectF rectF = this.c;
-        rectF.set(bounds);
-        float f = rectF.left;
-        RectF rectF2 = this.d;
-        rectF.left = f + rectF2.left;
-        rectF.top += rectF2.top;
-        rectF.right -= rectF2.right;
-        rectF.bottom -= rectF2.bottom;
-        this.b.addRoundRect(rectF, this.f, Path.Direction.CW);
+        dl2 dl2Var = (dl2) obj;
+        if (dl2Var.a == this.a && m4f.a(dl2Var.b, this.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        String str = this.b;
+        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
+        sb.append(i);
+        sb.append(":");
+        sb.append(str);
+        return sb.toString();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-            if (!this.e) {
-                canvas.save();
-                canvas.clipRect(getBounds());
-                drawable.draw(canvas);
-                canvas.restore();
-                return;
-            }
-            canvas.save();
-            a();
-            canvas.clipPath(this.b);
-            drawable.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            return drawable.getIntrinsicHeight();
-        }
-        return super.getIntrinsicHeight();
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            return drawable.getIntrinsicWidth();
-        }
-        return super.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setAlpha(i);
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setColorFilter(colorFilter);
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        r7f.l(parcel, 2, this.b);
+        r7f.s(parcel, r);
     }
 }

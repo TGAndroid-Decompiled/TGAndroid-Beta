@@ -1,24 +1,34 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
-public final class asb extends c4 {
-    public static final Parcelable.Creator<asb> CREATOR = new eed((byte) 0);
-    public final int a;
-    public List b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class asb extends ReplacementSpan {
+    public float a;
+    public final String b;
+    public final int c;
+    public final Paint d;
 
-    public asb(int i, List list) {
-        this.a = i;
-        this.b = list;
+    public asb(int i, Paint paint, String str) {
+        this.b = str;
+        this.c = i;
+        this.d = paint;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u6f.p(parcel, 2, this.b);
-        u6f.s(parcel, r);
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2 = (i3 + i5) / 2.0f;
+        paint.setColor(this.c);
+        float M = bm.M(19.0f) / 2.0f;
+        canvas.drawRoundRect(f, f2 - M, f + this.a + bm.M(11.33f), f2 + M, M, M, this.d);
+        canvas.drawText(this.b, bm.O(5.66f) + f, i5 - bm.M(6.0f), paint);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        float O = bm.O(11.33f);
+        float measureText = paint.measureText(this.b);
+        this.a = measureText;
+        return (int) (O + measureText);
     }
 }

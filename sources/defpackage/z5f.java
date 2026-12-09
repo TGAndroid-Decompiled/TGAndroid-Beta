@@ -1,15 +1,16 @@
 package defpackage;
 
-import java.lang.ref.Reference;
-import java.util.ArrayList;
-public abstract class z5f {
-    public static void a(ArrayList arrayList, Object obj) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Object obj2 = ((Reference) arrayList.get(size)).get();
-            if (obj2 == null || obj2 == obj) {
-                arrayList.remove(size);
-                return;
-            }
-        }
+import java.util.Arrays;
+public final class z5f extends s0f {
+    public final byte[] c;
+
+    public z5f(byte[] bArr) {
+        super(Arrays.copyOfRange(bArr, 0, 25));
+        this.c = bArr;
+    }
+
+    @Override
+    public final byte[] T() {
+        return this.c;
     }
 }

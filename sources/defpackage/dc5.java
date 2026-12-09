@@ -1,7 +1,20 @@
 package defpackage;
-public final class dc5 extends ww7 {
+public final class dc5 extends xp {
+    public final xe5 c;
+
+    public dc5(xe5 xe5Var) {
+        this.c = xe5Var;
+    }
+
     @Override
-    public final CharSequence d(int i) {
-        return fg6.G(i, "Hours", new Object[0]);
+    public final int i(int i) {
+        int size = this.c.c4.e.size();
+        if (size > 1 && size != 2) {
+            if (size != 3 || i == 0 || i == 1) {
+                return 3;
+            }
+            return 6;
+        }
+        return 6;
     }
 }

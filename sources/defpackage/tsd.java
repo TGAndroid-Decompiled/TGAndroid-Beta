@@ -1,17 +1,14 @@
 package defpackage;
-public final class tsd implements nx7 {
-    public static final tsd a = new Object();
+public abstract class tsd {
+    public static final ib4 a;
+    public static final ib4 b;
+    public static final ib4[] c;
 
     static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        ib4 ib4Var = new ib4("EXECUTE", 1L);
+        a = ib4Var;
+        ib4 ib4Var2 = new ib4("INIT", 1L);
+        b = ib4Var2;
+        c = new ib4[]{ib4Var, ib4Var2};
     }
 }

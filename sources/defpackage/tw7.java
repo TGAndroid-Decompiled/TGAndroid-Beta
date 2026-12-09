@@ -1,4 +1,9 @@
 package defpackage;
-public interface tw7 {
-    void b(int i);
+
+import android.graphics.ImageDecoder;
+public final class tw7 implements ImageDecoder.OnHeaderDecodedListener {
+    @Override
+    public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
+        imageDecoder.setPostProcessor(new Object());
+    }
 }

@@ -1,56 +1,27 @@
 package defpackage;
-public final class rh2 implements bo6, mua {
-    public final byte a;
-    public final sh2 b;
 
-    public rh2(sh2 sh2Var, byte b) {
-        this.a = b;
-        this.b = sh2Var;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class rh2 implements yh5 {
+    public final ei5 a;
+    public final ai2 b;
+
+    public rh2(ai2 ai2Var, ei5 ei5Var) {
+        this.b = ai2Var;
+        this.a = ei5Var;
     }
 
     @Override
-    public final boolean c(co6 co6Var, boolean z) {
-        wh2 wh2Var = this.b.d;
-        return wh2Var.i0(wh2Var.a.E(((Integer) co6Var.getTag()).intValue()), !z, co6Var);
+    public final void f(TLRPC.User user) {
+        this.b.x0(user.id, null, null, null, "", true, 0, false);
     }
 
     @Override
-    public final void j(int i) {
-        byte b = this.a;
-        boolean z = true;
-        sh2 sh2Var = this.b;
-        switch (b) {
-            case 1:
-                wh2 wh2Var = sh2Var.d;
-                if (wh2Var.r != null) {
-                    int i2 = wh2Var.p1;
-                    if ((i2 <= 0 || i != 0) && (i2 != 0 || i <= 0)) {
-                        z = false;
-                    }
-                    wh2Var.p1 = i;
-                    if (z) {
-                        qh2 A0 = wh2Var.A0();
-                        wh2Var.F0();
-                        wh2Var.D0(A0);
-                    }
-                    wh2Var.a.g(wh2Var.P0);
-                    return;
-                }
-                return;
-            default:
-                sh2Var.d.s1 = i + 1;
-                return;
+    public final void h(int i, ArrayList arrayList) {
+        if (this.a.getParentActivity() == null) {
+            return;
         }
-    }
-
-    @Override
-    public final void n() {
-        byte b = this.a;
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
+        ai2 ai2Var = this.b;
+        ai2Var.getMessagesController().l(ai2Var.n, ai2Var, arrayList, i, new dx(this, (byte) 6), new m62((byte) 1), null);
     }
 }

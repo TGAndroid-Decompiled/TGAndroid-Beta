@@ -1,50 +1,390 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class v27 implements d37 {
+import android.content.Intent;
+import android.media.session.MediaSession;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.ResultReceiver;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.view.KeyEvent;
+import android.view.ViewConfiguration;
+import java.lang.ref.WeakReference;
+public abstract class v27 {
     public final byte a;
-    public final e37 b;
-    public final Object c;
+    public final Object b;
+    public boolean c;
+    public WeakReference d;
+    public final MediaSession.Callback e;
+    public Handler f;
 
-    public v27(e37 e37Var, Object obj, byte b) {
+    public v27(byte b) {
         this.a = b;
-        this.b = e37Var;
-        this.c = obj;
-    }
-
-    @Override
-    public final void a(l17 l17Var) {
-        byte b = this.a;
-        Object obj = this.c;
-        e37 e37Var = this.b;
         switch (b) {
-            case 0:
-                m27 m27Var = e37Var.j;
-                m27Var.t();
-                ((wo2) obj).e(m27Var.t);
+            case 1:
+                this.b = new Object();
+                this.e = new u27(this, (byte) 1);
+                this.d = new WeakReference(null);
                 return;
             default:
-                String str = ((bx6) obj).a;
-                if (TextUtils.isEmpty(str)) {
-                    vnd.f("MediaSessionLegacyStub", "onRemoveQueueItem(): Media ID shouldn't be null");
-                    return;
-                }
-                m27 m27Var2 = e37Var.j;
-                m27Var2.t();
-                in8 in8Var = m27Var2.t;
-                if (!in8Var.m0(17)) {
-                    vnd.f("MediaSessionLegacyStub", "Can't remove item by ID without COMMAND_GET_TIMELINE being available");
-                    return;
-                }
-                uzb y0 = in8Var.y0();
-                tzb tzbVar = new tzb();
-                for (int i = 0; i < y0.o(); i++) {
-                    if (TextUtils.equals(y0.m(i, tzbVar, 0L).b.a, str)) {
-                        in8Var.O(i);
-                        return;
-                    }
-                }
+                this.b = new Object();
+                this.e = new u27(this, (byte) 0);
+                this.d = new WeakReference(null);
                 return;
         }
+    }
+
+    private boolean j(Intent intent) {
+        y27 y27Var;
+        d1 d1Var;
+        KeyEvent keyEvent;
+        long j;
+        if (Build.VERSION.SDK_INT < 27) {
+            synchronized (this.b) {
+                y27Var = (y27) this.d.get();
+                d1Var = (d1) this.f;
+            }
+            if (y27Var != null && d1Var != null && (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) != null && keyEvent.getAction() == 0) {
+                j47 c = y27Var.c();
+                int keyCode = keyEvent.getKeyCode();
+                if (keyCode != 79 && keyCode != 85) {
+                    b(y27Var, d1Var);
+                    return false;
+                } else if (keyEvent.getRepeatCount() == 0) {
+                    if (this.c) {
+                        d1Var.removeMessages(1);
+                        this.c = false;
+                        tn8 tn8Var = y27Var.g;
+                        if (tn8Var == null) {
+                            j = 0;
+                        } else {
+                            j = tn8Var.e;
+                        }
+                        if ((j & 32) != 0) {
+                            S();
+                        }
+                        return true;
+                    }
+                    this.c = true;
+                    d1Var.sendMessageDelayed(d1Var.obtainMessage(1, c), ViewConfiguration.getDoubleTapTimeout());
+                    return true;
+                } else {
+                    b(y27Var, d1Var);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public void A(String str, Bundle bundle) {
+        byte b = this.a;
+    }
+
+    public void G(long j) {
+        byte b = this.a;
+    }
+
+    public void M(int i) {
+        byte b = this.a;
+    }
+
+    public void P(int i) {
+        byte b = this.a;
+    }
+
+    public void S() {
+        byte b = this.a;
+    }
+
+    public void V() {
+        byte b = this.a;
+    }
+
+    public void Y(long j) {
+        byte b = this.a;
+    }
+
+    public final void a(w27 w27Var, Handler handler) {
+        long j;
+        boolean z;
+        boolean z2;
+        if (this.c) {
+            boolean z3 = false;
+            this.c = false;
+            handler.removeMessages(1);
+            PlaybackStateCompat playbackStateCompat = w27Var.f;
+            if (playbackStateCompat == null) {
+                j = 0;
+            } else {
+                j = playbackStateCompat.e;
+            }
+            if (playbackStateCompat != null && playbackStateCompat.a == 3) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if ((516 & j) != 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if ((j & 514) != 0) {
+                z3 = true;
+            }
+            if (z) {
+                if (z3) {
+                    k();
+                }
+            } else if (z2) {
+                n();
+            }
+        }
+    }
+
+    public final void b(y27 y27Var, Handler handler) {
+        long j;
+        boolean z;
+        boolean z2;
+        if (this.c) {
+            boolean z3 = false;
+            this.c = false;
+            handler.removeMessages(1);
+            tn8 tn8Var = y27Var.g;
+            if (tn8Var == null) {
+                j = 0;
+            } else {
+                j = tn8Var.e;
+            }
+            if (tn8Var != null && tn8Var.a == 3) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if ((516 & j) != 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if ((j & 514) != 0) {
+                z3 = true;
+            }
+            if (z) {
+                if (z3) {
+                    k();
+                }
+            } else if (z2) {
+                n();
+            }
+        }
+    }
+
+    public final void c0(w27 w27Var, Handler handler) {
+        synchronized (this.b) {
+            this.d = new WeakReference(w27Var);
+            d1 d1Var = (d1) this.f;
+            d1 d1Var2 = null;
+            if (d1Var != null) {
+                d1Var.removeCallbacksAndMessages(null);
+            }
+            if (handler != null) {
+                d1Var2 = new d1(this, handler.getLooper(), (byte) 12);
+            }
+            this.f = d1Var2;
+        }
+    }
+
+    public final void d0(y27 y27Var, Handler handler) {
+        synchronized (this.b) {
+            this.d = new WeakReference(y27Var);
+            d1 d1Var = (d1) this.f;
+            if (d1Var != null) {
+                d1Var.removeCallbacksAndMessages(null);
+            }
+            this.f = new d1(this, handler.getLooper(), (byte) 11);
+        }
+    }
+
+    public boolean i(Intent intent) {
+        w27 w27Var;
+        d1 d1Var;
+        KeyEvent keyEvent;
+        long j;
+        switch (this.a) {
+            case 0:
+                return j(intent);
+            default:
+                if (Build.VERSION.SDK_INT >= 27) {
+                    return false;
+                }
+                synchronized (this.b) {
+                    w27Var = (w27) this.d.get();
+                    d1Var = (d1) this.f;
+                }
+                if (w27Var == null || d1Var == null || (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) == null || keyEvent.getAction() != 0) {
+                    return false;
+                }
+                k47 c = w27Var.c();
+                int keyCode = keyEvent.getKeyCode();
+                if (keyCode != 79 && keyCode != 85) {
+                    a(w27Var, d1Var);
+                    return false;
+                }
+                if (keyEvent.getRepeatCount() == 0) {
+                    if (this.c) {
+                        d1Var.removeMessages(1);
+                        this.c = false;
+                        PlaybackStateCompat playbackStateCompat = w27Var.f;
+                        if (playbackStateCompat == null) {
+                            j = 0;
+                        } else {
+                            j = playbackStateCompat.e;
+                        }
+                        if ((j & 32) != 0) {
+                            S();
+                        }
+                    } else {
+                        this.c = true;
+                        d1Var.sendMessageDelayed(d1Var.obtainMessage(1, c), ViewConfiguration.getDoubleTapTimeout());
+                    }
+                } else {
+                    a(w27Var, d1Var);
+                }
+                return true;
+        }
+    }
+
+    public void k() {
+        byte b = this.a;
+    }
+
+    public void n() {
+        byte b = this.a;
+    }
+
+    public void q(String str, Bundle bundle) {
+        byte b = this.a;
+    }
+
+    public void x(String str, Bundle bundle) {
+        byte b = this.a;
+    }
+
+    private void T() {
+    }
+
+    private void U() {
+    }
+
+    private void W() {
+    }
+
+    private void X() {
+    }
+
+    private void l() {
+    }
+
+    private void m() {
+    }
+
+    private void o() {
+    }
+
+    private void p() {
+    }
+
+    public void F() {
+    }
+
+    public void b0() {
+    }
+
+    public void h() {
+    }
+
+    public void w() {
+    }
+
+    private void H(long j) {
+    }
+
+    private void I(long j) {
+    }
+
+    private void N(int i) {
+    }
+
+    private void O(int i) {
+    }
+
+    private void Q(int i) {
+    }
+
+    private void R(int i) {
+    }
+
+    private void Z(long j) {
+    }
+
+    private void a0(long j) {
+    }
+
+    public void E(gy6 gy6Var) {
+    }
+
+    public void J(float f) {
+    }
+
+    public void K(bb9 bb9Var) {
+    }
+
+    public void L(bb9 bb9Var) {
+    }
+
+    public void c(gy6 gy6Var) {
+    }
+
+    public void f(String str) {
+    }
+
+    public void t(String str) {
+    }
+
+    private void B(String str, Bundle bundle) {
+    }
+
+    private void C(String str, Bundle bundle) {
+    }
+
+    private void r(String str, Bundle bundle) {
+    }
+
+    private void s(String str, Bundle bundle) {
+    }
+
+    private void y(String str, Bundle bundle) {
+    }
+
+    private void z(String str, Bundle bundle) {
+    }
+
+    public void D(Uri uri, Bundle bundle) {
+    }
+
+    public void d(gy6 gy6Var, int i) {
+    }
+
+    public void g(String str, Bundle bundle) {
+    }
+
+    public void u(String str, Bundle bundle) {
+    }
+
+    public void v(Uri uri, Bundle bundle) {
+    }
+
+    public void e(String str, Bundle bundle, ResultReceiver resultReceiver) {
     }
 }

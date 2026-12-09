@@ -1,52 +1,41 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class zk2 extends c4 {
-    public static final Parcelable.Creator<zk2> CREATOR = new a27((byte) 28);
-    public final int a;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.util.Log;
+public final class zk2 {
+    public static final zo j = new zo("ClearcutLogger.API", new ex5((byte) 10), new Object());
+    public final Context a;
     public final String b;
+    public final int c;
+    public final String d;
+    public final int e;
+    public final cle f;
+    public final ae4 g;
+    public final yje h;
+    public final klf i;
 
-    public zk2(int i, String str) {
-        this.a = i;
-        this.b = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public zk2(Context context) {
+        ?? k55Var = new k55(context, j, (wo) null, new zrf((byte) 13));
+        yje yjeVar = yje.a;
+        klf klfVar = new klf(context);
+        this.e = -1;
+        cle cleVar = cle.DEFAULT;
+        this.f = cleVar;
+        this.a = context;
+        this.b = context.getPackageName();
+        int i = 0;
+        try {
+            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.wtf("ClearcutLogger", "This can't happen.", e);
         }
-        if (!(obj instanceof zk2)) {
-            return false;
-        }
-        zk2 zk2Var = (zk2) obj;
-        if (zk2Var.a == this.a && o3f.a(zk2Var.b, this.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        String str = this.b;
-        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
-        sb.append(i);
-        sb.append(":");
-        sb.append(str);
-        return sb.toString();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u6f.l(parcel, 2, this.b);
-        u6f.s(parcel, r);
+        this.c = i;
+        this.e = -1;
+        this.d = "VISION";
+        this.g = k55Var;
+        this.h = yjeVar;
+        this.f = cleVar;
+        this.i = klfVar;
     }
 }

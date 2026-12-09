@@ -1,32 +1,12 @@
 package defpackage;
 
-import android.view.MotionEvent;
 import android.view.View;
-public final class er7 extends nj4 {
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onInterceptTouchEvent(motionEvent);
-    }
+public interface er7 {
+    void addOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        jj4 jj4Var;
-        int paddingRight = getPaddingRight() + getPaddingLeft() + (ul.M(11.5f) << 1);
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < getTabsCount(); i5++) {
-            if (i5 >= 0 && i5 < getTabsCount()) {
-                jj4Var = (jj4) this.h.get(i5);
-            } else {
-                jj4Var = null;
-            }
-            i4 = to9.w(24.0f, jj4Var.a(false), i4);
-        }
-        if (getTabsCount() > 0) {
-            i3 = Math.round((i4 * 0.25f) / getTabsCount());
-        }
-        setExtraTabWidth(i3);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * i3) + i4 + paddingRight, 1073741824), i2);
-    }
+    int getMeasuredHeight();
+
+    int getTop();
+
+    void removeOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
 }

@@ -1,20 +1,12 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class jye {
-    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, pu5 pu5Var) {
-        if (editorInfo != null) {
-            if (Build.VERSION.SDK_INT >= 25) {
-                return new nu5(inputConnection, pu5Var);
-            }
-            if (cx3.a(editorInfo).length == 0) {
-                return inputConnection;
-            }
-            return new ou5(inputConnection, pu5Var);
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        i8d.i("editorInfo must be non-null");
         return null;
     }
 }

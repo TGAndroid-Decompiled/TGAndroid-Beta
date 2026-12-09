@@ -1,41 +1,80 @@
 package defpackage;
 
-import android.app.RemoteInput;
-import android.os.Build;
-import android.os.Bundle;
-import java.util.HashSet;
+import java.lang.ref.Reference;
+import java.util.ArrayList;
 import java.util.Iterator;
-public final class tg9 {
-    public final String a;
-    public final Bundle b;
-    public final HashSet c;
+import java.util.concurrent.Semaphore;
+public final class tg9 implements Iterator {
+    public int a;
+    public Object b;
+    public final ug9 c;
 
-    public tg9(String str, Bundle bundle, HashSet hashSet) {
-        this.a = str;
-        this.b = bundle;
-        this.c = hashSet;
+    public tg9(ug9 ug9Var) {
+        this.c = ug9Var;
+        this.a = ug9Var.b.size();
     }
 
-    public static RemoteInput[] a(tg9[] tg9VarArr) {
-        if (tg9VarArr == null) {
-            return null;
-        }
-        RemoteInput[] remoteInputArr = new RemoteInput[tg9VarArr.length];
-        for (int i = 0; i < tg9VarArr.length; i++) {
-            tg9 tg9Var = tg9VarArr[i];
-            tg9Var.getClass();
-            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(tg9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(tg9Var.b);
-            if (Build.VERSION.SDK_INT >= 26) {
-                Iterator it = tg9Var.c.iterator();
-                while (it.hasNext()) {
-                    m10.j(addExtras, (String) it.next());
+    @Override
+    public final boolean hasNext() {
+        Object obj;
+        int i;
+        synchronized (this.c.b) {
+            this.b = null;
+            while (true) {
+                obj = this.b;
+                if (obj != null || (i = this.a) <= 0) {
+                    break;
+                }
+                ArrayList arrayList = this.c.b;
+                int i2 = i - 1;
+                this.a = i2;
+                Reference reference = (Reference) arrayList.get(i2);
+                Object obj2 = reference.get();
+                if (obj2 != null && !this.c.c.contains(reference)) {
+                    this.b = obj2;
+                    obj = obj2;
+                    break;
                 }
             }
-            if (Build.VERSION.SDK_INT >= 29) {
-                js.s(addExtras);
+            if (obj == null) {
+                ug9 ug9Var = this.c;
+                if (ug9Var.a) {
+                    ArrayList arrayList2 = ug9Var.b;
+                    ArrayList arrayList3 = ug9Var.d;
+                    ArrayList arrayList4 = ug9Var.c;
+                    if (ug9Var.e) {
+                        ug9Var.e = false;
+                        if (!arrayList4.isEmpty()) {
+                            arrayList2.removeAll(arrayList4);
+                            arrayList4.clear();
+                        }
+                        if (!arrayList3.isEmpty()) {
+                            arrayList2.addAll(arrayList3);
+                            arrayList3.clear();
+                        }
+                    } else {
+                        throw new IllegalStateException();
+                    }
+                }
             }
-            remoteInputArr[i] = addExtras.build();
         }
-        return remoteInputArr;
+        if (this.b == null) {
+            Semaphore semaphore = this.c.f;
+            if (semaphore != null) {
+                semaphore.release();
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final Object next() {
+        Object obj = this.b;
+        if (obj != null) {
+            return obj;
+        }
+        pb5.o();
+        return null;
     }
 }

@@ -1,19 +1,19 @@
 package defpackage;
 public abstract class z4e {
-    public static void a(Object obj, Object obj2) {
-        if (obj != null) {
-            if (obj2 != null) {
-                return;
+    public static final Object a(tz2 tz2Var, Object obj, Object obj2, tv4 tv4Var, gz2 gz2Var) {
+        Object c = jrd.c(tz2Var, obj2);
+        try {
+            rya ryaVar = new rya(gz2Var, tz2Var);
+            hgc.a(2, tv4Var);
+            Object invoke = tv4Var.invoke(obj, ryaVar);
+            jrd.a(tz2Var, c);
+            if (invoke == c03.a) {
+                gz2Var.getClass();
             }
-            throw new NullPointerException("null value in entry: " + obj + "=null");
+            return invoke;
+        } catch (Throwable th) {
+            jrd.a(tz2Var, c);
+            throw th;
         }
-        throw new NullPointerException("null key in entry: null=" + obj2);
-    }
-
-    public static void b(int i, String str) {
-        if (i >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public final class q2f extends hde {
+public interface q2f {
 }

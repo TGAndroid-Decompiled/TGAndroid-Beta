@@ -1,26 +1,18 @@
 package defpackage;
+public final class bq7 {
+    public final cu5 a;
+    public final int[] b;
 
-import android.telephony.TelephonyCallback;
-import android.telephony.TelephonyDisplayInfo;
-public final class bq7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
-    public final ay2 a;
-
-    public bq7(ay2 ay2Var) {
-        this.a = ay2Var;
-    }
-
-    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
-        boolean z;
-        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
-        int i = 5;
-        if (overrideNetworkType != 3 && overrideNetworkType != 4 && overrideNetworkType != 5) {
-            z = false;
-        } else {
-            z = true;
+    public bq7(mh9 mh9Var, int[] iArr, byte b) {
+        switch (b) {
+            case 1:
+                this.a = cu5.q(mh9Var);
+                this.b = iArr;
+                return;
+            default:
+                this.a = cu5.q(mh9Var);
+                this.b = iArr;
+                return;
         }
-        if (z) {
-            i = 10;
-        }
-        this.a.i(i);
     }
 }

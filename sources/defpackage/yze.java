@@ -1,69 +1,44 @@
 package defpackage;
-
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.io.UnsupportedEncodingException;
-import java.util.Arrays;
-public abstract class yze extends gcd implements IInterface {
-    public final int b;
-
-    public yze(byte[] bArr) {
-        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
-        boolean z;
-        if (bArr.length == 25) {
-            z = true;
-        } else {
-            z = false;
-        }
-        r4f.b(z);
-        this.b = Arrays.hashCode(bArr);
+public abstract class yze {
+    public static final void a(pac pacVar, String str) {
+        pacVar.l(pacVar.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
+        throw null;
     }
 
-    public static byte[] U(String str) {
-        try {
-            return str.getBytes("ISO-8859-1");
-        } catch (UnsupportedEncodingException e) {
-            s37.b(e);
-            return null;
-        }
-    }
-
-    public abstract byte[] T();
-
-    @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            parcel2.writeNoException();
-            parcel2.writeInt(this.b);
-            return true;
-        }
-        px7 px7Var = new px7(T());
-        parcel2.writeNoException();
-        qtd.b(parcel2, px7Var);
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof yze) {
-            try {
-                yze yzeVar = (yze) obj;
-                if (yzeVar.b == this.b) {
-                    return Arrays.equals(T(), (byte[]) px7.U(new px7(yzeVar.T())));
+    public static final CharSequence b(int i, CharSequence charSequence) {
+        String str;
+        int length;
+        charSequence.getClass();
+        if (charSequence.length() >= 200) {
+            String str2 = ".....";
+            if (i == -1) {
+                if (charSequence.length() - 60 > 0) {
+                    return "....." + charSequence.subSequence(length, charSequence.length()).toString();
                 }
-            } catch (RemoteException e) {
-                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
-                return false;
+            } else {
+                int i2 = i - 30;
+                int i3 = i + 30;
+                if (i2 > 0) {
+                    str = ".....";
+                } else {
+                    str = "";
+                }
+                if (i3 >= charSequence.length()) {
+                    str2 = "";
+                }
+                StringBuilder sb = new StringBuilder(str);
+                if (i2 < 0) {
+                    i2 = 0;
+                }
+                int length2 = charSequence.length();
+                if (i3 > length2) {
+                    i3 = length2;
+                }
+                sb.append(charSequence.subSequence(i2, i3).toString());
+                sb.append(str2);
+                return sb.toString();
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b;
+        return charSequence;
     }
 }

@@ -1,31 +1,19 @@
 package defpackage;
-public final class c83 extends i88 {
-    public final byte c;
-    public final float d;
-
-    public c83(float f, byte b) {
-        super(0, Float.valueOf(Math.max(f, 0.0f)));
-        this.c = b;
-        switch (b) {
-            case 1:
-                super(2, Float.valueOf(Math.max(f, 0.0f)));
-                this.d = Math.max(f, 0.0f);
-                return;
-            default:
-                this.d = Math.max(f, 0.0f);
-                return;
-        }
-    }
-
-    @Override
-    public final String toString() {
-        byte b = this.c;
-        float f = this.d;
-        switch (b) {
-            case 0:
-                return "[Dash: length=" + f + "]";
-            default:
-                return "[Gap: length=" + f + "]";
-        }
-    }
+public final class c83 implements sm4 {
+    public bw5 a;
+    public bw5 b;
+    public e59 c;
+    public e59 d;
+    public bw5 e;
+    public e59 f;
+    public bw5 g;
+    public e59 h;
+    public bw5 i;
+    public e59 j;
+    public e59 k;
+    public e59 l;
+    public e59 m;
+    public e59 n;
+    public e59 o;
+    public e59 p;
 }

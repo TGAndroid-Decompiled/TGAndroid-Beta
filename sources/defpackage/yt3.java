@@ -1,31 +1,12 @@
 package defpackage;
+public interface yt3 {
+    void I(int i, n57 n57Var);
 
-import android.view.View;
-import android.widget.AbsListView;
-import android.widget.AdapterView;
-import java.lang.reflect.Method;
-public abstract class yt3 {
-    public static final Method a;
-    public static final Method b;
-    public static final Method c;
-    public static final boolean d;
+    void N(int i, n57 n57Var, pl2 pl2Var);
 
-    static {
-        try {
-            Class cls = Integer.TYPE;
-            Class cls2 = Float.TYPE;
-            Method declaredMethod = AbsListView.class.getDeclaredMethod("positionSelector", cls, View.class, Boolean.TYPE, cls2, cls2);
-            a = declaredMethod;
-            declaredMethod.setAccessible(true);
-            Method declaredMethod2 = AdapterView.class.getDeclaredMethod("setSelectedPositionInt", cls);
-            b = declaredMethod2;
-            declaredMethod2.setAccessible(true);
-            Method declaredMethod3 = AdapterView.class.getDeclaredMethod("setNextSelectedPositionInt", cls);
-            c = declaredMethod3;
-            declaredMethod3.setAccessible(true);
-            d = true;
-        } catch (NoSuchMethodException e) {
-            e.printStackTrace();
-        }
-    }
+    void a(int i, n57 n57Var, Exception exc);
+
+    void n(int i, n57 n57Var, int i2);
+
+    void y(int i, n57 n57Var);
 }

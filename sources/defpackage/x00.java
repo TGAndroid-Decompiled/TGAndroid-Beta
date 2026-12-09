@@ -1,25 +1,12 @@
 package defpackage;
 
-import android.media.AudioDeviceCallback;
-import android.media.AudioDeviceInfo;
-public final class x00 extends AudioDeviceCallback {
-    public final z00 a;
-
-    public x00(z00 z00Var) {
-        this.a = z00Var;
+import android.media.AudioAttributes;
+public abstract class x00 {
+    public static void a(AudioAttributes.Builder builder, boolean z) {
+        builder.setIsContentSpatialized(z);
     }
 
-    @Override
-    public final void onAudioDevicesAdded(AudioDeviceInfo[] audioDeviceInfoArr) {
-        this.a.o();
-    }
-
-    @Override
-    public final void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
-        z00 z00Var = this.a;
-        if (dkc.l(audioDeviceInfoArr, (AudioDeviceInfo) z00Var.s)) {
-            z00Var.s = null;
-        }
-        z00Var.o();
+    public static void b(AudioAttributes.Builder builder, int i) {
+        builder.setSpatializationBehavior(i);
     }
 }

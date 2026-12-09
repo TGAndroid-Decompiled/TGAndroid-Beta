@@ -1,47 +1,44 @@
 package defpackage;
-public final class ea2 implements Runnable {
-    public final byte a;
-    public final ma2 b;
 
-    public ea2(ma2 ma2Var, byte b) {
-        this.a = b;
-        this.b = ma2Var;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class ea2 extends LinearLayout {
+    public final iwb a;
+    public final TextView b;
+    public final ArrayList c;
+    public final ArrayList d;
+
+    public ea2(android.app.Activity r24, android.view.View r25, int r26, defpackage.iwb r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ea2.<init>(android.app.Activity, android.view.View, int, iwb):void");
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ma2 ma2Var = this.b;
-        switch (b) {
-            case 0:
-                ma2Var.h.requestFocus();
+    public void setStatusText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i3 >= arrayList.size()) {
+                break;
+            }
+            ((TextView) arrayList.get(i3)).setTextColor(i);
+            i3++;
+        }
+        while (true) {
+            ArrayList arrayList2 = this.d;
+            if (i2 < arrayList2.size()) {
+                ((ImageView) arrayList2.get(i2)).setColorFilter(new PorterDuffColorFilter(nwb.w0(nwb.Zc, this.a), PorterDuff.Mode.MULTIPLY));
+                i2++;
+            } else {
                 return;
-            case 1:
-                ma2Var.h.setFocusableInTouchMode(true);
-                return;
-            case 2:
-                ma2Var.finishFragment();
-                return;
-            case 3:
-                if (ma2Var.Q && !ma2Var.P) {
-                    ma2Var.P = true;
-                    yt7.e().k(101, 512);
-                    ma2Var.c.setVisibility(0);
-                    ma2Var.c.setLayerType(2, null);
-                    ma2Var.j0(ma2Var.R.e);
-                    ma2Var.R.a(true, true);
-                    return;
-                }
-                return;
-            case 4:
-                q11.u(ma2Var.getParentActivity(), "https://t.me/stickers");
-                return;
-            case 5:
-                q11.u(ma2Var.getParentActivity(), fg6.M0(2131752374, null));
-                return;
-            default:
-                ma2Var.e0(false);
-                return;
+            }
         }
     }
 }

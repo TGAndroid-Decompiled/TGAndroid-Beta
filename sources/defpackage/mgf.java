@@ -1,34 +1,60 @@
 package defpackage;
-public final class mgf extends xrf {
-    private static final mgf zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
+
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class mgf extends qsf {
+    private static final usf zzb = new Object();
+    private static final mgf zzd;
+    private int zze;
+    private fhf zzf;
+    private amf zzg;
+    private ysf zzh = muf.d;
+    private tsf zzi = rsf.d;
 
     static {
         mgf mgfVar = new mgf();
-        zzb = mgfVar;
-        xrf.e(mgf.class, mgfVar);
+        zzd = mgfVar;
+        qsf.e(mgf.class, mgfVar);
     }
 
     public static jgf l() {
-        return (jgf) zzb.j();
+        return (jgf) zzd.j();
     }
 
-    public static void m(mgf mgfVar, String str) {
-        str.getClass();
-        mgfVar.zzd |= 1;
-        mgfVar.zze = str;
+    public static void m(mgf mgfVar, fhf fhfVar) {
+        mgfVar.zzf = fhfVar;
+        mgfVar.zze |= 1;
     }
 
-    public static void n(mgf mgfVar, String str) {
-        str.getClass();
-        mgfVar.zzd |= 2;
-        mgfVar.zzf = str;
+    public static void n(mgf mgfVar, ArrayList arrayList) {
+        int i;
+        tsf tsfVar = mgfVar.zzi;
+        if (!((grf) tsfVar).a) {
+            int size = tsfVar.size();
+            if (size == 0) {
+                i = 10;
+            } else {
+                i = size << 1;
+            }
+            rsf rsfVar = (rsf) tsfVar;
+            if (i >= rsfVar.c) {
+                mgfVar.zzi = new rsf(Arrays.copyOf(rsfVar.b, i), rsfVar.c, true);
+            } else {
+                mc8.i();
+                return;
+            }
+        }
+        int size2 = arrayList.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            ((rsf) mgfVar.zzi).zzh(((gff) obj).a);
+        }
     }
 
     @Override
-    public final Object h(int i, xrf xrfVar) {
+    public final Object h(int i, qsf qsfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -37,13 +63,13 @@ public final class mgf extends xrf {
                         if (i2 != 5) {
                             return null;
                         }
-                        return zzb;
+                        return zzd;
                     }
-                    return new wrf(zzb);
+                    return new psf(zzd);
                 }
                 return new mgf();
             }
-            return new utf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            return new nuf(zzd, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b\u0004ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", ulf.class, "zzi", edf.E});
         }
         return (byte) 1;
     }

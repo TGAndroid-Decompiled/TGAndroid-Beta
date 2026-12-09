@@ -1,5 +1,5 @@
 package defpackage;
-public final class u7 extends zn {
+public final class u7 extends ho {
     public final byte e0;
     public final y7 f0;
 

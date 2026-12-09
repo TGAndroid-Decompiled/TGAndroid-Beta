@@ -1,54 +1,41 @@
 package defpackage;
+public final class mjf extends qsf {
+    private static final mjf zzb;
+    private int zzd;
+    private long zzf;
+    private long zzg;
+    private int zzi;
+    private boolean zzj;
+    private long zzl;
+    private long zzm;
+    private String zze = "";
+    private ysf zzh = muf.d;
+    private String zzk = "";
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class mjf {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int indexOf;
-        StringBuilder sb = new StringBuilder(str.length() + (objArr.length << 4));
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i >= length || (indexOf = str.indexOf("%s", i2)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i2, indexOf);
-            sb.append(b(objArr[i]));
-            i2 = indexOf + 2;
-            i++;
-        }
-        sb.append((CharSequence) str, i2, str.length());
-        if (i < length) {
-            String str2 = " [";
-            while (i < objArr.length) {
-                sb.append(str2);
-                sb.append(b(objArr[i]));
-                i++;
-                str2 = ", ";
-            }
-            sb.append(']');
-        }
-        return sb.toString();
+    static {
+        mjf mjfVar = new mjf();
+        zzb = mjfVar;
+        qsf.e(mjf.class, mjfVar);
     }
 
-    public static String b(Object obj) {
-        if (obj == null) {
-            return "null";
+    @Override
+    public final Object h(int i, qsf qsfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new psf(zzb);
+                }
+                return new mjf();
+            }
+            return new nuf(zzb, "\u0001\t\u0000\u0001\u0001\t\t\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004\u001b\u0005င\u0003\u0006ဇ\u0004\u0007ဈ\u0005\bဂ\u0006\tဂ\u0007", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", jjf.class, "zzi", "zzj", "zzk", "zzl", "zzm"});
         }
-        try {
-            return obj.toString();
-        } catch (Exception e) {
-            String name = obj.getClass().getName();
-            String hexString = Integer.toHexString(System.identityHashCode(obj));
-            String o = ez6.o(name, "@", hexString, new StringBuilder(name.length() + 1 + String.valueOf(hexString).length()));
-            Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
-            String name2 = e.getClass().getName();
-            StringBuilder sb = new StringBuilder(o.length() + 8 + name2.length() + 1);
-            ez6.u(sb, "<", o, " threw ", name2);
-            sb.append(">");
-            return sb.toString();
-        }
+        return (byte) 1;
     }
 }

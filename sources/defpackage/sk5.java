@@ -1,3 +1,3 @@
 package defpackage;
-public interface sk5 {
+public abstract class sk5 {
 }

@@ -1,17 +1,6 @@
 package defpackage;
-public final class zre implements nx7 {
-    public static final zre a = new Object();
-
-    static {
-        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class zre {
+    public static int a(android.content.Context r15, java.lang.String r16, java.lang.String r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zre.a(android.content.Context, java.lang.String, java.lang.String):int");
     }
 }

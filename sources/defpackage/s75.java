@@ -1,712 +1,86 @@
 package defpackage;
 
-import android.app.KeyguardManager;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.os.Build;
-import android.security.keystore.KeyGenParameterSpec;
-import android.system.Os;
-import android.system.OsConstants;
-import android.util.Base64;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.FileDescriptor;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.lang.ref.WeakReference;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.security.Key;
-import java.security.KeyStore;
-import java.security.MessageDigest;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Enumeration;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
-import javax.crypto.Cipher;
-import javax.crypto.KeyGenerator;
-import javax.crypto.SecretKey;
-import javax.crypto.spec.GCMParameterSpec;
-import javax.crypto.spec.IvParameterSpec;
-import javax.crypto.spec.SecretKeySpec;
-import org.json.JSONObject;
-public final class s75 {
-    public static final Object g = new Object();
-    public static final HashMap h = new HashMap();
-    public static final ExecutorService i = Executors.newSingleThreadExecutor(new a40((byte) 3));
-    public static final CopyOnWriteArrayList j = new CopyOnWriteArrayList();
-    public final Context a;
-    public final int b;
-    public final String c;
-    public final File d;
-    public final String e;
-    public volatile Exception f;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class s75 implements zkc {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public s75(int i2, Context context, String str) {
-        if (context != null && str != null && !str.isEmpty()) {
-            Context applicationContext = context.getApplicationContext();
-            context = applicationContext != null ? applicationContext : context;
-            this.a = context;
-            this.b = i2;
-            this.c = str;
-            try {
-                String p = p(MessageDigest.getInstance("SHA-256").digest(str.getBytes(StandardCharsets.UTF_8)));
-                this.d = new File(new File(context.getNoBackupFilesDir(), "gramwallets"), p.concat(".json"));
-                this.e = xg4.y("gramwallet_v2_", p, "_");
-                return;
-            } catch (Exception e) {
-                dma.k(e);
-                throw null;
-            }
-        }
-        eg6.i("context/address");
-        throw null;
+    public s75(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = z;
     }
 
-    public static synchronized void A(z55 z55Var) {
-        synchronized (s75.class) {
-            Iterator it = j.iterator();
-            while (it.hasNext()) {
-                WeakReference weakReference = (WeakReference) it.next();
-                Runnable runnable = (Runnable) weakReference.get();
-                if (runnable == null || runnable == z55Var) {
-                    j.remove(weakReference);
-                }
-            }
-        }
-    }
-
-    public static byte[] B(String str) {
-        if (str != null && str.length() % 2 == 0) {
-            int length = str.length() / 2;
-            byte[] bArr = new byte[length];
-            for (int i2 = 0; i2 < length; i2++) {
-                int i3 = i2 << 1;
-                int digit = Character.digit(str.charAt(i3), 16);
-                int digit2 = Character.digit(str.charAt(i3 + 1), 16);
-                if (digit >= 0 && digit2 >= 0) {
-                    bArr[i2] = (byte) ((digit << 4) | digit2);
-                } else {
-                    du3.d("hex digit");
-                    return null;
-                }
-            }
-            return bArr;
-        }
-        du3.d("hex length");
-        return null;
-    }
-
-    public static boolean i(Context context) {
+    @Override
+    public final void a(Object obj, Object obj2) {
         String str;
-        if (context != null && (str = fma.r) != null && str.length() != 0) {
-            try {
-                KeyguardManager keyguardManager = (KeyguardManager) context.getSystemService("keyguard");
-                if (keyguardManager != null) {
-                    if (keyguardManager.isDeviceSecure()) {
-                        return true;
-                    }
-                }
-            } catch (Exception e) {
-                if4.g(e, true);
-            }
-        }
-        return false;
-    }
-
-    public static ArrayList o(Context context, long j2) {
-        ArrayList arrayList;
-        int i2;
-        synchronized (g) {
-            arrayList = new ArrayList();
-            File[] listFiles = new File(context.getNoBackupFilesDir(), "gramwallets").listFiles();
-            if (listFiles != null) {
-                for (File file : listFiles) {
-                    if (file.getName().endsWith(".json")) {
-                        try {
-                            JSONObject jSONObject = new JSONObject(new String(x(file), StandardCharsets.UTF_8));
-                            String string = jSONObject.getString("address");
-                            s75 s75Var = new s75(0, context, string);
-                            if (s75Var.d.equals(file)) {
-                                r75 v = s75Var.v(jSONObject);
-                                if (v.d == j2 && !((LinkedHashMap) v.e).isEmpty()) {
-                                    arrayList.add(string);
-                                }
-                            }
-                        } catch (Exception e) {
-                            if4.g(e, true);
-                        }
-                    }
-                }
-            }
-            File[] listFiles2 = new File(context.getApplicationInfo().dataDir, "shared_prefs").listFiles();
-            if (listFiles2 != null) {
-                for (File file2 : listFiles2) {
-                    String name = file2.getName();
-                    if (name.endsWith(".xml.bak")) {
-                        i2 = 8;
-                    } else if (name.endsWith(".xml")) {
-                        i2 = 4;
+        switch (this.a) {
+            case 0:
+                c cVar = (c) this.c;
+                h85 h85Var = (h85) this.d;
+                zkc zkcVar = (zkc) this.e;
+                boolean z = this.b;
+                TL_wallet.proofChallenge proofchallenge = (TL_wallet.proofChallenge) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (proofchallenge == null) {
+                    h85Var.close();
+                    if (tL_error == null) {
+                        str = "NULL_ERROR";
                     } else {
-                        i2 = 0;
+                        str = tL_error.text;
                     }
-                    if (name.startsWith("gramwallet_") && i2 != 0) {
-                        String substring = name.substring(11, name.length() - i2);
-                        try {
-                            s75 s75Var2 = new s75(0, context, substring);
-                            if (!s75Var2.d.exists()) {
-                                r75 s = s75Var2.s();
-                                if (s.d == j2 && !((LinkedHashMap) s.e).isEmpty() && !arrayList.contains(substring)) {
-                                    arrayList.add(substring);
-                                }
-                            }
-                        } catch (Exception e2) {
-                            if4.g(e2, true);
-                        }
-                    }
-                }
-            }
-        }
-        return arrayList;
-    }
-
-    public static String p(byte[] bArr) {
-        char[] cArr = new char[bArr.length << 1];
-        char[] cArr2 = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
-        for (int i2 = 0; i2 < bArr.length; i2++) {
-            int i3 = i2 << 1;
-            byte b = bArr[i2];
-            cArr[i3] = cArr2[(b & 255) >>> 4];
-            cArr[i3 + 1] = cArr2[b & 15];
-        }
-        return new String(cArr);
-    }
-
-    public static boolean u(java.lang.Exception r1) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s75.u(java.lang.Exception):boolean");
-    }
-
-    public static byte[] x(File file) {
-        FileInputStream fileInputStream = new FileInputStream(file);
-        try {
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            byte[] bArr = new byte[4096];
-            while (true) {
-                int read = fileInputStream.read(bArr);
-                if (read != -1) {
-                    if (byteArrayOutputStream.size() + read <= 4194304) {
-                        byteArrayOutputStream.write(bArr, 0, read);
-                    } else {
-                        throw new IOException("wallet too large");
-                    }
-                } else {
-                    byte[] byteArray = byteArrayOutputStream.toByteArray();
-                    byteArrayOutputStream.close();
-                    fileInputStream.close();
-                    return byteArray;
-                }
-            }
-        } catch (Throwable th) {
-            try {
-                fileInputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
-        }
-    }
-
-    public static boolean z(r75 r75Var, String str) {
-        for (JSONObject jSONObject : ((LinkedHashMap) r75Var.e).values()) {
-            if (str.equals(jSONObject.optString("alias"))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void C() {
-        synchronized (g) {
-            HashMap hashMap = h;
-            File file = this.d;
-            hashMap.put(file.getAbsolutePath(), Long.valueOf(l() + 1));
-            ul.e3(new sw2(file.getAbsolutePath(), (byte) 6));
-            try {
-                this.f = null;
-                r75 r75Var = new r75();
-                r75Var.b = i(this.a);
-                w(r75Var, new LinkedHashMap());
-                d(r75Var);
-            } catch (Exception e) {
-                m(e);
-            }
-        }
-    }
-
-    public final byte[] a(r75 r75Var, String str) {
-        return ("GramWallet:2\n" + this.c + "\n" + r75Var.d + "\n" + str + "\n" + r75Var.b).getBytes(StandardCharsets.UTF_8);
-    }
-
-    public final void b(long j2, boolean z) {
-        String str;
-        sk4 sk4Var;
-        Object obj = g;
-        synchronized (obj) {
-            c(j2);
-        }
-        String absolutePath = this.d.getAbsolutePath();
-        m12 m12Var = new m12(this, j2, (byte) 7);
-        x75 x75Var = new x75();
-        x75Var.d = absolutePath;
-        ul.e3(new we7(x75Var, m12Var, z, (byte) 22));
-        try {
-            if (!x75Var.a.await(90L, TimeUnit.SECONDS)) {
-                str = "AUTH_TIMEOUT";
-                x75Var.b = true;
-                sk4Var = new sk4(x75Var, (byte) 27);
-            } else {
-                str = x75Var.c;
-                x75Var.b = true;
-                sk4Var = new sk4(x75Var, (byte) 27);
-            }
-            ul.e3(sk4Var);
-            synchronized (obj) {
-                c(j2);
-            }
-            if (str == null) {
-                return;
-            }
-            throw new Exception(str);
-        } catch (Throwable th) {
-            x75Var.b = true;
-            ul.e3(new sk4(x75Var, (byte) 27));
-            throw th;
-        }
-    }
-
-    public final void c(long j2) {
-        if (j2 == l()) {
-            return;
-        }
-        throw new Exception("STORAGE_CANCELED");
-    }
-
-    public final void d(r75 r75Var) {
-        String str = this.c;
-        try {
-            FileDescriptor open = Os.open(this.d.getParent(), OsConstants.O_RDONLY, 0);
-            Os.fsync(open);
-            Os.close(open);
-            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
-            keyStore.load(null);
-            Enumeration<String> aliases = keyStore.aliases();
-            while (aliases.hasMoreElements()) {
-                String nextElement = aliases.nextElement();
-                if (nextElement.startsWith(this.e) && !z(r75Var, nextElement)) {
-                    keyStore.deleteEntry(nextElement);
-                }
-            }
-            if (!r75Var.c) {
-                if (r().edit().clear().commit()) {
-                    keyStore.deleteEntry("gramwallet_free_" + str);
-                    keyStore.deleteEntry("gramwallet_lock_" + str);
+                    zkcVar.a(null, str);
                     return;
                 }
-                throw new IOException("legacy cleanup");
-            }
-        } catch (Exception e) {
-            m(e);
-        }
-    }
-
-    public final void e(ArrayList arrayList) {
-        if (!arrayList.isEmpty()) {
-            synchronized (g) {
-                try {
-                    r75 s = s();
-                    KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
-                    keyStore.load(null);
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        String str = (String) obj;
-                        if (!z(s, str)) {
-                            keyStore.deleteEntry(str);
-                        }
-                    }
-                } catch (Exception e) {
-                    m(e);
-                }
-            }
-        }
-    }
-
-    public final boolean f(byte[] bArr) {
-        boolean containsKey;
-        if (bArr != null && bArr.length != 0) {
-            synchronized (g) {
-                try {
-                    containsKey = ((LinkedHashMap) s().e).containsKey(p(bArr));
-                } catch (Exception e) {
-                    this.m(e);
-                    return false;
-                }
-            }
-            return containsKey;
-        }
-        return false;
-    }
-
-    public final byte[] g(r75 r75Var, String str) {
-        String str2;
-        Key key;
-        JSONObject jSONObject = (JSONObject) ((LinkedHashMap) r75Var.e).get(str);
-        if (jSONObject != null) {
-            if (jSONObject.optBoolean("legacy", false)) {
-                String string = r().getString("swkey", null);
-                if (string != null) {
-                    key = new SecretKeySpec(Base64.decode(string, 2), "AES");
-                } else {
-                    KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
-                    keyStore.load(null);
-                    if (r75Var.b) {
-                        str2 = "gramwallet_lock_";
-                    } else {
-                        str2 = "gramwallet_free_";
-                    }
-                    Key key2 = keyStore.getKey(str2 + this.c, null);
-                    if (key2 instanceof SecretKey) {
-                        key = (SecretKey) key2;
-                    } else {
-                        du3.d("legacy key missing");
-                        return null;
-                    }
-                }
-                Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
-                cipher.init(2, key, new IvParameterSpec(B(jSONObject.getString("iv"))));
-                return cipher.doFinal(B(jSONObject.getString("ciphertext")));
-            }
-            Cipher cipher2 = Cipher.getInstance("AES/GCM/NoPadding");
-            cipher2.init(2, y(jSONObject), new GCMParameterSpec(128, Base64.decode(jSONObject.getString("iv"), 2)));
-            cipher2.updateAAD(a(r75Var, str));
-            return cipher2.doFinal(Base64.decode(jSONObject.getString("ciphertext"), 2));
-        }
-        du3.d("record missing");
-        return null;
-    }
-
-    public final b75 h(r75 r75Var, String str, long j2) {
-        byte[] g2;
-        try {
-            g2 = g(r75Var, str);
-        } catch (Exception e) {
-            if (r75Var.b && u(e)) {
-                this.b(j2, false);
-                try {
-                    g2 = this.g(r75Var, str);
-                } catch (Exception e2) {
-                    if (u(e2)) {
-                        this.b(j2, true);
-                        g2 = this.g(r75Var, str);
-                    } else {
-                        throw e2;
-                    }
-                }
-            } else {
-                throw e;
-            }
-        }
-        try {
-            return new b75(g2);
-        } finally {
-            Arrays.fill(g2, (byte) 0);
-        }
-    }
-
-    public final JSONObject j(r75 r75Var, String str, b75 b75Var, ArrayList arrayList, long j2) {
-        Cipher k;
-        String str2 = this.e + UUID.randomUUID();
-        arrayList.add(str2);
-        JSONObject put = new JSONObject().put("alias", str2);
-        KeyGenParameterSpec.Builder userAuthenticationRequired = new KeyGenParameterSpec.Builder(str2, 3).setKeySize(256).setBlockModes("GCM").setEncryptionPaddings("NoPadding").setUserAuthenticationRequired(r75Var.b);
-        if (r75Var.b) {
-            int i2 = Build.VERSION.SDK_INT;
-            if (i2 >= 30) {
-                userAuthenticationRequired.setUserAuthenticationParameters(30, 3);
-            } else {
-                userAuthenticationRequired.setUserAuthenticationValidityDurationSeconds(30);
-            }
-            if (i2 >= 24) {
-                userAuthenticationRequired.setInvalidatedByBiometricEnrollment(false);
-            }
-        }
-        KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
-        keyGenerator.init(userAuthenticationRequired.build());
-        keyGenerator.generateKey();
-        try {
-            k = k(r75Var, str, put);
-        } catch (Exception e) {
-            if (r75Var.b && u(e)) {
-                this.b(j2, false);
-                try {
-                    k = this.k(r75Var, str, put);
-                } catch (Exception e2) {
-                    if (u(e2)) {
-                        this.b(j2, true);
-                        k = this.k(r75Var, str, put);
-                    } else {
-                        throw e2;
-                    }
-                }
-            } else {
-                throw e;
-            }
-        }
-        byte[] c = b75Var.c();
-        try {
-            put.put("ciphertext", Base64.encodeToString(k.doFinal(c), 2));
-            put.put("iv", Base64.encodeToString(k.getIV(), 2));
-            return put;
-        } finally {
-            Arrays.fill(c, (byte) 0);
-        }
-    }
-
-    public final Cipher k(r75 r75Var, String str, JSONObject jSONObject) {
-        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-        cipher.init(1, y(jSONObject));
-        cipher.updateAAD(a(r75Var, str));
-        return cipher;
-    }
-
-    public final long l() {
-        long longValue;
-        synchronized (g) {
-            Long l = (Long) h.get(this.d.getAbsolutePath());
-            if (l == null) {
-                longValue = 0;
-            } else {
-                longValue = l.longValue();
-            }
-        }
-        return longValue;
-    }
-
-    public final void m(Exception exc) {
-        this.f = exc;
-        if4.g(exc, true);
-    }
-
-    public final byte[][] n() {
-        byte[][] bArr;
-        synchronized (g) {
-            try {
-                ArrayList arrayList = new ArrayList();
-                for (String str : ((LinkedHashMap) s().e).keySet()) {
-                    arrayList.add(B(str));
-                }
-                bArr = (byte[][]) arrayList.toArray(new byte[0]);
-            } catch (Exception e) {
-                m(e);
-                return new byte[0];
-            }
-        }
-        return bArr;
-    }
-
-    public final void q(long j2, byte[] bArr, b75 b75Var, mkc mkcVar) {
-        b75 b;
-        String p;
-        if (b75Var == null) {
-            b = null;
-        } else {
-            b = b75Var.b();
-        }
-        b75 b75Var2 = b;
-        if (bArr == null) {
-            p = "";
-        } else {
-            p = p(bArr);
-        }
-        i.execute(new p75(this, p, b75Var2, l(), j2, mkcVar));
-    }
-
-    public final SharedPreferences r() {
-        return this.a.getSharedPreferences("gramwallet_" + this.c, 0);
-    }
-
-    public final r75 s() {
-        File file = this.d;
-        if (file.exists()) {
-            return v(new JSONObject(new String(x(file), StandardCharsets.UTF_8)));
-        }
-        r75 r75Var = new r75();
-        SharedPreferences r = r();
-        r75Var.b = r.getBoolean("locked", i(this.a));
-        r75Var.d = r.getLong("userId", 0L);
-        r75Var.a = r.getInt("lastUsageDate", 0);
-        if (r.contains("phrase")) {
-            String p = p(B(r.getString("pubkey", "")));
-            if (!p.isEmpty()) {
-                JSONObject jSONObject = new JSONObject();
-                jSONObject.put("legacy", true);
-                jSONObject.put("ciphertext", r.getString("phrase", null));
-                jSONObject.put("iv", r.getString("iv", null));
-                ((LinkedHashMap) r75Var.e).put(p, jSONObject);
-                r75Var.c = true;
-                return r75Var;
-            }
-            du3.d("legacy public key missing");
-            return null;
-        }
-        return r75Var;
-    }
-
-    public final void t(r75 r75Var, String str, LinkedHashMap linkedHashMap, ArrayList arrayList, long j2) {
-        LinkedHashMap linkedHashMap2 = (LinkedHashMap) r75Var.e;
-        ArrayList arrayList2 = new ArrayList(linkedHashMap2.keySet());
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            String str2 = (String) obj;
-            if (!str2.equals(str) && ((JSONObject) linkedHashMap2.get(str2)).optBoolean("legacy", false)) {
-                b75 h2 = h(r75Var, str2, j2);
-                linkedHashMap.put(str2, h2);
-                linkedHashMap2.put(str2, j(r75Var, str2, h2, arrayList, j2));
-            }
-        }
-        r75Var.c = false;
-    }
-
-    public final r75 v(JSONObject jSONObject) {
-        if (jSONObject.getInt("version") == 2) {
-            if (this.c.equals(jSONObject.getString("address"))) {
-                r75 r75Var = new r75();
-                r75Var.d = jSONObject.getLong("userId");
-                r75Var.a = jSONObject.getInt("lastUsage");
-                r75Var.b = jSONObject.getBoolean("locked");
-                JSONObject jSONObject2 = jSONObject.getJSONObject("records");
-                Iterator<String> keys = jSONObject2.keys();
-                while (keys.hasNext()) {
-                    String next = keys.next();
-                    if (!next.isEmpty() && next.equals(p(B(next)))) {
-                        JSONObject jSONObject3 = jSONObject2.getJSONObject(next);
-                        ((LinkedHashMap) r75Var.e).put(next, jSONObject3);
-                        r75Var.c |= jSONObject3.optBoolean("legacy", false);
-                    } else {
-                        du3.d("public key encoding");
-                        return null;
-                    }
-                }
-                return r75Var;
-            }
-        }
-        du3.d("wallet format/address");
-        return null;
-    }
-
-    public final void w(r75 r75Var, LinkedHashMap linkedHashMap) {
-        boolean exists;
-        boolean delete;
-        File file = this.d;
-        File parentFile = file.getParentFile();
-        if (!parentFile.isDirectory() && !parentFile.mkdirs()) {
-            du3.d("wallet directory");
-            return;
-        }
-        JSONObject jSONObject = new JSONObject();
-        for (Map.Entry entry : ((LinkedHashMap) r75Var.e).entrySet()) {
-            jSONObject.put((String) entry.getKey(), entry.getValue());
-        }
-        String jSONObject2 = new JSONObject().put("version", 2).put("address", this.c).put("userId", r75Var.d).put("lastUsage", r75Var.a).put("locked", r75Var.b).put("records", jSONObject).toString();
-        Charset charset = StandardCharsets.UTF_8;
-        byte[] bytes = jSONObject2.getBytes(charset);
-        if (bytes.length <= 4194304) {
-            File file2 = new File(parentFile, file.getName() + ".pending");
-            try {
-                FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                fileOutputStream.write(bytes);
-                fileOutputStream.flush();
-                fileOutputStream.getFD().sync();
-                fileOutputStream.close();
-                byte[] x = x(file2);
-                if (Arrays.equals(bytes, x)) {
-                    r75 v = v(new JSONObject(new String(x, charset)));
-                    for (Map.Entry entry2 : linkedHashMap.entrySet()) {
-                        byte[] c = ((b75) entry2.getValue()).c();
-                        byte[] g2 = g(v, (String) entry2.getKey());
-                        if (MessageDigest.isEqual(c, g2)) {
-                            Arrays.fill(c, (byte) 0);
-                            if (g2 != null) {
-                                Arrays.fill(g2, (byte) 0);
-                            }
-                        } else {
-                            throw new IOException("wallet decryption mismatch");
-                        }
-                    }
-                    Os.rename(file2.getAbsolutePath(), file.getAbsolutePath());
-                    ul.e3(new no3((byte) 11));
-                    if (exists) {
-                        if (!delete) {
-                            return;
-                        }
+                int currentTime = ConnectionsManager.getInstance(cVar.a).getCurrentTime();
+                StringBuilder sb = new StringBuilder("received proof challenge, expires at ");
+                lu2.v(sb, proofchallenge.expires, ", now = ", currentTime, ", expires in ");
+                sb.append(proofchallenge.expires - currentTime);
+                sb.append("s");
+                c.S(sb.toString());
+                Utilities.d.b(new v75(cVar, z, h85Var, proofchallenge, currentTime, zkcVar));
+                return;
+            default:
+                ma5 ma5Var = (ma5) this.c;
+                rd rdVar = (rd) this.d;
+                ia5 ia5Var = (ia5) this.e;
+                boolean z2 = this.b;
+                h85 h85Var2 = (h85) obj;
+                String str2 = (String) obj2;
+                if (h85Var2 != null && str2 == null) {
+                    h85 b = h85Var2.b();
+                    u75 u75Var = new u75(b, rdVar, (byte) 6);
+                    String str3 = ia5Var.e;
+                    TL_wallet.tonConnectSession tonconnectsession = ia5Var.a;
+                    if ("sendTransaction".equals(str3) && xi7.s1(ma5Var.a).a4.contains(ma5.k(tonconnectsession.id, ia5Var.b).concat(".transfer"))) {
+                        ma5Var.B(ia5Var, b, u75Var);
                         return;
                     }
+                    ea5 ea5Var = new ea5(ma5Var, ia5Var, u75Var, z2, b);
+                    if (tonconnectsession.closed) {
+                        ea5Var.a(null);
+                        return;
+                    }
+                    TL_wallet.tonConnectRegisterKey tonconnectregisterkey = new TL_wallet.tonConnectRegisterKey();
+                    tonconnectregisterkey.session_id = tonconnectsession.id;
+                    tonconnectregisterkey.client_id = tonconnectsession.client_id;
+                    ma5Var.f.sendRequestTyped(tonconnectregisterkey, new tc((byte) 0), new wv0(u75Var, b, ia5Var, ea5Var, (byte) 10));
                     return;
                 }
-                throw new IOException("wallet read-back mismatch");
-            } finally {
-                if (file2.exists() && !file2.delete()) {
-                    if4.g(new IOException("wallet staging cleanup"), true);
+                if (str2 == null) {
+                    str2 = "Recovery phrase is unavailable";
                 }
-            }
+                rdVar.a(str2);
+                return;
         }
-        du3.d("wallet too large");
-    }
-
-    public final SecretKey y(JSONObject jSONObject) {
-        String string = jSONObject.getString("alias");
-        if (string.startsWith(this.e)) {
-            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
-            keyStore.load(null);
-            Key key = keyStore.getKey(string, null);
-            if (key != null) {
-                if (jSONObject.has("wrappedKey")) {
-                    Cipher cipher = Cipher.getInstance("RSA/ECB/PKCS1Padding");
-                    cipher.init(2, key);
-                    byte[] doFinal = cipher.doFinal(Base64.decode(jSONObject.getString("wrappedKey"), 2));
-                    try {
-                        if (doFinal.length == 32) {
-                            return new SecretKeySpec(doFinal, "AES");
-                        }
-                        throw new IOException("wrapped key length");
-                    } finally {
-                        Arrays.fill(doFinal, (byte) 0);
-                    }
-                } else if (key instanceof SecretKey) {
-                    return (SecretKey) key;
-                } else {
-                    du3.d("keystore key type");
-                    return null;
-                }
-            }
-            du3.d("keystore key missing");
-            return null;
-        }
-        du3.d("key alias outside wallet");
-        return null;
     }
 }

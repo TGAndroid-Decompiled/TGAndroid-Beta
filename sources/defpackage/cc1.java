@@ -1,12 +1,4 @@
 package defpackage;
-
-import android.os.CancellationSignal;
-public abstract class cc1 {
-    public static void a(CancellationSignal cancellationSignal) {
-        cancellationSignal.cancel();
-    }
-
-    public static CancellationSignal b() {
-        return new CancellationSignal();
-    }
+public interface cc1 extends mu7 {
+    void a(Throwable th);
 }

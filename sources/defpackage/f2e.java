@@ -1,32 +1,21 @@
 package defpackage;
 
-import java.util.Arrays;
+import java.nio.charset.Charset;
 public final class f2e {
-    public final a6f a;
-    public final Boolean b;
-    public final naf c;
+    public static final pwd b = new pwd((byte) 1);
+    public final t2e a;
 
-    public f2e(g0e g0eVar) {
-        this.a = (a6f) g0eVar.b;
-        this.b = (Boolean) g0eVar.c;
-        this.c = (naf) g0eVar.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public f2e() {
+        l4e l4eVar;
+        try {
+            l4eVar = (l4e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            l4eVar = b;
         }
-        if (!(obj instanceof f2e)) {
-            return false;
-        }
-        f2e f2eVar = (f2e) obj;
-        if (o3f.a(this.a, f2eVar.a) && o3f.a(this.b, f2eVar.b) && o3f.a(null, null) && o3f.a(this.c, f2eVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        l4e[] l4eVarArr = {pwd.b, l4eVar};
+        ?? obj = new Object();
+        obj.a = l4eVarArr;
+        Charset charset = bxd.a;
+        this.a = obj;
     }
 }

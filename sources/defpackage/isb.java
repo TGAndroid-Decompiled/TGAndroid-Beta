@@ -1,18 +1,18 @@
 package defpackage;
-public final class isb extends pn6 {
-    public String g;
+public final class isb {
+    public vh9 a;
+    public boolean b;
+    public ib4[] c;
+    public char d;
 
-    public isb(String str) {
-        this.g = str;
-    }
-
-    @Override
-    public final void a(vyd vydVar) {
-        vydVar.o(this);
-    }
-
-    @Override
-    public final String f() {
-        return "literal=" + this.g;
+    public final fgd a() {
+        boolean z;
+        if (this.a != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        o5f.a("execute parameter required", z);
+        return new fgd(this, this.c, this.b, this.d);
     }
 }

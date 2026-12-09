@@ -1,16 +1,27 @@
 package defpackage;
+
+import android.content.SharedPreferences;
 public abstract class j8f {
-    public static final long a(java.lang.String r21, long r22, long r24, long r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j8f.a(java.lang.String, long, long, long):long");
+    public static SharedPreferences a;
+
+    public static void a(int i) {
+        SharedPreferences sharedPreferences = a;
+        if (sharedPreferences != null) {
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            for (String str : a.getAll().keySet()) {
+                if (str.startsWith("confirm_shown_" + i + "_")) {
+                    edit.remove(str);
+                }
+            }
+            edit.apply();
+        }
     }
 
-    public static int b(int i, int i2, String str) {
-        int i3;
-        if ((i2 & 8) != 0) {
-            i3 = Integer.MAX_VALUE;
-        } else {
-            i3 = 2097150;
-        }
-        return (int) a(str, i, 1L, i3);
+    public static boolean b(int i, long j) {
+        return a.getBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), false);
+    }
+
+    public static void c(int i, long j) {
+        a.edit().putBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), true).apply();
     }
 }

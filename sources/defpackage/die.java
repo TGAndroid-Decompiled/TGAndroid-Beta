@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class die {
-    public static final kje a = new kje();
+public final class die implements sy7 {
+    public static final die a = new Object();
+
+    static {
+        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

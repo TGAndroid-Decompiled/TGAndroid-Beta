@@ -1,10 +1,17 @@
 package defpackage;
-
-import java.util.logging.Logger;
-public abstract class lbe {
-    public static final int a = 0;
+public final class lbe implements sy7 {
+    public static final lbe a = new Object();
 
     static {
-        Logger.getLogger(lbe.class.getName());
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,17 +1,40 @@
 package defpackage;
-public final class ewd implements nx7 {
-    public static final ewd a = new Object();
 
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)), 5)));
+import java.util.Iterator;
+public final class ewd extends ttd {
+    public final transient nwd c;
+    public final transient hwd d;
+
+    public ewd(nwd nwdVar, hwd hwdVar) {
+        this.c = nwdVar;
+        this.d = hwdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (this.c.get(obj) != null) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return this.d.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.d.listIterator(0);
+    }
+
+    @Override
+    public final btd k() {
+        return this.d;
+    }
+
+    @Override
+    public final int size() {
+        return this.c.h;
     }
 }

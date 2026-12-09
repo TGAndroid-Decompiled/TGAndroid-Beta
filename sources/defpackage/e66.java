@@ -1,22 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class e66 implements if2 {
-    public final xl3 a;
-    public final int b;
+import org.telegram.ui.LaunchActivity;
+public final class e66 implements glc {
+    public final byte a;
+    public final pca b;
 
-    public e66(xl3 xl3Var, int i) {
-        this.a = xl3Var;
-        this.b = i;
+    public e66(pca pcaVar, byte b) {
+        this.a = b;
+        this.b = pcaVar;
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        this.a.removeSelfFromStack();
-        yt7.f(this.b).k(yt7.s, new Object[0]);
-    }
-
-    @Override
-    public final void a(TLRPC.User user) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        pca pcaVar = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                String str2 = LaunchActivity.C1;
+                if (pcaVar != null && "paid".equals(str)) {
+                    pcaVar.run();
+                    return;
+                }
+                return;
+            default:
+                if (pcaVar != null && "paid".equals(str)) {
+                    pcaVar.run();
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,66 +1,42 @@
 package defpackage;
 
-import java.util.Comparator;
-import java.util.List;
-public final class w36 implements Comparator {
+import android.content.DialogInterface;
+public final class w36 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final cg6 b;
+    public final int b;
+    public final iva c;
+    public final Object d;
 
-    public w36(cg6 cg6Var, byte b) {
+    public w36(iva ivaVar, Object obj, int i, byte b) {
         this.a = b;
-        this.b = cg6Var;
+        this.c = ivaVar;
+        this.d = obj;
+        this.b = i;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        cg6 cg6Var = this.b;
-        cg6 cg6Var2 = (cg6) obj;
-        cg6 cg6Var3 = (cg6) obj2;
+        int i = this.b;
+        Object obj = this.d;
+        iva ivaVar = this.c;
         switch (b) {
             case 0:
-                if (cg6Var2 != cg6Var) {
-                    if (cg6Var3 != cg6Var) {
-                        int i = cg6Var2.k;
-                        int i2 = cg6Var3.k;
-                        if (i == i2) {
-                            return cg6Var2.a.compareTo(cg6Var3.a);
-                        }
-                        if (i <= i2) {
-                            if (i >= i2) {
-                                return 0;
-                            }
-                        }
-                    }
-                    return 1;
+                o46 o46Var = (o46) ivaVar;
+                if (o46Var.A1 == ((b46) obj)) {
+                    o46Var.A1 = null;
                 }
-                return -1;
+                o46Var.k0(false);
+                o46Var.y0(i);
+                return;
             default:
-                if (cg6Var2 != cg6Var) {
-                    if (cg6Var3 != cg6Var) {
-                        List list = tcc.O;
-                        int indexOf = list.indexOf(cg6Var2.f);
-                        int indexOf2 = list.indexOf(cg6Var3.f);
-                        if (indexOf >= 0) {
-                            if (indexOf2 >= 0) {
-                                return indexOf - indexOf2;
-                            }
-                        } else if (indexOf2 < 0) {
-                            int i3 = cg6Var2.k;
-                            int i4 = cg6Var3.k;
-                            if (i3 == i4) {
-                                return cg6Var2.a.compareTo(cg6Var3.a);
-                            }
-                            if (i3 <= i4) {
-                                if (i3 >= i4) {
-                                    return 0;
-                                }
-                            }
-                        }
-                    }
-                    return 1;
+                y48 y48Var = (y48) ivaVar;
+                y48Var.O1 = null;
+                if (((boolean[]) obj)[0]) {
+                    y48Var.s0(false);
                 }
-                return -1;
+                y48Var.L0(i);
+                return;
         }
     }
 }

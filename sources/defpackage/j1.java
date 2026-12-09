@@ -2,11 +2,11 @@ package defpackage;
 
 import java.util.concurrent.CancellationException;
 public final class j1 extends CancellationException {
-    public final transient rp4 a;
+    public final transient xp4 a;
 
-    public j1(rp4 rp4Var) {
+    public j1(xp4 xp4Var) {
         super("Flow was aborted, no more elements needed");
-        this.a = rp4Var;
+        this.a = xp4Var;
     }
 
     @Override

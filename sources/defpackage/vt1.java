@@ -1,63 +1,65 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class vt1 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final int c;
-    public final Object d;
-    public final Object e;
+import android.app.Activity;
+import android.text.style.CharacterStyle;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.LaunchActivity;
+public final class vt1 extends UndoView {
+    public final byte k0 = 0;
+    public final Object l0;
 
-    public vt1(yw6 yw6Var, int i, boolean z, mkc mkcVar) {
-        this.a = (byte) 8;
-        this.d = yw6Var;
-        this.c = i;
-        this.b = z;
-        this.e = mkcVar;
+    public vt1(kw1 kw1Var, Activity activity, kw1 kw1Var2, iwb iwbVar) {
+        super(activity, kw1Var2, true, iwbVar);
+        this.l0 = kw1Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vt1.run():void");
+    public final void b(CharacterStyle characterStyle) {
+        switch (this.k0) {
+            case 0:
+                ((kw1) this.l0).m6(characterStyle, false, null, null);
+                return;
+            default:
+                return;
+        }
     }
 
-    public vt1(wt1 wt1Var, boolean z, ArrayList arrayList, int i) {
-        this.a = (byte) 0;
-        this.d = wt1Var;
-        this.b = z;
-        this.e = arrayList;
-        this.c = i;
+    @Override
+    public final void invalidate() {
+        switch (this.k0) {
+            case 1:
+                super.invalidate();
+                ((tc5) this.l0).invalidate();
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
     }
 
-    public vt1(yua yuaVar, boolean z, int i, qd2 qd2Var) {
-        this.a = (byte) 10;
-        this.d = yuaVar;
-        this.b = z;
-        this.c = i;
-        this.e = qd2Var;
+    @Override
+    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
+        float f;
+        int i2;
+        switch (this.k0) {
+            case 0:
+                ss1 ss1Var = ((kw1) this.l0).m2;
+                if (ss1Var != null && (((i2 = ss1Var.U) == 1 || i2 == 3) && ss1Var.T)) {
+                    f = bm.M(ss1Var.getStyleHeight());
+                } else {
+                    f = 0.0f;
+                }
+                setAdditionalTranslationY(f);
+                super.k(j, i, obj, obj2, runnable, runnable2);
+                return;
+            default:
+                super.k(j, i, obj, obj2, runnable, runnable2);
+                return;
+        }
     }
 
-    public vt1(Object obj, int i, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = i;
-        this.e = obj2;
-        this.b = z;
-    }
-
-    public vt1(Object obj, Object obj2, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.c = i;
-        this.b = z;
-    }
-
-    public vt1(Object obj, Object obj2, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = z;
-        this.c = i;
+    public vt1(tc5 tc5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.l0 = tc5Var;
     }
 }

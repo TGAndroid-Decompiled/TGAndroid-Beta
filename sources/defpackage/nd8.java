@@ -1,56 +1,46 @@
 package defpackage;
 
-import android.app.Activity;
-public final class nd8 implements mkc {
-    public final byte a;
-    public final String[] b;
-    public final Activity c;
-    public final mkc d;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+public final class nd8 implements mc9 {
+    public final ie8 a;
 
-    public nd8(String[] strArr, Activity activity, mkc mkcVar, byte b) {
-        this.a = b;
-        this.b = strArr;
-        this.c = activity;
-        this.d = mkcVar;
+    public nd8(ie8 ie8Var) {
+        this.a = ie8Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = false;
-        mkc mkcVar = this.d;
-        Activity activity = this.c;
-        String[] strArr = this.b;
-        int[] iArr = (int[]) obj;
-        switch (b) {
-            case 0:
-                int length = strArr.length;
-                int i = 0;
-                while (true) {
-                    if (i < length) {
-                        if (activity.checkSelfPermission(strArr[i]) == 0) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    }
-                }
-                mkcVar.a(Boolean.valueOf(z));
-                return;
-            default:
-                int length2 = strArr.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 < length2) {
-                        if (activity.checkSelfPermission(strArr[i2]) == 0) {
-                            i2++;
-                        }
-                    } else {
-                        z = true;
-                    }
-                }
-                mkcVar.a(Boolean.valueOf(z));
-                return;
+    public final void m(View view, bd9 bd9Var, boolean z, boolean z2) {
+        sj7 sj7Var = new sj7(this, bd9Var, view, (byte) 29);
+        if (!z) {
+            this.a.X(sj7Var);
+        } else {
+            sj7Var.run();
         }
+    }
+
+    @Override
+    public final boolean n() {
+        return true;
+    }
+
+    @Override
+    public final boolean o() {
+        ((qkb) this.a.q1).b(false);
+        return false;
+    }
+
+    @Override
+    public final boolean t() {
+        return false;
+    }
+
+    @Override
+    public final void s() {
+    }
+
+    @Override
+    public final void r(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

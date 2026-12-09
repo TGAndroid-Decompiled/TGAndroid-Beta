@@ -1,60 +1,85 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.text.TextPaint;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class x8c extends xfc {
-    public static final int b = 0;
+import android.widget.FrameLayout;
+public final class x8c extends FrameLayout {
+    public final lf0 a;
+    public final Paint b;
+    public final RectF c;
+    public final gn d;
+    public w8c e;
+    public String f;
+    public qm h;
+    public int n;
+    public boolean r;
+    public final z8c s;
 
-    static {
-        xfc.h(new xfc());
+    public x8c(z8c z8cVar, Context context) {
+        super(context);
+        this.s = z8cVar;
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new gn(this, 0L, 260L, t63.h);
+        setWillNotDraw(false);
+        w7f.a(this);
+        lf0 lf0Var = new lf0(context);
+        this.a = lf0Var;
+        addView(lf0Var, k1f.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
+    }
+
+    public final void a(boolean r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x8c.a(boolean):void");
     }
 
     @Override
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        boolean z2;
-        int i;
-        y8c y8cVar = (y8c) view;
-        boolean z3 = false;
-        if (yfcVar.s) {
-            y8cVar.f();
+    public final void onDraw(Canvas canvas) {
+        float f;
+        z8c z8cVar = this.s;
+        TextPaint textPaint = z8cVar.l0;
+        iwb iwbVar = z8cVar.e;
+        if (this.r) {
+            f = 1.0f;
         } else {
-            Object obj = yfcVar.H;
-            if (obj == null) {
-                if (yfcVar.d == -2) {
-                    y8cVar.c();
-                } else {
-                    if ((yfcVar.z & 1) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    y8cVar.d(z2, yfcVar.r, yfcVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                boolean z4 = yfcVar.J;
-                long j = yfcVar.y;
-                if (!z4) {
-                    y8cVar.g(j, (TLRPC.TL_forumTopic) obj, yfcVar.e);
-                } else {
-                    y8cVar.b(j, (TLRPC.TL_forumTopic) obj, yfcVar.e);
-                }
-            }
+            f = 0.0f;
         }
-        if (v1e.a(yfcVar.z, 8)) {
-            i = ul.M(10.0f);
-        } else {
-            i = 0;
+        float e = this.d.e(false, f);
+        int w0 = nwb.w0(nwb.rk, iwbVar);
+        float width = getWidth() - bm.M(3.0f);
+        int height = getHeight();
+        RectF rectF = this.c;
+        rectF.set(bm.M(3.0f), (getHeight() - bm.M(28.0f)) / 2.0f, width, (bm.M(28.0f) + height) / 2.0f);
+        int f2 = vo2.f(e, nwb.w0(nwb.O5, iwbVar), w0);
+        Paint paint = this.b;
+        paint.setColor(f2);
+        canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), paint);
+        int f3 = vo2.f(e, nwb.w0(nwb.G6, iwbVar), nwb.w0(nwb.uk, iwbVar));
+        qm qmVar = this.h;
+        if (qmVar != null && this.n != f3) {
+            this.n = f3;
+            qmVar.setColorFilter(new PorterDuffColorFilter(f3, PorterDuff.Mode.SRC_IN));
+            this.a.invalidate();
         }
-        y8cVar.M = i;
-        if (mhcVar != null && mhcVar.l3 && y8cVar.s) {
-            z3 = true;
+        if (this.f != null) {
+            textPaint.setColor(f3);
+            canvas.drawText(this.f, bm.M(15.0f), rectF.centerY() - ((textPaint.ascent() + textPaint.descent()) / 2.0f), textPaint);
         }
-        y8cVar.setReorder(z3);
     }
 
     @Override
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        return new y8c(i, nvbVar, context);
+    public final void onMeasure(int i, int i2) {
+        int M;
+        if (this.f == null) {
+            M = bm.M(44.0f);
+        } else {
+            M = bm.M(15.0f) + bm.M(15.0f) + ((int) Math.ceil(this.s.l0.measureText(this.f)));
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), i2);
     }
 }

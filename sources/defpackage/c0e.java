@@ -1,60 +1,17 @@
 package defpackage;
+public final class c0e implements sy7 {
+    public static final c0e a = new Object();
 
-import java.util.Iterator;
-public final class c0e extends qvd {
-    public final transient Object s;
-
-    public c0e(Object obj) {
-        super((byte) 4);
-        this.s = obj;
+    static {
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final bvd A() {
-        Object[] objArr = {this.s};
-        for (int i = 0; i < 1; i++) {
-            htd htdVar = bvd.n;
-            if (objArr[i] == null) {
-                i8d.i(to9.k(i, "at index "));
-                return null;
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return bvd.A(1, objArr);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.s.hashCode();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new kxd(this.s);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
-    public final String toString() {
-        return xg4.y("[", this.s.toString(), "]");
-    }
-
-    @Override
-    public final rhc u() {
-        return new kxd(this.s);
+        throw new ClassCastException();
     }
 }

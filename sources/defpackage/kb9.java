@@ -1,50 +1,280 @@
 package defpackage;
 
-import android.app.Activity;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-public final class kb9 extends r8a {
-    public final mb9 f2;
-    public final h8a[] g2;
-    public final nb9 h2;
+public class kb9 extends FrameLayout implements fwb {
+    public static final vb7 I;
+    public static final vb7 J;
+    public static final vb7 K;
+    public static final vb7 L;
+    public long E;
+    public final x92 F;
+    public float G;
+    public ValueAnimator H;
+    public boolean a;
+    public final int b;
+    public final jb9 c;
+    public final ng0 d;
+    public final qua e;
+    public final lf0 f;
+    public final lf0 h;
+    public int n;
+    public final zc0 r;
+    public final View s;
+    public final nab w;
+    public final iwb x;
+    public final boolean y;
 
-    public kb9(nb9 nb9Var, nb9 nb9Var2, Activity activity, Integer num, mb9 mb9Var, h8a[] h8aVarArr) {
-        super(nb9Var2, activity, false, num, 2, null);
-        this.h2 = nb9Var;
-        this.f2 = mb9Var;
-        this.g2 = h8aVarArr;
+    static {
+        int i = nwb.y6;
+        I = new vb7(2131232244, i);
+        vb7 vb7Var = new vb7(2131232333, i);
+        vb7Var.g = 16;
+        vb7Var.h = 16;
+        vb7Var.i = 5.66f;
+        J = vb7Var;
+        int i2 = nwb.Wk;
+        K = new vb7(2131231980, i2);
+        L = new vb7(2131231953, i2);
+    }
+
+    public kb9(int i, int i2, iwb iwbVar, Context context, boolean z, boolean z2) {
+        super(context);
+        int i3;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        this.r = new zc0((iwb) null);
+        this.G = 1.0f;
+        this.y = i;
+        this.b = i2;
+        this.x = iwbVar;
+        this.F = new x92(this, iwbVar);
+        setLayoutParams(new uf9(-1, bm.M(50.0f)));
+        if (i == 1) {
+            i3 = 48;
+        } else {
+            i3 = 34;
+        }
+        jb9 jb9Var = new jb9(this, context, i);
+        this.c = jb9Var;
+        float f5 = i3;
+        jb9Var.setRoundRadius(bm.M(f5));
+        addView(jb9Var, k1f.i(f5, f5, 8388627, 10.0f, 0.0f, 0.0f, 0.0f));
+        if (i == 1) {
+            setClipChildren(false);
+        }
+        ng0 ng0Var = new ng0(context, (byte) 4);
+        this.d = ng0Var;
+        dv7.i(ng0Var);
+        ng0Var.setTextSize(16);
+        lxb.W(ng0Var, nwb.E8, iwbVar);
+        ng0Var.setEllipsizeByGradient(true);
+        ng0Var.setImportantForAccessibility(2);
+        ng0Var.setRightPadding(bm.M(30.0f));
+        if (kh6.a0) {
+            f = bm.M(30.0f);
+        } else {
+            f = 0.0f;
+        }
+        ng0Var.setTranslationX(f);
+        ng0Var.setRightDrawableOutside(true);
+        if (i == 1) {
+            f2 = 7.66f;
+            f3 = 73.0f;
+        } else {
+            f2 = 5.33f;
+            f3 = 55.0f;
+        }
+        float f6 = f3;
+        addView(ng0Var, k1f.i(-1.0f, -2.0f, 55, f6, f2, 12.0f, 0.0f));
+        nab nabVar = new nab(this);
+        this.w = nabVar;
+        ng0Var.setDrawablePadding(bm.M(3.0f));
+        ng0Var.i(nabVar.a);
+        qua quaVar = new qua(context);
+        this.e = quaVar;
+        quaVar.setTextSize(13);
+        lxb.W(quaVar, nwb.y6, iwbVar);
+        quaVar.setEllipsizeByGradient(true);
+        quaVar.setImportantForAccessibility(2);
+        quaVar.setTranslationX(kh6.a0 ? bm.M(30.0f) : 0.0f);
+        if (i == 1) {
+            f4 = 24.0f;
+        } else {
+            f4 = 19.0f;
+        }
+        addView(quaVar, k1f.i(-1.0f, -2.0f, 55, f6, f4, 20.0f, 0.0f));
+        if (z2) {
+            lf0 lf0Var = new lf0(context);
+            this.f = lf0Var;
+            addView(lf0Var, k1f.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
+            lf0 lf0Var2 = new lf0(context);
+            this.h = lf0Var2;
+            addView(lf0Var2, k1f.i(22.0f, 35.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
+        }
+        if (z) {
+            View view = new View(context);
+            this.s = view;
+            view.setBackground(nwb.M0(false));
+            addView(view, k1f.c(-1.0f, -1));
+        }
+    }
+
+    public final void a(boolean z, float f) {
+        ValueAnimator valueAnimator = this.H;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.H = null;
+        }
+        if (z) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.G, f);
+            this.H = ofFloat;
+            ofFloat.addUpdateListener(new f09(this, (byte) 7));
+            this.H.addListener(new v7(this, f, (byte) 6));
+            this.H.setInterpolator(t63.h);
+            this.H.setDuration(420L);
+            this.H.start();
+            return;
+        }
+        this.G = f;
+        invalidate();
+    }
+
+    public final void c(org.telegram.tgnet.TLRPC.User r20, org.telegram.tgnet.TLRPC.Chat r21, org.telegram.tgnet.TLRPC.Reaction r22, boolean r23, long r24, org.telegram.tgnet.tl.TL_stories.StoryItem r26, boolean r27, boolean r28, boolean r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kb9.c(org.telegram.tgnet.TLRPC$User, org.telegram.tgnet.TLRPC$Chat, org.telegram.tgnet.TLRPC$Reaction, boolean, long, org.telegram.tgnet.tl.TL_stories$StoryItem, boolean, boolean, boolean):void");
     }
 
     @Override
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        float f;
+        if (this.G < 1.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (this.G * 255.0f), 31);
+            z = true;
+        } else {
+            z = false;
+        }
+        super.dispatchDraw(canvas);
+        if (this.a) {
+            if (this.y) {
+                f = 73.0f;
+            } else {
+                f = 55.0f;
+            }
+            float M = bm.M(f);
+            boolean z2 = kh6.a0;
+            iwb iwbVar = this.x;
+            if (z2) {
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - M, getMeasuredHeight() - 1, nwb.V0("paintDivider", iwbVar));
+            } else {
+                canvas.drawLine(M, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, nwb.V0("paintDivider", iwbVar));
+            }
+        }
+        if (z) {
+            canvas.restore();
+        }
+    }
+
+    public float getAlphaInternal() {
+        return this.G;
+    }
+
+    public iwb getResourcesProvider() {
+        return this.x;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.w.a.a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.w.a.b();
+        this.F.g();
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        if (!this.y) {
+            i3 = 50;
+        } else {
+            i3 = 58;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(i3), 1073741824));
+    }
+
+    public void setUserReaction(TLRPC.MessagePeerReaction messagePeerReaction) {
+        TLRPC.Chat M0;
+        TLRPC.User user;
+        if (messagePeerReaction == null) {
+            return;
+        }
+        long C1 = pa7.C1(messagePeerReaction.peer_id);
+        int i = (C1 > 0L ? 1 : (C1 == 0L ? 0 : -1));
+        int i2 = this.b;
+        if (i > 0) {
+            user = xi7.s1(i2).X1(Long.valueOf(C1));
+            M0 = null;
+        } else {
+            M0 = xi7.s1(i2).M0(Long.valueOf(-C1));
+            user = null;
+        }
+        c(user, M0, messagePeerReaction.reaction, false, messagePeerReaction.date, null, false, messagePeerReaction.dateIsSeen, false);
+    }
+
+    @Override
+    public final void updateColors() {
+        boolean z;
         int i;
-        if (l != null) {
-            nb9 nb9Var = this.h2;
-            i = ((e) nb9Var).currentAccount;
-            yw6 d0 = yw6.d0(i);
-            d0.d2("animated_" + l);
-            this.f2.a(true);
-            h8a h8aVar = this.g2[0];
-            if (h8aVar != null) {
-                nb9Var.n = null;
-                h8aVar.dismiss();
+        nab nabVar = this.w;
+        if (nabVar != null) {
+            try {
+                om omVar = nabVar.a;
+                if (omVar != null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z && omVar.G != null) {
+                    if (this.y) {
+                        i = nwb.G6;
+                    } else {
+                        i = nwb.z9;
+                    }
+                    omVar.k(Integer.valueOf(nwb.w0(i, this.x)));
+                    ng0 ng0Var = this.d;
+                    if (ng0Var != null) {
+                        ng0Var.invalidate();
+                    }
+                }
+            } catch (Exception e) {
+                mf4.g(e, true);
             }
         }
     }
 
     @Override
-    public final void q(a8a a8aVar, wb9 wb9Var) {
-        int i;
-        nb9 nb9Var = this.h2;
-        i = ((e) nb9Var).currentAccount;
-        yw6.d0(i).d2(wb9Var.f);
-        this.f2.a(true);
-        h8a h8aVar = this.g2[0];
-        if (h8aVar != null) {
-            nb9Var.n = null;
-            h8aVar.dismiss();
-        }
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void b(long j) {
     }
 }

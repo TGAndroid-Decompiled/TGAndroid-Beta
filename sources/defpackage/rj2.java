@@ -1,50 +1,20 @@
 package defpackage;
+public abstract class rj2 extends h2 {
+    public static final so4 e;
 
-import android.os.Parcel;
-import android.os.RemoteException;
-public final class rj2 {
-    public final k9f a;
-
-    public rj2(k9f k9fVar) {
-        r4f.h(k9fVar);
-        this.a = k9fVar;
+    static {
+        cb4 cb4Var = new cb4(rj2.class, "ChunkOffsetBox.java");
+        e = cb4Var.e(cb4Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
     }
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (!(obj instanceof rj2)) {
-            return false;
-        }
-        try {
-            k9f k9fVar = this.a;
-            k9f k9fVar2 = ((rj2) obj).a;
-            qze qzeVar = (qze) k9fVar;
-            Parcel R = qzeVar.R();
-            wtd.c(R, k9fVar2);
-            Parcel Q = qzeVar.Q(R, 17);
-            if (Q.readInt() != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            i8d.j(e);
-            return false;
-        }
-    }
-
-    public final int hashCode() {
-        try {
-            qze qzeVar = (qze) this.a;
-            Parcel Q = qzeVar.Q(qzeVar.R(), 18);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            i8d.j(e);
-            return 0;
-        }
+    public final String toString() {
+        uga b = cb4.b(e, this, this);
+        gk9.a().getClass();
+        gk9.b(b);
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[entryCount=");
+        y8b y8bVar = (y8b) this;
+        nq1.s(cb4.b(y8b.h, y8bVar, y8bVar));
+        return op9.l(sb, y8bVar.f.length, "]");
     }
 }

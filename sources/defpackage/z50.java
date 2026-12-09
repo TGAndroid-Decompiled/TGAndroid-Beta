@@ -1,3 +1,71 @@
 package defpackage;
-public class z50 extends ilb {
+
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.os.Build;
+import android.security.identity.IdentityCredential;
+import java.lang.ref.WeakReference;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
+public final class z50 extends BiometricPrompt$AuthenticationCallback {
+    public final c60 a;
+
+    public z50(c60 c60Var) {
+        this.a = c60Var;
+    }
+
+    public void onAuthenticationError(int i, CharSequence charSequence) {
+        this.a.a(i, charSequence);
+    }
+
+    public void onAuthenticationFailed() {
+        WeakReference weakReference = ((tk0) this.a).a;
+        if (weakReference.get() != null && ((vk0) weakReference.get()).l) {
+            vk0 vk0Var = (vk0) weakReference.get();
+            qp7 qp7Var = vk0Var.s;
+            if (qp7Var == null) {
+                qp7Var = new qp7();
+                vk0Var.s = qp7Var;
+            }
+            vk0.f(qp7Var, Boolean.TRUE);
+        }
+    }
+
+    public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
+        BiometricPrompt.CryptoObject cryptoObject;
+        IdentityCredential b;
+        qk0 qk0Var = null;
+        if (authenticationResult != null && (cryptoObject = authenticationResult.getCryptoObject()) != null) {
+            Cipher d = r63.d(cryptoObject);
+            if (d != null) {
+                qk0Var = new qk0(d);
+            } else {
+                Signature f = r63.f(cryptoObject);
+                if (f != null) {
+                    qk0Var = new qk0(f);
+                } else {
+                    Mac e = r63.e(cryptoObject);
+                    if (e != null) {
+                        qk0Var = new qk0(e);
+                    } else if (Build.VERSION.SDK_INT >= 30 && (b = s63.b(cryptoObject)) != null) {
+                        qk0Var = new qk0(b);
+                    }
+                }
+            }
+        }
+        int i = Build.VERSION.SDK_INT;
+        int i2 = -1;
+        if (i >= 30) {
+            if (authenticationResult != null) {
+                i2 = b60.a(authenticationResult);
+            }
+        } else if (i != 29) {
+            i2 = 2;
+        }
+        this.a.b(new pk0(qk0Var, i2));
+    }
+
+    public void onAuthenticationHelp(int i, CharSequence charSequence) {
+    }
 }

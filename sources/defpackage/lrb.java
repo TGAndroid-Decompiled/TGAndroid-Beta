@@ -1,74 +1,83 @@
 package defpackage;
-public final class lrb {
-    public static final lrb d;
-    public static final lrb e;
-    public static final lrb f;
-    public static final lrb g;
-    public static final lrb h;
-    public static final lrb i;
-    public final float[] a;
-    public final float[] b;
-    public final float[] c;
 
-    static {
-        lrb lrbVar = new lrb();
-        d = lrbVar;
-        float[] fArr = lrbVar.b;
-        fArr[0] = 0.55f;
-        fArr[1] = 0.74f;
-        float[] fArr2 = lrbVar.a;
-        fArr2[0] = 0.35f;
-        fArr2[1] = 1.0f;
-        lrb lrbVar2 = new lrb();
-        e = lrbVar2;
-        float[] fArr3 = lrbVar2.b;
-        fArr3[0] = 0.3f;
-        fArr3[1] = 0.5f;
-        fArr3[2] = 0.7f;
-        float[] fArr4 = lrbVar2.a;
-        fArr4[0] = 0.35f;
-        fArr4[1] = 1.0f;
-        lrb lrbVar3 = new lrb();
-        f = lrbVar3;
-        float[] fArr5 = lrbVar3.b;
-        fArr5[1] = 0.26f;
-        fArr5[2] = 0.45f;
-        float[] fArr6 = lrbVar3.a;
-        fArr6[0] = 0.35f;
-        fArr6[1] = 1.0f;
-        lrb lrbVar4 = new lrb();
-        g = lrbVar4;
-        float[] fArr7 = lrbVar4.b;
-        fArr7[0] = 0.55f;
-        fArr7[1] = 0.74f;
-        float[] fArr8 = lrbVar4.a;
-        fArr8[1] = 0.3f;
-        fArr8[2] = 0.4f;
-        lrb lrbVar5 = new lrb();
-        h = lrbVar5;
-        float[] fArr9 = lrbVar5.b;
-        fArr9[0] = 0.3f;
-        fArr9[1] = 0.5f;
-        fArr9[2] = 0.7f;
-        float[] fArr10 = lrbVar5.a;
-        fArr10[1] = 0.3f;
-        fArr10[2] = 0.4f;
-        lrb lrbVar6 = new lrb();
-        i = lrbVar6;
-        float[] fArr11 = lrbVar6.b;
-        fArr11[1] = 0.26f;
-        fArr11[2] = 0.45f;
-        float[] fArr12 = lrbVar6.a;
-        fArr12[1] = 0.3f;
-        fArr12[2] = 0.4f;
+import android.graphics.Rect;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+public final class lrb extends v94 {
+    public final Rect o;
+    public final nrb p;
+
+    public lrb(nrb nrbVar, nrb nrbVar2) {
+        super(nrbVar2);
+        this.p = nrbVar;
+        this.o = new Rect();
     }
 
-    public lrb() {
-        this.a = r1;
-        this.b = r2;
-        this.c = r0;
-        float[] fArr = {0.0f, 0.5f, 1.0f};
-        float[] fArr2 = {0.0f, 0.5f, 1.0f};
-        float[] fArr3 = {0.24f, 0.52f, 0.24f};
+    @Override
+    public final int g(float f, float f2) {
+        int i;
+        nrb nrbVar = this.p;
+        int childCount = nrbVar.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            grb e = nrbVar.e(i2);
+            int i3 = e.k;
+            if (i3 > 0 && (i = e.l) > 0) {
+                int i4 = e.p;
+                if (f >= i4 && f < i4 + i3) {
+                    int i5 = e.q;
+                    if (f2 >= i5 && f2 < i5 + i) {
+                        return i2;
+                    }
+                }
+            }
+        }
+        return Integer.MIN_VALUE;
+    }
+
+    @Override
+    public final void h(ArrayList arrayList) {
+        nrb nrbVar = this.p;
+        int childCount = nrbVar.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            grb e = nrbVar.e(i);
+            if (e.k > 0 && e.l > 0) {
+                arrayList.add(Integer.valueOf(i));
+            }
+        }
+    }
+
+    @Override
+    public final void l(int i, v4 v4Var) {
+        String str;
+        Rect rect = this.o;
+        if (i >= 0) {
+            nrb nrbVar = this.p;
+            if (i < nrbVar.getChildCount()) {
+                grb e = nrbVar.e(i);
+                int i2 = e.p;
+                int i3 = e.q;
+                rect.set(i2, i3, e.k + i2, e.l + i3);
+                v4Var.h(rect);
+                v4Var.i("android.widget.TextView");
+                v4Var.a.setEnabled(true);
+                frb frbVar = e.b;
+                if (frbVar != null) {
+                    str = frbVar.getText();
+                } else {
+                    str = null;
+                }
+                v4Var.o((str == null || str.length() == 0) ? " " : " ");
+                TL_iv.pageTableCell pagetablecell = e.c;
+                if (pagetablecell != null && pagetablecell.header) {
+                    v4Var.k(true);
+                    return;
+                }
+                return;
+            }
+        }
+        rect.set(0, 0, 1, 1);
+        v4Var.h(rect);
+        v4Var.p(false);
+        v4Var.j("");
     }
 }

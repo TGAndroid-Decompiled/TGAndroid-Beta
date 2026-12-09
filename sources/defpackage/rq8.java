@@ -1,55 +1,11 @@
 package defpackage;
-public abstract class rq8 implements lq8 {
-    public static final nq8 a;
-    public static final rq8[] b;
 
-    static {
-        nq8 nq8Var = new nq8();
-        a = nq8Var;
-        b = new rq8[]{nq8Var, new rq8() {
-            @Override
-            public final boolean apply(Object obj) {
-                return false;
-            }
+import android.content.Context;
+public final class rq8 extends uq8 {
+    public final sq8 e;
 
-            @Override
-            public final String toString() {
-                return "Predicates.alwaysFalse()";
-            }
-        }, new rq8() {
-            @Override
-            public final boolean apply(Object obj) {
-                if (obj == null) {
-                    return true;
-                }
-                return false;
-            }
-
-            @Override
-            public final String toString() {
-                return "Predicates.isNull()";
-            }
-        }, new rq8() {
-            @Override
-            public final boolean apply(Object obj) {
-                if (obj != null) {
-                    return true;
-                }
-                return false;
-            }
-
-            @Override
-            public final String toString() {
-                return "Predicates.notNull()";
-            }
-        }};
-    }
-
-    public static rq8 valueOf(String str) {
-        return (rq8) Enum.valueOf(rq8.class, str);
-    }
-
-    public static rq8[] values() {
-        return (rq8[]) b.clone();
+    public rq8(sq8 sq8Var, Context context) {
+        super(sq8Var.s, context);
+        this.e = sq8Var;
     }
 }

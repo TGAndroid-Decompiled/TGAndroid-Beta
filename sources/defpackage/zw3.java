@@ -1,71 +1,64 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class zw3 extends vy5 {
-    public boolean e;
-    public final bx3 f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class zw3 extends FrameLayout {
+    public final EditTextBoldCursor a;
 
-    public zw3(bx3 bx3Var) {
-        this.f = bx3Var;
+    public zw3(Context context) {
+        super(context);
+        int i;
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.a = editTextBoldCursor;
+        lxb.X(editTextBoldCursor, nwb.G6, null);
+        lxb.D(editTextBoldCursor, nwb.H6, null);
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setEllipsize(TextUtils.TruncateAt.END);
+        if (kh6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        editTextBoldCursor.setGravity(i | 16);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setInputType(editTextBoldCursor.getInputType() | 16384);
+        addView(editTextBoldCursor, k1f.d(-1, -1.0f, (kh6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    public final void a(String str) {
+        EditTextBoldCursor editTextBoldCursor = this.a;
+        editTextBoldCursor.setText("");
+        editTextBoldCursor.setHint(str);
+        setWillNotDraw(true);
+    }
+
+    public String getText() {
+        return this.a.getText().toString();
+    }
+
+    public EditTextBoldCursor getTextView() {
+        return this.a;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, ef9 ef9Var) {
-        super.a(recyclerView, ef9Var);
-        ef9Var.a.setPressed(false);
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(50.0f));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - bm.M(42.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 
     @Override
-    public final boolean o(RecyclerView recyclerView, ef9 ef9Var, ef9 ef9Var2) {
-        boolean z;
-        boolean z2 = false;
-        if (ef9Var.f != ef9Var2.f) {
-            return false;
-        }
-        int b = ef9Var.b();
-        int b2 = ef9Var2.b();
-        bx3 bx3Var = this.f;
-        yw3 yw3Var = bx3Var.a;
-        bx3 bx3Var2 = yw3Var.f;
-        int i = bx3Var2.n;
-        ArrayList arrayList = bx3Var2.e;
-        int i2 = b - i;
-        int i3 = b2 - i;
-        int i4 = bx3Var2.r - i;
-        if (i2 >= 0 && i3 >= 0 && i2 < i4 && i3 < i4) {
-            arrayList.set(i2, (Long) arrayList.get(i3));
-            arrayList.set(i3, (Long) arrayList.get(i2));
-            yw3Var.j(b, b2);
-            jh5 jh5Var = (jh5) ef9Var.a;
-            if (b2 != bx3Var.r - 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            jh5Var.setDrawDivider(z);
-            jh5 jh5Var2 = (jh5) ef9Var2.a;
-            if (b != bx3Var.r - 1) {
-                z2 = true;
-            }
-            jh5Var2.setDrawDivider(z2);
-            this.e = true;
-        }
-        return true;
-    }
-
-    @Override
-    public final void q(ef9 ef9Var, int i) {
-        bx3 bx3Var = this.f;
-        if (i != 0) {
-            bx3Var.b.N0(false);
-            ef9Var.a.setPressed(true);
-        } else if (this.e) {
-            ax3 ax3Var = bx3Var.f;
-            if (ax3Var != null) {
-                ax3Var.a();
-            }
-            this.e = false;
-        }
+    public final void onDraw(Canvas canvas) {
     }
 }

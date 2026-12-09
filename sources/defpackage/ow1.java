@@ -1,69 +1,132 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Bundle;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-public abstract class ow1 extends FrameLayout {
-    public final nw1 a;
-    public final fp5 b;
-    public View c;
-    public int d;
-    public boolean e;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.ui.Components.RadialProgressView;
+public final class ow1 extends FrameLayout implements fwb {
+    private Path a;
+    public float b;
+    public int c;
+    public final boolean d;
+    public int e;
+    public int f;
+    public final View h;
+    public mq0 n;
 
-    public ow1(Context context, fp5 fp5Var, Bundle bundle) {
+    public ow1(Context context) {
         super(context);
-        this.e = true;
-        this.b = fp5Var;
-        nw1 nw1Var = new nw1(this, bundle);
-        this.a = nw1Var;
-        nw1Var.ob = true;
+        this.a = new Path();
+        this.c = nwb.x0(null, nwb.Di, false);
+        this.d = true;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 14.0f);
+        textView.setSingleLine();
+        textView.setAlpha(0.0f);
+        textView.setGravity(17);
+        textView.setTypeface(bm.o());
+        addView(textView, k1f.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        radialProgressView.setSize(bm.M(18.0f));
+        radialProgressView.setAlpha(0.0f);
+        radialProgressView.setScaleX(0.0f);
+        radialProgressView.setScaleY(0.0f);
+        addView(radialProgressView, k1f.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        View view = new View(context);
+        this.h = view;
+        int i = nwb.Fi;
+        Drawable f0 = nwb.f0(nwb.x0(null, i, false), 2, -1);
+        hxb M = lxb.M(i);
+        view.setBackground(f0);
+        lxb.j(view, f0, null, M, null);
+        addView(view, k1f.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        setWillNotDraw(false);
     }
 
-    public void a() {
-        int i;
-        nw1 nw1Var = this.a;
-        if (nw1Var.onFragmentCreate()) {
-            this.c = nw1Var.fragmentView;
-            nw1Var.setParentLayout(this.b);
-            View view = this.c;
-            if (view == null) {
-                this.c = nw1Var.createView(getContext());
-            } else {
-                ViewGroup viewGroup = (ViewGroup) view.getParent();
-                if (viewGroup != null) {
-                    nw1Var.onRemoveFromParent();
-                    viewGroup.removeView(this.c);
-                }
-            }
-            cs1 cs1Var = nw1Var.A0;
-            if (cs1Var != null && (i = this.d) != 0) {
-                cs1Var.setPadding(0, i, 0, 0);
-            }
-            nw1Var.Ga();
-            addView(this.c, n0f.c(-1.0f, -1));
-            if (this.e) {
-                nw1Var.onResume();
-            }
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(nwb.Uf));
+        hashSet.add(Integer.valueOf(nwb.Di));
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        float height = (getHeight() - bm.M(32.0f)) / 2.0f;
+        float max = Math.max((getWidth() - this.f) - bm.M(4.0f), getHeight()) * this.b;
+        float M = bm.M(16.0f) + max;
+        RectF rectF = bm.P;
+        rectF.set(bm.M(14.0f) - max, (bm.M(4.0f) + height) - max, bm.M(6.0f) + this.f + max, (getHeight() - bm.M(12.0f)) + max);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.clipPath(this.a);
+        canvas.drawColor(this.e);
+        canvas.saveLayerAlpha(rectF, (int) ((1.0f - (Math.min(0.5f, this.b) / 0.5f)) * 255.0f), 31);
+        canvas.translate(bm.M(10.0f), height);
+        mq0 mq0Var = this.n;
+        if (mq0Var != null) {
+            mq0Var.setDrawBackgroundDrawable(false);
+            this.n.draw(canvas);
+            this.n.setDrawBackgroundDrawable(true);
         }
+        canvas.restore();
+        canvas.translate((1.0f - this.b) * (-bm.M(8.0f)), 0.0f);
+        super.draw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i2);
+        if (getParent() instanceof View) {
+            i3 = ((View) getParent()).getHeight();
+        } else {
+            i3 = 0;
+        }
+        if (i3 > 0) {
+            size = Math.min(size, i3);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.getMode(i2)));
+    }
+
+    public void setBotMenuButton(mq0 mq0Var) {
+        this.n = mq0Var;
+        invalidate();
+    }
+
+    public void setMeasuredButtonWidth(int i) {
+        this.f = i;
+        invalidate();
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        this.e = vo2.f(f, nwb.x0(null, nwb.Uf, false), this.c);
+        for (int i = 0; i < getChildCount(); i++) {
+            getChildAt(i).setAlpha(f);
+        }
+        invalidate();
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    public void setTopPadding(int i) {
-        this.d = i;
-    }
-
-    public void b(boolean z) {
+    public final void updateColors() {
+        try {
+            if (this.d) {
+                this.c = nwb.x0(null, nwb.Di, false);
+            }
+            if (this.e != 0) {
+                this.e = vo2.f(this.b, nwb.x0(null, nwb.Uf, false), this.c);
+                invalidate();
+            }
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
     }
 }

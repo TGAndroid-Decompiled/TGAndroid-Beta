@@ -1,82 +1,105 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-public final class qq4 extends FrameLayout {
-    public final ao a;
-    public final ao b;
+import java.util.List;
+public final class qq4 implements ma4 {
+    public final z58 a = new z58(4);
+    public final z58 b = new z58(9);
+    public final z58 c = new z58(11);
+    public final z58 d = new z58();
+    public final k2a e;
+    public oa4 f;
+    public byte g;
+    public boolean h;
+    public long i;
+    public int j;
+    public short k;
+    public int l;
+    public long m;
+    public boolean n;
+    public h50 o;
+    public apc p;
 
-    public qq4(Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        ao aoVar = new ao(context, true, true, false);
-        this.a = aoVar;
-        aoVar.setTextSize(ul.M(15.0f));
-        aoVar.setTypeface(ul.o());
-        int i4 = svb.L6;
-        qwb.U(aoVar, i4, null);
-        if (fg6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        aoVar.setGravity(i);
-        if (fg6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(aoVar, n0f.d(-1, 20.0f, i2 | 80, 21.0f, 15.0f, 21.0f, 2.0f));
-        ao aoVar2 = new ao(context, true, true, true);
-        this.b = aoVar2;
-        aoVar2.b(0.45f, 250L, n63.h);
-        aoVar2.setTextSize(ul.M(15.0f));
-        qwb.U(aoVar2, i4, null);
-        if (fg6.a0) {
-            i3 = 3;
-        } else {
-            i3 = 5;
-        }
-        aoVar2.setGravity(i3);
-        addView(aoVar2, n0f.d(-2, 20.0f, (fg6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
-        WeakHashMap weakHashMap = gpc.a;
-        new uoc(2131296686, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
+    public qq4() {
+        ?? m43Var = new m43(new zq3());
+        m43Var.b = -9223372036854775807L;
+        m43Var.c = new long[0];
+        m43Var.d = new long[0];
+        this.e = m43Var;
+        this.g = (byte) 1;
     }
 
-    public final void a(String str, Runnable runnable) {
-        ao aoVar = this.b;
-        aoVar.c(str, !fg6.a0, true);
-        aoVar.setOnClickListener(new hn3(runnable, (byte) 3));
+    @Override
+    public final int b(defpackage.na4 r34, defpackage.e31 r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qq4.b(na4, e31):int");
     }
 
-    public final void b(String str, boolean z) {
-        boolean z2;
-        ao aoVar = this.a;
-        if (z) {
-            aoVar.a();
-            if (!fg6.a0) {
-                z2 = true;
-                aoVar.c(str, z2, true);
+    @Override
+    public final boolean c(na4 na4Var) {
+        z58 z58Var = this.a;
+        md3 md3Var = (md3) na4Var;
+        md3Var.d(z58Var.a, 0, 3, false);
+        z58Var.N(0);
+        if (z58Var.D() == 4607062) {
+            md3Var.d(z58Var.a, 0, 2, false);
+            z58Var.N(0);
+            if ((z58Var.H() & 250) == 0) {
+                md3Var.d(z58Var.a, 0, 4, false);
+                z58Var.N(0);
+                int m = z58Var.m();
+                md3Var.f = 0;
+                md3Var.a(m, false);
+                md3Var.d(z58Var.a, 0, 4, false);
+                z58Var.N(0);
+                if (z58Var.m() == 0) {
+                    return true;
+                }
             }
         }
-        z2 = false;
-        aoVar.c(str, z2, true);
+        return false;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setText(this.a.getText());
+    public final void d(long j, long j2) {
+        if (j == 0) {
+            this.g = (byte) 1;
+            this.h = false;
+        } else {
+            this.g = (byte) 3;
+        }
+        this.j = 0;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final List e() {
+        au5 au5Var = cu5.b;
+        return mh9.e;
+    }
+
+    @Override
+    public final void f(oa4 oa4Var) {
+        this.f = oa4Var;
+    }
+
+    public final z58 g(md3 md3Var) {
+        int i = this.l;
+        z58 z58Var = this.d;
+        byte[] bArr = z58Var.a;
+        if (i > bArr.length) {
+            z58Var.L(0, new byte[Math.max(bArr.length << 1, i)]);
+        } else {
+            z58Var.N(0);
+        }
+        z58Var.M(this.l);
+        md3Var.c(z58Var.a, 0, this.l, false);
+        return z58Var;
+    }
+
+    @Override
+    public final ma4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

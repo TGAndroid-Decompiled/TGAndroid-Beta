@@ -1,61 +1,49 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class my0 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final oy0 b;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.view.View;
+public final class my0 extends ty0 {
+    public final vy0 I;
 
-    public my0(oy0 oy0Var, byte b) {
-        this.a = b;
-        this.b = oy0Var;
+    public my0(vy0 vy0Var, Context context) {
+        super(vy0Var, context);
+        this.I = vy0Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        byte b = this.a;
-        oy0 oy0Var = this.b;
-        switch (b) {
-            case 0:
-                qy0 qy0Var = oy0Var.H;
-                qy0Var.b.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                qy0Var.b0();
-                qy0Var.j0(qy0Var.b.getTranslationY());
-                oy0Var.invalidate();
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oy0Var.E = floatValue;
-                qy0 qy0Var2 = oy0Var.H;
-                qy0Var2.b.setTranslationX(floatValue);
-                qy0Var2.c.invalidate();
-                return;
-            case 2:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oy0Var.E = floatValue2;
-                qy0 qy0Var3 = oy0Var.H;
-                qy0Var3.b.setTranslationX(floatValue2);
-                qy0Var3.c.invalidate();
-                return;
-            case 3:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qy0 qy0Var4 = oy0Var.H;
-                rc rcVar = qy0Var4.Y;
-                if (qy0Var4.n0) {
-                    i = (int) (qy0Var4.o0 * floatValue3);
-                } else {
-                    i = 0;
-                }
-                rcVar.setAlpha(i);
-                return;
-            default:
-                qy0 qy0Var5 = oy0Var.H;
-                hy0 hy0Var = qy0Var5.c;
-                if (hy0Var != null) {
-                    hy0Var.invalidate();
-                }
-                qy0Var5.b0();
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.I.T(canvas);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        try {
+            return super.drawChild(canvas, view, j);
+        } catch (Exception e) {
+            mf4.g(e, true);
+            return true;
         }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        setTag(2131296353, new zz((byte) 3));
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        vy0 vy0Var = this.I;
+        vy0Var.f = null;
+        vy0Var.c.requestApplyInsets();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        setTag(2131296353, null);
     }
 }

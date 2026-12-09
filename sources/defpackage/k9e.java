@@ -1,24 +1,23 @@
 package defpackage;
 
 import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
 import android.os.Parcelable;
 public final class k9e extends c4 {
-    public static final Parcelable.Creator<k9e> CREATOR = new u2e((byte) 26);
+    public static final Parcelable.Creator<k9e> CREATOR = new n3e((byte) 24);
     public final int a;
-    public final ParcelFileDescriptor b;
+    public final g3e b;
 
-    public k9e(int i, ParcelFileDescriptor parcelFileDescriptor) {
+    public k9e(int i, g3e g3eVar) {
         this.a = i;
-        this.b = parcelFileDescriptor;
+        this.b = g3eVar;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 2, 4);
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 2, 4);
         parcel.writeInt(this.a);
-        u6f.k(parcel, 3, this.b, i | 1);
-        u6f.s(parcel, r);
+        r7f.k(parcel, 3, this.b, i);
+        r7f.s(parcel, r);
     }
 }

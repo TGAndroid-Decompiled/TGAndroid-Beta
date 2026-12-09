@@ -1,35 +1,27 @@
 package defpackage;
-public final class cnf extends xrf {
-    private static final cnf zzb;
-    private int zzd;
-    private long zze;
-    private long zzf;
-    private fsf zzg = ttf.d;
 
-    static {
-        cnf cnfVar = new cnf();
-        zzb = cnfVar;
-        xrf.e(cnf.class, cnfVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class cnf extends c4 {
+    public static final Parcelable.Creator<cnf> CREATOR = new ydf((byte) 18);
+    public final int a;
+    public final ArrayList b;
+    public final vze c;
+
+    public cnf(int i, ArrayList arrayList, vze vzeVar) {
+        this.a = i;
+        this.b = arrayList;
+        this.c = vzeVar;
     }
 
     @Override
-    public final Object h(int i, xrf xrfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new wrf(zzb);
-                }
-                return new cnf();
-            }
-            return new utf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဂ\u0000\u0002ဂ\u0001\u0003\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", fnf.class});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        r7f.p(parcel, 2, this.b);
+        r7f.k(parcel, 3, this.c, i);
+        r7f.s(parcel, r);
     }
 }

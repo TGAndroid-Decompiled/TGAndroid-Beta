@@ -1,318 +1,88 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Switch;
-public final class nsb extends FrameLayout {
-    public int a;
-    public final TextView b;
-    public final TextView c;
-    public final Switch d;
-    public boolean e;
-    public LinearLayout f;
-    public ao h;
-    public View n;
-    public m82 r;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class nsb implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public nsb(Context context) {
-        super(context);
-        int i;
-        int i2;
-        float f;
-        float f2;
-        int i3;
-        int i4;
-        float f3;
-        float f4;
-        TextView textView = new TextView(context);
-        this.b = textView;
-        qwb.X(textView, svb.G6, null);
-        er8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (fg6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        boolean z = fg6.a0;
-        if (z) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        int i5 = i2 | 48;
-        if (z) {
-            f = 64.0f;
-        } else {
-            f = 21.0f;
-        }
-        if (z) {
-            f2 = 21.0f;
-        } else {
-            f2 = 64.0f;
-        }
-        addView(textView, n0f.d(-2, -1.0f, i5, f, 0.0f, f2, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        qwb.X(textView2, svb.z6, null);
-        textView2.setTextSize(1, 13.0f);
-        if (fg6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        textView2.setGravity(i3);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setPadding(0, 0, 0, 0);
-        textView2.setEllipsize(truncateAt);
-        boolean z2 = fg6.a0;
-        if (z2) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        int i6 = i4 | 48;
-        if (z2) {
-            f3 = 64.0f;
-        } else {
-            f3 = 21.0f;
-        }
-        if (z2) {
-            f4 = 21.0f;
-        } else {
-            f4 = 64.0f;
-        }
-        addView(textView2, n0f.d(-2, -2.0f, i6, f3, 35.0f, f4, 0.0f));
-        Switch r2 = new Switch(context, null);
-        this.d = r2;
-        r2.setDrawIconType(1);
-        addView(r2, n0f.d(37, 40.0f, (fg6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
-    }
-
-    public final void a(Runnable runnable, String str, boolean z) {
-        float f;
-        int i;
-        if (this.f == null) {
-            LinearLayout linearLayout = new LinearLayout(getContext());
-            this.f = linearLayout;
-            linearLayout.setOrientation(0);
-            ao aoVar = new ao(getContext(), false, true, true);
-            this.h = aoVar;
-            aoVar.setTextSize(ul.M(14.0f));
-            this.h.getDrawable().K = true;
-            ao aoVar2 = this.h;
-            int i2 = svb.G6;
-            qwb.U(aoVar2, i2, null);
-            this.h.setTypeface(ul.o());
-            this.h.b(0.4f, 320L, n63.h);
-            this.f.addView(this.h, n0f.c(20.0f, -2));
-            this.n = new View(getContext());
-            Drawable mutate = getContext().getResources().getDrawable(2131230874).mutate();
-            qwb.x(this, mutate, i2, null, PorterDuff.Mode.MULTIPLY);
-            this.n.setBackground(mutate);
-            this.f.addView(this.n, n0f.r(16, 16, 16));
-            this.f.setClipChildren(false);
-            setClipChildren(false);
-            addView(this.f, n0f.e(-2, -2, 16));
-            m82 m82Var = new m82(getContext(), (byte) 27);
-            this.r = m82Var;
-            m82Var.setBackground(svb.f0(svb.x0(null, svb.i6, false), 2, -1));
-            m82 m82Var2 = this.r;
-            if (fg6.a0) {
-                i = 3;
-            } else {
-                i = 5;
-            }
-            addView(m82Var2, n0f.e(76, -1, i));
-        }
-        this.h.setText(str);
-        this.n.animate().cancel();
-        ViewPropertyAnimator animate = this.n.animate();
-        if (z) {
-            f = 0.0f;
-        } else {
-            f = 180.0f;
-        }
-        animate.rotation(f).setDuration(340L).setInterpolator(n63.h).start();
-        this.r.setOnClickListener(new hn3(runnable, (byte) 9));
-    }
-
-    public final void b(boolean z, boolean z2) {
-        float f;
-        float f2;
-        super.setEnabled(z);
-        Switch r0 = this.d;
-        TextView textView = this.c;
-        TextView textView2 = this.b;
-        float f3 = 0.5f;
-        if (z2) {
-            textView2.clearAnimation();
-            textView.clearAnimation();
-            r0.clearAnimation();
-            ViewPropertyAnimator animate = textView2.animate();
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.5f;
-            }
-            animate.alpha(f).start();
-            ViewPropertyAnimator animate2 = textView.animate();
-            if (z) {
-                f2 = 1.0f;
-            } else {
-                f2 = 0.5f;
-            }
-            animate2.alpha(f2).start();
-            ViewPropertyAnimator animate3 = r0.animate();
-            if (z) {
-                f3 = 1.0f;
-            }
-            animate3.alpha(f3).start();
-        } else if (z) {
-            textView2.setAlpha(1.0f);
-            textView.setAlpha(1.0f);
-            r0.setAlpha(1.0f);
-        } else {
-            r0.setAlpha(0.5f);
-            textView2.setAlpha(0.5f);
-            textView.setAlpha(0.5f);
-        }
-    }
-
-    public final void c(String str, boolean z, boolean z2) {
-        d(str, z, z2, false);
-    }
-
-    public final void d(String str, boolean z, boolean z2, boolean z3) {
-        TextView textView = this.b;
-        textView.setText(str);
-        this.d.c(z, z3);
-        this.e = z2;
-        this.c.setVisibility(8);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        layoutParams.height = -1;
-        layoutParams.topMargin = 0;
-        textView.setLayoutParams(layoutParams);
-        setWillNotDraw(!z2);
-    }
-
-    public Switch getCheckBox() {
-        return this.d;
+    public nsb(int i, String str, VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 1;
+        this.c = voIPService;
+        this.d = tLObject;
+        this.b = i;
+        this.e = str;
+        this.f = tL_error;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.e) {
-            if (fg6.a0) {
-                M = 0.0f;
-            } else {
-                M = ul.M(20.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (fg6.a0) {
-                i = ul.M(20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, svb.j0);
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.d.h);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        LinearLayout linearLayout = this.f;
-        if (linearLayout != null) {
-            boolean z2 = fg6.a0;
-            TextView textView = this.b;
-            if (z2) {
-                linearLayout.setTranslationX((textView.getLeft() - this.f.getMeasuredWidth()) - ul.M(8.0f));
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        int i = this.b;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                rsb rsbVar = (rsb) obj4;
+                ArrayList arrayList = (ArrayList) obj3;
+                wn6 wn6Var = (wn6) obj2;
+                wn6 wn6Var2 = (wn6) obj;
+                ArrayList arrayList2 = rsbVar.o;
+                wn6 wn6Var3 = rsbVar.i;
+                wn6 wn6Var4 = rsbVar.h;
+                ArrayList arrayList3 = rsbVar.g;
+                if (i == rsbVar.c) {
+                    arrayList3.clear();
+                    arrayList3.addAll(arrayList);
+                    wn6Var4.b();
+                    for (int i2 = 0; i2 < wn6Var.m(); i2++) {
+                        wn6Var4.k(wn6Var.j(i2), (TLRPC.User) wn6Var.n(i2));
+                    }
+                    wn6Var3.b();
+                    for (int i3 = 0; i3 < wn6Var2.m(); i3++) {
+                        wn6Var3.k(wn6Var2.j(i3), (TLRPC.Chat) wn6Var2.n(i3));
+                    }
+                    rsbVar.e = true;
+                    rsbVar.f = false;
+                    if (rsbVar.d == 0 && !arrayList3.isEmpty()) {
+                        rsbVar.d = ((Long) arrayList3.get(0)).longValue();
+                    }
+                    ArrayList arrayList4 = new ArrayList(arrayList2);
+                    arrayList2.clear();
+                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
+                        osb osbVar = (osb) arrayList4.get(i4);
+                        rsbVar.c(osbVar.a, osbVar.b);
+                    }
+                    return;
+                }
                 return;
-            }
-            linearLayout.setTranslationX(ul.M(8.0f) + textView.getRight());
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.c.getVisibility() == 0) {
-            f = 64.0f;
-        } else {
-            f = 50.0f;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(ul.M(f) + (this.e ? 1 : 0), 1073741824));
-    }
-
-    public void setChecked(boolean z) {
-        this.d.c(z, true);
-    }
-
-    @Override
-    public void setEnabled(boolean z) {
-        super.setEnabled(z);
-        TextView textView = this.b;
-        textView.clearAnimation();
-        TextView textView2 = this.c;
-        textView2.clearAnimation();
-        Switch r2 = this.d;
-        r2.clearAnimation();
-        if (z) {
-            textView.setAlpha(1.0f);
-            textView2.setAlpha(1.0f);
-            r2.setAlpha(1.0f);
-            ao aoVar = this.h;
-            if (aoVar != null) {
-                aoVar.setAlpha(1.0f);
-            }
-            View view = this.n;
-            if (view != null) {
-                view.setAlpha(1.0f);
+            case 1:
+                ((VoIPService) obj4).lambda$startConferenceGroupCall$36((TLObject) obj3, i, (String) obj2, (TLRPC.TL_error) obj);
                 return;
-            }
-            return;
-        }
-        r2.setAlpha(0.5f);
-        textView.setAlpha(0.5f);
-        textView2.setAlpha(0.5f);
-        ao aoVar2 = this.h;
-        if (aoVar2 != null) {
-            aoVar2.setAlpha(0.6f);
-        }
-        View view2 = this.n;
-        if (view2 != null) {
-            view2.setAlpha(0.6f);
+            default:
+                zc0 zc0Var = (zc0) obj3;
+                TLRPC.User user = (TLRPC.User) obj2;
+                ((int[]) obj4)[0] = i;
+                zc0Var.q(user);
+                ((lf0) obj).g(user, zc0Var);
+                return;
         }
     }
 
-    public void setIcon(int i) {
-        this.d.setIcon(i);
+    public nsb(Object obj, int i, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
     }
 }

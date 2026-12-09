@@ -1,48 +1,17 @@
 package defpackage;
-public final class gwd implements oxd {
-    public final byte a;
+public final class gwd implements sy7 {
+    public static final gwd a = new Object();
 
-    public gwd(int i) {
-        this.a = i;
+    static {
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)));
     }
 
     @Override
-    public final Class annotationType() {
-        return oxd.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof oxd) {
-                oxd oxdVar = (oxd) obj;
-                if (this.a == oxdVar.zza() && ixd.a.equals(oxdVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (ixd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ixd.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final ixd zzb() {
-        return ixd.a;
+        throw new ClassCastException();
     }
 }

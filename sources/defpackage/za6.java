@@ -1,27 +1,17 @@
 package defpackage;
-public final class za6 implements Runnable {
-    public final byte a;
-    public final ab6 b;
-    public final eb6 c;
 
-    public za6(ab6 ab6Var, eb6 eb6Var, byte b) {
-        this.a = b;
-        this.b = ab6Var;
-        this.c = eb6Var;
+import android.content.Context;
+public final class za6 extends u69 {
+    public final cb6 p1;
+
+    public za6(cb6 cb6Var, Context context, String str, String str2, String str3) {
+        super(context, str, str2, str3, false);
+        this.p1 = cb6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        eb6 eb6Var = this.c;
-        ab6 ab6Var = this.b;
-        switch (b) {
-            case 0:
-                ab6Var.l(eb6Var, false);
-                return;
-            default:
-                ab6Var.l(eb6Var, false);
-                return;
-        }
+    public final void dismiss() {
+        super.dismiss();
+        this.p1.F = null;
     }
 }

@@ -1,40 +1,290 @@
 package defpackage;
 
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
+import android.content.Context;
 import android.view.View;
-public final class e2b implements View.OnClickListener {
-    public final byte a;
-    public final i2b b;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_stars;
+public final class e2b extends FrameLayout {
+    public final r25 a;
+    public final FrameLayout b;
+    public final lf0 c;
+    public final TextView d;
+    public final FrameLayout e;
+    public final ImageView f;
+    public TL_stars.StarGift h;
+    public boolean n;
 
-    public e2b(i2b i2bVar, byte b) {
-        this.a = b;
-        this.b = i2bVar;
+    public e2b(Context context) {
+        super(context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        addView(frameLayout, k1f.d(-1, -1.0f, 119, 6.0f, 6.0f, 6.0f, 6.0f));
+        frameLayout.setBackground(nwb.b0(bm.M(18.0f), nwb.r1(0.12f, -4530177)));
+        frameLayout.setForeground(new u2b(bm.M(18.0f), 0));
+        ImageView imageView = new ImageView(context);
+        imageView.setImageResource(2131231083);
+        imageView.setScaleX(1.25f);
+        imageView.setScaleY(1.25f);
+        frameLayout.addView(imageView, k1f.e(24, 24, 17));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.b = frameLayout2;
+        r25 r25Var = new r25(frameLayout2, null, false);
+        this.a = r25Var;
+        frameLayout2.setBackground(r25Var);
+        r25Var.t = bm.M(18.0f);
+        r25Var.w = false;
+        frameLayout.addView(frameLayout2, k1f.e(-1, -1, 119));
+        frameLayout2.setAlpha(0.0f);
+        frameLayout2.setScaleX(0.6f);
+        frameLayout2.setScaleY(0.6f);
+        lf0 lf0Var = new lf0(context);
+        this.c = lf0Var;
+        frameLayout2.addView(lf0Var, k1f.e(52, 52, 17));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setPadding(bm.M(5.0f), 0, bm.M(5.0f), 0);
+        textView.setGravity(17);
+        textView.setTypeface(bm.o());
+        textView.setTextSize(1, 10.0f);
+        textView.setTextColor(-1);
+        textView.setAlpha(0.0f);
+        addView(textView, k1f.d(-2, 15.33f, 51, 2.0f, 0.0f, 2.0f, 0.0f));
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        this.e = frameLayout3;
+        frameLayout3.setAlpha(0.0f);
+        addView(frameLayout3, k1f.d(20, 20.0f, 53, 2.0f, 0.0f, 2.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.f = imageView2;
+        imageView2.setImageResource(2131232106);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        frameLayout3.addView(imageView2, k1f.e(12, 12, 17));
+        b(false, false);
+    }
+
+    public final void a(TL_stars.StarGift starGift, boolean z) {
+        boolean z2;
+        this.h = starGift;
+        if (starGift != null) {
+            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) s5b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class);
+            r25 r25Var = this.a;
+            r25Var.e(stargiftattributebackdrop);
+            r25Var.f((TL_stars.starGiftAttributePattern) s5b.i(starGift.attributes, TL_stars.starGiftAttributePattern.class));
+            y7b.e1(this.c.getImageReceiver(), ((TL_stars.starGiftAttributeModel) s5b.i(starGift.attributes, TL_stars.starGiftAttributeModel.class)).document, 52);
+            int a = nwb.a(-0.05f, -0.15f, nwb.r1(0.88f, stargiftattributebackdrop.edge_color | (-16777216)));
+            String J0 = fc.J0(starGift.craft_chance_permille);
+            TextView textView = this.d;
+            textView.setText(J0);
+            textView.setBackground(new u2b(bm.M(10.0f), a));
+            this.e.setBackground(new u2b(bm.M(10.0f), a));
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        b(z2, z);
+    }
+
+    public final void b(final boolean z, boolean z2) {
+        float f;
+        float f2;
+        float f3;
+        int i;
+        float f4;
+        float f5;
+        int i2;
+        float f6;
+        FrameLayout frameLayout = this.b;
+        frameLayout.animate().cancel();
+        TextView textView = this.d;
+        textView.animate().cancel();
+        FrameLayout frameLayout2 = this.e;
+        frameLayout2.animate().cancel();
+        float f7 = 0.6f;
+        float f8 = 0.0f;
+        int i3 = 0;
+        if (!z2) {
+            if (z) {
+                i = 0;
+            } else {
+                i = 8;
+            }
+            frameLayout.setVisibility(i);
+            if (z) {
+                f4 = 1.0f;
+            } else {
+                f4 = 0.6f;
+            }
+            frameLayout.setScaleX(f4);
+            if (z) {
+                f7 = 1.0f;
+            }
+            frameLayout.setScaleY(f7);
+            if (z) {
+                f5 = 1.0f;
+            } else {
+                f5 = 0.0f;
+            }
+            frameLayout.setAlpha(f5);
+            if (z) {
+                i2 = 0;
+            } else {
+                i2 = 8;
+            }
+            textView.setVisibility(i2);
+            if (z) {
+                f6 = 1.0f;
+            } else {
+                f6 = 0.0f;
+            }
+            textView.setAlpha(f6);
+            if (!z) {
+                i3 = 8;
+            }
+            frameLayout2.setVisibility(i3);
+            if (z) {
+                f8 = 1.0f;
+            }
+            frameLayout2.setAlpha(f8);
+            return;
+        }
+        frameLayout.setVisibility(0);
+        ViewPropertyAnimator animate = frameLayout.animate();
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.6f;
+        }
+        ViewPropertyAnimator scaleX = animate.scaleX(f);
+        if (z) {
+            f7 = 1.0f;
+        }
+        ViewPropertyAnimator scaleY = scaleX.scaleY(f7);
+        if (z) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        ViewPropertyAnimator alpha = scaleY.alpha(f2);
+        t63 t63Var = t63.h;
+        alpha.setInterpolator(t63Var).setDuration(420L).withEndAction(new Runnable(this) {
+            public final e2b b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r3;
+                boolean z3 = z;
+                e2b e2bVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (!z3) {
+                            e2bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        if (!z3) {
+                            e2bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    default:
+                        if (!z3) {
+                            e2bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                }
+            }
+        }).start();
+        textView.setVisibility(0);
+        ViewPropertyAnimator animate2 = textView.animate();
+        if (z) {
+            f3 = 1.0f;
+        } else {
+            f3 = 0.0f;
+        }
+        animate2.alpha(f3).setInterpolator(t63Var).setDuration(420L).withEndAction(new Runnable(this) {
+            public final e2b b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r3;
+                boolean z3 = z;
+                e2b e2bVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (!z3) {
+                            e2bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        if (!z3) {
+                            e2bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    default:
+                        if (!z3) {
+                            e2bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                }
+            }
+        }).start();
+        frameLayout2.setVisibility(0);
+        ViewPropertyAnimator animate3 = frameLayout2.animate();
+        if (z) {
+            f8 = 1.0f;
+        }
+        animate3.alpha(f8).setInterpolator(t63Var).setDuration(420L).withEndAction(new Runnable(this) {
+            public final e2b b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r3;
+                boolean z3 = z;
+                e2b e2bVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (!z3) {
+                            e2bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        if (!z3) {
+                            e2bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    default:
+                        if (!z3) {
+                            e2bVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                }
+            }
+        }).start();
     }
 
     @Override
-    public final void onClick(View view) {
-        View.OnClickListener onClickListener;
-        byte b = this.a;
-        i2b i2bVar = this.b;
-        switch (b) {
-            case 0:
-                CharSequence text = i2bVar.w.getText();
-                if (text instanceof Spanned) {
-                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
-                    if (clickableSpanArr.length > 0) {
-                        clickableSpanArr[0].onClick(view);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (i2bVar.P.getVisibility() == 0 && (onClickListener = i2bVar.a0) != null) {
-                    onClickListener.onClick(view);
-                    return;
-                }
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(76.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(76.0f), 1073741824));
     }
 }

@@ -1,15 +1,38 @@
 package defpackage;
 
-import android.webkit.DownloadListener;
-public final class pw0 implements DownloadListener {
-    public final qw0 a;
+import android.content.DialogInterface;
+import android.webkit.JsResult;
+public final class pw0 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final boolean[] b;
+    public final JsResult c;
 
-    public pw0(qw0 qw0Var) {
-        this.a = qw0Var;
+    public pw0(boolean[] zArr, JsResult jsResult, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = jsResult;
     }
 
     @Override
-    public final void onDownloadStart(java.lang.String r12, java.lang.String r13, java.lang.String r14, java.lang.String r15, long r16) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pw0.onDownloadStart(java.lang.String, java.lang.String, java.lang.String, java.lang.String, long):void");
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        JsResult jsResult = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    return;
+                }
+                return;
+        }
     }
 }

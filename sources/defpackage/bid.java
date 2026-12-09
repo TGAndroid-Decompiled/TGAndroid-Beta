@@ -1,137 +1,169 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.data.DataHolder;
-public abstract class bid extends gcd implements IInterface {
-    public bid() {
-        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
-    }
+import j$.util.List;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
+public abstract class bid extends gdd implements List, RandomAccess, j$.util.List {
+    public static final yhd n = new yhd(did.w, 0);
 
-    public void T(gqe gqeVar) {
-        throw new UnsupportedOperationException();
-    }
-
-    public void U() {
+    @Override
+    public final void add(int i, Object obj) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        switch (i) {
-            case 2:
-                o7e o7eVar = (o7e) fud.a(parcel, o7e.CREATOR);
-                throw pvb.m(parcel);
-            case 3:
-                yne yneVar = (yne) fud.a(parcel, yne.CREATOR);
-                throw pvb.m(parcel);
-            case 4:
-                r8e r8eVar = (r8e) fud.a(parcel, r8e.CREATOR);
-                throw pvb.m(parcel);
-            case 5:
-                DataHolder dataHolder = (DataHolder) fud.a(parcel, DataHolder.CREATOR);
-                throw pvb.m(parcel);
-            case 6:
-                g3e g3eVar = (g3e) fud.a(parcel, g3e.CREATOR);
-                throw pvb.m(parcel);
-            case 7:
-                fud.b(parcel);
-                T((gqe) fud.a(parcel, gqe.CREATOR));
-                break;
-            case 8:
-                k9e k9eVar = (k9e) fud.a(parcel, k9e.CREATOR);
-                throw pvb.m(parcel);
-            case 9:
-                t9e t9eVar = (t9e) fud.a(parcel, t9e.CREATOR);
-                throw pvb.m(parcel);
-            case 10:
-                i8e i8eVar = (i8e) fud.a(parcel, i8e.CREATOR);
-                throw pvb.m(parcel);
-            case 11:
-                Status status = (Status) fud.a(parcel, Status.CREATOR);
-                fud.b(parcel);
-                U();
-                break;
-            case 12:
-                yqe yqeVar = (yqe) fud.a(parcel, yqe.CREATOR);
-                throw pvb.m(parcel);
-            case 13:
-                x7e x7eVar = (x7e) fud.a(parcel, x7e.CREATOR);
-                throw pvb.m(parcel);
-            case 14:
-                ome omeVar = (ome) fud.a(parcel, ome.CREATOR);
-                throw pvb.m(parcel);
-            case 15:
-                gvd gvdVar = (gvd) fud.a(parcel, gvd.CREATOR);
-                throw pvb.m(parcel);
-            case 16:
-                gvd gvdVar2 = (gvd) fud.a(parcel, gvd.CREATOR);
-                throw pvb.m(parcel);
-            case 17:
-                o4e o4eVar = (o4e) fud.a(parcel, o4e.CREATOR);
-                throw pvb.m(parcel);
-            case 18:
-                a5e a5eVar = (a5e) fud.a(parcel, a5e.CREATOR);
-                throw pvb.m(parcel);
-            case 19:
-                wsd wsdVar = (wsd) fud.a(parcel, wsd.CREATOR);
-                throw pvb.m(parcel);
-            case 20:
-                gtd gtdVar = (gtd) fud.a(parcel, gtd.CREATOR);
-                throw pvb.m(parcel);
-            case 21:
-            case 24:
-            case 25:
-            case 31:
-            case 32:
-            case 33:
-            default:
-                return false;
-            case 22:
-                c4e c4eVar = (c4e) fud.a(parcel, c4e.CREATOR);
-                throw pvb.m(parcel);
-            case 23:
-                r3e r3eVar = (r3e) fud.a(parcel, r3e.CREATOR);
-                throw pvb.m(parcel);
-            case 26:
-                wbe wbeVar = (wbe) fud.a(parcel, wbe.CREATOR);
-                throw pvb.m(parcel);
-            case 27:
-                woe woeVar = (woe) fud.a(parcel, woe.CREATOR);
-                throw pvb.m(parcel);
-            case 28:
-                m5e m5eVar = (m5e) fud.a(parcel, m5e.CREATOR);
-                throw pvb.m(parcel);
-            case 29:
-                v6e v6eVar = (v6e) fud.a(parcel, v6e.CREATOR);
-                throw pvb.m(parcel);
-            case 30:
-                x5e x5eVar = (x5e) fud.a(parcel, x5e.CREATOR);
-                throw pvb.m(parcel);
-            case 34:
-                upe upeVar = (upe) fud.a(parcel, upe.CREATOR);
-                throw pvb.m(parcel);
-            case 35:
-                a9e a9eVar = (a9e) fud.a(parcel, a9e.CREATOR);
-                throw pvb.m(parcel);
-            case 36:
-                mne mneVar = (mne) fud.a(parcel, mne.CREATOR);
-                throw pvb.m(parcel);
-            case 37:
-                b7e b7eVar = (b7e) fud.a(parcel, b7e.CREATOR);
-                throw pvb.m(parcel);
-            case 38:
-                vvd vvdVar = (vvd) fud.a(parcel, vvd.CREATOR);
-                throw pvb.m(parcel);
-            case 39:
-                dae daeVar = (dae) fud.a(parcel, dae.CREATOR);
-                throw pvb.m(parcel);
-            case 40:
-                jmf jmfVar = (jmf) fud.a(parcel, jmf.CREATOR);
-                throw pvb.m(parcel);
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
         }
-        parcel2.writeNoException();
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        Object next;
+        Object next2;
+        if (obj != this) {
+            if (obj instanceof List) {
+                List list = (List) obj;
+                int size = size();
+                if (size == list.size()) {
+                    if (list instanceof RandomAccess) {
+                        for (int i = 0; i < size; i++) {
+                            Object obj2 = get(i);
+                            Object obj3 = list.get(i);
+                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
+                            }
+                        }
+                        return true;
+                    }
+                    yhd listIterator = listIterator(0);
+                    Iterator it = list.iterator();
+                    while (true) {
+                        if (listIterator.hasNext()) {
+                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
+                                break;
+                            }
+                        } else if (!it.hasNext()) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
         return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public int l(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void replaceAll(UnaryOperator unaryOperator) {
+        List.CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void sort(Comparator comparator) {
+        List.CC.$default$sort(this, comparator);
+    }
+
+    @Override
+    public bid subList(int i, int i2) {
+        gdf.b(i, i2, size());
+        int i3 = i2 - i;
+        if (i3 == size()) {
+            return this;
+        }
+        if (i3 == 0) {
+            return did.w;
+        }
+        return new aid(this, i, i3);
+    }
+
+    @Override
+    public final yhd listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            if (isEmpty()) {
+                return n;
+            }
+            return new yhd(this, i);
+        }
+        hu3.g(gdf.c(i, size, "index"));
+        return null;
     }
 }

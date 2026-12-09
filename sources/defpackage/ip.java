@@ -1,52 +1,54 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.WeakHashMap;
-public final class ip implements Runnable {
-    public final byte a;
-    public final tp b;
+import j$.util.Objects;
+import java.util.Arrays;
+public final class ip extends kr5 {
+    public final String b;
+    public final String c;
+    public final short d;
+    public final byte[] e;
 
-    public ip(tp tpVar, byte b) {
-        this.a = b;
-        this.b = tpVar;
+    public ip(int i, String str, String str2, byte[] bArr) {
+        super("APIC");
+        this.b = str;
+        this.c = str2;
+        this.d = i;
+        this.e = bArr;
     }
 
     @Override
-    public final void run() {
-        ViewGroup viewGroup;
-        byte b = this.a;
-        tp tpVar = this.b;
-        switch (b) {
-            case 0:
-                if ((tpVar.j0 & 1) != 0) {
-                    tpVar.j(0);
+    public final void b(ez6 ez6Var) {
+        ez6Var.a(this.d, this.e);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && ip.class == obj.getClass()) {
+                ip ipVar = (ip) obj;
+                if (this.d == ipVar.d && this.b.equals(ipVar.b) && Objects.equals(this.c, ipVar.c) && Arrays.equals(this.e, ipVar.e)) {
+                    return true;
                 }
-                if ((tpVar.j0 & 4096) != 0) {
-                    tpVar.j(108);
-                }
-                tpVar.i0 = false;
-                tpVar.j0 = 0;
-                return;
-            default:
-                tpVar.F.showAtLocation(tpVar.E, 55, 0, 0);
-                xqc xqcVar = tpVar.H;
-                if (xqcVar != null) {
-                    xqcVar.b();
-                }
-                if (tpVar.J && (viewGroup = tpVar.K) != null) {
-                    WeakHashMap weakHashMap = gpc.a;
-                    if (viewGroup.isLaidOut()) {
-                        tpVar.E.setAlpha(0.0f);
-                        xqc a = gpc.a(tpVar.E);
-                        a.a(1.0f);
-                        tpVar.H = a;
-                        a.d(new jp(this, (byte) 0));
-                        return;
-                    }
-                }
-                tpVar.E.setAlpha(1.0f);
-                tpVar.E.setVisibility(0);
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2 = lu2.i((527 + this.d) * 31, 31, this.b);
+        String str = this.c;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        return Arrays.hashCode(this.e) + ((i2 + i) * 31);
+    }
+
+    @Override
+    public final String toString() {
+        return this.a + ": mimeType=" + this.b + ", description=" + this.c;
     }
 }

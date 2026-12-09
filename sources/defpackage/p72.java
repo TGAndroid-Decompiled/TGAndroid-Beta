@@ -1,28 +1,19 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class p72 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final t72 b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class p72 extends yc0 {
+    public final q72 F;
 
-    public p72(t72 t72Var, byte b) {
-        this.a = b;
-        this.b = t72Var;
+    public p72(q72 q72Var, Context context) {
+        super(context);
+        this.F = q72Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        t72 t72Var = this.b;
-        switch (b) {
-            case 0:
-                t72Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t72Var.invalidate();
-                return;
-            default:
-                t72Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t72Var.invalidate();
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.F.x;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(chatAttachAlertPhotoLayout.W0, 1073741824), View.MeasureSpec.makeMeasureSpec(chatAttachAlertPhotoLayout.W0, 1073741824));
     }
 }

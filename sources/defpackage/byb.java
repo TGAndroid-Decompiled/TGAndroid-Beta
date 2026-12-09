@@ -1,8 +1,12 @@
 package defpackage;
-public interface byb {
-    boolean b();
 
-    boolean h();
-
-    void j(boolean z);
+import android.view.MotionEvent;
+public final class byb extends pva {
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
 }

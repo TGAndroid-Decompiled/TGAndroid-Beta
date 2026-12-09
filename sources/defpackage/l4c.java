@@ -1,26 +1,42 @@
 package defpackage;
-public enum l4c extends m4c {
+public enum l4c extends g5c {
     public l4c() {
-        super("EndTagOpen", 8);
+        super("BeforeDoctypeName", 51);
     }
 
     @Override
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        boolean j = pl1Var.j();
-        h2c h2cVar = m4c.a;
-        if (j) {
-            w1cVar.l(this);
-            w1cVar.h("</");
-            w1cVar.c = h2cVar;
-        } else if (pl1Var.o()) {
-            w1cVar.d(false);
-            w1cVar.c = m4c.r;
-        } else if (pl1Var.m('>')) {
-            w1cVar.m(this);
-            w1cVar.a(h2cVar);
-        } else {
-            w1cVar.m(this);
-            w1cVar.a(m4c.g0);
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        h2c h2cVar = q2cVar.m;
+        boolean o = ul1Var.o();
+        m4c m4cVar = g5c.q0;
+        if (o) {
+            h2cVar.s();
+            q2cVar.c = m4cVar;
+            return;
         }
+        char d = ul1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != 65535) {
+                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                        h2cVar.s();
+                        h2cVar.e.append(d);
+                        q2cVar.c = m4cVar;
+                        return;
+                    }
+                    return;
+                }
+                q2cVar.l(this);
+                h2cVar.s();
+                q2cVar.j();
+                q2cVar.c = g5c.a;
+                return;
+            }
+            return;
+        }
+        q2cVar.m(this);
+        h2cVar.s();
+        h2cVar.e.append((char) 65533);
+        q2cVar.c = m4cVar;
     }
 }

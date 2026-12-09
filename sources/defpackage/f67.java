@@ -1,12 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class f67 {
-    public final TLRPC.Document a;
-    public final Object b;
+import org.webrtc.AudioTrack;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+public final class f67 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final MediaStream b;
+    public final AudioTrack c;
 
-    public f67(Object obj, TLRPC.Document document) {
-        this.a = document;
-        this.b = obj;
+    public f67(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = audioTrack;
+    }
+
+    @Override
+    public final Object call(long j) {
+        byte b = this.a;
+        AudioTrack audioTrack = this.c;
+        MediaStream mediaStream = this.b;
+        switch (b) {
+            case 0:
+                return MediaStream.d(mediaStream, audioTrack, j);
+            default:
+                return MediaStream.g(mediaStream, audioTrack, j);
+        }
     }
 }

@@ -1,83 +1,137 @@
 package defpackage;
 
-import java.lang.reflect.Modifier;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class mx7 {
-    public static final Logger a = Logger.getLogger(mx7.class.getName());
-    public static final HashMap b = new HashMap();
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+public final class mx7 extends gf9 {
+    public final Context c;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public lx7 f;
+    public final p3a h;
+    public final NotificationsCustomSettingsActivity n;
 
-    static {
-        HashSet hashSet = new HashSet();
-        hashSet.add(bc3.class);
-        hashSet.add(bz9.class);
-        hashSet.add(wg0.class);
-        hashSet.add(x94.class);
-        hashSet.add(lx7.class);
-        hashSet.add(q19.class);
-        hashSet.add(b50.class);
-        hashSet.add(y94.class);
-        hashSet.add(iv3.class);
-        hashSet.add(sb3.class);
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            Class cls = (Class) it.next();
-            xg3 xg3Var = (xg3) cls.getAnnotation(xg3.class);
-            int[] tags = xg3Var.tags();
-            int objectTypeIndication = xg3Var.objectTypeIndication();
-            Map map = (Map) b.get(Integer.valueOf(objectTypeIndication));
-            if (map == null) {
-                map = new HashMap();
-            }
-            for (int i : tags) {
-                map.put(Integer.valueOf(i), cls);
-            }
-            b.put(Integer.valueOf(objectTypeIndication), map);
-        }
+    public mx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, Context context) {
+        this.n = notificationsCustomSettingsActivity;
+        this.c = context;
+        p3a p3aVar = new p3a(true);
+        this.h = p3aVar;
+        p3aVar.a = new dp6(this, (byte) 20);
     }
 
-    public static wg0 a(int i, ByteBuffer byteBuffer) {
-        wg0 wg0Var;
-        int i2 = pye.i(byteBuffer);
-        Integer valueOf = Integer.valueOf(i);
-        HashMap hashMap = b;
-        Map map = (Map) hashMap.get(valueOf);
-        if (map == null) {
-            map = (Map) hashMap.get(-1);
+    @Override
+    public final boolean D(ig9 ig9Var) {
+        return true;
+    }
+
+    public final Object E(int i) {
+        ArrayList arrayList = this.h.e;
+        if (i >= 0 && i < this.d.size()) {
+            return this.d.get(i);
         }
-        Class cls = (Class) map.get(Integer.valueOf(i2));
-        Logger logger = a;
-        if (cls != null && !cls.isInterface() && !Modifier.isAbstract(cls.getModifiers())) {
-            try {
-                wg0Var = (wg0) cls.newInstance();
-            } catch (Exception e) {
-                logger.log(Level.SEVERE, "Couldn't instantiate BaseDescriptor class " + cls + " for objectTypeIndication " + i + " and tag " + i2, (Throwable) e);
-                fpb.d(e);
-                return null;
+        int j = lu2.j(1, i, this.d);
+        if (j >= 0 && j < arrayList.size()) {
+            return arrayList.get(j);
+        }
+        return null;
+    }
+
+    public final void F(String str) {
+        boolean z;
+        if (this.f != null) {
+            Utilities.g.a(this.f);
+            this.f = null;
+        }
+        if (str == null) {
+            this.d.clear();
+            this.e.clear();
+            this.h.f(null, null);
+            p3a p3aVar = this.h;
+            int i = this.n.s;
+            if (i != 1 && i != 3) {
+                z = true;
+            } else {
+                z = false;
             }
+            p3aVar.g(null, true, z, true, false, 0L, false, 0, 0);
+            f();
+            return;
+        }
+        dr3 dr3Var = Utilities.g;
+        lx7 lx7Var = new lx7(this, str, (byte) 0);
+        this.f = lx7Var;
+        dr3Var.c(lx7Var, 300L);
+    }
+
+    @Override
+    public final int b() {
+        int size = this.d.size();
+        ArrayList arrayList = this.h.e;
+        if (!arrayList.isEmpty()) {
+            return arrayList.size() + 1 + size;
+        }
+        return size;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == this.d.size()) {
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(ig9 ig9Var, int i) {
+        int i2 = ig9Var.f;
+        View view = ig9Var.a;
+        boolean z = true;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                return;
+            }
+            ((bb5) view).setText(kh6.M0(2131754369, "AddToExceptions"));
+            return;
+        }
+        kjc kjcVar = (kjc) view;
+        int size = this.d.size();
+        ArrayList arrayList = this.d;
+        boolean z2 = false;
+        if (i < size) {
+            px7 px7Var = (px7) arrayList.get(i);
+            CharSequence charSequence = (CharSequence) this.e.get(i);
+            if (i == this.d.size() - 1) {
+                z = false;
+            }
+            kjcVar.f(px7Var, charSequence, z);
+            kjcVar.setAddButtonVisible(false);
+            return;
+        }
+        int j = lu2.j(1, i, arrayList);
+        ArrayList arrayList2 = this.h.e;
+        TLObject tLObject = (TLObject) arrayList2.get(j);
+        String M0 = kh6.M0(2131747558, "NotificationsOn");
+        if (j != arrayList2.size() - 1) {
+            z2 = true;
+        }
+        kjcVar.d(tLObject, null, M0, z2);
+        kjcVar.setAddButtonVisible(true);
+    }
+
+    @Override
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        View kjcVar;
+        if (i != 0) {
+            kjcVar = new bb5(this.c, null);
+            kjcVar.setBackgroundColor(0);
+            kjcVar.setTag(-33024);
         } else {
-            logger.warning("No ObjectDescriptor found for objectTypeIndication " + Integer.toHexString(i) + " and tag " + Integer.toHexString(i2) + " found: " + cls);
-            wg0Var = new Object();
+            kjcVar = new kjc(4, 0, null, this.c, false, true);
         }
-        wg0Var.a = i2;
-        int a2 = pye.a(byteBuffer.get());
-        wg0Var.b = a2 & 127;
-        int i3 = 1;
-        while ((a2 >>> 7) == 1) {
-            a2 = pye.a(byteBuffer.get());
-            i3++;
-            wg0Var.b = (wg0Var.b << 7) | (a2 & 127);
-        }
-        wg0Var.c = i3;
-        ByteBuffer slice = byteBuffer.slice();
-        slice.limit(wg0Var.b);
-        wg0Var.b(slice);
-        byteBuffer.position(byteBuffer.position() + wg0Var.b);
-        return wg0Var;
+        return new ig9(kjcVar);
     }
 }

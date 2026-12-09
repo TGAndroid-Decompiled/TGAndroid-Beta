@@ -1,118 +1,18 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class gt implements Iterator, Map.Entry {
-    public int a;
-    public int b = -1;
-    public boolean c;
-    public final ht d;
-
-    public gt(ht htVar) {
-        this.d = htVar;
-        this.a = htVar.c - 1;
-    }
+import android.animation.TypeEvaluator;
+public final class gt implements TypeEvaluator {
+    public static final gt a = new Object();
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this.c) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                int i = this.b;
-                ht htVar = this.d;
-                if (dw5.a(key, htVar.f(i)) && dw5.a(entry.getValue(), htVar.i(this.b))) {
-                    return true;
-                }
-            }
-            return false;
-        }
-        fpb.c("This container does not support retaining Map.Entry objects");
-        return false;
-    }
-
-    @Override
-    public final Object getKey() {
-        if (this.c) {
-            return this.d.f(this.b);
-        }
-        fpb.c("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    @Override
-    public final Object getValue() {
-        if (this.c) {
-            return this.d.i(this.b);
-        }
-        fpb.c("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.b < this.a) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        if (this.c) {
-            int i2 = this.b;
-            ht htVar = this.d;
-            Object f = htVar.f(i2);
-            Object i3 = htVar.i(this.b);
-            if (f == null) {
-                hashCode = 0;
-            } else {
-                hashCode = f.hashCode();
-            }
-            if (i3 != null) {
-                i = i3.hashCode();
-            }
-            return hashCode ^ i;
-        }
-        fpb.c("This container does not support retaining Map.Entry objects");
-        return 0;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            this.b++;
-            this.c = true;
-            return this;
-        }
-        ka5.n();
-        return null;
-    }
-
-    @Override
-    public final void remove() {
-        if (this.c) {
-            this.d.g(this.b);
-            this.b--;
-            this.a--;
-            this.c = false;
-            return;
-        }
-        fpb.b();
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        if (this.c) {
-            return this.d.h(this.b, obj);
-        }
-        fpb.c("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    public final String toString() {
-        return getKey() + "=" + getValue();
+    public final Object evaluate(float f, Object obj, Object obj2) {
+        int intValue = ((Integer) obj).intValue();
+        float f2 = ((intValue >> 24) & 255) / 255.0f;
+        int intValue2 = ((Integer) obj2).intValue();
+        float pow = (float) Math.pow(((intValue >> 16) & 255) / 255.0f, 2.2d);
+        float pow2 = (float) Math.pow(((intValue >> 8) & 255) / 255.0f, 2.2d);
+        float pow3 = (float) Math.pow((intValue & 255) / 255.0f, 2.2d);
+        float pow4 = (float) Math.pow(((intValue2 >> 16) & 255) / 255.0f, 2.2d);
+        return Integer.valueOf((Math.round(bh4.A(((intValue2 >> 24) & 255) / 255.0f, f2, f, f2) * 255.0f) << 24) | (Math.round(((float) Math.pow(bh4.A(pow4, pow, f, pow), 0.45454545454545453d)) * 255.0f) << 16) | (Math.round(((float) Math.pow(bh4.A((float) Math.pow(((intValue2 >> 8) & 255) / 255.0f, 2.2d), pow2, f, pow2), 0.45454545454545453d)) * 255.0f) << 8) | Math.round(((float) Math.pow(bh4.A((float) Math.pow((intValue2 & 255) / 255.0f, 2.2d), pow3, f, pow3), 0.45454545454545453d)) * 255.0f));
     }
 }

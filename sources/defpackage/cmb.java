@@ -1,4 +1,10 @@
 package defpackage;
-public interface cmb {
-    public static final cp8 A = new cp8((byte) 21);
+public final class cmb {
+    public final String a;
+    public final String b;
+
+    public cmb(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
 }

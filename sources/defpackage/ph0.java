@@ -1,47 +1,22 @@
 package defpackage;
+public final class ph0 implements oh0 {
+    public final dta a;
 
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
-public final class ph0 implements Runnable {
-    public final byte a;
-    public final nh6 b;
-    public final String c;
-
-    public ph0(nh6 nh6Var, String str, byte b) {
-        this.a = b;
-        this.b = nh6Var;
-        this.c = str;
+    public ph0(dta dtaVar) {
+        this.a = dtaVar;
     }
 
     @Override
-    public final void run() {
-        Locale locale;
-        switch (this.a) {
-            case 0:
-                nh6 nh6Var = this.b;
-                String str = this.c;
-                nh6Var.getClass();
-                ul.e3(new ph0(nh6Var, str, (byte) 1));
-                return;
-            default:
-                nh6 nh6Var2 = this.b;
-                String str2 = this.c;
-                Locale locale2 = null;
-                nh6Var2.r = null;
-                int i = nh6Var2.s + 1;
-                nh6Var2.s = i;
-                Locale locale3 = fg6.D0().y;
-                if (nh6Var2.d) {
-                    if (locale3.getLanguage().contains("en")) {
-                        locale = locale3;
-                        Utilities.e.b(new hc7(nh6Var2, locale3, str2, locale, i, (byte) 5));
-                        return;
-                    }
-                    locale2 = Locale.US;
-                }
-                locale = locale2;
-                Utilities.e.b(new hc7(nh6Var2, locale3, str2, locale, i, (byte) 5));
-                return;
+    public final void a(bv2 bv2Var) {
+        boolean c = bv2Var.c();
+        dta dtaVar = this.a;
+        if (c) {
+            dtaVar.j(null, dtaVar.E);
+            return;
+        }
+        n19 n19Var = dtaVar.u;
+        if (n19Var != null) {
+            ((o55) n19Var.b).onConnectionFailed(bv2Var);
         }
     }
 }

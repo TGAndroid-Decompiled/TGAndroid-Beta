@@ -1,102 +1,228 @@
 package defpackage;
 
-import java.util.List;
-public final class vd0 implements ia4 {
-    public final r48 a;
-    public final ud0 b;
-    public final boolean c;
-    public final grf d;
-    public byte e;
-    public ka4 f;
-    public wd0 g;
-    public long h;
-    public oj2[] i;
-    public long j;
-    public oj2 k;
-    public int l;
-    public long m;
-    public long n;
-    public int o;
-    public boolean p;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public final class vd0 extends z1 {
+    public static final so4 E;
+    public static final so4 b;
+    public static final so4 c;
+    public static final so4 d;
+    public static final so4 e;
+    public static final so4 f;
+    public static final so4 h;
+    public static final so4 n;
+    public static final so4 r;
+    public static final so4 s;
+    public static final so4 w;
+    public static final so4 x;
+    public static final so4 y;
+    public wd0 a;
 
-    public vd0(int i, grf grfVar) {
-        this.d = grfVar;
-        this.c = (i & 1) == 0;
-        this.a = new r48(12);
-        this.b = new Object();
-        this.f = new rif((byte) 22);
-        this.i = new oj2[0];
-        this.m = -1L;
-        this.n = -1L;
-        this.l = -1;
-        this.h = -9223372036854775807L;
+    static {
+        cb4 cb4Var = new cb4(vd0.class, "AvcConfigurationBox.java");
+        cb4Var.e(cb4Var.d("getConfigurationVersion", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
+        cb4Var.e(cb4Var.d("getAvcProfileIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
+        e = cb4Var.e(cb4Var.d("setAvcLevelIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "avcLevelIndication", "void"));
+        f = cb4Var.e(cb4Var.d("setLengthSizeMinusOne", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "lengthSizeMinusOne", "void"));
+        h = cb4Var.e(cb4Var.d("setSequenceParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "sequenceParameterSets", "void"));
+        n = cb4Var.e(cb4Var.d("setPictureParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "pictureParameterSets", "void"));
+        cb4Var.e(cb4Var.d("getChromaFormat", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
+        r = cb4Var.e(cb4Var.d("setChromaFormat", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "chromaFormat", "void"));
+        cb4Var.e(cb4Var.d("getBitDepthLumaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
+        s = cb4Var.e(cb4Var.d("setBitDepthLumaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "bitDepthLumaMinus8", "void"));
+        cb4Var.e(cb4Var.d("getBitDepthChromaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
+        w = cb4Var.e(cb4Var.d("setBitDepthChromaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "bitDepthChromaMinus8", "void"));
+        cb4Var.e(cb4Var.d("getProfileCompatibility", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
+        cb4Var.e(cb4Var.d("getSequenceParameterSetExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
+        cb4Var.e(cb4Var.d("setSequenceParameterSetExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "sequenceParameterSetExts", "void"));
+        cb4Var.e(cb4Var.d("hasExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "boolean"));
+        cb4Var.e(cb4Var.d("setHasExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "boolean", "hasExts", "void"));
+        x = cb4Var.e(cb4Var.d("getContentSize", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "long"));
+        y = cb4Var.e(cb4Var.d("getContent", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.nio.ByteBuffer", "byteBuffer", "void"));
+        cb4Var.e(cb4Var.d("getSPS", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "[Ljava.lang.String;"));
+        cb4Var.e(cb4Var.d("getPPS", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "[Ljava.lang.String;"));
+        cb4Var.e(cb4Var.d("getavcDecoderConfigurationRecord", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "com.mp4parser.iso14496.part15.AvcDecoderConfigurationRecord"));
+        E = cb4Var.e(cb4Var.d("toString", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.lang.String"));
+        cb4Var.e(cb4Var.d("getAvcLevelIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
+        cb4Var.e(cb4Var.d("getLengthSizeMinusOne", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
+        cb4Var.e(cb4Var.d("getSequenceParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
+        cb4Var.e(cb4Var.d("getPictureParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
+        b = cb4Var.e(cb4Var.d("setConfigurationVersion", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "configurationVersion", "void"));
+        c = cb4Var.e(cb4Var.d("setAvcProfileIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "avcProfileIndication", "void"));
+        d = cb4Var.e(cb4Var.d("setProfileCompatibility", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "profileCompatibility", "void"));
     }
 
     @Override
-    public final int b(defpackage.ja4 r26, defpackage.z21 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vd0.b(ja4, z21):int");
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        int i;
+        ?? obj = new Object();
+        obj.f = new ArrayList();
+        obj.g = new ArrayList();
+        obj.h = true;
+        obj.i = 1;
+        obj.j = 0;
+        obj.k = 0;
+        obj.l = new ArrayList();
+        obj.m = 63;
+        obj.n = 7;
+        obj.o = 31;
+        obj.p = 31;
+        obj.q = 31;
+        obj.a = lze.i(byteBuffer);
+        obj.b = lze.a(byteBuffer.get());
+        obj.c = lze.a(byteBuffer.get());
+        obj.d = lze.a(byteBuffer.get());
+        bz7 bz7Var = new bz7(byteBuffer, (byte) 1);
+        obj.m = bz7Var.a(6);
+        obj.e = bz7Var.a(2);
+        obj.n = bz7Var.a(3);
+        int a = bz7Var.a(5);
+        for (int i2 = 0; i2 < a; i2++) {
+            byte[] bArr = new byte[lze.f(byteBuffer)];
+            byteBuffer.get(bArr);
+            obj.f.add(bArr);
+        }
+        long a2 = lze.a(byteBuffer.get());
+        for (int i3 = 0; i3 < a2; i3++) {
+            byte[] bArr2 = new byte[lze.f(byteBuffer)];
+            byteBuffer.get(bArr2);
+            obj.g.add(bArr2);
+        }
+        if (byteBuffer.remaining() < 4) {
+            obj.h = false;
+        }
+        if (obj.h && ((i = obj.b) == 100 || i == 110 || i == 122 || i == 144)) {
+            bz7 bz7Var2 = new bz7(byteBuffer, (byte) 1);
+            obj.o = bz7Var2.a(6);
+            obj.i = bz7Var2.a(2);
+            obj.p = bz7Var2.a(5);
+            obj.j = bz7Var2.a(3);
+            obj.q = bz7Var2.a(5);
+            obj.k = bz7Var2.a(3);
+            long a3 = lze.a(byteBuffer.get());
+            for (int i4 = 0; i4 < a3; i4++) {
+                byte[] bArr3 = new byte[lze.f(byteBuffer)];
+                byteBuffer.get(bArr3);
+                obj.l.add(bArr3);
+            }
+        } else {
+            obj.i = -1;
+            obj.j = -1;
+            obj.k = -1;
+        }
+        this.a = obj;
+    }
+
+    public final void d(int i) {
+        nq1.s(cb4.c(e, this, this, new Integer(i)));
+        this.a.d = i;
+    }
+
+    public final void e(int i) {
+        nq1.s(cb4.c(c, this, this, new Integer(i)));
+        this.a.b = i;
     }
 
     @Override
-    public final boolean c(ja4 ja4Var) {
-        r48 r48Var = this.a;
-        ((hd3) ja4Var).d(r48Var.a, 0, 12, false);
-        r48Var.N(0);
-        if (r48Var.o() == 1179011410) {
-            r48Var.O(4);
-            if (r48Var.o() == 541677121) {
-                return true;
+    public final void getContent(ByteBuffer byteBuffer) {
+        nq1.s(cb4.c(y, this, this, byteBuffer));
+        wd0 wd0Var = this.a;
+        mze.f(wd0Var.a, byteBuffer);
+        byteBuffer.put((byte) (wd0Var.b & 255));
+        byteBuffer.put((byte) (wd0Var.c & 255));
+        byteBuffer.put((byte) (wd0Var.d & 255));
+        bz7 bz7Var = new bz7(byteBuffer, (byte) 2);
+        bz7Var.c(wd0Var.m, 6);
+        bz7Var.c(wd0Var.e, 2);
+        bz7Var.c(wd0Var.n, 3);
+        bz7Var.c(wd0Var.g.size(), 5);
+        ArrayList arrayList = wd0Var.f;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            byte[] bArr = (byte[]) obj;
+            mze.d(bArr.length, byteBuffer);
+            byteBuffer.put(bArr);
+        }
+        byteBuffer.put((byte) (wd0Var.g.size() & 255));
+        ArrayList arrayList2 = wd0Var.g;
+        int size2 = arrayList2.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList2.get(i3);
+            i3++;
+            byte[] bArr2 = (byte[]) obj2;
+            mze.d(bArr2.length, byteBuffer);
+            byteBuffer.put(bArr2);
+        }
+        if (wd0Var.h) {
+            int i4 = wd0Var.b;
+            if (i4 == 100 || i4 == 110 || i4 == 122 || i4 == 144) {
+                bz7 bz7Var2 = new bz7(byteBuffer, (byte) 2);
+                bz7Var2.c(wd0Var.o, 6);
+                bz7Var2.c(wd0Var.i, 2);
+                bz7Var2.c(wd0Var.p, 5);
+                bz7Var2.c(wd0Var.j, 3);
+                bz7Var2.c(wd0Var.q, 5);
+                bz7Var2.c(wd0Var.k, 3);
+                ArrayList arrayList3 = wd0Var.l;
+                int size3 = arrayList3.size();
+                while (i < size3) {
+                    Object obj3 = arrayList3.get(i);
+                    i++;
+                    byte[] bArr3 = (byte[]) obj3;
+                    mze.d(bArr3.length, byteBuffer);
+                    byteBuffer.put(bArr3);
+                }
             }
         }
-        return false;
     }
 
     @Override
-    public final void d(long j, long j2) {
-        oj2[] oj2VarArr;
-        this.j = -1L;
-        this.k = null;
-        for (oj2 oj2Var : this.i) {
-            if (oj2Var.l == 0) {
-                oj2Var.j = 0;
-            } else {
-                oj2Var.j = oj2Var.o[dkc.f(oj2Var.n, j, true)];
+    public final long getContentSize() {
+        int i;
+        nq1.s(cb4.b(x, this, this));
+        wd0 wd0Var = this.a;
+        ArrayList arrayList = wd0Var.f;
+        int size = arrayList.size();
+        long j = 6;
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            j = j + 2 + ((byte[]) obj).length;
+        }
+        long j2 = j + 1;
+        ArrayList arrayList2 = wd0Var.g;
+        int size2 = arrayList2.size();
+        int i4 = 0;
+        while (i4 < size2) {
+            Object obj2 = arrayList2.get(i4);
+            i4++;
+            j2 = j2 + 2 + ((byte[]) obj2).length;
+        }
+        if (wd0Var.h && ((i = wd0Var.b) == 100 || i == 110 || i == 122 || i == 144)) {
+            long j3 = j2 + 4;
+            ArrayList arrayList3 = wd0Var.l;
+            int size3 = arrayList3.size();
+            while (i2 < size3) {
+                Object obj3 = arrayList3.get(i2);
+                i2++;
+                j3 = j3 + 2 + ((byte[]) obj3).length;
             }
+            return j3;
         }
-        if (j == 0) {
-            if (this.i.length == 0) {
-                this.e = (byte) 0;
-                return;
-            } else {
-                this.e = (byte) 3;
-                return;
-            }
-        }
-        this.e = (byte) 6;
+        return j2;
     }
 
-    @Override
-    public final List e() {
-        ws5 ws5Var = ys5.b;
-        return ig9.e;
-    }
-
-    @Override
-    public final void f(ka4 ka4Var) {
-        this.e = (byte) 0;
-        if (this.c) {
-            ka4Var = new dl4(ka4Var, this.d);
-        }
-        this.f = ka4Var;
-        this.j = -1L;
-    }
-
-    @Override
-    public final ia4 a() {
-        return this;
-    }
-
-    @Override
-    public final void release() {
+    public final String toString() {
+        uga b2 = cb4.b(E, this, this);
+        gk9.a().getClass();
+        gk9.b(b2);
+        return "AvcConfigurationBox{avcDecoderConfigurationRecord=" + this.a + '}';
     }
 }

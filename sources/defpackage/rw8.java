@@ -1,37 +1,34 @@
 package defpackage;
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class rw8 implements Runnable {
-    public final byte a;
-    public final TLRPC.User b;
+import android.os.Handler;
+public final class rw8 implements b96 {
+    public static final rw8 r = new rw8();
+    public int a;
+    public int b;
+    public Handler e;
+    public boolean c = true;
+    public boolean d = true;
+    public final d96 f = new d96(this);
+    public final mk8 h = new mk8(this, (byte) 18);
+    public final wl8 n = new wl8(this, (byte) 1);
 
-    public rw8(TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = user;
+    public final void a() {
+        int i = this.b + 1;
+        this.b = i;
+        if (i == 1) {
+            if (this.c) {
+                this.f.e(r86.ON_RESUME);
+                this.c = false;
+                return;
+            }
+            Handler handler = this.e;
+            handler.getClass();
+            handler.removeCallbacks(this.h);
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.User user = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.s7;
-                ul.g("@" + ijc.p(user));
-                return;
-            case 1:
-                ws8.b1(new ArrayList(Arrays.asList(user)));
-                return;
-            case 2:
-                ws8.b1(new ArrayList(Arrays.asList(user)));
-                return;
-            default:
-                ws8.b1(new ArrayList(Arrays.asList(user)));
-                return;
-        }
+    public final d96 m() {
+        return this.f;
     }
 }

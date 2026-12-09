@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.regex.Pattern;
 import org.telegram.messenger.a;
-public final class EncryptedFileDataSource extends vg0 {
+public final class EncryptedFileDataSource extends ah0 {
     private int bytesRemaining;
     EncryptedFileInputStream fileInputStream;
     private boolean opened;
@@ -20,10 +20,10 @@ public final class EncryptedFileDataSource extends vg0 {
     }
 
     @Deprecated
-    public EncryptedFileDataSource(nac nacVar) {
+    public EncryptedFileDataSource(hbc hbcVar) {
         this();
-        if (nacVar != null) {
-            addTransferListener(nacVar);
+        if (hbcVar != null) {
+            addTransferListener(hbcVar);
         }
     }
 
@@ -53,34 +53,34 @@ public final class EncryptedFileDataSource extends vg0 {
     }
 
     @Override
-    public long open(r93 r93Var) {
-        this.uri = r93Var.a;
-        File file = new File(r93Var.a.getPath());
+    public long open(w93 w93Var) {
+        this.uri = w93Var.a;
+        File file = new File(w93Var.a.getPath());
         String name = file.getName();
-        Pattern pattern = df4.J;
-        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), xg4.o(name, ".key")));
+        Pattern pattern = hf4.J;
+        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), bh4.o(name, ".key")));
         this.fileInputStream = encryptedFileInputStream;
-        encryptedFileInputStream.skip(r93Var.e);
+        encryptedFileInputStream.skip(w93Var.e);
         int length = (int) file.length();
-        transferInitializing(r93Var);
-        long j = r93Var.e;
+        transferInitializing(w93Var);
+        long j = w93Var.e;
         long j2 = length;
         if (j <= j2) {
             int i = (int) (j2 - j);
             this.bytesRemaining = i;
-            long j3 = r93Var.f;
+            long j3 = w93Var.f;
             if (j3 != -1) {
                 this.bytesRemaining = (int) Math.min(i, j3);
             }
             this.opened = true;
-            transferStarted(r93Var);
-            long j4 = r93Var.f;
+            transferStarted(w93Var);
+            long j4 = w93Var.f;
             if (j4 != -1) {
                 return j4;
             }
             return this.bytesRemaining;
         }
-        throw new o93(2008);
+        throw new t93(2008);
     }
 
     @Override

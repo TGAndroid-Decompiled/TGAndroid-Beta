@@ -1,42 +1,108 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class qec implements Runnable {
-    public final byte a;
-    public final TwoStepVerificationActivity b;
+import java.nio.ByteBuffer;
+public final class qec extends mg0 {
+    public int i;
+    public int j;
+    public boolean k;
+    public int l;
+    public byte[] m;
+    public int n;
+    public long o;
 
-    public qec(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = twoStepVerificationActivity;
+    @Override
+    public final boolean a() {
+        if (super.a() && this.n == 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void run() {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
-        switch (b) {
-            case 0:
-                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.I && (editTextBoldCursor = twoStepVerificationActivity.s) != null) {
-                    editTextBoldCursor.requestFocus();
-                    ul.G3(twoStepVerificationActivity.s);
-                    return;
-                }
-                return;
-            case 1:
-                qec qecVar = twoStepVerificationActivity.W;
-                ul.r(qecVar);
-                ul.f3(qecVar, 1500L);
-                twoStepVerificationActivity.V = true;
-                return;
-            case 2:
-                twoStepVerificationActivity.V = false;
-                twoStepVerificationActivity.w.a(0.0f);
-                return;
-            default:
-                twoStepVerificationActivity.D0();
-                return;
+    public final ByteBuffer b() {
+        int i;
+        if (super.a() && (i = this.n) > 0) {
+            l(i).put(this.m, 0, this.n).flip();
+            this.n = 0;
         }
+        return super.b();
+    }
+
+    @Override
+    public final void d(ByteBuffer byteBuffer) {
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        int i = limit - position;
+        if (i != 0) {
+            int min = Math.min(i, this.l);
+            this.o += min / this.b.d;
+            this.l -= min;
+            byteBuffer.position(position + min);
+            if (this.l > 0) {
+                return;
+            }
+            int i2 = i - min;
+            int length = (this.n + i2) - this.m.length;
+            ByteBuffer l = l(length);
+            int i3 = wkc.i(length, 0, this.n);
+            l.put(this.m, 0, i3);
+            int i4 = wkc.i(length - i3, 0, i2);
+            byteBuffer.limit(byteBuffer.position() + i4);
+            l.put(byteBuffer);
+            byteBuffer.limit(limit);
+            int i5 = i2 - i4;
+            int i6 = this.n - i3;
+            this.n = i6;
+            byte[] bArr = this.m;
+            System.arraycopy(bArr, i3, bArr, 0, i6);
+            byteBuffer.get(this.m, this.n, i5);
+            this.n += i5;
+            l.flip();
+        }
+    }
+
+    @Override
+    public final long g(long j) {
+        return Math.max(0L, j - wkc.Z(this.b.a, this.j + this.i));
+    }
+
+    @Override
+    public final t30 h(t30 t30Var) {
+        if (wkc.N(t30Var.c)) {
+            this.k = true;
+            if (this.i == 0 && this.j == 0) {
+                return t30.e;
+            }
+            return t30Var;
+        }
+        throw new w30(t30Var);
+    }
+
+    @Override
+    public final void i() {
+        if (this.k) {
+            this.k = false;
+            int i = this.j;
+            int i2 = this.b.d;
+            this.m = new byte[i * i2];
+            this.l = this.i * i2;
+        }
+        this.n = 0;
+    }
+
+    @Override
+    public final void j() {
+        int i;
+        if (this.k) {
+            if (this.n > 0) {
+                this.o += i / this.b.d;
+            }
+            this.n = 0;
+        }
+    }
+
+    @Override
+    public final void k() {
+        this.m = wkc.b;
     }
 }

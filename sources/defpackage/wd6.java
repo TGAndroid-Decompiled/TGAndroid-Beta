@@ -1,12 +1,25 @@
 package defpackage;
+public final class wd6 {
+    public final Object a;
+    public w41 b = new w41();
+    public boolean c;
+    public boolean d;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class wd6 extends CharacterStyle {
-    public final float a = 0.75f;
+    public wd6(Object obj) {
+        this.a = obj;
+    }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (this.a * textPaint.getAlpha()));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && wd6.class == obj.getClass()) {
+            return this.a.equals(((wd6) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

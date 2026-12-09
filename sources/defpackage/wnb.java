@@ -1,15 +1,13 @@
 package defpackage;
-
-import java.util.HashMap;
 public final class wnb {
-    public final HashMap a = new HashMap();
+    public final float a;
+    public final float b;
+    public final float c;
+    public float d;
 
-    public wnb(String str) {
-        for (String str2 : str.split(";")) {
-            String[] split = str2.split(":");
-            if (split.length == 2) {
-                this.a.put(split[0].trim(), split[1].trim());
-            }
-        }
+    public wnb(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 }

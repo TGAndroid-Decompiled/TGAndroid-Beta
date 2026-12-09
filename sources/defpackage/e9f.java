@@ -1,17 +1,16 @@
 package defpackage;
-public final class e9f implements nx7 {
-    public static final e9f a = new Object();
-
-    static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)));
+public abstract class e9f {
+    public static final long a(java.lang.String r21, long r22, long r24, long r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e9f.a(java.lang.String, long, long, long):long");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+    public static int b(int i, int i2, String str) {
+        int i3;
+        if ((i2 & 8) != 0) {
+            i3 = Integer.MAX_VALUE;
+        } else {
+            i3 = 2097150;
         }
-        throw new ClassCastException();
+        return (int) a(str, i, 1L, i3);
     }
 }

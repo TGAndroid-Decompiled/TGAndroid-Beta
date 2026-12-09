@@ -20,11 +20,11 @@ public final class k6 extends AnimatorListenerAdapter {
         switch (b) {
             case 0:
                 Drawable drawable = ActionBarLayout.w1;
-                actionBarLayout.F(false);
+                actionBarLayout.E(false);
                 return;
             default:
                 Drawable drawable2 = ActionBarLayout.w1;
-                actionBarLayout.F(false);
+                actionBarLayout.E(false);
                 return;
         }
     }

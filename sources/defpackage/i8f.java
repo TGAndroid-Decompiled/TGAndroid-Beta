@@ -1,17 +1,26 @@
 package defpackage;
-public final class i8f implements nx7 {
-    public static final i8f a = new Object();
 
-    static {
-        pvb.y(pvb.p(kvd.class, new ftd(1)));
+import com.google.android.recaptcha.internal.zzqv;
+import java.util.ArrayList;
+public abstract class i8f {
+    public static int a(int i, int i2, int i3) {
+        return (gxe.m(i) * i2) + i3;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static int b(int i, int i2, int i3, int i4) {
+        return gxe.t(i) + i2 + i3 + i4;
+    }
+
+    public static int c(int i, int i2, long j, ArrayList arrayList) {
+        arrayList.add(Long.valueOf(j));
+        return i + i2;
+    }
+
+    public static int d(int i, int i2, int i3) {
+        return zzqv.zzA(i) + i2 + i3;
+    }
+
+    public static int e(int i, int i2, int i3) {
+        return csf.o(i) + i2 + i3;
     }
 }

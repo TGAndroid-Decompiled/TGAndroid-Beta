@@ -1,64 +1,35 @@
 package defpackage;
 
-import android.app.Activity;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class rm3 extends hhc {
-    public final int Q;
-    public final int R;
-    public final ArrayList S;
-    public final ArrayList T;
-    public final ArrayList U;
-    public final ArrayList V;
-    public boolean W;
-    public boolean X;
-    public final ArrayList Y;
-    public boolean Z;
-    public boolean a0;
-    public boolean b0;
-    public int c0;
-    public int d0;
-    public String e0;
-    public final hf3 f0;
+public final class rm3 implements Runnable {
+    public final byte a;
+    public final sm3 b;
 
-    public rm3(ce9 ce9Var, Activity activity, int i, int i2) {
-        super(ce9Var, activity, i, 0, false, null, null);
-        this.S = new ArrayList();
-        this.T = new ArrayList();
-        this.U = new ArrayList();
-        this.V = new ArrayList();
-        this.Y = new ArrayList();
-        l4a l4aVar = (l4a) this;
-        this.f0 = new hf3(l4aVar, (byte) 12);
-        this.w = new ga2(l4aVar, (byte) 20);
-        this.Q = i;
-        this.R = i2;
-        O(false);
+    public rm3(sm3 sm3Var, byte b) {
+        this.a = b;
+        this.b = sm3Var;
     }
 
-    public final void W(boolean r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rm3.W(boolean):void");
-    }
-
-    public final void X() {
-        ArrayList arrayList = new ArrayList();
-        int i = this.Q;
-        ArrayList arrayList2 = qh7.s1(i).y;
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            TLRPC.Chat M0 = qh7.s1(i).M0(Long.valueOf(-((TLRPC.Dialog) obj).id));
-            if (M0 != null && se2.V(M0) && se2.t0(M0) && !se2.r0(M0)) {
-                arrayList.add(M0);
-                if (arrayList.size() >= 100) {
-                    break;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        sm3 sm3Var = this.b;
+        switch (b) {
+            case 0:
+                sm3Var.c = false;
+                sm3Var.b.run();
+                ArrayList arrayList = sm3Var.h;
+                if (arrayList.isEmpty() || System.currentTimeMillis() - sm3Var.f > 3600000) {
+                    arrayList.clear();
+                    sm3Var.e = false;
+                    sm3Var.g = null;
+                    sm3Var.a();
+                    return;
                 }
-            }
+                return;
+            default:
+                sm3Var.i = false;
+                return;
         }
-        ArrayList arrayList3 = this.Y;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
     }
 }

@@ -1,79 +1,106 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.text.TextUtils;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
-public class bz0 {
-    public boolean A;
-    public boolean B;
-    public boolean C;
-    public boolean D;
-    public String E;
-    public Bitmap F;
-    public boolean G;
-    public String H;
-    public float I;
-    public o J;
-    public at0 K;
-    public boolean L;
-    public t7d a;
-    public qw0 b;
-    public m c;
-    public Object d;
+import android.app.Dialog;
+import android.graphics.Paint;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class bz0 extends Dialog {
+    public final mz0 a;
+    public final az0 b;
+    public final zy0 c;
+    public final Paint d;
     public boolean e;
-    public String f;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public float k = Float.MAX_VALUE;
-    public boolean l = true;
-    public Bitmap m;
-    public boolean n;
-    public boolean o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public cq w;
-    public String x;
-    public boolean y;
-    public boolean z;
 
-    public final void a() {
-        try {
-            qw0 qw0Var = this.b;
-            if (qw0Var != null) {
-                qw0Var.destroy();
-                this.b = null;
+    public bz0(mz0 mz0Var) {
+        super(mz0Var.mo22d().getContext(), 2131755352);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.a = mz0Var;
+        nz0 mo22d = mz0Var.mo22d();
+        zy0 zy0Var = new zy0(this, getContext());
+        this.c = zy0Var;
+        paint.setColor(nwb.x0(null, nwb.a7, false));
+        az0 az0Var = new az0(mo22d);
+        this.b = az0Var;
+        setContentView(az0Var, new ViewGroup.LayoutParams(-1, -1));
+        az0Var.addView(zy0Var, k1f.e(-1, -2, 80));
+        az0Var.setClipToPadding(false);
+    }
+
+    public static void a(mz0 mz0Var) {
+        e S = LaunchActivity.S();
+        if (S != null) {
+            if (bm.R1() || mz0Var.h() || bm.v1(S)) {
+                bz0 bz0Var = new bz0(mz0Var);
+                if (mz0Var.k(bz0Var)) {
+                    az0 az0Var = bz0Var.b;
+                    View view = (View) az0Var.a;
+                    bm.E2(view);
+                    az0Var.addView(view, k1f.e(-1, -1, 119));
+                }
             }
-            o oVar = this.J;
-            if (oVar != null) {
-                oVar.p();
-            }
-        } catch (Exception e) {
-            if4.g(e, true);
         }
     }
 
-    public String b() {
-        if (this.J != null) {
-            if (TextUtils.isEmpty(this.E)) {
-                return fg6.M0(2131742426, null);
-            }
-            return this.E;
+    public static WindowInsets c(View view, WindowInsets windowInsets) {
+        WindowInsets windowInsets2;
+        view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
+        if (Build.VERSION.SDK_INT >= 30) {
+            windowInsets2 = WindowInsets.CONSUMED;
+            return windowInsets2;
         }
-        t7d t7dVar = this.a;
-        if (t7dVar == null) {
-            return "";
+        return windowInsets.consumeSystemWindowInsets();
+    }
+
+    public final void b() {
+        this.a.k(null);
+        if (!this.e) {
+            return;
         }
-        if (t7dVar.g == 6) {
-            return t7dVar.e;
+        this.e = false;
+        try {
+            super.dismiss();
+        } catch (Exception e) {
+            mf4.g(e, true);
         }
-        return ijc.r(qh7.s1(t7dVar.a).X1(Long.valueOf(this.a.c)));
+    }
+
+    @Override
+    public final void dismiss() {
+        this.a.a(false);
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        if (Build.VERSION.SDK_INT >= 30) {
+            window.addFlags(-2147483392);
+        } else {
+            window.addFlags(-2147417856);
+        }
+        window.setWindowAnimations(2131755178);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.gravity = 51;
+        attributes.dimAmount = 0.0f;
+        attributes.flags &= -3;
+        attributes.softInputMode = 16;
+        attributes.height = -1;
+        bm.m(attributes);
+        window.setAttributes(attributes);
+        window.setStatusBarColor(0);
+        az0 az0Var = this.b;
+        az0Var.setFitsSystemWindows(true);
+        az0Var.setSystemUiVisibility(1792);
+        az0Var.setPadding(0, 0, 0, 0);
+        az0Var.setOnApplyWindowInsetsListener(new st((byte) 1));
     }
 }

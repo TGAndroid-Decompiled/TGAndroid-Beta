@@ -1,110 +1,150 @@
 package defpackage;
 
 import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
 import android.view.View;
-import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class v82 extends xd9 {
-    public final ArrayList r;
-    public final int s;
-    public final Context w;
-    public final y82 x;
+import java.util.Arrays;
+public final class v82 extends aq8 {
+    public final a40 G;
 
-    public v82(y82 y82Var, Context context) {
-        this.x = y82Var;
-        ArrayList arrayList = new ArrayList();
-        this.r = arrayList;
-        int i = uic.t0;
-        this.s = i;
-        this.w = context;
-        arrayList.addAll(d89.f(i).e());
+    public v82(a40 a40Var, Context context, int i, r82 r82Var, iwb iwbVar) {
+        super(context, i, r82Var, iwbVar);
+        this.G = a40Var;
+        ((x82) a40Var.e).L.getChildCount();
     }
 
     @Override
-    public final String F(int i) {
-        return null;
-    }
-
-    @Override
-    public final void G(ce9 ce9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    @Override
-    public final int M(int i) {
-        if (i != 0 && i != 2) {
-            return this.r.size();
+    public final boolean f() {
+        ig9 U;
+        x82 x82Var = (x82) this.G.e;
+        dxb dxbVar = x82Var.L;
+        View G = dxbVar.G(this);
+        if (G == null) {
+            U = null;
+        } else {
+            U = dxbVar.U(G);
         }
-        return 1;
-    }
-
-    @Override
-    public final Object O(int i, int i2) {
-        if (i != 0 && i2 >= 0) {
-            ArrayList arrayList = this.r;
-            if (i2 < arrayList.size()) {
-                return arrayList.get(i2);
+        if (U != null) {
+            int b = U.b();
+            int i = x82Var.b0;
+            if (i == x82Var.V && b == (x82Var.F0 + i) - 1) {
+                return false;
             }
         }
-        return null;
+        return true;
     }
 
     @Override
-    public final View T(int i, View view) {
-        return null;
-    }
-
-    @Override
-    public final boolean V(int i, int i2, ef9 ef9Var) {
-        if (i != 0 && i != 2 && i2 < this.r.size()) {
-            return true;
+    public final boolean g(aq8 aq8Var) {
+        ig9 U;
+        int b;
+        x82 x82Var = (x82) this.G.e;
+        dxb dxbVar = x82Var.L;
+        View G = dxbVar.G(aq8Var);
+        if (G == null) {
+            U = null;
+        } else {
+            U = dxbVar.U(G);
+        }
+        if (U != null && (b = U.b()) != -1) {
+            return x82Var.a0[b - x82Var.F0];
         }
         return false;
     }
 
     @Override
-    public final void W(int i, int i2, ef9 ef9Var) {
-        if (ef9Var.f == 0) {
-            y79 y79Var = (y79) ef9Var.a;
-            Object O = O(i, i2);
-            boolean z = true;
-            if (i == 1 && i2 == M(i) - 1) {
-                z = false;
-            }
-            if (O instanceof c89) {
-                c89 c89Var = (c89) O;
-                y79Var.a(c89Var, null, z);
-                y79Var.d.a(this.x.N.contains(Integer.valueOf(c89Var.a)), false);
+    public final void h(a00 a00Var, ActionMode actionMode) {
+        x82 x82Var = (x82) this.G.e;
+        if (x82Var.J && a00Var.isFocused() && a00Var.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(16908321) != null) {
+                kw1.E6(menu, ((kw1) x82Var.d.k1).h, false, true, true, true);
             }
         }
     }
 
     @Override
-    public final void f() {
-        ArrayList arrayList = this.r;
-        arrayList.clear();
-        arrayList.addAll(d89.f(this.s).e());
-        X(false);
-        this.x.d0();
-    }
-
-    @Override
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        View y79Var;
-        Context context = this.w;
-        if (i != 0) {
-            if (i != 1) {
-                y79Var = new View(context);
-                y79Var.setTag(-33024);
-            } else {
-                y79Var = new View(context);
-                y79Var.setLayoutParams(new qe9(-1, ul.M(56.0f)));
-                y79Var.setTag(-33024);
+    public final void i(aq8 aq8Var, boolean z) {
+        ig9 U;
+        int b;
+        x82 x82Var = (x82) this.G.e;
+        if (z && x82Var.o0 && !x82Var.n0) {
+            Arrays.fill(x82Var.a0, false);
+            for (int i = x82Var.F0; i < x82Var.F0 + x82Var.b0; i++) {
+                ig9 L = x82Var.L.L(i);
+                if (L != null) {
+                    View view = L.a;
+                    if (view instanceof aq8) {
+                        ((aq8) view).r.a(false, true);
+                    }
+                }
             }
+        }
+        super.i(aq8Var, z);
+        dxb dxbVar = x82Var.L;
+        View G = dxbVar.G(aq8Var);
+        if (G == null) {
+            U = null;
         } else {
-            y79Var = new y79(this.x.c, context, false);
+            U = dxbVar.U(G);
         }
-        return new ef9(y79Var);
+        if (U != null && (b = U.b()) != -1) {
+            x82Var.a0[b - x82Var.F0] = z;
+        }
+        x82Var.h0();
+    }
+
+    @Override
+    public final void j(boolean z) {
+        t63 t63Var = x82.E1;
+        ((x82) this.G.e).p0(this, z);
+    }
+
+    @Override
+    public final void k(aq8 aq8Var) {
+        t63 t63Var = x82.E1;
+        ((x82) this.G.e).q0(aq8Var);
+    }
+
+    @Override
+    public final void l(a00 a00Var) {
+        ((x82) this.G.e).d.A0(a00Var, true);
+    }
+
+    @Override
+    public final boolean m(ArrayList arrayList) {
+        x82 x82Var = (x82) this.G.e;
+        if (!arrayList.isEmpty()) {
+            x82Var.L.getClass();
+            int S = RecyclerView.S(this) - x82Var.F0;
+            if (S >= 0) {
+                a00 a00Var = this.d;
+                a00Var.getText().replace(a00Var.getSelectionStart(), a00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+                int i = S + 1;
+                while (!arrayList.isEmpty() && i < x82Var.V) {
+                    for (int length = x82Var.W.length - 1; length > i; length--) {
+                        CharSequence[] charSequenceArr = x82Var.W;
+                        charSequenceArr[length] = charSequenceArr[length - 1];
+                    }
+                    x82Var.W[i] = (CharSequence) arrayList.remove(0);
+                    x82Var.b0++;
+                    i++;
+                }
+                x82Var.B0();
+                x82Var.w0 = (x82Var.F0 + i) - 1;
+                x82Var.L.setItemAnimator(x82Var.M);
+                x82Var.K.f();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean p() {
+        return ((x82) this.G.e).o0;
     }
 }

@@ -1,121 +1,75 @@
 package defpackage;
+public final class huf implements ouf {
+    public final erf a;
+    public final yuf b;
 
-import sun.misc.Unsafe;
-public final class huf extends yhc {
-    public final byte b;
-
-    public huf(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public huf(yuf yufVar, jsf jsfVar, erf erfVar) {
+        this.b = yufVar;
+        this.a = erfVar;
     }
 
     @Override
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    public final void a(Object obj) {
+        this.b.getClass();
+        xuf xufVar = ((qsf) obj).zzc;
+        if (xufVar.d) {
+            xufVar.d = false;
         }
+        obj.getClass();
+        throw new ClassCastException();
     }
 
     @Override
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+    public final boolean b(qsf qsfVar, qsf qsfVar2) {
+        this.b.getClass();
+        if (!qsfVar.zzc.equals(qsfVar2.zzc)) {
+            return false;
         }
+        return true;
     }
 
     @Override
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (iuf.g) {
-                    iuf.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    iuf.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (iuf.g) {
-                    iuf.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    iuf.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
+    public final void c(Object obj, ehd ehdVar) {
+        lu2.t(obj);
+        throw null;
     }
 
     @Override
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (iuf.g) {
-                    iuf.c(obj, j, b);
-                    return;
-                } else {
-                    iuf.d(obj, j, b);
-                    return;
-                }
-            default:
-                if (iuf.g) {
-                    iuf.c(obj, j, b);
-                    return;
-                } else {
-                    iuf.d(obj, j, b);
-                    return;
-                }
-        }
+    public final void d(Object obj, Object obj2) {
+        puf.o(this.b, obj, obj2);
     }
 
     @Override
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
+    public final int e(qsf qsfVar) {
+        this.b.getClass();
+        xuf xufVar = qsfVar.zzc;
+        int i = xufVar.c;
+        if (i == -1) {
+            xufVar.c = 0;
+            return 0;
         }
+        return i;
     }
 
     @Override
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
+    public final int f(qsf qsfVar) {
+        this.b.getClass();
+        qsfVar.zzc.getClass();
+        return 506991;
     }
 
     @Override
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (iuf.g) {
-                    return iuf.j(obj, j);
-                }
-                return iuf.k(obj, j);
-            default:
-                if (iuf.g) {
-                    return iuf.j(obj, j);
-                }
-                return iuf.k(obj, j);
+    public final boolean g(Object obj) {
+        lu2.t(obj);
+        throw null;
+    }
+
+    @Override
+    public final qsf zzc() {
+        erf erfVar = this.a;
+        if (erfVar instanceof qsf) {
+            return (qsf) ((qsf) erfVar).h(4, null);
         }
+        return ((psf) ((qsf) erfVar).h(5, null)).b();
     }
 }

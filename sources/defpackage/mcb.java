@@ -1,28 +1,28 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.NumberTextView;
-public final class mcb implements TextWatcher {
-    public final NumberTextView a;
-    public final lcb b;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.StickersActivity;
+public final class mcb implements elc, flc {
+    public final StickersActivity a;
 
-    public mcb(NumberTextView numberTextView, lcb lcbVar) {
-        this.a = numberTextView;
-        this.b = lcbVar;
+    @Override
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.l0((sgc) obj, (View) obj2);
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
-        this.b.setErrorText(null);
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final Boolean j(sgc sgcVar, View view, Integer num, Float f, Float f2) {
+        StickersActivity stickersActivity = this.a;
+        boolean z = false;
+        if (stickersActivity.x.isEmpty() && (sgcVar.H instanceof TLRPC.TL_messages_stickerSet)) {
+            stickersActivity.r0((bcb) view);
+            z = true;
+        }
+        return Boolean.valueOf(z);
     }
 }

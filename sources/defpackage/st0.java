@@ -1,31 +1,28 @@
 package defpackage;
 
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class st0 implements Runnable {
-    public final byte a;
-    public final eu0 b;
-    public final TwoStepVerificationActivity c;
+import android.os.Bundle;
+public final class st0 extends bm3 {
+    public final p J4;
+    public final ut0 K4;
 
-    public st0(eu0 eu0Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = eu0Var;
-        this.c = twoStepVerificationActivity;
+    public st0(ut0 ut0Var, Bundle bundle, p pVar) {
+        super(bundle);
+        this.K4 = ut0Var;
+        this.J4 = pVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        eu0 eu0Var = this.b;
-        switch (b) {
-            case 0:
-                eu0Var.i0.setLoading(false);
-                eu0Var.presentFragment(twoStepVerificationActivity);
-                return;
-            default:
-                eu0Var.b0.setLoading(false);
-                eu0Var.presentFragment(twoStepVerificationActivity);
-                return;
+    public final boolean d3() {
+        return true;
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        ut0 ut0Var = this.K4;
+        if (!ut0Var.T1) {
+            ut0Var.T1 = true;
+            this.J4.a("USER_DECLINED", null);
         }
     }
 }

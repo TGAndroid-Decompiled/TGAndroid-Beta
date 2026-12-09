@@ -1,12 +1,6 @@
 package defpackage;
-public abstract class vef {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
-        }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
+public final class vef extends IllegalArgumentException {
+    public vef(int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vef.<init>(int, int):void");
     }
 }

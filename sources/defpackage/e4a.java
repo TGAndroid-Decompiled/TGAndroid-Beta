@@ -1,28 +1,55 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.ArrayList;
-public final class e4a extends pm3 {
-    public final el3 l0;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.TextView;
+public final class e4a extends TextView {
+    private final Path a;
+    public final RectF b;
+    public final Paint c;
+    public final m4a d;
 
-    public e4a(el3 el3Var, ce9 ce9Var, Activity activity, int i, int i2) {
-        super(ce9Var, activity, i, i2, false, null);
-        this.l0 = el3Var;
+    public e4a(m4a m4aVar, Context context) {
+        super(context);
+        this.d = m4aVar;
+        this.a = new Path();
+        this.b = new RectF();
+        this.c = new Paint();
     }
 
     @Override
-    public final void O(boolean z) {
-        boolean z2;
-        ArrayList arrayList;
-        super.O(z);
-        d4a d4aVar = this.l0.o0;
-        if (!this.c0 && !this.d0 && (arrayList = this.W) != null && arrayList.isEmpty()) {
-            z2 = false;
-        } else {
-            z2 = true;
+    public final void dispatchDraw(Canvas canvas) {
+        int r1 = nwb.r1(0.15f, nwb.w0(nwb.o6, this.d.c));
+        Paint paint = this.c;
+        paint.setColor(r1);
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        Path path = this.a;
+        Paint paint2 = cd9.S;
+        cd9.h(rectF, bm.P, path);
+        canvas.drawPath(this.a, paint);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int width = getWidth();
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            m4a m4aVar = this.d;
+            if (i5 < m4aVar.getChildCount()) {
+                width = Math.min(width, m4aVar.getChildAt(i5).getLeft());
+                i6 = Math.max(i6, m4aVar.getChildAt(i5).getRight());
+                i5++;
+            } else {
+                setPivotX((width + i6) / 2.0f);
+                return;
+            }
         }
-        d4aVar.e(z2, z);
-        d4aVar.d.setText(fg6.M0(2131747846, null));
-        d4aVar.e.setVisibility(8);
     }
 }

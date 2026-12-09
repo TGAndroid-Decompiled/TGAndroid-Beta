@@ -1,36 +1,11 @@
 package defpackage;
+public final class ft5 {
+    public static final ft5 c = new ft5(-9223372036854775807L, -9223372036854775807L);
+    public final long a;
+    public final long b;
 
-import j$.util.Objects;
-public final class ft5 extends rhc {
-    public int b;
-    public Object c;
-    public final rhc d;
-
-    public ft5(rhc rhcVar) {
-        super((byte) 0);
-        this.d = rhcVar;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.b <= 0 && !this.d.hasNext()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final Object next() {
-        int i = this.b;
-        if (i <= 0) {
-            jx7 jx7Var = (jx7) this.d.next();
-            this.c = jx7Var.a;
-            i = jx7Var.a();
-            this.b = i;
-        }
-        this.b = i - 1;
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return obj;
+    public ft5(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 }

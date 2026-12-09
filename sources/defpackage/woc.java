@@ -1,18 +1,12 @@
 package defpackage;
+public interface woc {
+    public static final xsf C = new xsf((byte) 28);
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class woc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        int i = ipc.a;
-        return view.dispatchApplyWindowInsets(windowInsets);
-    }
+    void D();
 
-    public static WindowInsets b(View view, WindowInsets windowInsets) {
-        return view.onApplyWindowInsets(windowInsets);
-    }
+    void E();
 
-    public static void c(View view) {
-        view.requestApplyInsets();
-    }
+    void b(zoc zocVar);
+
+    void onFirstFrameRendered();
 }

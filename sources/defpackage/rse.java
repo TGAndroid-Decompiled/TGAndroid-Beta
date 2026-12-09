@@ -1,10 +1,19 @@
 package defpackage;
-
-import android.text.InputFilter;
 public abstract class rse {
-    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
+    public static long a(double d) {
+        p5f.e("not a normal value", b(d));
+        int exponent = Math.getExponent(d);
+        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
+        if (exponent == -1023) {
+            return doubleToRawLongBits << 1;
+        }
+        return doubleToRawLongBits | 4503599627370496L;
+    }
 
-    public abstract void b(boolean z);
-
-    public abstract void c(boolean z);
+    public static boolean b(double d) {
+        if (Math.getExponent(d) <= 1023) {
+            return true;
+        }
+        return false;
+    }
 }

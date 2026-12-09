@@ -1,48 +1,42 @@
 package defpackage;
-public final class vuf extends lsf {
-    public static final vuf r = new vuf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public vuf(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class vuf extends h55 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        if (queryLocalInterface instanceof hqe) {
+            return (hqe) queryLocalInterface;
+        }
+        return new hqe(iBinder);
     }
 
     @Override
-    public final Object get(int i) {
-        ngf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final ib4[] f() {
+        return esd.b;
     }
 
     @Override
     public final int i() {
-        return this.n;
+        return 12451000;
     }
 
     @Override
-    public final int j() {
-        return 0;
+    public final String l() {
+        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
     }
 
     @Override
-    public final Object[] k() {
-        return this.h;
+    public final String n() {
+        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
     }
 
     @Override
-    public final int size() {
-        return this.n;
+    public final boolean x() {
+        return true;
     }
 }

@@ -1,54 +1,24 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class rx4 {
+public final class rx4 implements Runnable {
     public final byte a;
-    public final int b;
-    public final String c;
-    public final sw4 d;
-    public sw4[] e;
-    public int f;
-    public int g = -1;
+    public final ux4 b;
 
-    public rx4(int i, int i2, String str, sw4 sw4Var, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = sw4Var;
-        this.e = new sw4[Math.max(1, i3)];
+    public rx4(ux4 ux4Var, byte b) {
+        this.a = b;
+        this.b = ux4Var;
     }
 
-    public final void a(sw4 sw4Var) {
-        if (sw4Var.c && this.g < 0) {
-            this.g = this.f;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ux4 ux4Var = this.b;
+        switch (b) {
+            case 0:
+                ux4Var.dismiss();
+                return;
+            default:
+                ux4Var.z0();
+                return;
         }
-        int i = this.f;
-        sw4[] sw4VarArr = this.e;
-        if (i == sw4VarArr.length) {
-            sw4VarArr = (sw4[]) Arrays.copyOf(sw4VarArr, i << 1);
-            this.e = sw4VarArr;
-        }
-        int i2 = this.f;
-        this.f = i2 + 1;
-        sw4VarArr[i2] = sw4Var;
-    }
-
-    public final pw4 b(boolean z) {
-        sw4[] sw4VarArr;
-        int i;
-        int i2;
-        if (z && (i = this.g) > 0 && i < (i2 = this.f)) {
-            sw4[] sw4VarArr2 = this.e;
-            sw4VarArr = tx4.e(sw4VarArr2, i, sw4VarArr2, i, i2);
-        } else {
-            int i3 = this.f;
-            sw4[] sw4VarArr3 = this.e;
-            if (i3 == sw4VarArr3.length) {
-                sw4VarArr = sw4VarArr3;
-            } else {
-                sw4VarArr = (sw4[]) Arrays.copyOf(sw4VarArr3, i3);
-            }
-        }
-        return new pw4(this.a, this.b, this.c, this.d, sw4VarArr);
     }
 }

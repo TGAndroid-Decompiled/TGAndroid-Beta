@@ -1,12 +1,61 @@
 package defpackage;
-public final class b2d {
-    public final String a;
-    public final boolean b;
-    public final c2d c;
 
-    public b2d(d2d d2dVar, String str, boolean z, c2d c2dVar) {
-        this.a = str;
-        this.b = z;
-        this.c = new c2d(d2dVar, c2dVar, c2dVar.a, true);
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class b2d extends LinearLayout implements fwb {
+    public final iwb a;
+    public final TextView b;
+    public final TextView c;
+    public final ImageView d;
+
+    public b2d(Context context, iwb iwbVar) {
+        super(context);
+        setOrientation(0);
+        this.a = iwbVar;
+        setPadding(bm.M(20.0f), 0, bm.M(13.0f), 0);
+        LinearLayout j = op9.j(context, 1);
+        j.setPadding(0, bm.M(10.0f), 0, bm.M(10.0f));
+        addView(j, k1f.q(0, -2, 1.0f, 19, 0, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(bm.q1("fonts/rmono.ttf"));
+        TextView m = js8.m(j, textView, k1f.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.c = m;
+        m.setTextSize(1, 14.0f);
+        j.addView(m, k1f.t(-1, -2, 55, 0, 0, 0, 0));
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131230878);
+        addView(imageView, k1f.t(21, 21, 21, 9, 0, 0, 0));
+        updateColors();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(nwb.G6));
+        hashSet.add(Integer.valueOf(nwb.z6));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = nwb.G6;
+        iwb iwbVar = this.a;
+        this.b.setTextColor(nwb.w0(i, iwbVar));
+        int i2 = nwb.z6;
+        this.c.setTextColor(nwb.w0(i2, iwbVar));
+        this.d.setColorFilter(new PorterDuffColorFilter(nwb.w0(i2, iwbVar), PorterDuff.Mode.SRC_IN));
     }
 }

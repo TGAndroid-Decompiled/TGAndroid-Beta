@@ -1,125 +1,337 @@
 package defpackage;
 
-import android.os.Build;
+import android.app.Activity;
+import android.content.Context;
+import android.content.res.TypedArray;
 import android.view.View;
-import j$.util.Objects;
-public class wad {
-    public static final zad b;
-    public final zad a;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
+import androidx.appcompat.widget.ActionBarContainer;
+import androidx.appcompat.widget.ActionBarContextView;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
+import androidx.appcompat.widget.Toolbar;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+public final class wad implements e8 {
+    public static final AccelerateInterpolator x = new AccelerateInterpolator();
+    public static final DecelerateInterpolator y = new DecelerateInterpolator();
+    public Context a;
+    public Context b;
+    public ActionBarOverlayLayout c;
+    public ActionBarContainer d;
+    public ic3 e;
+    public ActionBarContextView f;
+    public final View g;
+    public boolean h;
+    public vad i;
+    public vad j;
+    public jj2 k;
+    public boolean l;
+    public boolean p;
+    public boolean q;
+    public src s;
+    public boolean t;
+    public final ArrayList m = new ArrayList();
+    public int n = 0;
+    public boolean o = true;
+    public boolean r = true;
+    public final uad u = new uad(this, (byte) 0);
+    public final uad v = new uad(this, (byte) 1);
+    public final dk9 w = new dk9(this, (byte) 19);
 
-    static {
-        pad ladVar;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            ladVar = new oad();
-        } else if (i >= 30) {
-            ladVar = new nad();
-        } else if (i >= 29) {
-            ladVar = new mad();
+    public wad(Activity activity, boolean z) {
+        View decorView = activity.getWindow().getDecorView();
+        b(decorView);
+        if (!z) {
+            this.g = decorView.findViewById(16908290);
+        }
+    }
+
+    public final void a(boolean z) {
+        qrc i;
+        qrc qrcVar;
+        long j;
+        boolean z2 = this.q;
+        if (z) {
+            if (!z2) {
+                this.q = true;
+                ActionBarOverlayLayout actionBarOverlayLayout = this.c;
+                if (actionBarOverlayLayout != null) {
+                    actionBarOverlayLayout.setShowingForActionMode(true);
+                }
+                d(false);
+            }
+        } else if (z2) {
+            this.q = false;
+            ActionBarOverlayLayout actionBarOverlayLayout2 = this.c;
+            if (actionBarOverlayLayout2 != null) {
+                actionBarOverlayLayout2.setShowingForActionMode(false);
+            }
+            d(false);
+        }
+        ActionBarContainer actionBarContainer = this.d;
+        WeakHashMap weakHashMap = aqc.a;
+        boolean isLaidOut = actionBarContainer.isLaidOut();
+        ic3 ic3Var = this.e;
+        if (isLaidOut) {
+            if (z) {
+                y5c y5cVar = (y5c) ic3Var;
+                i = aqc.a(y5cVar.a);
+                i.a(0.0f);
+                i.c(100L);
+                i.d(new x5c(y5cVar, 4));
+                qrcVar = this.f.i(0, 200L);
+            } else {
+                y5c y5cVar2 = (y5c) ic3Var;
+                qrc a = aqc.a(y5cVar2.a);
+                a.a(1.0f);
+                a.c(200L);
+                a.d(new x5c(y5cVar2, 0));
+                i = this.f.i(8, 100L);
+                qrcVar = a;
+            }
+            src srcVar = new src();
+            ArrayList arrayList = (ArrayList) srcVar.c;
+            arrayList.add(i);
+            View view = (View) i.a.get();
+            if (view != null) {
+                j = view.animate().getDuration();
+            } else {
+                j = 0;
+            }
+            View view2 = (View) qrcVar.a.get();
+            if (view2 != null) {
+                view2.animate().setStartDelay(j);
+            }
+            arrayList.add(qrcVar);
+            srcVar.b();
+        } else if (z) {
+            ((y5c) ic3Var).a.setVisibility(4);
+            this.f.setVisibility(0);
         } else {
-            ladVar = new lad();
+            ((y5c) ic3Var).a.setVisibility(0);
+            this.f.setVisibility(8);
         }
-        b = ladVar.b().a.a().a.b().a.c();
     }
 
-    public wad(zad zadVar) {
-        this.a = zadVar;
-    }
-
-    public zad a() {
-        return this.a;
-    }
-
-    public zad b() {
-        return this.a;
-    }
-
-    public zad c() {
-        return this.a;
-    }
-
-    public jr3 e() {
-        return null;
-    }
-
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void b(View view) {
+        String str;
+        ic3 wrapper;
+        ActionBarOverlayLayout actionBarOverlayLayout = (ActionBarOverlayLayout) view.findViewById(2131296413);
+        this.c = actionBarOverlayLayout;
+        if (actionBarOverlayLayout != null) {
+            actionBarOverlayLayout.setActionBarVisibilityCallback(this);
         }
-        if (!(obj instanceof wad)) {
-            return false;
+        View findViewById = view.findViewById(2131296305);
+        if (findViewById instanceof ic3) {
+            wrapper = (ic3) findViewById;
+        } else if (findViewById instanceof Toolbar) {
+            wrapper = ((Toolbar) findViewById).getWrapper();
+        } else {
+            if (findViewById != null) {
+                str = findViewById.getClass().getSimpleName();
+            } else {
+                str = "null";
+            }
+            throw new IllegalStateException("Can't make a decor toolbar out of ".concat(str));
         }
-        wad wadVar = (wad) obj;
-        if (o() == wadVar.o() && n() == wadVar.n() && Objects.equals(k(), wadVar.k()) && Objects.equals(i(), wadVar.i()) && Objects.equals(e(), wadVar.e())) {
-            return true;
+        this.e = wrapper;
+        this.f = (ActionBarContextView) view.findViewById(2131296313);
+        ActionBarContainer actionBarContainer = (ActionBarContainer) view.findViewById(2131296307);
+        this.d = actionBarContainer;
+        ic3 ic3Var = this.e;
+        if (ic3Var != null && this.f != null && actionBarContainer != null) {
+            Context context = ((y5c) ic3Var).a.getContext();
+            this.a = context;
+            if ((((y5c) this.e).b & 4) != 0) {
+                this.h = true;
+            }
+            int i = context.getApplicationInfo().targetSdkVersion;
+            this.e.getClass();
+            if (!context.getResources().getBoolean(2131034112)) {
+                ((y5c) this.e).getClass();
+                this.d.setTabContainer(null);
+            } else {
+                this.d.setTabContainer(null);
+                ((y5c) this.e).getClass();
+            }
+            this.e.getClass();
+            ((y5c) this.e).a.setCollapsible(false);
+            this.c.setHasNonEmbeddedTabs(false);
+            TypedArray obtainStyledAttributes = this.a.obtainStyledAttributes(null, da9.a, 2130968581, 0);
+            if (obtainStyledAttributes.getBoolean(14, false)) {
+                ActionBarOverlayLayout actionBarOverlayLayout2 = this.c;
+                if (actionBarOverlayLayout2.n) {
+                    this.t = true;
+                    actionBarOverlayLayout2.setHideOnContentScrollEnabled(true);
+                } else {
+                    bqb.d("Action bar must be in overlay mode (Window.FEATURE_OVERLAY_ACTION_BAR) to enable hide on content scroll");
+                    return;
+                }
+            }
+            int dimensionPixelSize = obtainStyledAttributes.getDimensionPixelSize(12, 0);
+            if (dimensionPixelSize != 0) {
+                ActionBarContainer actionBarContainer2 = this.d;
+                WeakHashMap weakHashMap = aqc.a;
+                spc.h(actionBarContainer2, dimensionPixelSize);
+            }
+            obtainStyledAttributes.recycle();
+            return;
         }
-        return false;
+        bqb.d(wad.class.getSimpleName().concat(" can only be used with a compatible window decor layout"));
     }
 
-    public uu5 f(int i) {
-        return uu5.e;
-    }
-
-    public uu5 g(int i) {
-        if ((i & 8) == 0) {
-            return uu5.e;
+    public final void c(boolean z) {
+        int i;
+        if (!this.h) {
+            if (z) {
+                i = 4;
+            } else {
+                i = 0;
+            }
+            y5c y5cVar = (y5c) this.e;
+            int i2 = y5cVar.b;
+            this.h = true;
+            y5cVar.a((i & 4) | (i2 & (-5)));
         }
-        eg6.i("Unable to query the maximum insets for IME");
-        return null;
     }
 
-    public uu5 h() {
-        return k();
+    public final void d(boolean z) {
+        boolean z2;
+        int[] iArr;
+        int[] iArr2;
+        boolean z3 = this.p;
+        if (!this.q && z3) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        boolean z4 = this.r;
+        odb odbVar = null;
+        dk9 dk9Var = this.w;
+        View view = this.g;
+        if (z2) {
+            if (!z4) {
+                this.r = true;
+                src srcVar = this.s;
+                if (srcVar != null) {
+                    srcVar.a();
+                }
+                this.d.setVisibility(0);
+                int i = this.n;
+                uad uadVar = this.v;
+                if (i == 0 && z) {
+                    this.d.setTranslationY(0.0f);
+                    float f = -this.d.getHeight();
+                    if (z) {
+                        this.d.getLocationInWindow(new int[]{0, 0});
+                        f -= iArr2[1];
+                    }
+                    this.d.setTranslationY(f);
+                    src srcVar2 = new src();
+                    ArrayList arrayList = (ArrayList) srcVar2.c;
+                    qrc a = aqc.a(this.d);
+                    a.e(0.0f);
+                    View view2 = (View) a.a.get();
+                    if (view2 != null) {
+                        if (dk9Var != null) {
+                            odbVar = new odb(dk9Var, view2, (byte) 2);
+                        }
+                        view2.animate().setUpdateListener(odbVar);
+                    }
+                    if (!srcVar2.b) {
+                        arrayList.add(a);
+                    }
+                    if (this.o && view != null) {
+                        view.setTranslationY(f);
+                        qrc a2 = aqc.a(view);
+                        a2.e(0.0f);
+                        if (!srcVar2.b) {
+                            arrayList.add(a2);
+                        }
+                    }
+                    boolean z5 = srcVar2.b;
+                    if (!z5) {
+                        srcVar2.d = y;
+                    }
+                    if (!z5) {
+                        srcVar2.a = 250L;
+                    }
+                    if (!z5) {
+                        srcVar2.e = uadVar;
+                    }
+                    this.s = srcVar2;
+                    srcVar2.b();
+                } else {
+                    this.d.setAlpha(1.0f);
+                    this.d.setTranslationY(0.0f);
+                    if (this.o && view != null) {
+                        view.setTranslationY(0.0f);
+                    }
+                    uadVar.c();
+                }
+                ActionBarOverlayLayout actionBarOverlayLayout = this.c;
+                if (actionBarOverlayLayout != null) {
+                    WeakHashMap weakHashMap = aqc.a;
+                    qpc.c(actionBarOverlayLayout);
+                }
+            }
+        } else if (z4) {
+            this.r = false;
+            src srcVar3 = this.s;
+            if (srcVar3 != null) {
+                srcVar3.a();
+            }
+            int i2 = this.n;
+            uad uadVar2 = this.u;
+            if (i2 == 0 && z) {
+                this.d.setAlpha(1.0f);
+                this.d.setTransitioning(true);
+                src srcVar4 = new src();
+                ArrayList arrayList2 = (ArrayList) srcVar4.c;
+                float f2 = -this.d.getHeight();
+                if (z) {
+                    this.d.getLocationInWindow(new int[]{0, 0});
+                    f2 -= iArr[1];
+                }
+                qrc a3 = aqc.a(this.d);
+                a3.e(f2);
+                View view3 = (View) a3.a.get();
+                if (view3 != null) {
+                    if (dk9Var != null) {
+                        odbVar = new odb(dk9Var, view3, (byte) 2);
+                    }
+                    view3.animate().setUpdateListener(odbVar);
+                }
+                if (!srcVar4.b) {
+                    arrayList2.add(a3);
+                }
+                if (this.o && view != null) {
+                    qrc a4 = aqc.a(view);
+                    a4.e(f2);
+                    if (!srcVar4.b) {
+                        arrayList2.add(a4);
+                    }
+                }
+                boolean z6 = srcVar4.b;
+                if (!z6) {
+                    srcVar4.d = x;
+                }
+                if (!z6) {
+                    srcVar4.a = 250L;
+                }
+                if (!z6) {
+                    srcVar4.e = uadVar2;
+                }
+                this.s = srcVar4;
+                srcVar4.b();
+                return;
+            }
+            uadVar2.c();
+        }
     }
 
-    public int hashCode() {
-        return Objects.hash(Boolean.valueOf(o()), Boolean.valueOf(n()), k(), i(), e());
-    }
-
-    public uu5 i() {
-        return uu5.e;
-    }
-
-    public uu5 j() {
-        return k();
-    }
-
-    public uu5 k() {
-        return uu5.e;
-    }
-
-    public uu5 l() {
-        return k();
-    }
-
-    public zad m(int i, int i2, int i3, int i4) {
-        return b;
-    }
-
-    public boolean n() {
-        return false;
-    }
-
-    public boolean o() {
-        return false;
-    }
-
-    public boolean p(int i) {
-        return true;
-    }
-
-    public void d(View view) {
-    }
-
-    public void q(uu5[] uu5VarArr) {
-    }
-
-    public void r(zad zadVar) {
-    }
-
-    public void s(uu5 uu5Var) {
-    }
-
-    public void t(int i) {
+    public wad(cq cqVar) {
+        b(cqVar.getWindow().getDecorView());
     }
 }

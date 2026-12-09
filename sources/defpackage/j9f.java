@@ -1,26 +1,22 @@
 package defpackage;
-public final class j9f {
-    public final String a;
 
-    public j9f(String str) {
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+public abstract class j9f {
+    public static final Object a(Task task, zv5 zv5Var) {
+        if (task.isComplete()) {
+            Exception exception = task.getException();
+            if (exception == null) {
+                if (!task.isCanceled()) {
+                    return task.getResult();
+                }
+                throw new CancellationException("Task " + task + " was cancelled normally.");
+            }
+            throw exception;
         }
-        if ((obj instanceof j9f) && this.a.equals(((j9f) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ 1231) * 1000003) ^ 1;
-    }
-
-    public final String toString() {
-        return xg4.y("MLKitLoggingOptions{libraryName=", this.a, ", enableFirelog=true, firelogEventType=1}");
+        gc1 gc1Var = new gc1(1, ize.a(zv5Var));
+        gc1Var.s();
+        task.addOnCompleteListener(xq3.b, new wl8(gc1Var, (byte) 22));
+        return gc1Var.q();
     }
 }

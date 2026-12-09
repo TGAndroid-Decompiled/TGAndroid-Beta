@@ -1,40 +1,47 @@
 package defpackage;
-
-import android.content.DialogInterface;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.LaunchActivity;
-public final class ip1 implements DialogInterface.OnCancelListener {
+public final class ip1 implements zkc {
     public final byte a;
-    public final boolean[] b;
+    public final kw1 b;
+    public final String c;
+    public final cw0 d;
 
-    public ip1(boolean[] zArr, byte b) {
+    public ip1(byte b, cw0 cw0Var, kw1 kw1Var, String str) {
         this.a = b;
-        this.b = zArr;
+        this.b = kw1Var;
+        this.c = str;
+        this.d = cw0Var;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        boolean[] zArr = this.b;
+        cw0 cw0Var = this.d;
+        String str = this.c;
+        kw1 kw1Var = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
+        kw1Var.getClass();
         switch (b) {
             case 0:
-                zArr[0] = true;
-                return;
-            case 1:
-                String str = LaunchActivity.C1;
-                zArr[0] = true;
-                return;
-            case 2:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                zArr[0] = true;
-                return;
-            case 3:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                zArr[0] = true;
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        kw1Var.getMessagesController().m(str, true);
+                    }
+                    cw0Var.run();
+                    v11.o(kw1Var.getParentActivity(), str, false, null);
+                    return;
+                }
                 return;
             default:
-                zArr[0] = true;
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        kw1Var.getMessagesController().m(str, false);
+                    }
+                    cw0Var.run();
+                    kw1Var.getParentActivity();
+                    v11.p(str);
+                    return;
+                }
                 return;
         }
     }

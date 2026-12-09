@@ -1,30 +1,6 @@
 package defpackage;
-public enum cpe implements d1f {
-    UNRECOGNIZED(0),
-    CODE_128(1),
-    CODE_39(2),
-    CODE_93(3),
-    CODABAR(4),
-    DATA_MATRIX(5),
-    EAN_13(6),
-    EAN_8(7),
-    ITF(8),
-    QR_CODE(9),
-    UPC_A(10),
-    UPC_E(11),
-    PDF417(12),
-    AZTEC(13),
-    DATABAR(14),
-    TEZ_CODE(16);
-    
-    public final byte a;
-
-    cpe(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final String toString() {
-        return "<" + cpe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+public abstract class cpe {
+    public static String a(int i) {
+        return bh4.n(i, "activity with result code: ", " indicating not RESULT_OK");
     }
 }

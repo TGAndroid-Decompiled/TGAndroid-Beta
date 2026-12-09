@@ -1,38 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.Date;
-import org.telegram.ui.Components.RadioButton;
-public final class qu0 extends FrameLayout {
-    public final String a;
-    public final RadioButton b;
-    public final boolean c;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_payments;
+public final class qu0 {
+    public final int a;
+    public final long b;
+    public int c;
+    public boolean d;
+    public final ArrayList e = new ArrayList();
+    public long f;
+    public boolean g;
+    public boolean h;
+    public int i;
 
-    public qu0(ru0 ru0Var, boolean z, Context context) {
-        super(context);
-        this.a = ru0Var.a;
-        RadioButton radioButton = new RadioButton(context);
-        this.b = radioButton;
-        radioButton.setSize(ul.M(20.0f));
-        qwb.O(radioButton, svb.D5, svb.E5, null);
-        addView(radioButton, n0f.d(22, 22.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
-        TextView b = s8f.b(context, 16.0f, svb.G6, true, null);
-        b.setText(ru0Var.c);
-        addView(b, n0f.t(-1, -2, 7, 62, 9, 8, 0));
-        TextView b2 = s8f.b(context, 14.0f, svb.y6, false, null);
-        b2.setText(fg6.a0(null, null, 2131752967, fg6.a0(null, null, 2131742283, fg6.T(ru0Var.d / 1000), fg6.D0().o0().format(new Date(ru0Var.d / 1000)))));
-        addView(b2, n0f.t(-1, -2, 7, 62, 32, 8, 0));
-        this.c = z;
-        setWillNotDraw(!z);
+    public qu0(int i, long j) {
+        this.g = false;
+        this.h = false;
+        this.a = i;
+        this.b = j;
+        if (System.currentTimeMillis() - this.f > 900000) {
+            this.c = 0;
+            this.h = false;
+            this.d = false;
+            if (this.i != 0) {
+                ConnectionsManager.getInstance(i).cancelRequest(this.i, true);
+                this.i = 0;
+            }
+            this.g = false;
+            a();
+        }
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.c) {
-            canvas.drawLine(ul.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, svb.j0);
+    public final void a() {
+        if (!this.g && !this.h && !this.d) {
+            this.f = System.currentTimeMillis();
+            this.g = true;
+            TL_payments.getConnectedStarRefBots getconnectedstarrefbots = new TL_payments.getConnectedStarRefBots();
+            int i = this.a;
+            getconnectedstarrefbots.peer = xi7.s1(i).j1(this.b);
+            getconnectedstarrefbots.limit = 20;
+            ArrayList arrayList = this.e;
+            if (!arrayList.isEmpty()) {
+                TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) k10.g(1, arrayList);
+                getconnectedstarrefbots.flags |= 4;
+                getconnectedstarrefbots.offset_date = connectedbotstarref.date;
+                getconnectedstarrefbots.offset_link = connectedbotstarref.url;
+            }
+            this.i = ConnectionsManager.getInstance(i).sendRequest(getconnectedstarrefbots, new tf(this, (byte) 6));
         }
     }
 }

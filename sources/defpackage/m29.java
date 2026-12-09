@@ -1,30 +1,7 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-public final class m29 implements Runnable {
-    public final byte a;
-    public final e b;
-    public final TL_wallet.card c;
-
-    public m29(e eVar, TL_wallet.card cardVar, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = cardVar;
-    }
-
+public final class m29 extends gic {
     @Override
-    public final void run() {
-        byte b = this.a;
-        TL_wallet.card cardVar = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(new e2d(eVar.getCurrentAccount(), cardVar.address));
-                return;
-            default:
-                eVar.presentFragment(new e2d(eVar.getCurrentAccount(), cardVar.address));
-                return;
-        }
+    public final Integer b1(int i) {
+        return 0;
     }
 }

@@ -1,28 +1,11 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class c5c extends x1 {
-    public static final Parcelable.Creator<c5c> CREATOR = new w1((byte) 3);
-    public int c;
-    public boolean d;
-
-    public c5c(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        boolean z;
-        this.c = parcel.readInt();
-        if (parcel.readInt() != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.d = z;
+public enum c5c extends g5c {
+    public c5c() {
+        super("ScriptData", 5);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d ? 1 : 0);
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        g5c.d(q2cVar, ul1Var, this, g5c.G);
     }
 }

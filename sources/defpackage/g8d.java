@@ -1,51 +1,44 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Pattern;
+import android.content.pm.PackageInfo;
+import android.net.Uri;
+import android.webkit.WebView;
+import java.util.Set;
+import java.util.WeakHashMap;
 public abstract class g8d {
-    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
+    public static final boolean a;
+    public static final WeakHashMap b;
 
-    public static boolean a(r48 r48Var) {
-        String n = r48Var.n(StandardCharsets.UTF_8);
-        if (n != null && n.startsWith("WEBVTT")) {
-            return true;
-        }
-        return false;
+    static {
+        Uri.parse("*");
+        Uri.parse("");
+        a = true;
+        b = new WeakHashMap();
     }
 
-    public static float b(String str) {
-        if (str.endsWith("%")) {
-            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
-        }
-        throw new NumberFormatException("Percentages must end with %");
-    }
-
-    public static long c(String str) {
-        String str2 = dkc.a;
-        String[] split = str.split("\\.", 2);
-        long j = 0;
-        for (String str3 : split[0].split(":", -1)) {
-            j = (j * 60) + Long.parseLong(str3);
-        }
-        long j2 = j * 1000;
-        if (split.length == 2) {
-            String trim = split[1].trim();
-            if (trim.length() == 3) {
-                j2 += Long.parseLong(trim);
-            } else {
-                eg6.i("Expected 3 decimal places, got: ".concat(trim));
-                return 0L;
-            }
-        }
-        return j2 * 1000;
-    }
-
-    public static void d(r48 r48Var) {
-        int i = r48Var.b;
-        if (a(r48Var)) {
+    public static void a(WebView webView, String str, Set set, f8d f8dVar) {
+        if (j8d.c.b()) {
+            c(webView).a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new xz0(new sm9(f8dVar, (byte) 20)));
             return;
         }
-        r48Var.N(i);
-        throw u48.a("Expected WEBVTT. Got " + r48Var.n(StandardCharsets.UTF_8), null);
+        ffc.f("This method is not supported by the current version of the framework and the current WebView APK");
+    }
+
+    public static PackageInfo b() {
+        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
+    }
+
+    public static l8d c(WebView webView) {
+        if (j8d.e.b() && a) {
+            WeakHashMap weakHashMap = b;
+            l8d l8dVar = (l8d) weakHashMap.get(webView);
+            if (l8dVar == null) {
+                l8d l8dVar2 = new l8d(k8d.a.createWebView(webView));
+                weakHashMap.put(webView, l8dVar2);
+                return l8dVar2;
+            }
+            return l8dVar;
+        }
+        return new l8d(k8d.a.createWebView(webView));
     }
 }

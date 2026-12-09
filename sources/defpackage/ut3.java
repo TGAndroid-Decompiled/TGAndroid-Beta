@@ -1,12 +1,20 @@
 package defpackage;
+
+import java.util.UUID;
 public interface ut3 {
-    void I(int i, j47 j47Var);
+    UUID a();
 
-    void N(int i, j47 j47Var, ll2 ll2Var);
+    boolean b();
 
-    void a(int i, j47 j47Var, Exception exc);
+    void c(xt3 xt3Var);
 
-    void n(int i, j47 j47Var, int i2);
+    void d(xt3 xt3Var);
 
-    void y(int i, j47 j47Var);
+    int e();
+
+    boolean f(String str);
+
+    tt3 g();
+
+    yu4 h();
 }

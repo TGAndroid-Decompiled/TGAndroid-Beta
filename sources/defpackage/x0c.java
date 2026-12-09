@@ -1,325 +1,264 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Point;
-import android.os.Bundle;
-import android.widget.FrameLayout;
+import android.graphics.Path;
+import android.graphics.RectF;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.video.VideoAds;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.telegram.ui.p;
-import org.webrtc.VideoFileRenderer;
-import org.webrtc.VideoFrame;
-public final class x0c implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+public class x0c extends Path {
+    public final int a = bm.M(10.0f);
+    public final float[] b;
+    public ArrayList c;
+    public ArrayList d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
 
-    public x0c(d9c d9cVar, ArrayList arrayList, uc ucVar) {
-        this.a = (byte) 5;
-        this.b = d9cVar;
-        this.c = arrayList;
+    public x0c() {
+        this.b = r0;
+        float M = bm.M(2.0f);
+        float[] fArr = {M, M, M, M, 0.0f, 0.0f, 0.0f, 0.0f};
     }
 
-    @Override
-    public final void run() {
-        long j;
-        TLObject b2;
-        TLObject b22;
-        int i = 2;
-        int i2 = 0;
-        switch (this.a) {
-            case 0:
-                ul.g(k97.h0(((TLRPC.TodoItem) this.c).title, false));
-                ((f1c) this.b).b(true);
-                return;
-            case 1:
-                l6c l6cVar = (l6c) this.b;
-                ArrayList arrayList = (ArrayList) this.c;
-                HashSet hashSet = new HashSet();
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    fk7 fk7Var = (fk7) arrayList.get(i3);
-                    long j2 = -fk7Var.a;
-                    qm6 qm6Var = (qm6) l6cVar.b.f(j2);
-                    if (qm6Var != null) {
-                        qm6Var.l(fk7Var.b);
-                    }
-                    ArrayList arrayList2 = (ArrayList) l6cVar.a.f(j2);
-                    if (arrayList2 != null) {
-                        int i4 = 0;
-                        while (true) {
-                            if (i4 >= arrayList2.size()) {
-                                break;
-                            }
-                            if (l6cVar.getMessagesController().B2(fk7Var.a)) {
-                                j = ai3.n(((TLRPC.TL_forumTopic) arrayList2.get(i4)).from_id);
-                            } else {
-                                j = ((TLRPC.TL_forumTopic) arrayList2.get(i4)).id;
-                            }
-                            if (j == fk7Var.b) {
-                                arrayList2.remove(i4);
-                                l6cVar.getNotificationCenter().k(116, Long.valueOf(-j2), Long.valueOf(fk7Var.b));
-                                hashSet.add(Long.valueOf(j2));
-                            } else {
-                                i4++;
-                            }
+    public static int c(ArrayList arrayList) {
+        if (arrayList == null) {
+            return 0;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (arrayList.get(i2) != null) {
+                i += ((r0c) arrayList.get(i2)).e;
+            }
+        }
+        return i;
+    }
+
+    public final void a(float f, float f2, float f3, float f4, float f5, float f6, ArrayList arrayList) {
+        float f7;
+        float f8;
+        float f9;
+        short s;
+        float e;
+        int i;
+        float e2;
+        int i2;
+        float f10 = f;
+        float f11 = f3;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            float f12 = 0.0f;
+            if (Math.abs(this.e - f4) <= 1.0f && Math.abs(this.f - f5) <= 0.01f && Math.abs(this.g - 0.0f) <= 0.1f && Math.abs(this.h - f6) <= 1.0f && Math.abs(this.i - f10) <= 1.0f && Math.abs(this.j - f2) <= 1.0f && Math.abs(this.k - f11) <= 1.0f) {
+                ArrayList arrayList2 = this.c;
+                if (arrayList2 != null && arrayList2.size() == arrayList.size()) {
+                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                        int intValue = ((Integer) arrayList2.get(i3)).intValue();
+                        if (arrayList.get(i3) == null) {
+                            i2 = 0;
+                        } else {
+                            i2 = ((r0c) arrayList.get(i3)).b;
+                        }
+                        if (intValue == i2) {
                         }
                     }
                 }
-                Iterator it = hashSet.iterator();
-                while (it.hasNext()) {
-                    l6cVar.y(((Long) it.next()).longValue(), true);
-                }
-                return;
-            case 2:
-                Bundle bundle = new Bundle();
-                l7c l7cVar = ((t6c) this.b).b;
-                bundle.putLong("dialog_id", -l7cVar.a);
-                bundle.putLong("topic_id", ((TLRPC.TL_forumTopic) this.c).id);
-                l7cVar.presentFragment(new a29(bundle, null));
-                return;
-            case 3:
-                h7c h7cVar = (h7c) this.b;
-                String str = (String) this.c;
-                ArrayList arrayList3 = h7cVar.f0;
-                l7c l7cVar2 = h7cVar.w0;
-                String lowerCase = str.trim().toLowerCase();
-                ArrayList arrayList4 = new ArrayList();
-                int i5 = 0;
-                while (true) {
-                    ArrayList arrayList5 = l7cVar2.b;
-                    if (i5 < arrayList5.size()) {
-                        if (((e7c) arrayList5.get(i5)).c != null && ((e7c) arrayList5.get(i5)).c.title.toLowerCase().contains(lowerCase)) {
-                            arrayList4.add(((e7c) arrayList5.get(i5)).c);
-                            ((e7c) arrayList5.get(i5)).c.searchQuery = lowerCase;
+                ArrayList arrayList3 = this.d;
+                if (arrayList3 != null && arrayList3.size() == arrayList.size()) {
+                    for (int i4 = 0; i4 < arrayList3.size(); i4++) {
+                        float floatValue = ((Float) arrayList3.get(i4)).floatValue();
+                        if (arrayList.get(i4) == null) {
+                            e2 = 0.0f;
+                        } else {
+                            e2 = ((r0c) arrayList.get(i4)).a.e(false, ((r0c) arrayList.get(i4)).c);
                         }
-                        i5++;
-                    } else {
-                        arrayList3.clear();
-                        arrayList3.addAll(arrayList4);
-                        h7cVar.N();
-                        if (!arrayList3.isEmpty()) {
-                            h7cVar.o0 = false;
-                            h7cVar.r0.b(0);
-                        }
-                        h7cVar.L(str);
-                        return;
-                    }
-                }
-                break;
-            case 4:
-                r7c r7cVar = ((n7c) this.b).b.a;
-                r7cVar.e.remove(Integer.valueOf(((TLRPC.TL_forumTopic) this.c).id));
-                r7cVar.a0();
-                return;
-            case 5:
-                d9c d9cVar = (d9c) this.b;
-                qh7.s1(d9cVar.e).j4.d((ArrayList) this.c, -d9cVar.f);
-                return;
-            case 6:
-                qh7.s1(((d9c) this.b).e).e3(0, ((TLRPC.Updates) this.c).chats.get(0).id, true);
-                return;
-            case 7:
-                kd2 kd2Var = (kd2) this.b;
-                TLRPC.TL_messages_transcribedAudio tL_messages_transcribedAudio = (TLRPC.TL_messages_transcribedAudio) this.c;
-                if (kd2Var != null) {
-                    if (tL_messages_transcribedAudio.trial_remains_num > 0) {
-                        i = 1;
-                    }
-                    kd2Var.X(i);
-                    return;
-                }
-                return;
-            case 8:
-                yt7 yt7Var = (yt7) this.b;
-                jac jacVar = (jac) this.c;
-                yt7Var.n(jacVar, 145);
-                yt7Var.n(jacVar, 146);
-                return;
-            case 9:
-                jbc jbcVar = (jbc) this.b;
-                TLObject tLObject = (TLObject) this.c;
-                yq9 yq9Var = jbcVar.o1;
-                jbcVar.h1 = null;
-                if (tLObject instanceof TLRPC.TL_messages_translatedRichMessage) {
-                    TLRPC.TL_messages_translatedRichMessage tL_messages_translatedRichMessage = (TLRPC.TL_messages_translatedRichMessage) tLObject;
-                    if (!tL_messages_translatedRichMessage.result.isEmpty() && tL_messages_translatedRichMessage.result.get(0) != null) {
-                        jbcVar.K1 = false;
-                        TL_iv.RichMessage richMessage = tL_messages_translatedRichMessage.result.get(0);
-                        if (yq9Var != null) {
-                            yq9Var.set(richMessage);
-                            jbcVar.D1.D(yq9Var);
+                        if (floatValue != e2) {
                             return;
                         }
-                        return;
                     }
-                }
-                if (jbcVar.K1) {
-                    jbcVar.dismiss();
-                    yt7.e().k(298, 1, fg6.M0(2131743543, null));
+                } else {
                     return;
                 }
-                pvb.x(null, 2131743543, new h41((FrameLayout) jbcVar.b, jbcVar.H0), null);
-                ebc ebcVar = jbcVar.s1.e;
-                String str2 = jbcVar.r1;
-                jbcVar.q1 = str2;
-                ebcVar.setText(jbc.F0(str2, null, null, false));
-                return;
-            case 10:
-                gt1 gt1Var = (gt1) this.b;
-                ((o8) this.c).d(true);
-                xbc.a(gt1Var.getContext(), gt1Var.d);
-                return;
-            case 11:
-                ((tcc) this.c).K(((gt1) this.b).b, false, false);
-                return;
-            case 12:
-                ((TwoStepVerificationActivity) this.b).r0((byte[]) this.c);
-                return;
-            case 13:
-                ((TwoStepVerificationActivity) this.b).q0((TLRPC.TL_error) this.c);
-                return;
-            case 14:
-                ((TwoStepVerificationActivity) this.b).j0((TL_account.updatePasswordSettings) this.c);
-                return;
-            case 15:
-                ((lfc) this.b).t0((String) this.c);
-                return;
-            case 16:
-                Runnable runnable = (Runnable) this.c;
-                jm2[] jm2VarArr = ((lfc) this.b).x.f;
-                int length = jm2VarArr.length;
-                while (i2 < length) {
-                    jm2VarArr[i2].E(0.0f);
-                    i2++;
+            }
+            ArrayList arrayList4 = this.c;
+            if (arrayList4 == null) {
+                this.c = new ArrayList();
+            } else {
+                arrayList4.clear();
+            }
+            int i5 = 0;
+            while (i5 < arrayList.size()) {
+                ArrayList arrayList5 = this.c;
+                if (arrayList.get(i5) == null) {
+                    i = 0;
+                } else {
+                    i = ((r0c) arrayList.get(i5)).b;
                 }
-                runnable.run();
-                return;
-            case 17:
-                UndoView undoView = (UndoView) this.b;
-                TLObject tLObject2 = (TLObject) this.c;
-                int i6 = UndoView.j0;
-                if (tLObject2 instanceof TLRPC.PaymentReceipt) {
-                    undoView.s.presentFragment(new p((TLRPC.PaymentReceipt) tLObject2));
-                    return;
-                }
-                return;
-            case 18:
-                ((yfc) this.b).E.onClick((nsb) this.c);
-                return;
-            case 19:
-                uic uicVar = (uic) this.b;
-                TLObject tLObject3 = (TLObject) this.c;
-                uicVar.getClass();
-                if (tLObject3 != null) {
-                    uicVar.q0 = ((TLRPC.TL_defaultHistoryTTL) tLObject3).period / 60;
-                    uicVar.getNotificationCenter().k(327, new Object[0]);
-                    uicVar.r0 = false;
-                    uicVar.s0 = System.currentTimeMillis();
-                    return;
-                }
-                return;
-            case 20:
-                yic yicVar = (yic) this.b;
-                TLObject tLObject4 = (TLObject) this.c;
-                ArrayList arrayList6 = yicVar.e;
-                ArrayList arrayList7 = yicVar.d;
-                if (tLObject4 instanceof TLRPC.messages_Chats) {
-                    arrayList7.clear();
-                    arrayList7.addAll(((TLRPC.messages_Chats) tLObject4).chats);
-                }
-                qh7.s1(yicVar.a).d4(arrayList7, false);
-                yicVar.c = false;
-                yicVar.b = true;
-                int size = arrayList6.size();
-                while (i2 < size) {
-                    Object obj = arrayList6.get(i2);
-                    i2++;
-                    ((Runnable) obj).run();
-                }
+                i5 = bh4.g(i, i5, 1, arrayList5);
+            }
+            ArrayList arrayList6 = this.d;
+            if (arrayList6 == null) {
+                this.d = new ArrayList();
+            } else {
                 arrayList6.clear();
-                return;
-            case 21:
-                pjc pjcVar = (pjc) this.b;
-                TLObject tLObject5 = (TLObject) this.c;
-                ArrayList arrayList8 = pjcVar.a2;
-                arrayList8.clear();
-                pjcVar.m2 = -1;
-                if (tLObject5 instanceof TLRPC.TL_contacts_found) {
-                    TLRPC.TL_contacts_found tL_contacts_found = (TLRPC.TL_contacts_found) tLObject5;
-                    qh7 s1 = qh7.s1(pjcVar.a);
-                    s1.k4(tL_contacts_found.users, false);
-                    s1.d4(tL_contacts_found.chats, false);
-                    HashSet hashSet2 = new HashSet();
-                    ArrayList<TLRPC.Peer> arrayList9 = tL_contacts_found.my_results;
-                    int size2 = arrayList9.size();
-                    int i7 = 0;
-                    while (i7 < size2) {
-                        TLRPC.Peer peer = arrayList9.get(i7);
-                        i7++;
-                        long n = ai3.n(peer);
-                        if (!hashSet2.contains(Long.valueOf(n)) && (b22 = s1.b2(n)) != null) {
-                            arrayList8.add(b22);
-                            hashSet2.add(Long.valueOf(n));
-                        }
+            }
+            for (int i6 = 0; i6 < arrayList.size(); i6++) {
+                ArrayList arrayList7 = this.d;
+                if (arrayList.get(i6) == null) {
+                    e = 0.0f;
+                } else {
+                    e = ((r0c) arrayList.get(i6)).a.e(false, ((r0c) arrayList.get(i6)).c);
+                }
+                arrayList7.add(Float.valueOf(e));
+            }
+            this.i = f10;
+            this.j = f2;
+            this.k = f11;
+            this.g = 0.0f;
+            this.f = f5;
+            this.e = f4;
+            this.h = f6;
+            ArrayList arrayList8 = this.d;
+            rewind();
+            float round = Math.round(bm.O(3.3333f));
+            int i7 = 0;
+            for (int i8 = 0; i8 < arrayList.size(); i8++) {
+                if (arrayList.get(i8) != null) {
+                    i7 = Math.max(i7, ((r0c) arrayList.get(i8)).b);
+                }
+            }
+            int max = Math.max(0, (int) (((f2 - this.a) - f10) / round));
+            int min = Math.min(i7 - 1, (int) Math.ceil(((f11 + f7) - f10) / round));
+            while (max <= min) {
+                float f13 = max;
+                float M = (f13 * round) + f10 + bm.M(2.0f);
+                float f14 = f12;
+                int i9 = 0;
+                for (int i10 = 0; i10 < arrayList.size(); i10++) {
+                    if (arrayList.get(i10) != null && max < ((r0c) arrayList.get(i10)).b) {
+                        s = ((r0c) arrayList.get(i10)).d[max];
+                    } else {
+                        s = 0;
                     }
-                    ArrayList<TLRPC.Peer> arrayList10 = tL_contacts_found.results;
-                    int size3 = arrayList10.size();
-                    while (i2 < size3) {
-                        TLRPC.Peer peer2 = arrayList10.get(i2);
-                        i2++;
-                        long n2 = ai3.n(peer2);
-                        if (!hashSet2.contains(Long.valueOf(n2)) && (b2 = s1.b2(n2)) != null) {
-                            arrayList8.add(b2);
-                            hashSet2.add(Long.valueOf(n2));
-                        }
+                    if (f13 < ((Float) arrayList8.get(i10)).floatValue() && max + 1 > ((Float) arrayList8.get(i10)).floatValue()) {
+                        s = (short) ((((Float) arrayList8.get(i10)).floatValue() - f13) * s);
+                    } else if (f13 > ((Float) arrayList8.get(i10)).floatValue()) {
+                        s = 0;
+                    }
+                    i9 += s;
+                }
+                if (f5 <= f14) {
+                    f8 = f14;
+                } else {
+                    f8 = (i9 / f5) * f4 * 0.6f;
+                }
+                if (M < f2 || M > f11) {
+                    f8 *= f14;
+                    if (f8 <= f14) {
+                        f9 = f14;
+                        max++;
+                        f10 = f;
+                        f11 = f3;
+                        f12 = f9;
                     }
                 }
-                pjcVar.b1(true, true);
-                return;
-            case 22:
-                lc6 lc6Var = (lc6) this.c;
-                if (((lia) this.b).a instanceof i2) {
-                    lc6Var.cancel(false);
-                    return;
-                }
-                return;
-            case 23:
-                ((VideoAds) this.b).lambda$showPremium$19((tr8) this.c);
-                return;
-            case 24:
-                ((VideoAds) this.b).lambda$load$0((TLObject) this.c);
-                return;
-            case 25:
-                ((VideoAds) this.b).lambda$show$16((mkc) this.c);
-                return;
-            case 26:
-                gi5.U0((Context) this.b, null, (a83) this.c, null);
-                return;
-            case 27:
-                VideoCapturerDevice.lambda$checkScreenCapturerSize$1((VideoCapturerDevice) this.b, (Point) this.c);
-                return;
-            case 28:
-                VideoFileRenderer.a((VideoFileRenderer) this.b, (VideoFrame) this.c);
-                return;
-            default:
-                VideoFileRenderer.c((VideoFileRenderer) this.b, (CountDownLatch) this.c);
-                return;
+                f9 = f14;
+                float max2 = Math.max(f8, bm.U1(bm.O(0.66f), bm.O(1.5f), f9));
+                RectF rectF = bm.P;
+                rectF.set(M, bm.U1(f6 - max2, lu2.A(f4, max2, 2.0f, f6), f9), bm.O(1.66f) + M, bm.U1(f6, bh4.x(f4, max2, 2.0f, f6), f9));
+                addRoundRect(rectF, this.b, Path.Direction.CW);
+                max++;
+                f10 = f;
+                f11 = f3;
+                f12 = f9;
+            }
+            return;
         }
+        rewind();
     }
 
-    public x0c(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public final void b(float f, float f2, float f3, float f4, long j, float f5, float f6, float f7, r0c r0cVar) {
+        float f8;
+        float f9;
+        ArrayList arrayList;
+        float f10;
+        float f11 = f;
+        float f12 = f2;
+        float f13 = f3;
+        if (r0cVar == null) {
+            rewind();
+            return;
+        }
+        int i = r0cVar.b;
+        gn gnVar = r0cVar.a;
+        float e = gnVar.e(false, r0cVar.c);
+        if (0 == j && Math.abs(this.e - f5) <= 1.0f && Math.abs(this.f - f6) <= 0.01f && Math.abs(this.g - f4) <= 0.1f && Math.abs(this.h - f7) <= 1.0f && Math.abs(this.i - f11) <= 1.0f && Math.abs(this.j - f12) <= 1.0f && Math.abs(this.k - f13) <= 1.0f && (arrayList = this.c) != null && arrayList.size() == 1) {
+            ArrayList arrayList2 = this.d;
+            if (arrayList2 != null && !arrayList2.isEmpty()) {
+                f10 = ((Float) this.d.get(0)).floatValue();
+            } else {
+                f10 = 0.0f;
+            }
+            if (Math.abs(f10 - e) <= 0.01f) {
+                return;
+            }
+        }
+        ArrayList arrayList3 = this.c;
+        if (arrayList3 == null) {
+            this.c = new ArrayList();
+        } else {
+            arrayList3.clear();
+        }
+        this.c.add(Integer.valueOf(i));
+        ArrayList arrayList4 = this.d;
+        if (arrayList4 == null) {
+            this.d = new ArrayList();
+        } else {
+            arrayList4.clear();
+        }
+        this.d.add(Float.valueOf(e));
+        this.i = f11;
+        this.j = f12;
+        this.k = f13;
+        this.g = f4;
+        this.f = f6;
+        this.e = f5;
+        this.h = f7;
+        float e2 = gnVar.e(false, r0cVar.c);
+        rewind();
+        float round = Math.round(bm.O(3.3333f));
+        int max = Math.max(0, (int) (((f12 - this.a) - f11) / round));
+        int min = Math.min(i - 1, (int) Math.ceil(((f8 + f13) - f11) / round));
+        while (max <= min) {
+            float f14 = max;
+            float M = (f14 * round) + f11 + bm.M(2.0f);
+            short s = r0cVar.d[max];
+            if (f6 <= 0.0f) {
+                f9 = 0.0f;
+            } else {
+                f9 = (s / f6) * f5 * 0.6f;
+            }
+            if (f14 < e2 && max + 1 > e2) {
+                f9 *= e2 - f14;
+            } else if (f14 > e2) {
+                f9 = 0.0f;
+            }
+            if (M < f12 || M > f13) {
+                f9 *= f4;
+                if (f9 <= 0.0f) {
+                    max++;
+                    f11 = f;
+                    f12 = f2;
+                    f13 = f3;
+                }
+            }
+            float max2 = Math.max(f9, bm.U1(bm.O(0.66f), bm.O(1.5f), f4));
+            RectF rectF = bm.P;
+            rectF.set(M, bm.U1(f7 - max2, lu2.A(f5, max2, 2.0f, f7), f4), bm.O(1.66f) + M, bm.U1(f7, bh4.x(f5, max2, 2.0f, f7), f4));
+            addRoundRect(rectF, this.b, Path.Direction.CW);
+            max++;
+            f11 = f;
+            f12 = f2;
+            f13 = f3;
+        }
     }
 }

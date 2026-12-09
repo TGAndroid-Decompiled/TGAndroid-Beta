@@ -1,52 +1,13 @@
 package defpackage;
 
-import java.util.ListIterator;
-import java.util.NoSuchElementException;
-public final class e54 implements ListIterator {
-    public static final e54 a = new Object();
-
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+public abstract class e54 extends e {
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final boolean hasNext() {
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override
-    public final int nextIndex() {
-        return 0;
-    }
-
-    @Override
-    public final Object previous() {
-        throw new NoSuchElementException();
-    }
-
-    @Override
-    public final int previousIndex() {
-        return -1;
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final View createView(Context context) {
+        hva hvaVar = new hva(context, null);
+        this.fragmentView = hvaVar;
+        return hvaVar;
     }
 }

@@ -1,12 +1,16 @@
 package defpackage;
-public final class g94 {
-    public final uzb a;
-    public final int b;
-    public final long c;
 
-    public g94(uzb uzbVar, int i, long j) {
-        this.a = uzbVar;
-        this.b = i;
-        this.c = j;
+import java.util.ArrayList;
+public final class g94 {
+    public final ArrayList a;
+    public final vsa b;
+    public final int c;
+    public final long d;
+
+    public g94(ArrayList arrayList, vsa vsaVar, int i, long j) {
+        this.a = arrayList;
+        this.b = vsaVar;
+        this.c = i;
+        this.d = j;
     }
 }

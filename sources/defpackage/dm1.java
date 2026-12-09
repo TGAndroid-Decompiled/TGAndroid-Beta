@@ -1,15 +1,84 @@
 package defpackage;
-public final class dm1 implements Runnable {
-    public final byte a;
-    public final km1 b;
 
-    public dm1(km1 km1Var, byte b) {
-        this.a = b;
-        this.b = km1Var;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+public final class dm1 {
+    public final long[] a;
+    public final CharSequence[] b;
+    public final CharSequence[] c;
+    public final StaticLayout[] d;
+    public final StaticLayout[] e;
+    public int f;
+    public int g;
+    public DecimalFormat h;
+
+    public dm1(long r24, long r26, boolean r28, float r29, int r30, android.text.TextPaint r31, android.text.TextPaint r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dm1.<init>(long, long, boolean, float, int, android.text.TextPaint, android.text.TextPaint):void");
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dm1.run():void");
+    public final void a(Canvas canvas, int i, int i2, float f, float f2, TextPaint textPaint) {
+        StaticLayout[] staticLayoutArr;
+        CharSequence[] charSequenceArr;
+        StaticLayout[] staticLayoutArr2 = this.e;
+        StaticLayout[] staticLayoutArr3 = this.d;
+        if (i == 0) {
+            staticLayoutArr = staticLayoutArr3;
+        } else {
+            staticLayoutArr = staticLayoutArr2;
+        }
+        StaticLayout staticLayout = staticLayoutArr[i2];
+        if (staticLayout == null) {
+            if (i == 0) {
+                charSequenceArr = this.b;
+            } else {
+                charSequenceArr = this.c;
+            }
+            CharSequence charSequence = charSequenceArr[i2];
+            if (i == 0) {
+                staticLayoutArr2 = staticLayoutArr3;
+            }
+            staticLayout = new StaticLayout(charSequence, textPaint, bm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            staticLayoutArr2[i2] = staticLayout;
+        }
+        canvas.save();
+        canvas.translate(f, textPaint.ascent() + f2);
+        staticLayout.draw(canvas);
+        canvas.restore();
+    }
+
+    public final CharSequence b(int i, TextPaint textPaint, long j, int i2) {
+        int i3 = 2;
+        if (i2 == 1) {
+            if (i == 1) {
+                return "≈" + lj0.h().e(j, "USD");
+            }
+            if (this.h == null) {
+                DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
+                decimalFormatSymbols.setDecimalSeparator('.');
+                DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
+                this.h = decimalFormat;
+                decimalFormat.setMinimumFractionDigits(2);
+                this.h.setMaximumFractionDigits(6);
+                this.h.setGroupingUsed(false);
+            }
+            DecimalFormat decimalFormat2 = this.h;
+            if (j <= 1000000000) {
+                i3 = 6;
+            }
+            decimalFormat2.setMaximumFractionDigits(i3);
+            return vk1.L("TON " + this.h.format(j / 1.0E9d), textPaint, 0.8f, -bm.M(0.66f), false);
+        } else if (i2 == 2) {
+            if (i == 1) {
+                return "≈" + lj0.h().e(j, "USD");
+            }
+            return y7b.b1(false, "XTR ".concat(kh6.E(j, ' ')), 0.65f, null);
+        } else {
+            return bm.p0((int) j, 0);
+        }
     }
 }

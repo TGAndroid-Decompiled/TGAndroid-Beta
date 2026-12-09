@@ -1,83 +1,39 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-public final class vwb {
-    public final String a;
-    public final String b;
+import android.location.Address;
+import android.location.Geocoder;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.ui.ThemeActivity;
+public final class vwb implements Runnable {
+    public final byte a;
+    public final ThemeActivity b;
 
-    public vwb(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public vwb(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
-    public static boolean a(vwb vwbVar, vwb vwbVar2) {
-        if (vwbVar == vwbVar2) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 0:
+                themeActivity.b.j1(new wwb(themeActivity, (byte) 0));
+                return;
+            default:
+                String str = null;
+                try {
+                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(nwb.x, nwb.y, 1);
+                    if (fromLocation.size() > 0) {
+                        str = fromLocation.get(0).getLocality();
+                    }
+                } catch (Exception unused) {
+                }
+                bm.f3(new rqb(themeActivity, str, (byte) 2));
+                return;
         }
-        if (vwbVar != null && vwbVar2 != null) {
-            return vwbVar.equals(vwbVar2);
-        }
-        return false;
-    }
-
-    public static vwb c(TLRPC.ChatTheme chatTheme) {
-        if (chatTheme instanceof TLRPC.TL_chatTheme) {
-            return new vwb(((TLRPC.TL_chatTheme) chatTheme).emoticon, null);
-        }
-        if (!(chatTheme instanceof TLRPC.TL_chatThemeUniqueGift)) {
-            return null;
-        }
-        return new vwb(null, ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.slug);
-    }
-
-    public static vwb d(String str) {
-        return new vwb(str, null);
-    }
-
-    public final boolean b() {
-        if (TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        String replace;
-        if (obj instanceof vwb) {
-            vwb vwbVar = (vwb) obj;
-            String str = null;
-            String str2 = this.a;
-            if (str2 == null) {
-                replace = null;
-            } else {
-                replace = str2.replace("️", "");
-            }
-            String str3 = vwbVar.a;
-            if (str3 != null) {
-                str = str3.replace("️", "");
-            }
-            if (TextUtils.equals(replace, str) && TextUtils.equals(this.b, vwbVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        String str = this.a;
-        if (str != null) {
-            i = str.replace("️", "").hashCode();
-        } else {
-            i = 0;
-        }
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return i ^ i2;
     }
 }

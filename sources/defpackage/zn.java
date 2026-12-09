@@ -1,386 +1,332 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
 import android.text.StaticLayout;
-import android.text.TextPaint;
 import android.text.TextUtils;
 import android.view.View;
-import android.view.animation.LinearInterpolator;
-public class zn extends Drawable {
-    public static final LinearInterpolator d0 = new LinearInterpolator();
-    public boolean A;
-    public float B;
-    public int C;
-    public final Rect D;
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public boolean H;
-    public boolean I;
-    public c1 J;
-    public boolean K;
-    public boolean L;
-    public boolean M;
-    public int N;
-    public float O;
-    public boolean P;
-    public LinearGradient Q;
-    public Matrix R;
-    public Paint S;
-    public boolean T;
-    public boolean U;
-    public boolean V;
-    public float W;
-    public float X;
-    public int Y;
-    public ValueAnimator Z;
-    public final TextPaint a;
-    public int a0;
-    public int b;
-    public ColorFilter b0;
-    public boolean c;
-    public Runnable c0;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public wn[] h;
-    public CharSequence i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public wn[] n;
-    public CharSequence o;
-    public int p;
-    public float q;
-    public float r;
-    public boolean s;
-    public ValueAnimator t;
-    public CharSequence u;
-    public boolean v;
-    public short w;
-    public n63 x;
-    public float y;
-    public float z;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.PasskeysActivity;
+public final class zn implements fo, kj0, vd, dl7, uv2, lt5, r69, xe9 {
+    public final byte a;
+    public final Object b;
+    public final int c;
+    public final Object d;
+    public final Object e;
 
-    public zn(boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
-        this.a = new TextPaint(1);
-        this.b = 0;
-        this.c = false;
-        this.p = 0;
-        this.q = 0.0f;
-        this.r = 0.0f;
-        this.s = true;
-        this.w = (short) 320;
-        this.x = n63.h;
-        this.y = -1.0f;
-        this.z = 0.3f;
-        this.B = 0.0f;
-        this.C = 255;
-        this.D = new Rect();
-        this.T = true;
-        this.U = true;
-        this.V = false;
-        this.E = z;
-        this.F = z2;
-        this.G = z3;
-        this.H = z4;
-        this.I = z5;
+    public zn(int i, mu1 mu1Var, jq5 jq5Var, mt5 mt5Var) {
+        this.a = (byte) 7;
+        this.c = i;
+        this.d = mu1Var;
+        this.b = jq5Var;
+        this.e = mt5Var;
     }
 
-    public static boolean l(int r2, int r3, java.lang.CharSequence r4, java.lang.CharSequence r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zn.l(int, int, java.lang.CharSequence, java.lang.CharSequence):boolean");
+    @Override
+    public final void V(final TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, final double d, String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, boolean z, final TLRPC.VideoSize videoSize) {
+        final mu1 mu1Var = (mu1) this.d;
+        final jq5 jq5Var = (jq5) this.b;
+        final mt5 mt5Var = (mt5) this.e;
+        final int i = this.c;
+        bm.f3(new Runnable() {
+            @Override
+            public final void run() {
+                TLRPC.TL_photos_uploadProfilePhoto tL_photos_uploadProfilePhoto = new TLRPC.TL_photos_uploadProfilePhoto();
+                TLRPC.InputFile inputFile3 = TLRPC.InputFile.this;
+                if (inputFile3 != null) {
+                    tL_photos_uploadProfilePhoto.file = inputFile3;
+                    tL_photos_uploadProfilePhoto.flags |= 1;
+                }
+                TLRPC.InputFile inputFile4 = inputFile2;
+                if (inputFile4 != null) {
+                    tL_photos_uploadProfilePhoto.video = inputFile4;
+                    int i2 = tL_photos_uploadProfilePhoto.flags;
+                    tL_photos_uploadProfilePhoto.video_start_ts = d;
+                    tL_photos_uploadProfilePhoto.flags = i2 | 6;
+                }
+                TLRPC.VideoSize videoSize2 = videoSize;
+                if (videoSize2 != null) {
+                    tL_photos_uploadProfilePhoto.video_emoji_markup = videoSize2;
+                    tL_photos_uploadProfilePhoto.flags |= 16;
+                }
+                int i3 = i;
+                ConnectionsManager.getInstance(i3).sendRequest(tL_photos_uploadProfilePhoto, new nv0(i3, photoSize2, photoSize, mu1Var, jq5Var, (byte) 9));
+                mt5Var.i();
+            }
+        });
     }
 
-    public final void a() {
-        ValueAnimator valueAnimator = this.t;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
+    @Override
+    public final void a(pj0 pj0Var, List list) {
+        bm.f3(new of(pj0Var, (e) this.d, list, this.c, (nj0) this.b, (vt8) this.e, (byte) 10));
     }
 
-    public final void b() {
-        if (this.n != null) {
+    @Override
+    public final void accept(Object obj) {
+        jq jqVar = (jq) this.d;
+        ((r57) obj).O(jqVar.b, (n57) jqVar.c, (eg6) this.b, (cz6) this.e, this.c);
+    }
+
+    @Override
+    public final void b(pj0 pj0Var, List list) {
+        ArrayList arrayList = (ArrayList) this.b;
+        TLRPC.Chat chat = (TLRPC.Chat) this.d;
+        glc glcVar = (glc) this.e;
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            xw8 xw8Var = (xw8) it.next();
+            uw8 a = xw8Var.a();
+            int size = arrayList.size();
             int i = 0;
             while (true) {
-                wn[] wnVarArr = this.n;
-                if (i >= wnVarArr.length) {
-                    break;
+                if (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) obj;
+                    String str = tL_premiumGiftCodeOption.store_product;
+                    if (str != null && str.equals(xw8Var.c)) {
+                        tL_premiumGiftCodeOption.amount = (long) (Math.pow(10.0d, lj0.h().g(tL_premiumGiftCodeOption.currency)) * (a.b / 1000000.0d));
+                        tL_premiumGiftCodeOption.currency = a.c;
+                        break;
+                    }
                 }
-                wn wnVar = wnVarArr[i];
-                zn znVar = wnVar.i;
-                if (znVar.getCallback() instanceof View) {
-                    um.release((View) znVar.getCallback(), wnVar.a);
-                }
-                i++;
             }
         }
-        this.n = null;
-    }
-
-    public final float c() {
-        if (this.h != null && this.n != null) {
-            return ul.T1(this.j, this.d, this.r);
-        }
-        return this.d;
-    }
-
-    public final float d(defpackage.wn r10, float r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zn.d(wn, float):float");
+        bm.f3(new oo0(chat, this.c, arrayList, glcVar, (byte) 0));
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zn.draw(android.graphics.Canvas):void");
-    }
-
-    public final float e() {
-        return Math.max(this.d, this.j);
-    }
-
-    public final void f(wn wnVar) {
-        this.f = Math.max(this.f, wnVar.g);
-        float max = Math.max(this.g, wnVar.h);
-        this.g = max;
-        this.e = this.f + max;
-    }
-
-    public final void g(wn wnVar) {
-        this.l = Math.max(this.l, wnVar.g);
-        float max = Math.max(this.m, wnVar.h);
-        this.m = max;
-        this.k = this.l + max;
+    public final void c(CharSequence charSequence) {
+        ho hoVar = (ho) this.d;
+        ArrayList arrayList = (ArrayList) this.b;
+        ArrayList arrayList2 = (ArrayList) this.e;
+        StaticLayout j = hoVar.j(this.c - ((int) Math.ceil(Math.min(hoVar.d, hoVar.j))), charSequence);
+        eo eoVar = new eo(hoVar, j, hoVar.d, arrayList.size());
+        eo eoVar2 = new eo(hoVar, j, hoVar.j, arrayList2.size());
+        arrayList2.add(eoVar);
+        arrayList.add(eoVar2);
+        float f = hoVar.d;
+        float f2 = eoVar.f;
+        hoVar.d = f + f2;
+        hoVar.j += f2;
+        hoVar.f(eoVar);
+        hoVar.g(eoVar2);
     }
 
     @Override
-    public final Rect getDirtyBounds() {
-        return this.D;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    public final boolean h() {
-        ValueAnimator valueAnimator = this.t;
-        if (valueAnimator != null && valueAnimator.isRunning()) {
-            return true;
+    public final boolean d(int i, View view) {
+        int i2;
+        m4a m4aVar = (m4a) this.d;
+        e eVar = (e) this.b;
+        iwb iwbVar = (iwb) this.e;
+        ArrayList arrayList = m4aVar.r;
+        if (i >= 0 && i < arrayList.size()) {
+            int i3 = this.c;
+            if (njc.h(i3).p()) {
+                if (!njc.h(i3).p()) {
+                    new ys8(eVar, 24, true).show();
+                    return true;
+                }
+                k4a k4aVar = ((l4a) view).a;
+                if (k4aVar != null) {
+                    k4aVar.p();
+                }
+                j4a j4aVar = (j4a) arrayList.get(i);
+                wz5 K = wz5.K(eVar, view);
+                K.i = (byte) 3;
+                if (TextUtils.isEmpty(j4aVar.c)) {
+                    i2 = 2131745545;
+                } else {
+                    i2 = 2131745533;
+                }
+                K.b(2131231909, kh6.M0(i2, null), new r96(m4aVar, i3, j4aVar, iwbVar, (byte) 27), false);
+                K.c0();
+                return true;
+            }
         }
         return false;
     }
 
-    public final float i() {
-        float f;
-        CharSequence charSequence = this.o;
-        float f2 = 0.0f;
-        float f3 = 1.0f;
-        if (charSequence != null && charSequence.length() > 0) {
-            f = 1.0f;
+    @Override
+    public final boolean e() {
+        return true;
+    }
+
+    @Override
+    public final void g(boolean z) {
+        boolean z2;
+        int i;
+        bm3 bm3Var = (bm3) this.d;
+        ArrayList arrayList = (ArrayList) this.b;
+        HashSet hashSet = (HashSet) this.e;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        UndoView v3 = bm3Var.v3();
+        int i2 = this.c;
+        if (v3 != null) {
+            if (i2 == 102) {
+                i = 27;
+            } else {
+                i = 26;
+            }
+            v3.n(arrayList2, i, null, null, new jj3(bm3Var, i2, arrayList2, z, hashSet), null);
+        }
+        if (i2 == 103) {
+            z2 = true;
         } else {
-            f = 0.0f;
+            z2 = false;
         }
-        CharSequence charSequence2 = this.i;
-        if (charSequence2 != null && charSequence2.length() > 0) {
-            f2 = 1.0f;
-        }
-        if (this.o != null) {
-            f3 = this.r;
-        }
-        return ul.T1(f, f2, f3);
-    }
-
-    public final StaticLayout j(int i, CharSequence charSequence) {
-        if (i <= 0) {
-            Point point = ul.q;
-            i = Math.min(point.x, point.y);
-        }
-        return StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), this.a, i).setMaxLines(1).setLineSpacing(0.0f, 1.0f).setAlignment(Layout.Alignment.ALIGN_NORMAL).setEllipsize(TextUtils.TruncateAt.END).setEllipsizedWidth(i).setIncludePad(this.T).build();
-    }
-
-    public final void k(xn xnVar, CharSequence charSequence, int i, int i2) {
-        if (this.H && charSequence.length() > 1) {
-            int i3 = 0;
-            while (i3 < charSequence.length()) {
-                int i4 = i3 + 1;
-                xnVar.b(charSequence.subSequence(i3, i4));
-                i3 = i4;
-            }
-            return;
-        }
-        xnVar.b(charSequence);
-    }
-
-    public final void m(float f, long j, float f2, n63 n63Var) {
-        this.z = f;
-        this.w = (int) j;
-        this.y = f2;
-        this.x = n63Var;
-    }
-
-    public final void n(float f, long j, n63 n63Var) {
-        m(f, j, 1.0f, n63Var);
-    }
-
-    public final void o(float f, float f2, float f3, float f4) {
-        int i = (int) f;
-        int i2 = (int) f2;
-        int i3 = (int) f3;
-        int i4 = (int) f4;
-        super.setBounds(i, i2, i3, i4);
-        this.D.set(i, i2, i3, i4);
-    }
-
-    public final void p(RectF rectF) {
-        setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-    }
-
-    public final void q(boolean z) {
-        this.P = z;
-        invalidateSelf();
-    }
-
-    public final void r(boolean z, boolean z2) {
-        this.E = z;
-        this.F = true;
-        this.G = z2;
-        this.H = false;
-        this.I = false;
-    }
-
-    public final void s(float f, float f2, int i) {
-        this.V = true;
-        this.W = f;
-        this.X = f2;
-        this.Y = i;
-        this.a.setShadowLayer(f, 0.0f, f2, i);
+        bm3Var.z3(z2);
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.C = i;
+    public final el8 getCloseIntoObject() {
+        return null;
     }
 
     @Override
-    public final void setBounds(Rect rect) {
-        super.setBounds(rect);
-        this.D.set(rect);
+    public final String getInitialSearchString() {
+        return null;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    public final void t(java.lang.CharSequence r21, boolean r22, boolean r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zn.t(java.lang.CharSequence, boolean, boolean):void");
-    }
-
-    public final void u(int i) {
-        this.a.setColor(i);
-        this.C = Color.alpha(i);
-    }
-
-    public final void v(int i, boolean z) {
-        ValueAnimator valueAnimator = this.Z;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.Z = null;
-        }
-        if (!z) {
-            u(i);
-            return;
-        }
-        int color = this.a.getColor();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.Z = ofFloat;
-        ofFloat.addUpdateListener(new un(this, color, i, (byte) 0));
-        this.Z.addListener(new vn(this, i, (byte) 0));
-        this.Z.setDuration(240L);
-        this.Z.setInterpolator(n63.h);
-        this.Z.start();
-    }
-
-    public final void w(float f) {
-        TextPaint textPaint = this.a;
-        float textSize = textPaint.getTextSize();
-        textPaint.setTextSize(f);
-        if (Math.abs(textSize - f) > 0.5f) {
-            int i = this.N;
-            if (i <= 0) {
-                i = this.D.width();
-            }
-            int i2 = 0;
-            if (this.h != null) {
-                this.d = 0.0f;
-                this.g = 0.0f;
-                this.f = 0.0f;
-                this.e = 0.0f;
-                int i3 = 0;
-                while (true) {
-                    wn[] wnVarArr = this.h;
-                    if (i3 >= wnVarArr.length) {
-                        break;
-                    }
-                    StaticLayout j = j(i - ((int) Math.ceil(Math.min(this.d, this.j))), wnVarArr[i3].b.getText());
-                    wn[] wnVarArr2 = this.h;
-                    wn wnVar = wnVarArr2[i3];
-                    wnVarArr2[i3] = new wn(this, j, wnVar.c, wnVar.d);
-                    float f2 = this.d;
-                    wn wnVar2 = this.h[i3];
-                    this.d = f2 + wnVar2.f;
-                    f(wnVar2);
-                    i3++;
+    public final void m(de deVar, int i) {
+        TL_bots.toggleUsername toggleusername;
+        byte b = this.a;
+        int i2 = this.c;
+        Object obj = this.e;
+        Object obj2 = this.b;
+        Object obj3 = this.d;
+        switch (b) {
+            case 2:
+                final xf1 xf1Var = (xf1) obj3;
+                final TLRPC.TL_username tL_username = (TLRPC.TL_username) obj2;
+                View view = (View) obj;
+                final boolean z = tL_username.active;
+                final String str = tL_username.username;
+                final boolean z2 = !z;
+                gg1 gg1Var = xf1Var.a;
+                long j = gg1Var.y;
+                if (j == 0) {
+                    TL_account.toggleUsername toggleusername2 = new TL_account.toggleUsername();
+                    toggleusername2.username = str;
+                    toggleusername2.active = z2;
+                    toggleusername = toggleusername2;
+                } else {
+                    TL_bots.toggleUsername toggleusername3 = new TL_bots.toggleUsername();
+                    toggleusername3.bot = xi7.s1(gg1.Z(gg1Var)).o1(j);
+                    toggleusername3.username = str;
+                    toggleusername3.active = z2;
+                    toggleusername = toggleusername3;
                 }
-            }
-            if (this.n != null) {
-                this.j = 0.0f;
-                this.m = 0.0f;
-                this.l = 0.0f;
-                this.k = 0.0f;
-                while (true) {
-                    wn[] wnVarArr3 = this.n;
-                    if (i2 >= wnVarArr3.length) {
-                        break;
+                ConnectionsManager connectionsManager = gg1Var.getConnectionsManager();
+                final int i3 = this.c;
+                connectionsManager.sendRequest(toggleusername, new RequestDelegate() {
+                    @Override
+                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                        bm.f3(new wf1(xf1.this, str, tLObject, i3, z2, tL_error, tL_username, z));
                     }
-                    StaticLayout j2 = j(i - ((int) Math.ceil(Math.min(this.d, this.j))), wnVarArr3[i2].b.getText());
-                    wn[] wnVarArr4 = this.n;
-                    wn wnVar3 = wnVarArr4[i2];
-                    wnVarArr4[i2] = new wn(this, j2, wnVar3.c, wnVar3.d);
-                    float f3 = this.j;
-                    wn wnVar4 = this.n[i2];
-                    this.j = f3 + wnVar4.f;
-                    g(wnVar4);
-                    i2++;
+                });
+                gg1Var.x.add(tL_username.username);
+                ((cg1) view).setLoading(true);
+                return;
+            case 3:
+                g43 g43Var = (g43) obj3;
+                l61 l61Var = (l61) obj2;
+                TL_phone.getGroupCallStreamRtmpUrl getgroupcallstreamrtmpurl = (TL_phone.getGroupCallStreamRtmpUrl) obj;
+                if (!l61Var.R) {
+                    l61Var.setLoading(true);
+                    getgroupcallstreamrtmpurl.revoke = true;
+                    ConnectionsManager.getInstance(i2).sendRequest(getgroupcallstreamrtmpurl, new e43(g43Var, l61Var, (byte) 1));
+                    return;
                 }
-            }
-            invalidateSelf();
+                return;
+            case 4:
+            case 5:
+            default:
+                kra kraVar = (kra) obj3;
+                pa7 pa7Var = (pa7) obj;
+                de[] deVarArr = {new de(3, (iwb) obj2, kraVar.getContext())};
+                TLRPC.TL_messages_editMessage tL_messages_editMessage = new TLRPC.TL_messages_editMessage();
+                TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
+                TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
+                tL_inputMediaPoll.poll = tL_poll;
+                TLRPC.Poll poll = ((TLRPC.TL_messageMediaPoll) pa7Var.k.media).poll;
+                tL_poll.id = poll.id;
+                tL_poll.question = poll.question;
+                tL_poll.answers = poll.answers;
+                tL_poll.closed = true;
+                tL_messages_editMessage.media = tL_inputMediaPoll;
+                int i4 = this.c;
+                tL_messages_editMessage.peer = xi7.s1(i4).j1(kraVar.m1);
+                tL_messages_editMessage.id = pa7Var.f1();
+                tL_messages_editMessage.flags |= 16384;
+                bm.g3(new doa(deVarArr, i4, ConnectionsManager.getInstance(i4).sendRequest(tL_messages_editMessage, new fi(kraVar, deVarArr, i4, tL_messages_editMessage, (byte) 9)), (byte) 1), 500L);
+                return;
+            case 6:
+                ((PasskeysActivity) obj3).c0((TL_account.Passkey) obj2, (String) obj, i2);
+                return;
         }
     }
 
-    public final void x(Typeface typeface) {
-        this.a.setTypeface(typeface);
+    @Override
+    public final boolean y() {
+        return false;
+    }
+
+    public zn(Object obj, int i, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = i;
+        this.b = obj2;
+        this.e = obj3;
+    }
+
+    public zn(Object obj, Object obj2, int i, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.c = i;
+        this.e = obj3;
+    }
+
+    public zn(Object obj, Object obj2, Object obj3, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.e = obj3;
+        this.c = i;
+    }
+
+    public zn(ArrayList arrayList, TLRPC.Chat chat, int i, glc glcVar) {
+        this.a = (byte) 1;
+        this.b = arrayList;
+        this.d = chat;
+        this.c = i;
+        this.e = glcVar;
     }
 
     @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        this.D.set(i, i2, i3, i4);
+    public final void J(float f) {
     }
 
-    public zn(boolean z, boolean z2, boolean z3) {
-        this(z, z2, z3, false, false);
+    @Override
+    public final void U() {
+    }
+
+    @Override
+    public final void P(boolean z, boolean z2) {
     }
 }

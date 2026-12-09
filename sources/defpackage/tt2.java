@@ -1,10 +1,78 @@
 package defpackage;
-public final class tt2 extends vt2 {
-    public boolean d;
 
-    public final ut2 u(ju2 ju2Var) {
-        ut2 ut2Var = new ut2(this.a, s(), this.d);
-        q(ju2Var, ut2Var);
-        return ut2Var;
+import android.os.SystemClock;
+public final class tt2 {
+    public final ipb a;
+    public boolean b;
+
+    public tt2() {
+        this(ipb.a);
+    }
+
+    public final synchronized void a() {
+        while (!this.b) {
+            this.a.getClass();
+            wait();
+        }
+    }
+
+    public final synchronized void b() {
+        boolean z = false;
+        while (!this.b) {
+            try {
+                this.a.getClass();
+                wait();
+            } catch (InterruptedException unused) {
+                z = true;
+            }
+        }
+        if (z) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public final synchronized boolean c(long j) {
+        if (j <= 0) {
+            return this.b;
+        }
+        this.a.getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j2 = j + elapsedRealtime;
+        if (j2 < elapsedRealtime) {
+            b();
+        } else {
+            boolean z = false;
+            while (!this.b && elapsedRealtime < j2) {
+                try {
+                    this.a.getClass();
+                    wait(j2 - elapsedRealtime);
+                } catch (InterruptedException unused) {
+                    z = true;
+                }
+                this.a.getClass();
+                elapsedRealtime = SystemClock.elapsedRealtime();
+            }
+            if (z) {
+                Thread.currentThread().interrupt();
+            }
+        }
+        return this.b;
+    }
+
+    public final synchronized void d() {
+        this.b = false;
+    }
+
+    public final synchronized boolean e() {
+        if (this.b) {
+            return false;
+        }
+        this.b = true;
+        notifyAll();
+        return true;
+    }
+
+    public tt2(ipb ipbVar) {
+        this.a = ipbVar;
     }
 }

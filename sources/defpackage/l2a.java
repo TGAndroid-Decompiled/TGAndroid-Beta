@@ -1,38 +1,21 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class l2a implements t2a {
-    public final jw2 a;
+import android.view.ScrollFeedbackProvider;
+import androidx.core.widget.NestedScrollView;
+public final class l2a implements m2a {
+    public final ScrollFeedbackProvider a;
 
-    public l2a(jw2 jw2Var) {
-        this.a = jw2Var;
+    public l2a(NestedScrollView nestedScrollView) {
+        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
     }
 
     @Override
-    public final qm6 C0() {
-        return null;
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+        this.a.onScrollLimit(i, i2, i3, z);
     }
 
     @Override
-    public final qm6 V0() {
-        return null;
-    }
-
-    @Override
-    public final void p(int i) {
-        jw2 jw2Var = this.a;
-        jw2Var.f();
-        if (i != 0) {
-            jw2Var.F();
-        }
-    }
-
-    @Override
-    public final boolean s1(int i) {
-        return true;
-    }
-
-    @Override
-    public final void W1(ArrayList arrayList) {
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+        this.a.onScrollProgress(i, i2, i3, i4);
     }
 }

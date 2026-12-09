@@ -1,15 +1,20 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
 import android.view.View;
-public final class vq extends View.BaseSavedState {
-    public static final Parcelable.Creator<vq> CREATOR = new k41((byte) 3);
-    public boolean a;
+public abstract class vq {
+    public static int a(View view) {
+        return view.getTextAlignment();
+    }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeByte(this.a ? (byte) 1 : (byte) 0);
+    public static int b(View view) {
+        return view.getTextDirection();
+    }
+
+    public static void c(View view, int i) {
+        view.setTextAlignment(i);
+    }
+
+    public static void d(View view, int i) {
+        view.setTextDirection(i);
     }
 }

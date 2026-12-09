@@ -1,37 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-public final class paa extends e3a {
-    public b4a f;
-    public final cba h;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
+public final class paa implements glc {
+    public final byte a;
+    public final raa b;
+    public final boolean c;
 
-    public paa(cba cbaVar, Context context, b83 b83Var) {
-        super(context, 13.0f, b83Var);
-        this.h = cbaVar;
+    public paa(raa raaVar, boolean z, byte b) {
+        this.a = b;
+        this.b = raaVar;
+        this.c = z;
     }
 
     @Override
-    public final void a(String str) {
-        b4a b4aVar = this.f;
-        if (b4aVar != null) {
-            ul.r(b4aVar);
-        }
-        this.f = new b4a(this, str, (byte) 8);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        b4a b4aVar2 = this.f;
-        if (!isEmpty) {
-            ul.f3(b4aVar2, 300L);
-        } else {
-            b4aVar2.run();
-        }
-        if (this.f != null) {
-            cba cbaVar = this.h;
-            if (!cbaVar.R) {
-                cbaVar.R = true;
-                cbaVar.x.E();
-                cbaVar.y.g1(0, -cbaVar.r.getPaddingTop());
-            }
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        raa raaVar = this.b;
+        switch (b) {
+            case 0:
+                List list = (List) obj;
+                ArrayList arrayList = raaVar.X1;
+                if (z) {
+                    raaVar.Y1.addAll(list);
+                }
+                if (raaVar.i2 == 1) {
+                    arrayList.clear();
+                    arrayList.addAll(list);
+                    raaVar.d1(true, true);
+                    raaVar.Z0(true);
+                    return;
+                }
+                return;
+            default:
+                raaVar.U0(z, (Pair) obj);
+                return;
         }
     }
 }

@@ -1,12 +1,17 @@
 package defpackage;
+public final class pxe implements sy7 {
+    public static final pxe a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class pxe {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

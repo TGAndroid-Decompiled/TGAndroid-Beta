@@ -1,18 +1,27 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class y15 extends FrameLayout {
-    public View a;
-    public TextView b;
+import org.telegram.tgnet.TLRPC;
+public final class y15 extends rgc {
+    public static final int b = 0;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(80.0f), 1073741824));
+    static {
+        rgc.h(new rgc());
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        cba cbaVar = (cba) view;
+        cbaVar.setUser((TLRPC.User) sgcVar.H);
+        cbaVar.c(sgcVar.e, false);
+        cbaVar.setDivider(z);
+    }
+
+    @Override
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        cba cbaVar = new cba(context, false, true, iwbVar, false);
+        cbaVar.setCellBackgroundVisible(false);
+        return cbaVar;
     }
 }

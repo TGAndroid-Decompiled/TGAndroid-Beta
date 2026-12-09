@@ -8,7 +8,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 public final class ca extends c4 {
-    public static final Parcelable.Creator<ca> CREATOR = new pmd((byte) 19);
+    public static final Parcelable.Creator<ca> CREATOR = new ind((byte) 19);
     public final long a;
     public final String b;
     public final long c;
@@ -32,7 +32,7 @@ public final class ca extends c4 {
         try {
             jSONObject.put("id", this.b);
             long j = this.a;
-            Pattern pattern = we1.a;
+            Pattern pattern = bf1.a;
             jSONObject.put("position", j / 1000.0d);
             jSONObject.put("isWatched", this.d);
             jSONObject.put("isEmbedded", this.f);
@@ -59,7 +59,7 @@ public final class ca extends c4 {
             return false;
         }
         ca caVar = (ca) obj;
-        if (we1.d(this.b, caVar.b) && this.a == caVar.a && this.c == caVar.c && this.d == caVar.d && Arrays.equals(this.e, caVar.e) && this.f == caVar.f && this.h == caVar.h) {
+        if (bf1.d(this.b, caVar.b) && this.a == caVar.a && this.c == caVar.c && this.d == caVar.d && Arrays.equals(this.e, caVar.e) && this.f == caVar.f && this.h == caVar.h) {
             return true;
         }
         return false;
@@ -71,19 +71,19 @@ public final class ca extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 2, 8);
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        u6f.l(parcel, 3, this.b);
-        u6f.q(parcel, 4, 8);
+        r7f.l(parcel, 3, this.b);
+        r7f.q(parcel, 4, 8);
         parcel.writeLong(this.c);
-        u6f.q(parcel, 5, 4);
+        r7f.q(parcel, 5, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        u6f.m(parcel, 6, this.e);
-        u6f.q(parcel, 7, 4);
+        r7f.m(parcel, 6, this.e);
+        r7f.q(parcel, 7, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        u6f.q(parcel, 8, 4);
+        r7f.q(parcel, 8, 4);
         parcel.writeInt(this.h ? 1 : 0);
-        u6f.s(parcel, r);
+        r7f.s(parcel, r);
     }
 }

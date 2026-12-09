@@ -1,62 +1,98 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.content.ContentProviderClient;
 import android.content.Context;
-import android.content.Intent;
 import android.net.Uri;
-import android.os.Bundle;
-import android.os.RemoteException;
-import android.util.Log;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
 public abstract class ekd {
-    public static final Uri a = new Uri.Builder().scheme("content").authority("com.google.android.gms.chimera").build();
+    public static final Object f = new Object();
+    public static Context g;
+    public static volatile Boolean h;
+    public final kv9 a;
+    public final String b;
+    public final String c;
+    public final Object d;
+    public volatile njd e = null;
 
-    public static Intent a(Context context, agf agfVar) {
-        Bundle bundle;
-        ContentProviderClient acquireUnstableContentProviderClient;
-        String str = agfVar.a;
-        Intent intent = null;
-        if (str == null) {
-            return new Intent().setComponent(null);
-        }
-        if (agfVar.c) {
-            Bundle bundle2 = new Bundle();
-            bundle2.putString("serviceActionBundleKey", str);
-            try {
-                acquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(a);
-            } catch (RemoteException | IllegalArgumentException e) {
-                Log.w("ServiceBindIntentUtils", "Dynamic intent resolution failed: ".concat(e.toString()));
-                bundle = null;
-            }
-            if (acquireUnstableContentProviderClient != null) {
-                bundle = acquireUnstableContentProviderClient.call("serviceIntentCall", null, bundle2);
-                acquireUnstableContentProviderClient.release();
-                if (bundle != null) {
-                    Intent intent2 = (Intent) bundle.getParcelable("serviceResponseIntentKey");
-                    if (intent2 != null) {
-                        intent = intent2;
-                    } else {
-                        PendingIntent pendingIntent = (PendingIntent) bundle.getParcelable("serviceMissingResolutionIntentKey");
-                        if (pendingIntent != null) {
-                            StringBuilder sb = new StringBuilder(str.length() + 72);
-                            sb.append("Dynamic lookup for intent failed for action ");
-                            sb.append(str);
-                            sb.append(" but has possible resolution");
-                            Log.w("ServiceBindIntentUtils", sb.toString());
-                            throw new tjd(new wu2(25, pendingIntent, null));
-                        }
-                    }
-                }
-                if (intent == null) {
-                    Log.w("ServiceBindIntentUtils", "Dynamic lookup for intent failed for action: ".concat(str));
-                }
+    public ekd(kv9 kv9Var, String str, Object obj) {
+        String str2;
+        String str3;
+        if (((Uri) kv9Var.b) != null) {
+            this.a = kv9Var;
+            String valueOf = String.valueOf((String) kv9Var.c);
+            if (str.length() != 0) {
+                str2 = valueOf.concat(str);
             } else {
-                throw new RemoteException("Failed to acquire ContentProviderClient");
+                str2 = new String(valueOf);
+            }
+            this.c = str2;
+            String valueOf2 = String.valueOf((String) kv9Var.d);
+            if (str.length() != 0) {
+                str3 = valueOf2.concat(str);
+            } else {
+                str3 = new String(valueOf2);
+            }
+            this.b = str3;
+            this.d = obj;
+            return;
+        }
+        jh6.j("Must pass a valid SharedPreferences file name or ContentProvider URI");
+        throw null;
+    }
+
+    public static void b(Context context) {
+        Context applicationContext;
+        if (g == null) {
+            synchronized (f) {
+                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
+                    context = applicationContext;
+                }
+                if (g != context) {
+                    h = null;
+                }
+                g = context;
             }
         }
-        if (intent == null) {
-            return new Intent(str).setPackage(agfVar.b);
-        }
-        return intent;
     }
+
+    public static Object c(emd emdVar) {
+        try {
+            return emdVar.zzp();
+        } catch (SecurityException unused) {
+            long clearCallingIdentity = Binder.clearCallingIdentity();
+            try {
+                return emdVar.zzp();
+            } finally {
+                Binder.restoreCallingIdentity(clearCallingIdentity);
+            }
+        }
+    }
+
+    public static boolean e() {
+        String str;
+        if (h == null) {
+            Context context = g;
+            boolean z = false;
+            if (context == null) {
+                return false;
+            }
+            if (Binder.getCallingPid() == Process.myPid()) {
+                str = context.getPackageName();
+            } else {
+                str = null;
+            }
+            if (b5f.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
+                z = true;
+            }
+            h = Boolean.valueOf(z);
+        }
+        return h.booleanValue();
+    }
+
+    public final java.lang.Object a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ekd.a():java.lang.Object");
+    }
+
+    public abstract Object d(String str);
 }

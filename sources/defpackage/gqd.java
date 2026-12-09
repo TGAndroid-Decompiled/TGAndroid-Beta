@@ -1,41 +1,18 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class gqd extends dmd implements Set {
-    public transient tpd f;
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
+import j$.util.Objects;
+public final class gqd implements ts2, usf {
+    public static final CharSequence a(Object obj) {
+        Objects.requireNonNull(obj);
+        if (obj instanceof CharSequence) {
+            return (CharSequence) obj;
         }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+        return obj.toString();
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
+    public final Object e0(ao2 ao2Var) {
+        nk2 nk2Var = (nk2) ao2Var.a(nk2.class);
+        return new pl2((byte) 0);
     }
 }

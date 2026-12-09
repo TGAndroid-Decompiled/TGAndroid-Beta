@@ -1,194 +1,182 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.DialogFragment;
-import android.app.FragmentManager;
-import android.app.Notification;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.content.res.Resources;
-import android.util.Log;
-import android.util.TypedValue;
-import com.google.android.gms.common.api.GoogleApiActivity;
-public final class h45 extends i45 {
-    public static final Object d = new Object();
-    public static final h45 e = new Object();
-    public wd4 c;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class h45 implements h87 {
+    public final nh0 a;
+    public final im0 b;
+    public final iwb c;
+    public final int d;
+    public FrameLayout e;
+    public View f;
+    public gua h;
+    public boolean n;
 
-    public static AlertDialog e(Activity activity, int i, wfd wfdVar, DialogInterface.OnCancelListener onCancelListener) {
-        AlertDialog.Builder builder = null;
-        if (i == 0) {
-            return null;
-        }
-        TypedValue typedValue = new TypedValue();
-        activity.getTheme().resolveAttribute(16843529, typedValue, true);
-        if ("Theme.Dialog.Alert".equals(activity.getResources().getResourceEntryName(typedValue.resourceId))) {
-            builder = new AlertDialog.Builder(activity, 5);
-        }
-        if (builder == null) {
-            builder = new AlertDialog.Builder(activity);
-        }
-        builder.setMessage(sfd.b(activity, i));
-        builder.setOnCancelListener(onCancelListener);
-        String c = sfd.c(activity, i);
-        if (c != null) {
-            builder.setPositiveButton(c, wfdVar);
-        }
-        String a = sfd.a(activity, i);
-        if (a != null) {
-            builder.setTitle(a);
-        }
-        Log.w("GoogleApiAvailability", to9.k(i, "Creating dialog for Google Play services availability issue. ConnectionResult="), new IllegalArgumentException());
-        return builder.create();
-    }
-
-    public static void h(Activity activity, AlertDialog alertDialog, String str, DialogInterface.OnCancelListener onCancelListener) {
-        try {
-            if (activity instanceof ns4) {
-                qt4 t = ((ns4) activity).t();
-                hnb hnbVar = new hnb();
-                r4f.i(alertDialog, "Cannot display null dialog");
-                alertDialog.setOnCancelListener(null);
-                alertDialog.setOnDismissListener(null);
-                hnbVar.B0 = alertDialog;
-                hnbVar.C0 = onCancelListener;
-                hnbVar.y0 = false;
-                hnbVar.z0 = true;
-                t.getClass();
-                ne0 ne0Var = new ne0(t);
-                ne0Var.o = true;
-                ne0Var.f(0, hnbVar, str);
-                ne0Var.e(false, true);
-                return;
-            }
-        } catch (NoClassDefFoundError unused) {
-        }
-        FragmentManager fragmentManager = activity.getFragmentManager();
-        ?? dialogFragment = new DialogFragment();
-        r4f.i(alertDialog, "Cannot display null dialog");
-        alertDialog.setOnCancelListener(null);
-        alertDialog.setOnDismissListener(null);
-        dialogFragment.a = alertDialog;
-        dialogFragment.b = onCancelListener;
-        dialogFragment.show(fragmentManager, str);
+    public h45(nh0 nh0Var, im0 im0Var, iwb iwbVar, int i) {
+        this.a = nh0Var;
+        this.b = im0Var;
+        this.c = iwbVar;
+        this.d = i;
     }
 
     @Override
-    public final Intent a(int i, Context context, String str) {
-        return super.a(i, context, str);
+    public final boolean a() {
+        return false;
     }
 
     @Override
-    public final int b(Context context) {
-        return super.c(context, i45.a);
-    }
-
-    public final void d(GoogleApiActivity googleApiActivity, int i, GoogleApiActivity googleApiActivity2) {
-        AlertDialog e2 = e(googleApiActivity, i, new wfd(super.a(i, googleApiActivity, "d"), googleApiActivity, (byte) 0), googleApiActivity2);
-        if (e2 == null) {
-            return;
-        }
-        h(googleApiActivity, e2, "GooglePlayServicesErrorDialog", googleApiActivity2);
-    }
-
-    public final void f(Activity activity, s76 s76Var, int i, DialogInterface.OnCancelListener onCancelListener) {
-        AlertDialog e2 = e(activity, i, new wfd(super.a(i, activity, "d"), s76Var, (byte) 1), onCancelListener);
-        if (e2 == null) {
-            return;
-        }
-        h(activity, e2, "GooglePlayServicesErrorDialog", onCancelListener);
-    }
-
-    public final void g(Context context, int i, PendingIntent pendingIntent) {
-        String a;
-        String e2;
-        int i2;
-        Log.w("GoogleApiAvailability", xg4.n(i, "GMS core API Availability. ConnectionResult=", ", tag=null"), new IllegalArgumentException());
-        if (i == 18) {
-            new ofd(this, context).sendEmptyMessageDelayed(1, 120000L);
-        } else if (pendingIntent == null) {
-            if (i == 6) {
-                Log.w("GoogleApiAvailability", "Missing resolution for ConnectionResult.RESOLUTION_REQUIRED. Call GoogleApiAvailability#showErrorNotification(Context, ConnectionResult) instead.");
-            }
+    public final void b(gua guaVar, t7 t7Var) {
+        boolean z;
+        int i = 0;
+        if (guaVar != null) {
+            z = true;
         } else {
-            if (i == 6) {
-                a = sfd.f(context, "common_google_play_services_resolution_required_title");
-            } else {
-                a = sfd.a(context, i);
-            }
-            if (a == null) {
-                a = context.getResources().getString(2131689566);
-            }
-            if (i != 6 && i != 19) {
-                e2 = sfd.b(context, i);
-            } else {
-                e2 = sfd.e(context, "common_google_play_services_resolution_required_text", sfd.d(context));
-            }
-            Resources resources = context.getResources();
-            Object systemService = context.getSystemService("notification");
-            r4f.h(systemService);
-            NotificationManager notificationManager = (NotificationManager) systemService;
-            lu7 lu7Var = new lu7(context, null);
-            lu7Var.t = true;
-            lu7Var.f(16, true);
-            lu7Var.e = lu7.c(a);
-            gu7 gu7Var = new gu7((byte) 0);
-            gu7Var.f = lu7.c(e2);
-            lu7Var.i(gu7Var);
-            PackageManager packageManager = context.getPackageManager();
-            Boolean bool = uqe.a;
-            if (bool == null) {
-                bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-                uqe.a = bool;
-            }
-            int i3 = 17301642;
-            if (bool.booleanValue()) {
-                int i4 = context.getApplicationInfo().icon;
-                if (i4 != 0) {
-                    i3 = i4;
-                }
-                lu7Var.F.icon = i3;
-                lu7Var.j = 2;
-                if (uqe.a(context)) {
-                    lu7Var.a(2131231014, pendingIntent, resources.getString(2131689574));
-                } else {
-                    lu7Var.g = pendingIntent;
-                }
-            } else {
-                lu7Var.F.icon = 17301642;
-                lu7Var.k(resources.getString(2131689566));
-                lu7Var.F.when = System.currentTimeMillis();
-                lu7Var.g = pendingIntent;
-                lu7Var.d(e2);
-            }
-            if (m4f.a()) {
-                r4f.k(m4f.a());
-                synchronized (d) {
-                }
-                NotificationChannel notificationChannel = notificationManager.getNotificationChannel("com.google.android.gms.availability");
-                String string = context.getResources().getString(2131689565);
-                if (notificationChannel == null) {
-                    notificationManager.createNotificationChannel(new NotificationChannel("com.google.android.gms.availability", string, 4));
-                } else if (!string.contentEquals(notificationChannel.getName())) {
-                    notificationChannel.setName(string);
-                    notificationManager.createNotificationChannel(notificationChannel);
-                }
-                lu7Var.y = "com.google.android.gms.availability";
-            }
-            Notification b = lu7Var.b();
-            if (i != 1 && i != 2 && i != 3) {
-                i2 = 39789;
-            } else {
-                b55.a.set(false);
-                i2 = 10436;
-            }
-            notificationManager.notify(i2, b);
+            z = false;
+        }
+        this.n = z;
+        FrameLayout frameLayout = this.e;
+        if (z) {
+            i = 4;
+        }
+        frameLayout.setVisibility(i);
+    }
+
+    @Override
+    public final boolean c(t7 t7Var, RectF rectF) {
+        int i = this.d;
+        rectF.set(i, i, this.e.getWidth() - i, this.e.getHeight() - i);
+        return true;
+    }
+
+    public final boolean d(FrameLayout frameLayout, View view, gua guaVar, wz5 wz5Var) {
+        FrameLayout frameLayout2;
+        if (guaVar == null || guaVar.I || !frameLayout.isAttachedToWindow() || frameLayout.getWidth() <= 0 || !(wz5Var.H instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout)) {
+            return false;
+        }
+        if (this.n && (frameLayout2 = this.e) != null && frameLayout2 != frameLayout) {
+            frameLayout2.setVisibility(0);
+        }
+        this.e = frameLayout;
+        this.f = view;
+        this.h = guaVar;
+        wz5Var.p = new ky0(guaVar, (byte) 2);
+        guaVar.f(this, null, (ActionBarPopupWindow$ActionBarPopupWindowLayout) wz5Var.H);
+        return true;
+    }
+
+    @Override
+    public final boolean e() {
+        return true;
+    }
+
+    @Override
+    public final boolean f(t7 t7Var) {
+        return false;
+    }
+
+    @Override
+    public final boolean g() {
+        return true;
+    }
+
+    @Override
+    public final int getButtonsGlassBackgroundColor() {
+        return this.b.Z1();
+    }
+
+    @Override
+    public final im0 getButtonsGlassColorProvider() {
+        return this.b;
+    }
+
+    @Override
+    public final int getMenuAnchorTint() {
+        return 0;
+    }
+
+    @Override
+    public final int getMenuDimAlpha() {
+        return -1;
+    }
+
+    @Override
+    public final int getMenuExtraBelow() {
+        return 0;
+    }
+
+    @Override
+    public final im0 getMenuGlassColorProvider() {
+        return this.b;
+    }
+
+    @Override
+    public final View getMenuHostView() {
+        return this.e;
+    }
+
+    @Override
+    public final int getMenuMaxHeight() {
+        return 0;
+    }
+
+    @Override
+    public final iwb getMenuResourcesProvider() {
+        return this.c;
+    }
+
+    @Override
+    public final int getMenuRise() {
+        return bm.M(8.0f);
+    }
+
+    @Override
+    public final View getMenuView() {
+        return this.f;
+    }
+
+    @Override
+    public final gua getOpenMenuOverlay() {
+        if (this.n) {
+            return this.h;
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean h() {
+        return true;
+    }
+
+    @Override
+    public final boolean i() {
+        return false;
+    }
+
+    @Override
+    public final boolean j(t7 t7Var) {
+        return true;
+    }
+
+    @Override
+    public final qm0 k(gua guaVar) {
+        qm0 c = this.a.e.c(guaVar, null, false);
+        c.q(this.b);
+        js8.r(c, bm.M(23.0f), 6.0f);
+        return c;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final void setMenuGlassFrostedProgress(float f) {
+        t45 t45Var = this.a.f;
+        if (t45Var != null) {
+            t45Var.j(f);
         }
     }
 }

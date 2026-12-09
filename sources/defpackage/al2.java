@@ -1,21 +1,28 @@
 package defpackage;
-public final class al2 {
-    public static final al2 a;
-    public static final al2[] b;
-    al2 EF0;
 
-    static {
-        Enum r0 = new Enum("UNKNOWN", 0);
-        ?? r1 = new Enum("ANDROID_FIREBASE", 1);
-        a = r1;
-        b = new al2[]{r0, r1};
-    }
+import android.view.View;
+public interface al2 {
+    void E1(View view, float f, float f2);
 
-    public static al2 valueOf(String str) {
-        return (al2) Enum.valueOf(al2.class, str);
-    }
+    void H(float f, float f2);
 
-    public static al2[] values() {
-        return (al2[]) b.clone();
-    }
+    boolean U0(float f, float f2);
+
+    boolean V0(View view, float f, float f2);
+
+    boolean Z1();
+
+    boolean e0();
+
+    long getLongPressDuration();
+
+    void j(View view, float f, float f2);
+
+    void l(float f, float f2);
+
+    void p0();
+
+    void r(View view, float f, float f2);
+
+    void x0();
 }

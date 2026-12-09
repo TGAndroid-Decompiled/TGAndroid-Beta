@@ -1,88 +1,78 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-public final class d73 extends r8a {
-    public final ib9 f2;
-    public final e g2;
-    public final h73 h2;
+import android.database.DataSetObserver;
+import org.telegram.ui.ProfileActivity;
+public final class d73 extends DataSetObserver {
+    public final byte a;
+    public final Object b;
 
-    public d73(h73 h73Var, e eVar, Context context, int i, boolean z, nvb nvbVar, ib9 ib9Var, e eVar2) {
-        super(eVar, context, false, null, i, z, nvbVar, 16);
-        this.h2 = h73Var;
-        this.f2 = ib9Var;
-        this.g2 = eVar2;
+    public d73(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void l() {
-        this.h2.a.invalidate();
-    }
-
-    @Override
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        long longValue;
-        ku kuVar = this.h2.c;
-        ib9 ib9Var = this.f2;
-        e eVar = this.g2;
-        if (eVar != null && !ib9Var.B0 && ib9Var.getWindowType() != 13 && !uic.h(eVar.getCurrentAccount()).p()) {
-            try {
-                kuVar.performHapticFeedback(3);
-            } catch (Exception unused) {
-            }
-            new h41(kuVar, null).r(document, ul.U2(fg6.M0(2131743458, null)), fg6.M0(2131746710, null), new ge2(this, (byte) 25)).j();
-        } else if (l == null && document == null) {
-        } else {
-            if (document != null) {
-                jm.g(uic.t0).e(document);
-            }
-            if (l == null) {
-                longValue = document.id;
-            } else {
-                longValue = l.longValue();
-            }
-            ?? obj = new Object();
-            obj.g = longValue;
-            obj.h = longValue;
-            ib9Var.i(view, obj, false);
-            ul.v1(kuVar);
+    public final void onChanged() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                tnb tnbVar = (tnb) obj;
+                tnbVar.a = true;
+                tnbVar.notifyDataSetChanged();
+                return;
+            case 1:
+                ld6 ld6Var = (ld6) obj;
+                if (ld6Var.P.isShowing()) {
+                    ld6Var.g();
+                    return;
+                }
+                return;
+            case 2:
+                g09 g09Var = (g09) obj;
+                ProfileActivity profileActivity = g09Var.n;
+                int realCount = profileActivity.o0.getRealCount();
+                if (profileActivity.B0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.N.F) {
+                    profileActivity.B0 = (byte) 1;
+                }
+                g09Var.a(false);
+                g09Var.b(1.0f);
+                if (profileActivity.r0 != null) {
+                    if (profileActivity.T0.y()) {
+                        bm.g3(new mk8(g09Var, (byte) 24), 500L);
+                        return;
+                    } else {
+                        g09Var.c();
+                        return;
+                    }
+                }
+                return;
+            default:
+                ((wqc) obj).f();
+                return;
         }
     }
 
     @Override
-    public final void p() {
-        h73 h73Var = this.h2;
-        if (!h73Var.w) {
-            h73Var.w = true;
-            if (!h73Var.d) {
-                h73Var.b.updateViewLayout(h73Var.c, h73Var.b(true));
-            }
-            e eVar = this.g2;
-            if (eVar instanceof gw1) {
-                ((gw1) eVar).ea();
-            }
-            ib9 ib9Var = this.f2;
-            if (ib9Var.getDelegate() != null) {
-                ib9Var.getDelegate().s();
-            }
+    public final void onInvalidated() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                tnb tnbVar = (tnb) obj;
+                tnbVar.a = false;
+                tnbVar.notifyDataSetInvalidated();
+                return;
+            case 1:
+                ((ld6) obj).dismiss();
+                return;
+            case 2:
+            default:
+                super.onInvalidated();
+                return;
+            case 3:
+                ((wqc) obj).f();
+                return;
         }
-    }
-
-    @Override
-    public final void q(a8a a8aVar, wb9 wb9Var) {
-        this.f2.i(a8aVar, wb9Var, false);
-        ul.v1(this.h2.c);
-    }
-
-    @Override
-    public final boolean t() {
-        ib9 ib9Var = this.f2;
-        if (ib9Var.getDelegate() != null) {
-            return ib9Var.getDelegate().s();
-        }
-        return false;
     }
 }

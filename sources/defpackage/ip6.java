@@ -1,4 +1,4 @@
 package defpackage;
 public interface ip6 {
-    Object i(Object obj, Object obj2);
+    boolean c(jp6 jp6Var, boolean z);
 }

@@ -1,69 +1,39 @@
 package defpackage;
+public final class kq1 implements Runnable {
+    public final byte a = 1;
+    public final byte b;
+    public final kw1 c;
+    public final boolean d;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.view.View;
-import java.util.ArrayList;
-public final class kq1 extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final boolean b;
-    public final gf0 c;
-    public final fw1 d;
-    public final tta e;
-    public final boolean f;
-    public final uv1 h;
-    public final gw1 n;
-
-    public kq1(gw1 gw1Var, boolean z, boolean z2, gf0 gf0Var, fw1 fw1Var, tta ttaVar, boolean z3, uv1 uv1Var) {
-        this.n = gw1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = gf0Var;
-        this.d = fw1Var;
-        this.e = ttaVar;
-        this.f = z3;
-        this.h = uv1Var;
+    public kq1(int i, kw1 kw1Var, boolean z) {
+        this.b = i;
+        this.c = kw1Var;
+        this.d = z;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        gw1 gw1Var = this.n;
-        gw1Var.W2[1] = null;
-        gw1Var.Q2[1].setTranslationY(0.0f);
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        Object[] objArr = this.n.W2;
-        if (animator.equals(objArr[1])) {
-            gf0 gf0Var = this.c;
-            boolean z = this.b;
-            boolean z2 = this.a;
-            if (!z2 && !z && gf0Var == null) {
-                objArr[1] = null;
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        kw1 kw1Var = this.c;
+        byte b2 = this.b;
+        switch (b) {
+            case 0:
+                kw1Var.id(b2, z);
                 return;
-            }
-            objArr[1] = new AnimatorSet();
-            objArr[1].setInterpolator(n63.h);
-            objArr[1].setDuration(360L);
-            ArrayList arrayList = new ArrayList();
-            if (z2) {
-                arrayList.add(ObjectAnimator.ofFloat(this.d, View.TRANSLATION_Y, 0.0f));
-            }
-            if (z) {
-                arrayList.add(ObjectAnimator.ofFloat(this.e, View.TRANSLATION_Y, 0.0f));
-            }
-            if (this.f) {
-                arrayList.add(ObjectAnimator.ofFloat(this.h, View.TRANSLATION_Y, 0.0f));
-            }
-            if (gf0Var != null) {
-                arrayList.add(ObjectAnimator.ofFloat(gf0Var, View.TRANSLATION_Y, 0.0f));
-            }
-            objArr[1].addListener(new f91(this, (byte) 7));
-            objArr[1].playTogether(arrayList);
-            objArr[1].start();
+            default:
+                if (b2 != 2) {
+                    kw1Var.ja();
+                    kw1Var.Ec();
+                }
+                gr2.f(m41.b0(kw1Var), b2, z);
+                return;
         }
+    }
+
+    public kq1(kw1 kw1Var, boolean z, int i) {
+        this.c = kw1Var;
+        this.d = z;
+        this.b = i;
     }
 }

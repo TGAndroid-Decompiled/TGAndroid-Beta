@@ -1,33 +1,56 @@
 package defpackage;
-public final class rk8 implements Runnable {
-    public final byte a;
-    public final tk8 b;
 
-    public rk8(tk8 tk8Var, byte b) {
-        this.a = b;
-        this.b = tk8Var;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import org.telegram.ui.PhotoViewer;
+public final class rk8 extends gbb {
+    private final Path t0;
+    public boolean u0;
+    public final gn v0;
+    public final PhotoViewer w0;
+
+    public rk8(PhotoViewer photoViewer) {
+        super(photoViewer.o5, photoViewer.F, photoViewer.w2, photoViewer.c0);
+        this.w0 = photoViewer;
+        this.t0 = new Path();
+        this.v0 = new gn(this, 0L, 420L, t63.h);
+    }
+
+    public final void m(boolean z, boolean z2) {
+        this.u0 = z;
+        if (!z2) {
+            this.v0.f(z, true);
+        }
+        invalidate();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        tk8 tk8Var = this.b;
-        switch (b) {
-            case 0:
-                tk8Var.d.a(false);
-                return;
-            default:
-                Runnable runnable = tk8Var.I;
-                tk8Var.I = null;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                Runnable runnable2 = tk8Var.J;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.t0.rewind();
+        Path.Direction direction = Path.Direction.CW;
+        this.t0.addRoundRect(this.n0, bm.M(this.r0), bm.M(this.r0), direction);
+        canvas.clipPath(this.t0);
+        canvas.translate(-getX(), -getY());
+        PhotoViewer photoViewer = this.w0;
+        if (this == photoViewer.u5 || this == photoViewer.v5) {
+            canvas.translate(-photoViewer.t5.getX(), -photoViewer.t5.getY());
         }
+        photoViewer.Q(canvas, this.m0, -13948117, 855638016, false, true, false);
+        float d = this.v0.d(this.u0);
+        if (d > 0.0f) {
+            canvas.drawColor(nwb.r1(d, -1));
+        }
+        setTextColor(vo2.f(d, -1, -16777216));
+        canvas.restore();
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onDrawForeground(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.t0);
+        super.onDrawForeground(canvas);
+        canvas.restore();
     }
 }

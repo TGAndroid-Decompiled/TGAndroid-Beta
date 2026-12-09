@@ -1,20 +1,24 @@
 package defpackage;
+public final class hs5 implements Runnable {
+    public final byte a;
+    public final is5 b;
 
-import org.telegram.tgnet.TLRPC;
-public interface hs5 {
-    void I(float f);
+    public hs5(is5 is5Var, byte b) {
+        this.a = b;
+        this.b = is5Var;
+    }
 
-    void P(boolean z, boolean z2);
-
-    void U();
-
-    void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
-
-    boolean e();
-
-    xj8 getCloseIntoObject();
-
-    String getInitialSearchString();
-
-    boolean y();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        is5 is5Var = this.b;
+        switch (b) {
+            case 0:
+                is5Var.e.Q(true);
+                return;
+            default:
+                is5Var.e.Q(true);
+                return;
+        }
+    }
 }

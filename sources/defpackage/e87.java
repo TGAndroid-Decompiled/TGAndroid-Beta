@@ -1,42 +1,24 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class e87 extends CharacterStyle {
-    public final byte a;
+import android.view.CollapsibleActionView;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class e87 extends FrameLayout implements mn2 {
+    public final CollapsibleActionView a;
 
-    public e87(f87 f87Var) {
-        this.a = (byte) 0;
+    public e87(View view) {
+        super(view.getContext());
+        this.a = (CollapsibleActionView) view;
+        addView(view);
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setTypeface(ul.o());
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(svb.x0(null, svb.n6, false));
-                textPaint.setAlpha(alpha);
-                return;
-            case 1:
-                textPaint.setTextSize(textPaint.getTextSize() * 0.8f);
-                textPaint.setColor(svb.T2.getColor());
-                return;
-            case 2:
-                textPaint.setColor(svb.o2.linkColor);
-                return;
-            case 3:
-                return;
-            default:
-                textPaint.setAlpha(128);
-                return;
-        }
+    public final void onActionViewCollapsed() {
+        this.a.onActionViewCollapsed();
     }
 
-    public e87(byte b) {
-        this.a = b;
-    }
-
-    private final void a(TextPaint textPaint) {
+    @Override
+    public final void onActionViewExpanded() {
+        this.a.onActionViewExpanded();
     }
 }

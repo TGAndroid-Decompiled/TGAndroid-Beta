@@ -17,14 +17,14 @@ public final class ea {
     public static final String s;
     public final int a;
     public final Uri[] b;
-    public final tx6[] c;
+    public final yy6[] c;
     public final int[] d;
     public final long[] e;
     public final String[] f;
     public final fa[] g;
 
     static {
-        String str = dkc.a;
+        String str = wkc.a;
         h = "0";
         i = "1";
         j = "2";
@@ -39,32 +39,32 @@ public final class ea {
         s = "b";
     }
 
-    public ea(int i2, int[] iArr, tx6[] tx6VarArr, long[] jArr, String[] strArr, fa[] faVarArr) {
+    public ea(int i2, int[] iArr, yy6[] yy6VarArr, long[] jArr, String[] strArr, fa[] faVarArr) {
         boolean z;
         Uri uri;
         int i3 = 0;
-        if (iArr.length == tx6VarArr.length) {
+        if (iArr.length == yy6VarArr.length) {
             z = true;
         } else {
             z = false;
         }
-        u4f.f(z);
-        u4f.f(iArr.length == faVarArr.length);
+        p5f.f(z);
+        p5f.f(iArr.length == faVarArr.length);
         this.a = i2;
         this.d = iArr;
-        this.c = tx6VarArr;
+        this.c = yy6VarArr;
         this.e = jArr;
-        this.b = new Uri[tx6VarArr.length];
+        this.b = new Uri[yy6VarArr.length];
         while (true) {
             Uri[] uriArr = this.b;
             if (i3 < uriArr.length) {
-                tx6 tx6Var = tx6VarArr[i3];
-                if (tx6Var == null) {
+                yy6 yy6Var = yy6VarArr[i3];
+                if (yy6Var == null) {
                     uri = null;
                 } else {
-                    ox6 ox6Var = tx6Var.b;
-                    ox6Var.getClass();
-                    uri = ox6Var.a;
+                    ty6 ty6Var = yy6Var.b;
+                    ty6Var.getClass();
+                    uri = ty6Var.a;
                 }
                 uriArr[i3] = uri;
                 i3++;

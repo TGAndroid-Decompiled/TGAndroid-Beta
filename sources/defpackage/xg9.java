@@ -1,8 +1,19 @@
 package defpackage;
-public final class xg9 {
-    public final v39 a;
 
-    public xg9(v39 v39Var) {
-        this.a = v39Var;
+import java.io.Serializable;
+import java.util.regex.Pattern;
+public final class xg9 implements Serializable {
+    public final Pattern a;
+
+    public xg9(String str) {
+        Pattern compile = Pattern.compile(str);
+        compile.getClass();
+        this.a = compile;
+    }
+
+    public final String toString() {
+        String pattern = this.a.toString();
+        pattern.getClass();
+        return pattern;
     }
 }

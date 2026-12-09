@@ -1,28 +1,38 @@
 package defpackage;
 
-import android.view.View;
-public final class jo6 implements Runnable {
-    public final to6 a;
+import java.io.File;
+import java.io.FileInputStream;
+public final class jo6 extends FileInputStream {
+    public final long a;
 
-    public jo6(to6 to6Var) {
-        this.a = to6Var;
+    public jo6(long j, long j2, File file) {
+        super(file);
+        this.a = j2;
+        if (j > 0 && skip(j) != j) {
+            ul4.j("BoundedInputStream failed to skip");
+            throw null;
+        }
     }
 
     @Override
-    public final void run() {
-        to6 to6Var = this.a;
-        if (to6Var.b == null) {
-            return;
+    public final int read(byte[] bArr, int i, int i2) {
+        long position = getChannel().position();
+        long j = this.a;
+        if (position >= j) {
+            return -1;
         }
-        for (int i = 0; i < to6Var.b.getChildCount(); i++) {
-            View childAt = to6Var.b.getChildAt(i);
-            if (childAt instanceof qo6) {
-                qo6 qo6Var = (qo6) childAt;
-                if (qo6Var.J) {
-                    qo6Var.b(qo6Var.n, qo6Var.r);
-                }
-            }
+        long position2 = j - getChannel().position();
+        if (i2 > position2) {
+            i2 = (int) position2;
         }
-        ul.f3(this, 500L);
+        return super.read(bArr, i, i2);
+    }
+
+    @Override
+    public final int read() {
+        if (getChannel().position() >= this.a) {
+            return -1;
+        }
+        return super.read();
     }
 }

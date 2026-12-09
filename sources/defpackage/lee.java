@@ -1,17 +1,17 @@
 package defpackage;
-public enum lee implements d1f {
-    CLASSIFICATION_UNKNOWN(0),
-    CLASSIFICATION_NONE(1),
-    CLASSIFICATION_ALL(2);
-    
-    public final byte a;
+public final class lee implements sy7 {
+    public static final lee a = new Object();
 
-    lee(int i) {
-        this.a = i;
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + lee.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

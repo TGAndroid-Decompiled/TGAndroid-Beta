@@ -1,57 +1,51 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
-public class fva extends m96 {
-    public final n63 r;
-    public int s;
-    public float t;
+import android.widget.FrameLayout;
+public final class fva extends FrameLayout {
+    public final eva a;
+    public float b;
+    public float c;
+    public boolean d;
+    public final hva e;
 
-    public fva(Context context) {
+    public fva(hva hvaVar, Context context) {
         super(context);
-        this.r = n63.f;
-        this.t = 1.0f;
+        this.e = hvaVar;
+        setVisibility(4);
+        eva evaVar = new eva(hvaVar, context, (byte) 1);
+        this.a = evaVar;
+        addView(evaVar, new FrameLayout.LayoutParams(0, 0, 51));
     }
 
-    @Override
-    public final void g(View view, ze9 ze9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            ze9Var.b(-j, -k, m, this.r);
-        }
-        ul.f3(new eva(this, (byte) 0), Math.max(0, m));
-    }
-
-    @Override
-    public final int k(int i, View view) {
-        return super.k(i, view) - this.s;
-    }
-
-    @Override
-    public final int m(int i) {
-        return Math.round(Math.min(super.m(i), 500) * this.t);
-    }
-
-    @Override
-    public final int n(int i) {
-        return Math.round(Math.min(super.n(i), 150) * this.t);
-    }
-
-    @Override
-    public final void q(ze9 ze9Var) {
-        PointF a = a(this.a);
-        if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-            af9.b(a);
-            this.k = a;
-            this.o = (int) (a.x * 10000.0f);
-            this.p = (int) (a.y * 10000.0f);
-            ze9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
+    public final void a() {
+        hva hvaVar = this.e;
+        eva evaVar = hvaVar.M;
+        if (evaVar == null) {
             return;
         }
-        ze9Var.d = this.a;
-        h();
+        setTranslationX((evaVar.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
+        setTranslationY((hvaVar.M.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
+    }
+
+    public final void b() {
+        int i;
+        eva evaVar;
+        int i2 = 4;
+        if (this.d && (evaVar = this.e.M) != null) {
+            i = evaVar.getVisibility();
+        } else {
+            i = 4;
+        }
+        if (i == 0) {
+            i2 = 0;
+        }
+        setVisibility(i2);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
     }
 }

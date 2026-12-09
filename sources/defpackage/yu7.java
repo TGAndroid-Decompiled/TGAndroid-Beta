@@ -1,8 +1,10 @@
 package defpackage;
+public final class yu7 {
+    public final int a;
+    public final Object[] b;
 
-import android.app.Notification;
-public abstract class yu7 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
-        return builder.setAuthenticationRequired(z);
+    public yu7(int i, Object[] objArr) {
+        this.a = i;
+        this.b = objArr;
     }
 }

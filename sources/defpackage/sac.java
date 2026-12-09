@@ -1,22 +1,18 @@
 package defpackage;
-public final class sac implements q36, p36 {
-    public final String a;
-    public final String b;
-    public final fkc c;
 
-    public sac(fkc fkcVar, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = fkcVar;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
+public final class sac extends ShapeDrawable.ShaderFactory {
+    public final cr5 a;
+
+    public sac(cr5 cr5Var) {
+        this.a = cr5Var;
     }
 
     @Override
-    public final void a(String str) {
-        jbc.y0(this.a, str, this.b, this.c);
-    }
-
-    @Override
-    public final void n(Exception exc) {
-        jbc.y0(this.a, "en", this.b, this.c);
+    public final Shader resize(int i, int i2) {
+        cr5 cr5Var = this.a;
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, cr5Var.a, cr5Var.b, Shader.TileMode.CLAMP);
     }
 }

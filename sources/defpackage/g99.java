@@ -1,206 +1,106 @@
 package defpackage;
 
-import android.widget.ImageView;
-import java.util.HashMap;
-import java.util.Map;
-import org.telegram.messenger.ImageReceiver;
-public class g99 extends ImageView {
-    public HashMap a;
-    public d99 b;
-    public e99 c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public Integer h;
-    public boolean n;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class g99 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final long c;
+    public final Object d;
+    public final Object e;
 
-    public final void a() {
-        d99 d99Var = this.b;
-        if (d99Var != null) {
-            d99Var.stop();
-        }
-        e99 e99Var = this.c;
-        if (e99Var != null) {
-            e99Var.K();
-            this.c = null;
-        }
-        this.b = null;
-        setImageDrawable(null);
+    public g99(fib fibVar, TLRPC.Chat chat, ml7 ml7Var, long j) {
+        this.a = (byte) 14;
+        this.d = fibVar;
+        this.e = chat;
+        this.b = ml7Var;
+        this.c = j;
     }
 
-    public final boolean b() {
-        d99 d99Var = this.b;
-        if (d99Var != null && d99Var.l0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d() {
-        d99 d99Var = this.b;
-        if (d99Var != null || this.c != null) {
-            this.f = true;
-            if (this.e) {
-                if (d99Var != null) {
-                    d99Var.start();
-                }
-                e99 e99Var = this.c;
-                if (e99Var != null) {
-                    e99Var.w0(false);
-                }
+    private final void a() {
+        f7c f7cVar = (f7c) this.d;
+        TLObject tLObject = (TLObject) this.b;
+        p8c p8cVar = (p8c) this.e;
+        f7cVar.getClass();
+        ArrayList arrayList = new ArrayList();
+        Object obj = null;
+        Object obj2 = null;
+        int i = 0;
+        if (tLObject instanceof TLRPC.TL_messages_forumTopics) {
+            TLRPC.TL_messages_forumTopics tL_messages_forumTopics = (TLRPC.TL_messages_forumTopics) tLObject;
+            wn6 wn6Var = new wn6();
+            for (int i2 = 0; i2 < tL_messages_forumTopics.messages.size(); i2++) {
+                wn6Var.k(tL_messages_forumTopics.messages.get(i2).id, tL_messages_forumTopics.messages.get(i2));
             }
-        }
-    }
-
-    public final void e(int i, int i2, int i3) {
-        f(i, i2, i3, null);
-    }
-
-    public final void f(int i, int i2, int i3, int[] iArr) {
-        setAnimation(new d99(i, ul.M(i2), ul.M(i3), false, iArr));
-    }
-
-    public final void g(int r19, int r20, org.telegram.tgnet.TLRPC.Document r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g99.g(int, int, org.telegram.tgnet.TLRPC$Document):void");
-    }
-
-    public d99 getAnimatedDrawable() {
-        return this.b;
-    }
-
-    public ImageReceiver getImageReceiver() {
-        return this.c;
-    }
-
-    public final void h(int i, String str) {
-        HashMap hashMap = this.a;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            this.a = hashMap;
-        }
-        hashMap.put(str, Integer.valueOf(i));
-        d99 d99Var = this.b;
-        if (d99Var != null) {
-            d99Var.M(i, str);
-        }
-    }
-
-    public final void i() {
-        d99 d99Var = this.b;
-        if (d99Var != null || this.c != null) {
-            this.f = false;
-            if (this.e) {
-                if (d99Var != null) {
-                    d99Var.stop();
+            f7cVar.getMessagesController().k4(tL_messages_forumTopics.users, false);
+            f7cVar.getMessagesController().d4(tL_messages_forumTopics.chats, false);
+            ArrayList<TLRPC.TL_forumTopic> arrayList2 = tL_messages_forumTopics.topics;
+            long j = this.c;
+            f7cVar.u(j, arrayList2, wn6Var, false, 2, -1);
+            f7cVar.getMessagesStorage().E1(f7cVar.getConnectionsManager().getCurrentTime(), -j, (List) f7cVar.a.f(j), true);
+            f7cVar.getMessagesStorage().l1(tL_messages_forumTopics.messages, false, true, false, 0, false, 0, 0L);
+            ArrayList<TLRPC.TL_forumTopic> arrayList3 = tL_messages_forumTopics.topics;
+            int size = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size) {
+                TLRPC.TL_forumTopic tL_forumTopic = arrayList3.get(i3);
+                i3++;
+                TLRPC.TL_forumTopic tL_forumTopic2 = tL_forumTopic;
+                TLRPC.TL_forumTopic f = f7cVar.f(j, tL_forumTopic2.id);
+                if (f != null) {
+                    tL_forumTopic2 = f;
                 }
-                e99 e99Var = this.c;
-                if (e99Var != null) {
-                    e99Var.x0();
-                }
+                arrayList.add(tL_forumTopic2);
             }
+            int i4 = tL_messages_forumTopics.count;
+            if (!tL_messages_forumTopics.topics.isEmpty()) {
+                TLRPC.TL_forumTopic tL_forumTopic3 = (TLRPC.TL_forumTopic) k10.g(1, tL_messages_forumTopics.topics);
+                TLRPC.Message message = (TLRPC.Message) wn6Var.f(tL_forumTopic3.top_message);
+                ?? obj3 = new Object();
+                if (tL_messages_forumTopics.order_by_create_date) {
+                    i = tL_forumTopic3.date;
+                } else if (message != null) {
+                    i = message.date;
+                }
+                obj3.a = i;
+                obj3.b = tL_forumTopic3.top_message;
+                obj3.c = tL_forumTopic3.id;
+                obj2 = obj3;
+            }
+            i = i4;
+            obj = obj2;
         }
+        p8cVar.a(arrayList, obj, Integer.valueOf(i));
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-        e99 e99Var = this.c;
-        if (e99Var != null) {
-            e99Var.I();
-            if (this.f) {
-                this.c.w0(false);
-            }
-        }
-        d99 d99Var = this.b;
-        if (d99Var != null) {
-            d99Var.setCallback(this);
-            if (this.f) {
-                this.b.start();
-            }
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g99.run():void");
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-        d99 d99Var = this.b;
-        if (d99Var != null) {
-            d99Var.stop();
-        }
-        e99 e99Var = this.c;
-        if (e99Var != null) {
-            e99Var.K();
-        }
+    public g99(Object obj, long j, TLObject tLObject, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = j;
+        this.b = tLObject;
+        this.e = obj2;
     }
 
-    public void setAnimation(d99 d99Var) {
-        if (this.b == d99Var) {
-            return;
-        }
-        e99 e99Var = this.c;
-        if (e99Var != null) {
-            e99Var.K();
-            this.c = null;
-        }
-        this.b = d99Var;
-        d99Var.N(this);
-        if (this.d) {
-            this.b.G(1);
-        }
-        HashMap hashMap = this.a;
-        if (hashMap != null) {
-            this.b.a0 = true;
-            for (Map.Entry entry : hashMap.entrySet()) {
-                d99 d99Var2 = this.b;
-                Integer num = (Integer) entry.getValue();
-                num.getClass();
-                d99Var2.s.put((String) entry.getKey(), num);
-                d99Var2.C();
-            }
-            this.b.j();
-        }
-        this.b.F(true);
-        setImageDrawable(this.b);
+    public g99(Object obj, Object obj2, long j, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.c = j;
+        this.e = obj3;
     }
 
-    public void setAutoRepeat(boolean z) {
-        this.d = z;
-    }
-
-    @Override
-    public void setImageResource(int i) {
-        super.setImageResource(i);
-        this.b = null;
-    }
-
-    public void setLayerNum(Integer num) {
-        this.h = num;
-        e99 e99Var = this.c;
-        if (e99Var != null) {
-            e99Var.m0(num.intValue());
-        }
-    }
-
-    public void setOnAnimationEndListener(Runnable runnable) {
-        d99 d99Var = this.b;
-        if (d99Var != null) {
-            d99Var.u0 = runnable;
-        }
-    }
-
-    public void setOnlyLastFrame(boolean z) {
-        this.n = z;
-    }
-
-    public void setProgress(float f) {
-        d99 d99Var = this.b;
-        if (d99Var != null) {
-            d99Var.P(true, f);
-        }
-    }
-
-    public void c() {
+    public g99(Object obj, Object obj2, Object obj3, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.e = obj3;
+        this.c = j;
     }
 }

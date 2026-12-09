@@ -1,11 +1,13 @@
 package defpackage;
+public final class x17 {
+    public final d27 a;
+    public final w17 b;
+    public v17 c = v17.c;
+    public int d;
+    public long e;
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
-public class x17 extends v17 {
-    @Override
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return cm1.f(context, str, bundle);
+    public x17(d27 d27Var, w17 w17Var) {
+        this.a = d27Var;
+        this.b = w17Var;
     }
 }

@@ -1,44 +1,14 @@
 package defpackage;
 
-import android.content.Context;
-public final class lz7 implements mkc {
-    public final byte a;
-    public final Context b;
-    public final int c;
-    public final nvb d;
-    public final az7 e;
-    public final Boolean f;
+import android.window.OnBackInvokedCallback;
+public final class lz7 {
+    public static final lz7 a = new Object();
 
-    public lz7(Context context, int i, nvb nvbVar, az7 az7Var, Boolean bool, byte b) {
-        this.a = b;
-        this.b = context;
-        this.c = i;
-        this.d = nvbVar;
-        this.e = az7Var;
-        this.f = bool;
-    }
-
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        az7 az7Var = this.e;
-        switch (b) {
-            case 0:
-                h41 j = az7Var.j();
-                wz7.u(this.b, this.c, this.d, j, (String) obj, this.f);
-                return;
-            case 1:
-                h41 j2 = az7Var.j();
-                wz7.u(this.b, this.c, this.d, j2, (String) obj, this.f);
-                return;
-            case 2:
-                h41 j3 = az7Var.j();
-                wz7.u(this.b, this.c, this.d, j3, (String) obj, this.f);
-                return;
-            default:
-                h41 j4 = az7Var.j();
-                wz7.u(this.b, this.c, this.d, j4, (String) obj, this.f);
-                return;
-        }
+    public final OnBackInvokedCallback a(fv4 fv4Var, fv4 fv4Var2, dv4 dv4Var, dv4 dv4Var2) {
+        fv4Var.getClass();
+        fv4Var2.getClass();
+        dv4Var.getClass();
+        dv4Var2.getClass();
+        return new kz7(fv4Var, fv4Var2, dv4Var, dv4Var2);
     }
 }

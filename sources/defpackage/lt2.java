@@ -1,26 +1,40 @@
 package defpackage;
 
-import java.util.concurrent.ThreadFactory;
-public final class lt2 implements ThreadFactory {
-    public final byte a;
-    public final String b;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
+public final class lt2 extends h2 {
+    public static final so4 f;
+    public List e;
 
-    public lt2(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    static {
+        cb4 cb4Var = new cb4(lt2.class, "CompositionTimeToSample.java");
+        cb4Var.e(cb4Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
+        f = cb4Var.e(cb4Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
     }
 
     @Override
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                Thread thread = new Thread(runnable, str);
-                thread.setPriority(10);
-                return thread;
-            default:
-                return new Thread(runnable, str);
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = s4e.a(lze.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new kt2(s4e.a(lze.g(byteBuffer)), byteBuffer.getInt()));
         }
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (kt2 kt2Var : this.e) {
+            byteBuffer.putInt(kt2Var.a);
+            byteBuffer.putInt(kt2Var.b);
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.e.size() << 3) + 8;
     }
 }

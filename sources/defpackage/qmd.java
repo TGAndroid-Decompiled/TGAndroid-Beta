@@ -1,83 +1,28 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class qmd extends rhc implements ListIterator {
-    public final int b;
-    public int c;
-    public final gnd d;
+import j$.util.Objects;
+public final class qmd extends pkd {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
 
-    public qmd(gnd gndVar, int i) {
-        super((byte) 7);
-        int size = gndVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = gndVar;
-            return;
-        }
-        du3.g(dgf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public qmd(int i, int i2, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final Object get(int i) {
+        sjf.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ka5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ka5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final int size() {
+        return this.w;
     }
 }

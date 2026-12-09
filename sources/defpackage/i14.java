@@ -1,16 +1,18 @@
 package defpackage;
 
-import android.widget.EditText;
-import java.lang.ref.WeakReference;
-public final class i14 extends mz3 {
-    public final WeakReference a;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class i14 extends h14 {
+    public final j14 P;
 
-    public i14(EditText editText) {
-        this.a = new WeakReference(editText);
+    public i14(j14 j14Var, Context context, int i) {
+        super(j14Var.s, context, i);
+        this.P = j14Var;
     }
 
     @Override
-    public final void a() {
-        j14.a((EditText) this.a.get(), 1);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.P.d(motionEvent);
+        return super.onTouchEvent(motionEvent);
     }
 }

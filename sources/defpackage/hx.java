@@ -1,39 +1,40 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class hx implements ValueAnimator.AnimatorUpdateListener {
+import android.text.style.URLSpan;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.ui.o;
+public final class hx extends URLSpan {
     public final byte a;
-    public final kx b;
+    public final ix b;
 
-    public hx(kx kxVar, byte b) {
+    public hx(ix ixVar, String str, byte b) {
+        super(str);
         this.a = b;
-        this.b = kxVar;
+        this.b = ixVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onClick(View view) {
+        su suVar;
         byte b = this.a;
-        kx kxVar = this.b;
+        ix ixVar = this.b;
         switch (b) {
             case 0:
-                kxVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kxVar.c.invalidate();
-                kxVar.s();
-                kxVar.r();
-                return;
-            case 1:
-                kxVar.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kxVar.A();
-                kxVar.s();
-                kxVar.r();
+                o oVar = ixVar.c;
+                String url = getURL();
+                jc6 jc6Var = oVar.b;
+                yw ywVar = oVar.d;
+                HashSet hashSet = o.d1;
+                if (jc6Var == null) {
+                    suVar = null;
+                } else {
+                    suVar = new su(oVar, ywVar, jc6Var);
+                }
+                oVar.O(url, null, suVar);
                 return;
             default:
-                kxVar.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!kxVar.n) {
-                    kxVar.A();
-                }
-                kxVar.s();
-                kxVar.r();
+                ixVar.c.O(getURL(), null, null);
                 return;
         }
     }

@@ -1,44 +1,20 @@
 package defpackage;
+public final class iad {
+    public final l9d a;
+    public final float[] b;
+    public final float[] c;
+    public final double d;
+    public final double e;
+    public final boolean f;
+    public final float[] g;
 
-import android.view.WindowInsetsAnimation;
-import android.widget.FrameLayout;
-public final class iad extends jad {
-    public final WindowInsetsAnimation e;
-
-    public iad(WindowInsetsAnimation windowInsetsAnimation) {
-        super(0, null, 0L);
-        this.e = windowInsetsAnimation;
-    }
-
-    public static uu5 e(WindowInsetsAnimation.Bounds bounds) {
-        return uu5.c(bounds.getUpperBound());
-    }
-
-    public static uu5 f(WindowInsetsAnimation.Bounds bounds) {
-        return uu5.c(bounds.getLowerBound());
-    }
-
-    public static void g(FrameLayout frameLayout, x9d x9dVar) {
-        frameLayout.setWindowInsetsAnimationCallback(new had(x9dVar));
-    }
-
-    @Override
-    public final long a() {
-        return this.e.getDurationMillis();
-    }
-
-    @Override
-    public final float b() {
-        return this.e.getInterpolatedFraction();
-    }
-
-    @Override
-    public final int c() {
-        return this.e.getTypeMask();
-    }
-
-    @Override
-    public final void d(float f) {
-        this.e.setFraction(f);
+    public iad(l9d l9dVar, float[] fArr, float[] fArr2, double d, double d2, boolean z, float[] fArr3) {
+        this.a = l9dVar;
+        this.b = fArr;
+        this.c = fArr2;
+        this.d = d;
+        this.e = d2;
+        this.f = z;
+        this.g = fArr3;
     }
 }

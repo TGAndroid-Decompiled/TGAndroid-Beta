@@ -1,64 +1,60 @@
 package defpackage;
+
+import java.util.logging.Level;
+import java.util.logging.Logger;
 public abstract class rhf {
-    public rof a(xof xofVar) {
-        rof rofVar;
-        rof rofVar2 = rof.d;
-        synchronized (xofVar) {
-            rofVar = xofVar.b;
-            if (rofVar != rofVar2) {
-                xofVar.b = rofVar2;
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String sb;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
             }
-        }
-        return rofVar;
-    }
-
-    public vof b(xof xofVar) {
-        vof vofVar;
-        vof vofVar2 = vof.c;
-        synchronized (xofVar) {
-            vofVar = xofVar.c;
-            if (vofVar != vofVar2) {
-                xofVar.c = vofVar2;
+            Object obj = objArr[i2];
+            if (obj == null) {
+                sb = "null";
+            } else {
+                try {
+                    sb = obj.toString();
+                } catch (Exception e) {
+                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
+                    StringBuilder p = js8.p("<", str2, " threw ");
+                    p.append(e.getClass().getName());
+                    p.append(">");
+                    sb = p.toString();
+                }
             }
+            objArr[i2] = sb;
+            i2++;
         }
-        return vofVar;
-    }
-
-    public void c(vof vofVar, vof vofVar2) {
-        vofVar.b = vofVar2;
-    }
-
-    public void d(vof vofVar, Thread thread) {
-        vofVar.a = thread;
-    }
-
-    public boolean e(xof xofVar, rof rofVar, rof rofVar2) {
-        synchronized (xofVar) {
-            if (xofVar.b == rofVar) {
-                xofVar.b = rofVar2;
-                return true;
+        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
             }
-            return false;
+            sb2.append((CharSequence) str, i3, indexOf);
+            sb2.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
         }
-    }
-
-    public boolean f(xof xofVar, Object obj, Object obj2) {
-        synchronized (xofVar) {
-            if (xofVar.a == obj) {
-                xofVar.a = obj2;
-                return true;
+        sb2.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb2.append(" [");
+            sb2.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb2.append(", ");
+                sb2.append(objArr[i4]);
             }
-            return false;
+            sb2.append(']');
         }
-    }
-
-    public boolean g(xof xofVar, vof vofVar, vof vofVar2) {
-        synchronized (xofVar) {
-            if (xofVar.c == vofVar) {
-                xofVar.c = vofVar2;
-                return true;
-            }
-            return false;
-        }
+        return sb2.toString();
     }
 }

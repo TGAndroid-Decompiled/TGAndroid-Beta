@@ -1,35 +1,34 @@
 package defpackage;
-public final class jh9 implements Runnable {
-    public final byte a;
-    public final ph9 b;
+public final class jh9 {
+    public vh9 a;
+    public vh9 b;
+    public td6 c;
+    public ib4[] d;
+    public boolean e;
+    public short f;
 
-    public jh9(ph9 ph9Var, byte b) {
-        this.a = b;
-        this.b = ph9Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ph9 ph9Var = this.b;
-        switch (b) {
-            case 0:
-                oh9 oh9Var = ph9Var.a;
-                if (oh9Var != null) {
-                    oh9Var.p();
-                    return;
-                }
-                return;
-            case 1:
-                ph9Var.c.a(ph9Var.r);
-                nh9 nh9Var = ph9Var.d;
-                nh9Var.getClass();
-                nh9Var.postRunnable(new mh9(nh9Var, (byte) 1));
-                ph9Var.d = null;
-                return;
-            default:
-                ph9Var.c.q(ph9Var.y);
-                return;
+    public final dq4 a() {
+        boolean z;
+        boolean z2;
+        boolean z3 = true;
+        if (this.a != null) {
+            z = true;
+        } else {
+            z = false;
         }
+        o5f.a("Must set register function", z);
+        if (this.b != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        o5f.a("Must set unregister function", z2);
+        if (this.c == null) {
+            z3 = false;
+        }
+        o5f.a("Must set holder", z3);
+        rd6 rd6Var = this.c.b;
+        o5f.i(rd6Var, "Key must not be null");
+        return new dq4(new dgd(this, this.c, this.d, this.e, this.f), new yxa(this, rd6Var, false, (byte) 10), (byte) 20);
     }
 }

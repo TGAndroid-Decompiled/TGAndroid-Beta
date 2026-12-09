@@ -1,13 +1,18 @@
 package defpackage;
+public final class qbc extends je3 {
+    public final dcc F;
 
-import android.graphics.Canvas;
-public final class qbc extends hxa {
+    public qbc(dcc dccVar) {
+        this.F = dccVar;
+    }
+
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        lxa.a(canvas, getLayout());
-        canvas.restore();
+    public final void O() {
+        this.F.b.invalidate();
+    }
+
+    @Override
+    public final void P(ig9 ig9Var) {
+        this.F.b.invalidate();
     }
 }

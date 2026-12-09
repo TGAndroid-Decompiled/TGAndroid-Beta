@@ -1,20 +1,35 @@
 package defpackage;
-public abstract class cn5 extends qeb {
-    @Override
-    public final void invalidate() {
-        if (bn5.c) {
-            bn5.b.add(this);
-        } else {
-            super.invalidate();
-        }
+
+import j$.util.Objects;
+public final class cn5 {
+    public final ur4 a;
+    public final String b;
+    public final String c;
+
+    public cn5(ur4 ur4Var, String str, String str2) {
+        tr4 a = ur4Var.a();
+        a.a = null;
+        a.l = null;
+        this.a = new ur4(a);
+        this.b = str;
+        this.c = str2;
     }
 
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (bn5.c) {
-            bn5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof cn5) {
+                cn5 cn5Var = (cn5) obj;
+                if (this.a.equals(cn5Var.a) && Objects.equals(this.b, cn5Var.b) && Objects.equals(this.c, cn5Var.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

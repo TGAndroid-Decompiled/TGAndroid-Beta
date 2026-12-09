@@ -1,183 +1,109 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-public final class daa extends ViewGroup {
-    public final byte a = 0;
-    public AnimatorSet b;
-    public boolean c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final ArrayList f;
-    public final ArrayList h;
-    public final ScrollView n;
+import org.telegram.tgnet.TLObject;
+public final class daa implements Runnable {
+    public final byte a = 1;
+    public final c8 b;
+    public final c8 c;
+    public final c8 d;
+    public final c8 e;
+    public final c8 f;
+    public final boolean h;
+    public final c8 n;
+    public final c8 r;
+    public final Object s;
 
-    public daa(eaa eaaVar, Context context) {
-        super(context);
-        this.n = eaaVar;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
+    public daa(c8 c8Var, j5b j5bVar, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
+        this.b = c8Var;
+        this.s = j5bVar;
+        this.c = c8Var2;
+        this.d = c8Var3;
+        this.e = c8Var4;
+        this.f = c8Var5;
+        this.h = z;
+        this.n = c8Var6;
+        this.r = c8Var7;
     }
 
-    public final void a() {
-        lhb lhbVar = (lhb) this.n;
-        lhbVar.I = true;
-        ArrayList arrayList = lhbVar.e;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        ArrayList arrayList3 = this.h;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
-        arrayList.clear();
-        for (int i = 0; i < arrayList2.size(); i++) {
-            ((ih5) arrayList2.get(i)).setOnClickListener(null);
-        }
-        c();
-        this.c = false;
-        AnimatorSet animatorSet = new AnimatorSet();
-        this.b = animatorSet;
-        animatorSet.addListener(new khb(this, arrayList2, (byte) 1));
-        ArrayList arrayList4 = this.f;
-        arrayList4.clear();
-        ArrayList arrayList5 = this.d;
-        arrayList5.clear();
-        this.e.clear();
-        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            ih5 ih5Var = (ih5) arrayList2.get(i2);
-            arrayList5.add(ih5Var);
-            arrayList4.add(ObjectAnimator.ofFloat(ih5Var, View.SCALE_X, 1.0f, 0.01f));
-            arrayList4.add(ObjectAnimator.ofFloat(ih5Var, View.SCALE_Y, 1.0f, 0.01f));
-            arrayList4.add(ObjectAnimator.ofFloat(ih5Var, View.ALPHA, 1.0f, 0.0f));
-        }
-        requestLayout();
-    }
-
-    public final void b(boolean z) {
-        eaa eaaVar = (eaa) this.n;
-        eaaVar.I = true;
-        ArrayList arrayList = eaaVar.e;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        ArrayList arrayList3 = this.h;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
-        arrayList.clear();
-        for (int i = 0; i < arrayList2.size(); i++) {
-            ((ih5) arrayList2.get(i)).setOnClickListener(null);
-        }
-        c();
-        if (z) {
-            this.c = false;
-            AnimatorSet animatorSet = new AnimatorSet();
-            this.b = animatorSet;
-            animatorSet.addListener(new caa(this, arrayList2, (byte) 1));
-            ArrayList arrayList4 = this.f;
-            arrayList4.clear();
-            ArrayList arrayList5 = this.d;
-            arrayList5.clear();
-            this.e.clear();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                ih5 ih5Var = (ih5) arrayList2.get(i2);
-                arrayList5.add(ih5Var);
-                arrayList4.add(ObjectAnimator.ofFloat(ih5Var, View.SCALE_X, 1.0f, 0.01f));
-                arrayList4.add(ObjectAnimator.ofFloat(ih5Var, View.SCALE_Y, 1.0f, 0.01f));
-                arrayList4.add(ObjectAnimator.ofFloat(ih5Var, View.ALPHA, 1.0f, 0.0f));
-            }
-        } else {
-            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                removeView((View) arrayList2.get(i3));
-            }
-            arrayList3.clear();
-            this.b = null;
-            this.c = false;
-            eaaVar.b.setAllowDrawCursor(true);
-        }
-        requestLayout();
-    }
-
-    public final void c() {
+    @Override
+    public final void run() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
         byte b = this.a;
-        ArrayList arrayList = this.d;
-        ArrayList arrayList2 = this.e;
-        int i = 0;
+        c8 c8Var = this.r;
+        c8 c8Var2 = this.n;
+        boolean z = this.h;
+        c8 c8Var3 = this.f;
+        c8 c8Var4 = this.e;
+        c8 c8Var5 = this.d;
+        c8 c8Var6 = this.c;
+        Object obj = this.s;
+        c8 c8Var7 = this.b;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = this.b;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
+                j5b j5bVar = ((eaa) obj).c.P1;
+                if (j5bVar.e) {
+                    i = 2131750149;
+                } else {
+                    i = 2131750150;
                 }
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((View) arrayList.get(i2)).setScaleX(1.0f);
-                    ((View) arrayList.get(i2)).setScaleY(1.0f);
-                    ((View) arrayList.get(i2)).setAlpha(1.0f);
+                String M0 = kh6.M0(i, null);
+                if (j5bVar.e) {
+                    i2 = 2131231898;
+                } else {
+                    i2 = 2131231896;
                 }
-                while (i < arrayList2.size()) {
-                    ((View) arrayList2.get(i)).setScaleX(0.0f);
-                    ((View) arrayList2.get(i)).setScaleY(0.0f);
-                    ((View) arrayList2.get(i)).setAlpha(0.0f);
-                    i++;
-                }
-                arrayList.clear();
-                arrayList2.clear();
-                return;
-            default:
-                AnimatorSet animatorSet2 = this.b;
-                if (animatorSet2 != null) {
-                    animatorSet2.cancel();
-                }
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    ((View) arrayList.get(i3)).setScaleX(1.0f);
-                    ((View) arrayList.get(i3)).setScaleY(1.0f);
-                    ((View) arrayList.get(i3)).setAlpha(1.0f);
-                }
-                while (i < arrayList2.size()) {
-                    ((View) arrayList2.get(i)).setScaleX(0.0f);
-                    ((View) arrayList2.get(i)).setScaleY(0.0f);
-                    ((View) arrayList2.get(i)).setAlpha(0.0f);
-                    i++;
-                }
-                arrayList.clear();
-                arrayList2.clear();
-                return;
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                int childCount = getChildCount();
-                for (int i5 = 0; i5 < childCount; i5++) {
-                    View childAt = getChildAt(i5);
-                    childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+                c8Var7.k(M0, i2, null);
+                c8Var6.setChecked(TLObject.hasFlag(j5bVar.g, 1));
+                c8Var5.setChecked(TLObject.hasFlag(j5bVar.g, 2));
+                c8Var4.setChecked(TLObject.hasFlag(j5bVar.g, 4));
+                c8Var3.setChecked(TLObject.hasFlag(j5bVar.g, 8));
+                if (z) {
+                    c8Var2.setChecked(TLObject.hasFlag(j5bVar.g, 256));
+                    c8Var.setChecked(TLObject.hasFlag(j5bVar.g, 512));
+                    return;
                 }
                 return;
             default:
-                int childCount2 = getChildCount();
-                for (int i6 = 0; i6 < childCount2; i6++) {
-                    View childAt2 = getChildAt(i6);
-                    childAt2.layout(0, 0, childAt2.getMeasuredWidth(), childAt2.getMeasuredHeight());
+                j5b j5bVar2 = (j5b) obj;
+                if (c8Var7 != null) {
+                    if (j5bVar2.e) {
+                        i3 = 2131750149;
+                    } else {
+                        i3 = 2131750150;
+                    }
+                    String M02 = kh6.M0(i3, null);
+                    if (j5bVar2.e) {
+                        i4 = 2131231898;
+                    } else {
+                        i4 = 2131231896;
+                    }
+                    c8Var7.k(M02, i4, null);
+                }
+                c8Var6.setChecked(TLObject.hasFlag(j5bVar2.g, 1));
+                c8Var5.setChecked(TLObject.hasFlag(j5bVar2.g, 2));
+                c8Var4.setChecked(TLObject.hasFlag(j5bVar2.g, 4));
+                c8Var3.setChecked(TLObject.hasFlag(j5bVar2.g, 8));
+                if (z) {
+                    c8Var2.setChecked(TLObject.hasFlag(j5bVar2.g, 256));
+                    c8Var.setChecked(TLObject.hasFlag(j5bVar2.g, 512));
+                    return;
                 }
                 return;
         }
     }
 
-    @Override
-    public final void onMeasure(int r30, int r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.daa.onMeasure(int, int):void");
-    }
-
-    public daa(lhb lhbVar, Context context) {
-        super(context);
-        this.n = lhbVar;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
+    public daa(eaa eaaVar, c8 c8Var, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
+        this.s = eaaVar;
+        this.b = c8Var;
+        this.c = c8Var2;
+        this.d = c8Var3;
+        this.e = c8Var4;
+        this.f = c8Var5;
+        this.h = z;
+        this.n = c8Var6;
+        this.r = c8Var7;
     }
 }

@@ -1,34 +1,26 @@
 package defpackage;
 public final class rb0 {
-    public final sb0 a;
-    public final ub0 b;
-    public final tb0 c;
+    public final Integer a;
 
-    public rb0(sb0 sb0Var, ub0 ub0Var, tb0 tb0Var) {
-        this.a = sb0Var;
-        this.b = ub0Var;
-        this.c = tb0Var;
+    public rb0(Integer num) {
+        this.a = num;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof rb0) {
-                rb0 rb0Var = (rb0) obj;
-                if (this.a.equals(rb0Var.a) && this.b.equals(rb0Var.b) && this.c.equals(rb0Var.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof rb0) {
+            return this.a.equals(((rb0) obj).a);
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "StaticSessionData{appData=" + this.a + ", osData=" + this.b + ", deviceData=" + this.c + "}";
+        return "ProductData{productId=" + this.a + "}";
     }
 }

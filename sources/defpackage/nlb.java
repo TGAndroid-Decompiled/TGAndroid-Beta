@@ -1,64 +1,43 @@
 package defpackage;
+public abstract class nlb {
+    public static final String[] a;
+    public static final byte[] b;
 
-import android.os.SystemClock;
-import j$.util.Objects;
-public final class nlb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public long e;
-    public boolean f;
-    public long g;
-    public final ta0 h;
-
-    public nlb(ta0 ta0Var, int i) {
-        this.h = ta0Var;
-        this.a = i;
+    static {
+        String[] strArr = new String[93];
+        for (int i = 0; i < 32; i++) {
+            strArr[i] = "\\u" + a(i >> 12) + a(i >> 8) + a(i >> 4) + a(i);
+        }
+        strArr[34] = "\\\"";
+        strArr[92] = "\\\\";
+        strArr[9] = "\\t";
+        strArr[8] = "\\b";
+        strArr[10] = "\\n";
+        strArr[13] = "\\r";
+        strArr[12] = "\\f";
+        a = strArr;
+        byte[] bArr = new byte[93];
+        for (int i2 = 0; i2 < 32; i2++) {
+            bArr[i2] = 1;
+        }
+        bArr[34] = 34;
+        bArr[92] = 92;
+        bArr[9] = 116;
+        bArr[8] = 98;
+        bArr[10] = 110;
+        bArr[13] = 114;
+        bArr[12] = 102;
+        b = bArr;
     }
 
-    public final void a() {
-        Object l;
-        ta0 ta0Var = this.h;
-        oob oobVar = (oob) ta0Var.f;
-        x84 x84Var = (x84) ta0Var.a;
-        if (!x84Var.g()) {
-            if (this.f) {
-                oobVar.g(2);
-            }
-            this.f = false;
-            return;
-        }
-        uzb y0 = x84Var.y0();
-        if (y0.p()) {
-            l = null;
+    public static final char a(int i) {
+        int i2;
+        int i3 = i & 15;
+        if (i3 < 10) {
+            i2 = i3 + 48;
         } else {
-            l = y0.l(x84Var.A());
+            i2 = i3 + 87;
         }
-        int k0 = x84Var.k0();
-        int L = x84Var.L();
-        long k = x84Var.k();
-        if (l != null && k0 == -1) {
-            k -= dkc.i0(y0.g(l, (rzb) ta0Var.e).e);
-        }
-        ((mob) ta0Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.f;
-        int i = this.a;
-        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d && k == this.e) {
-            if (elapsedRealtime - this.g >= i) {
-                ((s84) ta0Var.c).a.t1(new j84(2, new qlb(2, i), 1003));
-                return;
-            }
-            return;
-        }
-        this.f = true;
-        this.g = elapsedRealtime;
-        this.b = l;
-        this.c = k0;
-        this.d = L;
-        this.e = k;
-        oobVar.g(2);
-        oobVar.a.sendEmptyMessageDelayed(2, i);
+        return (char) i2;
     }
 }

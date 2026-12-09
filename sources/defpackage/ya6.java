@@ -1,77 +1,31 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-public abstract class ya6 extends tta {
-    public final ab6 O0;
-    public final Paint P0;
-    public eb6 Q0;
+import org.telegram.tgnet.TLRPC;
+public final class ya6 extends nma {
+    public final cb6 Q2;
 
-    public ya6(Context context) {
-        super(context);
-        this.O0 = new ab6(this);
-        this.P0 = new Paint(1);
-    }
-
-    private int getLinkColor() {
-        return qo2.o(getTextColor(), (int) (Color.alpha(getTextColor()) * 0.1175f));
+    public ya6(cb6 cb6Var, Context context, String str, String str2, iwb iwbVar) {
+        super(context, null, str, false, str2, false, iwbVar);
+        this.Q2 = cb6Var;
     }
 
     @Override
-    public void onDraw(Canvas canvas) {
-        if (isClickable()) {
-            RectF rectF = ul.P;
-            rectF.set(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight());
-            int linkColor = getLinkColor();
-            Paint paint = this.P0;
-            paint.setColor(linkColor);
-            canvas.drawRoundRect(rectF, ul.M(4.0f), ul.M(4.0f), paint);
+    public final void G0(wn6 wn6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        if (!z) {
+            return;
         }
-        super.onDraw(canvas);
-        if (isClickable() && this.O0.g(canvas)) {
-            invalidate();
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!isClickable()) {
-            return super.onTouchEvent(motionEvent);
-        }
-        ab6 ab6Var = this.O0;
-        if (ab6Var != null) {
-            if (motionEvent.getAction() == 0) {
-                eb6 eb6Var = new eb6(null, null, motionEvent.getX(), motionEvent.getY(), 0);
-                eb6Var.d(getLinkColor());
-                this.Q0 = eb6Var;
-                ab6Var.a(eb6Var, null);
-                ta6 b = this.Q0.b();
-                b.e(null, 0, 0.0f, 0.0f);
-                b.addRect(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight(), Path.Direction.CW);
-                ul.f3(new j86(this, eb6Var, (byte) 4), ViewConfiguration.getLongPressTimeout());
-                return true;
-            } else if (motionEvent.getAction() == 1) {
-                ab6Var.e(true);
-                if (this.Q0 != null) {
-                    performClick();
-                }
-                this.Q0 = null;
-                return true;
-            } else if (motionEvent.getAction() == 3) {
-                ab6Var.e(true);
-                this.Q0 = null;
-                return true;
+        if (wn6Var != null && wn6Var.m() == 1) {
+            long j = ((TLRPC.Dialog) wn6Var.n(0)).id;
+            if (j != 0 && j != njc.h(this.a).e()) {
+                a0 = kh6.a0(null, null, 2131748922, xi7.s1(this.a).A1(j, true));
+            } else {
+                a0 = kh6.M0(2131748923, null);
             }
+        } else {
+            a0 = kh6.a0(null, null, 2131748925, kh6.G(i, "Chats", new Object[0]));
         }
-        if (this.Q0 == null && !super.onTouchEvent(motionEvent)) {
-            return false;
-        }
-        return true;
+        this.Q2.e(bm.V2(a0));
     }
 }

@@ -1,8 +1,8 @@
 package defpackage;
 
-import android.graphics.Typeface;
-public abstract class gr {
-    public static Typeface a(Typeface typeface, int i, boolean z) {
-        return Typeface.create(typeface, i, z);
-    }
+import android.view.textclassifier.TextClassifier;
+import android.widget.TextView;
+public final class gr {
+    public TextView a;
+    public TextClassifier b;
 }

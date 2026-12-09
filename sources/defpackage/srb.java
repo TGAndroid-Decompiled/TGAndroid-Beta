@@ -1,88 +1,108 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class srb implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class srb extends FrameLayout {
+    public final urb a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
 
-    public srb(int i, String str, VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 1;
-        this.c = voIPService;
-        this.d = tLObject;
-        this.b = i;
-        this.e = str;
-        this.f = tL_error;
+    public srb(urb urbVar, View view, boolean z) {
+        super(urbVar.getContext());
+        this.a = urbVar;
+        setWillNotDraw(false);
+        if (!z) {
+            setPadding(bm.M(12.66f), bm.M(9.33f), bm.M(12.66f), bm.M(9.33f));
+        }
+        addView(view, k1f.c(-1.0f, -1));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        int i = this.b;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                vrb vrbVar = (vrb) obj4;
-                ArrayList arrayList = (ArrayList) obj3;
-                qm6 qm6Var = (qm6) obj2;
-                qm6 qm6Var2 = (qm6) obj;
-                ArrayList arrayList2 = vrbVar.o;
-                qm6 qm6Var3 = vrbVar.i;
-                qm6 qm6Var4 = vrbVar.h;
-                ArrayList arrayList3 = vrbVar.g;
-                if (i == vrbVar.c) {
-                    arrayList3.clear();
-                    arrayList3.addAll(arrayList);
-                    qm6Var4.b();
-                    for (int i2 = 0; i2 < qm6Var.m(); i2++) {
-                        qm6Var4.k(qm6Var.j(i2), (TLRPC.User) qm6Var.n(i2));
-                    }
-                    qm6Var3.b();
-                    for (int i3 = 0; i3 < qm6Var2.m(); i3++) {
-                        qm6Var3.k(qm6Var2.j(i3), (TLRPC.Chat) qm6Var2.n(i3));
-                    }
-                    vrbVar.e = true;
-                    vrbVar.f = false;
-                    if (vrbVar.d == 0 && !arrayList3.isEmpty()) {
-                        vrbVar.d = ((Long) arrayList3.get(0)).longValue();
-                    }
-                    ArrayList arrayList4 = new ArrayList(arrayList2);
-                    arrayList2.clear();
-                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
-                        trb trbVar = (trb) arrayList4.get(i4);
-                        vrbVar.c(trbVar.a, trbVar.b);
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                ((VoIPService) obj4).lambda$startConferenceGroupCall$36((TLObject) obj3, i, (String) obj2, (TLRPC.TL_error) obj);
-                return;
-            default:
-                uc0 uc0Var = (uc0) obj3;
-                TLRPC.User user = (TLRPC.User) obj2;
-                ((int[]) obj4)[0] = i;
-                uc0Var.q(user);
-                ((gf0) obj).g(user, uc0Var);
-                return;
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        float f2;
+        float f3;
+        Path path;
+        float f4;
+        Path path2;
+        Path path3;
+        Path path4;
+        boolean z = this.c;
+        urb urbVar = this.a;
+        if (!z && !this.d) {
+            if (this.b) {
+                float f5 = urbVar.h;
+                float f6 = urbVar.h;
+                canvas2 = canvas;
+                canvas2.drawRect(f5, f5, getWidth() + f6, getHeight() + f6, urbVar.d);
+            } else {
+                canvas2 = canvas;
+            }
+            float f7 = urbVar.h;
+            float f8 = urbVar.h;
+            canvas2.drawRect(f7, f7, getWidth() - f8, getHeight() + f8, urbVar.e);
+        } else {
+            canvas2 = canvas;
+            float M = bm.M(10.0f);
+            float[] fArr = urbVar.c;
+            float f9 = urbVar.h;
+            boolean z2 = this.c;
+            if (z2) {
+                f = M;
+            } else {
+                f = 0.0f;
+            }
+            fArr[1] = f;
+            fArr[0] = f;
+            if (z2) {
+                f2 = M;
+            } else {
+                f2 = 0.0f;
+            }
+            fArr[3] = f2;
+            fArr[2] = f2;
+            boolean z3 = this.d;
+            if (z3) {
+                f3 = M;
+            } else {
+                f3 = 0.0f;
+            }
+            fArr[5] = f3;
+            fArr[4] = f3;
+            if (!z3) {
+                M = 0.0f;
+            }
+            fArr[7] = M;
+            fArr[6] = M;
+            path = urbVar.b;
+            path.rewind();
+            RectF rectF = bm.P;
+            float width = getWidth() - f9;
+            float height = getHeight();
+            if (this.d) {
+                f4 = -1.0f;
+            } else {
+                f4 = 1.0f;
+            }
+            rectF.set(f9, f9, width, (f4 * f9) + height);
+            path2 = urbVar.b;
+            path2.addRoundRect(rectF, urbVar.c, Path.Direction.CW);
+            if (this.b) {
+                path4 = urbVar.b;
+                canvas2.drawPath(path4, urbVar.d);
+            }
+            path3 = urbVar.b;
+            canvas2.drawPath(path3, urbVar.e);
         }
+        super.onDraw(canvas2);
     }
 
-    public srb(Object obj, int i, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
+    public void setFilled(boolean z) {
+        this.b = z;
     }
 }

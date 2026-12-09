@@ -1,16 +1,12 @@
 package defpackage;
-public final class o6e extends g43 {
-    public final gl7 b;
+public final class o6e {
+    public final e6e a;
+    public final Integer b;
+    public final zgf c;
 
-    public o6e(gl7 gl7Var) {
-        super((byte) 4);
-        this.b = gl7Var;
-    }
-
-    @Override
-    public final Object a(Object obj) {
-        urf b = csf.b();
-        gl7 gl7Var = this.b;
-        return new xze(gl7Var, (vlb) obj, b, new bec(gl7Var.b()));
+    public o6e(z0e z0eVar) {
+        this.a = (e6e) z0eVar.b;
+        this.b = (Integer) z0eVar.c;
+        this.c = (zgf) z0eVar.d;
     }
 }

@@ -1,75 +1,203 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class qy3 extends v94 {
-    public final fua X;
-    public final ry3 Y;
+public final class qy3 extends View {
+    public zo2 a;
+    public boolean b;
+    public final int c;
+    public qm d;
+    public final ry3 e;
+    public ImageReceiver f;
+    public long h;
+    public final ys5[] n;
+    public ImageReceiver r;
+    public final e61 s;
+    public boolean w;
 
-    public qy3(ry3 ry3Var) {
-        super(100, true);
-        this.Y = ry3Var;
-        this.X = new Object();
-        this.O = new gs1(this, (byte) 3);
+    public qy3(Context context, ry3 ry3Var) {
+        super(context);
+        this.c = njc.t0;
+        this.n = new ys5[2];
+        this.s = new e61(this);
+        setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
+        this.e = ry3Var;
+    }
+
+    public final void a(TLRPC.Document document, boolean z) {
+        long j;
+        int i;
+        long j2 = this.h;
+        if (document == null) {
+            j = 0;
+        } else {
+            j = document.id;
+        }
+        if (j2 != j) {
+            qm qmVar = this.d;
+            if (qmVar != null) {
+                qmVar.o(this);
+            }
+            if (document != null) {
+                int i2 = 1;
+                this.b = true;
+                this.h = document.id;
+                int i3 = mz3.y1;
+                if (!z) {
+                    i2 = 16388;
+                }
+                if (be6.e(i2)) {
+                    i = 3;
+                } else {
+                    i = 13;
+                }
+                qm l = qm.l(this.c, i, document);
+                this.d = l;
+                if (this.w) {
+                    l.b(this);
+                    return;
+                }
+                return;
+            }
+            this.b = false;
+            this.h = 0L;
+            this.d = null;
+        }
+    }
+
+    public float getScale() {
+        return this.s.a(0.15f);
     }
 
     @Override
-    public final fua B1(int i) {
-        TLRPC.Document document;
-        ArrayList<TLRPC.DocumentAttribute> arrayList;
-        TLRPC.PhotoSize x;
-        int i2;
-        int i3;
-        fua fuaVar = this.X;
-        fuaVar.c = false;
-        Object E = this.Y.c.E(i);
-        if (E instanceof TLRPC.BotInlineResult) {
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) E;
-            document = botInlineResult.document;
-            if (document != null) {
-                arrayList = document.attributes;
-            } else {
-                TLRPC.WebDocument webDocument = botInlineResult.content;
-                if (webDocument != null) {
-                    arrayList = webDocument.attributes;
-                } else {
-                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
-                    if (webDocument2 != null) {
-                        arrayList = webDocument2.attributes;
-                    } else {
-                        arrayList = null;
+    public final void invalidate() {
+        this.e.invalidate();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.w = true;
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.b(this);
+        }
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.I();
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.w = false;
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.o(this);
+        }
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.K();
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.i0(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            this.f.h(canvas, null);
+            return;
+        }
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            this.d.draw(canvas);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        super.onMeasure(makeMeasureSpec, makeMeasureSpec);
+    }
+
+    public void setDrawable(Drawable drawable) {
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.o(this);
+        }
+        this.d = null;
+        this.h = 0L;
+        this.b = false;
+        if (this.f == null) {
+            ImageReceiver imageReceiver = new ImageReceiver(null);
+            this.f = imageReceiver;
+            imageReceiver.m0(7);
+            ImageReceiver imageReceiver2 = this.f;
+            imageReceiver2.S0 = true;
+            if (this.w) {
+                imageReceiver2.I();
+            }
+        }
+        this.f.g0(drawable);
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.s.c(z);
+    }
+
+    public void setSticker(TLRPC.Document document) {
+        View view;
+        String str;
+        this.b = false;
+        if (document != null) {
+            long j = this.h;
+            long j2 = document.id;
+            if (j != j2) {
+                this.h = j2;
+                if (this.f == null) {
+                    ImageReceiver imageReceiver = new ImageReceiver(null);
+                    this.f = imageReceiver;
+                    imageReceiver.m0(7);
+                    ImageReceiver imageReceiver2 = this.f;
+                    imageReceiver2.S0 = true;
+                    if (this.w) {
+                        imageReceiver2.I();
                     }
                 }
-            }
-        } else if (E instanceof TLRPC.Document) {
-            document = (TLRPC.Document) E;
-            arrayList = document.attributes;
-        } else {
-            fuaVar.c = true;
-            return fuaVar;
-        }
-        fuaVar.b = 100.0f;
-        fuaVar.a = 100.0f;
-        fuaVar.c = false;
-        if (document != null && (x = df4.x(document.thumbs, 90, false, null, false)) != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
-            fuaVar.a = i2;
-            fuaVar.b = i3;
-        }
-        if (arrayList != null) {
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    fuaVar.a = documentAttribute.w;
-                    fuaVar.b = documentAttribute.h;
-                    break;
+                ImageReceiver imageReceiver3 = this.f;
+                if (!this.b) {
+                    view = this;
+                } else {
+                    view = this.e;
                 }
+                imageReceiver3.p0(view);
+                TLRPC.PhotoSize x = hf4.x(document.thumbs, 90, false, null, false);
+                if ("video/webm".equals(document.mime_type)) {
+                    str = "80_80_g";
+                } else {
+                    str = "80_80";
+                }
+                if (!be6.e(1)) {
+                    str = str.concat("_firstframe");
+                }
+                this.f.Z(ws5.b(document), str, ws5.c(x, document), "80_80", null, 0L, null, document, 0);
+                return;
             }
+            return;
         }
-        return fuaVar;
-    }
-
-    @Override
-    public final int z() {
-        return A();
+        ImageReceiver imageReceiver4 = this.f;
+        if (imageReceiver4 != null) {
+            this.h = 0L;
+            imageReceiver4.f();
+        }
     }
 }

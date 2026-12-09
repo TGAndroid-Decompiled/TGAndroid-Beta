@@ -1,10 +1,16 @@
 package defpackage;
+public final class y17 implements Runnable {
+    public final byte a;
+    public final z17 b;
 
-import android.content.Context;
-import android.media.session.MediaSession;
-public final class y17 extends w17 {
+    public y17(z17 z17Var, byte b) {
+        this.a = b;
+        this.b = z17Var;
+    }
+
     @Override
-    public final MediaSession a(Context context, String str) {
-        return cm1.e(context, str);
+    public final void run() {
+        byte b = this.a;
+        this.b.m();
     }
 }

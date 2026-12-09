@@ -1,70 +1,33 @@
 package defpackage;
+public final class x62 implements glc {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.PhotoViewer;
-public final class x62 extends ce9 {
-    public final byte g3;
-    public final ChatAttachAlertPhotoLayout h3;
-
-    public x62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, nvb nvbVar, byte b) {
-        super(context, nvbVar);
-        this.g3 = b;
-        this.h3 = chatAttachAlertPhotoLayout;
+    public x62(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.g3) {
-            case 1:
-                if (motionEvent.getAction() == 0 && motionEvent.getY() < this.h3.d.f3.b[0] - ul.M(80.0f)) {
-                    return false;
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-        }
+    public final void a(java.lang.Object r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x62.a(java.lang.Object):void");
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.g3) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                PhotoViewer.r0().s();
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
+    public x62(Object obj, boolean z, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
+        this.d = obj2;
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.g3) {
-            case 1:
-                if (motionEvent.getAction() == 0 && motionEvent.getY() < this.h3.d.f3.b[0] - ul.M(80.0f)) {
-                    return false;
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void requestLayout() {
-        switch (this.g3) {
-            case 0:
-                if (!this.h3.V0) {
-                    super.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                super.requestLayout();
-                return;
-        }
+    public x62(boolean z, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = obj;
+        this.d = obj2;
     }
 }

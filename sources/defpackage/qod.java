@@ -1,77 +1,157 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class qod extends c4 {
-    public static final Parcelable.Creator<qod> CREATOR = new zsf((byte) 13);
-    public int a;
-    public final boolean b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
-    public final boolean f;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.Looper;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+public final class qod extends w17 {
+    public static final ek6 f = new ek6("MRDiscoveryCallback", null);
+    public final yxa e;
+    public final Map c = DesugarCollections.synchronizedMap(new HashMap());
+    public final LinkedHashSet d = new LinkedHashSet();
+    public final Set b = DesugarCollections.synchronizedSet(new LinkedHashSet());
+    public final nod a = new nod(this);
 
-    public qod() {
-        this.a = 0;
-        this.b = true;
-        this.c = null;
-        this.d = null;
-        this.e = null;
-        this.f = false;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
-        sb.append(this.a);
-        sb.append("' } { uploadable: '");
-        sb.append(this.b);
-        sb.append("' } ");
-        String str = this.c;
-        if (str != null) {
-            er8.z("{ completionToken: '", str, "' } ", sb);
-        }
-        String str2 = this.d;
-        if (str2 != null) {
-            er8.z("{ accountName: '", str2, "' } ", sb);
-        }
-        byte[] bArr = this.e;
-        if (bArr != null) {
-            sb.append("{ ssbContext: [ ");
-            for (byte b : bArr) {
-                sb.append("0x");
-                sb.append(Integer.toHexString(b));
-                sb.append(" ");
-            }
-            sb.append("] } ");
-        }
-        sb.append("{ contextOnly: '");
-        sb.append(this.f);
-        sb.append("' } }");
-        return sb.toString();
+    public qod(Context context) {
+        this.e = new yxa(context, (byte) 16);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        int i2 = this.a;
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(i2);
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        u6f.l(parcel, 3, this.c);
-        u6f.l(parcel, 4, this.d);
-        u6f.c(parcel, 5, this.e);
-        u6f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        u6f.s(parcel, r);
+    public final void d(b27 b27Var) {
+        f.b("MediaRouterDiscoveryCallback.onRouteAdded.", new Object[0]);
+        o(b27Var, true);
     }
 
-    public qod(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = str;
-        this.d = str2;
-        this.e = bArr;
-        this.f = z2;
+    @Override
+    public final void e(b27 b27Var) {
+        f.b("MediaRouterDiscoveryCallback.onRouteChanged.", new Object[0]);
+        o(b27Var, true);
+    }
+
+    @Override
+    public final void f(b27 b27Var) {
+        f.b("MediaRouterDiscoveryCallback.onRouteRemoved.", new Object[0]);
+        o(b27Var, false);
+    }
+
+    public final void m() {
+        ek6 ek6Var = f;
+        ek6Var.b(bh4.n(this.d.size(), "Starting RouteDiscovery with ", " IDs"), new Object[0]);
+        ek6Var.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            n();
+        } else {
+            new eh9(Looper.getMainLooper(), (byte) 3).post(new und(this, (byte) 1));
+        }
+    }
+
+    public final void n() {
+        yxa yxaVar = this.e;
+        d27 d27Var = (d27) yxaVar.c;
+        if (d27Var == null) {
+            d27Var = d27.d((Context) yxaVar.b);
+            yxaVar.c = d27Var;
+        }
+        d27Var.h(this);
+        synchronized (this.d) {
+            Iterator it = this.d.iterator();
+            while (it.hasNext()) {
+                String str = (String) it.next();
+                String a = p4e.a(str);
+                ArrayList<String> arrayList = new ArrayList<>();
+                if (!arrayList.contains(a)) {
+                    arrayList.add(a);
+                }
+                Bundle bundle = new Bundle();
+                bundle.putStringArrayList("controlCategories", arrayList);
+                v17 v17Var = new v17(bundle, arrayList);
+                if (((hod) this.c.get(str)) == null) {
+                    this.c.put(str, new hod(v17Var));
+                }
+                ek6 ek6Var = f;
+                String a2 = p4e.a(str);
+                ek6Var.b("Adding mediaRouter callback for control category " + a2, new Object[0]);
+                yxa yxaVar2 = this.e;
+                d27 d27Var2 = (d27) yxaVar2.c;
+                if (d27Var2 == null) {
+                    d27Var2 = d27.d((Context) yxaVar2.b);
+                    yxaVar2.c = d27Var2;
+                }
+                d27Var2.a(v17Var, this, 4);
+            }
+        }
+        Map map = this.c;
+        f.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(map.keySet())), new Object[0]);
+    }
+
+    public final void o(b27 b27Var, boolean z) {
+        boolean z2;
+        Set z3;
+        boolean remove;
+        ek6 ek6Var = f;
+        ek6Var.b("MediaRouterDiscoveryCallback.updateRouteToAppIds (add=%b) route %s", Boolean.valueOf(z), b27Var);
+        synchronized (this.c) {
+            ek6Var.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
+            z2 = false;
+            for (Map.Entry entry : this.c.entrySet()) {
+                String str = (String) entry.getKey();
+                hod hodVar = (hod) entry.getValue();
+                if (b27Var.h(hodVar.b)) {
+                    ek6 ek6Var2 = f;
+                    if (z) {
+                        ek6Var2.b("Adding/updating route for appId " + str, new Object[0]);
+                        remove = hodVar.a.add(b27Var);
+                        if (!remove) {
+                            Log.w(ek6Var2.a, ek6Var2.d("Route " + String.valueOf(b27Var) + " already exists for appId " + str, new Object[0]));
+                        }
+                    } else {
+                        ek6Var2.b("Removing route for appId " + str, new Object[0]);
+                        remove = hodVar.a.remove(b27Var);
+                        if (!remove) {
+                            Log.w(ek6Var2.a, ek6Var2.d("Route " + String.valueOf(b27Var) + " already removed from appId " + str, new Object[0]));
+                        }
+                    }
+                    z2 = remove;
+                }
+            }
+        }
+        if (z2) {
+            f.b("Invoking callback.onRouteUpdated.", new Object[0]);
+            synchronized (this.b) {
+                HashMap hashMap = new HashMap();
+                synchronized (this.c) {
+                    for (String str2 : this.c.keySet()) {
+                        hod hodVar2 = (hod) this.c.get(rff.a(str2));
+                        if (hodVar2 == null) {
+                            int i = mie.r;
+                            z3 = ble.G;
+                        } else {
+                            LinkedHashSet linkedHashSet = hodVar2.a;
+                            int i2 = mie.r;
+                            Object[] array = linkedHashSet.toArray();
+                            z3 = mie.z(array.length, array);
+                        }
+                        if (!z3.isEmpty()) {
+                            hashMap.put(str2, z3);
+                        }
+                    }
+                }
+                dld.b(hashMap.entrySet());
+                Iterator it = this.b.iterator();
+                if (it.hasNext()) {
+                    if (it.next() == null) {
+                        throw null;
+                    }
+                    throw new ClassCastException();
+                }
+            }
+        }
     }
 }

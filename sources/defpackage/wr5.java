@@ -1,6 +1,8 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public abstract class wr5 {
-    public abstract void a(ImageReceiver imageReceiver);
+import java.io.Closeable;
+public interface wr5 extends Closeable, a96, q18 {
+    @Override
+    @xz7(r86.ON_DESTROY)
+    void close();
 }

@@ -1,31 +1,56 @@
 package defpackage;
-public final class n09 implements Runnable {
-    public final byte a;
-    public final b19 b;
-    public final int c;
 
-    public n09(b19 b19Var, int i, byte b) {
-        this.a = b;
-        this.b = b19Var;
-        this.c = i;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+public final class n09 {
+    public final String a;
+    public final Runnable b;
+    public final String c;
+    public final String[] d;
+    public final int e;
+    public final short f;
+    public int g;
+    public String h;
+
+    public n09(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
+        this.f = i;
+        this.a = str;
+        this.c = str2;
+        this.b = runnable;
+        this.e = i2;
+        if (str3 != null) {
+            if (str4 != null) {
+                this.d = new String[]{str3, str4};
+            } else {
+                this.d = new String[]{str3};
+            }
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        b19 b19Var = this.b;
-        switch (b) {
-            case 0:
-                b19Var.f.scrollBy(0, i);
-                return;
-            default:
-                ya yaVar = b19Var.f;
-                if (yaVar != null) {
-                    yaVar.setSpanCount(i);
-                    return;
-                }
-                return;
+    public final boolean equals(Object obj) {
+        if ((obj instanceof n09) && this.f == ((n09) obj).f) {
+            return true;
         }
+        return false;
+    }
+
+    public final String toString() {
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(this.g);
+        serializedData.writeInt32(1);
+        serializedData.writeInt32(this.f);
+        return Utilities.f(serializedData.toByteArray());
+    }
+
+    public n09(int i, String str, String str2, int i2, Runnable runnable) {
+        this(i, str, null, str2, null, i2, runnable);
+    }
+
+    public n09(int i, String str, String str2, String str3, int i2, Runnable runnable) {
+        this(i, str, str2, str3, null, i2, runnable);
+    }
+
+    public n09(int i, String str, int i2, Runnable runnable) {
+        this(i, str, null, null, null, i2, runnable);
     }
 }

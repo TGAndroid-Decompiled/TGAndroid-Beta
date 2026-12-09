@@ -1,42 +1,35 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-public final class sab implements Runnable {
-    public final byte a;
-    public final bbb b;
+import j$.util.Objects;
+import java.util.HashMap;
+public final class sab {
+    public final String a;
+    public final gu5 b;
+    public final gu5 c;
+    public final gu5 d;
 
-    public sab(bbb bbbVar, byte b) {
-        this.a = b;
-        this.b = bbbVar;
+    public sab(String str, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
+        this.a = str;
+        this.b = gu5.b(hashMap);
+        this.c = gu5.b(hashMap2);
+        this.d = gu5.b(hashMap3);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        bbb bbbVar = this.b;
-        switch (b) {
-            case 0:
-                avb avbVar = bbbVar.T;
-                if (avbVar != null) {
-                    bbbVar.T = null;
-                    bbbVar.removeView(avbVar);
-                    return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof sab) {
+                sab sabVar = (sab) obj;
+                if (Objects.equals(this.a, sabVar.a) && this.b.equals(sabVar.b) && this.c.equals(sabVar.c) && this.d.equals(sabVar.d)) {
+                    return true;
                 }
-                return;
-            default:
-                zab zabVar = bbbVar.a0;
-                if (zabVar != null) {
-                    if (zabVar.r != null) {
-                        MediaController.z().d(bbbVar.a0.r);
-                        df4.H(bbbVar.a).b(bbbVar.a0.b, false);
-                        bbbVar.a0.getClass();
-                    }
-                    bbbVar.a0.a();
-                    bbbVar.a0 = null;
-                }
-                bbbVar.e0.a();
-                bbbVar.e0 = null;
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, this.d);
     }
 }

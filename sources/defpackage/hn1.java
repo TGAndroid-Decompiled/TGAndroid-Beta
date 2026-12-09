@@ -1,23 +1,51 @@
 package defpackage;
-
-import android.view.View;
-public final class hn1 implements View.OnLongClickListener {
+public final class hn1 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final kw1 b;
+    public final int c;
 
-    public hn1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public hn1(kw1 kw1Var, int i, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+        this.b = kw1Var;
+        this.c = i;
     }
 
     @Override
-    public final boolean onLongClick(android.view.View r48) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hn1.onLongClick(android.view.View):boolean");
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        kw1 kw1Var = this.b;
+        switch (b) {
+            case 0:
+                kw1Var.a9(i);
+                return;
+            case 1:
+                kw1Var.b9(i);
+                return;
+            case 2:
+                kw1Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 3:
+                this.b.k(this.c, 0, false, 0, true, 0);
+                return;
+            case 4:
+                kw1Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 5:
+                kw1Var.C8(i);
+                return;
+            case 6:
+                kw1Var.B8(i);
+                return;
+            case 7:
+                kw1Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 8:
+                kw1Var.G9(i);
+                return;
+            default:
+                kw1Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+        }
     }
 }

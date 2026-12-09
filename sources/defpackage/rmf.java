@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class rmf {
+public final class rmf extends psf {
 }

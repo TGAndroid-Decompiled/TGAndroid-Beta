@@ -1,22 +1,33 @@
 package defpackage;
-
-import android.view.View;
-import java.util.ArrayList;
-public final class t7c implements mkc {
+public final class t7c implements Runnable {
     public final byte a;
+    public final u7c b;
+
+    public t7c(u7c u7cVar, byte b) {
+        this.a = b;
+        this.b = u7cVar;
+    }
 
     @Override
-    public final void a(Object obj) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        u7c u7cVar = this.b;
+        switch (b) {
             case 0:
-                View view = (View) obj;
-                if (view instanceof d8c) {
-                    ((d8c) view).a(true);
+                u7cVar.F = null;
+                if (u7cVar.G != -1) {
+                    u7cVar.H.getNotificationCenter().j(u7cVar.G);
+                    u7cVar.G = -1;
                     return;
                 }
                 return;
             default:
-                ArrayList arrayList = (ArrayList) obj;
+                u7cVar.F = null;
+                if (u7cVar.G != -1) {
+                    u7cVar.H.getNotificationCenter().j(u7cVar.G);
+                    u7cVar.G = -1;
+                    return;
+                }
                 return;
         }
     }

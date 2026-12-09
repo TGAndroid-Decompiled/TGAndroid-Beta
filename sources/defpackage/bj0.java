@@ -1,32 +1,33 @@
 package defpackage;
+public final class bj0 {
+    public static final String b;
+    public static final String c;
+    public static final bj0 d;
+    public static final bj0 e;
+    public final boolean a;
 
-import java.util.Collections;
-public final class bj0 implements Runnable {
-    public final byte a;
-    public final gj0 b;
-
-    public bj0(gj0 gj0Var, byte b) {
-        this.a = b;
-        this.b = gj0Var;
+    static {
+        w41 w41Var = stb.c;
+        b = "\u200e";
+        c = "\u200f";
+        d = new bj0(false);
+        e = new bj0(true);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        gj0 gj0Var = this.b;
-        switch (b) {
-            case 0:
-                gj0Var.getClass();
-                try {
-                    gj0Var.o(Collections.singletonList(gj0.k), new cj0(gj0Var, (byte) 0));
-                    return;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    return;
-                }
-            default:
-                gj0Var.q();
-                return;
-        }
+    public bj0(boolean z) {
+        w41 w41Var = stb.a;
+        this.a = z;
+    }
+
+    public static int a(java.lang.CharSequence r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bj0.a(java.lang.CharSequence):int");
+    }
+
+    public static int b(java.lang.CharSequence r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bj0.b(java.lang.CharSequence):int");
+    }
+
+    public final android.text.SpannableStringBuilder c(java.lang.CharSequence r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bj0.c(java.lang.CharSequence):android.text.SpannableStringBuilder");
     }
 }

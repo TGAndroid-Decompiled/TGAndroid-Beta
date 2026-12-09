@@ -1,317 +1,327 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.os.Build;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.Looper;
-import android.view.Choreographer;
-import android.view.FrameMetrics;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.view.Window;
-import android.view.WindowManager;
-import java.util.Locale;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.ui.LaunchActivity;
-public final class ru4 extends View {
-    public View E;
-    public pu4 F;
-    public final AtomicBoolean G;
-    public final AtomicBoolean H;
-    public final Handler I;
-    public final lw3 J;
-    public int a;
-    public long b;
-    public int c;
-    public ou4 d;
-    public final AtomicInteger e;
-    public int f;
-    public final Paint h;
-    public final Paint n;
-    public WindowManager r;
-    public WindowManager.LayoutParams s;
-    public Window w;
-    public HandlerThread x;
-    public nu4 y;
+import android.util.Pair;
+import android.util.SparseArray;
+import j$.util.DesugarCollections;
+import java.math.RoundingMode;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.PriorityQueue;
+import java.util.UUID;
+public final class ru4 implements ma4 {
+    public static final byte[] P = {-94, 57, 79, 82, 90, -101, 79, 20, -94, 68, 108, 66, 124, 100, -115, -12};
+    public static final ur4 Q;
+    public long A;
+    public long B;
+    public qu4 C;
+    public int D;
+    public int E;
+    public int F;
+    public boolean G;
+    public boolean H;
+    public oa4 I;
+    public jac[] J;
+    public jac[] K;
+    public boolean L;
+    public boolean M;
+    public long N;
+    public long O;
+    public final dnb a;
+    public final int b;
+    public final List c;
+    public final byte[] h;
+    public final z58 i;
+    public final i1c j;
+    public final cy4 o;
+    public final go8 p;
+    public final oo6 q;
+    public mh9 r;
+    public byte s;
+    public int t;
+    public long u;
+    public int v;
+    public z58 w;
+    public long x;
+    public int y;
+    public long z;
+    public final jj2 k = new jj2((byte) 26);
+    public final z58 l = new z58(16);
+    public final z58 e = new z58(yod.a);
+    public final z58 f = new z58(6);
+    public final z58 g = new z58();
+    public final ArrayDeque m = new ArrayDeque();
+    public final ArrayDeque n = new ArrayDeque();
+    public final SparseArray d = new SparseArray();
 
-    public ru4(LaunchActivity launchActivity) {
-        super(launchActivity.getApplicationContext());
-        this.a = 0;
-        this.b = 0L;
-        this.c = 0;
-        this.e = new AtomicInteger(0);
-        this.f = 0;
-        Paint paint = new Paint(1);
-        this.h = paint;
-        Paint paint2 = new Paint(1);
-        this.n = paint2;
-        this.G = new AtomicBoolean(false);
-        this.H = new AtomicBoolean(false);
-        this.I = new Handler(Looper.getMainLooper());
-        this.J = new lw3(this, (byte) 11);
-        paint.setColor(-1342177280);
-        paint2.setColor(-1);
-        paint2.setTextSize(ul.M(9.0f));
-        paint2.setFakeBoldText(true);
-        paint2.setTypeface(ul.p1("fonts/rmono.ttf"));
-        setWillNotDraw(false);
+    static {
+        tr4 tr4Var = new tr4();
+        tr4Var.s = gm7.n("application/x-emsg");
+        Q = new ur4(tr4Var);
     }
 
-    public static ru4 a(LaunchActivity launchActivity, p66 p66Var) {
-        ru4 ru4Var = new ru4(launchActivity);
-        ru4Var.setObservedView(p66Var);
-        ru4Var.r = (WindowManager) launchActivity.getSystemService("window");
-        ru4Var.w = launchActivity.getWindow();
-        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams(-2, -2, 2, 792, -3);
-        ru4Var.s = layoutParams;
-        layoutParams.gravity = 8388627;
-        int M = ul.M(12.0f);
-        WindowManager.LayoutParams layoutParams2 = ru4Var.s;
-        layoutParams2.x = M;
-        layoutParams2.y = M;
-        layoutParams2.width = ul.M(260.0f);
-        ru4Var.r.addView(ru4Var, ru4Var.s);
-        ru4Var.H.set(true);
-        if (ru4Var.G.getAndSet(true)) {
-            return ru4Var;
-        }
-        HandlerThread handlerThread = new HandlerThread("FrameMetrics");
-        ru4Var.x = handlerThread;
-        handlerThread.start();
-        Handler handler = new Handler(ru4Var.x.getLooper());
-        ?? obj = new Object();
-        ru4Var.y = obj;
-        ru4Var.w.addOnFrameMetricsAvailableListener(obj, handler);
-        ru4Var.d = new ou4(ru4Var, (byte) 0);
-        Choreographer.getInstance().postFrameCallback(ru4Var.d);
-        View view = ru4Var.E;
-        if (view != null) {
-            ru4Var.F = new pu4(ru4Var, (byte) 0);
-            ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
-            if (viewTreeObserver.isAlive()) {
-                viewTreeObserver.addOnDrawListener(ru4Var.F);
-            }
-        }
-        ru4Var.I.post(ru4Var.J);
-        return ru4Var;
+    public ru4(dnb dnbVar, int i, i1c i1cVar, List list, go8 go8Var) {
+        this.a = dnbVar;
+        this.b = i;
+        this.j = i1cVar;
+        this.c = DesugarCollections.unmodifiableList(list);
+        this.p = go8Var;
+        byte[] bArr = new byte[16];
+        this.h = bArr;
+        this.i = new z58(bArr);
+        au5 au5Var = cu5.b;
+        this.r = mh9.e;
+        this.A = -9223372036854775807L;
+        this.z = -9223372036854775807L;
+        this.B = -9223372036854775807L;
+        this.I = oa4.v;
+        this.J = new jac[0];
+        this.K = new jac[0];
+        this.o = new cy4(new nw3(this, (byte) 25));
+        this.q = new oo6((byte) 19);
+        this.N = -1L;
+        this.O = -1L;
     }
 
-    public static void c(FrameMetrics frameMetrics) {
-        qu4[] values;
-        for (qu4 qu4Var : qu4.values()) {
-            if (Build.VERSION.SDK_INT >= qu4Var.c) {
-                long metric = frameMetrics.getMetric(qu4Var.a);
-                qu4Var.d = metric;
-                if (metric >= 0) {
-                    double d = metric / 1000000.0d;
-                    double d2 = qu4Var.e;
-                    if (d2 != 0.0d) {
-                        d = ((d - d2) * 0.05d) + d2;
-                    }
-                    qu4Var.e = d;
-                }
-            } else {
-                qu4Var.d = Long.MIN_VALUE;
-            }
-        }
-    }
-
-    public final void b() {
-        nu4 nu4Var;
-        this.G.set(false);
-        this.I.removeCallbacks(this.J);
-        Window window = this.w;
-        if (window != null && (nu4Var = this.y) != null) {
-            window.removeOnFrameMetricsAvailableListener(nu4Var);
-        }
-        if (this.d != null) {
-            Choreographer.getInstance().removeFrameCallback(this.d);
-            this.d = null;
-        }
-        View view = this.E;
-        if (view != null && this.F != null) {
-            ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
-            if (viewTreeObserver.isAlive()) {
-                viewTreeObserver.removeOnDrawListener(this.F);
-            }
-            this.F = null;
-        }
-        HandlerThread handlerThread = this.x;
-        if (handlerThread != null) {
-            handlerThread.quitSafely();
-        }
-        if (this.r != null && this.H.getAndSet(false)) {
-            try {
-                this.r.removeViewImmediate(this);
-            } catch (Throwable unused) {
-            }
-        }
-        this.r = null;
-        this.s = null;
-        this.w = null;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        String str;
-        boolean z;
-        String format;
-        double d;
-        ru4 ru4Var = this;
-        float M2 = ul.M(8.0f);
-        float M3 = ul.M(11.0f);
-        int length = qu4.values().length + 9;
-        if (ru4Var.getWidth() > 0) {
-            M = ru4Var.getWidth();
+    public static int g(int i) {
+        int i2;
+        if ((i & 1) != 0) {
+            i2 = 64;
         } else {
-            M = ul.M(260.0f);
+            i2 = 0;
         }
-        canvas.drawRoundRect(0.0f, 0.0f, M, (length * M3) + (2.0f * M2), ul.M(10.0f), ul.M(10.0f), ru4Var.h);
-        float f = M2 + M3;
-        qu4[] values = qu4.values();
-        int length2 = values.length;
-        double d2 = 0.0d;
-        double d3 = 0.0d;
-        double d4 = 0.0d;
-        double d5 = 0.0d;
-        float f2 = M3;
-        long j = 0;
-        int i = 0;
-        long j2 = 0;
-        long j3 = 0;
-        long j4 = 0;
-        while (true) {
-            float f3 = f2;
-            Paint paint = ru4Var.n;
-            if (i < length2) {
-                int i2 = length2;
-                qu4 qu4Var = values[i];
-                int i3 = i;
-                if (Build.VERSION.SDK_INT >= qu4Var.c) {
-                    z = true;
+        if ((i & 2) != 0) {
+            return i2 | 128;
+        }
+        return i2;
+    }
+
+    public static st3 i(ArrayList arrayList) {
+        UUID uuid;
+        int size = arrayList.size();
+        ArrayList arrayList2 = null;
+        for (int i = 0; i < size; i++) {
+            vn7 vn7Var = (vn7) arrayList.get(i);
+            if (vn7Var.b == 1886614376) {
+                if (arrayList2 == null) {
+                    arrayList2 = new ArrayList();
+                }
+                byte[] bArr = vn7Var.e.a;
+                d69 b = i6f.b(bArr);
+                if (b == null) {
+                    uuid = null;
                 } else {
-                    z = false;
+                    uuid = (UUID) b.c;
                 }
-                String str2 = qu4Var.b;
-                long j5 = j4;
-                if (z) {
-                    long j6 = qu4Var.d;
-                    if (j6 >= 0) {
-                        format = String.format(Locale.US, "%-16s : %5.2f / %5.2f ms", str2, Double.valueOf(j6 / 1000000.0d), Double.valueOf(qu4Var.e));
-                        switch (qu4Var.ordinal()) {
-                            case 0:
-                            case 7:
-                                j4 = j5 + qu4Var.d;
-                                d2 += qu4Var.e;
-                                continue;
-                                canvas.drawText(format, M2, f, paint);
-                                f += f3;
-                                i = i3 + 1;
-                                ru4Var = this;
-                                f2 = f3;
-                                length2 = i2;
-                            case 1:
-                            case 2:
-                            case 3:
-                            case 4:
-                                j += qu4Var.d;
-                                d3 += qu4Var.e;
-                                break;
-                            case 5:
-                                long j7 = qu4Var.d;
-                                j += j7;
-                                d = qu4Var.e;
-                                d3 += d;
-                                j2 += j7;
-                                d5 += d;
-                                break;
-                            case 6:
-                                j2 += qu4Var.d;
-                                d = qu4Var.e;
-                                d5 += d;
-                                break;
-                            case 8:
-                                j3 += qu4Var.d;
-                                d4 += qu4Var.e;
-                                break;
-                        }
-                        j4 = j5;
-                        canvas.drawText(format, M2, f, paint);
-                        f += f3;
-                        i = i3 + 1;
-                        ru4Var = this;
-                        f2 = f3;
-                        length2 = i2;
-                    }
+                if (uuid == null) {
+                    ood.f("FragmentedMp4Extractor", "Skipped pssh atom (failed to extract uuid)");
+                } else {
+                    arrayList2.add(new rt3(uuid, null, "video/mp4", bArr));
                 }
-                format = String.format(Locale.US, "%-16s : n/a", str2);
-                j4 = j5;
-                canvas.drawText(format, M2, f, paint);
-                f += f3;
-                i = i3 + 1;
-                ru4Var = this;
-                f2 = f3;
-                length2 = i2;
+            }
+        }
+        if (arrayList2 == null) {
+            return null;
+        }
+        return new st3(null, false, (rt3[]) arrayList2.toArray(new rt3[0]));
+    }
+
+    public static void k(z58 z58Var, int i, eac eacVar) {
+        boolean z;
+        z58Var.N(i + 8);
+        int m = z58Var.m();
+        byte[] bArr = i01.a;
+        if ((m & 1) == 0) {
+            if ((m & 2) != 0) {
+                z = true;
             } else {
-                long j8 = j4;
-                long max = Math.max(j, Math.max(j2, j3));
-                double d6 = d4;
-                long j9 = j3;
-                double d7 = d5;
-                long j10 = j2;
-                double d8 = d3;
-                double max2 = Math.max(d8, Math.max(d7, d6));
-                float f4 = f + f3;
-                Locale locale = Locale.US;
-                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "ui", Double.valueOf(j / 1000000.0d), Double.valueOf(d8)), M2, f4, paint);
-                float f5 = f4 + f3;
-                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "rt", Double.valueOf(j10 / 1000000.0d), Double.valueOf(d7)), M2, f5, paint);
-                float f6 = f5 + f3;
-                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "gpu", Double.valueOf(j9 / 1000000.0d), Double.valueOf(d6)), M2, f6, paint);
-                float f7 = f6 + f3;
-                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "other", Double.valueOf(j8 / 1000000.0d), Double.valueOf(d2)), M2, f7, paint);
-                float f8 = f7 + f3;
-                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "frame", Double.valueOf(max / 1000000.0d), Double.valueOf(max2)), M2, f8, paint);
-                float f9 = f8 + f3 + f3;
-                canvas.drawText(String.format(locale, "%-16s : %d /s", "vsync", Integer.valueOf(this.c)), M2, f9, paint);
-                float f10 = f9 + f3;
-                if (this.E != null) {
-                    str = "onDraw";
-                } else {
-                    str = "onDraw (none)";
-                }
-                canvas.drawText(String.format(locale, "%-16s : %d /s", str, Integer.valueOf(this.f)), M2, f10, paint);
+                z = false;
+            }
+            int E = z58Var.E();
+            if (E == 0) {
+                Arrays.fill(eacVar.l, 0, eacVar.e, false);
                 return;
             }
+            int i2 = eacVar.e;
+            z58 z58Var2 = eacVar.n;
+            if (E == i2) {
+                Arrays.fill(eacVar.l, 0, E, z);
+                z58Var2.K(z58Var.a());
+                eacVar.k = true;
+                eacVar.o = true;
+                z58Var.k(0, z58Var2.c, z58Var2.a);
+                z58Var2.N(0);
+                eacVar.o = false;
+                return;
+            }
+            StringBuilder m2 = op9.m(E, "Senc sample count ", " is different from fragment sample count");
+            m2.append(eacVar.e);
+            throw c68.a(m2.toString(), null);
         }
+        throw c68.d("Overriding TrackEncryptionBox parameters is unsupported.");
+    }
+
+    public static Pair l(long j, z58 z58Var) {
+        long G;
+        long G2;
+        z58 z58Var2 = z58Var;
+        z58Var2.N(8);
+        int e = i01.e(z58Var2.m());
+        z58Var2.O(4);
+        long C = z58Var2.C();
+        if (e == 0) {
+            G = z58Var2.C();
+            G2 = z58Var2.C();
+        } else {
+            G = z58Var2.G();
+            G2 = z58Var2.G();
+        }
+        long j2 = G2 + j;
+        String str = wkc.a;
+        long b0 = wkc.b0(G, 1000000L, C, RoundingMode.DOWN);
+        z58Var2.O(2);
+        int H = z58Var2.H();
+        int[] iArr = new int[H];
+        long[] jArr = new long[H];
+        long[] jArr2 = new long[H];
+        long[] jArr3 = new long[H];
+        long j3 = j2;
+        long j4 = b0;
+        int i = 0;
+        while (i < H) {
+            int m = z58Var2.m();
+            if ((Integer.MIN_VALUE & m) == 0) {
+                long C2 = z58Var2.C();
+                iArr[i] = m & Integer.MAX_VALUE;
+                jArr[i] = j3;
+                jArr3[i] = j4;
+                G += C2;
+                long[] jArr4 = jArr2;
+                long[] jArr5 = jArr3;
+                long b02 = wkc.b0(G, 1000000L, C, RoundingMode.DOWN);
+                jArr4[i] = b02 - jArr5[i];
+                z58Var2.O(4);
+                j3 += iArr[i];
+                i++;
+                H = H;
+                z58Var2 = z58Var;
+                j4 = b02;
+                jArr2 = jArr4;
+                jArr3 = jArr5;
+            } else {
+                throw c68.a("Unhandled indirect reference", null);
+            }
+        }
+        return Pair.create(Long.valueOf(b0), new qj2(iArr, jArr, jArr2, jArr3));
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(ul.M(210.0f), ((qu4.values().length + 9) * ul.M(11.0f)) + (ul.M(8.0f) << 1));
+    public final int b(defpackage.na4 r50, defpackage.e31 r51) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ru4.b(na4, e31):int");
     }
 
-    public void setObservedView(View view) {
-        View view2;
-        View view3 = this.E;
-        if (view3 != null && this.F != null) {
-            ViewTreeObserver viewTreeObserver = view3.getViewTreeObserver();
-            if (viewTreeObserver.isAlive()) {
-                viewTreeObserver.removeOnDrawListener(this.F);
-            }
-            this.F = null;
+    @Override
+    public final boolean c(na4 na4Var) {
+        mh9 mh9Var;
+        ewa a = yqd.a(na4Var, true);
+        if (a != null) {
+            mh9Var = cu5.u(a);
+        } else {
+            au5 au5Var = cu5.b;
+            mh9Var = mh9.e;
         }
-        this.E = view;
-        if (this.G.get() && (view2 = this.E) != null) {
-            this.F = new pu4(this, (byte) 0);
-            ViewTreeObserver viewTreeObserver2 = view2.getViewTreeObserver();
-            if (viewTreeObserver2.isAlive()) {
-                viewTreeObserver2.addOnDrawListener(this.F);
-            }
+        this.r = mh9Var;
+        if (a == null) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        SparseArray sparseArray = this.d;
+        int size = sparseArray.size();
+        for (int i = 0; i < size; i++) {
+            ((qu4) sparseArray.valueAt(i)).e();
+        }
+        this.n.clear();
+        this.y = 0;
+        ((PriorityQueue) this.o.e).clear();
+        this.z = j2;
+        this.m.clear();
+        this.O = -1L;
+        h();
+    }
+
+    @Override
+    public final List e() {
+        return this.r;
+    }
+
+    @Override
+    public final void f(oa4 oa4Var) {
+        int i;
+        int i2 = this.b;
+        if ((i2 & 32) == 0) {
+            oa4Var = new hl4(oa4Var, this.a);
+        }
+        this.I = oa4Var;
+        h();
+        jac[] jacVarArr = new jac[2];
+        this.J = jacVarArr;
+        int i3 = 0;
+        go8 go8Var = this.p;
+        if (go8Var != null) {
+            jacVarArr[0] = go8Var;
+            i = 1;
+        } else {
+            i = 0;
+        }
+        int i4 = 100;
+        if ((i2 & 4) != 0) {
+            jacVarArr[i] = this.I.m0(100, 5);
+            i4 = 101;
+            i++;
+        }
+        jac[] jacVarArr2 = (jac[]) wkc.V(i, this.J);
+        this.J = jacVarArr2;
+        for (jac jacVar : jacVarArr2) {
+            jacVar.g(Q);
+        }
+        List list = this.c;
+        this.K = new jac[list.size()];
+        while (i3 < this.K.length) {
+            jac m0 = this.I.m0(i4, 3);
+            m0.g((ur4) list.get(i3));
+            this.K[i3] = m0;
+            i3++;
+            i4++;
+        }
+    }
+
+    public final void h() {
+        this.s = (byte) 0;
+        this.v = 0;
+    }
+
+    public final void j(w6a w6aVar, e31 e31Var) {
+        this.I.x0(w6aVar);
+        this.L = true;
+        e31Var.a = this.O;
+        h();
+    }
+
+    public final void m(long r56) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ru4.m(long):void");
+    }
+
+    @Override
+    public final ma4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

@@ -1,33 +1,20 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.ui.LaunchActivity;
-public final class x46 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final LaunchActivity b;
+import java.util.Arrays;
+public final class x46 {
+    public static final x46 a = new Object();
 
-    public x46(LaunchActivity launchActivity, byte b) {
-        this.a = b;
-        this.b = launchActivity;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if ((obj instanceof x46) && m4f.a(null, null) && m4f.a(null, null)) {
+                return true;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.C1;
-                launchActivity.w1 = false;
-                return;
-            case 1:
-                String str2 = LaunchActivity.C1;
-                ul.f3(new e46(launchActivity, (byte) 10), 30000L);
-                return;
-            default:
-                String str3 = LaunchActivity.C1;
-                ul.f3(new e46(launchActivity, (byte) 0), 30000L);
-                return;
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, null});
     }
 }

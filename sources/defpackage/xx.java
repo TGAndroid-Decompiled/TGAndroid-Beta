@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class xx {
+
+import org.telegram.tgnet.tl.TL_iv;
+public final class xx extends TL_iv.PageBlock {
 }

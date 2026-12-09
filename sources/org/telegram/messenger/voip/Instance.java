@@ -167,7 +167,7 @@ public final class Instance {
                 this.password = str4;
             } else if (bArr != null) {
                 this.username = "reflector";
-                this.password = dkc.g0(bArr);
+                this.password = wkc.g0(bArr);
             } else {
                 this.username = null;
                 this.password = null;
@@ -251,7 +251,7 @@ public final class Instance {
             sb.append(", login='");
             sb.append(this.login);
             sb.append("', password='");
-            return f10.k(sb, this.password, "'}");
+            return k10.k(sb, this.password, "'}");
         }
     }
 
@@ -280,7 +280,7 @@ public final class Instance {
         if (instance != null) {
             return;
         }
-        fpb.c("tgvoip version is not set");
+        bqb.d("tgvoip version is not set");
     }
 
     public static void destroyInstance() {
@@ -321,8 +321,8 @@ public final class Instance {
                 nativeInstance.setGlobalServerConfig(str);
             }
         } catch (JSONException e) {
-            if (j21.a) {
-                if4.e("failed to parse tgvoip server config", e);
+            if (o21.a) {
+                mf4.e("failed to parse tgvoip server config", e);
             }
         }
     }

@@ -1,120 +1,127 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.Log;
+import java.math.RoundingMode;
 public abstract class f2f {
-    public static boolean a() {
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        try {
-            ol4.c();
-            ol4 c = ol4.c();
-            c.a();
-            Context context = c.a;
-            SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.messaging", 0);
-            if (sharedPreferences.contains("export_to_big_query")) {
-                return sharedPreferences.getBoolean("export_to_big_query", false);
-            }
-            try {
-                PackageManager packageManager = context.getPackageManager();
-                if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("delivery_metrics_exported_to_big_query_enabled")) {
-                    return applicationInfo.metaData.getBoolean("delivery_metrics_exported_to_big_query_enabled", false);
+    public static long a(long j, long j2) {
+        boolean z;
+        long j3 = j + j2;
+        boolean z2 = false;
+        if ((j ^ j2) < 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if ((j ^ j3) >= 0) {
+            z2 = true;
+        }
+        if (z | z2) {
+            return j3;
+        }
+        throw new ArithmeticException(j07.p(js8.o(j, "overflow: checkedAdd(", ", "), j2, ")"));
+    }
+
+    public static long b(long j, long j2, RoundingMode roundingMode) {
+        roundingMode.getClass();
+        long j3 = j / j2;
+        long j4 = j - (j2 * j3);
+        int i = (j4 > 0L ? 1 : (j4 == 0L ? 0 : -1));
+        if (i == 0) {
+            return j3;
+        }
+        boolean z = true;
+        int i2 = ((int) ((j ^ j2) >> 63)) | 1;
+        switch (tn6.a[roundingMode.ordinal()]) {
+            case 1:
+                if (i != 0) {
+                    z = false;
                 }
-            } catch (PackageManager.NameNotFoundException unused) {
-            }
-            return false;
-        } catch (IllegalStateException unused2) {
-            Log.i("FirebaseMessaging", "FirebaseApp has not being initialized. Device might be in direct boot mode. Skip exporting delivery metrics to Big Query");
-            return false;
+                m2f.b(z);
+                return j3;
+            case 2:
+                return j3;
+            case 3:
+                if (i2 >= 0) {
+                    return j3;
+                }
+                return j3 + i2;
+            case 4:
+                return j3 + i2;
+            case 5:
+                if (i2 <= 0) {
+                    return j3;
+                }
+                return j3 + i2;
+            case 6:
+            case 7:
+            case 8:
+                long abs = Math.abs(j4);
+                int i3 = ((abs - (Math.abs(j2) - abs)) > 0L ? 1 : ((abs - (Math.abs(j2) - abs)) == 0L ? 0 : -1));
+                if (i3 == 0) {
+                    if (roundingMode != RoundingMode.HALF_UP && (roundingMode != RoundingMode.HALF_EVEN || (1 & j3) == 0)) {
+                        return j3;
+                    }
+                } else if (i3 <= 0) {
+                    return j3;
+                }
+                return j3 + i2;
+            default:
+                pb5.i();
+                return 0L;
         }
     }
 
-    public static void b(android.content.Intent r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f2f.b(android.content.Intent):void");
+    public static long c(long j, long j2) {
+        m2f.a(j, "a");
+        m2f.a(j2, "b");
+        if (j == 0) {
+            return j2;
+        }
+        if (j2 == 0) {
+            return j;
+        }
+        int numberOfTrailingZeros = Long.numberOfTrailingZeros(j);
+        long j3 = j >> numberOfTrailingZeros;
+        int numberOfTrailingZeros2 = Long.numberOfTrailingZeros(j2);
+        long j4 = j2 >> numberOfTrailingZeros2;
+        while (j3 != j4) {
+            long j5 = j3 - j4;
+            long j6 = (j5 >> 63) & j5;
+            long j7 = (j5 - j6) - j6;
+            j4 += j6;
+            j3 = j7 >> Long.numberOfTrailingZeros(j7);
+        }
+        return j3 << Math.min(numberOfTrailingZeros, numberOfTrailingZeros2);
     }
 
-    public static void c(String str, Bundle bundle) {
-        String str2;
-        try {
-            ol4.c();
-            if (bundle == null) {
-                bundle = new Bundle();
-            }
-            Bundle bundle2 = new Bundle();
-            String string = bundle.getString("google.c.a.c_id");
-            if (string != null) {
-                bundle2.putString("_nmid", string);
-            }
-            String string2 = bundle.getString("google.c.a.c_l");
-            if (string2 != null) {
-                bundle2.putString("_nmn", string2);
-            }
-            String string3 = bundle.getString("google.c.a.m_l");
-            if (!TextUtils.isEmpty(string3)) {
-                bundle2.putString("label", string3);
-            }
-            String string4 = bundle.getString("google.c.a.m_c");
-            if (!TextUtils.isEmpty(string4)) {
-                bundle2.putString("message_channel", string4);
-            }
-            String string5 = bundle.getString("from");
-            String str3 = null;
-            if (string5 == null || !string5.startsWith("/topics/")) {
-                string5 = null;
-            }
-            if (string5 != null) {
-                bundle2.putString("_nt", string5);
-            }
-            String string6 = bundle.getString("google.c.a.ts");
-            if (string6 != null) {
-                try {
-                    bundle2.putInt("_nmt", Integer.parseInt(string6));
-                } catch (NumberFormatException e) {
-                    Log.w("FirebaseMessaging", "Error while parsing timestamp in GCM event", e);
-                }
-            }
-            if (bundle.containsKey("google.c.a.udt")) {
-                str3 = bundle.getString("google.c.a.udt");
-            }
-            if (str3 != null) {
-                try {
-                    bundle2.putInt("_ndt", Integer.parseInt(str3));
-                } catch (NumberFormatException e2) {
-                    Log.w("FirebaseMessaging", "Error while parsing use_device_time in GCM event", e2);
-                }
-            }
-            if (cy6.f(bundle)) {
-                str2 = "display";
-            } else {
-                str2 = "data";
-            }
-            if ("_nr".equals(str) || "_nf".equals(str)) {
-                bundle2.putString("_nmc", str2);
-            }
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "Logging to scion event=" + str + " scionPayload=" + bundle2);
-            }
-            if (ol4.c().b(fk.class) == null) {
-                Log.w("FirebaseMessaging", "Unable to log event: analytics library is missing");
-            } else {
-                lec.d();
-            }
-        } catch (IllegalStateException unused) {
-            Log.e("FirebaseMessaging", "Default FirebaseApp has not been initialized. Skip logging event to GA.");
+    public static long d(long j, long j2) {
+        boolean z;
+        boolean z2;
+        int numberOfLeadingZeros = Long.numberOfLeadingZeros(~j2) + Long.numberOfLeadingZeros(j2) + Long.numberOfLeadingZeros(~j) + Long.numberOfLeadingZeros(j);
+        if (numberOfLeadingZeros > 65) {
+            return j * j2;
         }
-    }
-
-    public static boolean d(Intent intent) {
-        Bundle extras;
-        if (intent == null || "com.google.firebase.messaging.RECEIVE_DIRECT_BOOT".equals(intent.getAction()) || (extras = intent.getExtras()) == null) {
-            return false;
+        long j3 = ((j ^ j2) >>> 63) + Long.MAX_VALUE;
+        boolean z3 = false;
+        if (numberOfLeadingZeros < 64) {
+            z = true;
+        } else {
+            z = false;
         }
-        return "1".equals(extras.getString("google.c.a.e"));
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        if (i < 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (j2 == Long.MIN_VALUE) {
+            z3 = true;
+        }
+        if (!(z | (z2 & z3))) {
+            long j4 = j * j2;
+            if (i == 0 || j4 / j == j2) {
+                return j4;
+            }
+        }
+        return j3;
     }
 }

@@ -1,20 +1,13 @@
 package defpackage;
 
-import java.util.List;
-public final class s63 {
-    public final ys5 a;
-    public final long b;
-    public final long c;
-    public final long d;
+import android.hardware.biometrics.BiometricPrompt;
+import android.security.identity.IdentityCredential;
+public abstract class s63 {
+    public static BiometricPrompt.CryptoObject a(IdentityCredential identityCredential) {
+        return new BiometricPrompt.CryptoObject(identityCredential);
+    }
 
-    public s63(long j, long j2, List list) {
-        this.a = ys5.q(list);
-        this.b = j;
-        this.c = j2;
-        long j3 = -9223372036854775807L;
-        if (j != -9223372036854775807L && j2 != -9223372036854775807L) {
-            j3 = j + j2;
-        }
-        this.d = j3;
+    public static IdentityCredential b(BiometricPrompt.CryptoObject cryptoObject) {
+        return cryptoObject.getIdentityCredential();
     }
 }

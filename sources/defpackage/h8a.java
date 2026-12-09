@@ -1,158 +1,102 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.view.WindowManager;
-import android.widget.PopupWindow;
-import java.lang.reflect.Field;
-public abstract class h8a extends PopupWindow {
-    public static final Field c;
-    public static final g8 d = new Object();
-    public final ViewTreeObserver.OnScrollChangedListener a;
-    public ViewTreeObserver b;
+import android.content.Context;
+import android.graphics.ColorFilter;
+import android.util.SparseIntArray;
+public final class h8a extends k14 {
+    public final int g0;
+    public final m9a h0;
 
-    static {
-        Field field = null;
-        try {
-            field = PopupWindow.class.getDeclaredField("mOnScrollChangedListener");
-            field.setAccessible(true);
-        } catch (NoSuchFieldException unused) {
-        }
-        c = field;
-    }
-
-    public h8a(r8a r8aVar) {
-        super(r8aVar, -2, -2);
-        setFocusable(true);
-        setAnimationStyle(0);
-        setOutsideTouchable(true);
-        setClippingEnabled(true);
-        setInputMethodMode(0);
-        setSoftInputMode(4);
-        Field field = c;
-        if (field != null) {
-            try {
-                this.a = (ViewTreeObserver.OnScrollChangedListener) field.get(this);
-                field.set(this, d);
-            } catch (Exception unused) {
-                this.a = null;
-            }
-        }
-    }
-
-    public final void a() {
-        View rootView = getContentView().getRootView();
-        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
-        layoutParams.flags |= 2;
-        layoutParams.dimAmount = 0.2f;
-        ((WindowManager) getContentView().getContext().getSystemService("window")).updateViewLayout(rootView, layoutParams);
-    }
-
-    public final void b() {
-        super.dismiss();
-    }
-
-    public final void c(View view) {
-        ViewTreeObserver viewTreeObserver;
-        if (getContentView() instanceof r8a) {
-            ((r8a) getContentView()).r(new g8a(this, (byte) 0));
-        }
-        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
-        if (onScrollChangedListener != null) {
-            if (view.getWindowToken() != null) {
-                viewTreeObserver = view.getViewTreeObserver();
-            } else {
-                viewTreeObserver = null;
-            }
-            ViewTreeObserver viewTreeObserver2 = this.b;
-            if (viewTreeObserver != viewTreeObserver2) {
-                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
-                    this.b.removeOnScrollChangedListener(onScrollChangedListener);
-                }
-                this.b = viewTreeObserver;
-                if (viewTreeObserver != null) {
-                    viewTreeObserver.addOnScrollChangedListener(onScrollChangedListener);
-                }
-            }
-        }
+    public h8a(m9a m9aVar, Context context, iwb iwbVar, boolean z, boolean z2, int i, wx9 wx9Var, int i2, int i3) {
+        super(context, iwbVar, z, z2, false, true, i, wx9Var, i2, false);
+        this.h0 = m9aVar;
+        this.g0 = i3;
     }
 
     @Override
-    public void dismiss() {
-        if (getContentView() instanceof r8a) {
-            r8a r8aVar = (r8a) getContentView();
-            g8a g8aVar = new g8a(this, (byte) 1);
-            Integer num = r8aVar.a2;
-            if (num != null) {
-                r8a.e2.put(num, r8aVar.s0.d0());
+    public final ColorFilter getEmojiColorFilter() {
+        return this.h0.l1;
+    }
+
+    @Override
+    public final boolean h(int i) {
+        int i2;
+        int i3;
+        a9a a9aVar;
+        int i4;
+        int i5;
+        m9a m9aVar = this.h0;
+        SparseIntArray sparseIntArray = m9aVar.y0;
+        int i6 = 0;
+        if (m9aVar.y1) {
+            return false;
+        }
+        int i7 = this.g0;
+        if (i7 == 4 && i == 0) {
+            m9aVar.R = !m9aVar.R;
+            m9aVar.e0.setVisibility(8);
+            k14 k14Var = m9aVar.d0[m9aVar.R ? 1 : 0];
+            m9aVar.e0 = k14Var;
+            k14Var.setVisibility(0);
+            h14 h14Var = m9aVar.e0.x;
+            Context context = getContext();
+            if (m9aVar.R) {
+                i4 = 2131232137;
+            } else {
+                i4 = 2131232136;
             }
-            ValueAnimator valueAnimator = r8aVar.X1;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                r8aVar.X1 = null;
+            h14Var.setDrawable(context.getDrawable(i4));
+            h14 h14Var2 = m9aVar.e0.x;
+            if (m9aVar.R) {
+                i5 = 2131754751;
+            } else {
+                i5 = 2131751154;
             }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            r8aVar.X1 = ofFloat;
-            ofFloat.addUpdateListener(new s6a(r8aVar, (byte) 1));
-            r8aVar.X1.addListener(new li8(r8aVar, g8aVar, (byte) 15));
-            r8aVar.X1.setDuration(200L);
-            r8aVar.X1.setInterpolator(n63.h);
-            r8aVar.X1.start();
-            i7a i7aVar = r8aVar.g0;
-            if (i7aVar != null) {
-                ul.v1(i7aVar.h);
-            }
-            View rootView = getContentView().getRootView();
-            WindowManager windowManager = (WindowManager) getContentView().getContext().getSystemService("window");
-            if (rootView.getLayoutParams() != null && (rootView.getLayoutParams() instanceof WindowManager.LayoutParams)) {
-                WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
-                try {
-                    int i = layoutParams.flags;
-                    if ((i & 2) != 0) {
-                        layoutParams.flags = i & (-3);
-                        layoutParams.dimAmount = 0.0f;
-                        windowManager.updateViewLayout(rootView, layoutParams);
-                        return;
-                    }
-                    return;
-                } catch (Exception unused) {
-                    return;
+            h14Var2.setContentDescription(kh6.M0(i5, null));
+            m9aVar.B(true, false, false);
+            m9aVar.s0.g1(0, 0);
+            return true;
+        }
+        h14 h14Var3 = this.E;
+        if (h14Var3 != null && this.b0) {
+            i2 = 1;
+        } else {
+            i2 = 0;
+        }
+        int i8 = i2 + 1;
+        if (h14Var3 != null && this.b0 && i == 1) {
+            i3 = m9aVar.n;
+        } else {
+            if ((i7 != 4 || i != 0) && i > 0) {
+                int i9 = i - i8;
+                if (sparseIntArray.indexOfKey(i9) >= 0) {
+                    i3 = sparseIntArray.get(i9);
                 }
             }
+            i3 = 0;
+        }
+        if (i7 == 6) {
+            i6 = 7;
+        }
+        m9aVar.u(i3, bm.M(i6 - 2));
+        m9aVar.e0.j(i, true);
+        m9aVar.i0.K1 = true;
+        m9aVar.v(null, true, true);
+        c8a c8aVar = m9aVar.g0;
+        if (c8aVar != null && (a9aVar = c8aVar.n) != null) {
+            a9aVar.P1(null);
+        }
+        return true;
+    }
+
+    @Override
+    public final void i(h14 h14Var) {
+        ValueAnimator valueAnimator = this.h0.W1;
+        if (valueAnimator != null && !valueAnimator.isRunning()) {
             return;
         }
-        super.dismiss();
-    }
-
-    @Override
-    public final void showAsDropDown(View view) {
-        super.showAsDropDown(view);
-        c(view);
-    }
-
-    @Override
-    public final void showAtLocation(View view, int i, int i2, int i3) {
-        ViewTreeObserver viewTreeObserver;
-        super.showAtLocation(view, i, i2, i3);
-        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
-        if (onScrollChangedListener != null && (viewTreeObserver = this.b) != null) {
-            if (viewTreeObserver.isAlive()) {
-                this.b.removeOnScrollChangedListener(onScrollChangedListener);
-            }
-            this.b = null;
-        }
-    }
-
-    @Override
-    public final void showAsDropDown(View view, int i, int i2) {
-        super.showAsDropDown(view, i, i2);
-        c(view);
-    }
-
-    @Override
-    public final void showAsDropDown(View view, int i, int i2, int i3) {
-        super.showAsDropDown(view, i, i2, i3);
-        c(view);
+        h14Var.setScaleX(0.0f);
+        h14Var.setScaleY(0.0f);
     }
 }

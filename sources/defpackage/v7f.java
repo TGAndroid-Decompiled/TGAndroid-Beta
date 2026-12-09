@@ -1,33 +1,38 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 public abstract class v7f {
-    public static FrameLayout a(Activity activity, nvb nvbVar, int i, int i2, String str, String str2) {
-        FrameLayout frameLayout = new FrameLayout(activity);
-        ImageView imageView = new ImageView(activity);
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
-        imageView.setImageResource(i);
-        frameLayout.addView(imageView, n0f.d(24, 24.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(activity);
-        textView.setTextColor(svb.w0(svb.j5, nvbVar));
-        textView.setTypeface(ul.o());
-        textView.setTextSize(0, ul.M(14.0f));
-        textView.setText(str);
-        linearLayout.addView(textView, n0f.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextColor(svb.w0(svb.z6, nvbVar));
-        textView2.setTextSize(0, ul.M(14.0f));
-        textView2.setText(str2);
-        linearLayout.addView(textView2, n0f.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        frameLayout.addView(linearLayout, n0f.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));
-        return frameLayout;
+    public static l1a a(Bundle bundle, Bundle bundle2) {
+        if (bundle == null) {
+            if (bundle2 == null) {
+                return new l1a();
+            }
+            HashMap hashMap = new HashMap();
+            for (String str : bundle2.keySet()) {
+                str.getClass();
+                hashMap.put(str, bundle2.get(str));
+            }
+            return new l1a(hashMap);
+        }
+        ClassLoader classLoader = l1a.class.getClassLoader();
+        classLoader.getClass();
+        bundle.setClassLoader(classLoader);
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList("keys");
+        ArrayList parcelableArrayList2 = bundle.getParcelableArrayList("values");
+        if (parcelableArrayList != null && parcelableArrayList2 != null && parcelableArrayList.size() == parcelableArrayList2.size()) {
+            LinkedHashMap linkedHashMap = new LinkedHashMap();
+            int size = parcelableArrayList.size();
+            for (int i = 0; i < size; i++) {
+                Object obj = parcelableArrayList.get(i);
+                obj.getClass();
+                linkedHashMap.put((String) obj, parcelableArrayList2.get(i));
+            }
+            return new l1a(linkedHashMap);
+        }
+        bqb.d("Invalid bundle passed as restored state");
+        return null;
     }
 }

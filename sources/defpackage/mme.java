@@ -1,17 +1,19 @@
 package defpackage;
-public final class mme implements nx7 {
-    public static final mme a = new Object();
+
+import j$.util.Objects;
+import java.util.Comparator;
+public abstract class mme {
+    public static final Comparator a;
 
     static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+        Comparator comparator;
+        try {
+            Object[] enumConstants = Class.forName(mme.class.getName().concat("$UnsafeComparator")).getEnumConstants();
+            Objects.requireNonNull(enumConstants);
+            comparator = (Comparator) enumConstants[0];
+        } catch (Throwable unused) {
+            comparator = hme.a;
         }
-        throw new ClassCastException();
+        a = comparator;
     }
 }

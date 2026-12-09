@@ -1,134 +1,158 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.c;
-public final class do3 implements fkc {
-    public final byte a = 0;
-    public final long b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.opengl.GLES20;
+import android.opengl.GLSurfaceView;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.opengles.GL10;
+public final class do3 implements GLSurfaceView.Renderer {
+    public long a;
+    public boolean b;
+    public int c;
+    public final fo3 d;
 
-    public do3(go3 go3Var, boolean[] zArr, long j, eo3 eo3Var) {
-        this.c = go3Var;
-        this.d = zArr;
-        this.b = j;
-        this.e = eo3Var;
+    public do3(fo3 fo3Var) {
+        this.d = fo3Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        String str;
-        byte b = this.a;
-        int i = 1;
-        long j = this.b;
-        Object obj3 = this.e;
-        Object obj4 = this.c;
-        Object obj5 = this.d;
-        switch (b) {
-            case 0:
-                boolean[] zArr = (boolean[]) obj5;
-                eo3 eo3Var = (eo3) obj3;
-                TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI = (TLRPC.TL_composedMessageWithAI) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                ((go3) obj4).b = -1;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    if (tL_composedMessageWithAI != null && (tL_textWithEntities = tL_composedMessageWithAI.result_text) != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
-                        ul.f3(new aj3(eo3Var, tL_composedMessageWithAI, (byte) 12), Math.max(0L, 900 - (System.currentTimeMillis() - j)));
-                        return;
-                    } else {
-                        eo3Var.d(tL_error, null);
-                        return;
+    public final void onDrawFrame(GL10 gl10) {
+        float min;
+        if (this.d.r) {
+            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+            GLES20.glClear(16384);
+        } else if (!this.d.y) {
+            GLES20.glBindFramebuffer(36160, 0);
+            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+            GLES20.glClear(16384);
+            if (!this.d.E) {
+                this.d.E = true;
+                final int i = this.d.F;
+                this.d.post(new Runnable(this) {
+                    public final do3 b;
+
+                    {
+                        this.b = this;
                     }
-                }
-                return;
-            case 1:
-                yw6 yw6Var = (yw6) obj4;
-                TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) obj5;
-                TL_aicompose.inputAiComposeStyle inputaicomposestyle2 = (TL_aicompose.inputAiComposeStyle) obj3;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 != null) {
-                    if4.d("aicompose.setChatStyle failed: " + tL_error2.text);
-                    yw6Var.k();
-                    if (yw6.j((TL_aicompose.inputAiComposeStyle) yw6Var.r1.f(j), inputaicomposestyle)) {
-                        yw6Var.G1(j, inputaicomposestyle2);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                m2b m2bVar = (m2b) obj4;
-                wd wdVar = (wd) obj5;
-                z05 z05Var = (z05) obj3;
-                TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (stargiftdepositpayload == null) {
-                    wdVar.dismiss();
-                    new h41(z05Var.c, m2bVar.H0).g0(tL_error3, false);
-                    return;
-                }
-                uw5 uw5Var = new uw5(m2bVar, new boolean[1], wdVar, z05Var, this.b, stargiftdepositpayload);
-                b4a b4aVar = new b4a(r1, uw5Var, (byte) 28);
-                ul.f3(b4aVar, 5000L);
-                Runnable[] runnableArr = {c.D(m2bVar.a).j(stargiftdepositpayload, new ff7(b4aVar, uw5Var, (byte) 10))};
-                return;
-            default:
-                boolean[] zArr2 = (boolean[]) obj5;
-                af7 af7Var = (af7) obj4;
-                f9d f9dVar = (f9d) obj3;
-                TLRPC.TL_messages_botWidgetQueryAnswer tL_messages_botWidgetQueryAnswer = (TLRPC.TL_messages_botWidgetQueryAnswer) obj;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                if (!zArr2[0]) {
-                    zArr2[0] = true;
-                    ul.r(af7Var);
-                    if (tL_messages_botWidgetQueryAnswer != null) {
-                        f9dVar.b(0, z8d.D(tL_messages_botWidgetQueryAnswer.result), j);
-                        return;
-                    }
-                    if (tL_error4 != null) {
-                        str = tL_error4.text;
-                    } else {
-                        str = "";
-                    }
-                    if (!"WIDGET_RESPONSE_TIMEOUT".equals(str)) {
-                        if (str != null && str.startsWith("FLOOD_WAIT")) {
-                            i = 2;
-                        } else {
-                            i = 3;
+
+                    @Override
+                    public final void run() {
+                        switch (r3) {
+                            case 0:
+                                do3 do3Var = this.b;
+                                do3Var.d.d(i);
+                                return;
+                            default:
+                                do3 do3Var2 = this.b;
+                                int i2 = i;
+                                fo3 fo3Var = do3Var2.d;
+                                if (fo3Var.e && !fo3Var.r && i2 == do3Var2.d.H) {
+                                    fo3 fo3Var2 = do3Var2.d;
+                                    fo3Var2.s = true;
+                                    Runnable runnable = fo3Var2.w;
+                                    fo3Var2.w = null;
+                                    if (runnable != null) {
+                                        runnable.run();
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
                         }
                     }
-                    f9dVar.b(i, null, j);
+                });
+            }
+        } else {
+            try {
+                long nanoTime = System.nanoTime();
+                jw4 jw4Var = this.d.a;
+                long j = this.a;
+                if (j == 0) {
+                    min = 0.016666668f;
+                } else {
+                    min = Math.min(0.1f, ((float) (nanoTime - j)) / 1.0E9f);
+                }
+                jw4Var.G = min;
+                this.a = nanoTime;
+                fo3 fo3Var = this.d;
+                fo3Var.a.c.A = fo3Var.x;
+                this.d.a.onDrawFrame(gl10);
+                int glGetError = GLES20.glGetError();
+                if (glGetError == 0) {
+                    if (!this.b) {
+                        this.b = true;
+                        final int i2 = this.c;
+                        this.d.post(new Runnable(this) {
+                            public final do3 b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override
+                            public final void run() {
+                                switch (r3) {
+                                    case 0:
+                                        do3 do3Var = this.b;
+                                        do3Var.d.d(i2);
+                                        return;
+                                    default:
+                                        do3 do3Var2 = this.b;
+                                        int i22 = i2;
+                                        fo3 fo3Var2 = do3Var2.d;
+                                        if (fo3Var2.e && !fo3Var2.r && i22 == do3Var2.d.H) {
+                                            fo3 fo3Var22 = do3Var2.d;
+                                            fo3Var22.s = true;
+                                            Runnable runnable = fo3Var22.w;
+                                            fo3Var22.w = null;
+                                            if (runnable != null) {
+                                                runnable.run();
+                                                return;
+                                            }
+                                            return;
+                                        }
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    }
                     return;
                 }
-                return;
+                throw new IllegalStateException("Diamond GL error: " + glGetError);
+            } catch (RuntimeException e) {
+                mf4.g(e, true);
+                this.d.r = true;
+                this.d.post(new ed3(this, (byte) 17));
+            }
         }
     }
 
-    public do3(yw6 yw6Var, long j, TL_aicompose.inputAiComposeStyle inputaicomposestyle, TL_aicompose.inputAiComposeStyle inputaicomposestyle2) {
-        this.c = yw6Var;
-        this.b = j;
-        this.d = inputaicomposestyle;
-        this.e = inputaicomposestyle2;
+    @Override
+    public final void onSurfaceChanged(GL10 gl10, int i, int i2) {
+        this.b = false;
+        this.c = this.d.H;
+        if (!this.d.r) {
+            this.d.a.onSurfaceChanged(gl10, i, i2);
+        }
     }
 
-    public do3(m2b m2bVar, wd wdVar, z05 z05Var, long j) {
-        this.c = m2bVar;
-        this.d = wdVar;
-        this.e = z05Var;
-        this.b = j;
-    }
-
-    public do3(boolean[] zArr, af7 af7Var, f9d f9dVar, long j) {
-        this.d = zArr;
-        this.c = af7Var;
-        this.e = f9dVar;
-        this.b = j;
+    @Override
+    public final void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
+        fo3 fo3Var = this.d;
+        int i = fo3Var.H + 1;
+        fo3Var.H = i;
+        this.c = i;
+        this.b = false;
+        this.a = 0L;
+        this.d.r = false;
+        jw4 jw4Var = this.d.a;
+        jw4Var.c = null;
+        try {
+            jw4Var.onSurfaceCreated(gl10, eGLConfig);
+        } catch (RuntimeException e) {
+            mf4.g(e, true);
+            this.d.r = true;
+            this.d.post(new ed3(this, (byte) 17));
+        }
     }
 }

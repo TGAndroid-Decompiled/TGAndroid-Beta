@@ -1,89 +1,55 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class yz1 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final byte b;
-    public final FrameLayout c;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class yz1 implements bk, vd {
+    public final String a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public yz1(FrameLayout frameLayout, int i, byte b) {
-        this.a = b;
-        this.c = frameLayout;
-        this.b = i;
+    public yz1(b02 b02Var, View view, Object obj, String str, Object obj2, hu6 hu6Var, boolean z) {
+        this.c = b02Var;
+        this.d = view;
+        this.e = obj;
+        this.a = str;
+        this.f = obj2;
+        this.h = hu6Var;
+        this.b = z;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        int i2;
-        byte b = this.a;
-        int i3 = 0;
-        byte b2 = this.b;
-        FrameLayout frameLayout = this.c;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) frameLayout;
-                if (b2 == 0) {
-                    chatActivityEnterView.p3 = 0;
-                }
-                chatActivityEnterView.W0 = null;
-                chatActivityEnterView.w2.setTranslationY(0.0f);
-                chatActivityEnterView.w2.setVisibility(8);
-                chatActivityEnterView.z4.e();
-                e02 e02Var = chatActivityEnterView.O3;
-                if (e02Var != null) {
-                    e02Var.n(0.0f);
-                }
-                chatActivityEnterView.requestLayout();
-                return;
-            case 1:
-                o34 o34Var = (o34) frameLayout;
-                kr8 kr8Var = o34Var.r;
-                if (b2 == 1) {
-                    i = 0;
-                } else {
-                    i = 8;
-                }
-                kr8Var.setVisibility(i);
-                TextView textView = o34Var.h;
-                if (b2 == 2) {
-                    i2 = 0;
-                } else {
-                    i2 = 8;
-                }
-                textView.setVisibility(i2);
-                TextView textView2 = o34Var.n;
-                if (b2 != 3) {
-                    i3 = 8;
-                }
-                textView2.setVisibility(i3);
-                return;
-            default:
-                ig5 ig5Var = (ig5) frameLayout;
-                if (!ig5Var.c()) {
-                    ig5Var.b(b2);
-                }
-                ig5Var.e0 = null;
-                return;
-        }
+    public final void A(int i, int i2, boolean z) {
+        boolean z2 = this.b;
+        ((b02) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (hu6) this.h, z2);
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 1:
-                o34 o34Var = (o34) this.c;
-                o34Var.r.setVisibility(0);
-                o34Var.h.setVisibility(0);
-                o34Var.n.setVisibility(0);
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
+    public final void m(de deVar, int i) {
+        ai2 ai2Var = (ai2) this.c;
+        TLObject tLObject = (TLObject) this.e;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
+        TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
+        ai2Var.getClass();
+        long j = ((TLRPC.User) this.d).id;
+        int i2 = 1;
+        if (ai2Var.e1 == 1) {
+            i2 = 0;
         }
+        ai2Var.x0(j, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, i2, false);
+    }
+
+    public yz1(ai2 ai2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
+        this.c = ai2Var;
+        this.d = user;
+        this.e = tLObject;
+        this.f = tL_chatAdminRights;
+        this.h = tL_chatBannedRights;
+        this.a = str;
+        this.b = z;
     }
 }

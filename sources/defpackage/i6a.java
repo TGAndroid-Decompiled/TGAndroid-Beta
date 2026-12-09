@@ -1,10 +1,6 @@
 package defpackage;
-public final class i6a {
-    public final long a;
-    public final int b;
+public interface i6a {
+    void b(z58 z58Var);
 
-    public i6a(long j, int i) {
-        this.a = j;
-        this.b = i;
-    }
+    void c(i1c i1cVar, oa4 oa4Var, yec yecVar);
 }

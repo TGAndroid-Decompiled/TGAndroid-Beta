@@ -1,17 +1,18 @@
 package defpackage;
-public final class gfe implements nx7 {
-    public static final gfe a = new Object();
+public enum gfe implements x1f {
+    MODE_UNKNOWN(0),
+    MODE_ACCURATE(1),
+    MODE_FAST(2),
+    MODE_SELFIE(3);
+    
+    public final byte a;
 
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)));
+    gfe(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + gfe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

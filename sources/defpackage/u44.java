@@ -1,152 +1,70 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.view.ViewGroup;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class u44 extends be9 {
-    public final boolean c;
-    public final w44 d;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+public final class u44 implements Runnable {
+    public String a;
+    public int b;
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashMap f = new HashMap();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public final ArrayList r = new ArrayList(0);
+    public final ArrayList s = new ArrayList(0);
+    public final LongSparseArray w = new LongSparseArray(0);
+    public final v44 x;
 
-    public u44(w44 w44Var, boolean z) {
-        this.d = w44Var;
-        this.c = z;
+    public u44(v44 v44Var) {
+        this.x = v44Var;
     }
 
-    @Override
-    public final boolean D(ef9 ef9Var) {
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        ArrayList arrayList;
-        boolean z = this.c;
-        w44 w44Var = this.d;
-        if (z) {
-            arrayList = w44Var.o1;
-        } else {
-            arrayList = w44Var.n1;
-        }
-        return arrayList.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void t(ef9 ef9Var, int i) {
-        ArrayList arrayList;
-        ArrayList<TLRPC.Document> arrayList2;
-        sr5 k;
-        int i2;
+    public final void a(Runnable runnable, boolean z) {
         String str;
-        ColorFilter colorFilter;
-        gf0 gf0Var = (gf0) ef9Var.a;
-        boolean z = this.c;
-        w44 w44Var = this.d;
-        if (z) {
-            arrayList = w44Var.o1;
+        String[] G0 = bm.G0();
+        if (G0.length == 0) {
+            str = "";
         } else {
-            arrayList = w44Var.n1;
+            str = G0[0];
         }
-        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i);
-        gf0Var.setTag(stickerSetCovered);
-        if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
-            arrayList2 = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
-        } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered) {
-            TLRPC.TL_messages_stickerSet n0 = yw6.d0(w44Var.d1).n0(yw6.b0(stickerSetCovered.set), false);
-            if (n0 == null) {
-                arrayList2 = null;
-            } else {
-                arrayList2 = n0.documents;
-            }
-        } else {
-            arrayList2 = stickerSetCovered.covers;
-        }
-        TLRPC.Document document = stickerSetCovered.cover;
-        if (document == null) {
-            if (arrayList2 != null && !arrayList2.isEmpty()) {
-                if (stickerSetCovered.set != null) {
-                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                        if (arrayList2.get(i3).id == stickerSetCovered.set.thumb_document_id) {
-                            document = arrayList2.get(i3);
-                            break;
-                        }
-                    }
-                }
-                document = null;
-                if (document == null) {
-                    document = arrayList2.get(0);
-                }
-            } else {
-                document = null;
-            }
-        }
-        if (document != null) {
-            if (z) {
-                if (k97.C4(document)) {
-                    colorFilter = svb.n0(w44Var.a2);
-                } else {
-                    colorFilter = null;
-                }
-                gf0Var.setColorFilter(colorFilter);
-            }
-            TLObject x = df4.x(stickerSetCovered.set.thumbs, 90, false, null, false);
-            xnb d = sr3.d(stickerSetCovered.set.thumbs, svb.c7, 0.2f, false);
-            if (d != null) {
-                d.e = 512;
-                d.f = 512;
-            }
-            if (x == null || k97.N4(document)) {
-                x = document;
-            }
-            boolean z2 = x instanceof TLRPC.Document;
-            if (z2) {
-                k = sr5.c(df4.x(document.thumbs, 90, false, null, false), document);
-            } else if (x instanceof TLRPC.PhotoSize) {
-                k = sr5.k((TLRPC.PhotoSize) x, document, stickerSetCovered.set.thumb_version);
-            } else {
-                return;
-            }
-            sr5 sr5Var = k;
-            if (sr5Var != null) {
-                if (z) {
-                    i2 = 16388;
-                } else {
-                    i2 = 1;
-                }
-                if (!wc6.e(i2)) {
-                    str = "30_30_firstframe";
-                } else {
-                    str = "30_30";
-                }
-                String str2 = str;
-                if (z2 && (k97.L2(document, true) || k97.N4(document))) {
-                    if (d != null) {
-                        gf0Var.q(sr5.b(document), str2, d, stickerSetCovered);
-                    } else {
-                        gf0Var.j(sr5.b(document), str2, sr5Var, null, 0, stickerSetCovered);
-                    }
-                } else if (sr5Var.p == 1) {
-                    gf0Var.o(sr5Var, str2, "tgs", d, stickerSetCovered);
-                } else {
-                    gf0Var.o(sr5Var, null, "webp", d, stickerSetCovered);
-                }
-            }
-        }
+        dy6.d0(this.x.R.d1).c2(false, str, this.a, new x62(this, z, runnable, (byte) 1), z);
     }
 
     @Override
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        t44 t44Var = new t44(this, this.d.getContext());
-        t44Var.u(ul.M(24.0f), ul.M(24.0f));
-        t44Var.setLayerNum(1);
-        t44Var.setAspectFit(true);
-        t44Var.setLayoutParams(new qe9(ul.M(34.0f), ul.M(34.0f)));
-        return new ef9(t44Var);
+    public final void run() {
+        v44 v44Var = this.x;
+        a54 a54Var = v44Var.R;
+        if (TextUtils.isEmpty(v44Var.O)) {
+            mf9 adapter = a54Var.E0.getAdapter();
+            s44 s44Var = a54Var.z0;
+            if (adapter != s44Var) {
+                a54Var.E0.setAdapter(s44Var);
+            }
+            v44Var.f();
+            return;
+        }
+        int i = v44Var.N + 1;
+        v44Var.N = i;
+        this.b = i;
+        this.a = v44Var.O;
+        v44Var.E = false;
+        this.c.clear();
+        this.d.clear();
+        this.e.clear();
+        this.f.clear();
+        this.h.clear();
+        this.r.clear();
+        this.s.clear();
+        this.w.clear();
+        a54Var.H0.d(true);
+        if ("premium".equalsIgnoreCase(this.a)) {
+            Utilities.B(new i24(this, (byte) 1), new t44(this, (byte) 1));
+        } else {
+            Utilities.B(new i24(this, (byte) 1), new t44(this, (byte) 2), new t44(this, (byte) 3), new t44(this, (byte) 4), new t44(this, (byte) 5), new t44(this, (byte) 6), new t44(this, (byte) 7));
+        }
     }
 }

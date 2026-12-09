@@ -1,15 +1,24 @@
 package defpackage;
+public final class b9a implements Runnable {
+    public final byte a;
+    public final c9a b;
 
-import android.view.View;
-public final class b9a implements View.OnLayoutChangeListener {
-    public final f9a a;
-
-    public b9a(f9a f9aVar) {
-        this.a = f9aVar;
+    public b9a(c9a c9aVar, byte b) {
+        this.a = b;
+        this.b = c9aVar;
     }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.V0();
+    public final void run() {
+        byte b = this.a;
+        c9a c9aVar = this.b;
+        switch (b) {
+            case 0:
+                c9aVar.dismiss();
+                return;
+            default:
+                c9aVar.b();
+                return;
+        }
     }
 }

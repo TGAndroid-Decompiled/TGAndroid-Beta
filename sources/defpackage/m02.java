@@ -1,34 +1,193 @@
 package defpackage;
-public final class m02 {
-    public static final m02 a;
-    public static final m02 b;
-    public static final m02 c;
-    public static final m02 d;
-    public static final m02 e;
-    public static final m02 f;
-    public static final m02[] h;
 
-    static {
-        ?? r0 = new Enum("VOICE", 0);
-        a = r0;
-        ?? r1 = new Enum("VIDEO", 1);
-        b = r1;
-        ?? r3 = new Enum("STICKER", 2);
-        c = r3;
-        ?? r5 = new Enum("KEYBOARD", 3);
-        d = r5;
-        ?? r7 = new Enum("SMILE", 4);
-        e = r7;
-        ?? r9 = new Enum("GIF", 5);
-        f = r9;
-        h = new m02[]{r0, r1, r3, r5, r7, r9};
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Switch;
+public final class m02 extends FrameLayout {
+    public final byte a = 0;
+    public boolean b;
+    public final View c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+
+    public m02(Activity activity, boolean z) {
+        super(activity);
+        int i;
+        int i2;
+        this.b = false;
+        ImageView imageView = new ImageView(activity);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, k1f.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, k1f.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setTextSize(2, 16.0f);
+        textView.setGravity(3);
+        lxb.X(textView, nwb.G6, null);
+        if (z) {
+            i = 64;
+        } else {
+            i = 0;
+        }
+        linearLayout.addView(textView, k1f.t(-1, -2, 0, 0, 0, i, 0));
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setTextSize(2, 13.0f);
+        textView2.setGravity(3);
+        lxb.X(textView2, nwb.y6, null);
+        if (z) {
+            i2 = 64;
+        } else {
+            i2 = 0;
+        }
+        linearLayout.addView(textView2, k1f.t(-1, -2, 0, 0, 4, i2, 0));
+        setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
+        if (z) {
+            Switch r3 = new Switch(activity, null);
+            this.f = r3;
+            r3.setDrawIconType(1);
+            addView(r3, k1f.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
+        }
     }
 
-    public static m02 valueOf(String str) {
-        return (m02) Enum.valueOf(m02.class, str);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.dispatchDraw(canvas);
+                if (this.b) {
+                    canvas.drawRect(bm.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), nwb.j0);
+                    return;
+                }
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
+        }
     }
 
-    public static m02[] values() {
-        return (m02[]) h.clone();
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 0:
+                if ((view instanceof qua) && this.b) {
+                    qua quaVar = (qua) view;
+                    canvas.save();
+                    canvas.scale(0.8f, 0.8f);
+                    canvas.translate(-bm.M(12.0f), bm.M(6.0f));
+                    int color = quaVar.getTextPaint().getColor();
+                    quaVar.getTextPaint().setColor(-1);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    quaVar.getTextPaint().setColor(color);
+                    canvas.restore();
+                    return drawChild;
+                }
+                return super.drawChild(canvas, view, j);
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                Drawable drawable = (Drawable) this.f;
+                RectF rectF = (RectF) this.d;
+                if (this.b) {
+                    canvas.save();
+                    int M = bm.M(26.0f);
+                    canvas.translate(bm.M(5.0f), (getMeasuredHeight() - M) / 2.0f);
+                    float f = M;
+                    rectF.set(-bm.M(5.0f), 0.0f, getMeasuredWidth() - getPaddingEnd(), f);
+                    float f2 = f / 2.0f;
+                    canvas.drawRoundRect(rectF, f2, f2, (Paint) this.e);
+                    canvas.translate(((getMeasuredWidth() - getPaddingEnd()) - bm.M(6.0f)) - drawable.getIntrinsicWidth(), bm.M(5.0f));
+                    drawable.draw(canvas);
+                    canvas.restore();
+                    return;
+                }
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        int i;
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                Switch r0 = (Switch) this.f;
+                if (r0 != null) {
+                    accessibilityNodeInfo.setClassName("android.widget.Switch");
+                    accessibilityNodeInfo.setCheckable(true);
+                    accessibilityNodeInfo.setChecked(r0.h);
+                    StringBuilder sb = new StringBuilder();
+                    sb.append((Object) ((TextView) this.d).getText());
+                    sb.append("\n");
+                    sb.append((Object) ((TextView) this.e).getText());
+                    sb.append("\n");
+                    if (r0.h) {
+                        i = 2131747558;
+                    } else {
+                        i = 2131747560;
+                    }
+                    sb.append(kh6.M0(i, null));
+                    accessibilityNodeInfo.setText(sb.toString());
+                    return;
+                }
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                ((Paint) this.e).setShader(new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{-9071617, -5999873}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    public m02(Activity activity) {
+        super(activity);
+        this.d = new RectF();
+        this.e = new Paint(1);
+        this.b = false;
+        qua quaVar = new qua(activity);
+        this.c = quaVar;
+        addView(quaVar, k1f.c(-1.0f, -1));
+        setWillNotDraw(false);
+        Drawable drawable = activity.getDrawable(2131232245);
+        this.f = drawable;
+        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+        setClipToPadding(false);
+        setClipChildren(false);
+        w7f.a(this);
     }
 }

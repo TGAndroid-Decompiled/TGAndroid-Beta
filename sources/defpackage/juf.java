@@ -1,6 +1,11 @@
 package defpackage;
-public final class juf extends IllegalArgumentException {
-    public juf(int i, int i2) {
-        super(f10.h(i, i2, "Unpaired surrogate at index ", " of "));
+public abstract class juf {
+    public static final int a = 0;
+
+    static {
+        try {
+            iuf iufVar = (iuf) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
     }
 }

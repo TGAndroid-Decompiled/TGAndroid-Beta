@@ -1,37 +1,46 @@
 package defpackage;
 
 import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class lg4 implements nl2 {
-    public final File a;
-    public final xfa b;
-    public final wv5 c;
-    public final hg4 d;
-    public final AtomicBoolean e;
-    public final qo7 f;
+public final class lg4 extends s46 implements dv4 {
+    public final byte b;
+    public final Object c;
 
-    public lg4(File file, xfa xfaVar, wv5 wv5Var, hg4 hg4Var) {
-        xfaVar.getClass();
-        wv5Var.getClass();
-        this.a = file;
-        this.b = xfaVar;
-        this.c = wv5Var;
-        this.d = hg4Var;
-        this.e = new AtomicBoolean(false);
-        this.f = new qo7();
-    }
-
-    public final java.lang.Object a(defpackage.ba3 r8, defpackage.cz2 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lg4.a(ba3, cz2):java.lang.Object");
-    }
-
-    public final java.lang.Object b(defpackage.ra3 r10, defpackage.cz2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lg4.b(ra3, cz2):java.lang.Object");
+    public lg4(Object obj, byte b) {
+        super(0);
+        this.b = b;
+        this.c = obj;
     }
 
     @Override
-    public final void close() {
-        this.e.set(true);
-        this.d.invoke();
+    public final Object invoke() {
+        switch (this.b) {
+            case 0:
+                Object obj = mg4.e;
+                File file = (File) this.c;
+                synchronized (obj) {
+                    mg4.d.remove(file.getAbsolutePath());
+                }
+                return whc.a;
+            case 1:
+                ((xj5) this.c).dispose();
+                return whc.a;
+            case 2:
+                File file2 = (File) ((zr8) this.c).invoke();
+                String name = file2.getName();
+                name.getClass();
+                String str = "";
+                int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
+                if (lastIndexOf != -1) {
+                    str = name.substring(lastIndexOf + 1, name.length());
+                }
+                if (str.equals("preferences_pb")) {
+                    File absoluteFile = file2.getAbsoluteFile();
+                    absoluteFile.getClass();
+                    return absoluteFile;
+                }
+                throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
+            default:
+                return rqd.c((kqc) this.c);
+        }
     }
 }

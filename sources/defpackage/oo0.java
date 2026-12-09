@@ -1,27 +1,42 @@
 package defpackage;
 
-import java.util.Comparator;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class oo0 implements Comparator {
+public final class oo0 implements Runnable {
     public final byte a;
-    public final Comparator b;
+    public final TLRPC.Chat b;
+    public final int c;
+    public final ArrayList d;
+    public final glc e;
 
-    public oo0(Comparator comparator, byte b) {
+    public oo0(TLRPC.Chat chat, int i, ArrayList arrayList, glc glcVar, byte b) {
         this.a = b;
-        this.b = comparator;
+        this.b = chat;
+        this.c = i;
+        this.d = arrayList;
+        this.e = glcVar;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
-        Comparator comparator = this.b;
+        glc glcVar = this.e;
+        ArrayList arrayList = this.d;
+        int i = this.c;
+        TLRPC.Chat chat = this.b;
         switch (b) {
             case 0:
-                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
-            case 1:
-                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
+                if (chat == null) {
+                    wo0.o(i, arrayList);
+                }
+                glcVar.a(arrayList);
+                return;
             default:
-                return comparator.compare(((i03) obj).a, ((i03) obj2).a);
+                if (chat == null) {
+                    wo0.o(i, arrayList);
+                }
+                glcVar.a(arrayList);
+                return;
         }
     }
 }

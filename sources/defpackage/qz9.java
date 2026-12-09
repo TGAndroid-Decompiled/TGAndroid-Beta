@@ -1,90 +1,47 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-import java.util.WeakHashMap;
-public class qz9 implements Iterable {
-    public nz9 a;
-    public nz9 b;
-    public final WeakHashMap c = new WeakHashMap();
-    public int d = 0;
+import android.view.Surface;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.webrtc.EglBase;
+import org.webrtc.SurfaceTextureHelper;
+public final class qz9 implements oz9 {
+    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
+    public SurfaceTextureHelper b;
+    public Surface c;
 
-    public final boolean equals(java.lang.Object r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qz9.equals(java.lang.Object):boolean");
-    }
-
-    public nz9 h(Object obj) {
-        nz9 nz9Var = this.a;
-        while (nz9Var != null && !nz9Var.a.equals(obj)) {
-            nz9Var = nz9Var.c;
-        }
-        return nz9Var;
-    }
-
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (true) {
-            mz9 mz9Var = (mz9) it;
-            if (mz9Var.hasNext()) {
-                i += ((Map.Entry) mz9Var.next()).hashCode();
-            } else {
-                return i;
-            }
-        }
-    }
-
-    public Object i(Object obj) {
-        nz9 h = h(obj);
-        if (h == null) {
-            return null;
-        }
-        this.d--;
-        WeakHashMap weakHashMap = this.c;
-        if (!weakHashMap.isEmpty()) {
-            for (pz9 pz9Var : weakHashMap.keySet()) {
-                pz9Var.a(h);
-            }
-        }
-        nz9 nz9Var = h.d;
-        nz9 nz9Var2 = h.c;
-        if (nz9Var != null) {
-            nz9Var.c = nz9Var2;
+    public qz9() {
+        EglBase.Context context;
+        EglBase eglBase = VideoCapturerDevice.getEglBase();
+        if (eglBase != null) {
+            context = eglBase.getEglBaseContext();
         } else {
-            this.a = nz9Var2;
+            context = null;
         }
-        nz9 nz9Var3 = h.c;
-        if (nz9Var3 != null) {
-            nz9Var3.d = nz9Var;
-        } else {
-            this.b = nz9Var;
+        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", context);
+        this.b = create;
+        if (create != null) {
+            this.c = new Surface(this.b.getSurfaceTexture());
+            this.b.startListening(new l11(this, (byte) 1));
         }
-        h.c = null;
-        h.d = null;
-        return h.b;
     }
 
     @Override
-    public final Iterator iterator() {
-        mz9 mz9Var = new mz9(this.a, this.b, (byte) 0);
-        this.c.put(mz9Var, Boolean.FALSE);
-        return mz9Var;
+    public final void a(int i, int i2) {
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        if (surfaceTextureHelper != null) {
+            surfaceTextureHelper.setTextureSize(i, i2);
+            this.b.setFrameRotation(0);
+        }
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        Iterator it = iterator();
-        while (true) {
-            mz9 mz9Var = (mz9) it;
-            if (mz9Var.hasNext()) {
-                sb.append(((Map.Entry) mz9Var.next()).toString());
-                if (mz9Var.hasNext()) {
-                    sb.append(", ");
-                }
-            } else {
-                sb.append("]");
-                return sb.toString();
-            }
-        }
+    @Override
+    public final boolean b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qz9.b():boolean");
+    }
+
+    @Override
+    public final Surface getSurface() {
+        return this.c;
     }
 }

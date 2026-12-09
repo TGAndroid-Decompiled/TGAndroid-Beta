@@ -1,58 +1,47 @@
 package defpackage;
-public final class hee extends p0f {
-    private static final hee zzl;
-    private static volatile f9f zzm;
-    private int zzc;
-    private boolean zze;
-    private int zzf;
-    private long zzg;
-    private long zzh;
-    private long zzi;
-    private boolean zzk;
-    private String zzd = "";
-    private String zzj = "";
+public abstract class hee {
+    public static final see a;
 
     static {
-        hee heeVar = new hee();
-        zzl = heeVar;
-        p0f.g(hee.class, heeVar);
+        see seeVar;
+        if (qde.f && qde.e) {
+            seeVar = new see((byte) 1);
+        } else {
+            seeVar = new see((byte) 0);
+        }
+        a = seeVar;
     }
 
-    @Override
-    public final Object d(int i) {
-        f9f f9fVar;
-        switch (ofe.a[i - 1]) {
-            case 1:
-                return new hee();
-            case 2:
-                return new l0f(zzl);
-            case 3:
-                return new u9f(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဌ\u0002\u0004ဂ\u0003\u0005ဂ\u0004\u0006ဂ\u0005\u0007ဈ\u0006\bဇ\u0007", new Object[]{"zzc", "zzd", "zze", "zzf", ege.b, "zzg", "zzh", "zzi", "zzj", "zzk"});
-            case 4:
-                return zzl;
-            case 5:
-                f9f f9fVar2 = zzm;
-                if (f9fVar2 == null) {
-                    synchronized (hee.class) {
-                        f9f f9fVar3 = zzm;
-                        f9fVar = f9fVar3;
-                        if (f9fVar3 == null) {
-                            ?? obj = new Object();
-                            zzm = obj;
-                            f9fVar = obj;
-                        }
+    public static int a(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 != 0) {
+            if (i5 != 1) {
+                if (i5 == 2) {
+                    int i6 = bArr[i];
+                    int i7 = bArr[i + 1];
+                    if (i4 > -12 || i6 > -65 || i7 > -65) {
+                        return -1;
                     }
-                    return f9fVar;
+                    i4 ^= i6 << 8;
+                    i3 = i7 << 16;
+                } else {
+                    pb5.i();
+                    return 0;
                 }
-                return f9fVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                i8d.b();
-                break;
+            } else {
+                int i8 = bArr[i];
+                if (i4 > -12 || i8 > -65) {
+                    return -1;
+                }
+                i3 = i8 << 8;
+            }
+            return i4 ^ i3;
+        } else if (i4 > -12) {
+            return -1;
+        } else {
+            return i4;
         }
-        return null;
     }
 }

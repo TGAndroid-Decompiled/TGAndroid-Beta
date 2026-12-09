@@ -1,46 +1,37 @@
 package defpackage;
-public final class ojd extends wjd {
-    public final transient int r;
-    public final transient int s;
-    public final wjd w;
 
-    public ojd(wjd wjdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = wjdVar;
-        this.r = i;
-        this.s = i2;
+import java.util.Iterator;
+public final class ojd extends fvf {
+    public final transient akd h;
+    public final transient qjd n;
+
+    public ojd(akd akdVar, qjd qjdVar) {
+        super((byte) 3);
+        this.h = akdVar;
+        this.n = qjdVar;
     }
 
     @Override
-    public final Object get(int i) {
-        xif.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
     }
 
     @Override
-    public final int s() {
-        return this.w.s() + this.r;
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
     }
 
     @Override
     public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final wjd subList(int i, int i2) {
-        xif.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+        this.h.getClass();
+        return 1;
     }
 }

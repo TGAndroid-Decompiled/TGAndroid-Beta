@@ -1,20 +1,50 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class s98 extends c4 {
-    public static final Parcelable.Creator<s98> CREATOR = new yhd((byte) 15);
-    public int a;
-    public Bundle b;
+import org.telegram.ui.p;
+public final class s98 implements Runnable {
+    public final byte a;
+    public final p b;
+
+    public s98(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        int i2 = this.a;
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        u6f.b(parcel, 3, this.b);
-        u6f.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                pVar.f[0].requestFocus();
+                bm.H3(pVar.f[0]);
+                return;
+            case 1:
+                if (pVar.e0 != null) {
+                    pVar.A0();
+                    pVar.e0 = null;
+                    return;
+                }
+                return;
+            case 2:
+                pVar.i0();
+                return;
+            default:
+                pVar.getMessagesController().e4 = null;
+                if (pVar.g1 == 3 && !pVar.isFinishing()) {
+                    pVar.g1 = 4;
+                    ua8 ua8Var = pVar.a1;
+                    if (ua8Var != null) {
+                        ua8Var.d(4);
+                    }
+                    pVar.finishFragment();
+                    return;
+                } else if (pVar.g1 == 1 && !pVar.isFinishing()) {
+                    pVar.finishFragment();
+                    return;
+                } else {
+                    return;
+                }
+        }
     }
 }

@@ -1,57 +1,61 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class vl0 implements View.OnClickListener {
-    public final byte a = 0;
-    public final wl0 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+public final class vl0 {
+    public static long u = 1;
+    public final long a;
+    public TL_iv.PageBlock b;
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public i67 g;
+    public ArrayList h;
+    public boolean i;
+    public final ArrayList j;
+    public final ArrayList k;
+    public int l;
+    public int m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public long t;
 
-    public vl0(wl0 wl0Var) {
-        this.b = wl0Var;
+    public vl0(TL_iv.PageBlock pageBlock, int i, int i2, long j) {
+        this.j = new ArrayList();
+        this.k = new ArrayList();
+        this.b = pageBlock;
+        this.c = i;
+        this.d = i2;
+        this.a = j;
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        wl0 wl0Var = this.b;
-        switch (b) {
-            case 0:
-                int i = wl0Var.w + 1;
-                wl0Var.w = i;
-                if (i >= 10) {
-                    wl0Var.setVisibility(8);
-                    fma.e1 = null;
-                    fma.x();
-                    return;
-                }
-                return;
-            default:
-                a.t();
-                boolean z = j21.a;
-                if (a.a.b(wl0Var.getContext())) {
-                    TLRPC.TL_help_appUpdate tL_help_appUpdate = wl0Var.n;
-                    if (tL_help_appUpdate.document instanceof TLRPC.TL_document) {
-                        if (!a.a.u((Activity) wl0Var.getContext(), wl0Var.n.document)) {
-                            df4.H(wl0Var.s).Z(wl0Var.n.document, "update", 3, 1);
-                            wl0Var.a(true);
-                            return;
-                        }
-                        return;
-                    } else if (tL_help_appUpdate.url != null) {
-                        q11.u(wl0Var.getContext(), wl0Var.n.url);
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
+    public final boolean a() {
+        if (this.c > 0 && this.e) {
+            return true;
         }
+        return false;
     }
 
-    public vl0(wl0 wl0Var, LaunchActivity launchActivity) {
-        this.b = wl0Var;
+    public final boolean b() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean c() {
+        if (this.d > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public vl0(org.telegram.tgnet.tl.TL_iv.PageBlock r7, int r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vl0.<init>(org.telegram.tgnet.tl.TL_iv$PageBlock, int, int):void");
     }
 }

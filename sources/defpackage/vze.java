@@ -1,95 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
-public final class vze implements Runnable {
-    public final byte a;
-    public final okf b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
+public final class vze extends c4 {
+    public static final Parcelable.Creator<vze> CREATOR = new mce((byte) 4);
+    public final String a;
+    public final int b;
+    public final int c;
 
-    public vze(okf okfVar, byte b) {
-        this.a = b;
-        this.b = okfVar;
+    public vze(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    private final void a() {
-        while (true) {
-            okf okfVar = this.b;
-            synchronized (okfVar) {
-                if (okfVar.a == 2) {
-                    ArrayDeque arrayDeque = okfVar.d;
-                    if (arrayDeque.isEmpty()) {
-                        okfVar.d();
-                        return;
-                    }
-                    gof gofVar = (gof) arrayDeque.poll();
-                    SparseArray sparseArray = okfVar.e;
-                    int i = gofVar.a;
-                    sparseArray.put(i, gofVar);
-                    ((ScheduledExecutorService) okfVar.f.c).schedule(new dw4(okfVar, gofVar, (byte) 22), 30L, TimeUnit.SECONDS);
-                    if (Log.isLoggable("MessengerIpcClient", 3)) {
-                        Log.d("MessengerIpcClient", "Sending ".concat(String.valueOf(gofVar)));
-                    }
-                    ktf ktfVar = okfVar.f;
-                    Messenger messenger = okfVar.b;
-                    byte b = gofVar.c;
-                    Message obtain = Message.obtain();
-                    obtain.what = b;
-                    obtain.arg1 = i;
-                    obtain.replyTo = messenger;
-                    Bundle bundle = new Bundle();
-                    bundle.putBoolean("oneWay", gofVar.a());
-                    bundle.putString("pkg", ((Context) ktfVar.b).getPackageName());
-                    bundle.putBundle("data", gofVar.d);
-                    obtain.setData(bundle);
-                    try {
-                        bec becVar = okfVar.c;
-                        Messenger messenger2 = (Messenger) becVar.b;
-                        if (messenger2 != null) {
-                            messenger2.send(obtain);
-                        } else {
-                            l0e l0eVar = (l0e) becVar.c;
-                            if (l0eVar != null) {
-                                l0eVar.a.send(obtain);
-                            } else {
-                                throw new IllegalStateException("Both messengers are null");
-                                break;
-                            }
-                        }
-                    } catch (RemoteException e) {
-                        okfVar.b(e.getMessage());
-                    }
-                } else {
-                    return;
-                }
+    public final boolean equals(Object obj) {
+        String str;
+        String str2;
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && vze.class == obj.getClass()) {
+            vze vzeVar = (vze) obj;
+            if (this.b == vzeVar.b && this.c == vzeVar.c && ((str2 = this.a) == (str = vzeVar.a) || (str2 != null && str2.equals(str)))) {
+                return true;
             }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        Locale locale = Locale.US;
+        return k10.k(lu2.o("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                okf okfVar = this.b;
-                synchronized (okfVar) {
-                    if (okfVar.a == 1) {
-                        okfVar.b("Timed out while binding");
-                    }
-                }
-                return;
-            case 1:
-                a();
-                return;
-            default:
-                this.b.b("Service disconnected");
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.l(parcel, 1, this.a);
+        r7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        r7f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        r7f.s(parcel, r);
     }
 }

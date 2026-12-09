@@ -1,27 +1,16 @@
 package defpackage;
-public final class h54 implements c0a {
+
+import java.util.Map;
+public final class h54 extends du5 {
+    public static final h54 h = new du5(rh9.h, 0);
+
     @Override
-    public final int a() {
-        return 0;
+    public final Map a() {
+        return this.e;
     }
 
     @Override
-    public final boolean i() {
-        return true;
-    }
-
-    @Override
-    public final int m(long j) {
-        return 0;
-    }
-
-    @Override
-    public final int q(xp4 xp4Var, wb3 wb3Var, int i) {
-        wb3Var.setFlags(4);
-        return -4;
-    }
-
-    @Override
-    public final void f() {
+    public final gu5 m() {
+        return this.e;
     }
 }

@@ -1,46 +1,16 @@
 package defpackage;
-public enum c3c extends m4c {
+public enum c3c extends g5c {
     public c3c() {
-        super("AttributeValue_singleQuoted", 38);
+        super("ScriptDataEscapeStart", 19);
     }
 
     @Override
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        String g = pl1Var.g(m4c.F0);
-        int length = g.length();
-        r1c r1cVar = w1cVar.i;
-        if (length > 0) {
-            r1cVar.w(g);
-        } else {
-            r1cVar.j = true;
-        }
-        char d = pl1Var.d();
-        if (d != 0) {
-            if (d != 65535) {
-                if (d != '&') {
-                    if (d != '\'') {
-                        w1cVar.i.v(d);
-                        return;
-                    } else {
-                        w1cVar.c = m4c.e0;
-                        return;
-                    }
-                }
-                int[] c = w1cVar.c('\'', true);
-                r1c r1cVar2 = w1cVar.i;
-                if (c != null) {
-                    r1cVar2.x(c);
-                    return;
-                } else {
-                    r1cVar2.v('&');
-                    return;
-                }
-            }
-            w1cVar.l(this);
-            w1cVar.c = m4c.a;
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        if (ul1Var.m('-')) {
+            q2cVar.f('-');
+            q2cVar.a(g5c.K);
             return;
         }
-        w1cVar.m(this);
-        w1cVar.i.v((char) 65533);
+        q2cVar.c = g5c.f;
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public final class jgf extends wrf {
+public final class jgf extends psf {
 }

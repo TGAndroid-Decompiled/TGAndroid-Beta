@@ -1,144 +1,58 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
+import android.view.KeyEvent;
 import android.view.View;
-import java.lang.reflect.Field;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class zv3 extends ActionMode.Callback2 {
+import androidx.appcompat.widget.SearchView;
+import org.telegram.ui.ActionBar.a;
+public final class zv3 implements View.OnFocusChangeListener {
     public final byte a;
-    public final ActionMode.Callback b;
-    public final Object c;
+    public final KeyEvent.Callback b;
 
-    public zv3(EditTextBoldCursor editTextBoldCursor, ActionMode.Callback callback) {
-        this.a = (byte) 0;
-        this.c = editTextBoldCursor;
-        this.b = callback;
-    }
-
-    @Override
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        byte b = this.a;
-        ActionMode.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                return callback.onActionItemClicked(actionMode, menuItem);
-            case 1:
-                return ((cw3) this.c).onActionItemClicked(actionMode, menuItem);
-            default:
-                ((cw3) callback).onActionItemClicked(actionMode, menuItem);
-                return true;
-        }
-    }
-
-    @Override
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        ActionMode.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                return callback.onCreateActionMode(actionMode, menu);
-            case 1:
-                return ((cw3) this.c).onCreateActionMode(actionMode, menu);
-            default:
-                ((cw3) callback).onCreateActionMode(actionMode, menu);
-                return true;
-        }
-    }
-
-    @Override
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                this.b.onDestroyActionMode(actionMode);
-                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
-                Field field = EditTextBoldCursor.F1;
-                editTextBoldCursor.m();
-                editTextBoldCursor.Z0 = null;
-                return;
-            case 1:
-                ((cw3) obj).onDestroyActionMode(actionMode);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void onGetContentRect(ActionMode actionMode, View view, Rect rect) {
-        int i;
-        byte b = this.a;
-        ActionMode.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                if (callback instanceof ActionMode.Callback2) {
-                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
-                    return;
-                } else {
-                    super.onGetContentRect(actionMode, view, rect);
-                    return;
-                }
-            case 1:
-                if (callback instanceof ActionMode.Callback2) {
-                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
-                    return;
-                } else {
-                    super.onGetContentRect(actionMode, view, rect);
-                    return;
-                }
-            default:
-                fub fubVar = (fub) this.c;
-                if (fubVar.w()) {
-                    fubVar.N();
-                    int[] k = fubVar.k();
-                    int i2 = 1;
-                    if (fubVar.W != null) {
-                        int[] A = fubVar.A(fubVar.u);
-                        i = A[0] + fubVar.a;
-                        int M = (((-fubVar.l()) / 2) + ((A[1] + fubVar.b) + k[1])) - ul.M(4.0f);
-                        if (M >= 1) {
-                            i2 = M;
-                        }
-                    } else {
-                        i = 0;
-                    }
-                    int width = fubVar.F.getWidth();
-                    fubVar.M();
-                    if (fubVar.W != null) {
-                        width = fubVar.A(fubVar.v)[0] + fubVar.a;
-                    }
-                    rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        ActionMode.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                return callback.onPrepareActionMode(actionMode, menu);
-            case 1:
-                return ((ActionMode.Callback) ((cw3) this.c).b).onPrepareActionMode(actionMode, menu);
-            default:
-                ((cw3) callback).onPrepareActionMode(actionMode, menu);
-                return true;
-        }
-    }
-
-    public zv3(Object obj, ActionMode.Callback callback, byte b) {
+    public zv3(KeyEvent.Callback callback, byte b) {
         this.a = b;
-        this.c = obj;
         this.b = callback;
     }
 
-    private final void a(ActionMode actionMode) {
+    @Override
+    public final void onFocusChange(View view, boolean z) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                aw3 aw3Var = (aw3) callback;
+                aw3Var.n = z;
+                if (aw3Var.h) {
+                    aw3Var.c();
+                    return;
+                }
+                return;
+            case 1:
+                lw3 lw3Var = (lw3) callback;
+                lw3Var.s = z;
+                if (lw3Var.n) {
+                    lw3Var.c();
+                }
+                lw3Var.a(z);
+                return;
+            case 2:
+                SearchView searchView = (SearchView) callback;
+                View.OnFocusChangeListener onFocusChangeListener = searchView.e0;
+                if (onFocusChangeListener != null) {
+                    onFocusChangeListener.onFocusChange(searchView, z);
+                    return;
+                }
+                return;
+            default:
+                if (z) {
+                    q9a q9aVar = (q9a) callback;
+                    q9aVar.Z1 = true;
+                    ta6 ta6Var = new ta6(q9aVar.getContext(), 2);
+                    ta6Var.a = 1;
+                    ta6Var.p = (a.getCurrentActionBarHeight() + bm.m) - bm.M(1.0f);
+                    ((ra6) q9aVar.j1.getLayoutManager()).v0(ta6Var);
+                    return;
+                }
+                return;
+        }
     }
 }

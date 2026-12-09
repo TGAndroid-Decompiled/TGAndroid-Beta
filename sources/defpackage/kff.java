@@ -1,36 +1,23 @@
 package defpackage;
-public final class kff extends xrf {
-    private static final bsf zzb = new Object();
-    private static final kff zzd;
-    private int zze;
-    private String zzf = "";
-    private String zzg = "";
-    private asf zzh = yrf.d;
 
-    static {
-        kff kffVar = new kff();
-        zzd = kffVar;
-        xrf.e(kff.class, kffVar);
-    }
-
-    @Override
-    public final Object h(int i, xrf xrfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzd;
-                    }
-                    return new wrf(zzd);
-                }
-                return new kff();
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.SortedSet;
+public abstract class kff {
+    public static boolean a(Comparator comparator, Collection collection) {
+        Object obj;
+        comparator.getClass();
+        collection.getClass();
+        if (collection instanceof SortedSet) {
+            obj = ((SortedSet) collection).comparator();
+            if (obj == null) {
+                obj = zyd.b;
             }
-            return new utf(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", lcf.E});
+        } else if (collection instanceof sxd) {
+            obj = ((sxd) collection).s;
+        } else {
+            return false;
         }
-        return (byte) 1;
+        return comparator.equals(obj);
     }
 }

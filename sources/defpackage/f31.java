@@ -1,77 +1,26 @@
 package defpackage;
+public final class f31 implements cv3 {
+    public final byte a;
+    public final i31 b;
+    public final vv2 c;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.TextView;
-public final class f31 extends db6 {
-    public final byte M;
-
-    public f31(Context context, nvb nvbVar, byte b) {
-        super(context, nvbVar);
-        this.M = b;
+    public f31(vv2 vv2Var, i31 i31Var, byte b) {
+        this.a = b;
+        this.c = vv2Var;
+        this.b = i31Var;
     }
 
     @Override
-    public final int a() {
-        switch (this.M) {
-            case 5:
-                return 3;
-            default:
-                return super.a();
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.M) {
-            case 3:
-                if (getAlpha() < 0.95f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 4:
-                if (getAlpha() < 0.95f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 5:
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-            case 6:
-                if (getAlpha() < 0.9f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.M) {
-            case 7:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.M) {
+    public final void a(fya fyaVar, float f, float f2) {
+        byte b = this.a;
+        i31 i31Var = this.b;
+        vv2 vv2Var = this.c;
+        switch (b) {
             case 0:
-                super.setText(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 1:
-                super.setText(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 2:
-                super.setText(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                ((dx) vv2Var).accept(Float.valueOf(i31Var.getTranslationY()));
                 return;
             default:
-                super.setText(charSequence, bufferType);
+                ((s62) vv2Var).accept(Float.valueOf(i31Var.getTranslationY()));
                 return;
         }
     }

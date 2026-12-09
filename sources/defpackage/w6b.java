@@ -1,27 +1,22 @@
 package defpackage;
-public final class w6b implements Runnable {
-    public final long a;
-    public final int b;
-    public final int c;
-    public final boolean d;
 
-    public w6b(int i, int i2, long j, boolean z) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class w6b extends ClickableSpan {
+    public final z5b a;
+
+    public w6b(z5b z5bVar) {
+        this.a = z5bVar;
     }
 
     @Override
-    public final void run() {
-        long j = this.a;
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        int i2 = this.b;
-        int i3 = this.c;
-        if (i != 0) {
-            ou0.g(i2).p(i3, j);
-        } else {
-            x4b.v(i2, this.d).W(i3);
-        }
+    public final void onClick(View view) {
+        this.a.run();
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

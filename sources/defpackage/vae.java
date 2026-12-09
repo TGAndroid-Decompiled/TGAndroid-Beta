@@ -1,3 +1,5 @@
 package defpackage;
-public final class vae extends hcd {
+
+import java.util.RandomAccess;
+public abstract class vae extends y5e implements RandomAccess {
 }

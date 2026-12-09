@@ -1,112 +1,64 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Point;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class t97 extends FrameLayout implements kvb {
-    public final nvb a;
-    public final zn b;
-    public final zn c;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.text.TextPaint;
+public final class t97 extends pm1 {
+    public final v97 A2;
+    public final fn0 y2;
+    public final TextPaint z2;
 
-    public t97(Context context, nvb nvbVar) {
-        super(context);
-        this.a = nvbVar;
-        zn znVar = new zn(true, true, true);
-        this.b = znVar;
-        n63 n63Var = n63.h;
-        znVar.n(0.3f, 430L, n63Var);
-        znVar.x(ul.o());
-        znVar.u(svb.w0(svb.A8, nvbVar));
-        znVar.w(ul.M(18.0f));
-        znVar.q(!fg6.a0);
-        znVar.setCallback(this);
-        Point point = ul.q;
-        znVar.N = point.x;
-        zn znVar2 = new zn(true, true, true);
-        this.c = znVar2;
-        znVar2.n(0.3f, 430L, n63Var);
-        znVar2.u(svb.w0(svb.B8, nvbVar));
-        znVar2.w(ul.M(14.0f));
-        znVar2.q(!fg6.a0);
-        znVar2.setCallback(this);
-        znVar2.N = point.x;
-    }
-
-    public final void a(CharSequence charSequence, boolean z) {
-        boolean z2;
-        if (z && !fg6.a0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.c.t(charSequence, z2, true);
+    public t97(v97 v97Var, Context context, x97 x97Var) {
+        super(x97Var, context, false);
+        this.A2 = v97Var;
+        this.y2 = new fn0(v97Var.d, this, 10, false);
+        TextPaint textPaint = new TextPaint(1);
+        this.z2 = textPaint;
+        textPaint.setTypeface(bm.o());
+        textPaint.setTextSize(bm.M(Math.max(16, bna.R0) - 2));
+        textPaint.setColor(-1);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(svb.A8));
-        hashSet.add(Integer.valueOf(svb.B8));
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        boolean z2;
-        if (z && !fg6.a0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.b.t(charSequence, z2, true);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int M = ul.M(29.0f);
-        int M2 = ul.M(18.83f);
-        zn znVar = this.c;
-        int paddingLeft = getPaddingLeft();
-        int M3 = r0 - ul.M(32.0f);
-        int measuredWidth = getMeasuredWidth() - getPaddingRight();
-        int M4 = ul.M(32.0f) + r0;
-        zn znVar2 = this.b;
-        znVar2.setBounds(paddingLeft, M3, measuredWidth, M4);
-        znVar2.draw(canvas);
-        znVar.setBounds(getPaddingLeft(), r0 - ul.M(32.0f), getMeasuredWidth() - getPaddingRight(), ul.M(32.0f) + r0);
-        znVar.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(56.0f), 1073741824));
-        setPadding(ul.M(18.0f), 0, ul.M(18.0f), 0);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            zn znVar = this.b;
-            nvb nvbVar = this.a;
-            if (znVar != null) {
-                znVar.u(svb.w0(svb.A8, nvbVar));
+    public final Paint N(String str) {
+        float f;
+        float f2;
+        if (!"paintChatActionText".equals(str) && !"paintChatActionText2".equals(str)) {
+            if ("paintChatActionBackground".equals(str)) {
+                o48 o48Var = this.A2.h;
+                o48Var.x0 = true;
+                boolean z = o48Var.D0;
+                fn0 fn0Var = this.y2;
+                if (fn0Var.r != z) {
+                    fn0Var.r = z;
+                    if (fn0Var.i == 10) {
+                        ColorMatrix colorMatrix = new ColorMatrix();
+                        colorMatrix.setSaturation(1.6f);
+                        if (fn0Var.r) {
+                            f = 0.97f;
+                        } else {
+                            f = 0.92f;
+                        }
+                        bm.o2(colorMatrix, f);
+                        if (fn0Var.r) {
+                            f2 = 0.12f;
+                        } else {
+                            f2 = -0.06f;
+                        }
+                        bm.h(colorMatrix, f2);
+                        fn0Var.h.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                        fn0Var.g.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                    }
+                }
+                Paint c = fn0Var.c(1.0f);
+                if (c != null) {
+                    return c;
+                }
             }
-            zn znVar2 = this.c;
-            if (znVar2 != null) {
-                znVar2.u(svb.w0(svb.B8, nvbVar));
-            }
-            invalidate();
-        } catch (Exception e) {
-            if4.g(e, true);
+            return super.N(str);
         }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.b != drawable && this.c != drawable && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+        return this.z2;
     }
 }

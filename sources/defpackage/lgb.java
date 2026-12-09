@@ -1,41 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.tl.TL_stories;
-public final class lgb extends FrameLayout {
-    public final TL_stories.MediaArea a;
-    public final ci6 b;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.MediaController;
+public final class lgb implements Runnable {
+    public final byte a;
+    public final pgb b;
+    public final io7 c;
 
-    public lgb(Context context, ci6 ci6Var, TL_stories.MediaArea mediaArea) {
-        super(context);
-        this.a = mediaArea;
-        this.b = ci6Var;
-        addView(ci6Var);
+    public lgb(pgb pgbVar, io7 io7Var, byte b) {
+        this.a = b;
+        this.b = pgbVar;
+        this.c = io7Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        ci6 ci6Var = this.b;
-        ci6Var.measure(i, i2);
-        int measuredWidth = (ci6Var.getMeasuredWidth() - ci6Var.getPaddingLeft()) - ci6Var.getPaddingRight();
-        int measuredHeight = (ci6Var.getMeasuredHeight() - ci6Var.getPaddingTop()) - ci6Var.getPaddingBottom();
-        float f = measuredWidth;
-        float f2 = f / 2.0f;
-        ci6Var.setPivotX(ci6Var.getPaddingLeft() + f2);
-        float f3 = measuredHeight;
-        float f4 = f3 / 2.0f;
-        ci6Var.setPivotY(ci6Var.getPaddingTop() + f4);
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        float f5 = size;
-        float f6 = size2;
-        float min = Math.min(f5 / f, f6 / f3);
-        ci6Var.setTranslationX((f5 / 2.0f) - (f2 + ci6Var.getPaddingLeft()));
-        ci6Var.setTranslationY((f6 / 2.0f) - (f4 + ci6Var.getPaddingTop()));
-        ci6Var.setScaleX(min);
-        ci6Var.setScaleY(min);
+    public final void run() {
+        lgb lgbVar;
+        byte b = this.a;
+        io7 io7Var = this.c;
+        pgb pgbVar = this.b;
+        switch (b) {
+            case 0:
+                io7Var.a(pgbVar.d1);
+                return;
+            default:
+                pgbVar.getClass();
+                try {
+                    try {
+                        ogb ogbVar = pgbVar.d1;
+                        ogb ogbVar2 = ogbVar;
+                        if (ogbVar == null) {
+                            ?? obj = new Object();
+                            pgbVar.d1 = obj;
+                            ogbVar2 = obj;
+                        }
+                        MediaExtractor mediaExtractor = new MediaExtractor();
+                        mediaExtractor.setDataSource(pgbVar.L.getAbsolutePath());
+                        int t = MediaController.t(mediaExtractor, false);
+                        mediaExtractor.selectTrack(t);
+                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(t);
+                        if (trackFormat.containsKey("color-transfer")) {
+                            ogbVar2.b = trackFormat.getInteger("color-transfer");
+                        }
+                        if (trackFormat.containsKey("color-standard")) {
+                            ogbVar2.a = trackFormat.getInteger("color-standard");
+                        }
+                        if (trackFormat.containsKey("color-range")) {
+                            trackFormat.getInteger("color-range");
+                        }
+                        pgbVar.d1 = pgbVar.d1;
+                        lgbVar = new lgb(pgbVar, io7Var, (byte) 0);
+                    } catch (Exception e) {
+                        mf4.g(e, true);
+                        pgbVar.d1 = pgbVar.d1;
+                        lgbVar = new lgb(pgbVar, io7Var, (byte) 0);
+                    }
+                    bm.f3(lgbVar);
+                    return;
+                } catch (Throwable th) {
+                    pgbVar.d1 = pgbVar.d1;
+                    bm.f3(new lgb(pgbVar, io7Var, (byte) 0));
+                    throw th;
+                }
+        }
     }
 }

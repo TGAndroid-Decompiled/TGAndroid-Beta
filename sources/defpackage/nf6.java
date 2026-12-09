@@ -1,32 +1,72 @@
 package defpackage;
+public abstract class nf6 {
+    public final vy7 a;
+    public boolean b;
+    public int c = -1;
+    public final qp7 d;
 
-import j$.util.Objects;
-public final class nf6 {
-    public final long a;
-    public final float b;
-    public final long c;
-
-    public nf6(mf6 mf6Var) {
-        this.a = mf6Var.a;
-        this.b = mf6Var.b;
-        this.c = mf6Var.c;
+    public nf6(qp7 qp7Var, vy7 vy7Var) {
+        this.d = qp7Var;
+        this.a = vy7Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(boolean z) {
+        int i;
+        boolean z2;
+        boolean z3;
+        if (z != this.b) {
+            this.b = z;
+            if (z) {
+                i = 1;
+            } else {
+                i = -1;
+            }
+            qp7 qp7Var = this.d;
+            int i2 = qp7Var.c;
+            qp7Var.c = i + i2;
+            if (!qp7Var.d) {
+                qp7Var.d = true;
+                while (true) {
+                    try {
+                        int i3 = qp7Var.c;
+                        if (i2 == i3) {
+                            break;
+                        }
+                        if (i2 == 0 && i3 > 0) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                        if (i2 > 0 && i3 == 0) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        if (z2) {
+                            qp7Var.e();
+                        } else if (z3) {
+                            qp7Var.f();
+                        }
+                        i2 = i3;
+                    } finally {
+                        qp7Var.d = false;
+                    }
+                }
+            }
+            if (this.b) {
+                qp7Var.c(this);
+            }
         }
-        if (!(obj instanceof nf6)) {
-            return false;
-        }
-        nf6 nf6Var = (nf6) obj;
-        if (this.a == nf6Var.a && this.b == nf6Var.b && this.c == nf6Var.c) {
-            return true;
-        }
+    }
+
+    public boolean d(b96 b96Var) {
         return false;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Float.valueOf(this.b), Long.valueOf(this.c));
+    public boolean e() {
+        return true;
+    }
+
+    public void c() {
     }
 }

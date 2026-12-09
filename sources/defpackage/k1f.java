@@ -1,127 +1,182 @@
 package defpackage;
 
-import java.math.RoundingMode;
+import android.view.Gravity;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 public abstract class k1f {
-    public static long a(long j, long j2) {
-        boolean z;
-        long j3 = j + j2;
-        boolean z2 = false;
-        if ((j ^ j2) < 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if ((j ^ j3) >= 0) {
-            z2 = true;
-        }
-        if (z | z2) {
-            return j3;
-        }
-        throw new ArithmeticException(ez6.p(er8.o(j, "overflow: checkedAdd(", ", "), j2, ")"));
+    public static FrameLayout.LayoutParams a(float f, float f2, int i) {
+        return new FrameLayout.LayoutParams(z(f), z(f2), i);
     }
 
-    public static long b(long j, long j2, RoundingMode roundingMode) {
-        roundingMode.getClass();
-        long j3 = j / j2;
-        long j4 = j - (j2 * j3);
-        int i = (j4 > 0L ? 1 : (j4 == 0L ? 0 : -1));
-        if (i == 0) {
-            return j3;
-        }
-        boolean z = true;
-        int i2 = ((int) ((j ^ j2) >> 63)) | 1;
-        switch (nm6.a[roundingMode.ordinal()]) {
-            case 1:
-                if (i != 0) {
-                    z = false;
-                }
-                q1f.b(z);
-                return j3;
-            case 2:
-                return j3;
-            case 3:
-                if (i2 >= 0) {
-                    return j3;
-                }
-                return j3 + i2;
-            case 4:
-                return j3 + i2;
-            case 5:
-                if (i2 <= 0) {
-                    return j3;
-                }
-                return j3 + i2;
-            case 6:
-            case 7:
-            case 8:
-                long abs = Math.abs(j4);
-                int i3 = ((abs - (Math.abs(j2) - abs)) > 0L ? 1 : ((abs - (Math.abs(j2) - abs)) == 0L ? 0 : -1));
-                if (i3 == 0) {
-                    if (roundingMode != RoundingMode.HALF_UP && (roundingMode != RoundingMode.HALF_EVEN || (1 & j3) == 0)) {
-                        return j3;
-                    }
-                } else if (i3 <= 0) {
-                    return j3;
-                }
-                return j3 + i2;
-            default:
-                ka5.h();
-                return 0L;
-        }
+    public static FrameLayout.LayoutParams b(float f, float f2, int i, float f3, float f4, float f5, float f6) {
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(z(f), z(f2), i);
+        layoutParams.setMargins(bm.M(f3), bm.M(f4), bm.M(f5), bm.M(f6));
+        return layoutParams;
     }
 
-    public static long c(long j, long j2) {
-        q1f.a(j, "a");
-        q1f.a(j2, "b");
-        if (j == 0) {
-            return j2;
-        }
-        if (j2 == 0) {
-            return j;
-        }
-        int numberOfTrailingZeros = Long.numberOfTrailingZeros(j);
-        long j3 = j >> numberOfTrailingZeros;
-        int numberOfTrailingZeros2 = Long.numberOfTrailingZeros(j2);
-        long j4 = j2 >> numberOfTrailingZeros2;
-        while (j3 != j4) {
-            long j5 = j3 - j4;
-            long j6 = (j5 >> 63) & j5;
-            long j7 = (j5 - j6) - j6;
-            j4 += j6;
-            j3 = j7 >> Long.numberOfTrailingZeros(j7);
-        }
-        return j3 << Math.min(numberOfTrailingZeros, numberOfTrailingZeros2);
+    public static FrameLayout.LayoutParams c(float f, int i) {
+        return new FrameLayout.LayoutParams(z(i), z(f));
     }
 
-    public static long d(long j, long j2) {
-        boolean z;
-        boolean z2;
-        int numberOfLeadingZeros = Long.numberOfLeadingZeros(~j2) + Long.numberOfLeadingZeros(j2) + Long.numberOfLeadingZeros(~j) + Long.numberOfLeadingZeros(j);
-        if (numberOfLeadingZeros > 65) {
-            return j * j2;
-        }
-        long j3 = ((j ^ j2) >>> 63) + Long.MAX_VALUE;
-        boolean z3 = false;
-        if (numberOfLeadingZeros < 64) {
-            z = true;
+    public static FrameLayout.LayoutParams d(int i, float f, int i2, float f2, float f3, float f4, float f5) {
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(z(i), z(f), i2);
+        layoutParams.setMargins(bm.M(f2), bm.M(f3), bm.M(f4), bm.M(f5));
+        return layoutParams;
+    }
+
+    public static FrameLayout.LayoutParams e(int i, int i2, int i3) {
+        return new FrameLayout.LayoutParams(z(i), z(i2), i3);
+    }
+
+    public static FrameLayout.LayoutParams f(float f, int i, int i2, int i3, int i4, int i5, int i6) {
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(z(i), z(f), i2);
+        layoutParams.setMargins(i3, i4, i5, i6);
+        return layoutParams;
+    }
+
+    public static FrameLayout.LayoutParams g() {
+        return c(-1.0f, -1);
+    }
+
+    public static FrameLayout.LayoutParams h(float f, float f2, int i) {
+        return new FrameLayout.LayoutParams(z(f), z(f2), Gravity.getAbsoluteGravity(i, kh6.a0 ? 1 : 0));
+    }
+
+    public static FrameLayout.LayoutParams i(float f, float f2, int i, float f3, float f4, float f5, float f6) {
+        float f7;
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(z(f), z(f2), Gravity.getAbsoluteGravity(i, kh6.a0 ? 1 : 0));
+        if (kh6.a0) {
+            f7 = f5;
         } else {
-            z = false;
+            f7 = f3;
         }
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        if (i < 0) {
-            z2 = true;
+        layoutParams.leftMargin = bm.M(f7);
+        layoutParams.topMargin = bm.M(f4);
+        if (!kh6.a0) {
+            f3 = f5;
+        }
+        layoutParams.rightMargin = bm.M(f3);
+        layoutParams.bottomMargin = bm.M(f6);
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams j(float f, float f2) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(-2.0f), z(20.66f));
+        layoutParams.setMargins(bm.M(f), bm.M(0.0f), bm.M(f2), bm.M(0.0f));
+        layoutParams.gravity = 16;
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams k(float f, float f2, float f3, float f4, int i, int i2) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2));
+        layoutParams.setMargins(bm.M(f), bm.M(f2), bm.M(f3), bm.M(f4));
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams l(float f, int i, int i2) {
+        return new LinearLayout.LayoutParams(z(i), z(i2), f);
+    }
+
+    public static LinearLayout.LayoutParams m(float f, int i, int i2, int i3, int i4, int i5) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2), f);
+        layoutParams.setMargins(bm.M(i3), bm.M(0.0f), bm.M(i4), bm.M(i5));
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams n(float f, int i, int i2, int i3, int i4, int i5, int i6) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(f));
+        layoutParams.setMargins(bm.M(i3), bm.M(i4), bm.M(i5), bm.M(i6));
+        layoutParams.gravity = i2;
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams o(int i, int i2) {
+        return new LinearLayout.LayoutParams(z(i), z(i2));
+    }
+
+    public static LinearLayout.LayoutParams p(int i, int i2, float f, int i3) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2), f);
+        layoutParams.gravity = i3;
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams q(int i, int i2, float f, int i3, int i4, int i5, int i6, int i7) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2), f);
+        layoutParams.setMargins(bm.M(i4), bm.M(i5), bm.M(i6), bm.M(i7));
+        layoutParams.gravity = i3;
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams r(int i, int i2, int i3) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2));
+        layoutParams.gravity = i3;
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams s(int i, int i2, int i3, float f, float f2, float f3, float f4) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2));
+        layoutParams.setMargins(bm.M(f), bm.M(f2), bm.M(f3), bm.M(f4));
+        layoutParams.gravity = i3;
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams t(int i, int i2, int i3, int i4, int i5, int i6, int i7) {
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2));
+        layoutParams.setMargins(bm.M(i4), bm.M(i5), bm.M(i6), bm.M(i7));
+        layoutParams.gravity = i3;
+        return layoutParams;
+    }
+
+    public static LinearLayout.LayoutParams u(float f, float f2, int i, float f3, float f4, float f5, float f6) {
+        float f7;
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(f), z(f2), Gravity.getAbsoluteGravity(i, kh6.a0 ? 1 : 0));
+        if (kh6.a0) {
+            f7 = f5;
         } else {
-            z2 = false;
+            f7 = f3;
         }
-        if (j2 == Long.MIN_VALUE) {
-            z3 = true;
+        layoutParams.leftMargin = bm.M(f7);
+        layoutParams.topMargin = bm.M(f4);
+        if (!kh6.a0) {
+            f3 = f5;
         }
-        if (!(z | (z2 & z3))) {
-            long j4 = j * j2;
-            if (i == 0 || j4 / j == j2) {
-                return j4;
-            }
+        layoutParams.rightMargin = bm.M(f3);
+        layoutParams.bottomMargin = bm.M(f6);
+        return layoutParams;
+    }
+
+    public static RelativeLayout.LayoutParams v(int i, float f, int i2, float f2, int i3) {
+        RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(z(f), z(f2));
+        if (i3 >= 0) {
+            layoutParams.addRule(i3);
         }
-        return j3;
+        layoutParams.leftMargin = bm.M(i);
+        layoutParams.topMargin = bm.M(0.0f);
+        layoutParams.rightMargin = bm.M(i2);
+        layoutParams.bottomMargin = bm.M(0.0f);
+        return layoutParams;
+    }
+
+    public static RelativeLayout.LayoutParams w(int i, int i2) {
+        return v(0, i, 0, i2, -1);
+    }
+
+    public static FrameLayout.LayoutParams x(int i, int i2, int i3) {
+        return new FrameLayout.LayoutParams(z(i), z(i2), i3);
+    }
+
+    public static int y() {
+        if (kh6.a0) {
+            return 5;
+        }
+        return 3;
+    }
+
+    public static int z(float f) {
+        if (f >= 0.0f) {
+            f = bm.M(f);
+        }
+        return (int) f;
     }
 }

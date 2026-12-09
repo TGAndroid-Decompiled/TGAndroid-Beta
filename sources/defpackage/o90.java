@@ -1,9 +1,13 @@
 package defpackage;
 public final class o90 extends h13 {
-    public final int a;
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public o90(int i) {
-        this.a = i;
+    public o90(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 
     public final boolean equals(Object obj) {
@@ -11,7 +15,8 @@ public final class o90 extends h13 {
             return true;
         }
         if (obj instanceof h13) {
-            if (this.a == ((o90) ((h13) obj)).a) {
+            o90 o90Var = (o90) ((h13) obj);
+            if (this.a.equals(o90Var.a) && this.b.equals(o90Var.b) && this.c.equals(o90Var.c)) {
                 return true;
             }
         }
@@ -19,10 +24,15 @@ public final class o90 extends h13 {
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a;
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        return to9.l(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
+        StringBuilder sb = new StringBuilder("BuildIdMappingForArch{arch=");
+        sb.append(this.a);
+        sb.append(", libraryName=");
+        sb.append(this.b);
+        sb.append(", buildId=");
+        return k10.k(sb, this.c, "}");
     }
 }

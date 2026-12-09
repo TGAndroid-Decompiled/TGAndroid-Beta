@@ -1,65 +1,70 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.CancellationToken;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.CancellationException;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class hm4 implements j43 {
-    public final CancellationToken a;
-    public final TaskCompletionSource b;
-    public final j86 c;
-    public final int d;
-    public final Runnable[] e;
+import android.content.Context;
+import android.text.TextUtils;
+import j$.util.Objects;
+public final class hm4 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
 
-    public hm4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, j86 j86Var, int i, Runnable[] runnableArr) {
-        this.a = cancellationToken;
-        this.b = taskCompletionSource;
-        this.c = j86Var;
-        this.d = i;
-        this.e = runnableArr;
-    }
-
-    @Override
-    public final void F(Object obj) {
-        wy4 wy4Var = (wy4) obj;
-        if (this.a.isCancellationRequested()) {
-            return;
-        }
-        boolean z = wy4Var instanceof dt7;
-        TaskCompletionSource taskCompletionSource = this.b;
-        if (z) {
-            taskCompletionSource.trySetException(new Exception("EMPTY"));
-        } else if (!(wy4Var instanceof ty4) && !(wy4Var instanceof xy4)) {
-            taskCompletionSource.trySetException(wy4Var);
+    public hm4(String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8) {
+        boolean z;
+        int i = qlb.a;
+        if (str != null && !str.trim().isEmpty()) {
+            z = false;
         } else {
-            taskCompletionSource.trySetException(new CancellationException());
+            z = true;
         }
+        o5f.j("ApplicationId must be set.", !z);
+        this.b = str;
+        this.a = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = str6;
+        this.g = str7;
+        this.h = str8;
     }
 
-    @Override
-    public final void onResult(Object obj) {
-        zy4 zy4Var = (zy4) obj;
-        TaskCompletionSource taskCompletionSource = this.b;
-        CancellationToken cancellationToken = this.a;
-        if (!cancellationToken.isCancellationRequested()) {
-            try {
-                String string = new JSONObject(((Bundle) zy4Var.a.a).getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON")).getJSONObject("data").getJSONObject("vp_token").getJSONArray("firebase").getString(0);
-                this.c.run();
-                TLRPC.TL_auth_finishFirebasePnvLogin tL_auth_finishFirebasePnvLogin = new TLRPC.TL_auth_finishFirebasePnvLogin();
-                tL_auth_finishFirebasePnvLogin.google_token = string;
-                int i = this.d;
-                av2 av2Var = new av2(i, ConnectionsManager.getInstance(i).sendRequestTyped(tL_auth_finishFirebasePnvLogin, new sc((byte) 0), new lg2(cancellationToken, taskCompletionSource, (byte) 13), 8), (byte) 3);
-                Runnable[] runnableArr = this.e;
-                runnableArr[0] = av2Var;
-                if (cancellationToken.isCancellationRequested()) {
-                    runnableArr[0].run();
-                }
-            } catch (Exception e) {
-                taskCompletionSource.trySetException(e);
-            }
+    public static hm4 a(Context context) {
+        yxa yxaVar = new yxa(context);
+        String d = yxaVar.d("google_app_id");
+        if (TextUtils.isEmpty(d)) {
+            return null;
         }
+        return new hm4(d, yxaVar.d("google_api_key"), yxaVar.d("firebase_database_url"), yxaVar.d("ga_trackingId"), yxaVar.d("gcm_defaultSenderId"), yxaVar.d("google_storage_bucket"), yxaVar.d("recaptcha_site_key"), yxaVar.d("project_id"));
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof hm4)) {
+            return false;
+        }
+        hm4 hm4Var = (hm4) obj;
+        if (!Objects.equals(this.b, hm4Var.b) || !Objects.equals(this.a, hm4Var.a) || !Objects.equals(this.c, hm4Var.c) || !Objects.equals(this.d, hm4Var.d) || !Objects.equals(this.e, hm4Var.e) || !Objects.equals(this.f, hm4Var.f) || !Objects.equals(this.g, hm4Var.g) || !Objects.equals(this.h, hm4Var.h)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.b, this.a, this.c, this.d, this.e, this.f, this.g, this.h);
+    }
+
+    public final String toString() {
+        kt4 kt4Var = new kt4(this);
+        kt4Var.d(this.b, "applicationId");
+        kt4Var.d(this.a, "apiKey");
+        kt4Var.d(this.c, "databaseUrl");
+        kt4Var.d(this.e, "gcmSenderId");
+        kt4Var.d(this.f, "storageBucket");
+        kt4Var.d(this.g, "recaptchaSiteKey");
+        kt4Var.d(this.h, "projectId");
+        return kt4Var.toString();
     }
 }

@@ -1,47 +1,31 @@
 package defpackage;
-public final class qw7 implements s16 {
-    public final s16 a;
-    public final ufa b;
+public final class qw7 implements Runnable {
+    public final byte a;
+    public final cx7 b;
+    public final long c;
+    public final long d;
 
-    public qw7(s16 s16Var) {
-        s16Var.getClass();
-        this.a = s16Var;
-        this.b = new ufa(s16Var.d());
+    public qw7(cx7 cx7Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = cx7Var;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override
-    public final void b(f40 f40Var, Object obj) {
-        if (obj != null) {
-            f40Var.j(this.a, obj);
-        } else {
-            f40Var.g();
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        long j2 = this.c;
+        cx7 cx7Var = this.b;
+        switch (b) {
+            case 0:
+                cx7Var.G = j2;
+                cx7Var.H = j;
+                return;
+            default:
+                cx7Var.i(j2, j);
+                return;
         }
-    }
-
-    @Override
-    public final Object c(ktf ktfVar) {
-        if (ktfVar.i()) {
-            return ktfVar.l(this.a);
-        }
-        return null;
-    }
-
-    @Override
-    public final tfa d() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && qw7.class == obj.getClass() && dw5.a(this.a, ((qw7) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

@@ -1,25 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLRPC;
-public final class sy2 extends LinearLayout {
-    public final gf0 a;
-    public final tta b;
-    public final nvb c;
-    public TLRPC.StickerSetCovered d;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class sy2 extends o8 {
+    public final uy2 p;
 
-    public sy2(Context context, nvb nvbVar) {
-        super(context);
-        this.c = nvbVar;
-        gf0 gf0Var = new gf0(context);
-        this.a = gf0Var;
-        tta ttaVar = new tta(context);
-        this.b = ttaVar;
-        ttaVar.setTextSize(16);
-        ttaVar.setTextColor(-1);
-        setOrientation(0);
-        addView(gf0Var, n0f.t(24, 24, 17, 17, 0, 17, 0));
-        addView(ttaVar, n0f.t(-2, -2, 17, 0, 0, 12, 0));
+    public sy2(uy2 uy2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = uy2Var;
+    }
+
+    @Override
+    public final void dismiss() {
+        d(true);
+        yy2 yy2Var = this.p.a;
+        yy2Var.k = null;
+        yy2Var.K = false;
+        if (yy2Var.R) {
+            yy2Var.b();
+        }
     }
 }

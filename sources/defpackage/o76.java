@@ -1,101 +1,74 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.ContextWrapper;
-import android.content.Intent;
 import android.os.Bundle;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.lang.ref.WeakReference;
-import java.util.WeakHashMap;
-public abstract class o76 {
-    protected final s76 mLifecycleFragment;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class o76 implements mi7 {
+    public final g76 a;
+    public final String b;
+    public final e c;
+    public final long d;
+    public final Integer e;
+    public final Bundle f;
+    public final LaunchActivity h;
 
-    public o76(s76 s76Var) {
-        this.mLifecycleFragment = s76Var;
+    public o76(LaunchActivity launchActivity, g76 g76Var, String str, e eVar, long j, Integer num, Bundle bundle) {
+        this.h = launchActivity;
+        this.a = g76Var;
+        this.b = str;
+        this.c = eVar;
+        this.d = j;
+        this.e = num;
+        this.f = bundle;
     }
 
-    public static s76 getFragment(n76 n76Var) {
-        qhd qhdVar;
-        q0e q0eVar;
-        Activity activity = n76Var.a;
-        if (activity instanceof ns4) {
-            ns4 ns4Var = (ns4) activity;
-            WeakHashMap weakHashMap = q0e.m0;
-            qt4 t = ns4Var.t();
-            WeakHashMap weakHashMap2 = q0e.m0;
-            WeakReference weakReference = (WeakReference) weakHashMap2.get(ns4Var);
-            if (weakReference != null && (q0eVar = (q0e) weakReference.get()) != null) {
-                return q0eVar;
-            }
-            try {
-                q0e q0eVar2 = (q0e) t.D("SLifecycleFragmentImpl");
-                if (q0eVar2 == null || q0eVar2.x) {
-                    q0eVar2 = new q0e();
-                    ne0 ne0Var = new ne0(t);
-                    ne0Var.f(0, q0eVar2, "SLifecycleFragmentImpl");
-                    ne0Var.e(true, true);
-                }
-                weakHashMap2.put(ns4Var, new WeakReference(q0eVar2));
-                return q0eVar2;
-            } catch (ClassCastException e) {
-                du3.e("Fragment with tag SLifecycleFragmentImpl is not a SupportLifecycleFragmentImpl", e);
-                return null;
-            }
-        }
-        WeakHashMap weakHashMap3 = qhd.b;
-        WeakReference weakReference2 = (WeakReference) weakHashMap3.get(activity);
-        if (weakReference2 != null && (qhdVar = (qhd) weakReference2.get()) != null) {
-            return qhdVar;
+    @Override
+    public final void a() {
+        LaunchActivity launchActivity = this.h;
+        if (!launchActivity.isFinishing()) {
+            dk.r0((e) k10.g(1, launchActivity.e0), null, kh6.M0(2131748813, null), null);
         }
         try {
-            qhd qhdVar2 = (qhd) activity.getFragmentManager().findFragmentByTag("LifecycleFragmentImpl");
-            if (qhdVar2 == null || qhdVar2.isRemoving()) {
-                qhdVar2 = new qhd();
-                activity.getFragmentManager().beginTransaction().add(qhdVar2, "LifecycleFragmentImpl").commitAllowingStateLoss();
-            }
-            weakHashMap3.put(activity, new WeakReference(qhdVar2));
-            return qhdVar2;
-        } catch (ClassCastException e2) {
-            du3.e("Fragment with tag LifecycleFragmentImpl is not a LifecycleFragmentImpl", e2);
-            return null;
+            this.a.run();
+        } catch (Exception e) {
+            mf4.g(e, true);
         }
     }
 
-    public Activity getActivity() {
-        Activity e = this.mLifecycleFragment.e();
-        r4f.h(e);
-        return e;
-    }
-
-    public abstract void onStop();
-
-    public void onDestroy() {
-    }
-
-    public void onResume() {
-    }
-
-    public void onStart() {
-    }
-
-    public void onCreate(Bundle bundle) {
-    }
-
-    public void onSaveInstanceState(Bundle bundle) {
-    }
-
-    public void onActivityResult(int i, int i2, Intent intent) {
-    }
-
-    public static s76 getFragment(Activity activity) {
-        return getFragment(new n76(activity));
-    }
-
-    public static s76 getFragment(ContextWrapper contextWrapper) {
-        throw new UnsupportedOperationException();
-    }
-
-    public void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+    @Override
+    public final void m(boolean z) {
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+        LaunchActivity launchActivity = this.h;
+        if (!launchActivity.isFinishing()) {
+            String str = this.b;
+            long j = this.d;
+            e eVar = this.c;
+            if (str == null || !(eVar instanceof kw1) || ((kw1) eVar).a() != j) {
+                if (eVar instanceof kw1) {
+                    kw1 kw1Var = (kw1) eVar;
+                    if (kw1Var.a() == j && this.e == null) {
+                        bm.D3(5.0f, kw1Var.A0, null);
+                        gy0.APP_ERROR.a();
+                        ys1 ys1Var = kw1Var.a0;
+                        for (int i = 0; i < ys1Var.getChildCount(); i++) {
+                            bm.D3(5.0f, ys1Var.getChildAt(i), null);
+                        }
+                        a actionBar = kw1Var.getActionBar();
+                        for (int i2 = 0; i2 < actionBar.getChildCount(); i2++) {
+                            bm.D3(5.0f, actionBar.getChildAt(i2), null);
+                        }
+                    }
+                }
+                eVar = new kw1(this.f);
+                ((ActionBarLayout) launchActivity.N()).S(eVar);
+            }
+            bm.g3(new eg7(this, this.b, this.d, eVar, (byte) 13), 150L);
+        }
     }
 }

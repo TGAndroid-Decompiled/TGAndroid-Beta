@@ -1,34 +1,34 @@
 package defpackage;
-public enum f3c extends m4c {
+public enum f3c extends g5c {
     public f3c() {
-        super("AfterAttributeValue_quoted", 40);
+        super("ScriptDataEscapedDash", 22);
     }
 
     @Override
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        char d = pl1Var.d();
-        x2c x2cVar = m4c.X;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                h2c h2cVar = m4c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        w1cVar.m(this);
-                        pl1Var.q();
-                        w1cVar.c = x2cVar;
-                        return;
-                    }
-                    w1cVar.l(this);
-                    w1cVar.c = h2cVar;
-                    return;
-                }
-                w1cVar.k();
-                w1cVar.c = h2cVar;
-                return;
-            }
-            w1cVar.c = m4c.f0;
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        if (ul1Var.j()) {
+            q2cVar.l(this);
+            q2cVar.c = g5c.a;
             return;
         }
-        w1cVar.c = x2cVar;
+        char d = ul1Var.d();
+        e3c e3cVar = g5c.L;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != '<') {
+                    q2cVar.f(d);
+                    q2cVar.c = e3cVar;
+                    return;
+                }
+                q2cVar.c = g5c.O;
+                return;
+            }
+            q2cVar.f(d);
+            q2cVar.c = g5c.N;
+            return;
+        }
+        q2cVar.m(this);
+        q2cVar.f((char) 65533);
+        q2cVar.c = e3cVar;
     }
 }

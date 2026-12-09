@@ -1,19 +1,10 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ye9 extends x1 {
-    public static final Parcelable.Creator<ye9> CREATOR = new w1((byte) 1);
-    public Parcelable c;
+import android.view.View;
+public interface ye9 {
+    boolean mo0c(float f, float f2, int i, View view);
 
-    public ye9(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = parcel.readParcelable(classLoader == null ? pe9.class.getClassLoader() : classLoader);
-    }
+    void j();
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeParcelable(this.c, 0);
-    }
+    void o(float f);
 }

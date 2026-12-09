@@ -1,53 +1,115 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class th4 implements Comparator {
-    public final byte a;
-    public final LongSparseIntArray b;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+public final class th4 extends nh4 {
+    public final uh4 F;
 
-    public th4(LongSparseIntArray longSparseIntArray, byte b) {
-        this.a = b;
-        this.b = longSparseIntArray;
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        LongSparseIntArray longSparseIntArray = this.b;
-        Long l = (Long) obj;
-        Long l2 = (Long) obj2;
-        switch (b) {
-            case 0:
-                int i = longSparseIntArray.get(l.longValue());
-                int i2 = longSparseIntArray.get(l2.longValue());
-                if (i > i2) {
-                    return 1;
-                }
-                if (i >= i2) {
-                    return 0;
-                }
-                return -1;
-            case 1:
-                int i3 = longSparseIntArray.get(l.longValue());
-                int i4 = longSparseIntArray.get(l2.longValue());
-                if (i3 > i4) {
-                    return 1;
-                }
-                if (i3 >= i4) {
-                    return 0;
-                }
-                return -1;
-            default:
-                int i5 = longSparseIntArray.get(l.longValue());
-                int i6 = longSparseIntArray.get(l2.longValue());
-                if (i5 < i6) {
-                    return 1;
-                }
-                if (i5 <= i6) {
-                    return 0;
-                }
-                return -1;
-        }
+    public th4(uh4 uh4Var, Activity activity, e eVar) {
+        super(activity);
+        this.F = uh4Var;
+        this.E = new float[2];
+        this.r = eVar;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.a = frameLayout;
+        int M = bm.M(8.0f);
+        int i = nwb.e7;
+        int x0 = nwb.x0(null, i, false);
+        int x02 = nwb.x0(null, i, false);
+        int i2 = nwb.i6;
+        int v = nwb.v(x02, nwb.x0(null, i2, false));
+        Drawable i0 = nwb.i0(M, M, M, M, x0, v, v);
+        hxb M2 = lxb.M(i);
+        hxb p = lxb.p(i, i2);
+        frameLayout.setBackground(i0);
+        lxb.j(frameLayout, i0, M2, p, null);
+        frameLayout.setOnClickListener(new kh4(this, (byte) 0));
+        addView(frameLayout, k1f.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
+        qua quaVar = new qua(activity);
+        this.b = quaVar;
+        quaVar.setTextSize(16);
+        int i3 = nwb.G6;
+        lxb.W(quaVar, i3, null);
+        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
+        ?? obj = new Object();
+        obj.a |= 256;
+        spannableString.setSpan(new gvb(obj, 0), 0, spannableString.length(), 33);
+        quaVar.l(spannableString, false);
+        quaVar.setAlpha(1.0f);
+        frameLayout.addView(quaVar, k1f.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        qua quaVar2 = new qua(activity);
+        this.c = quaVar2;
+        quaVar2.setTextSize(16);
+        lxb.W(quaVar2, i3, null);
+        quaVar2.l(spannableString, false);
+        quaVar2.setAlpha(0.0f);
+        frameLayout.addView(quaVar2, k1f.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        this.d = imageView;
+        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231250));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        lxb.s(imageView, nwb.r5, null, PorterDuff.Mode.SRC_IN);
+        imageView.setAlpha(0.0f);
+        imageView.setVisibility(8);
+        imageView.setContentDescription(kh6.M0(2131754834, null));
+        imageView.setOnClickListener(new kh4(this, (byte) 1));
+        frameLayout.addView(imageView, k1f.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
+        mh4 mh4Var = new mh4(activity);
+        this.e = mh4Var;
+        addView(mh4Var, k1f.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
+        ac acVar = new ac(activity, (byte) 19);
+        this.f = acVar;
+        acVar.setGravity(17);
+        int i4 = nwb.Hi;
+        lxb.X(acVar, i4, null);
+        acVar.setBackground(nwb.Y(822083583, 8, 8));
+        acVar.setTypeface(bm.o());
+        acVar.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "..").setSpan(new wo2(0, activity.getDrawable(2131232114)), 0, 1, 0);
+        spannableStringBuilder.setSpan(new wh3(bm.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder.append((CharSequence) kh6.M0(2131748661, null));
+        spannableStringBuilder.append((CharSequence) ".").setSpan(new wh3(bm.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+        acVar.setText(spannableStringBuilder);
+        acVar.setOnClickListener(new kh4(this, (byte) 2));
+        acVar.setAlpha(0.0f);
+        acVar.setVisibility(8);
+        mh4Var.addView(acVar, k1f.e(-1, -1, 3));
+        ac acVar2 = new ac(activity, (byte) 20);
+        this.h = acVar2;
+        acVar2.setGravity(17);
+        lxb.X(acVar2, i4, null);
+        acVar2.setBackground(nwb.Y(822083583, 8, 8));
+        acVar2.setTypeface(bm.o());
+        acVar2.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        spannableStringBuilder2.append((CharSequence) "..").setSpan(new wo2(0, activity.getDrawable(2131232374)), 0, 1, 0);
+        spannableStringBuilder2.setSpan(new wh3(bm.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder2.append((CharSequence) kh6.M0(2131748660, null));
+        spannableStringBuilder2.append((CharSequence) ".").setSpan(new wh3(bm.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
+        acVar2.setText(spannableStringBuilder2);
+        acVar2.setOnClickListener(new kh4(this, (byte) 3));
+        acVar2.setAlpha(0.0f);
+        acVar2.setVisibility(8);
+        mh4Var.addView(acVar2, k1f.e(-1, -1, 5));
+        TextView textView = new TextView(activity);
+        this.n = textView;
+        textView.setGravity(17);
+        lxb.X(textView, i4, null);
+        textView.setBackground(nwb.Y(822083583, 8, 8));
+        textView.setTypeface(bm.o());
+        textView.setTextSize(14.0f);
+        textView.setText("Generate Invite Link");
+        textView.setOnClickListener(new g20(this, (byte) 6));
+        textView.setAlpha(1.0f);
+        textView.setVisibility(0);
+        mh4Var.addView(textView, k1f.c(-1.0f, -1));
     }
 }

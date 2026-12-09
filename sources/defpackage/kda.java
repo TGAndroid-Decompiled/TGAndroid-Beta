@@ -1,89 +1,95 @@
 package defpackage;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 public final class kda implements Runnable {
-    public final gca E;
-    public final long F;
-    public final long G;
-    public final long H;
-    public final wb7 I;
-    public final boolean J;
-    public final Object K;
-    public final Object L;
-    public final Object M;
-    public final Object N;
-    public final Object O;
-    public final byte a = 1;
-    public final String b;
-    public final long c;
-    public final int d;
-    public final k5 e;
-    public final k97 f;
-    public final boolean h;
-    public final k97 n;
-    public final k97 r;
-    public final boolean s;
-    public final int w;
-    public final TL_stories.StoryItem x;
-    public final vv1 y;
+    public final byte a;
+    public final CharSequence b;
+    public final k5 c;
+    public final long d;
+    public final long e;
+    public final boolean f;
+    public final int h;
+    public final int n;
 
-    public kda(int i, int i2, long j, long j2, long j3, long j4, k5 k5Var, vv1 vv1Var, k97 k97Var, k97 k97Var2, k97 k97Var3, wb7 wb7Var, gca gcaVar, lmc lmcVar, CharSequence charSequence, String str, String str2, ArrayList arrayList, TLRPC.Photo photo, TL_stories.StoryItem storyItem, boolean z, boolean z2, boolean z3) {
-        this.K = lmcVar;
-        this.b = str;
-        this.c = j;
-        this.d = i;
-        this.e = k5Var;
-        this.L = str2;
-        this.M = photo;
-        this.N = charSequence;
-        this.f = k97Var;
-        this.h = z;
-        this.n = k97Var2;
-        this.r = k97Var3;
-        this.O = arrayList;
-        this.s = z2;
-        this.w = i2;
-        this.x = storyItem;
-        this.y = vv1Var;
-        this.E = gcaVar;
-        this.F = j2;
-        this.G = j3;
-        this.H = j4;
-        this.I = wb7Var;
-        this.J = z3;
+    public kda(CharSequence charSequence, k5 k5Var, long j, long j2, boolean z, int i, int i2, byte b) {
+        this.a = b;
+        this.b = charSequence;
+        this.c = k5Var;
+        this.d = j;
+        this.e = j2;
+        this.f = z;
+        this.h = i;
+        this.n = i2;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kda.run():void");
-    }
-
-    public kda(k97 k97Var, TLRPC.TL_inputPollAnswer tL_inputPollAnswer, k5 k5Var, TLRPC.TL_document tL_document, String str, HashMap hashMap, uea ueaVar, long j, k97 k97Var2, k97 k97Var3, boolean z, int i, int i2, TL_stories.StoryItem storyItem, vv1 vv1Var, gca gcaVar, boolean z2, long j2, boolean z3, long j3, long j4, wb7 wb7Var, gp8 gp8Var) {
-        this.f = k97Var;
-        this.K = tL_inputPollAnswer;
-        this.e = k5Var;
-        this.L = tL_document;
-        this.b = str;
-        this.M = hashMap;
-        this.N = ueaVar;
-        this.c = j;
-        this.n = k97Var2;
-        this.r = k97Var3;
-        this.h = z;
-        this.d = i;
-        this.w = i2;
-        this.x = storyItem;
-        this.y = vv1Var;
-        this.E = gcaVar;
-        this.s = z2;
-        this.F = j2;
-        this.J = z3;
-        this.G = j3;
-        this.H = j4;
-        this.I = wb7Var;
-        this.O = gp8Var;
+        pa7 pa7Var;
+        TLRPC.TL_forumTopic f;
+        TLRPC.Message message;
+        switch (this.a) {
+            case 0:
+                CharSequence charSequence = this.b;
+                k5 k5Var = this.c;
+                long j = this.d;
+                long j2 = this.e;
+                boolean z = this.f;
+                int i = this.h;
+                int i2 = this.n;
+                CharSequence G = qfa.G(charSequence);
+                int i3 = k5Var.a;
+                int t1 = xi7.s1(i3).t1();
+                if (G != null && G.length() != 0) {
+                    int ceil = (int) Math.ceil(G.length() / t1);
+                    char c = 0;
+                    int i4 = 1;
+                    if (j != 0 && (f = xi7.s1(i3).j4.f(-j2, j)) != null && (message = f.topicStartMessage) != null) {
+                        pa7Var = new pa7(i3, message, false, false);
+                        pa7Var.p = true;
+                    } else {
+                        pa7Var = null;
+                    }
+                    int i5 = 0;
+                    while (i5 < ceil) {
+                        int i6 = i5 + 1;
+                        CharSequence[] charSequenceArr = new CharSequence[i4];
+                        charSequenceArr[c] = G.subSequence(i5 * t1, Math.min(i6 * t1, G.length()));
+                        ArrayList Y = dy6.d0(i3).Y(charSequenceArr, i4, i4);
+                        int i7 = i;
+                        char c2 = c;
+                        boolean z2 = i4;
+                        int i8 = ceil;
+                        CharSequence charSequence2 = G;
+                        int i9 = i2;
+                        int i10 = t1;
+                        pa7 pa7Var2 = pa7Var;
+                        ofa b = ofa.b(charSequenceArr[c].toString(), j2, pa7Var2, pa7Var, null, true, null, null, null, z, i7, i9, null, false);
+                        b.w = Y;
+                        if (i5 == 0) {
+                            b.O = 0L;
+                        }
+                        qfa.B(i3).q0(b);
+                        G = charSequence2;
+                        pa7Var = pa7Var2;
+                        i = i7;
+                        i2 = i9;
+                        i5 = i6;
+                        t1 = i10;
+                        c = c2;
+                        i4 = z2;
+                        ceil = i8;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                Utilities.d.b(new kda(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 2));
+                return;
+            default:
+                bm.f3(new kda(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
+                return;
+        }
     }
 }

@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class k5e {
-    public static int a(int i) {
-        if (i != 0) {
-            if (i != 90) {
-                if (i != 180) {
-                    if (i == 270) {
-                        return 3;
-                    }
-                    eg6.i(to9.k(i, "Invalid rotation: "));
-                    return 0;
-                }
-                return 2;
-            }
-            return 1;
+public final class k5e implements sy7 {
+    public static final k5e a = new Object();
+
+    static {
+        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return 0;
+        throw new ClassCastException();
     }
 }

@@ -1,54 +1,31 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class hrd extends bod {
-    public final transient kkd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+import android.util.Log;
+public final class hrd implements Runnable {
+    public final byte a;
+    public final vrd b;
 
-    public hrd(kkd kkdVar, Object[] objArr) {
-        super((byte) 0);
-        this.h = kkdVar;
-        this.n = objArr;
-        this.r = true;
+    public hrd(vrd vrdVar, byte b) {
+        this.a = b;
+        this.b = vrdVar;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    public final void run() {
+        byte b = this.a;
+        vrd vrdVar = this.b;
+        switch (b) {
+            case 0:
+                ek6 ek6Var = vrd.i;
+                Log.i(ek6Var.a, ek6Var.d("transfer with type = %d has timed out", Integer.valueOf(vrdVar.e)));
+                vrdVar.b(101);
+                return;
+            default:
+                sm9 sm9Var = new sm9(vrdVar, (byte) 26);
+                bia biaVar = vrdVar.f;
+                o5f.h(biaVar);
+                biaVar.a(sm9Var);
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        gnd gndVar = this.f;
-        if (gndVar == null) {
-            gndVar = new brd(this);
-            this.f = gndVar;
-        }
-        return gndVar.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        gnd gndVar = this.f;
-        if (gndVar == null) {
-            gndVar = new brd(this);
-            this.f = gndVar;
-        }
-        return gndVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
     }
 }

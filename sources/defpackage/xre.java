@@ -1,81 +1,55 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public abstract class xre {
-    public static boolean a(double d) {
-        if (yre.b(d)) {
-            if (d == 0.0d || 52 - Long.numberOfTrailingZeros(yre.a(d)) <= Math.getExponent(d)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+import java.util.Arrays;
+public final class xre extends nte {
+    public final boolean a;
+
+    public xre(boolean z) {
+        this.a = z;
     }
 
-    public static boolean b(double d) {
-        if (d > 0.0d && yre.b(d)) {
-            long a = yre.a(d);
-            if ((a & (a - 1)) == 0) {
-                return true;
-            }
+    @Override
+    public final int compareTo(Object obj) {
+        int i;
+        nte nteVar = (nte) obj;
+        int zza = nteVar.zza();
+        int c = nte.c((byte) -32);
+        if (c != zza) {
+            return c - nteVar.zza();
         }
-        return false;
-    }
-
-    public static int c(double d) {
-        boolean z;
-        boolean b;
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        boolean z2 = false;
-        if (d > 0.0d && yre.b(d)) {
-            z = true;
+        xre xreVar = (xre) nteVar;
+        int i2 = 21;
+        if (true != this.a) {
+            i = 20;
         } else {
-            z = false;
+            i = 21;
         }
-        u4f.e("x must be positive and finite", z);
-        int exponent = Math.getExponent(d);
-        if (Math.getExponent(d) >= -1022) {
-            switch (bs3.a[roundingMode.ordinal()]) {
-                case 1:
-                    q1f.b(b(d));
-                    break;
-                case 2:
-                    break;
-                case 3:
-                    z2 = !b(d);
-                    break;
-                case 4:
-                    if (exponent < 0) {
-                        z2 = true;
-                    }
-                    b = b(d);
-                    z2 &= !b;
-                    break;
-                case 5:
-                    if (exponent >= 0) {
-                        z2 = true;
-                    }
-                    b = b(d);
-                    z2 &= !b;
-                    break;
-                case 6:
-                case 7:
-                case 8:
-                    double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
-                    if (longBitsToDouble * longBitsToDouble > 2.0d) {
-                        z2 = true;
-                        break;
-                    }
-                    break;
-                default:
-                    ka5.h();
-                    return 0;
-            }
-            if (z2) {
-                return exponent + 1;
-            }
-            return exponent;
+        if (true != xreVar.a) {
+            i2 = 20;
         }
-        return c(d * 4.503599627370496E15d) - 52;
+        return i - i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && xre.class == obj.getClass() && this.a == ((xre) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(nte.c((byte) -32)), Boolean.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Boolean.toString(this.a);
+    }
+
+    @Override
+    public final int zza() {
+        return nte.c((byte) -32);
     }
 }

@@ -1,32 +1,36 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class atf {
-    public static final wsf a = new Object();
-    public static final ysf b = new Object();
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class atf extends c4 {
+    public static final Parcelable.Creator<atf> CREATOR = new ydf((byte) 27);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final long e;
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) iuf.g(obj, j);
-        if (list instanceof usf) {
-            unmodifiableList = ((usf) list).zzd();
-        } else if (!wsf.c.isAssignableFrom(list.getClass())) {
-            if ((list instanceof rtf) && (list instanceof fsf)) {
-                nqf nqfVar = (nqf) ((fsf) list);
-                boolean z = nqfVar.a;
-                if (z && z) {
-                    nqfVar.a = false;
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        } else {
-            return;
-        }
-        iuf.i(obj, j, unmodifiableList);
+    public atf(int i, int i2, int i3, long j, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = j;
     }
 
-    public abstract void b(long j, Object obj, Object obj2);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        r7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        r7f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        r7f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        r7f.q(parcel, 5, 8);
+        parcel.writeLong(this.e);
+        r7f.s(parcel, r);
+    }
 }

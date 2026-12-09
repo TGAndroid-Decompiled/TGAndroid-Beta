@@ -1,6 +1,3 @@
 package defpackage;
-public final class k0f {
-    static {
-        txe.a();
-    }
+public final class k0f extends add implements eaf {
 }

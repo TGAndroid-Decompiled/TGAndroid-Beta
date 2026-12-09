@@ -1,17 +1,26 @@
 package defpackage;
-public final class wke implements nx7 {
-    public static final wke a = new Object();
-
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)));
+public final class wke extends hle {
+    public wke(java.lang.String r2, java.lang.String r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wke.<init>(java.lang.String, java.lang.String):void");
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        int i2 = 0;
+        pef.b(0, i, bArr.length);
+        for (int i3 = i; i3 >= 3; i3 -= 3) {
+            int i4 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i2 + 2] & 255);
+            kke kkeVar = this.a;
+            char[] cArr = kkeVar.b;
+            char[] cArr2 = kkeVar.b;
+            sb.append(cArr[i4 >>> 18]);
+            sb.append(cArr2[(i4 >>> 12) & 63]);
+            sb.append(cArr2[(i4 >>> 6) & 63]);
+            sb.append(cArr2[i4 & 63]);
+            i2 += 3;
         }
-        throw new ClassCastException();
+        if (i2 < i) {
+            b(i2, i - i2, sb, bArr);
+        }
     }
 }

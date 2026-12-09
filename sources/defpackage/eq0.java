@@ -1,14 +1,80 @@
 package defpackage;
-public final class eq0 extends w67 {
-    public final hq0 p;
 
-    public eq0(hq0 hq0Var) {
-        this.p = hq0Var;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class eq0 {
+    public final Runnable a;
+    public boolean b;
+    public float c;
+    public int d;
+    public float e;
+    public int f;
+    public int g;
+    public dtb h;
+    public TL_keyboard.KeyboardInlineButton i;
+    public qr0 j;
+    public or0 k;
+    public boolean l;
+    public boolean m;
+    private final Path n = new Path();
+    public final Paint o = new Paint(1);
+    public final RectF p = new RectF();
+    public final float[] q = new float[8];
+    public qg6 r;
+    public pg0 s;
+    public Drawable t;
+    public qm u;
+    public boolean v;
+    public float w;
+    public ValueAnimator x;
+
+    public eq0(Runnable runnable) {
+        this.a = runnable;
     }
 
-    @Override
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.p.invalidate();
+    public final boolean a(android.graphics.Canvas r18, android.graphics.RectF r19, boolean r20, boolean r21, boolean r22, defpackage.iwb r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eq0.a(android.graphics.Canvas, android.graphics.RectF, boolean, boolean, boolean, iwb):boolean");
+    }
+
+    public final float b() {
+        if (this.v) {
+            float f = this.w;
+            if (f != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / bm.r) / 100.0f) + f;
+                this.w = min;
+                this.w = Utilities.i(min, 1.0f, 0.0f);
+                this.a.run();
+            }
+        }
+        return bh4.A(1.0f, this.w, 0.04f, 0.96f);
+    }
+
+    public final void c(boolean z) {
+        ValueAnimator valueAnimator;
+        if (this.v != z) {
+            this.v = z;
+            this.a.run();
+            if (z && (valueAnimator = this.x) != null) {
+                valueAnimator.removeAllListeners();
+                this.x.cancel();
+            }
+            if (!z) {
+                float f = this.w;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.x = ofFloat;
+                    ofFloat.addUpdateListener(new g0(this, (byte) 18));
+                    this.x.addListener(new h0(this, (byte) 24));
+                    k10.o(2.0f, this.x);
+                    this.x.setDuration(350L);
+                    this.x.start();
+                }
+            }
+        }
     }
 }

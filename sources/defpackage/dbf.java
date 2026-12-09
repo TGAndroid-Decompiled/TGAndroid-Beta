@@ -1,26 +1,17 @@
 package defpackage;
+public final class dbf implements sy7 {
+    public static final dbf a = new Object();
 
-import java.io.UnsupportedEncodingException;
-public abstract class dbf {
-    public static byte[] a(String str) {
-        if (str != null) {
-            try {
-                return str.getBytes("UTF-8");
-            } catch (UnsupportedEncodingException e) {
-                throw new Error(e);
-            }
-        }
-        return null;
+    static {
+        kwb.y(kwb.p(dwd.class, new xtd(1)));
     }
 
-    public static int b(String str) {
-        if (str != null) {
-            try {
-                return str.getBytes("UTF-8").length;
-            } catch (UnsupportedEncodingException unused) {
-                throw new RuntimeException();
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return 0;
+        throw new ClassCastException();
     }
 }

@@ -1,36 +1,49 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-public final class n93 implements cl0 {
-    public static final dnb d = g8f.a(new o50((byte) 1));
-    public final wl7 a;
-    public final e27 b;
-    public final int c;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class n93 implements View.OnClickListener {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public n93(rd rdVar) {
-        this.b = new e27((Context) rdVar.c, (byte) 19);
-        wl7 wl7Var = (wl7) d.get();
-        wl7Var.getClass();
-        this.a = wl7Var;
-        this.c = rdVar.b;
+    public n93(wz5 wz5Var, boolean z, tt7 tt7Var, String str) {
+        this.a = (byte) 1;
+        this.d = wz5Var;
+        this.b = z;
+        this.e = tt7Var;
+        this.c = str;
     }
 
     @Override
-    public final lc6 F(by6 by6Var) {
-        byte[] bArr = by6Var.k;
-        if (bArr != null) {
-            return O(bArr);
-        }
-        Uri uri = by6Var.n;
-        if (uri != null) {
-            return this.a.a(new m93(this, uri, (byte) 1));
-        }
-        return null;
+    public final void onClick(android.view.View r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n93.onClick(android.view.View):void");
     }
 
-    @Override
-    public final lc6 O(byte[] bArr) {
-        return this.a.a(new m93(this, bArr, (byte) 0));
+    public n93(w88 w88Var, ArrayList arrayList, TLRPC.TL_secureRequiredType tL_secureRequiredType, boolean z) {
+        this.a = (byte) 2;
+        this.d = w88Var;
+        this.c = arrayList;
+        this.e = tL_secureRequiredType;
+        this.b = z;
+    }
+
+    public n93(qab qabVar, TLRPC.User user, int i, iwb iwbVar) {
+        this.a = (byte) 7;
+        this.d = qabVar;
+        this.c = user;
+        this.b = i;
+        this.e = iwbVar;
+    }
+
+    public n93(Object obj, Object obj2, boolean z, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = obj2;
+        this.b = z;
+        this.e = obj3;
     }
 }

@@ -1,17 +1,34 @@
 package defpackage;
+public final class tw1 {
+    public hs1 a;
+    public int b;
+    public long c;
+    public int d;
+    public boolean e;
 
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class tw1 implements Runnable {
-    public final byte a;
-    public final ChatActivityEnterView b;
-
-    public tw1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
+    public final boolean a(pa7 pa7Var) {
+        if (pa7Var != null) {
+            if (pa7Var.f1() != this.b) {
+                if (this.c != 0 && pa7Var.d1() == this.c) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tw1.run():void");
+    public final boolean b(int i, long j) {
+        if (this.b == i && this.c == j) {
+            return false;
+        }
+        this.b = i;
+        this.c = j;
+        if (i == 0) {
+            this.e = false;
+            return true;
+        }
+        return true;
     }
 }

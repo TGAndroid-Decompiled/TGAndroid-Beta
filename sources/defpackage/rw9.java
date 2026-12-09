@@ -1,199 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PointF;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-public final class rw9 extends n64 {
-    public float A0;
-    private final Path B0;
-    public boolean C0;
-    public boolean D0;
-    public final zm E0;
-    public final int s0;
-    public boolean t0;
-    public final zm u0;
-    public final fua v0;
-    public final TextureView w0;
-    public final Bitmap x0;
-    public final Rect y0;
-    public final Rect z0;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class rw9 implements Runnable {
+    public final byte a = 2;
+    public final boolean b;
+    public final boolean c;
+    public final int d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public rw9(Context context, PointF pointF, fua fuaVar, String str) {
-        super(context, pointF);
-        this.s0 = -1;
-        this.t0 = false;
-        Rect rect = new Rect();
-        this.y0 = rect;
-        this.z0 = new Rect();
-        this.A0 = 1.0f;
-        this.B0 = new Path();
-        this.C0 = true;
-        this.D0 = true;
-        n63 n63Var = n63.h;
-        this.E0 = new zm(this, 0L, 350L, n63Var);
-        new Paint(1).setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        setRotation(0.0f);
-        setScale(1.0f);
-        this.v0 = fuaVar;
-        Bitmap decodeFile = BitmapFactory.decodeFile(str);
-        this.x0 = decodeFile;
-        if (decodeFile != null) {
-            this.A0 = decodeFile.getWidth() / decodeFile.getHeight();
-            rect.set(0, 0, decodeFile.getWidth(), decodeFile.getHeight());
-        }
-        TextureView textureView = new TextureView(context);
-        this.w0 = textureView;
-        addView(textureView, n0f.c(-1.0f, -1));
-        this.u0 = new zm(this, 0L, 500L, n63Var);
-        k();
-        setWillNotDraw(false);
+    public rw9(int i, l61 l61Var, TLObject tLObject, TL_stars.StarsSubscription starsSubscription, boolean z, boolean z2, vy0[] vy0VarArr) {
+        this.e = l61Var;
+        this.f = vy0VarArr;
+        this.d = i;
+        this.b = z;
+        this.h = starsSubscription;
+        this.c = z2;
+        this.n = tLObject;
     }
 
     @Override
-    public final m64 a() {
-        return new sa9(this, getContext());
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rw9.run():void");
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        Rect rect;
-        Bitmap bitmap;
-        boolean drawChild;
-        if (!this.C0) {
-            return false;
-        }
-        if (view == this.w0) {
-            canvas.save();
-            float d = this.u0.d(this.t0);
-            canvas.scale(1.0f - (d * 2.0f), 1.0f, getMeasuredWidth() / 2.0f, 0.0f);
-            canvas.skew(0.0f, xg4.z(1.0f, d, 4.0f * d, 0.25f));
-            float d2 = this.E0.d(this.D0);
-            float width = (view.getWidth() / 2.0f) + view.getX();
-            float height = (view.getHeight() / 2.0f) + view.getY();
-            float min = Math.min(view.getWidth() / 2.0f, view.getHeight() / 2.0f);
-            int i = (d2 > 1.0f ? 1 : (d2 == 1.0f ? 0 : -1));
-            Rect rect2 = this.y0;
-            Rect rect3 = this.z0;
-            Bitmap bitmap2 = this.x0;
-            if (i < 0) {
-                bitmap = bitmap2;
-                rect = rect3;
-                canvas.saveLayerAlpha(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight(), 128, 31);
-                this.B0.rewind();
-                this.B0.addCircle(width, height, min, Path.Direction.CW);
-                canvas.clipPath(this.B0);
-                if (bitmap != null) {
-                    rect.set(0, 0, view.getWidth(), view.getHeight());
-                    canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
-                }
-                super.drawChild(canvas, view, j);
-                canvas.restore();
-            } else {
-                rect = rect3;
-                bitmap = bitmap2;
-            }
-            canvas.save();
-            this.B0.rewind();
-            this.B0.addCircle(width, height, min * d2, Path.Direction.CW);
-            canvas.clipPath(this.B0);
-            if (bitmap != null) {
-                rect.set(0, 0, view.getWidth(), view.getHeight());
-                canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
-            }
-            if ((getParent() instanceof g64) && ((g64) getParent()).a) {
-                drawChild = true;
-            } else {
-                drawChild = super.drawChild(canvas, view, j);
-            }
-            canvas.restore();
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
+    public rw9(fx9 fx9Var, zv9 zv9Var, boolean z, File file, boolean z2, int i, bx9 bx9Var) {
+        this.e = fx9Var;
+        this.f = zv9Var;
+        this.b = z;
+        this.h = file;
+        this.c = z2;
+        this.d = i;
+        this.n = bx9Var;
     }
 
-    public int getAnchor() {
-        return this.s0;
-    }
-
-    public fua getBaseSize() {
-        return this.v0;
-    }
-
-    @Override
-    public zc9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float scale = getScale();
-        float M = (ul.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
-        float scale2 = getScale();
-        float M2 = (ul.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
-        float e = to9.e(M, 2.0f, getPositionX(), scaleX);
-        return new zc9(e, to9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
-    }
-
-    @Override
-    public final void k() {
-        fua fuaVar = this.v0;
-        setX(getPositionX() - (fuaVar.a / 2.0f));
-        setY(getPositionY() - (fuaVar.b / 2.0f));
-        m();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextureView textureView = this.w0;
-        if (textureView != null) {
-            int measuredHeight = ((i4 - i2) - textureView.getMeasuredHeight()) / 2;
-            int measuredWidth = ((i3 - i) - textureView.getMeasuredWidth()) / 2;
-            textureView.layout(measuredWidth, measuredHeight, textureView.getMeasuredWidth() + measuredWidth, textureView.getMeasuredHeight() + measuredHeight);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        fua fuaVar = this.v0;
-        int i5 = (int) fuaVar.a;
-        int i6 = (int) fuaVar.b;
-        TextureView textureView = this.w0;
-        if (textureView != null) {
-            float f = this.A0;
-            if (f >= 1.0f) {
-                i3 = (int) (f * i6);
-            } else {
-                i3 = i5;
-            }
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
-            float f2 = this.A0;
-            if (f2 >= 1.0f) {
-                i4 = i6;
-            } else {
-                i4 = (int) (i5 / f2);
-            }
-            textureView.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, 1073741824));
-        }
-        setMeasuredDimension(i5, i6);
-    }
-
-    public void setDraw(boolean z) {
-        if (this.C0 != z) {
-            this.C0 = z;
-            invalidate();
-        }
+    public rw9(qfa qfaVar, boolean z, TLRPC.Message message, ArrayList arrayList, boolean z2, ArrayList arrayList2, int i) {
+        this.e = qfaVar;
+        this.b = z;
+        this.f = message;
+        this.h = arrayList;
+        this.c = z2;
+        this.n = arrayList2;
+        this.d = i;
     }
 }

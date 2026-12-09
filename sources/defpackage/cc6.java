@@ -1,9 +1,39 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.PopupWindow;
-public abstract class cc6 {
-    public static int a(PopupWindow popupWindow, View view, int i, boolean z) {
-        return popupWindow.getMaxAvailableHeight(view, i, z);
+import java.util.ArrayList;
+public final class cc6 {
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
+
+    public final void a() {
+        String str;
+        if (!this.i) {
+            return;
+        }
+        String a = e74.a(this.f);
+        StringBuilder sb = this.h;
+        if (sb != null) {
+            str = e74.a(sb.toString());
+        } else {
+            str = null;
+        }
+        String str2 = this.e;
+        ?? vo6Var = new vo6();
+        vo6Var.g = str2;
+        vo6Var.h = a;
+        vo6Var.i = str;
+        this.c.add(vo6Var);
+        this.d = null;
+        this.i = false;
+        this.e = null;
+        this.f = null;
+        this.h = null;
     }
 }

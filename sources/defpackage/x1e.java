@@ -1,17 +1,18 @@
 package defpackage;
-public final class x1e implements nx7 {
-    public static final x1e a = new Object();
 
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)));
+import android.util.Base64;
+public abstract class x1e {
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        return Base64.decode(str, 11);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+    public static String b(byte[] bArr) {
+        if (bArr == null) {
+            return null;
         }
-        throw new ClassCastException();
+        return Base64.encodeToString(bArr, 11);
     }
 }

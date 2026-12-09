@@ -1,88 +1,38 @@
 package defpackage;
+public final class gfc {
+    public static gfc d;
+    public long a;
+    public long b;
+    public boolean c;
 
-import android.app.Dialog;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class gfc implements Runnable {
-    public final byte a;
-    public final lfc b;
-    public final TLRPC.TL_error c;
-
-    public gfc(lfc lfcVar, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = lfcVar;
-        this.c = tL_error;
-    }
-
-    @Override
-    public final void run() {
-        String G;
-        String G2;
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        lfc lfcVar = this.b;
-        switch (b) {
-            case 0:
-                lfcVar.B0();
-                if (tL_error == null) {
-                    lfcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(lfcVar.getParentActivity());
-                    alertDialog$Builder.j(fg6.M0(2131747506, null), new cfc(lfcVar, (byte) 3));
-                    String M0 = fg6.M0(2131747111, null);
-                    wd wdVar = alertDialog$Builder.a;
-                    wdVar.U = M0;
-                    wdVar.S = fg6.M0(2131743528, null);
-                    Dialog showDialog = lfcVar.showDialog(wdVar);
-                    if (showDialog != null) {
-                        showDialog.setCanceledOnTouchOutside(false);
-                        showDialog.setCancelable(false);
-                        return;
-                    }
-                    return;
-                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                    int intValue = Utilities.z(tL_error.text).intValue();
-                    if (intValue < 60) {
-                        G = fg6.G(intValue, "Seconds", new Object[0]);
-                    } else {
-                        G = fg6.G(intValue / 60, "Minutes", new Object[0]);
-                    }
-                    lfcVar.L0(fg6.M0(2131743528, null), fg6.a0("FloodWaitTime", null, 2131750639, G));
-                    return;
-                } else {
-                    lfcVar.L0(fg6.M0(2131743528, null), tL_error.text);
-                    return;
-                }
-            case 1:
-                lfcVar.B0();
-                if (tL_error == null) {
-                    if (lfcVar.getParentActivity() != null) {
-                        lfcVar.l0(new bfc(lfcVar, (byte) 5));
-                        return;
-                    }
-                    return;
-                } else if (tL_error.text.startsWith("CODE_INVALID")) {
-                    lfcVar.D0();
-                    return;
-                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                    int intValue2 = Utilities.z(tL_error.text).intValue();
-                    if (intValue2 < 60) {
-                        G2 = fg6.G(intValue2, "Seconds", new Object[0]);
-                    } else {
-                        G2 = fg6.G(intValue2 / 60, "Minutes", new Object[0]);
-                    }
-                    lfcVar.L0(fg6.M0(2131689472, null), fg6.a0("FloodWaitTime", null, 2131750639, G2));
-                    return;
-                } else {
-                    lfcVar.L0(fg6.M0(2131689472, null), tL_error.text);
-                    return;
-                }
-            case 2:
-                lfcVar.w0(tL_error);
-                return;
-            default:
-                lfcVar.r0(tL_error);
-                return;
+    public final void a(double d2, double d3, long j) {
+        float f;
+        float f2;
+        double d4;
+        double d5 = (0.01720197f * (((float) (j - 946728000000L)) / 8.64E7f)) + 6.24006f;
+        double sin = (Math.sin(f2 * 3.0f) * 5.236000106378924E-6d) + (Math.sin(2.0f * f2) * 3.4906598739326E-4d) + (Math.sin(d5) * 0.03341960161924362d) + d5 + 1.796593063d + 3.141592653589793d;
+        double sin2 = (Math.sin(2.0d * sin) * (-0.0069d)) + (Math.sin(d5) * 0.0053d) + ((float) Math.round((f - 9.0E-4f) - d4)) + 9.0E-4f + ((-d3) / 360.0d);
+        double asin = Math.asin(Math.sin(sin) * 0.3979486262630266d);
+        double d6 = d2 * 0.01745329238474369d;
+        double sin3 = ((-0.10452846616578243d) - (Math.sin(asin) * Math.sin(d6))) / (Math.cos(asin) * Math.cos(d6));
+        if (sin3 >= 1.0d) {
+            this.c = true;
+            this.a = -1L;
+            this.b = -1L;
+        } else if (sin3 <= -1.0d) {
+            this.c = false;
+            this.a = -1L;
+            this.b = -1L;
+        } else {
+            double acos = (float) (Math.acos(sin3) / 6.283185307179586d);
+            this.a = Math.round((sin2 + acos) * 8.64E7d) + 946728000000L;
+            long round = Math.round((sin2 - acos) * 8.64E7d) + 946728000000L;
+            this.b = round;
+            if (round < j && this.a > j) {
+                this.c = false;
+            } else {
+                this.c = true;
+            }
         }
     }
 }

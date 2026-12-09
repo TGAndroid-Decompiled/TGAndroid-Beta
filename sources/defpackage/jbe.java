@@ -1,17 +1,11 @@
 package defpackage;
-public final class jbe implements nx7 {
-    public static final jbe a = new Object();
+
+import java.util.Collections;
+import java.util.Map;
+public abstract class jbe {
+    public static final int a = 0;
 
     static {
-        pvb.y(pvb.q(oxd.class, new gwd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Map map = Collections.EMPTY_MAP;
     }
 }

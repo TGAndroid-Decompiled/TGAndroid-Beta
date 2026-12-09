@@ -1,67 +1,141 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.util.Pair;
-import java.util.Arrays;
 import java.util.List;
-public abstract class jt2 {
-    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
-    public static final Paint b = new Paint(2);
+public final class jt2 implements iga {
+    public final mh9 a;
+    public long b;
 
-    public static ht2 a(String str, Integer num, Integer num2) {
-        Pair c;
-        if (str != null && (c = c(str)) != null) {
-            if (num == null) {
-                num = (Integer) c.first;
-            }
-            it2 it2Var = new it2(num.intValue(), 0);
-            if (num2 == null) {
-                num2 = (Integer) c.second;
-            }
-            it2 it2Var2 = new it2(num2.intValue(), 1);
-            ?? ux3Var = new ux3();
-            ux3Var.c = it2Var;
-            ux3Var.d = it2Var2;
-            return ux3Var;
+    public jt2(List list, List list2) {
+        boolean z;
+        zt5 p = cu5.p();
+        if (list.size() == list2.size()) {
+            z = true;
+        } else {
+            z = false;
         }
-        return null;
+        p5f.f(z);
+        for (int i = 0; i < list.size(); i++) {
+            p.c(new it2((iga) list.get(i), (List) list2.get(i)));
+        }
+        this.a = p.f();
+        this.b = -9223372036854775807L;
     }
 
-    public static int b(String str) {
-        if (str == null) {
-            return -1;
+    @Override
+    public final boolean e() {
+        int i = 0;
+        while (true) {
+            mh9 mh9Var = this.a;
+            if (i >= mh9Var.d) {
+                return false;
+            }
+            if (((it2) mh9Var.get(i)).a.e()) {
+                return true;
+            }
+            i++;
         }
-        return a.indexOf(str.substring(str.length() - 2));
     }
 
-    public static Pair c(String str) {
-        int i;
-        String[] split;
-        int i2 = -1;
-        if (str.startsWith("🤝")) {
-            if (str.length() != 2) {
-                if (str.length() == 4) {
-                    i = b(str);
-                    if (i >= 0) {
-                        i2 = i;
+    @Override
+    public final long g() {
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        while (true) {
+            mh9 mh9Var = this.a;
+            if (i >= mh9Var.d) {
+                break;
+            }
+            long g = ((it2) mh9Var.get(i)).a.g();
+            if (g != Long.MIN_VALUE) {
+                j = Math.min(j, g);
+            }
+            i++;
+        }
+        if (j == Long.MAX_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        return j;
+    }
+
+    @Override
+    public final boolean s(sg6 sg6Var) {
+        boolean z;
+        boolean z2;
+        boolean z3 = false;
+        do {
+            long g = g();
+            if (g == Long.MIN_VALUE) {
+                return z3;
+            }
+            int i = 0;
+            z = false;
+            while (true) {
+                mh9 mh9Var = this.a;
+                if (i < mh9Var.d) {
+                    long g2 = ((it2) mh9Var.get(i)).a.g();
+                    if (g2 != Long.MIN_VALUE && g2 <= sg6Var.a) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
                     }
-                    split = str.split("\u200d");
-                    if (split.length != 2 && split[0].startsWith("🫱") && split[1].startsWith("🫲")) {
-                        if (split[0].length() == 2 || (split[0].length() == 4 && (i = b(split[0])) >= 0)) {
-                            if (split[1].length() == 2 || (split[1].length() == 4 && (i2 = b(split[1])) >= 0)) {
-                                return new Pair(Integer.valueOf(i), Integer.valueOf(i2));
-                            }
-                            return null;
-                        }
-                        return null;
+                    if (g2 == g || z2) {
+                        z |= ((it2) mh9Var.get(i)).a.s(sg6Var);
                     }
-                    return null;
+                    i++;
+                } else {
+                    z3 |= z;
                 }
             }
-            return new Pair(Integer.valueOf(i2), Integer.valueOf(i2));
+        } while (z);
+        return z3;
+    }
+
+    @Override
+    public final long t() {
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        long j2 = Long.MAX_VALUE;
+        while (true) {
+            mh9 mh9Var = this.a;
+            if (i >= mh9Var.d) {
+                break;
+            }
+            it2 it2Var = (it2) mh9Var.get(i);
+            long t = it2Var.a.t();
+            cu5 cu5Var = it2Var.b;
+            if ((cu5Var.contains(1) || cu5Var.contains(2) || cu5Var.contains(4)) && t != Long.MIN_VALUE) {
+                j = Math.min(j, t);
+            }
+            if (t != Long.MIN_VALUE) {
+                j2 = Math.min(j2, t);
+            }
+            i++;
         }
-        i = -1;
-        split = str.split("\u200d");
-        return split.length != 2 ? null : null;
+        if (j != Long.MAX_VALUE) {
+            this.b = j;
+            return j;
+        } else if (j2 == Long.MAX_VALUE) {
+            return Long.MIN_VALUE;
+        } else {
+            long j3 = this.b;
+            if (j3 != -9223372036854775807L) {
+                return j3;
+            }
+            return j2;
+        }
+    }
+
+    @Override
+    public final void u(long j) {
+        int i = 0;
+        while (true) {
+            mh9 mh9Var = this.a;
+            if (i < mh9Var.d) {
+                ((it2) mh9Var.get(i)).u(j);
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 }

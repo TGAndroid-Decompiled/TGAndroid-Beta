@@ -1,22 +1,46 @@
 package defpackage;
+public final class idd extends jdd {
+    public final transient int r;
+    public final transient int s;
+    public final jdd w;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class idd extends c4 {
-    public static final Parcelable.Creator<idd> CREATOR = new a27((byte) 24);
-    public final ArrayList a;
-
-    public idd(ArrayList arrayList) {
-        arrayList.getClass();
-        this.a = arrayList;
+    public idd(jdd jddVar, int i, int i2) {
+        super((byte) 0);
+        this.w = jddVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = u6f.r(parcel, 20293);
-        u6f.p(parcel, 1, this.a);
-        u6f.s(parcel, r);
+    public final Object get(int i) {
+        ycf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int i() {
+        return this.w.j() + this.r + this.s;
+    }
+
+    @Override
+    public final int j() {
+        return this.w.j() + this.r;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.w.k();
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final jdd subList(int i, int i2) {
+        ycf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

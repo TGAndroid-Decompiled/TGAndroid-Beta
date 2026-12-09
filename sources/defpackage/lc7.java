@@ -1,117 +1,130 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class lc7 implements Runnable {
-    public final byte a;
-    public final qh7 b;
-    public final ArrayList c;
-    public final long d;
+public final class lc7 extends hf9 {
+    public final ArrayList g3;
+    public final gn h3;
+    public final gn i3;
+    public final xo3 j3;
+    public final pc7 k3;
 
-    public lc7(qh7 qh7Var, long j, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = qh7Var;
-        this.d = j;
-        this.c = arrayList;
+    public lc7(pc7 pc7Var, Context context, iwb iwbVar) {
+        super(context, iwbVar);
+        this.k3 = pc7Var;
+        this.g3 = new ArrayList(10);
+        t63 t63Var = t63.h;
+        this.h3 = new gn(this, 0L, 360L, t63Var);
+        this.i3 = new gn(this, 0L, 360L, t63Var);
+        this.j3 = new xo3((byte) 8);
     }
 
     @Override
-    public final void run() {
-        int i;
-        long j;
-        long j2;
-        byte b = this.a;
-        long j3 = this.d;
-        ArrayList arrayList = this.c;
-        qh7 qh7Var = this.b;
-        switch (b) {
-            case 0:
-                gk7 messagesStorage = qh7Var.getMessagesStorage();
-                long j4 = this.d;
-                ArrayList arrayList2 = this.c;
-                qh7Var.getMessagesStorage().U1(j4, -j4, arrayList2, messagesStorage.Q0(j4, arrayList2, false, true, 0, 0));
-                return;
-            case 1:
-                qh7Var.getNotificationCenter().k(7, arrayList, Long.valueOf(j3), Boolean.FALSE);
-                if (j3 == 0) {
-                    int size = arrayList.size();
-                    for (int i2 = 0; i2 < size; i2++) {
-                        k97 k97Var = (k97) qh7Var.X.get(((Integer) arrayList.get(i2)).intValue());
-                        if (k97Var != null) {
-                            k97Var.Z = true;
-                        }
-                    }
-                    return;
-                }
-                ArrayList arrayList3 = (ArrayList) qh7Var.U.f(-j3);
-                if (arrayList3 != null) {
-                    for (int i3 = 0; i3 < arrayList3.size(); i3++) {
-                        k97 k97Var2 = (k97) arrayList3.get(i3);
-                        int size2 = arrayList.size();
-                        int i4 = 0;
-                        while (true) {
-                            if (i4 >= size2) {
-                                break;
-                            } else if (k97Var2.f1() == ((Integer) arrayList.get(i4)).intValue()) {
-                                k97Var2.Z = true;
-                            } else {
-                                i4++;
-                            }
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                if (arrayList != null) {
-                    qh7Var.getClass();
-                    for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) arrayList.get(i5);
-                        qh7 messagesController = qh7Var.getMessagesController();
-                        int i6 = tL_forumTopic.top_message;
-                        TLRPC.Message message = tL_forumTopic.topMessage;
-                        if (message != null) {
-                            i = message.date;
-                        } else {
-                            i = 0;
-                        }
-                        long j5 = this.d;
-                        if (qh7Var.B2(j5)) {
-                            j = ai3.n(tL_forumTopic.from_id);
-                        } else {
-                            j = tL_forumTopic.id;
-                        }
-                        messagesController.r3(j5, i6, 0, i, false, j, 0, true, 0);
-                        gk7 messagesStorage2 = qh7Var.getMessagesStorage();
-                        long j6 = -j5;
-                        if (qh7Var.B2(j5)) {
-                            j2 = ai3.n(tL_forumTopic.from_id);
-                        } else {
-                            j2 = tL_forumTopic.id;
-                        }
-                        messagesStorage2.g2(tL_forumTopic.top_message, 0, j6, j2);
-                    }
-                }
-                qh7Var.getMessagesStorage().a.b(new ef7(qh7Var, (byte) 3));
-                return;
-            case 3:
-                qh7Var.A5(0, -j3, arrayList);
-                qh7Var.getNotificationCenter().k(3, new Object[0]);
-                return;
-            case 4:
-                ul.e3(new lc7(this.b, this.d, this.c, (byte) 5));
-                return;
-            default:
-                qh7Var.A5(0, j3, arrayList);
-                qh7Var.getNotificationCenter().k(3, new Object[0]);
-                return;
-        }
+    public final void dispatchDraw(android.graphics.Canvas r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lc7.dispatchDraw(android.graphics.Canvas):void");
     }
 
-    public lc7(qh7 qh7Var, ArrayList arrayList, long j, byte b) {
-        this.a = b;
-        this.b = qh7Var;
-        this.c = arrayList;
-        this.d = j;
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        vd2 vd2Var;
+        pc7 pc7Var = this.k3;
+        if (pc7Var.w && ((view == (vd2Var = pc7Var.Q) && vd2Var != null && vd2Var.getCurrentPosition() == null) || view == pc7Var.X)) {
+            return false;
+        }
+        if (!(view instanceof vd2)) {
+            return true;
+        }
+        vd2 vd2Var2 = (vd2) view;
+        vd2Var2.setInvalidatesParent(true);
+        vd2Var2.R0(canvas);
+        canvas.save();
+        canvas.translate(vd2Var2.getX(), vd2Var2.getY());
+        canvas.scale(vd2Var2.getScaleX(), vd2Var2.getScaleY(), vd2Var2.getPivotX(), vd2Var2.getPivotY());
+        if (vd2Var2.K0() && vd2Var2.getCurrentPosition() == null) {
+            canvas.save();
+            canvas.translate(0.0f, vd2Var2.getPaddingTop());
+            vd2Var2.L0(canvas, true, false);
+            canvas.restore();
+        }
+        canvas.restore();
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.save();
+        canvas.translate(vd2Var2.getX(), vd2Var2.getY() + vd2Var2.getPaddingTop());
+        canvas.scale(vd2Var2.getScaleX(), vd2Var2.getScaleY(), vd2Var2.getPivotX(), vd2Var2.getPivotY());
+        if (vd2Var2.getCurrentPosition() != null && (((vd2Var2.getCurrentPosition().l & vd2Var2.B()) != 0 && (vd2Var2.getCurrentPosition().l & 1) != 0) || (vd2Var2.getCurrentMessagesGroup() != null && vd2Var2.getCurrentMessagesGroup().i))) {
+            vd2Var2.P0(vd2Var2.getAlpha(), canvas, false);
+        }
+        if (vd2Var2.getCurrentPosition() != null && (((vd2Var2.getCurrentPosition().l & 8) != 0 && (vd2Var2.getCurrentPosition().l & 1) != 0) || (vd2Var2.getCurrentMessagesGroup() != null && vd2Var2.getCurrentMessagesGroup().i))) {
+            vd2Var2.p1(canvas, vd2Var2.getAlpha(), null);
+            vd2Var2.U0(canvas, vd2Var2.getAlpha());
+        }
+        if (vd2Var2.getCurrentPosition() != null) {
+            vd2Var2.g1(canvas, vd2Var2.getAlpha());
+        }
+        if (vd2Var2.getCurrentPosition() == null || vd2Var2.getCurrentPosition().h) {
+            vd2Var2.z1(vd2Var2.getAlpha(), canvas, true);
+        }
+        vd2Var2.h1(canvas);
+        vd2Var2.getTransitionParams().d();
+        canvas.restore();
+        vd2Var2.setInvalidatesParent(false);
+        return drawChild;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getTop() != 0 && (childAt instanceof oc7)) {
+                oc7 oc7Var = (oc7) childAt;
+                oc7Var.Nd = childAt.getTop();
+                oc7Var.Od = childAt.getBottom();
+                oc7Var.Pd = oc7Var.getMessageObject().f1();
+            }
+        }
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int measuredHeight;
+        int l;
+        int i3;
+        pc7 pc7Var = this.k3;
+        if (pc7Var.N.isEmpty()) {
+            f = -6.0f;
+        } else {
+            f = 48.0f;
+        }
+        int M = bm.M(f);
+        ViewGroup viewGroup = pc7Var.Z;
+        if (viewGroup == null) {
+            measuredHeight = 0;
+        } else {
+            measuredHeight = viewGroup.getMeasuredHeight();
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, ((bm.q.y - (M + measuredHeight)) - bm.M(8.0f)) - pc7Var.d.b), Integer.MIN_VALUE));
+        if (pc7Var.p0) {
+            l = pc7Var.Y;
+        } else {
+            l = pc7Var.W.l();
+        }
+        int max = Math.max(bm.M(12.0f) + l, -((bm.M(7.0f) + pc7Var.r0[0]) - getMeasuredWidth()));
+        int i4 = pc7Var.O;
+        int measuredWidth = getMeasuredWidth() - max;
+        if (pc7Var.P.i()) {
+            i3 = 0;
+        } else {
+            i3 = 40;
+        }
+        float max2 = Math.max(1, getMeasuredWidth() - max) / Math.max(1, ((getMeasuredWidth() - max) - bm.M(8.0f)) + Math.max(0, i4 - (measuredWidth - bm.M(i3 + 8))));
+        setPivotX(getMeasuredWidth());
+        setPivotY(getMeasuredHeight());
+        setScaleX(max2);
+        setScaleY(max2);
     }
 }

@@ -1,57 +1,94 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-public final class q07 {
-    public ArrayList a = new ArrayList();
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.BufferedInputStream;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+public final class q07 extends AsyncTask {
+    public final Bitmap a;
+    public final Uri b;
+    public int c;
+    public long d;
+    public final u07 e;
 
-    public final void a(ArrayList arrayList) {
-        if (!arrayList.isEmpty()) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                String str = (String) obj;
-                if (str != null) {
-                    ArrayList arrayList2 = this.a;
-                    if (arrayList2 == null) {
-                        arrayList2 = new ArrayList();
-                        this.a = arrayList2;
-                    }
-                    if (!arrayList2.contains(str)) {
-                        this.a.add(str);
-                    }
-                } else {
-                    eg6.i("category must not be null");
-                    return;
-                }
-            }
-        }
-    }
-
-    public final r07 b() {
-        if (this.a == null) {
-            return r07.c;
-        }
-        Bundle bundle = new Bundle();
-        bundle.putStringArrayList("controlCategories", this.a);
-        return new r07(bundle, this.a);
-    }
-
-    public final void c(StringBuilder sb) {
-        String str;
-        if (((Boolean) xg4.l(1, this.a)).booleanValue()) {
-            str = "</ol>";
+    public q07(u07 u07Var) {
+        Bitmap bitmap;
+        this.e = u07Var;
+        MediaDescriptionCompat mediaDescriptionCompat = u07Var.m0;
+        if (mediaDescriptionCompat == null) {
+            bitmap = null;
         } else {
-            str = "</ul>";
+            bitmap = mediaDescriptionCompat.e;
         }
-        sb.append(str);
+        if (bitmap != null && bitmap.isRecycled()) {
+            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
+            bitmap = null;
+        }
+        this.a = bitmap;
+        MediaDescriptionCompat mediaDescriptionCompat2 = u07Var.m0;
+        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
     }
 
-    public final void d(StringBuilder sb) {
-        while (!this.a.isEmpty()) {
-            c(sb);
+    public final BufferedInputStream a(Uri uri) {
+        InputStream openInputStream;
+        String lowerCase = uri.getScheme().toLowerCase();
+        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
+            URLConnection openConnection = new URL(uri.toString()).openConnection();
+            short s = u07.G0;
+            openConnection.setConnectTimeout(s);
+            openConnection.setReadTimeout(s);
+            openInputStream = openConnection.getInputStream();
+        } else {
+            openInputStream = this.e.s.getContentResolver().openInputStream(uri);
         }
+        if (openInputStream == null) {
+            return null;
+        }
+        return new BufferedInputStream(openInputStream);
+    }
+
+    @Override
+    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q07.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        u07 u07Var = this.e;
+        u07Var.n0 = null;
+        Bitmap bitmap2 = u07Var.o0;
+        Bitmap bitmap3 = this.a;
+        boolean equals = Objects.equals(bitmap2, bitmap3);
+        Uri uri = this.b;
+        if (equals && Objects.equals(u07Var.p0, uri)) {
+            return;
+        }
+        u07Var.o0 = bitmap3;
+        u07Var.r0 = bitmap;
+        u07Var.p0 = uri;
+        u07Var.s0 = this.c;
+        boolean z = true;
+        u07Var.q0 = true;
+        if (SystemClock.uptimeMillis() - this.d <= 120) {
+            z = false;
+        }
+        u07Var.q(z);
+    }
+
+    @Override
+    public final void onPreExecute() {
+        this.d = SystemClock.uptimeMillis();
+        u07 u07Var = this.e;
+        u07Var.q0 = false;
+        u07Var.r0 = null;
+        u07Var.s0 = 0;
     }
 }

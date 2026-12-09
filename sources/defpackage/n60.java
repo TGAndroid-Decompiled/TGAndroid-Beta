@@ -1,14 +1,42 @@
 package defpackage;
-public final class n60 implements nx7 {
-    public static final n60 a = new Object();
-    public static final yd4 b = yd4.c("clearBlob");
-    public static final yd4 c = yd4.c("encryptedBlob");
+
+import android.accounts.AbstractAccountAuthenticator;
+import android.accounts.Account;
+import android.accounts.AccountAuthenticatorResponse;
+import android.os.Bundle;
+public final class n60 extends AbstractAccountAuthenticator {
+    @Override
+    public final Bundle addAccount(AccountAuthenticatorResponse accountAuthenticatorResponse, String str, String str2, String[] strArr, Bundle bundle) {
+        return null;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        k94 k94Var = (k94) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, ((wa0) k94Var).a);
-        ox7Var.a(c, ((wa0) k94Var).b);
+    public final Bundle confirmCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, Bundle bundle) {
+        return null;
+    }
+
+    @Override
+    public final Bundle editProperties(AccountAuthenticatorResponse accountAuthenticatorResponse, String str) {
+        return null;
+    }
+
+    @Override
+    public final Bundle getAuthToken(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
+        return null;
+    }
+
+    @Override
+    public final String getAuthTokenLabel(String str) {
+        return null;
+    }
+
+    @Override
+    public final Bundle hasFeatures(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String[] strArr) {
+        return null;
+    }
+
+    @Override
+    public final Bundle updateCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
+        return null;
     }
 }

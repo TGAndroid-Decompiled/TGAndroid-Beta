@@ -1,31 +1,32 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class jo8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final qo8 b;
+import android.media.metrics.LogSessionId;
+import android.os.Build;
+public final class jo8 {
+    public static final jo8 c;
+    public final String a;
+    public final io8 b;
 
-    public jo8(qo8 qo8Var, byte b) {
-        this.a = b;
-        this.b = qo8Var;
+    static {
+        new jo8("");
+        c = new jo8("preload");
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        qo8 qo8Var = this.b;
-        switch (b) {
-            case 0:
-                qo8Var.S.setTranslationY(0.0f);
-                return;
-            case 1:
-                qo8Var.S.setTranslationY(0.0f);
-                return;
-            default:
-                qo8Var.S.setTranslationY(0.0f);
-                qo8Var.n0();
-                return;
+    public jo8(String str) {
+        io8 io8Var;
+        this.a = str;
+        if (Build.VERSION.SDK_INT >= 31) {
+            io8Var = new io8();
+        } else {
+            io8Var = null;
         }
+        this.b = io8Var;
+    }
+
+    public final synchronized LogSessionId a() {
+        io8 io8Var;
+        io8Var = this.b;
+        io8Var.getClass();
+        return io8Var.a;
     }
 }

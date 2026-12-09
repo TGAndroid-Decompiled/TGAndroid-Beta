@@ -1,27 +1,33 @@
 package defpackage;
+public final class dy9 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-public final class dy9 extends lm0 {
-    public final RectF l0;
-
-    public dy9(ey9 ey9Var) {
-        super(ey9Var, ey9Var, ey9Var);
-        this.l0 = new RectF();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        Rect rect = this.T.m;
-        if (!rect.isEmpty() && this.c != 0) {
-            RectF rectF = this.l0;
-            rectF.set(rect);
-            canvas.save();
-            canvas.clipPath(m());
-            h69.c(canvas, rectF, 0.0f, this.c / 255.0f);
-            canvas.restore();
+    public final void a(int i, int i2) {
+        this.c = i;
+        this.d = i2;
+        this.h = true;
+        if (this.g) {
+            if (i2 != Integer.MIN_VALUE) {
+                this.a = i2;
+            }
+            if (i != Integer.MIN_VALUE) {
+                this.b = i;
+                return;
+            }
+            return;
+        }
+        if (i != Integer.MIN_VALUE) {
+            this.a = i;
+        }
+        if (i2 != Integer.MIN_VALUE) {
+            this.b = i2;
         }
     }
 }

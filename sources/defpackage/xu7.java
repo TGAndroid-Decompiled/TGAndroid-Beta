@@ -1,8 +1,7 @@
 package defpackage;
 
-import android.app.Notification;
-public abstract class xu7 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
-        return builder.setAllowGeneratedReplies(z);
-    }
+import android.os.SystemClock;
+public final class xu7 {
+    public int[] a;
+    public final long b = SystemClock.elapsedRealtime();
 }

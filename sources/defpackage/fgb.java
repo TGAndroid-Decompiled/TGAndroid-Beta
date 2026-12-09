@@ -1,37 +1,51 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-public final class fgb implements Runnable {
-    public final byte a;
-    public final jgb b;
+import android.content.Context;
+import android.view.View;
+public final class fgb extends rgc {
+    public static final int c = 0;
+    public xs2 b;
 
-    public fgb(jgb jgbVar, byte b) {
-        this.a = b;
-        this.b = jgbVar;
+    static {
+        rgc.h(new rgc());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        jgb jgbVar = this.b;
-        switch (b) {
-            case 0:
-                TL_account.getWebPagePreview getwebpagepreview = new TL_account.getWebPagePreview();
-                getwebpagepreview.message = jgbVar.P1.d.getText().toString();
-                jgbVar.Z1 = ConnectionsManager.getInstance(jgbVar.a).sendRequest(getwebpagepreview, new yt9(jgbVar, (byte) 14));
-                return;
-            case 1:
-                jgbVar.X0();
-                return;
-            default:
-                hw3 hw3Var = jgbVar.P1;
-                if (jgbVar.isShowing()) {
-                    hw3Var.d.requestFocus();
-                    ul.G3(hw3Var.d);
-                    return;
-                }
-                return;
+    public final void a(hf9 hf9Var, View view, sgc sgcVar) {
+        boolean z;
+        ora oraVar = (ora) view;
+        if (sgcVar != null && sgcVar.h) {
+            z = true;
+        } else {
+            z = false;
         }
+        oraVar.l(z, false);
+    }
+
+    @Override
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        ora oraVar = (ora) view;
+        oraVar.k(sgcVar.w, (pa7) sgcVar.H, false);
+        oraVar.i(sgcVar.e, false);
+        oraVar.l(sgcVar.h, false);
+    }
+
+    @Override
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        if (this.b == null) {
+            this.b = new xs2(context, iwbVar);
+        }
+        ora oraVar = new ora(context, this.b, i);
+        oraVar.x0 = true;
+        oraVar.e0 = true;
+        return oraVar;
+    }
+
+    @Override
+    public final boolean e(sgc sgcVar, sgc sgcVar2) {
+        if (sgcVar.r == sgcVar2.r && sgcVar.e == sgcVar2.e && sgcVar.C == sgcVar2.C) {
+            return true;
+        }
+        return false;
     }
 }

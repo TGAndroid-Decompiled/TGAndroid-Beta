@@ -1,33 +1,26 @@
 package defpackage;
-public final class d82 extends qj8 {
-    public boolean a;
-    public final int b;
-    public final t82 c;
 
-    public d82(t82 t82Var, int i) {
-        this.c = t82Var;
-        this.b = i;
+import android.animation.ValueAnimator;
+public final class d82 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final x82 b;
+
+    public d82(x82 x82Var, byte b) {
+        this.a = b;
+        this.b = x82Var;
     }
 
     @Override
-    public final void C() {
-        if (this.a) {
-            this.c.r0(this.b);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        x82 x82Var = this.b;
+        switch (b) {
+            case 0:
+                x82Var.Q.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                x82Var.Q.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
         }
-    }
-
-    @Override
-    public final void I() {
-        this.c.v0(this.b, null);
-    }
-
-    @Override
-    public final void W() {
-        this.a = true;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
     }
 }

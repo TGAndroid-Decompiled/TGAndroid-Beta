@@ -1,172 +1,242 @@
 package defpackage;
+public final class xge {
+    public static final xge b = new xge((byte) 0);
+    public static final xge c = new xge((byte) 1);
+    public static final xge d = new xge((byte) 2);
+    public static final xge e = new xge((byte) 3);
+    public static final xge f = new xge((byte) 4);
+    public static final xge g = new xge((byte) 5);
+    public static final xge h = new xge((byte) 6);
+    public static final xge i = new xge((byte) 7);
+    public final byte a;
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class xge extends ncd implements List, RandomAccess, j$.util.List {
-    public static final lge n = new lge(lie.w, 0);
-
-    public static lie z(int i, Object[] objArr) {
-        if (i == 0) {
-            return lie.w;
-        }
-        return new lie(i, objArr);
+    public xge(byte b2) {
+        this.a = b2;
     }
 
-    @Override
-    public final lge listIterator(int i) {
-        zef.b(i, size());
-        if (isEmpty()) {
-            return n;
-        }
-        return new lge(this, i);
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            Object obj2 = get(i);
-                            Object obj3 = list.get(i);
-                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
+    public final boolean a(int i2) {
+        Enum r4 = null;
+        switch (this.a) {
+            case 0:
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 != 2) {
+                            if (i2 == 3) {
+                                r4 = zee.REASON_INVALID;
                             }
+                        } else {
+                            r4 = zee.REASON_UPGRADE;
                         }
-                        return true;
+                    } else {
+                        r4 = zee.REASON_MISSING;
                     }
-                    lge listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
-                    }
+                } else {
+                    r4 = zee.REASON_UNKNOWN;
                 }
-            }
-            return false;
+                if (r4 == null) {
+                    return false;
+                }
+                return true;
+            case 1:
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 != 2) {
+                            if (i2 == 3) {
+                                r4 = bfe.RESULT_SKIPPED;
+                            }
+                        } else {
+                            r4 = bfe.RESULT_FAIL;
+                        }
+                    } else {
+                        r4 = bfe.RESULT_SUCCESS;
+                    }
+                } else {
+                    r4 = bfe.RESULT_UNKNOWN;
+                }
+                if (r4 == null) {
+                    return false;
+                }
+                return true;
+            case 2:
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 == 2) {
+                            r4 = efe.CLASSIFICATION_ALL;
+                        }
+                    } else {
+                        r4 = efe.CLASSIFICATION_NONE;
+                    }
+                } else {
+                    r4 = efe.CLASSIFICATION_UNKNOWN;
+                }
+                if (r4 == null) {
+                    return false;
+                }
+                return true;
+            case 3:
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 != 2) {
+                            if (i2 == 3) {
+                                r4 = ffe.LANDMARK_CONTOUR;
+                            }
+                        } else {
+                            r4 = ffe.LANDMARK_ALL;
+                        }
+                    } else {
+                        r4 = ffe.LANDMARK_NONE;
+                    }
+                } else {
+                    r4 = ffe.LANDMARK_UNKNOWN;
+                }
+                if (r4 == null) {
+                    return false;
+                }
+                return true;
+            case 4:
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 != 2) {
+                            if (i2 == 3) {
+                                r4 = gfe.MODE_SELFIE;
+                            }
+                        } else {
+                            r4 = gfe.MODE_FAST;
+                        }
+                    } else {
+                        r4 = gfe.MODE_ACCURATE;
+                    }
+                } else {
+                    r4 = gfe.MODE_UNKNOWN;
+                }
+                if (r4 == null) {
+                    return false;
+                }
+                return true;
+            case 5:
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 != 2) {
+                            if (i2 == 3) {
+                                r4 = lfe.FORMAT_MONOCHROME;
+                            }
+                        } else {
+                            r4 = lfe.FORMAT_RGB8;
+                        }
+                    } else {
+                        r4 = lfe.FORMAT_LUMINANCE;
+                    }
+                } else {
+                    r4 = lfe.FORMAT_UNKNOWN;
+                }
+                if (r4 == null) {
+                    return false;
+                }
+                return true;
+            case 6:
+                switch (i2) {
+                    case 0:
+                        r4 = vpe.UNRECOGNIZED;
+                        break;
+                    case 1:
+                        r4 = vpe.CODE_128;
+                        break;
+                    case 2:
+                        r4 = vpe.CODE_39;
+                        break;
+                    case 3:
+                        r4 = vpe.CODE_93;
+                        break;
+                    case 4:
+                        r4 = vpe.CODABAR;
+                        break;
+                    case 5:
+                        r4 = vpe.DATA_MATRIX;
+                        break;
+                    case 6:
+                        r4 = vpe.EAN_13;
+                        break;
+                    case 7:
+                        r4 = vpe.EAN_8;
+                        break;
+                    case 8:
+                        r4 = vpe.ITF;
+                        break;
+                    case 9:
+                        r4 = vpe.QR_CODE;
+                        break;
+                    case 10:
+                        r4 = vpe.UPC_A;
+                        break;
+                    case 11:
+                        r4 = vpe.UPC_E;
+                        break;
+                    case 12:
+                        r4 = vpe.PDF417;
+                        break;
+                    case 13:
+                        r4 = vpe.AZTEC;
+                        break;
+                    case 14:
+                        r4 = vpe.DATABAR;
+                        break;
+                    case 16:
+                        r4 = vpe.TEZ_CODE;
+                        break;
+                }
+                if (r4 == null) {
+                    return false;
+                }
+                return true;
+            default:
+                switch (i2) {
+                    case 0:
+                        r4 = mqe.UNKNOWN_FORMAT;
+                        break;
+                    case 1:
+                        r4 = mqe.CONTACT_INFO;
+                        break;
+                    case 2:
+                        r4 = mqe.EMAIL;
+                        break;
+                    case 3:
+                        r4 = mqe.ISBN;
+                        break;
+                    case 4:
+                        r4 = mqe.PHONE;
+                        break;
+                    case 5:
+                        r4 = mqe.PRODUCT;
+                        break;
+                    case 6:
+                        r4 = mqe.SMS;
+                        break;
+                    case 7:
+                        r4 = mqe.TEXT;
+                        break;
+                    case 8:
+                        r4 = mqe.URL;
+                        break;
+                    case 9:
+                        r4 = mqe.WIFI;
+                        break;
+                    case 10:
+                        r4 = mqe.GEO;
+                        break;
+                    case 11:
+                        r4 = mqe.CALENDAR_EVENT;
+                        break;
+                    case 12:
+                        r4 = mqe.DRIVER_LICENSE;
+                        break;
+                    case 13:
+                        r4 = mqe.BOARDING_PASS;
+                        break;
+                }
+                if (r4 == null) {
+                    return false;
+                }
+                return true;
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public int p(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
-    }
-
-    @Override
-    public xge subList(int i, int i2) {
-        zef.c(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return lie.w;
-        }
-        return new rge(this, i, i3);
     }
 }

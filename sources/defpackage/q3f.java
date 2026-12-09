@@ -1,37 +1,17 @@
 package defpackage;
-public final class q3f extends ffe {
-    private static final q3f zzb;
-    private int zzd;
-    private int zze;
+public final class q3f implements sy7 {
+    public static final q3f a = new Object();
 
     static {
-        ?? ffeVar = new ffe();
-        zzb = ffeVar;
-        ffe.k(q3f.class, ffeVar);
-    }
-
-    public static q3f n() {
-        return zzb;
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 4)), 5)), 6)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new hde(zzb);
-                }
-                return new ffe();
-            }
-            return new xne(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", b4e.i});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

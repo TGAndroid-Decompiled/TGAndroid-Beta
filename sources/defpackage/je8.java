@@ -1,85 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class je8 extends kua {
-    public int T;
-    public boolean U;
-    public final le8 V;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class je8 extends c4 {
+    public static final Parcelable.Creator<je8> CREATOR = new e37((byte) 7);
+    public final PendingIntent a;
 
-    public je8(le8 le8Var, Context context) {
-        super(context, null);
-        this.V = le8Var;
+    public je8(PendingIntent pendingIntent) {
+        pendingIntent.getClass();
+        this.a = pendingIntent;
     }
 
     @Override
-    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.je8.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        je8 je8Var;
-        int i3;
-        float f;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        int M = ul.M(20.0f);
-        int i4 = 0;
-        le8 le8Var = this.V;
-        if (M >= 0) {
-            if (!ul.E) {
-                size2 -= le8Var.P.getEmojiPadding();
-                i2 = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
-            }
-        } else {
-            this.U = true;
-            le8Var.P.k();
-            this.U = false;
-        }
-        int i5 = i2;
-        int childCount = getChildCount();
-        while (i4 < childCount) {
-            View childAt = this.getChildAt(i4);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                tw3 tw3Var = le8Var.P;
-                if (tw3Var != null && tw3Var.n(childAt)) {
-                    if (!ul.E && !ul.Q1()) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
-                    } else if (ul.Q1()) {
-                        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-                        if (ul.Q1()) {
-                            f = 200.0f;
-                        } else {
-                            f = 320.0f;
-                        }
-                        childAt.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(Math.min(ul.M(f), this.getPaddingTop() + (size2 - ul.m)), 1073741824));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - ul.m), 1073741824));
-                    }
-                } else {
-                    je8Var = this;
-                    i3 = i;
-                    je8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
-                    i4++;
-                    this = je8Var;
-                    i = i3;
-                }
-            }
-            je8Var = this;
-            i3 = i;
-            i4++;
-            this = je8Var;
-            i = i3;
-        }
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.U) {
-            return;
-        }
-        super.requestLayout();
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = r7f.r(parcel, 20293);
+        r7f.k(parcel, 1, this.a, i);
+        r7f.s(parcel, r);
     }
 }

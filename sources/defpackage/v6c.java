@@ -1,24 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class v6c extends vx5 {
-    public final long q2;
-    public final x6c r2;
+import java.util.ArrayList;
+public final class v6c implements Runnable {
+    public final byte a;
+    public final f7c b;
+    public final long c;
+    public final ArrayList d;
+    public final boolean e;
+    public final long f;
 
-    public v6c(x6c x6cVar, Context context, int i, qm6 qm6Var, long j, e eVar, long j2) {
-        super(context, i, qm6Var, j, eVar, null);
-        this.r2 = x6cVar;
-        this.q2 = j2;
+    public v6c(f7c f7cVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
+        this.a = b;
+        this.b = f7cVar;
+        this.c = j;
+        this.d = arrayList;
+        this.e = z;
+        this.f = j2;
     }
 
     @Override
-    public final boolean H0() {
-        TLRPC.Chat M0 = this.r2.b.getMessagesController().M0(Long.valueOf(this.q2));
-        if (M0 != null && se2.y(3, M0)) {
-            return true;
-        }
-        return false;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v6c.run():void");
     }
 }

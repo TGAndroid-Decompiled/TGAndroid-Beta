@@ -1,227 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-public final class eq8 extends e {
-    public final long a;
-    public pua b;
-    public w96 c;
-    public mhc d;
-    public dta e;
-    public final boolean f;
-    public final long h;
-    public boolean n;
-    public long r;
-    public ta2 s;
-    public boolean w;
+public final class eq8 implements Runnable {
+    public final byte a = 1;
+    public final kq8 b;
+    public final boolean c;
+    public final TLRPC.PollAnswer d;
+    public final e e;
+    public final ArrayList f;
 
-    public eq8(long j) {
-        super(null);
-        TLRPC.Chat chat = null;
-        boolean z = true;
-        this.w = true;
-        this.a = j;
-        TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(j));
-        if (M0 != null && M0.linked_monoforum_id != 0) {
-            chat = getMessagesController().M0(Long.valueOf(M0.linked_monoforum_id));
-        }
-        long j2 = chat != null ? chat.send_paid_messages_stars : 0L;
-        z = (M0 == null || !M0.broadcast_messages_allowed) ? false : false;
-        this.f = z;
-        long k = Utilities.k(z ? j2 : getMessagesController().n4.c.f(), getMessagesController().n4.S1.f(), 0L);
-        this.h = k;
-        this.n = z;
-        this.r = k;
-    }
-
-    public final void Z(boolean z) {
-        boolean b0;
-        if (this.e == null || this.w == (b0 = b0())) {
-            return;
-        }
-        this.w = b0;
-        this.e.a(b0, z);
-    }
-
-    public final String a0() {
-        int f = getMessagesController().n4.T1.f();
-        return fg6.a0(null, null, 2131746750, ec.J0(f), String.valueOf(((int) (((((float) this.r) * (f / 1000.0f)) / 1000.0d) * getMessagesController().n4.D3.i)) / 100.0d));
-    }
-
-    public final boolean b0() {
-        if (this.r == this.h && this.n == this.f) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void c0(TLRPC.TL_error tL_error, TLObject tLObject, TL_stars.updatePaidMessagesPrice updatepaidmessagesprice) {
-        long j;
-        if (tL_error != null) {
-            this.e.b(false);
-            h41.e0(tL_error);
-            return;
-        }
-        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-        getMessagesController().d4(updates.chats, false);
-        getMessagesController().Z3(updates, false);
-        if (!this.isFinished && !this.finishing) {
-            ta2 ta2Var = this.s;
-            if (ta2Var != null) {
-                if (updatepaidmessagesprice.suggestions_allowed) {
-                    j = updatepaidmessagesprice.send_paid_messages_stars;
-                } else {
-                    j = -1;
-                }
-                ta2Var.run(j);
-            }
-            finishFragment();
-        }
+    public eq8(kq8 kq8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
+        this.b = kq8Var;
+        this.c = z;
+        this.d = pollAnswer;
+        this.e = eVar;
+        this.f = arrayList;
     }
 
     @Override
-    public final View createView(Context context) {
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(fg6.M0(2131746771, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new mw5(this, (byte) 25));
-        this.e = this.simpleActionBar.C(1, fg6.M0(2131745619, null), null, null);
-        Z(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        qwb.h(svb.a7, null, frameLayout);
-        FrameLayout frameLayout2 = (FrameLayout) this.fragmentView;
-        pua puaVar = new pua(context, this.resourceProvider);
-        this.b = puaVar;
-        int i = svb.d6;
-        qwb.h(i, getResourceProvider(), puaVar);
-        w96 w96Var = new w96(context, this, null, true, true);
-        this.c = w96Var;
-        w96Var.setPadding(ul.M(16.0f), ul.M(12.0f), ul.M(16.0f), 0);
-        qwb.h(i, getResourceProvider(), this.c);
-        this.c.b(true);
-        this.c.d(0, null, false);
-        mhc mhcVar = new mhc(context, this.currentAccount, this.classGuid, false, new hp8(this, (byte) 2), new dq8(this, (byte) 2), null, this.resourceProvider);
-        this.d = mhcVar;
-        mhcVar.y1();
-        frameLayout2.addView(this.d, n0f.e(-1, -1, 51));
-        return this.fragmentView;
-    }
-
-    public final void d0() {
-        long j;
-        long j2;
-        if (!this.e.y.f) {
-            if (!b0()) {
-                finishFragment();
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.f;
+        e eVar = this.e;
+        TLRPC.PollAnswer pollAnswer = this.d;
+        boolean z = this.c;
+        kq8 kq8Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    eVar.getSendMessagesHelper().v0(kq8Var.I, null, null);
+                } else {
+                    arrayList.remove(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(kq8Var.I, arrayList, null);
+                }
+                kq8Var.b(true);
                 return;
-            }
-            this.e.b(true);
-            TL_stars.updatePaidMessagesPrice updatepaidmessagesprice = new TL_stars.updatePaidMessagesPrice();
-            qh7 messagesController = getMessagesController();
-            long j3 = this.a;
-            updatepaidmessagesprice.channel = messagesController.h1(j3);
-            boolean z = this.n;
-            if (z) {
-                j = this.r;
-            } else {
-                j = 0;
-            }
-            updatepaidmessagesprice.send_paid_messages_stars = j;
-            updatepaidmessagesprice.suggestions_allowed = z;
-            getConnectionsManager().sendRequest(updatepaidmessagesprice, new iq7(this, updatepaidmessagesprice, (byte) 9));
-            TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(j3));
-            if (M0 != null) {
-                boolean z2 = this.n;
-                int i = M0.flags2;
-                if (z2) {
-                    M0.flags2 = i | 65536;
-                    M0.broadcast_messages_allowed = true;
+            default:
+                if (!z) {
+                    ArrayList arrayList2 = new ArrayList(1);
+                    arrayList2.add(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(kq8Var.I, arrayList2, null);
                 } else {
-                    M0.flags2 = i & (-65537);
-                    M0.broadcast_messages_allowed = false;
+                    arrayList.add(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(kq8Var.I, arrayList, null);
                 }
-                getMessagesController().b4(M0, true);
-                TLRPC.Chat M02 = getMessagesController().M0(Long.valueOf(M0.linked_monoforum_id));
-                if (M02 != null) {
-                    boolean z3 = this.n;
-                    int i2 = M02.flags2;
-                    if (z3) {
-                        M02.flags2 = i2 | 16384;
-                        M02.send_paid_messages_stars = this.r;
-                    } else {
-                        M02.flags2 = i2 & (-16385);
-                        M02.send_paid_messages_stars = 0L;
-                    }
-                    getMessagesController().b4(M02, true);
-                }
-            }
-            ta2 ta2Var = this.s;
-            if (ta2Var != null) {
-                if (this.n) {
-                    j2 = this.r;
-                } else {
-                    j2 = -1;
-                }
-                ta2Var.run(j2);
-            }
+                kq8Var.b(true);
+                return;
         }
     }
 
-    @Override
-    public final ce9 getListViewForSimpleGlass() {
-        return this.d;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return !b0();
-    }
-
-    @Override
-    public final boolean onBackPressed(boolean z) {
-        if (b0()) {
-            if (z) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = fg6.M0(2131743432, null);
-                wd wdVar = alertDialog$Builder.a;
-                wdVar.S = M0;
-                wdVar.U = fg6.M0(2131748214, null);
-                alertDialog$Builder.j(fg6.M0(2131754201, null), new dq8(this, (byte) 0));
-                alertDialog$Builder.g(fg6.M0(2131751364, null), new dq8(this, (byte) 1));
-                showDialog(wdVar);
-            }
-            return false;
-        }
-        return super.onBackPressed(z);
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        hhc hhcVar;
-        super.onFragmentCreate();
-        mhc mhcVar = this.d;
-        if (mhcVar != null && (hhcVar = mhcVar.h3) != null) {
-            hhcVar.O(false);
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public eq8(kq8 kq8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
+        this.b = kq8Var;
+        this.c = z;
+        this.e = eVar;
+        this.f = arrayList;
+        this.d = pollAnswer;
     }
 }

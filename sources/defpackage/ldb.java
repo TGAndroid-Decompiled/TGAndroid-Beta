@@ -1,33 +1,27 @@
 package defpackage;
 public final class ldb implements Runnable {
-    public final byte a;
-    public final odb b;
+    public final mdb a;
 
-    public ldb(odb odbVar, byte b) {
-        this.a = b;
-        this.b = odbVar;
+    public ldb(mdb mdbVar) {
+        this.a = mdbVar;
+    }
+
+    public final void a() {
+        mdb mdbVar = this.a;
+        if (mdbVar.R) {
+            return;
+        }
+        mdbVar.R = true;
+        mdbVar.J.clear();
+        mdbVar.K.clear();
+        mdbVar.G.clear();
+        mdbVar.F.clear();
+        mdbVar.H.clear();
+        mdbVar.I.clear();
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        odb odbVar = this.b;
-        switch (b) {
-            case 0:
-                odbVar.u = false;
-                odbVar.w = true;
-                yt7.f(odbVar.c).k(332, odbVar, Boolean.FALSE);
-                return;
-            case 1:
-                odbVar.z = false;
-                return;
-            case 2:
-                odbVar.k.clear();
-                odbVar.d(true);
-                return;
-            default:
-                yt7.f(odbVar.c).k(332, odbVar);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ldb.run():void");
     }
 }

@@ -1,42 +1,62 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.graphics.Rect;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class m7a extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final Integer b;
-    public final r8a c;
+public final class m7a implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final m9a b;
 
-    public m7a(r8a r8aVar, Integer num) {
-        this.c = r8aVar;
-        this.b = num;
+    public m7a(m9a m9aVar, byte b) {
+        this.a = b;
+        this.b = m9aVar;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        float intValue;
-        r8a r8aVar = this.c;
-        byte b = r8aVar.e1;
-        Integer num = this.b;
-        if (num == null) {
-            intValue = view.getWidth() / 2.0f;
-        } else {
-            intValue = num.intValue();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        m9a m9aVar = this.b;
+        switch (b) {
+            case 0:
+                m9aVar.getClass();
+                m9aVar.E(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                f8a f8aVar = m9aVar.b0;
+                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                m9aVar.setTranslationY((1.0f - floatValue) * bm.M(8.0f));
+                View view = m9aVar.n0;
+                if (view != null) {
+                    view.setAlpha(floatValue);
+                }
+                q82 q82Var = m9aVar.o0;
+                if (q82Var != null) {
+                    q82Var.setAlpha(floatValue * floatValue);
+                }
+                f8aVar.setAlpha(floatValue);
+                f8aVar.invalidate();
+                m9aVar.invalidate();
+                return;
+            case 2:
+                m9aVar.l();
+                return;
+            default:
+                View view2 = m9aVar.u0;
+                if (view2 != null) {
+                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                }
+                int v = nwb.v(nwb.w0(nwb.G8, m9aVar.a1), vo2.o(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
+                View view3 = m9aVar.n0;
+                if (view3 != null) {
+                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
+                }
+                q82 q82Var2 = m9aVar.o0;
+                if (q82Var2 != null) {
+                    q82Var2.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
+                    return;
+                }
+                return;
         }
-        float M = intValue + ul.M(20.0f);
-        float width = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
-        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
-        boolean m = r8aVar.m();
-        Rect rect = this.a;
-        if (m) {
-            int paddingLeft = (int) ((M - (r8aVar.b1 * M)) + view.getPaddingLeft());
-            float A = xg4.A(1.0f, r8aVar.c1, height, view.getPaddingTop());
-            rect.set(paddingLeft, (int) xg4.A(1.0f, r8aVar.c1, ul.M(b), A), (int) (((width - M) * r8aVar.b1) + view.getPaddingLeft() + M), (int) xg4.A(1.0f, r8aVar.c1, ul.M(b), view.getPaddingTop() + height));
-        } else {
-            rect.set((int) ((M - (r8aVar.b1 * M)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width - M) * r8aVar.b1) + view.getPaddingLeft() + M), (int) ((height * r8aVar.c1) + view.getPaddingTop()));
-        }
-        outline.setRoundRect(rect, ul.M(12.0f));
     }
 }

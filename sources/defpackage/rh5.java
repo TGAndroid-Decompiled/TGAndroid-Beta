@@ -1,42 +1,46 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class rh5 implements TextWatcher {
-    public final sh5 a;
+import android.view.View;
+public final class rh5 implements cu4, vd, gz7 {
+    public final byte a;
+    public final ei5 b;
 
-    public rh5(sh5 sh5Var) {
-        this.a = sh5Var;
+    public rh5(ei5 ei5Var, byte b) {
+        this.a = b;
+        this.b = ei5Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        String trim = editable.toString().trim();
-        sh5 sh5Var = this.a;
-        wh5 wh5Var = sh5Var.h;
-        if (sh5Var.c != 0) {
-            wh5Var.getConnectionsManager().cancelRequest(sh5Var.c, true);
-            sh5Var.c = 0;
-        }
-        zh4 zh4Var = sh5Var.d;
-        if (zh4Var != null) {
-            ul.r(zh4Var);
-        }
-        sh5Var.e = null;
-        if (trim.isEmpty()) {
-            wh5Var.i0(null);
-            return;
-        }
-        zh4 zh4Var2 = new zh4(this, trim, (byte) 29);
-        sh5Var.d = zh4Var2;
-        ul.f3(zh4Var2, 300L);
+    public final void a(int i) {
+        ei5 ei5Var = this.b;
+        ei5Var.b.a(Math.min(i, ei5Var.d0));
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final sbd f0(View view, sbd sbdVar) {
+        int i = bm.I0(sbdVar, false).d;
+        ei5 ei5Var = this.b;
+        ei5Var.n0 = i;
+        m91 m91Var = ei5Var.G;
+        if (m91Var != null) {
+            m91Var.setPadding(0, 0, 0, i);
+        }
+        ei5Var.l0();
+        ei5Var.j0();
+        return sbd.b;
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void m(de deVar, int i) {
+        byte b = this.a;
+        ei5 ei5Var = this.b;
+        switch (b) {
+            case 1:
+                ei5Var.s0();
+                return;
+            default:
+                ei5Var.finishFragment();
+                return;
+        }
     }
 }

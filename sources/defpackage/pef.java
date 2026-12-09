@@ -1,40 +1,47 @@
 package defpackage;
 public abstract class pef {
-    public void a(bdf bdfVar, bdf bdfVar2) {
-        bdfVar.b = bdfVar2;
-    }
-
-    public void b(bdf bdfVar, Thread thread) {
-        bdfVar.a = thread;
-    }
-
-    public boolean c(bif bifVar, ipe ipeVar, ipe ipeVar2) {
-        synchronized (bifVar) {
-            if (bifVar.b == ipeVar) {
-                bifVar.b = ipeVar2;
-                return true;
-            }
-            return false;
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
         }
+        if (i >= 0) {
+            if (i2 < 0) {
+                jh6.j(op9.k(i2, "negative size: "));
+                return;
+            }
+            a = qef.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = qef.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
     }
 
-    public boolean d(bif bifVar, Object obj, Object obj2) {
-        synchronized (bifVar) {
-            if (bifVar.a == obj) {
-                bifVar.a = obj2;
-                return true;
-            }
-            return false;
+    public static void b(int i, int i2, int i3) {
+        String c;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
         }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                c = qef.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                c = c(i2, i3, "end index");
+            }
+        } else {
+            c = c(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(c);
     }
 
-    public boolean e(bif bifVar, bdf bdfVar, bdf bdfVar2) {
-        synchronized (bifVar) {
-            if (bifVar.c == bdfVar) {
-                bifVar.c = bdfVar2;
-                return true;
-            }
-            return false;
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return qef.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
+        if (i2 >= 0) {
+            return qef.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        jh6.j(op9.k(i2, "negative size: "));
+        return null;
     }
 }

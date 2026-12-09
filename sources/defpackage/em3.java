@@ -1,70 +1,192 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Rect;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-public final class em3 extends atb {
-    public long E;
-    public int F;
-    public int G;
-    public final im3 H;
-    public boolean x;
-    public float y;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.ui.Components.FragmentContextView;
+public class em3 extends jn implements fwb {
+    public FragmentContextView E;
+    public boolean F;
+    public boolean G;
+    public qm0 s;
+    private final Path w;
+    public final RectF x;
+    public int y;
 
-    public em3(im3 im3Var, Context context) {
+    public em3(Context context) {
         super(context);
-        this.H = im3Var;
+        this.w = new Path();
+        this.x = new RectF();
+        this.y = 24;
+        setOrientation(1);
+        updateColors();
     }
 
     @Override
-    public final void a() {
-        im3 im3Var = this.H;
-        Drawable drawable = im3Var.P;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            Drawable drawable2 = im3Var.P;
-            int i = this.F;
-            drawable2.setBounds(i, this.G, bounds.width() + i, bounds.height() + this.G);
-        }
-    }
-
-    @Override
-    public final void b() {
-        im3 im3Var = this.H;
-        Drawable drawable = im3Var.P;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            int M = (int) (this.y * ul.M(3.0f));
-            int i = bounds.left;
-            this.F = i;
-            int i2 = bounds.top;
-            this.G = i2;
-            im3Var.P.setBounds(i + M, ul.M(1.0f) + i2, bounds.width() + this.F + M, bounds.height() + ul.M(1.0f) + this.G);
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.E;
-            if (j > 17) {
-                j = 17;
+    public void dispatchDraw(Canvas canvas) {
+        boolean z;
+        int currentStyle;
+        FragmentContextView fragmentContextView;
+        Canvas canvas2 = canvas;
+        if (getMetadata().c.a != 0.0f) {
+            qm0 qm0Var = this.s;
+            if (qm0Var != null) {
+                qm0Var.draw(canvas2);
             }
-            this.E = elapsedRealtime;
-            boolean z = this.x;
-            float f = this.y;
-            if (!z) {
-                float f2 = (((float) j) / 664.0f) + f;
-                this.y = f2;
-                if (f2 >= 1.0f) {
-                    this.x = true;
-                    this.y = 1.0f;
+            FragmentContextView fragmentContextView2 = this.E;
+            uc6 uc6Var = this.c;
+            View view = null;
+            if (fragmentContextView2 != null && ((currentStyle = fragmentContextView2.getCurrentStyle()) == 3 || currentStyle == 1)) {
+                int entriesCount = getEntriesCount();
+                for (int i = 0; i < entriesCount; i++) {
+                    rc6 i2 = uc6Var.i(i);
+                    float paddingTop = getPaddingTop() + i2.b().top;
+                    View view2 = ((in) i2.a).a;
+                    float c = i2.c();
+                    if (c > 0.0f && (fragmentContextView = this.E) != null && (fragmentContextView == view2 || fragmentContextView.getParent() == view2)) {
+                        nc1 capsuleBlobDrawable = this.E.getCapsuleBlobDrawable();
+                        int M = bm.M(1.0f) + ((int) capsuleBlobDrawable.d());
+                        int i3 = -M;
+                        capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i3, (getMeasuredWidth() - getPaddingRight()) + M, bm.M(36.0f) + (M << 1) + i3);
+                        capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
+                        canvas2.save();
+                        canvas2.translate(0.0f, paddingTop);
+                        capsuleBlobDrawable.draw(canvas2);
+                        canvas2.restore();
+                        view = view2;
+                    }
                 }
+            }
+            View view3 = view;
+            canvas2.save();
+            canvas2.clipPath(this.w);
+            int entriesCount2 = getEntriesCount();
+            int i4 = 0;
+            while (i4 < entriesCount2) {
+                rc6 i5 = uc6Var.i(i4);
+                float paddingTop2 = getPaddingTop() + i5.b().top;
+                View view4 = ((in) i5.a).a;
+                float min = Math.min(1.0f, i5.c.a) * i5.c();
+                if (min > 0.0f && view3 != view4) {
+                    int alpha = nwb.j0.getAlpha();
+                    nwb.j0.setAlpha((int) (alpha * min));
+                    float f = 1.0f - min;
+                    canvas2.drawLine(getPaddingLeft() + (bm.M(16.0f) * f), paddingTop2, getWidth() - ((bm.M(16.0f) * f) + getPaddingRight()), paddingTop2, nwb.j0);
+                    nwb.j0.setAlpha(alpha);
+                }
+                i4++;
+                canvas2 = canvas;
+            }
+            if (view3 != null) {
+                z = true;
             } else {
-                float f3 = f - (((float) j) / 664.0f);
-                this.y = f3;
-                if (f3 <= 0.0f) {
-                    this.x = false;
-                    this.y = 0.0f;
-                }
+                z = false;
             }
-            getTextView().invalidate();
+            this.F = z;
+            this.G = false;
+            super.dispatchDraw(canvas);
+            canvas.restore();
+            if (view3 != null) {
+                this.G = true;
+                this.F = false;
+                super.dispatchDraw(canvas);
+            }
         }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        qm0 qm0Var;
+        if (!super.dispatchTouchEvent(motionEvent)) {
+            if (motionEvent.getAction() != 0 || (qm0Var = this.s) == null || !qm0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        FragmentContextView fragmentContextView = this.E;
+        if (fragmentContextView != null && (fragmentContextView == view || fragmentContextView.getParent() == view)) {
+            if (this.F) {
+                return false;
+            }
+        } else if (this.G) {
+            return false;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void f() {
+        k();
+        invalidate();
+    }
+
+    public final void k() {
+        float f = getMetadata().g.a;
+        float f2 = getMetadata().c.a;
+        RectF rectF = this.x;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
+        float min = Math.min(bm.M(this.y), Math.min(rectF.width(), rectF.height()) / 2.0f);
+        this.w.rewind();
+        this.w.addRoundRect(rectF, min, min, Path.Direction.CW);
+        qm0 qm0Var = this.s;
+        if (qm0Var != null) {
+            qm0Var.setAlpha((int) (f2 * 255.0f));
+            this.s.setBounds(bm.M(4.0f), bm.M(14.0f), getMeasuredWidth() - bm.M(4.0f), ((getPaddingBottom() + getPaddingTop()) + ((int) f)) - bm.M(14.0f));
+            this.s.s(Math.min(bm.M(this.y), f / 2.0f));
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    public void setBlurredBackground(qm0 qm0Var) {
+        this.s = qm0Var;
+    }
+
+    public void setCallFragmentContextView(FragmentContextView fragmentContextView) {
+        this.E = fragmentContextView;
+        fragmentContextView.getCapsuleBlobDrawable().setCallback(this);
+    }
+
+    public void setDefaultRadiusDp(int i) {
+        this.y = i;
+    }
+
+    @Override
+    public final void updateColors() {
+        qm0 qm0Var = this.s;
+        if (qm0Var != null) {
+            qm0Var.updateColors();
+        }
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable)) {
+            FragmentContextView fragmentContextView = this.E;
+            if (fragmentContextView == null || fragmentContextView.getCapsuleBlobDrawable() != drawable) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

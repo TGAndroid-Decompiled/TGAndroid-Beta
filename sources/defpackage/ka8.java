@@ -1,50 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-public final class ka8 extends myb {
-    public final byte I = 1;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.p;
+public final class ka8 implements ta8 {
+    public final Runnable a;
+    public final p b;
 
-    public ka8(Context context, fp5 fp5Var, int i) {
-        super(context, fp5Var, i);
-    }
-
-    public final void b(Canvas canvas) {
-        super.draw(canvas);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        switch (this.I) {
-            case 0:
-                if (canvas.isHardwareAccelerated()) {
-                    super.draw(canvas);
-                    return;
-                } else {
-                    wpc.a(canvas, this, new cn7(this, (byte) 10));
-                    return;
-                }
-            default:
-                super.draw(canvas);
-                return;
-        }
+    public ka8(p pVar, Runnable runnable) {
+        this.b = pVar;
+        this.a = runnable;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.I) {
-            case 1:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        String str3;
+        p pVar = this.b;
+        pVar.z0 = tL_paymentSavedCredentialsCard;
+        pVar.x0 = str;
+        pVar.V0 = z;
+        pVar.y0 = str2;
+        pVar.K0 = tL_inputPaymentCredentialsGooglePay;
+        rtb[] rtbVarArr = pVar.Z;
+        rtb rtbVar = rtbVarArr[0];
+        if (rtbVar != null) {
+            rtbVar.setVisibility(0);
+            rtb rtbVar2 = rtbVarArr[0];
+            String str4 = pVar.y0;
+            if (str4 != null && str4.length() > 1) {
+                str3 = pVar.y0.substring(0, 1).toUpperCase() + pVar.y0.substring(1);
+            } else {
+                str3 = pVar.y0;
+            }
+            rtbVar2.b(2131232283, str3, kh6.M0(2131747080, null), true);
+            rtb rtbVar3 = rtbVarArr[1];
+            if (rtbVar3 != null) {
+                rtbVar3.setVisibility(0);
+            }
         }
+        Runnable runnable = this.a;
+        if (runnable != null) {
+            runnable.run();
+        }
+        return false;
     }
 
-    public ka8(Context context, fp5 fp5Var, int i, long j, nvb nvbVar) {
-        super(context, fp5Var, i, j, nvbVar);
+    @Override
+    public final void a(TL_account.Password password) {
+    }
+
+    @Override
+    public final void b() {
+    }
+
+    @Override
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
     }
 }

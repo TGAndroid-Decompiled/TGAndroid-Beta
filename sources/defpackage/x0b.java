@@ -1,227 +1,322 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
+import android.text.SpannableStringBuilder;
+import android.util.Log;
+import android.widget.FrameLayout;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicMarkableReference;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.video.VideoAds;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class x0b extends View {
-    public final TextPaint a;
-    public final ta6 b;
-    public final Paint c;
-    public final Paint d;
-    public StaticLayout e;
-    public boolean f;
-    public int h;
-    public int n;
-    public BitmapShader r;
-    public Matrix s;
-    public Matrix w;
-    public CharSequence x;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class x0b implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public x0b(Context context) {
-        super(context);
-        this.h = ul.M(6.0f);
-        this.n = ul.M(2.0f);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(ul.M(13.0f));
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setPathEffect(new CornerPathEffect(ul.M(9.66f)));
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        paint2.setPathEffect(new CornerPathEffect(ul.M(9.66f)));
-        this.b = new ta6(true);
+    public x0b(ctb ctbVar, de deVar, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 11;
+        this.b = ctbVar;
+        this.e = deVar;
+        this.d = tLObject;
+        this.c = tL_error;
     }
 
-    public final void a(int i, CharSequence charSequence) {
-        if (i <= 0) {
-            this.x = charSequence;
+    private final void a() {
+        dcc dccVar = (dcc) this.b;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
+        TLObject tLObject = (TLObject) this.d;
+        TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) this.e;
+        nbc nbcVar = dccVar.u1;
+        ccc cccVar = dccVar.D1;
+        dccVar.h1 = null;
+        if (tL_error != null && "TRANSLATIONS_DISABLED_ALT".equalsIgnoreCase(tL_error.text)) {
+            dccVar.P0();
             return;
         }
-        this.e = new StaticLayout(charSequence, this.a, i - ul.M(18.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-        ta6 ta6Var = this.b;
-        ta6Var.rewind();
-        int i2 = this.h;
-        int i3 = this.n;
-        ta6Var.e = i2;
-        ta6Var.f = i3;
-        if (this.f) {
-            ta6Var.e(null, 0, 0.0f, 0.0f);
-            float width = this.e.getWidth();
-            float f = Float.MIN_VALUE;
-            float f2 = 0.0f;
-            for (int i4 = 0; i4 < this.e.getLineCount(); i4++) {
-                width = Math.min(width, this.e.getLineLeft(i4));
-                f = Math.min(f, this.e.getLineTop(i4));
-                f2 = Math.max(f2, this.e.getLineRight(i4));
-                this.e.getLineBottom(i4);
+        if (tLObject instanceof TLRPC.TL_messages_translateResult) {
+            TLRPC.TL_messages_translateResult tL_messages_translateResult = (TLRPC.TL_messages_translateResult) tLObject;
+            if (!tL_messages_translateResult.result.isEmpty() && tL_messages_translateResult.result.get(0) != null && tL_messages_translateResult.result.get(0).text != null) {
+                dccVar.K1 = false;
+                TLRPC.TL_textWithEntities H0 = dcc.H0(tL_textWithEntities, tL_messages_translateResult.result.get(0));
+                SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(H0.text);
+                pa7.b(valueOf, H0.entities, false, true, false, false, 0);
+                dccVar.v1.setText(dccVar.I0(valueOf));
+                cccVar.D(nbcVar);
+                return;
             }
-            this.b.addRect(width, f, f2, this.e.getHeight(), Path.Direction.CW);
-        } else {
-            ta6Var.e(this.e, 0, 0.0f, 0.0f);
-            StaticLayout staticLayout = this.e;
-            staticLayout.getSelectionPath(0, staticLayout.getText().length(), ta6Var);
-            ta6Var.a();
         }
-        invalidate();
+        if (dccVar.K1) {
+            dccVar.dismiss();
+            dv7.e().k(dv7.U4, 1, kh6.M0(2131743534, null));
+            return;
+        }
+        kwb.x(null, 2131743534, new m41((FrameLayout) dccVar.b, dccVar.H0), null);
+        ybc ybcVar = dccVar.s1.e;
+        String str = dccVar.r1;
+        dccVar.q1 = str;
+        ybcVar.setText(dcc.F0(str, null, null, false));
+        cccVar.D(nbcVar);
     }
 
-    public final void b(int i, TL_stars.SavedStarGift savedStarGift) {
-        int i2;
-        if (savedStarGift != null && savedStarGift.from_id != null && (savedStarGift.gift instanceof TL_stars.TL_starGiftUnique)) {
-            setVisibility(0);
-            long e = uic.h(i).e();
-            long n = ai3.n(savedStarGift.from_id);
-            long n2 = ai3.n(savedStarGift.gift.owner_id);
-            if (e == n) {
-                if (savedStarGift.gift.crafted) {
-                    i2 = 2131749390;
+    private final void b() {
+        ndc ndcVar = (ndc) this.b;
+        pa7 pa7Var = (pa7) this.c;
+        e31 e31Var = (e31) this.d;
+        pa7Var.k.originalLanguage = "und";
+        ndcVar.getMessagesStorage().a2(e31Var.a, pa7Var.k);
+        ndcVar.M.remove(e31Var);
+        ((zq2) this.e).a("und");
+    }
+
+    private final void c() {
+        ndc ndcVar = (ndc) this.b;
+        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) this.c;
+        storyItem.detectedLng = (String) this.d;
+        ndcVar.getMessagesController().O1().k.h(storyItem.dialogId, storyItem);
+        ndcVar.K.remove((ldc) this.e);
+    }
+
+    private final void d() {
+        ((TwoStepVerificationActivity) this.b).o0((byte[]) this.c, (TLObject) this.d, (byte[]) this.e);
+    }
+
+    private final void e() {
+        String G;
+        fgc fgcVar = (fgc) this.b;
+        String str = (String) this.e;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
+        if (((TLObject) this.d) instanceof TLRPC.TL_boolTrue) {
+            fgcVar.l0(new rqb(fgcVar, str, (byte) 25));
+        } else if (tL_error != null && !tL_error.text.startsWith("CODE_INVALID")) {
+            if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                int intValue = Utilities.z(tL_error.text).intValue();
+                if (intValue < 60) {
+                    G = kh6.G(intValue, "Seconds", new Object[0]);
                 } else {
-                    i2 = 2131749391;
+                    G = kh6.G(intValue / 60, "Minutes", new Object[0]);
                 }
-                set(ul.U2(fg6.a0(null, null, i2, fg6.r(savedStarGift.date, false))));
-                return;
-            } else if (e == n2) {
-                set(ul.U2(fg6.a0(null, null, 2131749357, ai3.r(i, n), fg6.r(savedStarGift.date, false))));
-                return;
-            } else {
-                set(ul.U2(fg6.a0(null, null, 2131749356, ai3.r(i, n), ai3.r(i, n2), fg6.r(savedStarGift.date, false))));
+                fgcVar.L0(kh6.M0(2131743519, null), kh6.a0("FloodWaitTime", null, 2131750639, G));
                 return;
             }
-        }
-        setVisibility(8);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Matrix matrix;
-        super.onDraw(canvas);
-        if (this.e != null) {
-            canvas.save();
-            canvas.translate((getWidth() - this.e.getWidth()) / 2.0f, ul.M(16.0f));
-            Matrix matrix2 = this.s;
-            if (matrix2 != null) {
-                matrix2.reset();
-                this.w.reset();
-                x0b x0bVar = this;
-                while (true) {
-                    matrix = this.w;
-                    if (x0bVar == 0) {
-                        break;
-                    }
-                    matrix.postConcat(x0bVar.getMatrix());
-                    if (x0bVar.getParent() instanceof View) {
-                        x0bVar = (View) x0bVar.getParent();
-                    } else {
-                        x0bVar = 0;
-                    }
-                }
-                matrix.invert(this.s);
-                this.s.preTranslate((-this.h) / 2, -ul.M(16.0f));
-                this.s.preScale(12.0f, 12.0f);
-                this.r.setLocalMatrix(this.s);
-            }
-            Paint paint = this.c;
-            ta6 ta6Var = this.b;
-            canvas.drawPath(ta6Var, paint);
-            int r1 = svb.r1(0.35f, -16777216);
-            Paint paint2 = this.d;
-            paint2.setColor(r1);
-            canvas.drawPath(ta6Var, paint2);
-            this.e.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int height;
-        int size = View.MeasureSpec.getSize(i);
-        CharSequence charSequence = this.x;
-        if (charSequence != null) {
-            a(size, charSequence);
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-        StaticLayout staticLayout = this.e;
-        if (staticLayout == null) {
-            height = 0;
+            fgcVar.L0(kh6.M0(2131743519, null), tL_error.text);
         } else {
-            height = staticLayout.getHeight() + ul.M(32.0f);
+            fgcVar.D0();
         }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(height, 1073741824));
-        setPivotX(getMeasuredWidth() / 2.0f);
-        setPivotY(getMeasuredHeight());
     }
 
-    public void set(k97 k97Var) {
-        TLRPC.Message message;
-        int i;
-        if (k97Var != null && (message = k97Var.k) != null && message.action != null) {
-            int i2 = k97Var.K1;
-            long e = uic.h(i2).e();
-            TLRPC.MessageAction messageAction = k97Var.k.action;
-            if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
-                TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) messageAction;
-                setVisibility(8);
+    private final void f() {
+        lhc lhcVar = (lhc) this.b;
+        HashSet hashSet = (HashSet) this.d;
+        ArrayList arrayList = (ArrayList) this.e;
+        int i = lhcVar.a;
+        xi7.s1(i).k4((ArrayList) this.c, true);
+        ArrayList arrayList2 = lhcVar.b;
+        boolean isEmpty = arrayList2.isEmpty();
+        int i2 = 0;
+        while (i2 < arrayList2.size()) {
+            khc khcVar = (khc) arrayList2.get(i2);
+            if (khcVar == null || khcVar.a() <= 0 || hashSet.contains(Long.valueOf(khcVar.b))) {
+                arrayList2.remove(i2);
+                i2--;
+            }
+            i2++;
+        }
+        arrayList2.addAll(arrayList);
+        boolean isEmpty2 = arrayList2.isEmpty();
+        lhcVar.c = true;
+        lhcVar.d = false;
+        if (isEmpty != isEmpty2) {
+            dv7.f(i).k(dv7.g3, new Object[0]);
+        }
+        lhcVar.e();
+        if (lhcVar.e) {
+            lhcVar.e = false;
+            lhcVar.d();
+        }
+    }
+
+    private final void g() {
+        String e;
+        BufferedWriter bufferedWriter;
+        xs2 xs2Var = (xs2) this.b;
+        String str = (String) this.c;
+        Map map = (Map) this.d;
+        List list = (List) this.e;
+        tl7 tl7Var = (tl7) xs2Var.a;
+        AtomicMarkableReference atomicMarkableReference = (AtomicMarkableReference) xs2Var.h;
+        if (((String) atomicMarkableReference.getReference()) != null) {
+            tl7Var.i(str, (String) atomicMarkableReference.getReference());
+        }
+        if (!map.isEmpty()) {
+            tl7Var.h(str, map, false);
+        }
+        if (!list.isEmpty()) {
+            File b = tl7Var.a.b(str, "rollouts-state");
+            if (list.isEmpty()) {
+                tl7.g(b, "Rollout state is empty for session: " + str);
                 return;
-            } else if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
-                TLRPC.Peer peer = tL_messageActionStarGiftUnique.from_id;
-                if (peer == null) {
-                    setVisibility(8);
+            }
+            BufferedWriter bufferedWriter2 = null;
+            try {
+                try {
+                    e = tl7.e(list);
+                    bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b), tl7.b));
+                } catch (Throwable th) {
+                    th = th;
+                }
+            } catch (Exception e2) {
+                e = e2;
+            }
+            try {
+                bufferedWriter.write(e);
+                bufferedWriter.flush();
+                ip2.b(bufferedWriter, "Failed to close rollouts state file.");
+            } catch (Exception e3) {
+                e = e3;
+                bufferedWriter2 = bufferedWriter;
+                Log.w("FirebaseCrashlytics", "Error serializing rollouts state.", e);
+                tl7.f(b);
+                ip2.b(bufferedWriter2, "Failed to close rollouts state file.");
+            } catch (Throwable th2) {
+                th = th2;
+                bufferedWriter2 = bufferedWriter;
+                ip2.b(bufferedWriter2, "Failed to close rollouts state file.");
+                throw th;
+            }
+        }
+    }
+
+    private final void h() {
+        e Q;
+        akc akcVar = (akc) this.b;
+        String str = (String) this.e;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
+        TLObject tLObject = (TLObject) this.d;
+        int i = akcVar.a;
+        ArrayList arrayList = (ArrayList) akcVar.c.remove(str);
+        if (arrayList != null) {
+            int i2 = 0;
+            if (tL_error != null) {
+                String str2 = tL_error.text;
+                if (str2 != null && "STARREF_EXPIRED".equals(str2)) {
+                    while (i2 < arrayList.size()) {
+                        ((glc) arrayList.get(i2)).a(Long.MAX_VALUE);
+                        i2++;
+                    }
                     return;
                 }
-                long n = ai3.n(peer);
-                long n2 = ai3.n(tL_messageActionStarGiftUnique.peer);
-                if (e == n) {
-                    if (!tL_messageActionStarGiftUnique.craft && !tL_messageActionStarGiftUnique.gift.crafted) {
-                        i = 2131749391;
-                    } else {
-                        i = 2131749390;
-                    }
-                    set(ul.U2(fg6.a0(null, null, i, fg6.r(k97Var.k.date, false))));
-                } else if (e == n2) {
-                    set(ul.U2(fg6.a0(null, null, 2131749357, ai3.r(i2, n), fg6.r(k97Var.k.date, false))));
-                } else {
-                    set(ul.U2(fg6.a0(null, null, 2131749356, ai3.r(i2, n), ai3.r(i2, n2), fg6.r(k97Var.k.date, false))));
+                while (i2 < arrayList.size()) {
+                    ((glc) arrayList.get(i2)).a(null);
+                    i2++;
                 }
-                setVisibility(0);
-                return;
-            } else {
-                setVisibility(8);
+                String str3 = tL_error.text;
+                if (str3 != null && str3.contains("FLOOD_WAIT") && (Q = LaunchActivity.Q()) != null) {
+                    kwb.x(null, 2131750640, m41.b0(Q), null);
+                    return;
+                }
                 return;
             }
+            TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject;
+            xi7.s1(i).k4(tL_contacts_resolvedPeer.users, false);
+            xi7.s1(i).d4(tL_contacts_resolvedPeer.chats, false);
+            ml7.a0(i).o1(tL_contacts_resolvedPeer.users, tL_contacts_resolvedPeer.chats, false, true);
+            long C1 = pa7.C1(tL_contacts_resolvedPeer.peer);
+            akcVar.b.put(str, new zjc(C1));
+            while (i2 < arrayList.size()) {
+                ((glc) arrayList.get(i2)).a(Long.valueOf(C1));
+                i2++;
+            }
         }
-        setVisibility(8);
     }
 
-    public void setFullRect(boolean z) {
-        this.f = z;
+    private final void i() {
+        ((VideoAds) this.b).lambda$show$14((Context) this.c, (TLRPC.TL_sponsoredMessage) this.d, (wz5) this.e);
     }
 
-    public void setRoundRadius(float f) {
-        this.c.setPathEffect(new CornerPathEffect(f));
-        this.d.setPathEffect(new CornerPathEffect(f));
+    private final void j() {
+        VoIPPreNotificationService.lambda$acknowledge$2((TLObject) this.d, (TLRPC.TL_error) this.c, (Context) this.b, (Runnable) this.e);
+    }
+
+    private final void k() {
+        ((VoIPService) this.b).lambda$startGroupCheckShortpoll$66((TLRPC.TL_error) this.c, (TLObject) this.d, (TL_phone.checkGroupCall) this.e);
+    }
+
+    private final void l() {
+        ((VoIPService) this.b).lambda$startConferenceGroupCall$34((TLObject) this.d, (k5) this.e, (TLRPC.TL_error) this.c);
+    }
+
+    private final void m() {
+        ((VoIPService) this.b).lambda$startOutgoingCall$9((TLRPC.TL_error) this.c, (TLObject) this.d, (byte[]) this.e);
     }
 
     @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        invalidate();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x0b.run():void");
     }
 
-    public void set(CharSequence charSequence) {
-        a(getMeasuredWidth(), charSequence);
+    public x0b(akc akcVar, String str, TLRPC.TL_error tL_error, TLObject tLObject) {
+        this.a = (byte) 23;
+        this.b = akcVar;
+        this.e = str;
+        this.c = tL_error;
+        this.d = tLObject;
+    }
+
+    public x0b(Context context, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 25;
+        this.d = tLObject;
+        this.c = tL_error;
+        this.b = context;
+        this.e = runnable;
+    }
+
+    public x0b(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    public x0b(Object obj, TLObject tLObject, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = tLObject;
+        this.c = obj2;
+        this.e = obj3;
+    }
+
+    public x0b(Object obj, TLObject tLObject, Object obj2, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = tLObject;
+        this.e = obj2;
+        this.c = tL_error;
+    }
+
+    public x0b(TLObject tLObject, lwb lwbVar, mwb mwbVar, TLRPC.TL_theme tL_theme) {
+        this.a = (byte) 12;
+        this.d = tLObject;
+        this.b = lwbVar;
+        this.c = mwbVar;
+        this.e = tL_theme;
     }
 }

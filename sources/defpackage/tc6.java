@@ -1,56 +1,33 @@
 package defpackage;
+public final class tc6 {
+    public final qc6 a;
+    public final rlc b = new rlc(0.0f);
+    public final rlc c = new rlc(0.0f);
+    public final rlc d = new rlc(0.0f);
+    public final rlc e = new rlc(0.0f);
+    public final rlc f = new rlc(0.0f);
+    public final rlc g = new rlc(0.0f);
 
-import java.util.AbstractList;
-import java.util.ListIterator;
-public final class tc6 extends pac implements ListIterator {
-    public final byte b;
-    public final AbstractList c;
-
-    public tc6(AbstractList abstractList, ListIterator listIterator, byte b) {
-        super(listIterator);
-        this.b = b;
-        this.c = abstractList;
+    public tc6(uc6 uc6Var, qc6 qc6Var) {
+        this.a = qc6Var;
     }
 
-    @Override
-    public final Object a(Object obj) {
-        byte b = this.b;
-        AbstractList abstractList = this.c;
-        switch (b) {
-            case 0:
-                return ((uc6) abstractList).b.apply(obj);
-            default:
-                return ((vc6) abstractList).b.apply(obj);
+    public final void a(int i, boolean z) {
+        float f = 0.0f;
+        rlc rlcVar = this.c;
+        rlc rlcVar2 = this.b;
+        if (z) {
+            rlcVar2.c = i;
+            if (i > 0) {
+                f = 1.0f;
+            }
+            rlcVar.c = f;
+            return;
         }
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        return ((ListIterator) this.a).hasPrevious();
-    }
-
-    @Override
-    public final int nextIndex() {
-        return ((ListIterator) this.a).nextIndex();
-    }
-
-    @Override
-    public final Object previous() {
-        return a(((ListIterator) this.a).previous());
-    }
-
-    @Override
-    public final int previousIndex() {
-        return ((ListIterator) this.a).previousIndex();
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        rlcVar2.d(i);
+        if (i > 0) {
+            f = 1.0f;
+        }
+        rlcVar.d(f);
     }
 }

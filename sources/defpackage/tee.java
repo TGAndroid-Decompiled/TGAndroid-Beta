@@ -1,3 +1,3 @@
 package defpackage;
-public final class tee extends l0f {
+public final class tee extends f1f {
 }

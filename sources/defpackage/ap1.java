@@ -1,37 +1,29 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.IdentityHashMap;
-import java.util.function.ToIntFunction;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.ProfileActivity;
-public final class ap1 implements ToIntFunction {
+import org.telegram.tgnet.TLRPC;
+public final class ap1 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final kw1 b;
+    public final TLRPC.User c;
 
-    public ap1(Object obj, byte b) {
+    public ap1(kw1 kw1Var, TLRPC.User user, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = kw1Var;
+        this.c = user;
     }
 
     @Override
-    public final int applyAsInt(Object obj) {
+    public final void run() {
         byte b = this.a;
-        Object obj2 = this.b;
+        TLRPC.User user = this.c;
+        kw1 kw1Var = this.b;
         switch (b) {
             case 0:
-                return ((Integer) ((HashMap) obj2).get((View) obj)).intValue();
-            case 1:
-                RectF rectF = ProfileActivity.s7;
-                return ((Integer) ((ArrayList) obj2).get(((Integer) obj).intValue())).intValue();
-            case 2:
-                return ((SpannableStringBuilder) obj2).getSpanStart((ds9) obj);
+                kw1Var.presentFragment(kw1.ga(user.id));
+                return;
             default:
-                return ((int[]) ((IdentityHashMap) obj2).get((TL_iv.pageTableCell) obj))[1];
+                kw1Var.Ca(user);
+                return;
         }
     }
 }

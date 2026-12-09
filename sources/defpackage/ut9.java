@@ -1,104 +1,102 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.RandomAccess;
-public final class ut9 extends z2 implements RandomAccess {
-    public final Object[] a;
-    public final int b;
-    public int c;
-    public int d;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class ut9 extends FrameLayout {
+    public final yn9 a;
+    public TL_iv.pageTableCell b;
 
-    public ut9(int i, Object[] objArr) {
-        this.a = objArr;
-        if (i >= 0) {
-            if (i <= objArr.length) {
-                this.b = objArr.length;
-                this.d = i;
-                return;
-            }
-            StringBuilder m = to9.m(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
-            m.append(objArr.length);
-            throw new IllegalArgumentException(m.toString().toString());
+    public ut9(Context context, iwb iwbVar) {
+        super(context);
+        yn9 yn9Var = new yn9(context, iwbVar);
+        this.a = yn9Var;
+        yn9Var.setTextSize(1, Math.max(8, bna.R0 - 2));
+        yn9Var.setAllowNewlines(true);
+        setCompact(false);
+        addView(yn9Var, k1f.e(-1, -2, 51));
+    }
+
+    public final void a() {
+        int i;
+        int i2;
+        int i3;
+        yn9 yn9Var = this.a;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) yn9Var.getLayoutParams();
+        TL_iv.pageTableCell pagetablecell = this.b;
+        if (pagetablecell.align_right) {
+            i = 5;
+        } else if (pagetablecell.align_center) {
+            i = 1;
+        } else {
+            i = 3;
         }
-        dma.i(to9.k(i, "ring buffer filled size should not be negative but it is "));
-        throw null;
+        if (pagetablecell.valign_middle) {
+            i2 = i | 16;
+        } else if (pagetablecell.valign_bottom) {
+            i2 = i | 80;
+        } else {
+            i2 = i | 48;
+        }
+        layoutParams.gravity = i2;
+        yn9Var.setLayoutParams(layoutParams);
+        TL_iv.pageTableCell pagetablecell2 = this.b;
+        if (pagetablecell2.align_right) {
+            i3 = 53;
+        } else if (pagetablecell2.align_center) {
+            i3 = 49;
+        } else {
+            i3 = 51;
+        }
+        yn9Var.setGravity(i3);
+        yn9Var.setTypeface(null);
+    }
+
+    public final void b(org.telegram.tgnet.tl.TL_iv.pageTableCell r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ut9.b(org.telegram.tgnet.tl.TL_iv$pageTableCell):void");
     }
 
     @Override
-    public final Object get(int i) {
-        int i2 = this.d;
-        if (i >= 0 && i < i2) {
-            return this.a[(this.c + i) % this.b];
-        }
-        du3.g(f10.h(i, i2, "index: ", ", size: "));
-        return null;
-    }
-
-    @Override
-    public final int h() {
-        return this.d;
-    }
-
-    public final void i() {
-        if (20 <= this.d) {
-            int i = this.c;
-            int i2 = this.b;
-            int i3 = (i + 20) % i2;
-            Object[] objArr = this.a;
-            if (i > i3) {
-                Arrays.fill(objArr, i, i2, (Object) null);
-                Arrays.fill(objArr, 0, i3, (Object) null);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        yn9 yn9Var = this.a;
+        if (yn9Var.getVisibility() == 0 && motionEvent.getActionMasked() != 3) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            boolean z2 = false;
+            if (x >= yn9Var.getLeft() && x < yn9Var.getRight()) {
+                z = true;
             } else {
-                Arrays.fill(objArr, i, i3, (Object) null);
+                z = false;
             }
-            this.c = i3;
-            this.d -= 20;
+            if (y < yn9Var.getTop() || y >= yn9Var.getBottom()) {
+                z2 = true;
+            }
+            if (z && z2 && yn9Var.getHeight() > 0) {
+                float max = Math.max(0.0f, Math.min(y - yn9Var.getTop(), yn9Var.getHeight() - 1));
+                MotionEvent obtain = MotionEvent.obtain(motionEvent);
+                obtain.setLocation(x - yn9Var.getLeft(), max);
+                boolean onTouchEvent = yn9Var.onTouchEvent(obtain);
+                obtain.recycle();
+                return onTouchEvent;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public void setCompact(boolean z) {
+        yn9 yn9Var = this.a;
+        if (z) {
+            yn9Var.setPadding(bm.M(5.0f), bm.M(5.0f), bm.M(5.0f), bm.M(5.0f));
+            yn9Var.setMinHeight(bm.M(18.0f));
             return;
         }
-        throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
+        yn9Var.setPadding(bm.M(12.0f), bm.M(8.0f), bm.M(12.0f), bm.M(9.0f));
+        yn9Var.setMinHeight(bm.M(36.0f));
     }
 
-    @Override
-    public final Iterator iterator() {
-        return new tt9(this);
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        Object[] objArr2;
-        objArr.getClass();
-        int length = objArr.length;
-        int i = this.d;
-        if (length < i) {
-            objArr = Arrays.copyOf(objArr, i);
-        }
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            objArr2 = this.a;
-            if (i5 >= i2 || i3 >= this.b) {
-                break;
-            }
-            objArr[i5] = objArr2[i3];
-            i5++;
-            i3++;
-        }
-        while (i5 < i2) {
-            objArr[i5] = objArr2[i4];
-            i5++;
-            i4++;
-        }
-        if (i2 < objArr.length) {
-            objArr[i2] = null;
-        }
-        return objArr;
-    }
-
-    @Override
-    public final Object[] toArray() {
-        return toArray(new Object[h()]);
+    public void setLocked(boolean z) {
+        this.a.setLocked(z);
     }
 }

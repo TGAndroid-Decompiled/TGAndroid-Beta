@@ -1,54 +1,92 @@
 package defpackage;
-public abstract class cod {
-    public static final String[] a = {"audio/mpeg-L1", "audio/mpeg-L2", "audio/mpeg"};
-    public static final int[] b = {44100, 48000, 32000};
-    public static final int[] c = {32000, 64000, 96000, 128000, 160000, 192000, 224000, 256000, 288000, 320000, 352000, 384000, 416000, 448000};
-    public static final int[] d = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000, 176000, 192000, 224000, 256000};
-    public static final int[] e = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000, 384000};
-    public static final int[] f = {32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000};
-    public static final int[] g = {8000, 16000, 24000, 32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000};
 
-    public static int a(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
-            return -1;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class cod extends AbstractList implements jyd {
+    public boolean a = true;
+
+    @Override
+    public final boolean add(Object obj) {
+        h();
+        return super.add(obj);
+    }
+
+    @Override
+    public boolean addAll(int i, Collection collection) {
+        h();
+        return super.addAll(i, collection);
+    }
+
+    @Override
+    public void clear() {
+        h();
+        super.clear();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        int i8 = b[i5];
-        if (i2 == 2) {
-            i8 /= 2;
-        } else if (i2 == 0) {
-            i8 /= 4;
+        if (!(obj instanceof List)) {
+            return false;
         }
-        int i9 = (i >>> 9) & 1;
-        if (i3 == 3) {
-            if (i2 == 3) {
-                i7 = c[i4 - 1];
-            } else {
-                i7 = d[i4 - 1];
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
             }
-            return ez6.y(i7, 12, i8, i9) << 2;
         }
-        if (i2 == 3) {
-            if (i3 == 2) {
-                i6 = e[i4 - 1];
-            } else {
-                i6 = f[i4 - 1];
-            }
-        } else {
-            i6 = g[i4 - 1];
+        return true;
+    }
+
+    public final void h() {
+        if (this.a) {
+            return;
         }
-        int i10 = 144;
-        if (i2 == 3) {
-            return ez6.y(i6, 144, i8, i9);
+        c9d.b();
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
         }
-        if (i3 == 1) {
-            i10 = 72;
-        }
-        return ez6.y(i10, i6, i8, i9);
+        return i;
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        h();
+        return super.remove(obj);
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        h();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        h();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public boolean addAll(Collection collection) {
+        h();
+        return super.addAll(collection);
     }
 }

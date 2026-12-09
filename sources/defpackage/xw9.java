@@ -1,18 +1,12 @@
 package defpackage;
+public final class xw9 {
+    public final yw9 a;
+    public final int b;
+    public final float c;
 
-import org.telegram.messenger.voip.NativeInstance;
-public final class xw9 implements Runnable {
-    public final byte a;
-    public final NativeInstance b;
-
-    public xw9(NativeInstance nativeInstance, byte b) {
-        this.a = b;
-        this.b = nativeInstance;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        this.b.stopGroup();
+    public xw9(yw9 yw9Var, yw9 yw9Var2, int i, float f) {
+        this.a = yw9Var;
+        this.b = i;
+        this.c = f;
     }
 }

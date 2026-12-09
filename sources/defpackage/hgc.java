@@ -1,117 +1,99 @@
 package defpackage;
+public abstract class hgc {
+    public static final sv2 a = new sv2("UNDEFINED", (byte) 3);
+    public static final sv2 b = new sv2("REUSABLE_CLAIMED", (byte) 3);
 
-import android.net.Uri;
-import java.io.IOException;
-import java.net.DatagramPacket;
-import java.net.DatagramSocket;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
-import java.net.MulticastSocket;
-import java.net.SocketTimeoutException;
-public final class hgc extends vg0 {
-    public final byte[] a;
-    public final DatagramPacket b;
-    public Uri c;
-    public DatagramSocket d;
-    public MulticastSocket e;
-    public InetAddress f;
-    public boolean h;
-    public int n;
-
-    public hgc() {
-        super(true);
-        byte[] bArr = new byte[2000];
-        this.a = bArr;
-        this.b = new DatagramPacket(bArr, 0, 2000);
-    }
-
-    @Override
-    public final void close() {
-        this.c = null;
-        MulticastSocket multicastSocket = this.e;
-        if (multicastSocket != null) {
-            try {
-                InetAddress inetAddress = this.f;
-                inetAddress.getClass();
-                multicastSocket.leaveGroup(inetAddress);
-            } catch (IOException unused) {
-            }
-            this.e = null;
-        }
-        DatagramSocket datagramSocket = this.d;
-        if (datagramSocket != null) {
-            datagramSocket.close();
-            this.d = null;
-        }
-        this.f = null;
-        this.n = 0;
-        if (this.h) {
-            this.h = false;
-            transferEnded();
+    public static void a(int i, Object obj) {
+        if (obj != null && !b(i, obj)) {
+            ClassCastException classCastException = new ClassCastException(bh4.y(obj.getClass().getName(), " cannot be cast to ", op9.k(i, "kotlin.jvm.functions.Function")));
+            hx5.d(classCastException, hgc.class.getName());
+            throw classCastException;
         }
     }
 
-    @Override
-    public final Uri getUri() {
-        return this.c;
-    }
-
-    @Override
-    public final long open(r93 r93Var) {
-        Uri uri = r93Var.a;
-        this.c = uri;
-        String host = uri.getHost();
-        host.getClass();
-        int port = this.c.getPort();
-        transferInitializing(r93Var);
-        try {
-            this.f = InetAddress.getByName(host);
-            InetSocketAddress inetSocketAddress = new InetSocketAddress(this.f, port);
-            if (this.f.isMulticastAddress()) {
-                MulticastSocket multicastSocket = new MulticastSocket(inetSocketAddress);
-                this.e = multicastSocket;
-                multicastSocket.joinGroup(this.f);
-                this.d = this.e;
+    public static boolean b(int i, Object obj) {
+        int i2;
+        if (obj instanceof uv4) {
+            if (obj instanceof dw4) {
+                i2 = ((dw4) obj).getArity();
+            } else if (obj instanceof dv4) {
+                i2 = 0;
+            } else if (obj instanceof fv4) {
+                i2 = 1;
+            } else if (obj instanceof tv4) {
+                i2 = 2;
+            } else if (obj instanceof vv4) {
+                i2 = 3;
             } else {
-                this.d = new DatagramSocket(inetSocketAddress);
+                i2 = -1;
             }
-            this.d.setSoTimeout(8000);
-            this.h = true;
-            transferStarted(r93Var);
-            return -1L;
-        } catch (IOException e) {
-            throw new o93(e, 2001);
-        } catch (SecurityException e2) {
-            throw new o93(e2, 2006);
+            if (i2 == i) {
+                return true;
+            }
         }
+        return false;
     }
 
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        int i3 = this.n;
-        DatagramPacket datagramPacket = this.b;
-        if (i3 == 0) {
-            try {
-                DatagramSocket datagramSocket = this.d;
-                datagramSocket.getClass();
-                datagramSocket.receive(datagramPacket);
-                int length = datagramPacket.getLength();
-                this.n = length;
-                bytesTransferred(length);
-            } catch (SocketTimeoutException e) {
-                throw new o93(e, 2002);
-            } catch (IOException e2) {
-                throw new o93(e2, 2001);
+    public static final void c(gz2 gz2Var, Object obj) {
+        Object yr2Var;
+        ohc ohcVar;
+        if (gz2Var instanceof ir3) {
+            ir3 ir3Var = (ir3) gz2Var;
+            wz2 wz2Var = ir3Var.d;
+            hz2 hz2Var = ir3Var.e;
+            Throwable a2 = dm9.a(obj);
+            if (a2 == null) {
+                yr2Var = obj;
+            } else {
+                yr2Var = new yr2(a2, false);
             }
+            if (wz2Var.d(hz2Var.getContext())) {
+                ir3Var.f = yr2Var;
+                ir3Var.c = 1;
+                wz2Var.c(hz2Var.getContext(), ir3Var);
+                return;
+            }
+            i74 a3 = rzb.a();
+            if (a3.c >= 4294967296L) {
+                ir3Var.f = yr2Var;
+                ir3Var.c = 1;
+                jt jtVar = a3.e;
+                if (jtVar == null) {
+                    jtVar = new jt();
+                    a3.e = jtVar;
+                }
+                jtVar.addLast(ir3Var);
+                return;
+            }
+            a3.g(true);
+            try {
+                v06 v06Var = (v06) hz2Var.getContext().get(dl5.c);
+                if (v06Var != null && !v06Var.isActive()) {
+                    ir3Var.resumeWith(f7f.a(v06Var.getCancellationException()));
+                } else {
+                    Object obj2 = ir3Var.h;
+                    tz2 context = hz2Var.getContext();
+                    Object c = jrd.c(context, obj2);
+                    if (c != jrd.a) {
+                        ohcVar = cne.c(hz2Var, context, c);
+                    } else {
+                        ohcVar = null;
+                    }
+                    hz2Var.resumeWith(obj);
+                    if (ohcVar == null || ohcVar.S()) {
+                        jrd.a(context, c);
+                    }
+                }
+                do {
+                } while (a3.i());
+            } finally {
+                try {
+                    return;
+                } finally {
+                }
+            }
+            return;
         }
-        int length2 = datagramPacket.getLength();
-        int i4 = this.n;
-        int min = Math.min(i4, i2);
-        System.arraycopy(this.a, length2 - i4, bArr, i, min);
-        this.n -= min;
-        return min;
+        gz2Var.resumeWith(obj);
     }
 }

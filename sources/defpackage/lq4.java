@@ -1,21 +1,20 @@
 package defpackage;
-public final class lq4 implements mkc {
-    public final byte a = 0;
-    public final yy1 b;
-    public final fp5 c;
+public final class lq4 extends hz2 {
+    public hq4 a;
+    public Object b;
+    public int c;
+    public final hq4 d;
+    public Object e;
 
-    public lq4(yy1 yy1Var, fp5 fp5Var) {
-        this.b = yy1Var;
-        this.c = fp5Var;
+    public lq4(hq4 hq4Var, gz2 gz2Var) {
+        super(gz2Var);
+        this.d = hq4Var;
     }
 
     @Override
-    public final void a(java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lq4.a(java.lang.Object):void");
-    }
-
-    public lq4(fp5 fp5Var, yy1 yy1Var) {
-        this.c = fp5Var;
-        this.b = yy1Var;
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.d.c(null, this);
     }
 }

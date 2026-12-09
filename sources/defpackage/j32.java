@@ -1,35 +1,36 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class j32 extends xfc {
-    static {
-        xfc.h(new xfc());
-    }
+import java.io.Serializable;
+public final class j32 implements c32, elc, flc {
+    public final p32 a;
 
-    public static yfc i(CharSequence charSequence, String str) {
-        yfc L = yfc.L(j32.class);
-        L.m = str;
-        L.n = charSequence;
-        return L;
+    public j32(p32 p32Var) {
+        this.a = p32Var;
     }
 
     @Override
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        k32 k32Var = (k32) view;
-        CharSequence charSequence = yfcVar.m;
-        CharSequence charSequence2 = yfcVar.n;
-        k32Var.b.setText(charSequence);
-        k32Var.c.setText(charSequence2);
+    public final float get() {
+        p32 p32Var = this.a;
+        float bottom = p32Var.L.getBottom();
+        em3 em3Var = p32Var.O;
+        if (em3Var == null) {
+            return bottom;
+        }
+        return Math.max(bottom, bm.U1(bottom, ((em3Var.getPaddingBottom() + (em3Var.getPaddingTop() + em3Var.getTop())) + em3Var.getMetadata().g.a) - bm.M(14.0f), em3Var.getMetadata().c.a));
     }
 
     @Override
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        return new k32(context, nvbVar);
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.d0((sgc) obj, (View) obj2);
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final Boolean j(sgc sgcVar, View view, Integer num, Float f, Float f2) {
+        this.a.d0(sgcVar, view);
+        return Boolean.TRUE;
     }
 }

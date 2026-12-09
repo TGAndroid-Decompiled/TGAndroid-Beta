@@ -1,39 +1,39 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class ef0 extends fu5 {
-    public static final Pattern e = Pattern.compile("`+");
-    public static final Pattern f = Pattern.compile("^`+");
+import android.graphics.drawable.GradientDrawable;
+public abstract class ef0 {
+    public static final int[] a;
 
-    @Override
-    public final pn6 b() {
-        String a;
-        String a2 = a(f);
-        if (a2 == null) {
-            return null;
+    static {
+        int[] iArr = new int[GradientDrawable.Orientation.values().length];
+        a = iArr;
+        try {
+            iArr[GradientDrawable.Orientation.TOP_BOTTOM.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        int i = this.d;
-        do {
-            a = a(e);
-            if (a == null) {
-                this.d = i;
-                return e(a2);
-            }
-        } while (!a.equals(a2));
-        sl2 sl2Var = new sl2((byte) 0);
-        String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
-        if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
-            int length = replace.length();
-            if (z3f.b(' ', replace, 0, length) != length) {
-                replace = gu2.m(1, 1, replace);
-            }
+        try {
+            a[GradientDrawable.Orientation.TR_BL.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        sl2Var.h = replace;
-        return sl2Var;
-    }
-
-    @Override
-    public final char c() {
-        return '`';
+        try {
+            a[GradientDrawable.Orientation.RIGHT_LEFT.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[GradientDrawable.Orientation.BR_TL.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[GradientDrawable.Orientation.BOTTOM_TOP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[GradientDrawable.Orientation.BL_TR.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[GradientDrawable.Orientation.LEFT_RIGHT.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
     }
 }

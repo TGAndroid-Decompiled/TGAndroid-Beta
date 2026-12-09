@@ -1,77 +1,102 @@
 package defpackage;
 
-import java.util.List;
-import java.util.Map;
-public final class ol5 extends tl5 {
-    public final byte d;
-    public final long e;
-    public final boolean f;
-    public final boolean g;
-    public final long h;
-    public final boolean i;
-    public final int j;
-    public final long k;
-    public final int l;
-    public final long m;
-    public final long n;
-    public final boolean o;
-    public final boolean p;
-    public final ot3 q;
-    public final ys5 r;
-    public final ys5 s;
-    public final ct5 t;
-    public final long u;
-    public final nl5 v;
-    public final ys5 w;
-    public final ll5 x;
+import java.lang.reflect.Array;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.LinkedList;
+public final class ol5 {
+    public static final String[] a = {"UPPER", "LOWER", "DIGIT", "MIXED", "PUNCT"};
+    public static final int[][] b = {new int[]{0, 327708, 327710, 327709, 656318}, new int[]{590318, 0, 327710, 327709, 656318}, new int[]{262158, 590300, 0, 590301, 932798}, new int[]{327709, 327708, 656318, 0, 327710}, new int[]{327711, 656380, 656382, 656381, 0}};
+    public static final int[][] c;
+    public static final int[][] d;
 
-    public ol5(int i, String str, List list, long j, boolean z, long j2, boolean z2, int i2, long j3, int i3, long j4, long j5, boolean z3, boolean z4, boolean z5, ot3 ot3Var, List list2, List list3, nl5 nl5Var, Map map, List list4, ll5 ll5Var) {
-        super(str, list, z3);
-        long j6;
-        this.d = i;
-        this.h = j2;
-        this.g = z;
-        this.i = z2;
-        this.j = i2;
-        this.k = j3;
-        this.l = i3;
-        this.m = j4;
-        this.n = j5;
-        this.o = z4;
-        this.p = z5;
-        this.q = ot3Var;
-        this.r = ys5.q(list2);
-        this.s = ys5.q(list3);
-        this.t = ct5.b(map);
-        this.w = ys5.q(list4);
-        this.x = ll5Var;
-        if (!list3.isEmpty()) {
-            jl5 jl5Var = (jl5) sye.b(list3);
-            j6 = jl5Var.e + jl5Var.c;
-            this.u = j6;
-        } else if (!list2.isEmpty()) {
-            ll5 ll5Var2 = (ll5) sye.b(list2);
-            j6 = ll5Var2.e + ll5Var2.c;
-            this.u = j6;
-        } else {
-            this.u = 0L;
-            j6 = 0;
+    static {
+        int[][] iArr;
+        int[][] iArr2;
+        int[][] iArr3;
+        Class cls = Integer.TYPE;
+        int[][] iArr4 = (int[][]) Array.newInstance(cls, 5, 256);
+        c = iArr4;
+        iArr4[0][32] = 1;
+        int i = 65;
+        while (true) {
+            iArr = c;
+            if (i > 90) {
+                break;
+            }
+            iArr[0][i] = i - 63;
+            i++;
         }
-        long j7 = -9223372036854775807L;
-        if (j != -9223372036854775807L) {
-            if (j >= 0) {
-                j7 = Math.min(j6, j);
-            } else {
-                j7 = Math.max(0L, j6 + j);
+        iArr[1][32] = 1;
+        int i2 = 97;
+        while (true) {
+            iArr2 = c;
+            if (i2 > 122) {
+                break;
+            }
+            iArr2[1][i2] = i2 - 95;
+            i2++;
+        }
+        iArr2[2][32] = 1;
+        int i3 = 48;
+        while (true) {
+            iArr3 = c;
+            if (i3 > 57) {
+                break;
+            }
+            iArr3[2][i3] = i3 - 46;
+            i3++;
+        }
+        int[] iArr5 = iArr3[2];
+        iArr5[44] = 12;
+        iArr5[46] = 13;
+        int[] iArr6 = {0, 32, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 27, 28, 29, 30, 31, 64, 92, 94, 95, 96, 124, 126, 127};
+        for (int i4 = 0; i4 < 28; i4++) {
+            c[3][iArr6[i4]] = i4;
+        }
+        int[] iArr7 = {0, 13, 0, 0, 0, 0, 33, 39, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 58, 59, 60, 61, 62, 63, 91, 93, 123, 125};
+        for (int i5 = 0; i5 < 31; i5++) {
+            int i6 = iArr7[i5];
+            if (i6 > 0) {
+                c[4][i6] = i5;
             }
         }
-        this.e = j7;
-        this.f = j >= 0;
-        this.v = nl5Var;
+        int[][] iArr8 = (int[][]) Array.newInstance(cls, 6, 6);
+        d = iArr8;
+        for (int[] iArr9 : iArr8) {
+            Arrays.fill(iArr9, -1);
+        }
+        int[][] iArr10 = d;
+        iArr10[0][4] = 0;
+        int[] iArr11 = iArr10[1];
+        iArr11[4] = 0;
+        iArr11[0] = 28;
+        iArr10[3][4] = 0;
+        int[] iArr12 = iArr10[2];
+        iArr12[4] = 0;
+        iArr12[0] = 15;
     }
 
-    @Override
-    public final Object a(List list) {
-        return this;
+    public static LinkedList a(LinkedList linkedList) {
+        LinkedList linkedList2 = new LinkedList();
+        Iterator it = linkedList.iterator();
+        while (it.hasNext()) {
+            s8b s8bVar = (s8b) it.next();
+            Iterator it2 = linkedList2.iterator();
+            while (true) {
+                if (it2.hasNext()) {
+                    s8b s8bVar2 = (s8b) it2.next();
+                    if (!s8bVar2.c(s8bVar)) {
+                        if (s8bVar.c(s8bVar2)) {
+                            it2.remove();
+                        }
+                    }
+                } else {
+                    linkedList2.addFirst(s8bVar);
+                    break;
+                }
+            }
+        }
+        return linkedList2;
     }
 }

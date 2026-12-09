@@ -1,165 +1,186 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import java.util.ArrayList;
-public final class t25 {
-    public static k35 H;
-    public static int I;
-    public boolean A;
-    public int B;
-    public int C;
-    public p25 a;
-    public boolean f;
-    public long g;
-    public long h;
-    public long i;
-    public int j;
-    public int k;
-    public int l;
-    public View m;
-    public d12 p;
-    public ar q;
-    public long r;
-    public long s;
-    public long t;
-    public long u;
-    public long v;
-    public int w;
-    public final k25 b = new k25(this);
-    public final ArrayList c = new ArrayList();
-    public final f35 d = new f35(e35.c, new e35(true, 48.0f));
-    public final RectF e = new RectF();
-    public final qf9 n = new qf9(0, false);
-    public final ArrayList o = new ArrayList();
-    public final RectF x = new RectF();
-    public final Rect y = new Rect();
-    public final Rect z = new Rect();
-    public final d35 D = new d35();
-    public final d35 E = new d35();
-    public final d35 F = new d35();
-    public final ArrayList G = new ArrayList();
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_stars;
+public final class t25 extends rgc {
+    public static final int b = 0;
 
-    public static k35 f() {
-        boolean e = wc6.e(256);
-        boolean e2 = wc6.e(262144);
-        k35 k35Var = H;
-        if (k35Var != null && k35Var.a == e && k35Var.b == e2) {
-            return k35Var;
-        }
-        k35 k35Var2 = new k35(e, e2);
-        H = k35Var2;
-        I++;
-        return k35Var2;
+    static {
+        rgc.h(new rgc());
     }
 
-    public final void a(at3 at3Var) {
-        this.o.add(at3Var);
+    public static sgc i(int i, TL_stars.StarGift starGift, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        sgc L = sgc.L(t25.class);
+        L.v = 1;
+        L.A = i;
+        L.H = starGift;
+        L.e = z;
+        L.I = Boolean.valueOf(z2);
+        L.s = z4;
+        L.r = z3;
+        L.u = z5;
+        return L;
     }
 
-    public final void b(ce9 ce9Var) {
-        if (ce9Var == null) {
-            return;
-        }
-        this.n.add(ce9Var);
-        ce9Var.E2.b.add(new ov3(this, (byte) 1));
-        m25 m25Var = new m25(this);
-        ArrayList arrayList = ce9Var.Q;
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            ce9Var.Q = arrayList;
-        }
-        arrayList.add(m25Var);
-        ce9Var.j(new lq2(this, (byte) 15));
+    @Override
+    public final void a(hf9 hf9Var, View view, sgc sgcVar) {
+        ((u25) view).e(sgcVar.h, false);
     }
 
-    public final void c(tqc tqcVar) {
-        if (tqcVar != null) {
-            j25 j25Var = new j25(this);
-            ArrayList arrayList = tqcVar.S;
-            if (!arrayList.contains(j25Var)) {
-                arrayList.add(j25Var);
+    @Override
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        boolean z2;
+        float f;
+        int i;
+        u25 u25Var = (u25) view;
+        Object obj = sgcVar.H;
+        boolean z3 = false;
+        if (obj instanceof r15) {
+            r15 r15Var = (r15) obj;
+            kd kdVar = u25Var.K;
+            TextView textView = u25Var.J;
+            TextView textView2 = u25Var.I;
+            TextView textView3 = u25Var.N;
+            r25 r25Var = u25Var.e;
+            lf0 lf0Var = u25Var.E;
+            TextView textView4 = u25Var.M;
+            int d = r15Var.d();
+            if (u25Var.l0 != r15Var) {
+                o6b g1 = y7b.g1(lf0Var, lf0Var.getImageReceiver(), d);
+                u25Var.O = g1;
+                g1.run();
+                u25Var.O = null;
             }
+            r25Var.e(null);
+            r25Var.f(null);
+            r25Var.h(null);
+            textView2.setText(kh6.G(d, "Gift2Months", new Object[0]));
+            textView.setText(kh6.M0(2131743816, null));
+            textView2.setVisibility(0);
+            textView.setVisibility(0);
+            lf0Var.setTranslationY(-bm.M(8.0f));
+            u25Var.n.setVisibility(8);
+            u25Var.G.setVisibility(8);
+            if (r15Var.c == null && r15Var.d == null) {
+                textView3.setVisibility(8);
+            } else {
+                if (nwb.I.o()) {
+                    i = -1333971;
+                } else {
+                    i = -2722014;
+                }
+                textView3.setTextColor(i);
+                textView3.setVisibility(0);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(kh6.E(r15Var.g(), ','));
+                spannableStringBuilder.setSpan(new pgc(bm.o()), 0, spannableStringBuilder.length(), 33);
+                wo2[] wo2VarArr = new wo2[1];
+                textView3.setText(y7b.b1(false, kh6.V(null, null, 2131746696, spannableStringBuilder), 0.48f, wo2VarArr));
+                wo2VarArr[0].H = 0.8f;
+            }
+            FrameLayout.LayoutParams layoutParams = u25Var.F;
+            layoutParams.gravity = 49;
+            lf0Var.setLayoutParams(layoutParams);
+            textView4.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
+            textView4.setTextSize(1, 12.0f);
+            textView4.setText(r15Var.c());
+            u25Var.u0 = (byte) 0;
+            u25Var.L.setBackground(nwb.b0(bm.M(13.0f), 422810068));
+            textView4.setTextColor(-13397548);
+            ((ViewGroup.MarginLayoutParams) kdVar.getLayoutParams()).topMargin = bm.M(130.0f);
+            ((FrameLayout.LayoutParams) kdVar.getLayoutParams()).gravity = 49;
+            u25Var.l0 = r15Var;
+            u25Var.m0 = null;
+            u25Var.c0 = r15Var;
+            u25Var.d0 = null;
+            u25Var.f0 = false;
+            u25Var.g0 = null;
+            u25Var.h0 = false;
+            u25Var.i0 = false;
+            u25Var.j0 = false;
+            u25Var.R = null;
+            u25Var.S = null;
+            u25Var.d(false, false);
+            u25Var.l();
+        } else if (obj instanceof TL_stars.StarGift) {
+            TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+            boolean z4 = sgcVar.e;
+            Object obj2 = sgcVar.I;
+            if (obj2 instanceof Boolean) {
+                z2 = ((Boolean) obj2).booleanValue();
+            } else {
+                z2 = false;
+            }
+            u25Var.h(starGift, z4, z2, sgcVar.r, sgcVar.s, sgcVar.u);
+        } else if (obj instanceof TL_stars.SavedStarGift) {
+            z3 = u25Var.i((TL_stars.SavedStarGift) obj, sgcVar.r, sgcVar.s);
         }
-    }
-
-    public final n35 d(q25 q25Var) {
-        n35 n35Var = new n35();
-        this.G.add(new r25(n35Var, q25Var));
-        n35Var.a(q25Var.i());
-        return n35Var;
-    }
-
-    public final d35 e() {
-        d35 d35Var = this.F;
-        d35 d35Var2 = this.E;
-        if (d35Var == d35Var2) {
-            d35Var.getClass();
-            return d35Var;
+        if (sgcVar.f) {
+            u25Var.c(sgcVar.e, z3);
         }
-        d35Var.b = 0;
-        int i = d35Var2.b;
-        for (int i2 = 0; i2 < i; i2++) {
-            RectF rectF = (RectF) d35Var2.a.get(i2);
-            d35Var.a(rectF.left, rectF.top, rectF.right, rectF.bottom);
+        u25Var.e(sgcVar.h, z3);
+        FrameLayout frameLayout = u25Var.d;
+        float f2 = 1.0f;
+        if (sgcVar.g) {
+            f = 1.0f;
+        } else {
+            f = 0.65f;
         }
-        return d35Var;
-    }
-
-    public final void g() {
-        this.i++;
-    }
-
-    public final void h(int i, int i2) {
-        if (i == 0 && i2 == 0) {
-            return;
+        frameLayout.setAlpha(f);
+        v25 v25Var = u25Var.f;
+        if (!sgcVar.g) {
+            f2 = 0.5f;
         }
-        this.g++;
-        this.k += i;
-        this.l += i2;
+        v25Var.setAlpha(f2);
     }
 
-    public final void i(View view) {
-        rpc a;
-        tpc tpcVar;
-        View view2 = this.m;
-        if (view2 != view) {
-            k25 k25Var = this.b;
-            if (view2 != null && (tpcVar = (tpc) view2.getTag(2131296699)) != null) {
-                ArrayList arrayList = tpcVar.a;
-                if (arrayList.remove(k25Var)) {
-                    rpc rpcVar = tpcVar.b;
-                    if (rpcVar != null) {
-                        ((qf9) rpcVar.a.b).remove(k25Var);
+    @Override
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        return new u25(i, iwbVar, context);
+    }
+
+    @Override
+    public final boolean e(sgc sgcVar, sgc sgcVar2) {
+        if (sgcVar.r == sgcVar2.r) {
+            Object obj = sgcVar.H;
+            if (obj != null || sgcVar2.H != null) {
+                if (obj instanceof r15) {
+                    if (obj == sgcVar2.H) {
+                        return true;
                     }
-                    if (arrayList.isEmpty()) {
-                        tpcVar.b = null;
-                        view2.removeOnAttachStateChangeListener(tpcVar.c);
-                        view2.setTag(2131296699, null);
+                    return false;
+                }
+                if (obj instanceof TL_stars.StarGift) {
+                    Object obj2 = sgcVar2.H;
+                    if (obj2 instanceof TL_stars.StarGift) {
+                        if (((TL_stars.StarGift) obj).id == ((TL_stars.StarGift) obj2).id) {
+                            return true;
+                        }
+                        return false;
+                    }
+                }
+                if (obj instanceof TL_stars.SavedStarGift) {
+                    Object obj3 = sgcVar2.H;
+                    if (obj3 instanceof TL_stars.SavedStarGift) {
+                        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
+                        TL_stars.SavedStarGift savedStarGift2 = (TL_stars.SavedStarGift) obj3;
+                        if (savedStarGift.gift.id == savedStarGift2.gift.id && savedStarGift.date == savedStarGift2.date && savedStarGift.saved_id == savedStarGift2.saved_id) {
+                            return true;
+                        }
+                        return false;
                     }
                 }
             }
-            if (view != null) {
-                if (view.isAttachedToWindow() && view == view.getRootView()) {
-                    eg6.i("Cannot add OnPostDrawListener to root view");
-                    return;
-                }
-                tpc tpcVar2 = (tpc) view.getTag(2131296699);
-                if (tpcVar2 == null) {
-                    tpcVar2 = new tpc();
-                    view.setTag(2131296699, tpcVar2);
-                    view.addOnAttachStateChangeListener(tpcVar2.c);
-                }
-                ArrayList arrayList2 = tpcVar2.a;
-                if (!arrayList2.contains(k25Var)) {
-                    arrayList2.add(k25Var);
-                    if (view.isAttachedToWindow() && (a = hbf.a(view, tpcVar2)) != null) {
-                        ((qf9) a.a.b).add(k25Var);
-                    }
-                }
+            if (sgcVar.A == sgcVar2.A && sgcVar.e == sgcVar2.e && sgcVar.C == sgcVar2.C && TextUtils.equals(sgcVar.m, sgcVar2.m)) {
+                return true;
             }
-            this.m = view;
+            return false;
         }
+        return false;
     }
 }

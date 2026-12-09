@@ -1,396 +1,410 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class z98 extends View implements kvb {
-    public boolean E;
-    public int F;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-    public final nvb d;
-    public final Drawable e;
-    public final hsb f;
-    public final rc h;
-    public final Paint n;
-    public hsb r;
-    public int s;
-    public boolean w;
-    public qa8 x;
-    public qa8 y;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.p;
+public final class z98 implements TextWatcher {
+    public boolean a;
+    public String b;
+    public boolean c;
+    public int d;
+    public int e;
+    public boolean f;
+    public final char[] h = {',', '.', 1643, 12289, 11841, 65040, 65041, 65104, 65105, 65292, 65380, 699};
+    public final p n;
 
-    public z98(int i, long j, nvb nvbVar, Context context) {
-        super(context);
+    public z98(p pVar) {
+        this.n = pVar;
+    }
+
+    public final int a(String str) {
+        int i = 0;
+        while (true) {
+            char[] cArr = this.h;
+            if (i < cArr.length) {
+                int indexOf = str.indexOf(cArr[i]);
+                if (indexOf >= 0) {
+                    return indexOf;
+                }
+                i++;
+            } else {
+                return -1;
+            }
+        }
+    }
+
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        long j;
         boolean z;
-        boolean z2;
-        int i2;
-        int i3;
-        this.n = new Paint(1);
-        this.s = -1;
-        qh7 s1 = qh7.s1(i);
-        yr yrVar = s1.n4;
-        TLRPC.Chat M0 = s1.M0(Long.valueOf(-j));
-        this.a = i;
-        if (j < 0) {
+        String str;
+        String str2;
+        String substring;
+        p pVar = this.n;
+        if (pVar.n0) {
+            return;
+        }
+        Long l = pVar.I0;
+        if (l != null) {
+            j = l.longValue();
+        } else {
+            j = 0;
+        }
+        String str3 = this.b;
+        if (str3 == null) {
+            str3 = kh6.n(editable.toString());
+        }
+        int a = a(str3);
+        if (a >= 0) {
             z = true;
         } else {
             z = false;
         }
-        this.b = z;
-        if (z && !se2.V(M0)) {
-            z2 = true;
+        String str4 = pVar.D0.invoice.currency;
+        str4.getClass();
+        int i = 10;
+        char c = 65535;
+        switch (str4.hashCode()) {
+            case 65726:
+                if (str4.equals("BHD")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case 65759:
+                if (str4.equals("BIF")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 66267:
+                if (str4.equals("BYR")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 66813:
+                if (str4.equals("CLF")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 66823:
+                if (str4.equals("CLP")) {
+                    c = 4;
+                    break;
+                }
+                break;
+            case 67122:
+                if (str4.equals("CVE")) {
+                    c = 5;
+                    break;
+                }
+                break;
+            case 67712:
+                if (str4.equals("DJF")) {
+                    c = 6;
+                    break;
+                }
+                break;
+            case 70719:
+                if (str4.equals("GNF")) {
+                    c = 7;
+                    break;
+                }
+                break;
+            case 72732:
+                if (str4.equals("IQD")) {
+                    c = '\b';
+                    break;
+                }
+                break;
+            case 72801:
+                if (str4.equals("ISK")) {
+                    c = '\t';
+                    break;
+                }
+                break;
+            case 73631:
+                if (str4.equals("JOD")) {
+                    c = '\n';
+                    break;
+                }
+                break;
+            case 73683:
+                if (str4.equals("JPY")) {
+                    c = 11;
+                    break;
+                }
+                break;
+            case 74532:
+                if (str4.equals("KMF")) {
+                    c = '\f';
+                    break;
+                }
+                break;
+            case 74704:
+                if (str4.equals("KRW")) {
+                    c = '\r';
+                    break;
+                }
+                break;
+            case 74840:
+                if (str4.equals("KWD")) {
+                    c = 14;
+                    break;
+                }
+                break;
+            case 75863:
+                if (str4.equals("LYD")) {
+                    c = 15;
+                    break;
+                }
+                break;
+            case 76263:
+                if (str4.equals("MGA")) {
+                    c = 16;
+                    break;
+                }
+                break;
+            case 76618:
+                if (str4.equals("MRO")) {
+                    c = 17;
+                    break;
+                }
+                break;
+            case 78388:
+                if (str4.equals("OMR")) {
+                    c = 18;
+                    break;
+                }
+                break;
+            case 79710:
+                if (str4.equals("PYG")) {
+                    c = 19;
+                    break;
+                }
+                break;
+            case 81569:
+                if (str4.equals("RWF")) {
+                    c = 20;
+                    break;
+                }
+                break;
+            case 83210:
+                if (str4.equals("TND")) {
+                    c = 21;
+                    break;
+                }
+                break;
+            case 83974:
+                if (str4.equals("UGX")) {
+                    c = 22;
+                    break;
+                }
+                break;
+            case 84517:
+                if (str4.equals("UYI")) {
+                    c = 23;
+                    break;
+                }
+                break;
+            case 85132:
+                if (str4.equals("VND")) {
+                    c = 24;
+                    break;
+                }
+                break;
+            case 85367:
+                if (str4.equals("VUV")) {
+                    c = 25;
+                    break;
+                }
+                break;
+            case 86653:
+                if (str4.equals("XAF")) {
+                    c = 26;
+                    break;
+                }
+                break;
+            case 87087:
+                if (str4.equals("XOF")) {
+                    c = 27;
+                    break;
+                }
+                break;
+            case 87118:
+                if (str4.equals("XPF")) {
+                    c = 28;
+                    break;
+                }
+                break;
+        }
+        switch (c) {
+            case 0:
+            case '\b':
+            case '\n':
+            case 14:
+            case 15:
+            case 18:
+            case 21:
+                i = 1000;
+                break;
+            case 1:
+            case 2:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case '\t':
+            case 11:
+            case '\f':
+            case '\r':
+            case 16:
+            case 19:
+            case 20:
+            case 22:
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+            case 27:
+            case 28:
+                i = 1;
+                break;
+            case 3:
+                i = 10000;
+                break;
+            case 17:
+                break;
+            default:
+                i = 100;
+                break;
+        }
+        String str5 = "";
+        if (a >= 0) {
+            str = str3.substring(0, a);
+            str2 = str3.substring(a + 1);
         } else {
-            z2 = false;
+            str = str3;
+            str2 = "";
         }
-        this.c = z2;
-        this.d = nvbVar;
-        Drawable e = f10.e(context, 2131231797);
-        this.e = e;
-        qwb.x(this, e, svb.q6, nvbVar, PorterDuff.Mode.SRC_IN);
-        if (z) {
-            if (z2) {
-                i2 = 2131752520;
+        long longValue = Utilities.A(ze8.i(str, false)).longValue() * i;
+        long longValue2 = Utilities.A(ze8.i(str2, false)).longValue();
+        String valueOf = String.valueOf(longValue2);
+        String valueOf2 = String.valueOf(i - 1);
+        if (a > 0 && valueOf.length() > valueOf2.length()) {
+            if (this.e - a < valueOf.length()) {
+                substring = valueOf.substring(0, valueOf2.length());
             } else {
-                i2 = 2131752525;
+                substring = valueOf.substring(valueOf.length() - valueOf2.length());
+            }
+            longValue2 = Utilities.A(substring).longValue();
+        }
+        Long valueOf3 = Long.valueOf(longValue + longValue2);
+        pVar.I0 = valueOf3;
+        if (pVar.D0.invoice.max_tip_amount != 0) {
+            long longValue3 = valueOf3.longValue();
+            long j2 = pVar.D0.invoice.max_tip_amount;
+            if (longValue3 > j2) {
+                pVar.I0 = Long.valueOf(j2);
+            }
+        }
+        int selectionStart = pVar.f[0].getSelectionStart();
+        pVar.n0 = true;
+        int i2 = (pVar.I0.longValue() > 0L ? 1 : (pVar.I0.longValue() == 0L ? 0 : -1));
+        EditTextBoldCursor[] editTextBoldCursorArr = pVar.f;
+        if (i2 == 0) {
+            editTextBoldCursorArr[0].setText("");
+        } else {
+            EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[0];
+            str5 = kh6.D0().q(pVar.I0.longValue(), false, z, true, pVar.D0.invoice.currency);
+            editTextBoldCursor.setText(str5);
+        }
+        if (j < pVar.I0.longValue() && j != 0 && this.a && selectionStart >= 0) {
+            EditTextBoldCursor editTextBoldCursor2 = pVar.f[0];
+            editTextBoldCursor2.setSelection(Math.min(selectionStart, editTextBoldCursor2.length()));
+        } else if (this.c && this.d != pVar.f[0].length()) {
+            EditTextBoldCursor editTextBoldCursor3 = pVar.f[0];
+            editTextBoldCursor3.setSelection(Math.max(0, Math.min(selectionStart, editTextBoldCursor3.length())));
+        } else if (!this.f && z && a >= 0) {
+            int a2 = a(str5);
+            EditTextBoldCursor[] editTextBoldCursorArr2 = pVar.f;
+            if (a2 > 0) {
+                editTextBoldCursorArr2[0].setSelection(a2 + 1);
+            } else {
+                EditTextBoldCursor editTextBoldCursor4 = editTextBoldCursorArr2[0];
+                editTextBoldCursor4.setSelection(editTextBoldCursor4.length());
             }
         } else {
-            i2 = 2131752504;
+            EditTextBoldCursor editTextBoldCursor5 = pVar.f[0];
+            editTextBoldCursor5.setSelection(editTextBoldCursor5.length());
         }
-        String M02 = fg6.M0(i2, null);
-        if (z && !z2 && qh7.s1(i).a4.getInt("boostingappearance", 0) < 3) {
-            hh7 hh7Var = s1.H3;
-            int i4 = Integer.MAX_VALUE;
-            if (hh7Var != null) {
-                int min = Math.min(Integer.MAX_VALUE, hh7Var.e(false));
-                int max = Math.max(0, s1.H3.e(false));
-                int min2 = Math.min(min, s1.H3.f());
-                int max2 = Math.max(max, s1.H3.f());
-                i4 = min2;
-                i3 = max2;
-            } else {
-                i3 = 0;
-            }
-            cu2 cu2Var = yrVar.g2;
-            cu2 cu2Var2 = yrVar.r2;
-            cu2 cu2Var3 = yrVar.q2;
-            cu2 cu2Var4 = yrVar.i2;
-            cu2 cu2Var5 = yrVar.h2;
-            int min3 = Math.min(i4, cu2Var.f());
-            int min4 = Math.min(i3, yrVar.g2.f());
-            hh7 hh7Var2 = s1.I3;
-            if (hh7Var2 != null) {
-                int min5 = Math.min(min3, hh7Var2.e(false));
-                int max3 = Math.max(min4, s1.I3.e(false));
-                min3 = Math.min(min5, s1.I3.f());
-                min4 = Math.max(max3, s1.I3.f());
-            }
-            int min6 = Math.min(min3, cu2Var5.f());
-            int max4 = Math.max(min4, cu2Var5.f());
-            int min7 = Math.min(min6, cu2Var4.f());
-            int max5 = Math.max(max4, cu2Var4.f());
-            int min8 = Math.min(min7, cu2Var3.f());
-            int max6 = Math.max(max5, cu2Var3.f());
-            int min9 = Math.min(min8, cu2Var2.f());
-            int max7 = Math.max(max6, cu2Var2.f());
-            int i5 = M0 != null ? M0.level : 0;
-            if (i5 < max7) {
-                this.h = new rc(Math.max(i5, min9), nvbVar, context, true);
-            }
-        }
-        setContentDescription(M02);
-        this.f = new hsb(M02, 16.0f, null);
-        updateColors();
+        this.f = z;
+        pVar.R0();
+        this.b = null;
+        pVar.n0 = false;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        float M;
-        int M2;
-        int x;
-        int measuredWidth;
-        int x2;
-        int measuredWidth2;
-        Paint paint;
-        float M3;
-        int measuredWidth3;
-        int M4 = ul.M(64.0f) / 2;
-        if (fg6.a0) {
-            M4 = getMeasuredWidth() - M4;
-        }
-        Drawable drawable = this.e;
-        it3.d(drawable, M4, getMeasuredHeight() / 2.0f, 17);
-        drawable.draw(canvas);
-        int measuredWidth4 = getMeasuredWidth() - ul.M(171.0f);
-        int i2 = 0;
-        rc rcVar = this.h;
-        if (rcVar != null) {
-            i = ul.M(8.0f) + rcVar.getIntrinsicWidth();
-        } else {
-            i = 0;
-        }
-        hsb hsbVar = this.f;
-        hsbVar.p = measuredWidth4 - i;
-        if (fg6.a0) {
-            M = (getMeasuredWidth() - hsbVar.j()) - ul.M(71.0f);
-        } else {
-            M = ul.M(71.0f);
-        }
-        hsbVar.e(canvas, M, getMeasuredHeight() / 2.0f);
-        if (rcVar != null) {
-            int j = (int) (hsbVar.j() + M + ul.M(6.0f));
-            rcVar.setBounds(j, 0, j, getHeight());
-            rcVar.draw(canvas);
-        }
-        nvb nvbVar = this.d;
-        boolean z = this.c;
-        if (z && this.y != null) {
-            if (fg6.a0) {
-                measuredWidth3 = ul.M(58.0f);
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        int length;
+        boolean z;
+        String str;
+        if (!this.n.n0) {
+            this.a = !TextUtils.isEmpty(charSequence);
+            this.b = null;
+            if (charSequence == null) {
+                length = 0;
             } else {
-                measuredWidth3 = getMeasuredWidth() - ul.M(24.0f);
+                length = charSequence.length();
             }
-            this.y.setBounds(measuredWidth3 - ul.M(11.0f), er8.E(11.0f, getMeasuredHeight(), 2), measuredWidth3, (ul.M(11.0f) + getMeasuredHeight()) / 2);
-            this.y.f(ul.O(3.0f), svb.w0(svb.d6, nvbVar));
-            this.y.draw(canvas);
-        } else if (this.x != null && this.y != null) {
-            if (fg6.a0) {
-                measuredWidth2 = ul.M(58.0f);
+            this.d = length;
+            this.e = i;
+            if (i2 == 1 && i3 == 0) {
+                z = true;
             } else {
-                measuredWidth2 = getMeasuredWidth() - ul.M(24.0f);
+                z = false;
             }
-            this.y.setBounds(measuredWidth2 - ul.M(11.0f), er8.E(11.0f, getMeasuredHeight(), 2), measuredWidth2, (ul.M(11.0f) + getMeasuredHeight()) / 2);
-            qa8 qa8Var = this.y;
-            float O = ul.O(3.0f);
-            int i3 = svb.d6;
-            qa8Var.f(O, svb.w0(i3, nvbVar));
-            this.y.draw(canvas);
-            int M5 = measuredWidth2 - ul.M(18.0f);
-            this.x.setBounds(M5 - ul.M(11.0f), er8.E(11.0f, getMeasuredHeight(), 2), M5, (ul.M(11.0f) + getMeasuredHeight()) / 2);
-            this.x.f(ul.O(3.0f), svb.w0(i3, nvbVar));
-            this.x.draw(canvas);
-        } else if (this.r != null && !z) {
-            float measuredWidth5 = getMeasuredWidth() - ul.M(116.0f);
-            float j2 = hsbVar.j();
-            if (rcVar == null) {
-                M2 = 0;
-            } else {
-                M2 = ul.M(12.0f) + rcVar.getIntrinsicWidth();
+            this.c = z;
+            if (z) {
+                String n = kh6.n(charSequence);
+                char charAt = n.charAt(i);
+                int a = a(n);
+                if (a >= 0) {
+                    str = n.substring(a + 1);
+                } else {
+                    str = "";
+                }
+                long longValue = Utilities.A(ze8.i(str, false)).longValue();
+                if ((charAt >= '0' && charAt <= '9') || (str.length() != 0 && longValue == 0)) {
+                    if (a > 0 && i > a && longValue == 0) {
+                        this.b = n.substring(0, a - 1);
+                        return;
+                    }
+                    return;
+                }
+                while (true) {
+                    int i4 = i - 1;
+                    if (i4 >= 0) {
+                        char charAt2 = n.charAt(i4);
+                        if (charAt2 >= '0' && charAt2 <= '9') {
+                            this.b = n.substring(0, i4).concat(n.substring(i));
+                            return;
+                        }
+                        i = i4;
+                    } else {
+                        return;
+                    }
+                }
             }
-            float min = (int) (measuredWidth5 - Math.min(j2 + M2, getMeasuredWidth() - ul.M(164.0f)));
-            int min2 = (int) Math.min(this.r.j(), min);
-            RectF rectF = ul.P;
-            if (fg6.a0) {
-                x = ul.M(15.0f);
-            } else {
-                x = ez6.x(33.0f, getMeasuredWidth(), min2);
-            }
-            float f = x;
-            float measuredHeight = (getMeasuredHeight() - ul.M(22.0f)) / 2.0f;
-            if (fg6.a0) {
-                measuredWidth = ul.M(33.0f) + min2;
-            } else {
-                measuredWidth = getMeasuredWidth() - ul.M(15.0f);
-            }
-            rectF.set(f, measuredHeight, measuredWidth, (ul.M(22.0f) + getMeasuredHeight()) / 2.0f);
-            canvas.drawRoundRect(rectF, ul.M(12.0f), ul.M(12.0f), this.n);
-            hsb hsbVar2 = this.r;
-            hsbVar2.p = min;
-            if (fg6.a0) {
-                x2 = ul.M(24.0f);
-            } else {
-                x2 = ez6.x(24.0f, getMeasuredWidth(), min2);
-            }
-            hsbVar2.e(canvas, x2, getMeasuredHeight() / 2.0f);
-        }
-        if (this.w) {
-            if (nvbVar != null) {
-                paint = nvbVar.e("paintDivider");
-            } else {
-                paint = null;
-            }
-            if (paint == null) {
-                paint = svb.j0;
-            }
-            Paint paint2 = paint;
-            if (fg6.a0) {
-                M3 = 0.0f;
-            } else {
-                M3 = ul.M(71.0f);
-            }
-            float measuredHeight2 = getMeasuredHeight() - 1;
-            int measuredWidth6 = getMeasuredWidth();
-            if (fg6.a0) {
-                i2 = ul.M(71.0f);
-            }
-            canvas.drawLine(M3, measuredHeight2, measuredWidth6 - i2, getMeasuredHeight() - 1, paint2);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(50.0f) + (this.w ? 1 : 0), 1073741824));
-    }
-
-    public void set(TLRPC.User user) {
-        String trim;
-        qa8 qa8Var;
-        int w0;
-        boolean o;
-        int i;
-        ArrayList<Integer> arrayList;
-        int i2;
-        int i3;
-        if (user == null) {
-            return;
-        }
-        String str = user.first_name;
-        if (str == null) {
-            trim = "";
-        } else {
-            trim = str.trim();
-        }
-        int indexOf = trim.indexOf(" ");
-        if (indexOf > 0) {
-            trim = trim.substring(0, indexOf);
-        }
-        gh7 gh7Var = null;
-        this.r = new hsb(yx3.m(trim, svb.o2.getFontMetricsInt(), false, null, 0), 13.0f, ul.o());
-        qa8 qa8Var2 = this.x;
-        if (qa8Var2 != null) {
-            qa8Var2.e(null);
-        }
-        TLRPC.EmojiStatus emojiStatus = user.emoji_status;
-        boolean z = emojiStatus instanceof TLRPC.TL_emojiStatusCollectible;
-        int i4 = this.a;
-        if (z) {
-            TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
-            int i5 = qa8.j;
-            int i6 = tL_emojiStatusCollectible.center_color | (-16777216);
-            qa8Var = new qa8(i6, i6, i6, tL_emojiStatusCollectible.document_id);
-            this.x = qa8Var;
-        } else {
-            if (ijc.n(user) >= 0) {
-                qa8 c = qa8.c(i4, ijc.n(user));
-                c.a = ul.M(11.0f);
-                c.d();
-                qa8Var = c;
-            } else {
-                qa8Var = null;
-            }
-            this.x = qa8Var;
-        }
-        if (qa8Var != null) {
-            qa8Var.e(this);
-        }
-        TLRPC.PeerColor peerColor = user.color;
-        boolean z2 = peerColor instanceof TLRPC.TL_peerColorCollectible;
-        Paint paint = this.n;
-        nvb nvbVar = this.d;
-        if (z2) {
-            TLRPC.TL_peerColorCollectible tL_peerColorCollectible = (TLRPC.TL_peerColorCollectible) peerColor;
-            if (nvbVar != null) {
-                o = nvbVar.b();
-            } else {
-                o = svb.I.o();
-            }
-            if (o && (tL_peerColorCollectible.flags & 1) != 0) {
-                i = tL_peerColorCollectible.dark_accent_color;
-            } else {
-                i = tL_peerColorCollectible.accent_color;
-            }
-            if (!o || (arrayList = tL_peerColorCollectible.dark_colors) == null) {
-                arrayList = tL_peerColorCollectible.colors;
-            }
-            int intValue = arrayList.get(0).intValue() | (-16777216);
-            if (arrayList.size() >= 2) {
-                i2 = arrayList.get(1).intValue() | (-16777216);
-            } else {
-                i2 = intValue;
-            }
-            if (arrayList.size() >= 3) {
-                i3 = arrayList.get(2).intValue() | (-16777216);
-            } else {
-                i3 = intValue;
-            }
-            this.r.m(i);
-            paint.setColor(svb.r1(0.1f, i));
-            qa8 qa8Var3 = new qa8(intValue, i2, i3, tL_peerColorCollectible.gift_emoji_id);
-            qa8Var3.a = ul.M(11.0f);
-            qa8Var3.d();
-            this.y = qa8Var3;
-            qa8Var3.e(this);
-            return;
-        }
-        int f = ijc.f(user);
-        if (f < 7) {
-            int i7 = svb.r8[f];
-            this.s = i7;
-            w0 = svb.w0(i7, nvbVar);
-        } else {
-            hh7 hh7Var = qh7.s1(uic.t0).H3;
-            if (hh7Var != null) {
-                gh7Var = hh7Var.d(f);
-            }
-            if (gh7Var != null) {
-                this.s = -1;
-                w0 = gh7Var.f();
-            } else {
-                int i8 = svb.r8[0];
-                this.s = i8;
-                w0 = svb.w0(i8, nvbVar);
-            }
-        }
-        this.r.m(w0);
-        paint.setColor(svb.r1(0.1f, w0));
-        qa8 a = qa8.a(i4, f);
-        a.a = ul.M(11.0f);
-        a.d();
-        this.y = a;
-    }
-
-    @Override
-    public final void updateColors() {
-        int i;
-        int i2;
-        Paint paint;
-        int i3;
-        boolean z = this.b;
-        if (z) {
-            i = svb.m6;
-        } else {
-            i = svb.q6;
-        }
-        nvb nvbVar = this.d;
-        int w0 = svb.w0(i, nvbVar);
-        if (!this.E || this.F != w0) {
-            this.E = true;
-            this.F = w0;
-            this.e.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-        }
-        if (z) {
-            i2 = svb.G6;
-        } else {
-            i2 = svb.q6;
-        }
-        this.f.m(svb.w0(i2, nvbVar));
-        if (this.r != null && (paint = this.n) != null && (i3 = this.s) != -1) {
-            int w02 = svb.w0(i3, nvbVar);
-            this.r.m(w02);
-            paint.setColor(svb.r1(0.1f, w02));
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

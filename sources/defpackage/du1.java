@@ -1,31 +1,15 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-public final class du1 extends z15 {
-    public final gw1 i1;
+import org.telegram.tgnet.TLRPC;
+public final class du1 extends xk8 {
+    public final kw1 a;
 
-    public du1(gw1 gw1Var, Activity activity, e eVar) {
-        super(activity, eVar);
-        this.i1 = gw1Var;
+    public du1(kw1 kw1Var) {
+        this.a = kw1Var;
     }
 
     @Override
-    public final void y0() {
-        gw1 gw1Var = this.i1;
-        gw1Var.i6();
-        UndoView undoView = gw1Var.N3;
-        if (undoView == null) {
-            return;
-        }
-        undoView.j(75, 0L, null);
-        gw1Var.getMessagesController().w4(gw1Var.l6, "CONVERT_GIGAGROUP");
-    }
-
-    @Override
-    public final void z0() {
-        gw1 gw1Var = this.i1;
-        gw1Var.getMessagesController().Q(gw1Var.getParentActivity(), gw1Var.e, gw1Var, new gf1(this, (byte) 9));
+    public final el8 M(pa7 pa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.a.c7(pa7Var, fileLocation, i, z, false);
     }
 }

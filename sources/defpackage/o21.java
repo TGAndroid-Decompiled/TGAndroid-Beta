@@ -1,48 +1,101 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-public final class o21 implements Runnable {
-    public final byte a;
-    public final z31 b;
+import android.os.Build;
+import j$.util.Objects;
+import java.lang.Thread;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+public abstract class o21 {
+    public static boolean a = true;
+    public static final boolean b;
+    public static final String c;
+    public static final byte d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static String h;
+    public static final boolean i;
+    public static final boolean j;
+    public static Boolean k;
 
-    public o21(z31 z31Var, byte b) {
-        this.a = b;
-        this.b = z31Var;
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT <= 29) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
+        c = "13.4.7";
+        d = (byte) 4;
+        e = "014b35b6184100b085b0d0572f9b5103";
+        f = "AIzaSyDqt8P-7F7CPCseMkOiVRgb1LY8RN1bvH8";
+        g = "https://play.google.com/store/apps/details?id=org.telegram.messenger";
+        h = "760348033671-81kmi3pi84p11ub8hp9a1funsv0rn2p9.apps.googleusercontent.com";
+        i = true;
+        j = true;
+        if (a.b != null) {
+            a.b.getSharedPreferences("systemConfig", 0);
+            a = true;
+            final Thread.UncaughtExceptionHandler defaultUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
+            Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+                @Override
+                public final void uncaughtException(Thread thread, Throwable th) {
+                    mf4.i(th, false);
+                    Thread.UncaughtExceptionHandler uncaughtExceptionHandler = defaultUncaughtExceptionHandler;
+                    if (uncaughtExceptionHandler != null) {
+                        uncaughtExceptionHandler.uncaughtException(thread, th);
+                    }
+                }
+            });
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        z31 z31Var = this.b;
-        switch (b) {
-            case 0:
-                FrameLayout frameLayout = z31Var.h;
-                d31 d31Var = z31Var.e;
-                v21 v21Var = z31Var.q;
-                if (v21Var != null && !d31Var.top) {
-                    v21Var.b(0.0f);
-                    z31Var.q.c(z31Var);
-                }
-                d31Var.transitionRunningExit = false;
-                d31Var.onExitTransitionEnd();
-                d31Var.onHide();
-                frameLayout.removeView(z31Var.f);
-                frameLayout.removeOnLayoutChangeListener(z31Var.c);
-                d31Var.onDetach();
-                Runnable runnable = z31Var.w;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 1:
-                FrameLayout frameLayout2 = z31Var.h;
-                frameLayout2.removeView(z31Var.f);
-                frameLayout2.removeOnLayoutChangeListener(z31Var.c);
-                return;
-            default:
-                z31Var.b();
-                return;
+    public static boolean a() {
+        boolean z;
+        Boolean bool = k;
+        if (bool == null) {
+            if (a.b != null && "org.telegram.messenger.beta".equals(a.b.getPackageName())) {
+                z = true;
+            } else {
+                z = false;
+            }
+            bool = Boolean.valueOf(z);
+            k = bool;
         }
+        return bool.booleanValue();
+    }
+
+    public static boolean b() {
+        xw8 xw8Var;
+        if (!lj0.n) {
+            a.t();
+            a();
+            a.q();
+            if (lj0.h().j() && (xw8Var = lj0.l) != null) {
+                ArrayList arrayList = xw8Var.h;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    ArrayList arrayList2 = ((ww8) obj).b.b;
+                    int size2 = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size2) {
+                        Object obj2 = arrayList2.get(i3);
+                        i3++;
+                        vw8 vw8Var = (vw8) obj2;
+                        for (String str : xi7.s1(njc.t0).n4.L3.f) {
+                            if (Objects.equals(vw8Var.c, str)) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
     }
 }

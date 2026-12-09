@@ -1,104 +1,29 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class w57 implements RequestDelegate {
-    public final byte a = 0;
-    public final boolean b;
-    public final ut7 c;
-    public final Serializable d;
-    public final Object e;
-    public final Serializable f;
-    public final Object g;
-    public final Object h;
+import android.util.Pair;
+public final class w57 implements Runnable {
+    public final byte a;
+    public final x57 b;
+    public final Pair c;
 
-    public w57(g67 g67Var, String str, boolean z, TLRPC.User user, String str2, gk7 gk7Var, String str3) {
-        this.c = g67Var;
-        this.d = str;
-        this.b = z;
-        this.g = user;
-        this.e = str2;
-        this.h = gk7Var;
-        this.f = str3;
+    public w57(x57 x57Var, Pair pair, byte b) {
+        this.a = b;
+        this.b = x57Var;
+        this.c = pair;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        boolean z;
-        boolean[] zArr;
-        Object obj;
+    public final void run() {
         byte b = this.a;
-        Object obj2 = this.h;
-        Object obj3 = this.g;
-        Serializable serializable = this.f;
-        Object obj4 = this.e;
-        Serializable serializable2 = this.d;
-        ut7 ut7Var = this.c;
+        Pair pair = this.c;
+        x57 x57Var = this.b;
         switch (b) {
             case 0:
-                ul.e3(new cv6((g67) ut7Var, (String) serializable2, this.b, tLObject, (TLRPC.User) obj3, (String) obj4, (gk7) obj2, (String) serializable, (byte) 4));
+                x57Var.b.i.I(((Integer) pair.first).intValue(), (n57) pair.second);
                 return;
             default:
-                vea veaVar = (vea) ut7Var;
-                ArrayList arrayList = (ArrayList) serializable2;
-                TLObject tLObject2 = (TLObject) obj4;
-                ArrayList arrayList2 = (ArrayList) serializable;
-                ArrayList arrayList3 = (ArrayList) obj3;
-                hea heaVar = (hea) obj2;
-                boolean z2 = this.b;
-                if (tL_error != null && eg4.r(tL_error.text)) {
-                    int c = eg4.c(tL_error.text);
-                    if (arrayList != null) {
-                        ArrayList arrayList4 = new ArrayList(arrayList);
-                        if (c >= 0) {
-                            for (int i = 0; i < arrayList4.size(); i++) {
-                                if (c == i) {
-                                    obj = arrayList4.get(i);
-                                } else {
-                                    obj = null;
-                                }
-                                arrayList4.set(i, obj);
-                            }
-                        }
-                        veaVar.getFileRefController().u(new Object[]{tLObject2, arrayList2, arrayList3, arrayList4, heaVar, Boolean.valueOf(z2)}, arrayList4);
-                        return;
-                    } else if (heaVar != null) {
-                        if (c >= 0 && (zArr = heaVar.s) != null && c < zArr.length) {
-                            z = zArr[c];
-                        } else {
-                            z = heaVar.r;
-                        }
-                        if (!z) {
-                            if (c < 0) {
-                                heaVar.r = true;
-                            } else {
-                                boolean[] zArr2 = heaVar.s;
-                                if (zArr2 == null) {
-                                    zArr2 = new boolean[heaVar.x.size()];
-                                    heaVar.s = zArr2;
-                                }
-                                zArr2[c] = true;
-                            }
-                            ul.e3(new p65(veaVar, tLObject2, c, heaVar, arrayList2, z2, (byte) 4));
-                            return;
-                        }
-                    }
-                }
-                ul.e3(new hda(veaVar, tL_error, tLObject, z2, arrayList2, arrayList3, tLObject2));
+                x57Var.b.i.y(((Integer) pair.first).intValue(), (n57) pair.second);
                 return;
         }
-    }
-
-    public w57(vea veaVar, ArrayList arrayList, TLObject tLObject, ArrayList arrayList2, ArrayList arrayList3, hea heaVar, boolean z) {
-        this.c = veaVar;
-        this.d = arrayList;
-        this.e = tLObject;
-        this.f = arrayList2;
-        this.g = arrayList3;
-        this.h = heaVar;
-        this.b = z;
     }
 }

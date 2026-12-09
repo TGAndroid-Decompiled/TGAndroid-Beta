@@ -1,47 +1,42 @@
 package defpackage;
 
-import org.json.JSONException;
-public final class t43 implements Runnable {
-    public final byte a;
-    public final x43 b;
-    public final JSONException c;
-
-    public t43(x43 x43Var, JSONException jSONException, byte b) {
-        this.a = b;
-        this.b = x43Var;
-        this.c = jSONException;
+import android.os.Bundle;
+import android.os.ResultReceiver;
+public final class t43 {
+    public static d33 a(String str, String str2) {
+        if (hx5.a(str, "CREATE_CANCELED")) {
+            return new b33(str2);
+        }
+        if (hx5.a(str, "CREATE_INTERRUPTED")) {
+            return new f33(str2);
+        }
+        return new c33(str2, (byte) 2);
     }
 
-    @Override
-    public final void run() {
-        u33 u33Var;
-        byte b = this.a;
-        JSONException jSONException = this.c;
-        x43 x43Var = this.b;
-        switch (b) {
-            case 0:
-                j43 j43Var = x43Var.f;
-                if (j43Var != null) {
-                    j43Var.F(new u33(new i1((byte) 4), jSONException.getMessage()));
-                    return;
-                } else {
-                    dw5.e("callback");
-                    throw null;
-                }
-            default:
-                j43 j43Var2 = x43Var.f;
-                if (j43Var2 != null) {
-                    String message = jSONException.getMessage();
-                    if (message != null && message.length() > 0) {
-                        u33Var = new u33(new i1((byte) 4), message);
-                    } else {
-                        u33Var = new u33(new i1((byte) 4), "Unknown error");
+    public static az4 b(String str, String str2) {
+        if (str != null) {
+            int hashCode = str.hashCode();
+            if (hashCode != -1567968963) {
+                if (hashCode != -154594663) {
+                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
+                        return new iu7(str2);
                     }
-                    j43Var2.F(u33Var);
-                    return;
+                } else if (str.equals("GET_INTERRUPTED")) {
+                    return new bz4(str2);
                 }
-                dw5.e("callback");
-                throw null;
+            } else if (str.equals("GET_CANCELED_TAG")) {
+                return new xy4(str2);
+            }
         }
+        return new zy4(str2, (byte) 2);
+    }
+
+    public static void c(ResultReceiver resultReceiver, String str, String str2) {
+        resultReceiver.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("FAILURE_RESPONSE", true);
+        bundle.putString("EXCEPTION_TYPE", str);
+        bundle.putString("EXCEPTION_MESSAGE", str2);
+        resultReceiver.send(Integer.MAX_VALUE, bundle);
     }
 }

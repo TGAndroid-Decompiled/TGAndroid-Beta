@@ -1,23 +1,26 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class k1d extends c4 {
-    public static final Parcelable.Creator<k1d> CREATOR = new fdf((byte) 9);
-    public String a;
-    public String b;
-    public jzb c;
-    public nic d;
-    public nic e;
+import android.view.animation.OvershootInterpolator;
+public final class k1d implements Runnable {
+    public final byte a;
+    public final h1d b;
+
+    public k1d(h1d h1dVar, byte b) {
+        this.a = b;
+        this.b = h1dVar;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.l(parcel, 2, this.a);
-        u6f.l(parcel, 3, this.b);
-        u6f.k(parcel, 4, this.c, i);
-        u6f.k(parcel, 5, this.d, i);
-        u6f.k(parcel, 6, this.e, i);
-        u6f.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        h1d h1dVar = this.b;
+        switch (b) {
+            case 0:
+                h1dVar.animate().rotation(0.0f).setDuration(120L).start();
+                return;
+            default:
+                h1dVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
+                return;
+        }
     }
 }

@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class wjf {
+
+import android.os.IInterface;
+public interface wjf extends IInterface {
 }

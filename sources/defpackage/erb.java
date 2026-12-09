@@ -1,11 +1,36 @@
 package defpackage;
+public class erb {
+    public int a;
+    public int b;
+    public int c;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class erb extends ViewOutlineProvider {
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), ul.M(16.0f));
+    public erb() {
+        c();
+    }
+
+    public int a(nrb nrbVar, grb grbVar, zqb zqbVar, int i, boolean z) {
+        return this.a - zqbVar.a(grbVar, i);
+    }
+
+    public void b(int i, int i2) {
+        this.a = Math.max(this.a, i);
+        this.b = Math.max(this.b, i2);
+    }
+
+    public void c() {
+        this.a = Integer.MIN_VALUE;
+        this.b = Integer.MIN_VALUE;
+        this.c = 2;
+    }
+
+    public int d(boolean z) {
+        if (!z) {
+            int i = this.c;
+            zqb zqbVar = nrb.U;
+            if ((i & 2) != 0) {
+                return 100000;
+            }
+        }
+        return this.a + this.b;
     }
 }

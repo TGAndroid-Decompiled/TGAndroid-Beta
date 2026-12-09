@@ -1,16 +1,42 @@
 package defpackage;
 
-import java.util.Map;
-public final class d54 extends zs5 {
-    public static final d54 h = new zs5(ng9.h, 0);
-
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+public abstract class d54 implements Application.ActivityLifecycleCallbacks {
     @Override
-    public final Map a() {
-        return this.e;
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
     }
 
     @Override
-    public final ct5 m() {
-        return this.e;
+    public void onActivityDestroyed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityPaused(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityResumed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override
+    public void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

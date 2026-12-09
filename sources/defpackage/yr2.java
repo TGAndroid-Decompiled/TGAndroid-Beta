@@ -1,16 +1,15 @@
 package defpackage;
-public final class yr2 implements os2 {
-    public final byte a;
-    public final Object b;
+public class yr2 {
+    public static final long b = cy.a.objectFieldOffset(yr2.class.getDeclaredField("_handled$volatile"));
+    private volatile int _handled$volatile;
+    public final Throwable a;
 
-    public yr2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public yr2(Throwable th, boolean z) {
+        this.a = th;
+        this._handled$volatile = z ? 1 : 0;
     }
 
-    @Override
-    public final Object d0(vn2 vn2Var) {
-        byte b = this.a;
-        return this.b;
+    public final String toString() {
+        return getClass().getSimpleName() + '[' + this.a + ']';
     }
 }

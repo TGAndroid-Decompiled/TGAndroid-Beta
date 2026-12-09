@@ -1,23 +1,12 @@
 package defpackage;
 
-import android.content.Context;
-import android.hardware.biometrics.BiometricManager;
 import android.hardware.biometrics.BiometricPrompt;
-import java.lang.reflect.Method;
 public abstract class gk0 {
-    public static int a(BiometricManager biometricManager) {
-        return biometricManager.canAuthenticate();
+    public static void a(BiometricPrompt.Builder builder, boolean z) {
+        builder.setConfirmationRequired(z);
     }
 
-    public static BiometricManager b(Context context) {
-        return (BiometricManager) context.getSystemService(BiometricManager.class);
-    }
-
-    public static Method c() {
-        try {
-            return BiometricManager.class.getMethod("canAuthenticate", BiometricPrompt.CryptoObject.class);
-        } catch (NoSuchMethodException unused) {
-            return null;
-        }
+    public static void b(BiometricPrompt.Builder builder, boolean z) {
+        builder.setDeviceCredentialAllowed(z);
     }
 }

@@ -1,93 +1,68 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ua6 extends TLObject {
-    public static final int j = 0;
-    public int a;
-    public String b;
-    public String c;
-    public TLRPC.WebPage d;
-    public boolean e;
-    public boolean f = true;
-    public int i;
+import java.util.Iterator;
+public final class ua6 implements Iterator {
+    public final CharSequence a;
+    public byte b;
+    public int c;
+    public int d;
+    public int e;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        boolean z2;
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.a = readInt32;
-        boolean z3 = false;
-        if ((readInt32 & 8) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.e = z2;
-        if ((readInt32 & 16) != 0) {
-            z3 = true;
-        }
-        this.f = z3;
-        this.c = inputSerializedData.readString(z);
-        if ((this.a & 1) != 0) {
-            this.d = TLRPC.WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.a & 2) != 0) {
-            this.b = inputSerializedData.readString(z);
-        }
-        if ((this.a & 4) != 0) {
-            this.i = inputSerializedData.readInt32(z);
-        }
+    public ua6(CharSequence charSequence) {
+        this.a = charSequence;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+    public final boolean hasNext() {
         int i;
-        int i2;
-        int i3;
-        int i4;
-        outputSerializedData.writeInt32(-625858389);
-        TLRPC.WebPage webPage = this.d;
-        int i5 = this.a;
-        if (webPage != null) {
-            i = i5 | 1;
-        } else {
-            i = i5 & (-2);
+        byte b = this.b;
+        if (b != 0) {
+            if (b != 1) {
+                return false;
+            }
+            return true;
         }
-        this.a = i;
-        boolean isEmpty = TextUtils.isEmpty(this.b);
-        int i6 = this.a;
-        if (!isEmpty) {
-            i2 = i6 | 2;
-        } else {
-            i2 = i6 & (-3);
+        int i2 = 2;
+        if (this.e < 0) {
+            this.b = (byte) 2;
+            return false;
         }
-        this.a = i2;
-        if (this.e) {
-            i3 = i2 | 8;
-        } else {
-            i3 = i2 & (-9);
+        CharSequence charSequence = this.a;
+        int length = charSequence.length();
+        int length2 = charSequence.length();
+        for (int i3 = this.c; i3 < length2; i3++) {
+            char charAt = charSequence.charAt(i3);
+            if (charAt == '\n' || charAt == '\r') {
+                i2 = (charAt == '\r' && (i = i3 + 1) < charSequence.length() && charSequence.charAt(i) == '\n') ? 1 : 1;
+                length = i3;
+                this.b = (byte) 1;
+                this.e = i2;
+                this.d = length;
+                return true;
+            }
         }
-        this.a = i3;
-        if (this.f) {
-            i4 = i3 | 16;
-        } else {
-            i4 = i3 & (-17);
+        i2 = -1;
+        this.b = (byte) 1;
+        this.e = i2;
+        this.d = length;
+        return true;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            this.b = (byte) 0;
+            int i = this.d;
+            int i2 = this.c;
+            this.c = this.e + i;
+            return this.a.subSequence(i2, i).toString();
         }
-        this.a = i4;
-        outputSerializedData.writeInt32(i4);
-        outputSerializedData.writeString(this.c);
-        if ((this.a & 1) != 0) {
-            this.d.serializeToStream(outputSerializedData);
-        }
-        if ((this.a & 2) != 0) {
-            outputSerializedData.writeString(this.b);
-        }
-        if ((this.a & 4) != 0) {
-            outputSerializedData.writeInt32(this.i);
-        }
+        pb5.o();
+        return null;
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

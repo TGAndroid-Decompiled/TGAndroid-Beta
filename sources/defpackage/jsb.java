@@ -1,22 +1,27 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class jsb extends FrameLayout {
-    public TextView a;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class jsb {
+    public final ib4[] a;
+    public final boolean b;
+    public final char c;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public jsb(ib4[] ib4VarArr, boolean z, int i) {
+        this.a = ib4VarArr;
+        boolean z2 = false;
+        if (ib4VarArr != null && z) {
+            z2 = true;
+        }
+        this.b = z2;
+        this.c = i;
     }
 
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
+    public static isb b() {
+        ?? obj = new Object();
+        obj.b = true;
+        obj.d = (char) 0;
+        return obj;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-    }
+    public abstract void c(h55 h55Var, TaskCompletionSource taskCompletionSource);
 }

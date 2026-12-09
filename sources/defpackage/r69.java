@@ -1,8 +1,6 @@
 package defpackage;
-public final class r69 {
-    public final u69 a;
 
-    public r69(u69 u69Var) {
-        this.a = u69Var;
-    }
+import java.util.List;
+public interface r69 {
+    void a(pj0 pj0Var, List list);
 }

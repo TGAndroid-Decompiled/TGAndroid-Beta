@@ -1,138 +1,49 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Calendar;
-import org.telegram.messenger.Utilities;
-public final class tl {
-    public int c;
-    public final ArrayList a = new ArrayList();
-    public String b = "";
-    public boolean d = true;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class tl extends CharacterStyle {
+    public final byte a;
+    public final Object b;
 
-    public final String a(boolean z) {
-        int indexOf = this.b.indexOf(58);
-        if (indexOf >= 0) {
-            String substring = this.b.substring(0, indexOf);
-            if (this.c == 20) {
-                String[] split = substring.substring(2).split(";");
-                if (z) {
-                    return split[0];
-                }
-                if (split.length > 1) {
-                    return split[split.length - 1];
-                }
-                return "";
-            }
-            String[] split2 = substring.split(";");
-            for (int i = 0; i < split2.length; i++) {
-                if (split2[i].indexOf(61) < 0) {
-                    substring = split2[i];
-                }
-            }
-            return substring;
-        }
-        return "";
+    public tl(y99 y99Var) {
+        this.a = (byte) 1;
+        this.b = y99Var;
     }
 
-    public final String[] b() {
-        byte[] I;
-        int indexOf = this.b.indexOf(58);
-        if (indexOf < 0) {
-            return new String[0];
-        }
-        String substring = this.b.substring(0, indexOf);
-        String substring2 = this.b.substring(indexOf + 1);
-        String str = null;
-        String str2 = "UTF-8";
-        for (String str3 : substring.split(";")) {
-            String[] split = str3.split("=");
-            if (split.length == 2) {
-                if (split[0].equals("CHARSET")) {
-                    str2 = split[1];
-                } else if (split[0].equals("ENCODING")) {
-                    str = split[1];
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                textPaint.setTypeface(bm.o());
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(nwb.w0(nwb.n6, (iwb) obj));
+                textPaint.setAlpha(alpha);
+                return;
+            case 1:
+                textPaint.setColor(nwb.v(nwb.r1(0.55f, textPaint.getColor()), nwb.r1(0.4f, ((y99) obj).J)));
+                return;
+            case 2:
+                textPaint.setColor(nwb.v(nwb.r1(0.55f, textPaint.getColor()), nwb.r1(0.4f, nwb.w0(nwb.Di, ((fu9) obj).a))));
+                return;
+            case 3:
+                textPaint.setColor(((txc) obj).t0);
+                return;
+            default:
+                float[] fArr = ((b0d) obj).b0;
+                int i = -9577217;
+                if (fArr != null) {
+                    i = vo2.f(fArr[8], i1d.p(-9577217, 0, fArr), i1d.p(-9577217, 3, fArr));
                 }
-            }
+                textPaint.setColor(i);
+                return;
         }
-        String[] split2 = substring2.split(";");
-        for (int i = 0; i < split2.length; i++) {
-            if (!TextUtils.isEmpty(split2[i]) && str != null && str.equalsIgnoreCase("QUOTED-PRINTABLE") && (I = ul.I(ul.i1(split2[i]))) != null && I.length != 0) {
-                try {
-                    split2[i] = new String(I, str2);
-                } catch (Exception unused) {
-                }
-            }
-        }
-        return split2;
     }
 
-    public final String c(boolean z) {
-        byte[] I;
-        StringBuilder sb = new StringBuilder();
-        int indexOf = this.b.indexOf(58);
-        if (indexOf < 0) {
-            return "";
-        }
-        if (sb.length() > 0) {
-            sb.append(", ");
-        }
-        String substring = this.b.substring(0, indexOf);
-        String substring2 = this.b.substring(indexOf + 1);
-        String str = null;
-        String str2 = "UTF-8";
-        for (String str3 : substring.split(";")) {
-            String[] split = str3.split("=");
-            if (split.length == 2) {
-                if (split[0].equals("CHARSET")) {
-                    str2 = split[1];
-                } else if (split[0].equals("ENCODING")) {
-                    str = split[1];
-                }
-            }
-        }
-        String[] split2 = substring2.split(";");
-        boolean z2 = false;
-        for (int i = 0; i < split2.length; i++) {
-            if (!TextUtils.isEmpty(split2[i])) {
-                if (str != null && str.equalsIgnoreCase("QUOTED-PRINTABLE") && (I = ul.I(ul.i1(split2[i]))) != null && I.length != 0) {
-                    try {
-                        split2[i] = new String(I, str2);
-                    } catch (Exception unused) {
-                    }
-                }
-                if (z2 && sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(split2[i]);
-                if (!z2) {
-                    if (split2[i].length() > 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                }
-            }
-        }
-        if (z) {
-            int i2 = this.c;
-            if (i2 == 0) {
-                return ud8.g().f(sb.toString());
-            }
-            if (i2 == 5) {
-                String[] split3 = sb.toString().split("T");
-                if (split3.length > 0) {
-                    String[] split4 = split3[0].split("-");
-                    if (split4.length == 3) {
-                        Calendar calendar = Calendar.getInstance();
-                        calendar.set(1, Utilities.z(split4[0]).intValue());
-                        calendar.set(2, Utilities.z(split4[1]).intValue() - 1);
-                        calendar.set(5, Utilities.z(split4[2]).intValue());
-                        return fg6.D0().C0().format(calendar.getTime());
-                    }
-                }
-            }
-        }
-        return sb.toString();
+    public tl(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

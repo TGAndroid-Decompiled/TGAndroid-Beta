@@ -1,43 +1,54 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class edb implements RequestDelegate {
-    public final byte a = 1;
-    public final boolean b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
+import android.animation.ValueAnimator;
+import java.util.ArrayList;
+public final class edb implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final dq b;
+    public final int c;
 
-    public edb(vdb vdbVar, boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, boolean z2) {
-        this.d = vdbVar;
-        this.b = z;
-        this.e = tL_stories_getAllStories;
-        this.c = z2;
+    public edb(dq dqVar, int i, byte b) {
+        this.a = b;
+        this.b = dqVar;
+        this.c = i;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
+        int i = this.c;
+        dq dqVar = this.b;
         switch (b) {
             case 0:
-                ul.e3(new a37((vdb) obj2, this.b, (TL_stories.TL_stories_getAllStories) obj, tLObject, this.c));
+                Float f = (Float) valueAnimator.getAnimatedValue();
+                f.getClass();
+                ((ArrayList) dqVar.d).set(i, f);
+                return;
+            case 1:
+                Float f2 = (Float) valueAnimator.getAnimatedValue();
+                f2.getClass();
+                ((ArrayList) dqVar.e).set(i, f2);
+                return;
+            case 2:
+                Float f3 = (Float) valueAnimator.getAnimatedValue();
+                f3.getClass();
+                ((ArrayList) dqVar.f).set(i, f3);
+                return;
+            case 3:
+                Float f4 = (Float) valueAnimator.getAnimatedValue();
+                f4.getClass();
+                ((ArrayList) dqVar.d).set(i, f4);
+                return;
+            case 4:
+                Float f5 = (Float) valueAnimator.getAnimatedValue();
+                f5.getClass();
+                ((ArrayList) dqVar.e).set(i, f5);
                 return;
             default:
-                ul.e3(new qf7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
+                Float f6 = (Float) valueAnimator.getAnimatedValue();
+                f6.getClass();
+                ((ArrayList) dqVar.f).set(i, f6);
                 return;
         }
-    }
-
-    public edb(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
-        this.d = twoStepVerificationActivity;
-        this.b = z;
-        this.c = z2;
-        this.e = runnable;
     }
 }

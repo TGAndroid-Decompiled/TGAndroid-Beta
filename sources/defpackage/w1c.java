@@ -1,159 +1,148 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class w1c {
-    public static final char[] r;
-    public static final int[] s = {8364, 129, 8218, 402, 8222, 8230, 8224, 8225, 710, 8240, 352, 8249, 338, 141, 381, 143, 144, 8216, 8217, 8220, 8221, 8226, 8211, 8212, 732, 8482, 353, 8250, 339, 157, 382, 376};
-    public final pl1 a;
-    public final s48 b;
-    public vy5 d;
-    public r1c i;
-    public final q1c j;
-    public final p1c k;
-    public final l1c l;
-    public final n1c m;
-    public final m1c n;
-    public String o;
-    public final int[] p;
-    public final int[] q;
-    public m4c c = m4c.a;
-    public boolean e = false;
-    public String f = null;
-    public final StringBuilder g = new StringBuilder(1024);
-    public final StringBuilder h = new StringBuilder(1024);
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public final class w1c extends FrameLayout {
+    public final byte a;
+    public final z1c b;
 
-    static {
-        char[] cArr = {'\t', '\n', '\r', '\f', ' ', '<', '&'};
-        r = cArr;
-        Arrays.sort(cArr);
+    public w1c(z1c z1cVar, Activity activity, byte b) {
+        super(activity);
+        this.a = b;
+        this.b = z1cVar;
     }
 
-    public w1c(pl1 pl1Var, s48 s48Var) {
-        ?? r1cVar = new r1c(2);
-        r1cVar.m = new kz();
-        this.j = r1cVar;
-        this.k = new r1c(3);
-        this.l = new vy5(5, (byte) 2);
-        this.m = new n1c();
-        this.n = new m1c();
-        this.p = new int[1];
-        this.q = new int[2];
-        this.a = pl1Var;
-        this.b = s48Var;
-    }
-
-    public final void a(m4c m4cVar) {
-        this.a.a();
-        this.c = m4cVar;
-    }
-
-    public final void b(String str) {
-        s48 s48Var = this.b;
-        if (s48Var.size() < 0) {
-            pl1 pl1Var = this.a;
-            s48Var.add(new ym5(pl1Var.f + pl1Var.e, "Invalid character reference: %s", new Object[]{str}));
-        }
-    }
-
-    public final int[] c(java.lang.Character r18, boolean r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w1c.c(java.lang.Character, boolean):int[]");
-    }
-
-    public final r1c d(boolean z) {
-        r1c r1cVar;
-        if (z) {
-            r1cVar = this.j;
-            r1cVar.B();
-        } else {
-            r1cVar = this.k;
-            r1cVar.s();
-        }
-        this.i = r1cVar;
-        return r1cVar;
-    }
-
-    public final void e() {
-        vy5.t(this.h);
-    }
-
-    public final void f(char c) {
-        h(String.valueOf(c));
-    }
-
-    public final void g(vy5 vy5Var) {
-        if (!this.e) {
-            this.d = vy5Var;
-            this.e = true;
-            int i = vy5Var.b;
-            if (i == 2) {
-                this.o = ((q1c) vy5Var).e;
-                return;
-            } else if (i == 3 && ((p1c) vy5Var).m != null) {
-                s48 s48Var = this.b;
-                if (s48Var.size() < 0) {
-                    pl1 pl1Var = this.a;
-                    ym5 ym5Var = new ym5();
-                    ym5Var.b = pl1Var.f + pl1Var.e;
-                    ym5Var.c = "Attributes incorrectly present on end tag";
-                    s48Var.add(ym5Var);
-                    return;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        vd2 vd2Var;
+        switch (this.a) {
+            case 0:
+                z1c z1cVar = this.b;
+                if (z1cVar.y > 0.0f && z1cVar.w != null) {
+                    z1cVar.x.reset();
+                    float width = getWidth() / z1cVar.r.getWidth();
+                    z1cVar.x.postScale(width, width);
+                    z1cVar.s.setLocalMatrix(z1cVar.x);
+                    z1cVar.w.setAlpha((int) (z1cVar.y * 255.0f));
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), z1cVar.w);
+                } else {
+                    canvas2 = canvas;
                 }
+                if (z1cVar.O && (vd2Var = z1cVar.L) != null) {
+                    vd2Var.e6 = z1cVar.P;
+                    vd2Var.invalidate();
+                    z1cVar.O = false;
+                }
+                super.dispatchDraw(canvas2);
                 return;
-            } else {
+            default:
+                super.dispatchDraw(canvas);
                 return;
-            }
-        }
-        eg6.i("There is an unread token pending!");
-    }
-
-    public final void h(String str) {
-        if (this.f == null) {
-            this.f = str;
-            return;
-        }
-        StringBuilder sb = this.g;
-        if (sb.length() == 0) {
-            sb.append(this.f);
-        }
-        sb.append(str);
-    }
-
-    public final void i() {
-        g(this.n);
-    }
-
-    public final void j() {
-        g(this.m);
-    }
-
-    public final void k() {
-        r1c r1cVar = this.i;
-        if (r1cVar.g != null) {
-            r1cVar.A();
-        }
-        g(this.i);
-    }
-
-    public final void l(m4c m4cVar) {
-        s48 s48Var = this.b;
-        if (s48Var.size() < 0) {
-            pl1 pl1Var = this.a;
-            s48Var.add(new ym5(pl1Var.f + pl1Var.e, "Unexpectedly reached end of file (EOF) in input state [%s]", new Object[]{m4cVar}));
         }
     }
 
-    public final void m(m4c m4cVar) {
-        s48 s48Var = this.b;
-        if (s48Var.size() < 0) {
-            pl1 pl1Var = this.a;
-            s48Var.add(new ym5(pl1Var.f + pl1Var.e, "Unexpected character '%s' in input state [%s]", new Object[]{Character.valueOf(pl1Var.i()), m4cVar}));
+    @Override
+    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
+        switch (this.a) {
+            case 0:
+                if (keyEvent != null && keyEvent.getKeyCode() == 4 && keyEvent.getAction() == 1) {
+                    this.b.b(true);
+                    return true;
+                }
+                return super.dispatchKeyEventPreIme(keyEvent);
+            default:
+                return super.dispatchKeyEventPreIme(keyEvent);
         }
     }
 
-    public final boolean n() {
-        if (this.o != null && this.i.z().equalsIgnoreCase(this.o)) {
-            return true;
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 1:
+                z1c z1cVar = this.b;
+                if (view != z1cVar.K && view != z1cVar.J) {
+                    return super.drawChild(canvas, view, j);
+                }
+                canvas.save();
+                canvas.clipRect(0.0f, bm.U1(z1cVar.M, 0.0f, z1cVar.y), getWidth(), bm.U1(z1cVar.N, getHeight(), z1cVar.y));
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
         }
-        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                this.b.d();
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 2:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                z1c z1cVar = this.b;
+                z1cVar.e();
+                for (int i3 = 0; i3 < getChildCount(); i3++) {
+                    View childAt = getChildAt(i3);
+                    ViewGroup viewGroup = z1cVar.T;
+                    if (childAt == viewGroup) {
+                        float f = z1cVar.U;
+                        if (f > 0.0f) {
+                            viewGroup.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+                        }
+                    }
+                    ViewGroup viewGroup2 = z1cVar.R;
+                    if (childAt == viewGroup2) {
+                        float f2 = z1cVar.S;
+                        if (f2 > 0.0f) {
+                            viewGroup2.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f2), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+                        }
+                    }
+                    nc9 nc9Var = z1cVar.Q;
+                    if (childAt == nc9Var) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(nc9Var.getTotalWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+                    }
+                }
+                setMeasuredDimension(size, size2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onSizeChanged(i, i2, i3, i4);
+                z1c z1cVar = this.b;
+                dm0.d(z1cVar.F, z1cVar.b);
+                z1cVar.G.d();
+                return;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                return;
+        }
     }
 }

@@ -1,20 +1,20 @@
 package defpackage;
+public interface woe {
+    void a(Object obj, byte[] bArr, int i, int i2, mr6 mr6Var);
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class woe extends c4 {
-    public static final Parcelable.Creator<woe> CREATOR = new tbe((byte) 18);
-    public final int a;
+    void b(Object obj, ehd ehdVar);
 
-    public woe(int i) {
-        this.a = i;
-    }
+    boolean c(yfe yfeVar, yfe yfeVar2);
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u6f.s(parcel, r);
-    }
+    int d(yfe yfeVar);
+
+    boolean e(Object obj);
+
+    int f(yfe yfeVar);
+
+    yfe zze();
+
+    void zzf(Object obj);
+
+    void zzg(Object obj, Object obj2);
 }

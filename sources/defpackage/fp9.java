@@ -1,68 +1,85 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class fp9 {
-    public final int a;
-    public final int b;
-    public final int c;
+import android.view.View;
+public final class fp9 implements Runnable {
+    public final byte a;
+    public final jq9 b;
+    public final vl0 c;
     public final int d;
-    public final op9 e;
 
-    public fp9(op9 op9Var, int i, int i2, int i3, int i4) {
-        this.e = op9Var;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public fp9(jq9 jq9Var, vl0 vl0Var, int i, byte b) {
+        this.a = b;
+        this.b = jq9Var;
+        this.c = vl0Var;
+        this.d = i;
     }
 
-    public final TL_iv.RichMessage a() {
-        int i;
-        TL_iv.PageBlock R4;
-        op9 op9Var = this.e;
-        ArrayList arrayList = op9Var.u3;
-        int i2 = this.a;
-        ql0 ql0Var = (ql0) arrayList.get(i2);
-        ArrayList arrayList2 = op9Var.u3;
-        int i3 = this.b;
-        ql0 ql0Var2 = (ql0) arrayList2.get(i3);
-        TL_iv.PageBlock pageBlock = ql0Var.b;
-        TL_iv.PageBlock pageBlock2 = ql0Var2.b;
-        int i4 = this.d;
-        if (i2 == i3) {
-            i = i4;
-        } else {
-            i = -1;
-        }
-        TL_iv.PageBlock R42 = op9Var.R4(ql0Var, this.c, i);
-        if (i2 == i3) {
-            R4 = null;
-        } else {
-            R4 = op9Var.R4(ql0Var2, 0, i4);
-        }
-        if (R42 != null) {
-            ql0Var.b = R42;
-        }
-        if (R4 != null) {
-            ql0Var2.b = R4;
-        }
-        try {
-            ArrayList<TL_iv.PageBlock> b3 = op9Var.b3(i2, i3 + 1, 0, false);
-            ArrayList<TLRPC.Photo> D2 = op9Var.D2(i2, i3);
-            ArrayList<TLRPC.Document> C2 = op9Var.C2(i2, i3);
-            ql0Var.b = pageBlock;
-            ql0Var2.b = pageBlock2;
-            TL_iv.RichMessage richMessage = new TL_iv.RichMessage();
-            richMessage.blocks = b3;
-            richMessage.photos = D2;
-            richMessage.documents = C2;
-            return richMessage;
-        } catch (Throwable th) {
-            ql0Var.b = pageBlock;
-            ql0Var2.b = pageBlock2;
-            throw th;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        View view = null;
+        int i = this.d;
+        vl0 vl0Var = this.c;
+        jq9 jq9Var = this.b;
+        switch (b) {
+            case 0:
+                if (vl0Var != null) {
+                    view = jq9Var.J1(vl0Var);
+                }
+                if (view instanceof fu9) {
+                    fu9 fu9Var = (fu9) view;
+                    fu9Var.A();
+                    fu9Var.getEditText().setSelection(Math.min(i, fu9Var.getEditText().length()));
+                    return;
+                }
+                return;
+            case 1:
+                if (vl0Var != null) {
+                    view = jq9Var.J1(vl0Var);
+                }
+                if (view instanceof fu9) {
+                    fu9 fu9Var2 = (fu9) view;
+                    fu9Var2.A();
+                    fu9Var2.getEditText().setSelection(Math.min(i, fu9Var2.getEditText().length()));
+                    return;
+                }
+                return;
+            case 2:
+                View J1 = jq9Var.J1(vl0Var);
+                if (J1 instanceof fu9) {
+                    fu9 fu9Var3 = (fu9) J1;
+                    fu9Var3.A();
+                    fu9Var3.getEditText().setSelection(Math.max(0, Math.min(i, fu9Var3.getEditText().length())));
+                    return;
+                }
+                return;
+            case 3:
+                View J12 = jq9Var.J1(vl0Var);
+                if (J12 instanceof fu9) {
+                    fu9 fu9Var4 = (fu9) J12;
+                    fu9Var4.A();
+                    fu9Var4.getEditText().setSelection(Math.max(0, Math.min(i, fu9Var4.getEditText().length())));
+                    return;
+                }
+                return;
+            case 4:
+                View J13 = jq9Var.J1(vl0Var);
+                if (J13 instanceof fu9) {
+                    fu9 fu9Var5 = (fu9) J13;
+                    fu9Var5.A();
+                    fu9Var5.getEditText().setSelection(Math.max(0, Math.min(i, fu9Var5.getEditText().length())));
+                    return;
+                }
+                return;
+            default:
+                View J14 = jq9Var.J1(vl0Var);
+                if (J14 instanceof fu9) {
+                    fu9 fu9Var6 = (fu9) J14;
+                    fu9Var6.A();
+                    fu9Var6.getEditText().setSelection(Math.max(0, Math.min(i, fu9Var6.getEditText().length())));
+                    return;
+                }
+                return;
         }
     }
 }

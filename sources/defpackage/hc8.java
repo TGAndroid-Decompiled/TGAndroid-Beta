@@ -1,29 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-public final class hc8 extends mgb {
-    public final dkb I;
-    public final dd8 J;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.SdpObserver;
+import org.webrtc.SessionDescription;
+public final class hc8 implements NativeLifecycleLock.NativeRunnable {
+    public final byte a;
+    public final PeerConnection b;
+    public final SdpObserver c;
+    public final SessionDescription d;
 
-    public hc8(dd8 dd8Var, Context context, kc8 kc8Var, b83 b83Var, dkb dkbVar) {
-        super(context, kc8Var, b83Var);
-        this.J = dd8Var;
-        this.I = dkbVar;
+    public hc8(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = sdpObserver;
+        this.d = sessionDescription;
     }
 
     @Override
-    public final void b(boolean z) {
-        zc8 zc8Var = this.J.q1;
-        if (zc8Var != null) {
-            dkb dkbVar = ((ujb) zc8Var).d;
-            dkbVar.i1 = z;
-            dkbVar.U();
+    public final void run() {
+        byte b = this.a;
+        SessionDescription sessionDescription = this.d;
+        SdpObserver sdpObserver = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
+                return;
+            default:
+                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
+                return;
         }
-    }
-
-    @Override
-    public final Bitmap getPlayingBitmap() {
-        return this.J.getPlayingBitmap();
     }
 }

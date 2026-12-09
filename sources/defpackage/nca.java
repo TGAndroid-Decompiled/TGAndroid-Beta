@@ -1,37 +1,15 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_update;
-public final class nca implements Runnable {
+public final class nca implements zkc {
     public final byte a;
-    public final vea b;
-    public final TL_update.TL_updateNewChannelMessage c;
-    public final long d;
+    public final yca b;
 
-    public nca(vea veaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, long j, byte b) {
+    public nca(yca ycaVar, byte b) {
         this.a = b;
-        this.b = veaVar;
-        this.c = tL_updateNewChannelMessage;
-        this.d = j;
+        this.b = ycaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        vea veaVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                veaVar.getMessagesStorage().f2(-j, arrayList, true, -1, 0, false, null);
-                return;
-            default:
-                ArrayList arrayList2 = new ArrayList();
-                arrayList2.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                veaVar.getMessagesStorage().f2(-j, arrayList2, true, -1, 0, false, null);
-                return;
-        }
+    public final void a(java.lang.Object r21, java.lang.Object r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nca.a(java.lang.Object, java.lang.Object):void");
     }
 }

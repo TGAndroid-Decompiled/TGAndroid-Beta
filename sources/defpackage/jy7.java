@@ -1,203 +1,145 @@
 package defpackage;
 
-import android.os.Build;
-import android.util.Log;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.ListIterator;
-public final class jy7 {
-    public final Runnable a;
-    public final ct b = new ct();
-    public gt4 c;
-    public final OnBackInvokedCallback d;
-    public OnBackInvokedDispatcher e;
-    public boolean f;
-    public boolean g;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Wallet.c;
+public final class jy7 implements glc {
+    public final byte a = 1;
+    public final Context b;
+    public final int c;
+    public final iwb d;
+    public final Object e;
+    public final TLObject f;
+    public final Object g;
+    public final Object h;
 
-    public jy7(Runnable runnable) {
-        OnBackInvokedCallback a;
-        this.a = runnable;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 33) {
-            if (i >= 34) {
-                a = gy7.a.a(new cy7(this, (byte) 0), new cy7(this, (byte) 1), new dy7(this, (byte) 0), new dy7(this, (byte) 1));
-            } else {
-                a = ey7.a.a(new dy7(this, (byte) 2));
-            }
-            this.d = a;
-        }
+    public jy7(Context context, int i, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer, TL_stars.TL_payments_starGiftOnchainOfferTx tL_payments_starGiftOnchainOfferTx, f85 f85Var, iwb iwbVar, m41 m41Var) {
+        this.b = context;
+        this.c = i;
+        this.e = tL_messageActionStarGiftOnchainOffer;
+        this.f = tL_payments_starGiftOnchainOfferTx;
+        this.g = f85Var;
+        this.d = iwbVar;
+        this.h = m41Var;
     }
 
-    public final void a() {
-        ?? r2;
-        gt4 gt4Var = this.c;
-        if (gt4Var == null) {
-            ct ctVar = this.b;
-            ListIterator listIterator = ctVar.listIterator(ctVar.c);
-            while (true) {
-                if (listIterator.hasPrevious()) {
-                    r2 = listIterator.previous();
-                    if (((gt4) r2).a) {
-                        break;
-                    }
-                } else {
-                    r2 = 0;
-                    break;
+    @Override
+    public final void a(Object obj) {
+        byte b;
+        String a0;
+        String M0;
+        byte b2 = this.a;
+        Object obj2 = this.h;
+        Object obj3 = this.g;
+        TLObject tLObject = this.f;
+        Object obj4 = this.e;
+        switch (b2) {
+            case 0:
+                String str = (String) obj;
+                de deVar = new de(3, null, this.b);
+                deVar.r(200L);
+                TLRPC.TL_messages_checkUrlAuthMatchCode tL_messages_checkUrlAuthMatchCode = new TLRPC.TL_messages_checkUrlAuthMatchCode();
+                ((String[]) obj4)[0] = str;
+                tL_messages_checkUrlAuthMatchCode.match_code = str;
+                tL_messages_checkUrlAuthMatchCode.url = ((TLRPC.TL_messages_requestUrlAuth) tLObject).url;
+                ConnectionsManager.getInstance(this.c).sendRequestTyped(tL_messages_checkUrlAuthMatchCode, new tc((byte) 0), new wv0(deVar, (j95) obj3, (String) obj2, this.d, (byte) 14));
+                return;
+            default:
+                final TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj4;
+                TL_stars.TL_payments_starGiftOnchainOfferTx tL_payments_starGiftOnchainOfferTx = (TL_stars.TL_payments_starGiftOnchainOfferTx) tLObject;
+                final f85 f85Var = (f85) obj3;
+                final m41 m41Var = (m41) obj2;
+                final long longValue = ((Long) obj).longValue();
+                long j = tL_payments_starGiftOnchainOfferTx.fine;
+                if (j <= 0) {
+                    j = 0;
                 }
-            }
-            gt4Var = r2;
-        }
-        this.c = null;
-        if (gt4Var != null) {
-            pt4 pt4Var = gt4Var.d;
-            if (pt4.K(3)) {
-                Log.d("FragmentManager", "handleOnBackPressed. PREDICTIVE_BACK = true fragment manager " + pt4Var);
-            }
-            gt4 gt4Var2 = pt4Var.j;
-            ArrayList arrayList = pt4Var.n;
-            pt4Var.i = true;
-            pt4Var.A(true);
-            int i = 0;
-            pt4Var.i = false;
-            if (pt4Var.h != null) {
-                if (!arrayList.isEmpty()) {
-                    LinkedHashSet linkedHashSet = new LinkedHashSet(pt4.F(pt4Var.h));
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        if (obj == null) {
-                            Iterator it = linkedHashSet.iterator();
-                            if (it.hasNext()) {
-                                ks4 ks4Var = (ks4) it.next();
-                                throw null;
-                            }
-                        } else {
-                            lec.d();
+                long max = Math.max(0L, tL_messageActionStarGiftOnchainOffer.amount - j);
+                int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                if (i > 0) {
+                    b = 0;
+                    a0 = kh6.a0(null, null, 2131749495, b18.m(j), b18.m(max));
+                } else {
+                    b = 0;
+                    a0 = kh6.a0(null, null, 2131749493, b18.m(max));
+                }
+                SpannableStringBuilder V2 = bm.V2(a0);
+                if (i > 0) {
+                    String m = b18.m(j);
+                    Object[] objArr = new Object[1];
+                    objArr[b] = m;
+                    M0 = kh6.a0(null, null, 2131749494, objArr);
+                } else {
+                    M0 = kh6.M0(2131749497, null);
+                }
+                TL_wallet.walletOnchainGiftActionOfferCancel walletonchaingiftactionoffercancel = new TL_wallet.walletOnchainGiftActionOfferCancel();
+                walletonchaingiftactionoffercancel.offer_address = tL_messageActionStarGiftOnchainOffer.offer_address;
+                int i2 = walletonchaingiftactionoffercancel.flags;
+                walletonchaingiftactionoffercancel.flags = i2 | 2;
+                walletonchaingiftactionoffercancel.price = tL_messageActionStarGiftOnchainOffer.amount;
+                walletonchaingiftactionoffercancel.refund_amount = max;
+                long j2 = tL_payments_starGiftOnchainOfferTx.fine;
+                if (j2 > 0) {
+                    walletonchaingiftactionoffercancel.flags = i2 | 6;
+                    walletonchaingiftactionoffercancel.fine = j2;
+                }
+                TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
+                f85Var.h = walletonchaingiftactionoffercancel;
+                f85Var.i = starGift;
+                final long j3 = tL_messageActionStarGiftOnchainOffer.offer_id;
+                final boolean[] zArr = new boolean[1];
+                o08.j(j3, Long.MAX_VALUE);
+                final iwb iwbVar = this.d;
+                final Context context = this.b;
+                byte b3 = b;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(b3, iwbVar, context);
+                i08 i08Var = new i08(zArr, j3, b3);
+                de deVar2 = alertDialog$Builder.a;
+                deVar2.setOnDismissListener(i08Var);
+                deVar2.S = kh6.M0(2131749491, null);
+                deVar2.U = V2;
+                alertDialog$Builder.g(kh6.M0(2131752563, null), null);
+                final int i3 = this.c;
+                alertDialog$Builder.j(M0, new vd() {
+                    @Override
+                    public final void m(de deVar3, int i4) {
+                        f85 f85Var2 = f85Var;
+                        Context context2 = context;
+                        int i5 = i3;
+                        iwb iwbVar2 = iwbVar;
+                        if (!f08.T0(context2, i5, iwbVar2, f85Var2.b + longValue, 2131749560)) {
                             return;
                         }
+                        u11 h = deVar3.h(i4, true, true);
+                        h.d();
+                        sj7 sj7Var = new sj7(new boolean[1], h, deVar3, (byte) 20);
+                        zArr[0] = true;
+                        HashSet hashSet = o08.b;
+                        long j4 = j3;
+                        hashSet.add(Long.valueOf(j4));
+                        o08.j(j4, 300000L);
+                        c.D(i5).s0(f85Var2, new oh1(j4, sj7Var, context2, i5, iwbVar2, m41Var), new bdc(sj7Var, j4, tL_messageActionStarGiftOnchainOffer, (byte) 5), new gu(j4, sj7Var, (byte) 22));
                     }
-                }
-                ArrayList arrayList2 = pt4Var.h.a;
-                int size2 = arrayList2.size();
-                int i3 = 0;
-                while (i3 < size2) {
-                    Object obj2 = arrayList2.get(i3);
-                    i3++;
-                    ks4 ks4Var2 = ((fu4) obj2).b;
-                    if (ks4Var2 != null) {
-                        ks4Var2.y = false;
-                    }
-                }
-                Iterator it2 = pt4Var.f(0, 1, new ArrayList(Collections.singletonList(pt4Var.h))).iterator();
-                while (it2.hasNext()) {
-                    ye3 ye3Var = (ye3) it2.next();
-                    ArrayList arrayList3 = ye3Var.c;
-                    if (pt4.K(3)) {
-                        Log.d("FragmentManager", "SpecialEffectsController: Completing Back ");
-                    }
-                    ye3Var.d(arrayList3);
-                    ArrayList arrayList4 = new ArrayList();
-                    int size3 = arrayList3.size();
-                    int i4 = 0;
-                    while (i4 < size3) {
-                        Object obj3 = arrayList3.get(i4);
-                        i4++;
-                        ((dwa) obj3).getClass();
-                        tn2.d(null, arrayList4);
-                    }
-                    List k = nn2.k(nn2.m(arrayList4));
-                    int size4 = k.size();
-                    for (int i5 = 0; i5 < size4; i5++) {
-                        ((cwa) k.get(i5)).a(ye3Var.a);
-                    }
-                    int size5 = arrayList3.size();
-                    for (int i6 = 0; i6 < size5; i6++) {
-                        ((dwa) arrayList3.get(i6)).getClass();
-                    }
-                    List k2 = nn2.k(arrayList3);
-                    if (k2.size() > 0) {
-                        ((dwa) k2.get(0)).getClass();
-                        throw null;
-                    }
-                }
-                ArrayList arrayList5 = pt4Var.h.a;
-                int size6 = arrayList5.size();
-                while (i < size6) {
-                    Object obj4 = arrayList5.get(i);
-                    i++;
-                    ks4 ks4Var3 = ((fu4) obj4).b;
-                    if (ks4Var3 != null && ks4Var3.W == null) {
-                        pt4Var.g(ks4Var3).j();
-                    }
-                }
-                pt4Var.h = null;
-                pt4Var.h0();
-                if (pt4.K(3)) {
-                    Log.d("FragmentManager", "Op is being set to null");
-                    Log.d("FragmentManager", "OnBackPressedCallback enabled=" + gt4Var2.a + " for  FragmentManager " + pt4Var);
-                    return;
-                }
+                });
+                alertDialog$Builder.o();
                 return;
-            } else if (gt4Var2.a) {
-                if (pt4.K(3)) {
-                    Log.d("FragmentManager", "Calling popBackStackImmediate via onBackPressed callback");
-                }
-                pt4Var.S();
-                return;
-            } else {
-                if (pt4.K(3)) {
-                    Log.d("FragmentManager", "Calling onBackPressed via onBackPressed callback");
-                }
-                pt4Var.g.a();
-                return;
-            }
-        }
-        this.a.run();
-    }
-
-    public final void b(boolean z) {
-        OnBackInvokedCallback onBackInvokedCallback;
-        OnBackInvokedDispatcher onBackInvokedDispatcher = this.e;
-        if (onBackInvokedDispatcher != null && (onBackInvokedCallback = this.d) != null) {
-            boolean z2 = this.f;
-            ey7 ey7Var = ey7.a;
-            if (z) {
-                if (!z2) {
-                    ey7Var.b(onBackInvokedDispatcher, 0, onBackInvokedCallback);
-                    this.f = true;
-                }
-            } else if (z2) {
-                ey7Var.c(onBackInvokedDispatcher, onBackInvokedCallback);
-                this.f = false;
-            }
         }
     }
 
-    public final void c() {
-        boolean z = this.g;
-        boolean z2 = false;
-        ct ctVar = this.b;
-        if (ctVar == null || !ctVar.isEmpty()) {
-            Iterator it = ctVar.iterator();
-            while (true) {
-                if (!it.hasNext()) {
-                    break;
-                } else if (((gt4) it.next()).a) {
-                    z2 = true;
-                    break;
-                }
-            }
-        }
-        this.g = z2;
-        if (z2 != z && Build.VERSION.SDK_INT >= 33) {
-            b(z2);
-        }
+    public jy7(Context context, String[] strArr, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, int i, j95 j95Var, String str, iwb iwbVar) {
+        this.b = context;
+        this.e = strArr;
+        this.f = tL_messages_requestUrlAuth;
+        this.c = i;
+        this.g = j95Var;
+        this.h = str;
+        this.d = iwbVar;
     }
 }

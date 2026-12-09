@@ -1,22 +1,36 @@
 package defpackage;
-public final class y1a {
-    public static final y1a a;
-    public static final y1a b;
-    public static final y1a[] c;
 
-    static {
-        ?? r0 = new Enum("LINE", 0);
-        a = r0;
-        ?? r1 = new Enum("TAB", 1);
-        b = r1;
-        c = new y1a[]{r0, r1};
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class y1a extends z1a {
+    public final TLRPC.Chat b;
+
+    public y1a(String str, TLRPC.Chat chat) {
+        super(str);
+        this.b = chat;
     }
 
-    public static y1a valueOf(String str) {
-        return (y1a) Enum.valueOf(y1a.class, str);
+    @Override
+    public final String a() {
+        return kh6.M0(2131754814, null);
     }
 
-    public static y1a[] values() {
-        return (y1a[]) c.clone();
+    @Override
+    public final String b() {
+        return this.b.title;
+    }
+
+    @Override
+    public final void c(e eVar) {
+        eVar.presentFragment(kw1.ga(-this.b.id));
+    }
+
+    @Override
+    public final void d(ImageReceiver imageReceiver) {
+        zc0 zc0Var = new zc0((iwb) null);
+        TLRPC.Chat chat = this.b;
+        zc0Var.p(chat);
+        imageReceiver.U(chat, zc0Var, null);
     }
 }

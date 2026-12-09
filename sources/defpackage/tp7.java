@@ -1,250 +1,153 @@
 package defpackage;
 
-import android.util.Log;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-public final class tp7 {
-    public ViewParent a;
-    public ViewParent b;
-    public final ViewGroup c;
-    public boolean d;
-    public int[] e;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class tp7 extends FrameLayout {
+    public final FrameLayout a;
+    public final View b;
+    public final ImageView c;
+    public final np0 d;
+    public boolean e;
+    public ValueAnimator f;
+    public boolean h;
+    public float n;
+    public ValueAnimator r;
 
-    public tp7(ViewGroup viewGroup) {
-        this.c = viewGroup;
+    public tp7(Context context, jm0 jm0Var) {
+        super(context);
+        w7f.a(this);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a = frameLayout;
+        gmb gmbVar = new gmb();
+        gmbVar.a = jm0Var;
+        gmbVar.a();
+        gmbVar.g.setColor(-14670806);
+        gmbVar.invalidateSelf();
+        gmbVar.f = bm.M(1.0f);
+        frameLayout.setBackground(gmbVar);
+        addView(frameLayout, k1f.e(40, 40, 17));
+        View view = new View(context);
+        this.b = view;
+        view.setBackground(nwb.K(bm.M(40.0f), -13522392));
+        frameLayout.addView(view, k1f.e(38, 38, 17));
+        view.setAlpha(0.0f);
+        view.setScaleX(0.0f);
+        view.setScaleY(0.0f);
+        np0 np0Var = new np0(context);
+        this.d = np0Var;
+        addView(np0Var, k1f.e(42, 42, 17));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setScaleX(0.75f);
+        imageView.setScaleY(0.75f);
+        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, PorterDuff.Mode.SRC_IN));
+        frameLayout.addView(imageView, k1f.e(40, 40, 17));
+        b(false, false);
     }
 
-    public final boolean a(float f, float f2, boolean z) {
-        ViewParent e;
-        if (this.d && (e = e(0)) != null) {
-            try {
-                return e.onNestedFling(this.c, f, f2, z);
-            } catch (AbstractMethodError e2) {
-                Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedFling", e2);
-            }
+    public final void a(boolean z, boolean z2) {
+        int i;
+        if (this.e == z && z2) {
+            return;
         }
-        return false;
-    }
-
-    public final boolean b(float f, float f2) {
-        ViewParent e;
-        if (this.d && (e = e(0)) != null) {
-            try {
-                return e.onNestedPreFling(this.c, f, f2);
-            } catch (AbstractMethodError e2) {
-                Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedPreFling", e2);
-            }
+        this.e = z;
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.f = null;
         }
-        return false;
-    }
-
-    public final boolean c(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        ViewParent e;
-        int i4;
-        int i5;
-        int[] iArr3;
-        if (!this.d || (e = e(i3)) == null) {
-            return false;
-        }
-        if (i == 0 && i2 == 0) {
-            if (iArr2 == null) {
-                return false;
-            }
-            iArr2[0] = 0;
-            iArr2[1] = 0;
-            return false;
-        }
-        ViewGroup viewGroup = this.c;
-        if (iArr2 != null) {
-            viewGroup.getLocationInWindow(iArr2);
-            i4 = iArr2[0];
-            i5 = iArr2[1];
-        } else {
-            i4 = 0;
-            i5 = 0;
-        }
-        if (iArr == null) {
-            int[] iArr4 = this.e;
-            if (iArr4 == null) {
-                iArr4 = new int[2];
-                this.e = iArr4;
-            }
-            iArr3 = iArr4;
-        } else {
-            iArr3 = iArr;
-        }
-        iArr3[0] = 0;
-        iArr3[1] = 0;
-        if (e instanceof up7) {
-            ((up7) e).r(viewGroup, i, i2, iArr3, i3);
-            viewGroup = viewGroup;
-        } else if (i3 == 0) {
-            try {
-                e.onNestedPreScroll(viewGroup, i, i2, iArr3);
-            } catch (AbstractMethodError e2) {
-                Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedPreScroll", e2);
-            }
-        }
-        if (iArr2 != null) {
-            viewGroup.getLocationInWindow(iArr2);
-            iArr2[0] = iArr2[0] - i4;
-            iArr2[1] = iArr2[1] - i5;
-        }
-        if (iArr3[0] == 0 && iArr3[1] == 0) {
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean d(int i, int i2, int i3, int i4, int[] iArr, int i5, int[] iArr2) {
-        ViewParent e;
-        int i6;
-        int i7;
-        int[] iArr3;
-        if (this.d && (e = e(i5)) != null) {
-            if (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) {
-                if (iArr != null) {
-                    iArr[0] = 0;
-                    iArr[1] = 0;
-                    return false;
-                }
-            } else {
-                ViewGroup viewGroup = this.c;
-                if (iArr != null) {
-                    viewGroup.getLocationInWindow(iArr);
-                    i6 = iArr[0];
-                    i7 = iArr[1];
-                } else {
-                    i6 = 0;
-                    i7 = 0;
-                }
-                if (iArr2 == null) {
-                    int[] iArr4 = this.e;
-                    if (iArr4 == null) {
-                        iArr4 = new int[2];
-                        this.e = iArr4;
-                    }
-                    iArr4[0] = 0;
-                    iArr4[1] = 0;
-                    iArr3 = iArr4;
-                } else {
-                    iArr3 = iArr2;
-                }
-                if (e instanceof vp7) {
-                    ((vp7) e).l(viewGroup, i, i2, i3, i4, i5, iArr3);
-                } else {
-                    iArr3[0] = iArr3[0] + i3;
-                    iArr3[1] = iArr3[1] + i4;
-                    if (e instanceof up7) {
-                        ((up7) e).m(viewGroup, i, i2, i3, i4, i5);
-                    } else if (i5 == 0) {
-                        try {
-                            e.onNestedScroll(viewGroup, i, i2, i3, i4);
-                        } catch (AbstractMethodError e2) {
-                            Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedScroll", e2);
-                        }
-                    }
-                }
-                if (iArr != null) {
-                    viewGroup.getLocationInWindow(iArr);
-                    iArr[0] = iArr[0] - i6;
-                    iArr[1] = iArr[1] - i7;
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final ViewParent e(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                return null;
-            }
-            return this.b;
-        }
-        return this.a;
-    }
-
-    public final boolean f(int i) {
-        if (e(i) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean g(int i, int i2) {
-        boolean onStartNestedScroll;
-        if (!f(i2)) {
-            if (this.d) {
-                View view = this.c;
-                View view2 = view;
-                for (ViewParent parent = view.getParent(); parent != null; parent = parent.getParent()) {
-                    boolean z = parent instanceof up7;
-                    if (z) {
-                        onStartNestedScroll = ((up7) parent).n(view2, view, i, i2);
-                    } else {
-                        if (i2 == 0) {
-                            try {
-                                onStartNestedScroll = parent.onStartNestedScroll(view2, view, i);
-                            } catch (AbstractMethodError e) {
-                                Log.e("ViewParentCompat", "ViewParent " + parent + " does not implement interface method onStartNestedScroll", e);
-                            }
-                        }
-                        onStartNestedScroll = false;
-                    }
-                    if (onStartNestedScroll) {
-                        if (i2 != 0) {
-                            if (i2 == 1) {
-                                this.b = parent;
-                            }
-                        } else {
-                            this.a = parent;
-                        }
-                        if (z) {
-                            ((up7) parent).q(view2, view, i, i2);
-                        } else if (i2 == 0) {
-                            try {
-                                parent.onNestedScrollAccepted(view2, view, i);
-                            } catch (AbstractMethodError e2) {
-                                Log.e("ViewParentCompat", "ViewParent " + parent + " does not implement interface method onNestedScrollAccepted", e2);
-                            }
-                        }
-                    } else {
-                        if (parent instanceof View) {
-                            view2 = parent;
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final void h(int i) {
-        ViewParent e = e(i);
-        if (e != null) {
-            boolean z = e instanceof up7;
-            ViewGroup viewGroup = this.c;
+        boolean z3 = true;
+        float f = 1.0f;
+        np0 np0Var = this.d;
+        if (!z2) {
             if (z) {
-                ((up7) e).k(i, viewGroup);
-            } else if (i == 0) {
-                try {
-                    e.onStopNestedScroll(viewGroup);
-                } catch (AbstractMethodError e2) {
-                    Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onStopNestedScroll", e2);
-                }
+                f = 0.0f;
             }
-            if (i != 0) {
-                if (i == 1) {
-                    this.b = null;
-                    return;
-                }
-                return;
+            np0Var.setAlpha(f);
+            if (z) {
+                i = 8;
+            } else {
+                i = 0;
             }
-            this.a = null;
+            np0Var.setVisibility(i);
+        } else {
+            np0Var.setVisibility(0);
+            float alpha = np0Var.getAlpha();
+            if (z) {
+                f = 0.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(alpha, f);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new sp7(this, (byte) 0));
+            this.f.setDuration(320L);
+            this.f.setInterpolator(t63.h);
+            this.f.start();
         }
+        if (!this.h && z) {
+            z3 = false;
+        }
+        c(z3, z2);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        boolean z3;
+        this.h = z;
+        int i = 2131232441;
+        ImageView imageView = this.c;
+        if (!z2) {
+            if (z) {
+                i = 2131232437;
+            }
+            bm.O3(imageView, i);
+        } else {
+            if (z) {
+                i = 2131232437;
+            }
+            imageView.setImageResource(i);
+        }
+        if (!z && this.e) {
+            z3 = false;
+        } else {
+            z3 = true;
+        }
+        c(z3, z2);
+    }
+
+    public final void c(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.r;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.r = null;
+        }
+        float f = 0.0f;
+        if (!z2) {
+            if (z) {
+                f = 1.0f;
+            }
+            this.n = f;
+            View view = this.b;
+            view.setAlpha(1.0f - f);
+            view.setScaleX(1.0f - this.n);
+            view.setScaleY(1.0f - this.n);
+            this.c.setColorFilter(new PorterDuffColorFilter(vo2.f(this.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
+            this.a.invalidate();
+            return;
+        }
+        float f2 = this.n;
+        if (z) {
+            f = 1.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.r = ofFloat;
+        ofFloat.addUpdateListener(new sp7(this, (byte) 1));
+        this.r.setInterpolator(t63.h);
+        this.r.setDuration(420L);
+        this.r.start();
     }
 }

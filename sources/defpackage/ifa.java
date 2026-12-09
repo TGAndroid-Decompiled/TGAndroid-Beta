@@ -1,17 +1,19 @@
 package defpackage;
-public final class ifa implements rp4 {
-    public final ov8 a;
 
-    public ifa(ov8 ov8Var) {
-        this.a = ov8Var;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ifa implements RequestDelegate {
+    public final Runnable a;
+    public final jfa b;
+
+    public ifa(jfa jfaVar, Runnable runnable) {
+        this.b = jfaVar;
+        this.a = runnable;
     }
 
     @Override
-    public final Object c(Object obj, bz2 bz2Var) {
-        Object a = this.a.e.a(bz2Var, obj);
-        if (a == xz2.a) {
-            return a;
-        }
-        return chc.a;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        bm.f3(new zt9(this, tLObject, this.a, (byte) 16));
     }
 }

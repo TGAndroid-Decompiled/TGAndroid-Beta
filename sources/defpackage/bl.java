@@ -1,30 +1,72 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-public final class bl implements ValueAnimator.AnimatorUpdateListener {
+import android.content.Intent;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+public final class bl implements Runnable {
     public final byte a;
-    public final View b;
+    public final Intent b;
 
-    public bl(View view, byte b) {
+    public bl(Intent intent, byte b) {
         this.a = b;
-        this.b = view;
+        this.b = intent;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        View view = this.b;
+        Intent intent = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                double sin = Math.sin(floatValue * 3.141592653589793d * 4.0d);
-                view.setTranslationX((float) (sin * (1.0f - floatValue) * floatValue * 4.0f * ul.M(4.0f)));
+                try {
+                    int i = njc.t0;
+                    a.v();
+                    if (!bm.q2(false) && !bna.B) {
+                        String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
+                        if (!TextUtils.isEmpty(stringExtra)) {
+                            String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
+                            long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
+                            TLRPC.User X1 = xi7.s1(i).X1(Long.valueOf(parseLong));
+                            if (X1 == null && (X1 = ml7.a0(i).j0(parseLong)) != null) {
+                                xi7.s1(i).j4(X1, true, false);
+                            }
+                            if (X1 != null) {
+                                sx2.r(i);
+                                if (stringExtra2 != null) {
+                                    Utilities.h.b(new xw2(stringExtra2, (byte) 0));
+                                }
+                                qfa.B(i).q0(ofa.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                    return;
+                }
+            case 1:
+                a.b.sendBroadcast(intent);
                 return;
+            case 2:
+                a.b.sendBroadcast(intent);
+                return;
+            case 3:
+                a.b.sendBroadcast(intent);
+                return;
+            case 4:
+                try {
+                    a.b.sendBroadcast(intent);
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
             default:
-                float sin2 = (((float) Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d)) * 0.03f) + 1.0f;
-                view.setScaleX(sin2);
-                view.setScaleY(sin2);
+                a.b.sendBroadcast(intent);
                 return;
         }
     }

@@ -1,47 +1,26 @@
 package defpackage;
-
-import android.view.View;
-public final class k95 implements View.OnClickListener {
+public final class k95 implements Runnable {
     public final byte a;
-    public final u95 b;
+    public final u75 b;
+    public final String c;
 
-    public k95(u95 u95Var, byte b) {
+    public k95(u75 u75Var, String str, byte b) {
         this.a = b;
-        this.b = u95Var;
+        this.b = u75Var;
+        this.c = str;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        u95 u95Var = this.b;
+        String str = this.c;
+        u75 u75Var = this.b;
         switch (b) {
             case 0:
-                if (!u95Var.a() && !u95Var.d) {
-                    u95Var.d = false;
-                    if (!u95Var.f) {
-                        u95Var.f = true;
-                        u95Var.b.c();
-                    }
-                    if (!u95Var.e) {
-                        u95Var.a.dismiss();
-                        return;
-                    }
-                    return;
-                }
+                u75Var.a(str);
                 return;
             default:
-                if (!u95Var.a() && !u95Var.d) {
-                    u95Var.d = false;
-                    if (!u95Var.f) {
-                        u95Var.f = true;
-                        u95Var.b.c();
-                    }
-                    if (!u95Var.e) {
-                        u95Var.a.dismiss();
-                        return;
-                    }
-                    return;
-                }
+                u75Var.a(str);
                 return;
         }
     }

@@ -1,7 +1,8 @@
 package defpackage;
-
-import android.graphics.RectF;
-import android.view.View;
 public interface uqc {
-    void a(View view, RectF rectF);
+    void a(int i);
+
+    void b(float f, int i, int i2);
+
+    void c(int i);
 }

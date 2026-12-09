@@ -1,31 +1,20 @@
 package defpackage;
 
-import android.text.TextUtils;
-import j$.util.Objects;
-public final class qaa {
-    public boolean a = true;
-    public boolean b;
-    public String c;
+import android.content.Context;
+public final class qaa extends zaa {
+    public final raa L;
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (this != obj) {
-            if (obj != null && qaa.class == obj.getClass()) {
-                qaa qaaVar = (qaa) obj;
-                if ((TextUtils.isEmpty(this.c) && TextUtils.isEmpty(qaaVar.c)) || Objects.equals(this.c, qaaVar.c)) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (this.a != qaaVar.a || this.b != qaaVar.b || !z) {
-                }
-            }
-            return false;
-        }
-        return true;
+    public qaa(raa raaVar, Context context, iwb iwbVar) {
+        super(context, iwbVar);
+        this.L = raaVar;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int measuredHeight = getMeasuredHeight();
+        raa raaVar = this.L;
+        raaVar.g2 = bm.M(78.0f) + measuredHeight;
+        raaVar.f2.G();
     }
 }

@@ -1,44 +1,38 @@
 package defpackage;
-public final class foc {
-    public static final foc d = new foc(0, 0);
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final int b;
-    public final float c;
 
-    static {
-        String str = dkc.a;
-        e = "0";
-        f = "1";
-        g = "3";
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+public final class foc implements Runnable {
+    public final byte a;
+    public final VideoPlayerHolderBase b;
+
+    public foc(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
     }
 
-    public foc(float f2, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                VideoPlayerHolderBase.k(videoPlayerHolderBase);
+                return;
+            case 1:
+                VideoPlayerHolderBase.j(videoPlayerHolderBase);
+                return;
+            case 2:
+                VideoPlayerHolderBase.h(videoPlayerHolderBase);
+                return;
+            case 3:
+                VideoPlayerHolderBase.g(videoPlayerHolderBase);
+                return;
+            case 4:
+                VideoPlayerHolderBase.a(videoPlayerHolderBase);
+                return;
+            default:
+                VideoPlayerHolderBase.f(videoPlayerHolderBase);
+                return;
         }
-        if (obj instanceof foc) {
-            foc focVar = (foc) obj;
-            if (this.a == focVar.a && this.b == focVar.b && this.c == focVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.c) + ((((217 + this.a) * 31) + this.b) * 31);
-    }
-
-    public foc(int i, int i2) {
-        this(1.0f, i, i2);
     }
 }

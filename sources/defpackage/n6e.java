@@ -1,25 +1,17 @@
 package defpackage;
+public final class n6e implements sy7 {
+    public static final n6e a = new Object();
 
-import android.content.Context;
-public final class n6e extends g43 {
-    public final gl7 b;
-
-    public n6e(gl7 gl7Var) {
-        super((byte) 4);
-        this.b = gl7Var;
+    static {
+        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object a(Object obj) {
-        tod u41Var;
-        uq5 uq5Var = (uq5) obj;
-        Context b = this.b.b();
-        i45.b.getClass();
-        if (b55.a(b) >= 204700000) {
-            u41Var = new qwc(b, uq5Var);
-        } else {
-            u41Var = new u41(b, uq5Var);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return new mpe(uq5Var, u41Var, oif.c());
+        throw new ClassCastException();
     }
 }

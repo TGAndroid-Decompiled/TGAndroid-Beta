@@ -1,11 +1,67 @@
 package defpackage;
 
-import org.telegram.ui.Dictation.DictationAsr;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import java.io.File;
+import java.util.List;
 public abstract class jbf {
-    public static boolean a() {
-        if (qh7.e1().getBoolean("asr_live_text", true) && DictationAsr.N()) {
-            return true;
+    public static qr4 e(qr4[] qr4VarArr, int i) {
+        int i2;
+        boolean z;
+        int i3;
+        if ((i & 1) == 0) {
+            i2 = 400;
+        } else {
+            i2 = 700;
         }
-        return false;
+        if ((i & 2) != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        qr4 qr4Var = null;
+        int i4 = Integer.MAX_VALUE;
+        for (qr4 qr4Var2 : qr4VarArr) {
+            int abs = Math.abs(qr4Var2.c - i2) << 1;
+            if (qr4Var2.d == z) {
+                i3 = 0;
+            } else {
+                i3 = 1;
+            }
+            int i5 = abs + i3;
+            if (qr4Var == null || i4 > i5) {
+                qr4Var = qr4Var2;
+                i4 = i5;
+            }
+        }
+        return qr4Var;
+    }
+
+    public abstract Typeface a(Context context, mr4 mr4Var, Resources resources, int i);
+
+    public abstract Typeface b(Context context, qr4[] qr4VarArr, int i);
+
+    public Typeface c(Context context, List list, int i) {
+        throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");
+    }
+
+    public Typeface d(Context context, Resources resources, int i, String str, int i2) {
+        File c = mbf.c(context);
+        Typeface typeface = null;
+        if (c == null) {
+            return null;
+        }
+        try {
+            if (mbf.a(c, resources, i)) {
+                typeface = Typeface.createFromFile(c.getPath());
+            }
+        } catch (RuntimeException unused) {
+        } catch (Throwable th) {
+            c.delete();
+            throw th;
+        }
+        c.delete();
+        return typeface;
     }
 }

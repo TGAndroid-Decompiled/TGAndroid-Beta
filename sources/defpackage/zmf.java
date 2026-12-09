@@ -1,23 +1,19 @@
 package defpackage;
-public final class zmf extends xrf {
+public final class zmf extends qsf {
     private static final zmf zzb;
     private int zzd;
-    private kjf zze;
+    private int zze;
     private int zzf;
     private int zzg;
-    private int zzh;
-    private int zzi;
-    private long zzj;
-    private fsf zzk = ttf.d;
 
     static {
-        zmf zmfVar = new zmf();
-        zzb = zmfVar;
-        xrf.e(zmf.class, zmfVar);
+        ?? qsfVar = new qsf();
+        zzb = qsfVar;
+        qsf.e(zmf.class, qsfVar);
     }
 
     @Override
-    public final Object h(int i, xrf xrfVar) {
+    public final Object h(int i, qsf qsfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -28,11 +24,11 @@ public final class zmf extends xrf {
                         }
                         return zzb;
                     }
-                    return new wrf(zzb);
+                    return new psf(zzb);
                 }
-                return new zmf();
+                return new qsf();
             }
-            return new utf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0001\u0000\u0001ဉ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006ဂ\u0005\u0007\u001b", new Object[]{"zzd", "zze", "zzf", fje.s, "zzg", ol7.w, "zzh", ll2.r, "zzi", grf.h, "zzj", "zzk", kjf.class});
+            return new nuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", kjf.w, "zzg"});
         }
         return (byte) 1;
     }

@@ -1,58 +1,36 @@
 package defpackage;
 
-import android.view.View;
-import android.view.Window;
-import android.view.WindowInsetsController;
-public class cbd extends xbf {
-    public final WindowInsetsController a;
-    public final Window b;
+import android.view.animation.Interpolator;
+public abstract class cbd {
+    public final int a;
+    public float b;
+    public final Interpolator c;
+    public final short d;
 
-    public cbd(Window window, cp8 cp8Var) {
-        this.a = window.getInsetsController();
-        this.b = window;
+    public cbd(int i, Interpolator interpolator, long j) {
+        this.a = i;
+        this.c = interpolator;
+        this.d = (int) j;
     }
 
-    @Override
-    public final void a() {
-        this.a.hide(519);
+    public long a() {
+        return this.d;
     }
 
-    @Override
-    public final void b() {
-        g(16);
-        this.a.setSystemBarsAppearance(0, 16);
-    }
-
-    @Override
-    public final void c(boolean z) {
-        if (z) {
-            f(8192);
-            this.a.setSystemBarsAppearance(8, 8);
-            return;
+    public float b() {
+        float f = this.b;
+        Interpolator interpolator = this.c;
+        if (interpolator != null) {
+            return interpolator.getInterpolation(f);
         }
-        g(8192);
-        this.a.setSystemBarsAppearance(0, 8);
+        return f;
     }
 
-    @Override
-    public void d() {
-        this.b.getDecorView().setTag(356039078, 2);
-        g(2048);
-        f(4096);
+    public int c() {
+        return this.a;
     }
 
-    @Override
-    public final void e() {
-        this.a.show(519);
-    }
-
-    public final void f(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void g(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+    public void d(float f) {
+        this.b = f;
     }
 }

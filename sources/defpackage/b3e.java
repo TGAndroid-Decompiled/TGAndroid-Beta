@@ -1,25 +1,17 @@
 package defpackage;
+public final class b3e implements sy7 {
+    public static final b3e a = new Object();
 
-import java.util.LinkedHashMap;
-public final class b3e {
-    public static o2e a(Object obj, Object obj2) {
-        o2e o2eVar = (o2e) obj;
-        o2e o2eVar2 = (o2e) obj2;
-        if (!o2eVar2.isEmpty()) {
-            if (!o2eVar.a) {
-                if (o2eVar.isEmpty()) {
-                    o2eVar = new o2e();
-                } else {
-                    ?? linkedHashMap = new LinkedHashMap(o2eVar);
-                    linkedHashMap.a = true;
-                    o2eVar = linkedHashMap;
-                }
-            }
-            o2eVar.b();
-            if (!o2eVar2.isEmpty()) {
-                o2eVar.putAll(o2eVar2);
-            }
+    static {
+        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return o2eVar;
+        throw new ClassCastException();
     }
 }

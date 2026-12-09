@@ -1,4 +1,8 @@
 package defpackage;
-public abstract class odd extends wcd implements pdd {
-    public static final int i = 0;
+public abstract class odd {
+    public static final int a = 0;
+
+    static {
+        odd.class.getClassLoader();
+    }
 }

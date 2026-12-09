@@ -1,75 +1,72 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import android.widget.EditText;
-public final class j14 implements TextWatcher {
-    public final EditText a;
-    public i14 b;
-    public boolean c = true;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class j14 extends z2a {
+    public int h;
+    public boolean n;
+    public float r;
+    public final k14 s;
 
-    public j14(EditText editText) {
-        this.a = editText;
-    }
-
-    public static void a(EditText editText, int i) {
-        int length;
-        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
-            Editable editableText = editText.getEditableText();
-            int selectionStart = Selection.getSelectionStart(editableText);
-            int selectionEnd = Selection.getSelectionEnd(editableText);
-            pz3 a = pz3.a();
-            if (editableText == null) {
-                length = 0;
-            } else {
-                a.getClass();
-                length = editableText.length();
-            }
-            a.e(0, length, editableText);
-            if (selectionStart >= 0) {
-                if (selectionEnd >= 0) {
-                    Selection.setSelection(editableText, selectionStart, selectionEnd);
-                } else {
-                    Selection.setSelection(editableText, selectionStart);
-                }
-            } else if (selectionEnd >= 0) {
-                Selection.setSelection(editableText, selectionEnd);
-            }
+    public j14(k14 k14Var, Context context) {
+        super(context);
+        float f;
+        this.s = k14Var;
+        boolean z = k14Var.h;
+        this.n = z;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.r = f;
+        setSmoothScrollingEnabled(true);
+        setHorizontalScrollBarEnabled(false);
+        setVerticalScrollBarEnabled(false);
+        setNestedScrollingEnabled(true);
+        bxb bxbVar = new bxb((byte) 5, context, this);
+        this.b = bxbVar;
+        bxbVar.setOrientation(0);
+        addView(this.b, new FrameLayout.LayoutParams(-2, -1));
+        for (int i = 0; i < 8; i++) {
+            int i2 = k14.e0[i];
+            i14 i14Var = new i14(this, context, k14.f0[i]);
+            i14Var.setContentDescription(k14.f(i));
+            this.b.addView(i14Var);
         }
     }
 
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        EditText editText = this.a;
-        if (!editText.isInEditMode() && this.c && pz3.j != null && i2 <= i3 && (charSequence instanceof Spannable)) {
-            int b = pz3.a().b();
-            if (b != 0) {
-                if (b != 1) {
-                    if (b != 3) {
+    public final void d(MotionEvent motionEvent) {
+        if (this.n && !this.d) {
+            int action = motionEvent.getAction();
+            if (action != 0) {
+                if (action != 1) {
+                    if (action != 2) {
                         return;
                     }
                 } else {
-                    pz3.a().e(i, i3 + i, (Spannable) charSequence);
+                    this.a = false;
                     return;
                 }
             }
-            pz3 a = pz3.a();
-            i14 i14Var = this.b;
-            if (i14Var == null) {
-                i14Var = new i14(editText);
-                this.b = i14Var;
+            this.a = true;
+            if (!this.d) {
+                this.e = -1;
             }
-            a.f(i14Var);
+            this.s.requestDisallowInterceptTouchEvent(true);
         }
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.X1(this.r, bm.M(30.0f), bm.M(Math.min(5.7f, this.b.getChildCount()) * 32.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(30.0f), 1073741824));
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        d(motionEvent);
+        return super.onTouchEvent(motionEvent);
     }
 }

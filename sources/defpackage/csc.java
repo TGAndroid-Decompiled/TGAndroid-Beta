@@ -1,85 +1,89 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class csc extends AnimatorListenerAdapter {
-    public final byte a;
-    public final msc b;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class csc extends FrameLayout {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public boolean e;
 
-    public csc(msc mscVar, byte b) {
-        this.a = b;
-        this.b = mscVar;
+    public csc(Context context) {
+        super(context);
+        this.d = 68;
+        this.e = true;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        am amVar;
-        am amVar2;
-        byte b = this.a;
-        msc mscVar = this.b;
-        switch (b) {
-            case 0:
-                mscVar.i1 = null;
-                mscVar.f1 = 1.0f;
-                mscVar.Y0 = 0.0f;
-                mscVar.Z0 = 0.0f;
-                mscVar.s.invalidate();
-                return;
-            case 1:
-                dtc.d().a.setAlpha(1.0f);
-                ul.f3(new unc(this, (byte) 6), 200L);
-                return;
-            case 2:
-                mscVar.L0.e();
-                mscVar.Z.setCornerRadius(-1.0f);
-                mscVar.E0 = false;
-                mscVar.Z.c0 = false;
-                mscVar.q0 = mscVar.p0;
-                mscVar.y();
-                return;
-            case 3:
-                for (gf0 gf0Var : mscVar.W) {
-                    jm jmVar = gf0Var.e;
-                    if (jmVar != null && (amVar = jmVar.k) != null) {
-                        amVar.u0 = true;
-                        amVar.w0(false);
-                    }
-                }
-                return;
-            case 4:
-                mscVar.s();
-                for (gf0 gf0Var2 : mscVar.W) {
-                    jm jmVar2 = gf0Var2.e;
-                    if (jmVar2 != null && (amVar2 = jmVar2.k) != null) {
-                        amVar2.u0 = false;
-                        amVar2.x0();
-                    }
-                }
-                mscVar.S.setVisibility(8);
-                return;
-            case 5:
-                mscVar.F.setText(fg6.M0(2131743084, null));
-                mscVar.F.animate().alpha(1.0f).setDuration(70L).setListener(null).start();
-                return;
-            case 6:
-                if (mscVar.a0.getTag() == null) {
-                    mscVar.a0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 7:
-                mscVar.Z.setTranslationX(0.0f);
-                mscVar.Z.setTranslationY(0.0f);
-                mscVar.Z.setScaleY(1.0f);
-                mscVar.Z.setScaleX(1.0f);
-                mscVar.Z.setVisibility(8);
-                return;
-            case 8:
-                mscVar.E.setVisibility(8);
-                return;
-            default:
-                mscVar.f0.setVisibility(8);
-                return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        if (this.e) {
+            int childCount = (int) (((getChildCount() - this.a) / 2.0f) * (this.b + (this.c << 1)));
+            for (int i6 = 0; i6 < getChildCount(); i6++) {
+                View childAt = getChildAt(i6);
+                if (childAt.getVisibility() != 8) {
+                    int i7 = this.c;
+                    childAt.layout(childCount + i7, 0, childAt.getMeasuredWidth() + i7 + childCount, childAt.getMeasuredHeight());
+                    childCount = childAt.getMeasuredWidth() + (this.c << 1) + childCount;
+                }
+            }
+            return;
+        }
+        if (this.a > 0) {
+            i5 = (getMeasuredWidth() - this.b) / (this.a - 1);
+        } else {
+            i5 = 0;
+        }
+        int i8 = 0;
+        for (int i9 = 0; i9 < getChildCount(); i9++) {
+            View childAt2 = getChildAt(i9);
+            if (childAt2.getVisibility() != 8) {
+                int i10 = i8 * i5;
+                childAt2.layout(i10, 0, childAt2.getMeasuredWidth() + i10, childAt2.getMeasuredHeight());
+                i8++;
+            }
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        this.a = 0;
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            if (getChildAt(i3).getVisibility() != 8) {
+                this.a++;
+            }
+        }
+        this.b = bm.M(this.d);
+        this.c = ((size / getChildCount()) - this.b) / 2;
+        int i4 = 0;
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            if (getChildAt(i5).getVisibility() != 8) {
+                getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(this.b, 1073741824), i2);
+                if (getChildAt(i5).getMeasuredHeight() > i4) {
+                    i4 = getChildAt(i5).getMeasuredHeight();
+                }
+            }
+        }
+        setMeasuredDimension(size, Math.max(i4, bm.M(80.0f)));
+    }
+
+    public void setChildSize(int i) {
+        this.d = i;
+    }
+
+    public void setUseStartPadding(boolean z) {
+        this.e = z;
     }
 }

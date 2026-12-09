@@ -1,64 +1,91 @@
 package defpackage;
 
-import org.telegram.ui.ProfileActivity;
-public final class ap0 implements Runnable {
-    public final byte a;
-    public final gw1 b;
-    public final long c;
+import android.view.View;
+public final class ap0 implements bk, jva, fa2, i64 {
+    public final ip0 a;
 
-    public ap0(long j, gw1 gw1Var) {
-        this.a = (byte) 7;
-        this.c = j;
-        this.b = gw1Var;
+    public ap0(ip0 ip0Var) {
+        this.a = ip0Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        gw1 gw1Var = this.b;
-        long j = this.c;
-        switch (b) {
-            case 0:
-                h41.b0(gw1Var).I(2131624224, fg6.M0(2131744691, null), ul.U2(fg6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
-                return;
-            case 1:
-                gw1Var.getMessagesController().e3(0, j, true);
-                return;
-            case 2:
-                gw1Var.e6.put(j, 0);
-                d9c d9cVar = gw1Var.g2;
-                if (d9cVar != null) {
-                    d9cVar.setAllTopicsHidden(false);
-                }
-                if (j == gw1Var.s4) {
-                    gw1Var.D0.J(false);
-                    return;
-                }
-                return;
-            case 3:
-                gw1 gw1Var2 = this.b;
-                z31 v = h41.v(gw1Var2.getParentActivity(), gw1Var2, null, 1, this.c, 1, gw1Var2.getThemedColor(svb.uj), gw1Var2.getThemedColor(svb.wj), 5000, true, null);
-                v.k = true;
-                v.k(true);
-                return;
-            case 4:
-                gw1Var.presentFragment(gw1.ga(j));
-                return;
-            case 5:
-                gw1Var.presentFragment(ProfileActivity.a3(j));
-                return;
-            case 6:
-                gw1Var.g9(j);
-                return;
-            default:
-                gw1Var.presentFragment(new ProfileActivity(ez6.k(j, "user_id"), null));
-                return;
-        }
+    public final void A(int i, int i2, boolean z) {
+        ip0 ip0Var = this.a;
+        ip0Var.d2 = i * 1000;
+        ip0Var.a1(false, true);
     }
 
-    public ap0(gw1 gw1Var, long j, byte b) {
-        this.a = b;
-        this.b = gw1Var;
-        this.c = j;
+    @Override
+    public final void k(int i) {
+        String str;
+        int i2;
+        String M0;
+        String str2;
+        String G;
+        ip0 ip0Var = this.a;
+        int i3 = ip0Var.Y1;
+        int i4 = xo0.w;
+        if (i3 == 2) {
+            ip0Var.e2 = i;
+        } else {
+            ip0Var.f2 = i;
+        }
+        ip0Var.h2.a.c(ip0Var.V0(), true);
+        if (ip0Var.Y1 == 3) {
+            ip0Var.a1(true, true);
+        } else {
+            ip0Var.a1(false, false);
+        }
+        sn0 sn0Var = ip0Var.X1;
+        int V0 = ip0Var.V0();
+        for (int i5 = 0; i5 < sn0Var.f.getChildCount(); i5++) {
+            View childAt = sn0Var.f.getChildAt(i5);
+            if (childAt instanceof hnb) {
+                io ioVar = ((hnb) childAt).r;
+                if (V0 <= 0) {
+                    G = "";
+                } else {
+                    G = kh6.G(V0, "BoostingBoostsCountTitle", Integer.valueOf(V0));
+                }
+                ioVar.a();
+                ioVar.c(G, true, true);
+            }
+            if (childAt instanceof ga2) {
+                ga2 ga2Var = (ga2) childAt;
+                int F = sn0Var.F(ga2Var.getChat());
+                boolean V = we2.V(ga2Var.x);
+                if (ga2Var.y) {
+                    if (F >= 1) {
+                        if (V) {
+                            str2 = "Subscribers";
+                        } else {
+                            str2 = "Members";
+                        }
+                        M0 = kh6.G(F, str2, new Object[0]);
+                    } else {
+                        if (V) {
+                            i2 = 2131751348;
+                        } else {
+                            i2 = 2131754872;
+                        }
+                        M0 = kh6.M0(i2, null);
+                    }
+                    ga2Var.setSubtitle(M0);
+                } else {
+                    if (V) {
+                        str = "BoostingChannelWillReceiveBoost";
+                    } else {
+                        str = "BoostingGroupWillReceiveBoost";
+                    }
+                    ga2Var.setSubtitle(kh6.G(V0, str, new Object[0]));
+                }
+            }
+        }
+        sn0Var.g(8);
+        sn0Var.m(sn0Var.e.size() - 12, 12);
+    }
+
+    @Override
+    public final void n() {
     }
 }

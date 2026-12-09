@@ -1,17 +1,36 @@
 package defpackage;
+public final class oh2 extends je3 {
+    public final po F = new po((int[]) null);
+    public final ai2 G;
 
-import android.app.Activity;
-public final class oh2 extends z15 {
-    public final wh2 i1;
-
-    public oh2(wh2 wh2Var, Activity activity, wh2 wh2Var2) {
-        super(activity, wh2Var2);
-        this.i1 = wh2Var;
+    public oh2(ai2 ai2Var) {
+        this.G = ai2Var;
     }
 
     @Override
-    public final void z0() {
-        wh2 wh2Var = this.i1;
-        wh2Var.getMessagesController().Q(wh2Var.getParentActivity(), wh2Var.n, wh2Var, new gf1(this, (byte) 26));
+    public final void N() {
+        this.F.e();
+    }
+
+    @Override
+    public final void O() {
+        this.G.c.invalidate();
+    }
+
+    @Override
+    public final void P(ig9 ig9Var) {
+        this.G.c.invalidate();
+    }
+
+    @Override
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            this.F.d();
+        }
+        super.m();
     }
 }

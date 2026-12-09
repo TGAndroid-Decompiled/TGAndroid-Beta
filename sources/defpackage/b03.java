@@ -1,5 +1,4 @@
 package defpackage;
-
-import java.io.IOException;
-public final class b03 extends IOException {
+public interface b03 {
+    tz2 c();
 }

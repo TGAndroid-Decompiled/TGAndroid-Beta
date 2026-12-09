@@ -1,161 +1,155 @@
 package defpackage;
 
-import android.app.DownloadManager;
-import android.content.ContentValues;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Environment;
-import android.provider.MediaStore;
-import android.text.TextUtils;
-import android.webkit.MimeTypeMap;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.concurrent.CountDownLatch;
+import android.hardware.Sensor;
+import android.hardware.SensorManager;
+import android.media.AudioRecord;
+import android.os.PowerManager;
+import android.telephony.TelephonyManager;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class ys6 implements ut7 {
-    public k5 a;
-    public wd b;
-    public ArrayList c;
-    public HashMap d;
-    public float e;
-    public boolean f;
-    public boolean h;
-    public int n;
-    public CountDownLatch r;
-    public zj7 s;
-    public boolean w;
+public final class ys6 implements Runnable {
+    public final byte a;
+    public final MediaController b;
 
-    public final void a(java.io.File r28, java.io.File r29, java.lang.String r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ys6.a(java.io.File, java.io.File, java.lang.String):void");
-    }
-
-    public final boolean b(k97 k97Var) {
-        TLRPC.MessageMedia o1;
-        TLRPC.Photo photo;
-        TLRPC.PhotoSize x;
-        ?? r2;
-        ?? r6;
-        boolean z = false;
-        if (!k97Var.E3() || (o1 = k97.o1(k97Var.k)) == null || (photo = o1.photo) == null || o1.document == null || (x = df4.x(photo.sizes, ul.Z0(true), false, null, true)) == null) {
-            return false;
-        }
-        df4.H(this.a.a);
-        File L = df4.L(x, null, false, true);
-        File L2 = df4.L(o1.document, null, false, true);
-        if (L != null && L.exists()) {
-            r2 = 0;
-        } else {
-            r2 = 1;
-        }
-        if (L2 != null && L2.exists()) {
-            r6 = 0;
-        } else {
-            r6 = 1;
-        }
-        int i = r2 + r6;
-        if (i > 0) {
-            this.r = new CountDownLatch(i);
-            ul.e3(new sv6(this, (boolean) r2, x, k97Var, o1.photo, (boolean) r6, o1.document));
-            this.r.await();
-        }
-        if (!this.f) {
-            if (L == null || !L.exists()) {
-                L = df4.L(x, null, true, true);
-            }
-            if (L2 == null || !L2.exists()) {
-                L2 = df4.L(o1.document, null, true, true);
-            }
-            if (L != null && L.exists() && L2 != null && L2.exists()) {
-                String E = df4.E(L);
-                if (TextUtils.isEmpty(E)) {
-                    E = "jpg";
-                }
-                String mimeTypeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(E.toLowerCase());
-                if (TextUtils.isEmpty(mimeTypeFromExtension)) {
-                    mimeTypeFromExtension = "image/jpeg";
-                }
-                String q0 = ul.q0(0, E);
-                if (Build.VERSION.SDK_INT >= 29) {
-                    ContentValues contentValues = new ContentValues();
-                    Uri contentUri = MediaStore.Downloads.getContentUri("external_primary");
-                    contentValues.put("relative_path", new File(Environment.DIRECTORY_DOWNLOADS, "Telegram") + File.separator);
-                    contentValues.put("_display_name", q0);
-                    contentValues.put("mime_type", mimeTypeFromExtension);
-                    Uri insert = a.b.getContentResolver().insert(contentUri, contentValues);
-                    if (insert != null) {
-                        OutputStream openOutputStream = a.b.getContentResolver().openOutputStream(insert);
-                        if (openOutputStream != null) {
-                            try {
-                                MediaController.M0(L, L2, openOutputStream, null);
-                                z = !this.f;
-                                openOutputStream.close();
-                            } catch (Throwable th) {
-                                try {
-                                    openOutputStream.close();
-                                } catch (Throwable th2) {
-                                    th.addSuppressed(th2);
-                                }
-                                throw th;
-                            }
-                        }
-                        if (z) {
-                            this.n++;
-                        } else {
-                            try {
-                                a.b.getContentResolver().delete(insert, null, null);
-                            } catch (Exception unused) {
-                            }
-                        }
-                    }
-                } else {
-                    File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Telegram");
-                    file.mkdirs();
-                    File file2 = new File(file, q0);
-                    if (!file2.exists()) {
-                        file2.createNewFile();
-                    }
-                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                    try {
-                        MediaController.M0(L, L2, fileOutputStream, null);
-                        fileOutputStream.close();
-                        if (this.f) {
-                            file2.delete();
-                        } else {
-                            ((DownloadManager) a.b.getSystemService("download")).addCompletedDownload(file2.getName(), file2.getName(), false, mimeTypeFromExtension, file2.getAbsolutePath(), file2.length(), true);
-                            this.n++;
-                        }
-                    } catch (Throwable th3) {
-                        try {
-                            fileOutputStream.close();
-                        } catch (Throwable th4) {
-                            th3.addSuppressed(th4);
-                        }
-                        throw th3;
-                    }
-                }
-                float size = (100.0f / this.c.size()) + this.e;
-                this.e = size;
-                ul.e3(new ws6(this, (int) size, (byte) 3));
-                return true;
-            }
-        }
-        return true;
+    public ys6(MediaController mediaController, byte b) {
+        this.a = b;
+        this.b = mediaController;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        HashMap hashMap = this.d;
-        if (i != yt7.a2 && i != yt7.b2) {
-            if (i == yt7.Z1 && hashMap.containsKey((String) objArr[0])) {
-                ul.e3(new ws6(this, (int) f10.B(((float) ((Long) objArr[1]).longValue()) / ((float) ((Long) objArr[2]).longValue()), this.c.size(), 100.0f, this.e), (byte) 0));
-            }
-        } else if (hashMap.remove((String) objArr[0]) != null) {
-            this.r.countDown();
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        MediaController mediaController = this.b;
+        switch (b) {
+            case 0:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                try {
+                    mediaController.B1 = (char) 48000;
+                    int minBufferSize = AudioRecord.getMinBufferSize(48000, 16, 2);
+                    if (minBufferSize <= 0) {
+                        minBufferSize = 1280;
+                    }
+                    mediaController.A1 = minBufferSize;
+                    while (i < 5) {
+                        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(mediaController.A1);
+                        allocateDirect.order(ByteOrder.nativeOrder());
+                        mediaController.y1.add(allocateDirect);
+                        i++;
+                    }
+                    return;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                    return;
+                }
+            case 1:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
+                try {
+                    mediaController.q0 = xi7.e1().getFloat("playbackSpeed", 1.0f);
+                    mediaController.r0 = xi7.e1().getFloat("musicPlaybackSpeed", 1.0f);
+                    mediaController.s0 = xi7.e1().getFloat("fastPlaybackSpeed", 1.8f);
+                    mediaController.t0 = xi7.e1().getFloat("fastMusicPlaybackSpeed", 1.8f);
+                    SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
+                    mediaController.c = sensorManager;
+                    mediaController.h = sensorManager.getDefaultSensor(10);
+                    Sensor defaultSensor = mediaController.c.getDefaultSensor(9);
+                    mediaController.n = defaultSensor;
+                    if (mediaController.h == null || defaultSensor == null) {
+                        if (o21.a) {
+                            mf4.b("gravity or linear sensor not found");
+                        }
+                        mediaController.f = mediaController.c.getDefaultSensor(1);
+                        mediaController.h = null;
+                        mediaController.n = null;
+                    }
+                    mediaController.e = mediaController.c.getDefaultSensor(8);
+                    mediaController.d = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock");
+                } catch (Exception e2) {
+                    mf4.g(e2, true);
+                }
+                try {
+                    ut6 ut6Var = new ut6(mediaController);
+                    TelephonyManager telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
+                    if (telephonyManager != null) {
+                        telephonyManager.listen(ut6Var, 32);
+                        return;
+                    }
+                    return;
+                } catch (Exception e3) {
+                    mf4.g(e3, true);
+                    return;
+                }
+            case 2:
+                ConcurrentHashMap concurrentHashMap3 = MediaController.W1;
+                while (i < 4) {
+                    dv7.f(i).a(mediaController, 145);
+                    dv7.f(i).a(mediaController, 138);
+                    dv7.f(i).a(mediaController, 1);
+                    dv7.f(i).a(mediaController, 7);
+                    dv7.f(i).a(mediaController, 44);
+                    dv7.f(i).a(mediaController, 76);
+                    dv7.f(i).a(mediaController, 35);
+                    dv7.f(i).a(mediaController, 249);
+                    dv7.e().a(mediaController, 290);
+                    i++;
+                }
+                return;
+            case 3:
+                ConcurrentHashMap concurrentHashMap4 = MediaController.W1;
+                Sensor sensor = mediaController.h;
+                if (sensor != null) {
+                    mediaController.c.unregisterListener(mediaController, sensor);
+                }
+                Sensor sensor2 = mediaController.n;
+                if (sensor2 != null) {
+                    mediaController.c.unregisterListener(mediaController, sensor2);
+                }
+                Sensor sensor3 = mediaController.f;
+                if (sensor3 != null) {
+                    mediaController.c.unregisterListener(mediaController, sensor3);
+                }
+                mediaController.c.unregisterListener(mediaController, mediaController.e);
+                return;
+            case 4:
+                ConcurrentHashMap concurrentHashMap5 = MediaController.W1;
+                Sensor sensor4 = mediaController.n;
+                if (sensor4 != null) {
+                    mediaController.c.registerListener(mediaController, sensor4, 30000);
+                }
+                Sensor sensor5 = mediaController.h;
+                if (sensor5 != null) {
+                    mediaController.c.registerListener(mediaController, sensor5, 30000);
+                }
+                Sensor sensor6 = mediaController.f;
+                if (sensor6 != null) {
+                    mediaController.c.registerListener(mediaController, sensor6, 30000);
+                }
+                mediaController.c.registerListener(mediaController, mediaController.e, 3);
+                return;
+            case 5:
+                ConcurrentHashMap concurrentHashMap6 = MediaController.W1;
+                mediaController.Q();
+                return;
+            case 6:
+                ConcurrentHashMap concurrentHashMap7 = MediaController.W1;
+                mediaController.M1 = null;
+                dv7.f(mediaController.i1).k(159, Integer.valueOf(mediaController.h1));
+                return;
+            default:
+                ConcurrentHashMap concurrentHashMap8 = MediaController.W1;
+                mediaController.b0(true);
+                mediaController.f1 = new AudioRecord(0, mediaController.B1, 16, 2, mediaController.A1);
+                System.currentTimeMillis();
+                mediaController.m1 = 0;
+                mediaController.w1 = 0L;
+                mediaController.z1.rewind();
+                mediaController.f1.startRecording();
+                mediaController.N1.b(mediaController.P1);
+                dv7.f(mediaController.i1).k(162, new Object[0]);
+                return;
         }
     }
 }

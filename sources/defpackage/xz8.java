@@ -1,15 +1,12 @@
 package defpackage;
-public final class xz8 implements Runnable {
-    public final byte a;
-    public final yz8 b;
 
-    public xz8(yz8 yz8Var, byte b) {
-        this.a = b;
-        this.b = yz8Var;
-    }
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+public final class xz8 extends t1 {
+    public final d09 l0;
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xz8.run():void");
+    public xz8(d09 d09Var, Context context, e eVar, nz8 nz8Var) {
+        super(context, eVar, nz8Var);
+        this.l0 = d09Var;
     }
 }

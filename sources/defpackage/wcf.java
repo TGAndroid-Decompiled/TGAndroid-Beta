@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class wcf {
-    public static int a(Object obj) {
-        int hashCode;
+public final class wcf implements sy7 {
+    public static final wcf a = new Object();
+
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
+        throw new ClassCastException();
     }
 }

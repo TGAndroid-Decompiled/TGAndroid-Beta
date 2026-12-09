@@ -1,70 +1,94 @@
 package defpackage;
 
+import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class wg7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
-    public int f;
-    public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class wg7 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public wg7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
+    public wg7(xi7 xi7Var, TLRPC.TL_error tL_error, e eVar, TLRPC.TL_channels_editAdmin tL_channels_editAdmin, boolean z, boolean z2) {
+        this.a = (byte) 0;
+        this.e = xi7Var;
+        this.f = tL_error;
+        this.d = eVar;
+        this.h = tL_channels_editAdmin;
+        this.b = z;
+        this.c = z2;
     }
 
-    public final boolean a(k5 k5Var, long j) {
-        TLRPC.Dialog dialog = (TLRPC.Dialog) qh7.s1(k5Var.a).T.f(j);
-        if (dialog == null) {
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        Object obj = this.h;
+        Object obj2 = this.d;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        switch (b) {
+            case 0:
+                dk.c0(((xi7) obj4).currentAccount, (TLRPC.TL_error) obj3, (e) obj2, (TLRPC.TL_channels_editAdmin) obj, Boolean.valueOf(z2), Boolean.valueOf(z));
+                return;
+            case 1:
+                ActionBarLayout actionBarLayout = (ActionBarLayout) obj4;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj3;
+                e eVar = (e) obj2;
+                e eVar2 = (e) obj;
+                Drawable drawable = ActionBarLayout.w1;
+                if (z2) {
+                    actionBarLayout.h = true;
+                    actionBarLayout.K = actionBarPopupWindow$ActionBarPopupWindowLayout;
+                    actionBarLayout.b0 = false;
+                    actionBarLayout.s.setScaleX(1.0f);
+                    actionBarLayout.s.setScaleY(1.0f);
+                } else {
+                    actionBarLayout.V(eVar, z);
+                    actionBarLayout.s.setTranslationX(0.0f);
+                }
+                if (eVar != null) {
+                    eVar.onTransitionAnimationEnd(false, false);
+                }
+                eVar2.onTransitionAnimationEnd(true, false);
+                eVar2.onBecomeFullyVisible();
+                return;
+            case 2:
+                ((cx7) obj4).D((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
+                return;
+            default:
+                ((TwoStepVerificationActivity) obj4).l0((TLRPC.TL_error) obj3, (TLObject) obj2, this.b, this.c, (Runnable) obj);
+                return;
         }
-        return b(k5Var, j, dialog, false);
     }
 
-    public final boolean b(defpackage.k5 r10, long r11, org.telegram.tgnet.TLRPC.Dialog r13, boolean r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wg7.b(k5, long, org.telegram.tgnet.TLRPC$Dialog, boolean):boolean");
+    public wg7(zu7 zu7Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
+        this.a = b;
+        this.e = zu7Var;
+        this.f = obj;
+        this.d = obj2;
+        this.b = z;
+        this.c = z2;
+        this.h = obj3;
     }
 
-    public final boolean c() {
-        int i = this.g;
-        int i2 = qh7.w5;
-        if ((i & 512) > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        if (this.a == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean e() {
-        if (c()) {
-            int i = this.g;
-            int i2 = qh7.w5;
-            if ((i & 1024) > 0) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    public wg7(ActionBarLayout actionBarLayout, boolean z, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, boolean z2, e eVar, e eVar2) {
+        this.a = (byte) 1;
+        this.e = actionBarLayout;
+        this.b = z;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.c = z2;
+        this.d = eVar;
+        this.h = eVar2;
     }
 }

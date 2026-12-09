@@ -1,3 +1,17 @@
 package defpackage;
-public final class yue extends hcd implements i5f {
+public final class yue implements sy7 {
+    public static final yue a = new Object();
+
+    static {
+        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

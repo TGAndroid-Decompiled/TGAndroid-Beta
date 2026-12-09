@@ -1,32 +1,41 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.text.Spanned;
-public abstract class r73 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
-    public static final String e;
+import android.content.Context;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+public final class r73 extends ImageView {
+    public final byte a = 1;
+    public Object b;
+    public final ViewGroup c;
 
-    static {
-        String str = dkc.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
-        e = "4";
+    public r73(t73 t73Var, Context context, wr3 wr3Var) {
+        super(context);
+        this.c = t73Var;
+        this.b = wr3Var;
     }
 
-    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
-        Bundle bundle2 = new Bundle();
-        bundle2.putInt(a, spanned.getSpanStart(obj));
-        bundle2.putInt(b, spanned.getSpanEnd(obj));
-        bundle2.putInt(c, spanned.getSpanFlags(obj));
-        bundle2.putInt(d, i);
-        if (bundle != null) {
-            bundle2.putBundle(e, bundle);
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                t73 t73Var = (t73) this.c;
+                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (t73Var.n || t73Var.f)) {
+                    t73Var.n = false;
+                    t73Var.f = false;
+                    removeCallbacks(t73Var.r);
+                    removeCallbacks(t73Var.h);
+                }
+                super.onTouchEvent(motionEvent);
+                return ((GestureDetector) ((wr3) this.b).b).onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
         }
-        return bundle2;
+    }
+
+    public r73(nc9 nc9Var, Context context) {
+        super(context);
+        this.c = nc9Var;
     }
 }

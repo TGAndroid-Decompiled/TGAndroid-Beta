@@ -1,37 +1,75 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
 import android.view.View;
-import java.io.Serializable;
-public final class ba1 implements kkc, lkc, by7 {
-    public final oa1 a;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class ba1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final AtomicBoolean b;
+    public final View c;
+    public final Object d;
+    public final Object e;
 
-    public ba1(oa1 oa1Var) {
-        this.a = oa1Var;
+    public ba1(View view, AtomicBoolean atomicBoolean, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = view;
+        this.b = atomicBoolean;
+        this.d = obj;
+        this.e = obj2;
     }
 
     @Override
-    public final Boolean h(yfc yfcVar, View view, Integer num, Float f, Float f2) {
-        boolean z;
-        Object obj = yfcVar.H;
-        if (obj instanceof la1) {
-            this.a.a0(((la1) obj).c, (ka1) view);
-            z = true;
-        } else {
-            z = false;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
+        int i2;
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        AtomicBoolean atomicBoolean = this.b;
+        View view = this.c;
+        switch (b) {
+            case 0:
+                FrameLayout frameLayout = (FrameLayout) view;
+                ic6 ic6Var = (ic6) obj2;
+                String str = (String) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs = (Math.abs(floatValue - 0.5f) / 5.0f) + 0.9f;
+                frameLayout.setScaleX(abs);
+                frameLayout.setScaleY(abs);
+                if (floatValue >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    ic6Var.setText(str);
+                    return;
+                }
+                return;
+            default:
+                ImageView imageView = (ImageView) view;
+                boolean[] zArr = (boolean[]) obj2;
+                iwb iwbVar = (iwb) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs2 = ((Math.abs(floatValue2 - 0.5f) / 0.5f) * 0.25f) + 0.75f;
+                imageView.setScaleX(abs2);
+                imageView.setScaleY(abs2);
+                if (floatValue2 >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    if (zArr[0]) {
+                        i = nwb.Di;
+                    } else {
+                        i = nwb.z6;
+                    }
+                    lxb.s(imageView, i, iwbVar, PorterDuff.Mode.SRC_IN);
+                    if (zArr[0]) {
+                        i2 = 2131232847;
+                    } else {
+                        i2 = 2131232848;
+                    }
+                    imageView.setImageResource(i2);
+                    return;
+                }
+                return;
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.j0((yfc) obj, (View) obj2);
-    }
-
-    @Override
-    public final zad w0(View view, zad zadVar) {
-        return this.a.onInsetsInternal(view, zadVar);
     }
 }

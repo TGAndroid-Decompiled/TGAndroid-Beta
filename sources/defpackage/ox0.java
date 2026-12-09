@@ -1,57 +1,121 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.ActionBar.a;
-public final class ox0 extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final float b;
-    public final float c;
-    public final ay0 d;
+import android.content.SharedPreferences;
+import java.io.File;
+import org.telegram.messenger.NotificationRepeat;
+import org.telegram.messenger.PushListenerController;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.LaunchActivity;
+public final class ox0 implements Runnable {
+    public final byte a;
+    public final int b;
 
-    public ox0(ay0 ay0Var, boolean z, float f, float f2) {
-        this.d = ay0Var;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
+    public ox0(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        ay0 ay0Var = this.d;
-        sx0 sx0Var = ay0Var.E;
-        xx0 xx0Var = ay0Var.Y;
-        rx0 rx0Var = ay0Var.x;
-        ay0Var.j0 = false;
-        boolean z = this.a;
-        if (!z) {
-            ay0Var.I();
-            ay0Var.L();
-            float f2 = this.b;
-            rx0Var.setForceOffsetY(f2 - ul.M(24.0f));
-            rx0Var.setTopActionBarOffsetY(f2 - ul.M(24.0f));
-            rx0Var.setSwipeOffsetY(0.0f);
-            f = 1.0f - ay0Var.i0;
-        } else {
-            rx0Var.setForceOffsetY(-ul.M(24.0f));
-            rx0Var.setTopActionBarOffsetY(-ul.M(24.0f));
-            rx0Var.setSwipeOffsetY(0.0f);
-            f = ay0Var.i0;
+    public final void run() {
+        File Q0;
+        y9d y9dVar;
+        byte b = this.a;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                dy6.d0(i).H0(false, true, null);
+                return;
+            case 1:
+                ConnectionsManager.lambda$onUpdate$13(i);
+                return;
+            case 2:
+                ConnectionsManager.lambda$onSessionCreated$14(i);
+                return;
+            case 3:
+                ConnectionsManager.lambda$onLogout$16(i);
+                return;
+            case 4:
+                try {
+                    ml7.a0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
+                    return;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                    return;
+                }
+            case 5:
+                String str = LaunchActivity.C1;
+                a.F = true;
+                a.H = 0L;
+                if (VoIPService.getSharedInstance() == null) {
+                    xi7.s1(i).c4 = false;
+                    return;
+                }
+                return;
+            case 6:
+                dv7.f(i).k(29, new Object[0]);
+                return;
+            case 7:
+                int i2 = NotificationRepeat.a;
+                cx7.l0.b(new pw7(cx7.n(i), (byte) 1));
+                return;
+            case 8:
+                OpusDred.lambda$prefetch$5(i);
+                return;
+            case 9:
+                OpusDred.lambda$prefetch$6(i);
+                return;
+            case 10:
+                OpusDred.download(i);
+                return;
+            case 11:
+                OpusDred.lambda$prefetch$3(i);
+                return;
+            case 12:
+                PushListenerController.lambda$processRemoteMessage$3(i);
+                return;
+            case 13:
+                PushListenerController.lambda$processRemoteMessage$4(i);
+                return;
+            case 14:
+                long j = i - 864000;
+                try {
+                    Q0 = bm.Q0();
+                } catch (Throwable th) {
+                    mf4.g(th, true);
+                }
+                if (Q0 != null) {
+                    Utilities.clearDir(Q0.getAbsolutePath(), 0, j, false);
+                    SharedPreferences.Editor edit = xi7.e1().edit();
+                    edit.putInt("lastLogsCheckTime", bna.H);
+                    edit.apply();
+                    return;
+                }
+                return;
+            case 15:
+                dy6.d0(i).D(5);
+                return;
+            case 16:
+                String p = nq1.p(i, "/");
+                s9d.y(p, s9d.b.keySet());
+                s9d.y(p, s9d.c.keySet());
+                s9d.y(p, s9d.d.keySet());
+                return;
+            default:
+                s9d.y(i + "/", s9d.b.keySet());
+                for (p9d p9dVar : s9d.a.values()) {
+                    if (p9dVar.b == i && p9dVar.x.isEmpty() && (y9dVar = p9dVar.v) != null) {
+                        y9dVar.n();
+                        y9dVar.f = null;
+                        y9dVar.h = 0;
+                        y9dVar.j = 0;
+                        y9dVar.k = false;
+                    }
+                }
+                return;
         }
-        ay0Var.h0 = f;
-        xx0Var.setAlpha(1.0f - f);
-        xx0Var.setTranslationY((-a.getCurrentActionBarHeight()) * ay0Var.h0);
-        ay0Var.o0.setAlpha(ay0Var.h0);
-        if (z) {
-            xx0Var.setVisibility(8);
-        }
-        rx0Var.setSwipeOffsetAnimationDisallowed(false);
-        rx0Var.setTranslationX(ul.T1(this.c, 0.0f, ay0Var.i0));
-        ay0Var.n0.setTranslationX(0.0f);
-        ay0Var.f.invalidate();
-        sx0Var.setViewPortHeightOffset(0.0f);
-        sx0Var.l(true, true);
-        ay0Var.H();
     }
 }

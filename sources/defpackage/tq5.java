@@ -1,16 +1,21 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class tq5 extends ll7 implements sq5 {
-    public final eb4 f;
-
-    public tq5(hn6 hn6Var, Executor executor, eb4 eb4Var) {
-        super(hn6Var, executor);
-        this.f = eb4Var;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+public abstract class tq5 extends zcd {
+    public tq5() {
+        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
     }
 
+    public abstract void T(Status status);
+
     @Override
-    public final eb4[] a() {
-        return new eb4[]{this.f};
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            agd.d(parcel);
+            T((Status) agd.a(parcel, Status.CREATOR));
+            return true;
+        }
+        return false;
     }
 }

@@ -1,53 +1,47 @@
 package defpackage;
-
-import java.util.Iterator;
-public final class ol1 implements Iterable {
-    public final char a;
+public final class ol1 extends nl1 {
+    public final byte a;
     public final char b;
 
-    static {
-        new ol1((char) 1, (char) 0);
-    }
-
-    public ol1(char c, char c2) {
-        this.a = c;
-        this.b = (char) j5f.a(c, c2, 1);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ol1) {
-            char c = this.a;
-            char c2 = this.b;
-            if (dw5.b(c, c2) > 0) {
-                ol1 ol1Var = (ol1) obj;
-                if (dw5.b(ol1Var.a, ol1Var.b) > 0) {
-                    return true;
-                }
-            }
-            ol1 ol1Var2 = (ol1) obj;
-            if (c == ol1Var2.a && c2 == ol1Var2.b) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        char c = this.a;
-        char c2 = this.b;
-        if (dw5.b(c, c2) > 0) {
-            return -1;
-        }
-        return (c * 31) + c2;
+    public ol1(char c, byte b) {
+        this.a = b;
+        this.b = c;
     }
 
     @Override
-    public final Iterator iterator() {
-        return new nl1(this.a, this.b);
+    public final boolean b(char c) {
+        switch (this.a) {
+            case 0:
+                if (c == this.b) {
+                    return true;
+                }
+                return false;
+            default:
+                if (c != this.b) {
+                    return true;
+                }
+                return false;
+        }
+    }
+
+    @Override
+    public final rl1 c() {
+        switch (this.a) {
+            case 0:
+                return new ol1(this.b, (byte) 1);
+            default:
+                return new ol1(this.b, (byte) 0);
+        }
     }
 
     public final String toString() {
-        return this.a + ".." + this.b;
+        byte b = this.a;
+        char c = this.b;
+        switch (b) {
+            case 0:
+                return "CharMatcher.is('" + rl1.d(c) + "')";
+            default:
+                return "CharMatcher.isNot('" + rl1.d(c) + "')";
+        }
     }
 }

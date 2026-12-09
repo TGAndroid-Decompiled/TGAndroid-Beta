@@ -1,183 +1,83 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import java.util.ArrayList;
-public abstract class hn extends Drawable {
-    public final TextPaint a;
-    public TextPaint b;
-    public StaticLayout c;
-    public CharSequence d;
-    public final ArrayList e;
-    public final ArrayList f;
-    private final Path g;
-    public final RectF h;
-    public final short i;
-    public final byte j;
-    public final short k;
-    public final float l;
-    public final float m;
-    public final n63 n;
-    public int o;
+import java.util.Map;
+import java.util.function.ToIntFunction;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+public final class hn implements ToIntFunction {
+    public final byte a;
 
-    public hn() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.g = new Path();
-        this.h = new RectF();
-        this.i = (short) 260;
-        this.j = (byte) 14;
-        this.k = (short) 300;
-        this.l = 0.18f;
-        this.m = 0.18f;
-        this.n = n63.h;
-        this.o = 255;
-        textPaint.setTextSize(ul.M(16.0f));
+    public hn(byte b) {
+        this.a = b;
     }
 
-    public final void a(ArrayList arrayList, StaticLayout staticLayout, CharSequence charSequence, int i, int i2, Class cls, boolean z) {
-        float primaryHorizontal;
-        int lineForOffset = staticLayout.getLineForOffset(i);
-        int lineForOffset2 = staticLayout.getLineForOffset(Math.max(i, i2 - 1));
-        for (int i3 = lineForOffset; i3 <= lineForOffset2; i3++) {
-            int max = Math.max(i, staticLayout.getLineStart(i3));
-            int min = Math.min(i2, staticLayout.getLineEnd(i3));
-            if (min > max) {
-                this.g.reset();
-                staticLayout.getSelectionPath(max, min, this.g);
-                Path path = this.g;
-                RectF rectF = this.h;
-                path.computeBounds(rectF, true);
-                if (rectF.width() <= 0.0f || rectF.height() <= 0.0f) {
-                    float primaryHorizontal2 = staticLayout.getPrimaryHorizontal(max);
-                    if (min >= staticLayout.getLineEnd(i3)) {
-                        primaryHorizontal = staticLayout.getLineRight(i3);
-                    } else {
-                        primaryHorizontal = staticLayout.getPrimaryHorizontal(min);
-                    }
-                    rectF.set(Math.min(primaryHorizontal2, primaryHorizontal), staticLayout.getLineTop(i3), Math.max(primaryHorizontal2, primaryHorizontal), staticLayout.getLineBottom(i3));
+    @Override
+    public final int applyAsInt(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((in) obj).d;
+            case 1:
+                return ((in) obj).e;
+            case 2:
+                return ((ml0) obj).a;
+            case 3:
+                return ((pa7) obj).f1();
+            case 4:
+                return -((TLRPC.TL_forumTopic) obj).top_message;
+            case 5:
+                return ((mz4) obj).e.bid_date;
+            case 6:
+                return ((String) ((Map.Entry) obj).getKey()).hashCode();
+            case 7:
+                wn5 wn5Var = (wn5) obj;
+                return wn5Var.d - wn5Var.b;
+            case 8:
+                return Integer.parseInt((String) obj);
+            case 9:
+                return ((TLRPC.Message) obj).id;
+            case 10:
+                return ((TLRPC.Message) obj).id;
+            case 11:
+                TLRPC.MessagePeerReaction messagePeerReaction = (TLRPC.MessagePeerReaction) obj;
+                int i = messagePeerReaction.date;
+                if (i <= 0 || messagePeerReaction.reaction != null) {
+                    return Integer.MIN_VALUE;
                 }
-                if (rectF.width() > 0.0f && rectF.height() > 0.0f) {
-                    arrayList.add(new gn(charSequence.subSequence(max, min).toString(), cls, i3, max, min, new RectF((float) Math.floor(rectF.left), staticLayout.getLineTop(i3), (float) Math.ceil(rectF.right), staticLayout.getLineBottom(i3)), z));
+                return -i;
+            case 12:
+                TLRPC.MessagePeerReaction messagePeerReaction2 = (TLRPC.MessagePeerReaction) obj;
+                int i2 = messagePeerReaction2.date;
+                if (i2 <= 0 || messagePeerReaction2.reaction != null) {
+                    return Integer.MIN_VALUE;
                 }
-            }
+                return -i2;
+            case 13:
+                return -((TL_stories.StoryView) obj).date;
+            case 14:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 15:
+                if (!((TL_stars.StarGift) obj).birthday) {
+                    return 0;
+                }
+                return -1;
+            case 16:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 17:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 18:
+                if (!((TL_stars.StarGift) obj).birthday) {
+                    return 0;
+                }
+                return -1;
+            case 19:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 20:
+                return ((TL_stories.StoryItem) obj).date;
+            case 21:
+                return -((TL_stories.StoryItem) k10.g(1, ((TL_stories.PeerStories) obj).stories)).date;
+            default:
+                return ((Integer) ((Object[]) obj)[1]).intValue();
         }
-    }
-
-    public final void b(Canvas canvas, StaticLayout staticLayout, RectF rectF, int i, float f, float f2, float f3, float f4, boolean z) {
-        int max = Math.max(0, Math.min(255, Math.round(this.o * f4)));
-        if (max <= 0) {
-            return;
-        }
-        float f5 = f - (rectF.left + 0.0f);
-        float f6 = rectF.top;
-        float f7 = f2 - f6;
-        if (i == 0) {
-            f6 -= ul.M(4.0f);
-        }
-        int lineCount = staticLayout.getLineCount() - 1;
-        float f8 = rectF.bottom;
-        if (i == lineCount) {
-            f8 += ul.M(4.0f);
-        }
-        canvas.save();
-        canvas.translate(f5, f7);
-        if (f3 != 1.0f) {
-            canvas.scale(f3, f3, rectF.centerX() + 0.0f, rectF.centerY());
-        }
-        canvas.translate(0.0f, 0.0f);
-        canvas.clipRect(rectF.left, f6, rectF.right, f8);
-        if (max < 255) {
-            if (z) {
-                int saveLayerAlpha = canvas.saveLayerAlpha(rectF.left, f6, rectF.right, f8, max, 31);
-                staticLayout.draw(canvas);
-                canvas.restoreToCount(saveLayerAlpha);
-            } else {
-                TextPaint paint = staticLayout.getPaint();
-                int alpha = paint.getAlpha();
-                paint.setAlpha((max * alpha) / 255);
-                staticLayout.draw(canvas);
-                paint.setAlpha(alpha);
-            }
-        } else {
-            staticLayout.draw(canvas);
-        }
-        canvas.restore();
-    }
-
-    public final float c(float f) {
-        if (f <= 0.0f) {
-            return 0.0f;
-        }
-        if (f >= 1.0f) {
-            return 1.0f;
-        }
-        n63 n63Var = this.n;
-        if (n63Var == null) {
-            return f;
-        }
-        return n63Var.getInterpolation(f);
-    }
-
-    public final boolean d() {
-        if (!this.f.isEmpty()) {
-            return true;
-        }
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i >= arrayList.size()) {
-                return false;
-            }
-            if (((gn) arrayList.get(i)).a(uptimeMillis)) {
-                return true;
-            }
-            i++;
-        }
-    }
-
-    @Override
-    public final void draw(android.graphics.Canvas r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hn.draw(android.graphics.Canvas):void");
-    }
-
-    public final void e() {
-        this.c = null;
-        this.d = null;
-        this.e.clear();
-        this.f.clear();
-    }
-
-    public final void f(android.text.StaticLayout r52, boolean r53) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hn.f(android.text.StaticLayout, boolean):void");
-    }
-
-    @Override
-    public final int getAlpha() {
-        return this.o;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.o = Math.max(0, Math.min(255, i));
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
     }
 }

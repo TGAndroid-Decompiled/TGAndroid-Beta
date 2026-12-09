@@ -1,49 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.ViewConfiguration;
-public final class qy4 {
-    public static final int w = ViewConfiguration.getTapTimeout();
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final ry4 f;
-    public final ry4 g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public MotionEvent m;
-    public MotionEvent n;
-    public boolean o;
-    public float p;
-    public float q;
-    public float r;
-    public float s;
-    public boolean t;
-    public VelocityTracker v;
-    public long u = ViewConfiguration.getLongPressTimeout();
-    public final d1 e = new d1(this, (byte) 5);
+import j$.util.Objects;
+import java.util.Arrays;
+public final class qy4 extends kr5 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
 
-    public qy4(Context context, ry4 ry4Var) {
-        this.f = ry4Var;
-        this.g = ry4Var;
-        if (context != null) {
-            this.t = true;
-            ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
-            int scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
-            int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
-            this.c = viewConfiguration.getScaledMinimumFlingVelocity();
-            this.d = viewConfiguration.getScaledMaximumFlingVelocity();
-            this.a = scaledTouchSlop * scaledTouchSlop;
-            this.b = scaledDoubleTapSlop * scaledDoubleTapSlop;
-            return;
+    public qy4(String str, byte[] bArr, String str2, String str3) {
+        super("GEOB");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && qy4.class == obj.getClass()) {
+                qy4 qy4Var = (qy4) obj;
+                if (Objects.equals(this.b, qy4Var.b) && this.c.equals(qy4Var.c) && this.d.equals(qy4Var.d) && Arrays.equals(this.e, qy4Var.e)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        eg6.i("Context must not be null");
-        throw null;
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        String str = this.b;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        return Arrays.hashCode(this.e) + lu2.i(lu2.i((527 + i) * 31, 31, this.c), 31, this.d);
+    }
+
+    @Override
+    public final String toString() {
+        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
     }
 }

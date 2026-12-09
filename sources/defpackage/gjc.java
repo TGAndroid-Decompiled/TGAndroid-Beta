@@ -1,9 +1,17 @@
 package defpackage;
-public final class gjc {
-    public final long a;
-    public final long b = System.currentTimeMillis();
 
-    public gjc(long j) {
-        this.a = j;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class gjc extends c4 {
+    public static final Parcelable.Creator<gjc> CREATOR = new mve((byte) 29);
+    public String a;
+    public String b;
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.l(parcel, 2, this.a);
+        r7f.l(parcel, 3, this.b);
+        r7f.s(parcel, r);
     }
 }

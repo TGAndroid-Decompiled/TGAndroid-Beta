@@ -1,68 +1,50 @@
 package defpackage;
-public abstract class a0e {
-    public static boolean a(String str, String str2) {
-        char charAt;
-        char charAt2;
-        char c;
-        int length = str.length();
-        if (str != str2) {
-            if (length == str2.length()) {
-                for (int i = 0; i < length; i++) {
-                    if (str.charAt(i) == str2.charAt(i) || ((c = (char) ((charAt | ' ') - 97)) < 26 && c == ((char) ((charAt2 | ' ') - 97)))) {
-                    }
+
+import android.os.Parcel;
+import com.google.android.gms.location.LocationAvailability;
+import com.google.android.gms.location.LocationResult;
+public final class a0e extends zcd implements wof {
+    public static final int c = 0;
+    public final oy b;
+
+    public a0e(oy oyVar) {
+        super("com.google.android.gms.location.ILocationCallback", (byte) 8);
+        this.b = oyVar;
+    }
+
+    public final void T() {
+        this.b.j().a(new awd(this, (byte) 1));
+    }
+
+    public final void U(td6 td6Var) {
+        oy oyVar = this.b;
+        synchronized (oyVar) {
+            td6 td6Var2 = (td6) oyVar.c;
+            if (td6Var2 != td6Var) {
+                td6Var2.b = null;
+                oyVar.c = td6Var;
+            }
+        }
+    }
+
+    @Override
+    public final boolean e(Parcel parcel, int i) {
+        oy oyVar = this.b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    return false;
                 }
+                T();
                 return true;
             }
-            return false;
-        }
-        return true;
-    }
-
-    public static boolean b(char c) {
-        if (c >= 'A' && c <= 'Z') {
+            LocationAvailability locationAvailability = (LocationAvailability) nud.a(parcel, LocationAvailability.CREATOR);
+            nud.b(parcel);
+            oyVar.j().a(new dkd((byte) 1));
             return true;
         }
-        return false;
-    }
-
-    public static String c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length) {
-            if (b(str.charAt(i))) {
-                char[] charArray = str.toCharArray();
-                while (i < length) {
-                    char c = charArray[i];
-                    if (b(c)) {
-                        charArray[i] = (char) (c ^ ' ');
-                    }
-                    i++;
-                }
-                return String.valueOf(charArray);
-            }
-            i++;
-        }
-        return str;
-    }
-
-    public static String d(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length) {
-            char charAt = str.charAt(i);
-            if (charAt >= 'a' && charAt <= 'z') {
-                char[] charArray = str.toCharArray();
-                while (i < length) {
-                    char c = charArray[i];
-                    if (c >= 'a' && c <= 'z') {
-                        charArray[i] = (char) (c ^ ' ');
-                    }
-                    i++;
-                }
-                return String.valueOf(charArray);
-            }
-            i++;
-        }
-        return str;
+        nud.b(parcel);
+        oyVar.j().a(new dk9((LocationResult) nud.a(parcel, LocationResult.CREATOR), (byte) 25));
+        return true;
     }
 }

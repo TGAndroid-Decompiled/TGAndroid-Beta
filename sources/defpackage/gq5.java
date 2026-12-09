@@ -1,26 +1,17 @@
 package defpackage;
-public abstract class gq5 implements pk7 {
-    public final String a;
 
-    public gq5(String str) {
-        this.a = str;
-    }
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+public final class gq5 {
+    public final e a;
+    public boolean b;
+    public boolean c;
+    public boolean d = true;
+    public boolean e;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public boolean g;
 
-    @Override
-    public final or4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public String toString() {
-        return this.a;
-    }
-
-    @Override
-    public void b(zx6 zx6Var) {
+    public gq5(e eVar) {
+        this.a = eVar;
     }
 }

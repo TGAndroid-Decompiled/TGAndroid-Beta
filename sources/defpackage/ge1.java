@@ -1,3 +1,3 @@
 package defpackage;
-public class ge1 extends ilb {
+public abstract class ge1 {
 }

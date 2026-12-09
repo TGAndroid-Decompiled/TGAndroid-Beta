@@ -2,29 +2,31 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import java.util.Arrays;
 public final class qkd extends c4 {
-    public static final Parcelable.Creator<qkd> CREATOR = new yhd((byte) 20);
+    public static final Parcelable.Creator<qkd> CREATOR = new rid((byte) 18);
     public final String a;
-    public final String b;
-    public final int c;
-    public final int d;
 
-    public qkd(int i, int i2, String str, String str2) {
+    public qkd(String str) {
+        o5f.h(str);
         this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof qkd)) {
+            return false;
+        }
+        return this.a.equals(((qkd) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.l(parcel, 2, this.a);
-        u6f.l(parcel, 3, this.b);
-        u6f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        u6f.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        u6f.s(parcel, r);
+        int r = r7f.r(parcel, 20293);
+        r7f.l(parcel, 1, this.a);
+        r7f.s(parcel, r);
     }
 }

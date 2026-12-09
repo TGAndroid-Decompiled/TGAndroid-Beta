@@ -1,62 +1,51 @@
 package defpackage;
 
-import android.util.Base64;
+import org.json.JSONException;
 import org.json.JSONObject;
-import org.telegram.ui.Wallet.WalletEngine2;
 public final class f95 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final long e;
-    public final boolean f;
+    public final int a;
+    public final long b;
+    public final g95 c;
 
-    public f95(JSONObject jSONObject) {
-        String str;
-        String str2;
-        String string = jSONObject.getString("address");
-        this.a = string;
-        if (!string.contains(":") && WalletEngine2.isValidAddress(string)) {
-            this.f = (Base64.decode(string.replace('-', '+').replace('_', '/'), 2)[0] & Byte.MAX_VALUE) == 17;
-            Object obj = jSONObject.get("amount");
-            if (obj instanceof String) {
-                String str3 = (String) obj;
-                if (str3.matches("[0-9]+")) {
-                    long parseLong = Long.parseLong(str3);
-                    this.e = parseLong;
-                    if (jSONObject.has("extra_currency") && jSONObject.getJSONObject("extra_currency").length() != 0) {
-                        eg6.i("Extra currencies are not supported");
-                        throw null;
-                    } else if (parseLong >= 0) {
-                        if (jSONObject.has("payload")) {
-                            str = jSONObject.getString("payload");
-                        } else {
-                            str = null;
-                        }
-                        this.b = str;
-                        if (jSONObject.has("stateInit")) {
-                            str2 = jSONObject.getString("stateInit");
-                        } else {
-                            str2 = null;
-                        }
-                        this.c = str2;
-                        if ((str != null && !WalletEngine2.isValidCellBoc(str)) || (str2 != null && !WalletEngine2.isValidCellBoc(str2))) {
-                            eg6.i("Invalid transaction cell");
-                            throw null;
-                        } else {
-                            this.d = WalletEngine2.textCommentFromBody(str);
-                            return;
-                        }
-                    } else {
-                        eg6.i("Transfer amount must not be negative");
-                        throw null;
-                    }
-                }
-            }
-            eg6.i("Invalid transfer amount");
-            throw null;
+    public f95(g95 g95Var, int i, long j) {
+        this.c = g95Var;
+        this.a = i;
+        this.b = j;
+    }
+
+    public final void a(y7d y7dVar, c8d c8dVar, c8d c8dVar2, boolean z) {
+        Integer valueOf;
+        StringBuilder sb = new StringBuilder("websocket disconnected; closedByServer=");
+        sb.append(z);
+        sb.append(", serverCloseCode=");
+        Object obj = "none";
+        if (c8dVar == null) {
+            valueOf = "none";
+        } else {
+            valueOf = Integer.valueOf(c8dVar.b());
         }
-        eg6.i("Expected a friendly destination address");
-        throw null;
+        sb.append(valueOf);
+        sb.append(", clientCloseCode=");
+        if (c8dVar2 != null) {
+            obj = Integer.valueOf(c8dVar2.b());
+        }
+        sb.append(obj);
+        bm.f3(new av6(this.c, y7dVar, this.a, sb.toString(), (byte) 25));
+    }
+
+    public final void b(y7d y7dVar, String str) {
+        StringBuilder sb = new StringBuilder("[gram-wallet-streaming] account=");
+        sb.append(this.c.a);
+        sb.append(" generation=");
+        int i = this.a;
+        sb.append(i);
+        sb.append(" receive <- ");
+        sb.append(str);
+        mf4.b(sb.toString());
+        try {
+            bm.f3(new av6(this, y7dVar, i, new JSONObject(str), (byte) 26));
+        } catch (JSONException unused) {
+            bm.f3(new cl7(this, y7dVar, i, (byte) 29));
+        }
     }
 }

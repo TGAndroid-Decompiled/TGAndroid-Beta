@@ -1,17 +1,8 @@
 package defpackage;
-public final class axd implements nx7 {
-    public static final axd a = new Object();
+public interface axd {
+    public static final int D = 0;
 
     static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        nwd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", yxe.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", yxe.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", yxe.ALTERNATIVE_BILLING_ACTION}, null);
     }
 }

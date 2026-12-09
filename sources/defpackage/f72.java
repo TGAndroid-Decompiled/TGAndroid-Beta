@@ -1,44 +1,77 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.TextView;
-public final class f72 extends TextView {
-    public float a;
-    public boolean b;
-    public final Paint c;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class f72 implements CameraView.CameraViewDelegate {
+    public final ChatAttachAlertPhotoLayout a;
 
-    public f72(Context context, Paint paint) {
-        super(context);
-        this.c = paint;
-        this.a = 0.0f;
+    public f72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = chatAttachAlertPhotoLayout;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i = (int) ((this.a * 130.0f) + 125.0f);
-        Paint paint = this.c;
-        paint.setAlpha(i);
-        boolean z = this.b;
-        float f = this.a;
-        if (!z) {
-            float f2 = f - 0.026666667f;
-            this.a = f2;
-            if (f2 <= 0.0f) {
-                this.a = 0.0f;
-                this.b = true;
-            }
-        } else {
-            float f3 = f + 0.026666667f;
-            this.a = f3;
-            if (f3 >= 1.0f) {
-                this.a = 1.0f;
-                this.b = false;
+    public final void onCameraInit() {
+        int i;
+        float f;
+        int i2;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
+        ImageView imageView = chatAttachAlertPhotoLayout.D0;
+        ImageView[] imageViewArr = chatAttachAlertPhotoLayout.h0;
+        l72 l72Var = chatAttachAlertPhotoLayout.e0;
+        if (l72Var != null && l72Var.getCameraSession() != null) {
+            String currentFlashMode = chatAttachAlertPhotoLayout.e0.getCameraSession().getCurrentFlashMode();
+            String nextFlashMode = chatAttachAlertPhotoLayout.e0.getCameraSession().getNextFlashMode();
+            if (currentFlashMode != null && nextFlashMode != null) {
+                int i3 = 4;
+                if (currentFlashMode.equals(nextFlashMode)) {
+                    for (int i4 = 0; i4 < 2; i4++) {
+                        imageViewArr[i4].setVisibility(4);
+                        imageViewArr[i4].setAlpha(0.0f);
+                        imageViewArr[i4].setTranslationY(0.0f);
+                    }
+                } else {
+                    ChatAttachAlertPhotoLayout.H0(imageViewArr[0], chatAttachAlertPhotoLayout.e0.getCameraSession().getCurrentFlashMode());
+                    for (int i5 = 0; i5 < 2; i5++) {
+                        ImageView imageView2 = imageViewArr[i5];
+                        if (i5 == 0) {
+                            i = 0;
+                        } else {
+                            i = 4;
+                        }
+                        imageView2.setVisibility(i);
+                        ImageView imageView3 = imageViewArr[i5];
+                        if (i5 == 0 && chatAttachAlertPhotoLayout.n0) {
+                            f = 1.0f;
+                        } else {
+                            f = 0.0f;
+                        }
+                        imageView3.setAlpha(f);
+                        imageViewArr[i5].setTranslationY(0.0f);
+                    }
+                }
+                if (chatAttachAlertPhotoLayout.e0.isFrontface()) {
+                    i2 = 2131230932;
+                } else {
+                    i2 = 2131230933;
+                }
+                imageView.setImageResource(i2);
+                if (chatAttachAlertPhotoLayout.e0.hasFrontFaceCamera()) {
+                    i3 = 0;
+                }
+                imageView.setVisibility(i3);
+                if (!chatAttachAlertPhotoLayout.n0) {
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    chatAttachAlertPhotoLayout.d0 = animatorSet;
+                    animatorSet.playTogether(ObjectAnimator.ofFloat(chatAttachAlertPhotoLayout.e0, View.ALPHA, 0.0f, 1.0f));
+                    chatAttachAlertPhotoLayout.d0.setDuration(180L);
+                    chatAttachAlertPhotoLayout.d0.addListener(new l91(this, (byte) 18));
+                    chatAttachAlertPhotoLayout.d0.start();
+                }
             }
         }
-        super.onDraw(canvas);
-        canvas.drawCircle(ul.M(14.0f), getMeasuredHeight() / 2, ul.M(4.0f), paint);
-        invalidate();
     }
 }

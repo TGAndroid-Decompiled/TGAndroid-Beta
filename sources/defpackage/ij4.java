@@ -1,20 +1,28 @@
 package defpackage;
-public interface ij4 {
-    int A(int i);
 
-    void E(jj4 jj4Var, boolean z);
+import android.animation.ValueAnimator;
+public final class ij4 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final pj4 b;
 
-    void a(float f);
+    public ij4(pj4 pj4Var, byte b) {
+        this.a = b;
+        this.b = pj4Var;
+    }
 
-    boolean b();
-
-    void d();
-
-    boolean f(lj4 lj4Var);
-
-    boolean g();
-
-    void q(int i);
-
-    void w(int i, int i2);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        pj4 pj4Var = this.b;
+        switch (b) {
+            case 0:
+                pj4Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pj4Var.invalidate();
+                return;
+            default:
+                pj4Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pj4Var.invalidate();
+                return;
+        }
+    }
 }

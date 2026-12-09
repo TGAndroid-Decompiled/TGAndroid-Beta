@@ -1,127 +1,240 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.util.concurrent.CountDownLatch;
-public final class gm1 implements Runnable {
-    public final byte a;
-    public final d99 b;
+import android.animation.ValueAnimator;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+public final class gm1 {
+    public xg0 a;
+    public float b;
+    public boolean c;
+    public float d;
+    public float e;
+    public long f;
+    public ValueAnimator g;
+    public Rect h;
+    public Rect i;
+    public Rect j;
+    public float k;
+    public float l;
+    public float m;
+    public em1[] n;
 
-    public gm1(d99 d99Var, byte b) {
-        this.a = b;
-        this.b = d99Var;
+    public final boolean a(int i, int i2, int i3) {
+        em1 em1Var;
+        Rect rect = this.i;
+        Rect rect2 = this.h;
+        em1[] em1VarArr = this.n;
+        if (i3 == 0) {
+            if (rect2.contains(i, i2)) {
+                em1 em1Var2 = em1VarArr[0];
+                if (em1Var2 != null) {
+                    em1VarArr[1] = em1Var2;
+                }
+                em1 em1Var3 = new em1(this, 1);
+                em1VarArr[0] = em1Var3;
+                em1Var3.c = this.k;
+                em1Var3.b = i;
+                em1Var3.a();
+                ValueAnimator valueAnimator = this.g;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    return true;
+                }
+            } else if (rect.contains(i, i2)) {
+                em1 em1Var4 = em1VarArr[0];
+                if (em1Var4 != null) {
+                    em1VarArr[1] = em1Var4;
+                }
+                em1 em1Var5 = new em1(this, 2);
+                em1VarArr[0] = em1Var5;
+                em1Var5.d = this.l;
+                em1Var5.b = i;
+                em1Var5.a();
+                ValueAnimator valueAnimator2 = this.g;
+                if (valueAnimator2 != null) {
+                    valueAnimator2.cancel();
+                    return true;
+                }
+            } else if (this.j.contains(i, i2)) {
+                em1 em1Var6 = new em1(this, 4);
+                em1VarArr[0] = em1Var6;
+                em1Var6.d = this.l;
+                em1Var6.c = this.k;
+                em1Var6.b = i;
+                em1Var6.a();
+                ValueAnimator valueAnimator3 = this.g;
+                if (valueAnimator3 != null) {
+                    valueAnimator3.cancel();
+                    return true;
+                }
+            } else {
+                if (i2 < rect2.bottom && i2 > rect2.top) {
+                    this.c = true;
+                    this.d = i;
+                    this.e = i2;
+                    this.f = System.currentTimeMillis();
+                    ValueAnimator valueAnimator4 = this.g;
+                    if (valueAnimator4 != null) {
+                        if (valueAnimator4.isRunning()) {
+                            this.a.a(this.k, this.l, true);
+                        }
+                        this.g.cancel();
+                        return true;
+                    }
+                }
+                return false;
+            }
+            return true;
+        }
+        if (i3 == 1 && (em1Var = em1VarArr[0]) != null && em1Var.a != 4) {
+            if (rect2.contains(i, i2) && em1VarArr[0].a != 1) {
+                em1 em1Var7 = new em1(this, 1);
+                em1VarArr[1] = em1Var7;
+                em1Var7.c = this.k;
+                em1Var7.b = i;
+                em1Var7.a();
+                ValueAnimator valueAnimator5 = this.g;
+                if (valueAnimator5 != null) {
+                    valueAnimator5.cancel();
+                    return true;
+                }
+            } else if (rect.contains(i, i2) && em1VarArr[0].a != 2) {
+                em1 em1Var8 = new em1(this, 2);
+                em1VarArr[1] = em1Var8;
+                em1Var8.d = this.l;
+                em1Var8.b = i;
+                em1Var8.a();
+                ValueAnimator valueAnimator6 = this.g;
+                if (valueAnimator6 != null) {
+                    valueAnimator6.cancel();
+                }
+            }
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void run() {
-        int i;
-        Bitmap.Config config;
-        Bitmap createBitmap;
+    public final boolean b(int i, int i2) {
+        em1 em1Var;
         boolean z;
-        byte b = this.a;
-        d99 d99Var = this.b;
-        switch (b) {
-            case 0:
-                d99Var.D(false);
-                return;
-            case 1:
-                d99Var.getClass();
-                try {
-                    il0 il0Var = d99Var.C0;
-                    if (il0Var != null) {
-                        il0Var.c();
-                    }
-                } catch (Throwable unused) {
-                }
-                ul.e3(d99Var.A0);
-                return;
-            case 2:
-                d99Var.Q = null;
-                d99Var.l();
-                return;
-            case 3:
-                d99Var.Y = true;
-                if ((!d99Var.l0 && d99Var.X) || (d99Var.R == null && d99Var.S != null)) {
-                    d99Var.t();
-                }
-                d99Var.l();
-                return;
-            case 4:
-                if (!d99Var.m0 && !d99Var.W && d99Var.f() && d99Var.P == null) {
-                    d99Var.y0 = true;
-                    if (d99.U0 == null) {
-                        d99.k();
-                    }
-                    il0.A++;
-                    br3 br3Var = d99.U0;
-                    gm1 gm1Var = new gm1(d99Var, (byte) 1);
-                    d99Var.P = gm1Var;
-                    br3Var.postRunnable(gm1Var);
-                    return;
-                }
-                return;
-            case 5:
-                if (d99Var.P != null) {
-                    il0.d();
-                    d99Var.P = null;
-                }
-                d99Var.y0 = false;
-                d99Var.l();
-                Runnable runnable = d99Var.B0;
-                if (runnable != null) {
-                    runnable.run();
-                    d99Var.B0 = null;
-                    return;
-                }
-                return;
-            case 6:
-                try {
-                    i = d99Var.e();
-                    if (i == 1) {
-                        if (d99Var.T != null) {
-                            createBitmap = d99Var.T;
-                            z = true;
-                        } else {
-                            if (d99Var.H) {
-                                config = Bitmap.Config.ALPHA_8;
-                            } else {
-                                config = Bitmap.Config.ARGB_8888;
-                            }
-                            createBitmap = Bitmap.createBitmap(d99Var.b, d99Var.c, config);
-                            d99Var.T = createBitmap;
-                            z = false;
-                        }
-                        int x = d99Var.x(createBitmap, z);
-                        if (x == 1) {
-                            d99Var.S = createBitmap;
-                            d99Var.d();
-                        }
-                        i = x;
-                    }
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    i = 2;
-                }
-                if (i == 1) {
-                    d99Var.H0 = 0;
-                    ul.e3(d99Var.x0);
-                } else if (i == 2) {
-                    ul.f3(d99Var.w0, d99Var.H0);
-                    d99Var.H0 = Math.min((Math.max(d99Var.H0, 2) * 3) / 2, 2000);
-                } else if (i == 3) {
-                    ul.e3(d99Var.w0);
-                }
-                CountDownLatch countDownLatch = d99Var.V;
-                if (countDownLatch != null) {
-                    countDownLatch.countDown();
-                    return;
-                }
-                return;
-            case 7:
-                d99Var.h();
-                return;
-            default:
-                d99Var.start();
-                return;
+        if (this.c || (em1Var = this.n[i2]) == null) {
+            return false;
         }
+        byte b = em1Var.a;
+        float f = em1Var.c;
+        float f2 = em1Var.d;
+        int i3 = em1Var.b;
+        if (b == 1) {
+            float f3 = f - ((i3 - i) / this.b);
+            this.k = f3;
+            if (f3 < 0.0f) {
+                this.k = 0.0f;
+                f3 = 0.0f;
+            }
+            float f4 = this.l;
+            float f5 = this.m;
+            if (f4 - f3 < f5) {
+                this.k = f4 - f5;
+            }
+            z = true;
+        } else {
+            z = false;
+        }
+        if (b == 2) {
+            float f6 = f2 - ((i3 - i) / this.b);
+            this.l = f6;
+            if (f6 > 1.0f) {
+                this.l = 1.0f;
+                f6 = 1.0f;
+            }
+            float f7 = this.k;
+            float f8 = this.m;
+            if (f6 - f7 < f8) {
+                this.l = f7 + f8;
+            }
+            z = true;
+        }
+        if (b == 4) {
+            float f9 = (i3 - i) / this.b;
+            float f10 = f - f9;
+            this.k = f10;
+            float f11 = f2 - f9;
+            this.l = f11;
+            if (f10 < 0.0f) {
+                this.k = 0.0f;
+                f11 = f2 - f;
+                this.l = f11;
+            }
+            if (f11 > 1.0f) {
+                this.l = 1.0f;
+                this.k = 1.0f - (f2 - f);
+            }
+            z = true;
+        }
+        if (z) {
+            this.a.A(true, false, false);
+        }
+        return true;
+    }
+
+    public final boolean c(int i, MotionEvent motionEvent) {
+        ValueAnimator valueAnimator;
+        ValueAnimator valueAnimator2;
+        float f;
+        float f2;
+        em1[] em1VarArr = this.n;
+        if (i == 0) {
+            if (this.c) {
+                this.c = false;
+                float x = this.d - motionEvent.getX();
+                float y = this.e - motionEvent.getY();
+                if (motionEvent.getAction() == 1 && System.currentTimeMillis() - this.f < 300) {
+                    if (Math.sqrt((y * y) + (x * x)) < bm.M(10.0f)) {
+                        float f3 = (this.d - xg0.l1) / this.b;
+                        float f4 = this.l;
+                        float f5 = this.k;
+                        float f6 = f4 - f5;
+                        float f7 = f6 / 2.0f;
+                        float f8 = f3 - f7;
+                        float f9 = f3 + f7;
+                        if (f8 < 0.0f) {
+                            f = f6;
+                            f2 = 0.0f;
+                        } else {
+                            if (f9 > 1.0f) {
+                                f8 = 1.0f - f6;
+                                f = 1.0f;
+                            } else {
+                                f = f9;
+                            }
+                            f2 = f8;
+                        }
+                        this.g = ValueAnimator.ofFloat(0.0f, 1.0f);
+                        this.a.a(f2, f, true);
+                        this.g.addUpdateListener(new um(this, f5, f2, f4, f, (byte) 1));
+                        this.g.setInterpolator(xg0.D1);
+                        this.g.start();
+                    }
+                }
+                return true;
+            }
+            em1 em1Var = em1VarArr[0];
+            if (em1Var != null && (valueAnimator2 = em1Var.e) != null) {
+                valueAnimator2.cancel();
+            }
+            em1VarArr[0] = null;
+            em1 em1Var2 = em1VarArr[1];
+            if (em1Var2 != null) {
+                em1VarArr[0] = em1Var2;
+                em1VarArr[1] = null;
+            }
+            return false;
+        }
+        em1 em1Var3 = em1VarArr[1];
+        if (em1Var3 != null && (valueAnimator = em1Var3.e) != null) {
+            valueAnimator.cancel();
+        }
+        em1VarArr[1] = null;
+        return false;
     }
 }

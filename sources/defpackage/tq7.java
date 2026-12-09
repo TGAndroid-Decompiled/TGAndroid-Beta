@@ -1,27 +1,20 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class tq7 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final rr7 b;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class tq7 extends FrameLayout {
+    public final FrameLayout a;
 
-    public tq7(rr7 rr7Var, byte b) {
-        this.a = b;
-        this.b = rr7Var;
+    public tq7(Context context) {
+        super(context);
+        setClipChildren(false);
+        setClipToPadding(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a = frameLayout;
+        addView(frameLayout, k1f.e(-1, -2, 80));
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        rr7 rr7Var = this.b;
-        switch (b) {
-            case 0:
-                rr7Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rr7Var.b2();
-                return;
-            default:
-                rr7Var.n1();
-                return;
-        }
+    public FrameLayout getContent() {
+        return this.a;
     }
 }

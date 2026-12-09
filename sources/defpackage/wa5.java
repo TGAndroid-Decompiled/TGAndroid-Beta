@@ -1,39 +1,18 @@
 package defpackage;
 
-import android.graphics.Rect;
+import android.content.Context;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class wa5 extends oe9 {
-    public final td5 a;
+import android.widget.ScrollView;
+public final class wa5 extends ScrollView {
+    public final short a;
 
-    public wa5(td5 td5Var) {
-        this.a = td5Var;
+    public wa5(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, bf9 bf9Var) {
-        int i;
-        int S = RecyclerView.S(view);
-        if (S >= 0) {
-            rect.setEmpty();
-            od5 od5Var = this.a.E1;
-            int i2 = od5Var.H;
-            if (S >= i2 && S < od5Var.I) {
-                int i3 = S - i2;
-                if (td5.q5) {
-                    i = 6;
-                } else {
-                    i = 2;
-                }
-                int i4 = i3 % i;
-                if (i4 == 0) {
-                    rect.right = ul.M(2.0f);
-                } else if (i4 == i - 1) {
-                    rect.left = ul.M(2.0f);
-                } else {
-                    rect.left = ul.M(1.0f);
-                }
-            }
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), bm.M(this.a)), Integer.MIN_VALUE));
     }
 }

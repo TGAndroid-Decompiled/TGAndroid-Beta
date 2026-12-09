@@ -1,93 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.CheckBoxSquare;
-public final class ad9 extends FrameLayout {
-    public final ab6 a;
-    public final db6 b;
-    public final CheckBoxSquare c;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class ad9 extends zc9 {
+    public final cd9 g0;
 
-    public ad9(Context context, nvb nvbVar) {
-        super(context);
-        int i;
-        int i2;
-        float f;
-        float f2;
-        CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, context, false);
-        this.c = checkBoxSquare;
-        checkBoxSquare.setDuplicateParentStateEnabled(false);
-        checkBoxSquare.setFocusable(false);
-        checkBoxSquare.setFocusableInTouchMode(false);
-        checkBoxSquare.setClickable(false);
-        if (fg6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        addView(checkBoxSquare, n0f.d(18, 18.0f, i | 16, 21.0f, 0.0f, 21.0f, 0.0f));
-        ab6 ab6Var = new ab6(this);
-        this.a = ab6Var;
-        db6 db6Var = new db6(context, ab6Var, nvbVar);
-        this.b = db6Var;
-        qwb.X(db6Var, svb.G6, nvbVar);
-        qwb.G(db6Var, svb.J6, nvbVar);
-        db6Var.setTextSize(1, 15.0f);
-        db6Var.setMaxLines(2);
-        if (fg6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        db6Var.setGravity(i2 | 16);
-        db6Var.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = fg6.a0;
-        int i3 = (z ? 5 : 3) | 48;
-        if (z) {
-            f = 16.0f;
-        } else {
-            f = 58.0f;
-        }
-        if (z) {
-            f2 = 58.0f;
-        } else {
-            f2 = 16.0f;
-        }
-        addView(db6Var, n0f.d(-1, -1.0f, i3, f, 21.0f, f2, 21.0f));
-        setWillNotDraw(false);
-    }
-
-    public CheckBoxSquare getCheckBox() {
-        return this.c;
-    }
-
-    public TextView getTextView() {
-        return this.b;
+    public ad9(cd9 cd9Var, zc9 zc9Var, TLRPC.ReactionCount reactionCount, boolean z) {
+        super(zc9Var, cd9Var.l, cd9Var.w, reactionCount, z, cd9Var.y);
+        this.g0 = cd9Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        ab6 ab6Var = this.a;
-        if (ab6Var != null) {
-            canvas.save();
-            db6 db6Var = this.b;
-            canvas.translate(db6Var.getLeft(), db6Var.getTop());
-            if (ab6Var.g(canvas)) {
-                invalidate();
+    public final float j() {
+        return this.g0.a;
+    }
+
+    @Override
+    public final ImageReceiver k() {
+        return (ImageReceiver) this.g0.E.get(this.r);
+    }
+
+    @Override
+    public final boolean l() {
+        return this.g0.x.P3();
+    }
+
+    @Override
+    public final boolean m() {
+        cd9 cd9Var = this.g0;
+        int f1 = cd9Var.x.f1();
+        long d1 = cd9Var.x.d1();
+        xc9 xc9Var = xc9.B;
+        if (xc9Var != null) {
+            int i = xc9Var.a;
+            if (i == 2 || i == 0) {
+                long j = xc9Var.o;
+                if (((j != 0 && d1 == j) || f1 == xc9Var.n) && xc9Var.p.equals(this.r)) {
+                    return true;
+                }
+                return false;
             }
-            canvas.restore();
+            return false;
         }
+        return false;
     }
 
-    public void setChecked(boolean z) {
-        this.c.a(z, true);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final void n() {
+        this.g0.E.remove(this.r);
     }
 }

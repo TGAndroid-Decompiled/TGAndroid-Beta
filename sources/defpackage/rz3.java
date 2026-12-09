@@ -1,32 +1,32 @@
 package defpackage;
 
-import java.util.concurrent.ThreadPoolExecutor;
-public final class rz3 extends qse {
-    public final qse a;
-    public final ThreadPoolExecutor b;
+import java.util.ArrayList;
+import java.util.List;
+public final class rz3 implements Runnable {
+    public final ArrayList a;
+    public final byte b;
 
-    public rz3(qse qseVar, ThreadPoolExecutor threadPoolExecutor) {
-        this.a = qseVar;
-        this.b = threadPoolExecutor;
+    public rz3(List list, int i, Throwable th) {
+        r5f.a(list, "initCallbacks cannot be null");
+        this.a = new ArrayList(list);
+        this.b = i;
     }
 
     @Override
-    public final void a(Throwable th) {
-        ThreadPoolExecutor threadPoolExecutor = this.b;
-        try {
-            this.a.a(th);
-        } finally {
-            threadPoolExecutor.shutdown();
+    public final void run() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        if (this.b != 1) {
+            while (i < size) {
+                ((qz3) arrayList.get(i)).getClass();
+                i++;
+            }
+            return;
         }
-    }
-
-    @Override
-    public final void b(zfa zfaVar) {
-        ThreadPoolExecutor threadPoolExecutor = this.b;
-        try {
-            this.a.b(zfaVar);
-        } finally {
-            threadPoolExecutor.shutdown();
+        while (i < size) {
+            ((qz3) arrayList.get(i)).a();
+            i++;
         }
     }
 }

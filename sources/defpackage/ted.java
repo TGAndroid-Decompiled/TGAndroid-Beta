@@ -1,10 +1,12 @@
 package defpackage;
-public abstract class ted {
-    public final sed a;
 
-    public ted(sed sedVar) {
-        this.a = sedVar;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class ted extends zcd {
+    public final TaskCompletionSource b;
+
+    public ted(TaskCompletionSource taskCompletionSource) {
+        super((byte) 0, false);
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.firebase.pnv.internal.IFpnvCallbacks");
     }
-
-    public abstract void a();
 }

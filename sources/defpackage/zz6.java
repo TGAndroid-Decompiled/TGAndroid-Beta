@@ -1,128 +1,180 @@
 package defpackage;
 
-import android.content.Context;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
 import android.os.Bundle;
-import android.os.SystemClock;
-import android.view.View;
-import android.widget.ImageButton;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Collections;
-public final class zz6 extends vp {
-    public x07 E;
-    public final long F;
-    public long G;
-    public final d1 H;
-    public final z07 f;
-    public final zy6 h;
-    public final Context n;
-    public r07 r;
-    public ArrayList s;
-    public yz6 w;
-    public RecyclerView x;
-    public boolean y;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class zz6 extends s17 {
+    public final String f;
+    public final MediaRouter2.RoutingController g;
+    public final Messenger h;
+    public final Messenger i;
+    public final Handler k;
+    public x07 o;
+    public final d07 p;
+    public final SparseArray j = new SparseArray();
+    public final AtomicInteger l = new AtomicInteger(1);
+    public final l66 m = new l66(this, (byte) 27);
+    public int n = -1;
 
-    public zz6(android.content.Context r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zz6.<init>(android.content.Context):void");
-    }
-
-    public final void e() {
-        if (this.E == null && this.y) {
-            this.f.getClass();
-            z07.b();
-            ArrayList arrayList = new ArrayList(z07.c().j);
-            int size = arrayList.size();
-            while (true) {
-                int i = size - 1;
-                if (size <= 0) {
-                    break;
-                }
-                x07 x07Var = (x07) arrayList.get(i);
-                if (x07Var.d() || !x07Var.g || !x07Var.h(this.r)) {
-                    arrayList.remove(i);
-                }
-                size = i;
-            }
-            Collections.sort(arrayList, bz6.c);
-            long uptimeMillis = SystemClock.uptimeMillis() - this.G;
-            long j = this.F;
-            if (uptimeMillis >= j) {
-                this.G = SystemClock.uptimeMillis();
-                this.s.clear();
-                this.s.addAll(arrayList);
-                this.w.D();
-                return;
-            }
-            d1 d1Var = this.H;
-            d1Var.removeMessages(1);
-            d1Var.sendMessageAtTime(d1Var.obtainMessage(1, arrayList), this.G + j);
+    public zz6(d07 d07Var, MediaRouter2.RoutingController routingController, String str) {
+        Messenger messenger;
+        this.p = d07Var;
+        this.g = routingController;
+        this.f = str;
+        Messenger n = d07.n(routingController);
+        this.h = n;
+        if (n == null) {
+            messenger = null;
+        } else {
+            messenger = new Messenger(new d1(this));
         }
+        this.i = messenger;
+        this.k = new Handler(Looper.getMainLooper());
     }
 
-    public final void f(r07 r07Var) {
-        if (r07Var != null) {
-            if (!this.r.equals(r07Var)) {
-                this.r = r07Var;
-                if (this.y) {
-                    z07 z07Var = this.f;
-                    zy6 zy6Var = this.h;
-                    z07Var.h(zy6Var);
-                    z07Var.a(r07Var, zy6Var, 1);
-                }
-                e();
-                return;
-            }
+    @Override
+    public final void d() {
+        this.g.release();
+    }
+
+    @Override
+    public final void f(int i) {
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null) {
             return;
         }
-        eg6.i("selector must not be null");
+        routingController.setVolume(i);
+        this.n = i;
+        Handler handler = this.k;
+        l66 l66Var = this.m;
+        handler.removeCallbacks(l66Var);
+        handler.postDelayed(l66Var, 1000L);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.y = true;
-        this.f.a(this.r, this.h, 1);
-        e();
+    public final void i(int i) {
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null) {
+            return;
+        }
+        int i2 = this.n;
+        if (i2 < 0) {
+            i2 = routingController.getVolume();
+        }
+        int max = Math.max(0, Math.min(i2 + i, this.g.getVolumeMax()));
+        this.n = max;
+        this.g.setVolume(max);
+        Handler handler = this.k;
+        l66 l66Var = this.m;
+        handler.removeCallbacks(l66Var);
+        handler.postDelayed(l66Var, 1000L);
     }
 
     @Override
-    public final void onCreate(Bundle bundle) {
-        int i;
-        int a;
-        super.onCreate(bundle);
-        setContentView(2131492932);
-        View decorView = getWindow().getDecorView();
-        Context context = this.n;
-        if (d2f.h(context)) {
-            i = 2131099761;
-        } else {
-            i = 2131099760;
+    public final void m(String str) {
+        if (str != null && !str.isEmpty()) {
+            MediaRoute2Info o = this.p.o(str);
+            if (o == null) {
+                Log.w("MR2Provider", "onAddMemberRoute: Specified route not found. routeId=".concat(str));
+                return;
+            } else {
+                this.g.selectRoute(o);
+                return;
+            }
         }
-        decorView.setBackgroundColor(context.getColor(i));
-        this.s = new ArrayList();
-        ((ImageButton) findViewById(2131296567)).setOnClickListener(new h6(this, (byte) 9));
-        this.w = new yz6(this);
-        RecyclerView recyclerView = (RecyclerView) findViewById(2131296569);
-        this.x = recyclerView;
-        recyclerView.setAdapter(this.w);
-        this.x.setLayoutManager(new l96());
-        int i2 = -1;
-        if (!context.getResources().getBoolean(2131034115)) {
-            a = -1;
-        } else {
-            a = c2f.a(context);
-        }
-        if (context.getResources().getBoolean(2131034115)) {
-            i2 = -2;
-        }
-        getWindow().setLayout(a, i2);
+        Log.w("MR2Provider", "onAddMemberRoute: Ignoring null or empty routeId.");
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.y = false;
-        this.f.h(this.h);
-        this.H.removeMessages(1);
+    public final void n(String str) {
+        if (str != null && !str.isEmpty()) {
+            MediaRoute2Info o = this.p.o(str);
+            if (o == null) {
+                Log.w("MR2Provider", "onRemoveMemberRoute: Specified route not found. routeId=".concat(str));
+                return;
+            } else {
+                this.g.deselectRoute(o);
+                return;
+            }
+        }
+        Log.w("MR2Provider", "onRemoveMemberRoute: Ignoring null or empty routeId.");
+    }
+
+    @Override
+    public final void o(List list) {
+        if (list != null && !list.isEmpty()) {
+            String str = (String) list.get(0);
+            d07 d07Var = this.p;
+            MediaRoute2Info o = d07Var.o(str);
+            if (o == null) {
+                Log.w("MR2Provider", "onUpdateMemberRoutes: Specified route not found. routeId=" + str);
+                return;
+            }
+            d07Var.r.transferTo(o);
+            return;
+        }
+        Log.w("MR2Provider", "onUpdateMemberRoutes: Ignoring null or empty routeIds.");
+    }
+
+    public final String p() {
+        x07 x07Var = this.o;
+        if (x07Var != null) {
+            return x07Var.d();
+        }
+        return this.g.getId();
+    }
+
+    public final void q(int i, String str) {
+        Messenger messenger;
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController != null && !routingController.isReleased() && (messenger = this.h) != null) {
+            int andIncrement = this.l.getAndIncrement();
+            Message obtain = Message.obtain();
+            obtain.what = 7;
+            obtain.arg1 = andIncrement;
+            Bundle bundle = new Bundle();
+            bundle.putInt("volume", i);
+            bundle.putString("routeId", str);
+            obtain.setData(bundle);
+            obtain.replyTo = this.i;
+            try {
+                messenger.send(obtain);
+            } catch (DeadObjectException unused) {
+            } catch (RemoteException e) {
+                Log.e("MR2Provider", "Could not send control request to service.", e);
+            }
+        }
+    }
+
+    public final void r(int i, String str) {
+        Messenger messenger;
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController != null && !routingController.isReleased() && (messenger = this.h) != null) {
+            int andIncrement = this.l.getAndIncrement();
+            Message obtain = Message.obtain();
+            obtain.what = 8;
+            obtain.arg1 = andIncrement;
+            Bundle bundle = new Bundle();
+            bundle.putInt("volume", i);
+            bundle.putString("routeId", str);
+            obtain.setData(bundle);
+            obtain.replyTo = this.i;
+            try {
+                messenger.send(obtain);
+            } catch (DeadObjectException unused) {
+            } catch (RemoteException e) {
+                Log.e("MR2Provider", "Could not send control request to service.", e);
+            }
+        }
     }
 }

@@ -1,32 +1,35 @@
 package defpackage;
-public final class sib implements tn4 {
-    public final kjb a;
+public final class sib implements Runnable {
+    public final byte a;
+    public final gkb b;
+    public final boolean c;
 
-    public sib(kjb kjbVar) {
-        this.a = kjbVar;
+    public sib(gkb gkbVar, boolean z, byte b) {
+        this.a = b;
+        this.b = gkbVar;
+        this.c = z;
     }
 
     @Override
-    public final void setInvert(float f) {
-        boolean z;
-        kjb kjbVar = this.a;
-        jjb jjbVar = kjbVar.n;
-        int i = (f > 0.5f ? 1 : (f == 0.5f ? 0 : -1));
-        boolean z2 = false;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        gkb gkbVar = this.b;
+        switch (b) {
+            case 0:
+                gkbVar.S = null;
+                gkbVar.e = false;
+                gkbVar.p(z);
+                return;
+            case 1:
+                gkbVar.d(z);
+                return;
+            default:
+                if (!z) {
+                    gkbVar.K0.b(false, false);
+                    return;
+                }
+                return;
         }
-        ul.l3(jjbVar, z);
-        jjb jjbVar2 = kjbVar.n;
-        if (i > 0) {
-            z2 = true;
-        }
-        ul.o3(jjbVar2, z2);
-    }
-
-    @Override
-    public final void invalidate() {
     }
 }

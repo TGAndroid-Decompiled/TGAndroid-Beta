@@ -1,21 +1,29 @@
 package defpackage;
-public final class i70 implements nx7 {
+public final class i70 implements sy7 {
     public static final i70 a = new Object();
-    public static final yd4 b = yd4.c("type");
-    public static final yd4 c = yd4.c("reason");
-    public static final yd4 d = yd4.c("frames");
-    public static final yd4 e = yd4.c("causedBy");
-    public static final yd4 f = yd4.c("overflowCount");
+    public static final ce4 b = ce4.c("arch");
+    public static final ce4 c = ce4.c("model");
+    public static final ce4 d = ce4.c("cores");
+    public static final ce4 e = ce4.c("ram");
+    public static final ce4 f = ce4.c("diskSpace");
+    public static final ce4 g = ce4.c("simulator");
+    public static final ce4 h = ce4.c("state");
+    public static final ce4 i = ce4.c("manufacturer");
+    public static final ce4 j = ce4.c("modelClass");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        n13 n13Var = (n13) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, ((ba0) n13Var).a);
-        ba0 ba0Var = (ba0) n13Var;
-        ox7Var.a(c, ba0Var.b);
-        ox7Var.a(d, ba0Var.c);
-        ox7Var.a(e, ba0Var.d);
-        ox7Var.e(f, ba0Var.e);
+        q13 q13Var = (q13) obj;
+        ty7 ty7Var = (ty7) obj2;
+        ty7Var.e(b, ((z90) q13Var).a);
+        z90 z90Var = (z90) q13Var;
+        ty7Var.a(c, z90Var.b);
+        ty7Var.e(d, z90Var.c);
+        ty7Var.g(e, z90Var.d);
+        ty7Var.g(f, z90Var.e);
+        ty7Var.d(g, z90Var.f);
+        ty7Var.e(h, z90Var.g);
+        ty7Var.a(i, z90Var.h);
+        ty7Var.a(j, z90Var.i);
     }
 }

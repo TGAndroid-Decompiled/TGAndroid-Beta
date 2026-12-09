@@ -1,20 +1,15 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.view.View;
+import android.view.ViewParent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.widget.TextView;
 public abstract class h0e {
-    public static final int a = 0;
-
-    static {
-        h0e.class.getClassLoader();
-    }
-
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
+    public static void a(EditorInfo editorInfo, InputConnection inputConnection, TextView textView) {
+        if (inputConnection != null && editorInfo.hintText == null) {
+            for (ViewParent parent = textView.getParent(); parent instanceof View; parent = parent.getParent()) {
+            }
         }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
     }
 }

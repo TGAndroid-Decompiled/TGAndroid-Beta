@@ -1,13 +1,51 @@
 package defpackage;
 
-import android.text.Spannable;
-import java.lang.ref.WeakReference;
-import java.util.HashMap;
-public final class gm2 {
-    public final WeakReference a;
-    public final HashMap b = new HashMap();
+import android.text.SpannableStringBuilder;
+public final class gm2 extends fm2 {
+    public SpannableStringBuilder c;
 
-    public gm2(Spannable spannable) {
-        this.a = new WeakReference(spannable);
+    @Override
+    public final int getSpanEnd(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpanEnd(obj);
+        }
+        return super.getSpanEnd(obj);
+    }
+
+    @Override
+    public final int getSpanFlags(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpanFlags(obj);
+        }
+        return super.getSpanFlags(obj);
+    }
+
+    @Override
+    public final int getSpanStart(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpanStart(obj);
+        }
+        return super.getSpanStart(obj);
+    }
+
+    @Override
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpans(i, i2, cls);
+        }
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.nextSpanTransition(i, i2, cls);
+        }
+        return super.nextSpanTransition(i, i2, cls);
     }
 }

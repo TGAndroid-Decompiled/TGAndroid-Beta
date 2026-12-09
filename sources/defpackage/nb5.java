@@ -1,16 +1,106 @@
 package defpackage;
 
-import android.graphics.Rect;
+import android.animation.ValueAnimator;
+import android.content.Context;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class nb5 extends oe9 {
+import java.nio.charset.StandardCharsets;
+import java.util.Calendar;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.video.VideoAds;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+public final class nb5 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
+
+    public nb5(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object obj7, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+        this.h = obj6;
+        this.n = obj7;
+    }
+
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, bf9 bf9Var) {
-        RecyclerView.S(view);
-        if (!td5.q5) {
-            rect.set(ul.M(4.0f), 0, ul.M(4.0f), 0);
-        } else {
-            rect.set(0, ul.M(4.0f), 0, ul.M(4.0f));
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.n;
+        Object obj2 = this.h;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        Object obj5 = this.d;
+        Object obj6 = this.c;
+        Object obj7 = this.b;
+        switch (b) {
+            case 0:
+                xe5 xe5Var = (xe5) obj7;
+                by7 by7Var = (by7) obj6;
+                id5 id5Var = (id5) obj5;
+                jd5 jd5Var = (jd5) obj4;
+                TLRPC.Chat chat = (TLRPC.Chat) obj3;
+                k5 k5Var = (k5) obj2;
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                xe5Var.M2 = ofFloat;
+                ofFloat.setDuration(600L);
+                xe5Var.M2.addUpdateListener(new gc4(xe5Var, (byte) 16));
+                xe5Var.M2.addListener(new ld5(xe5Var));
+                xe5Var.M2.start();
+                boolean W = we2.W(xe5Var.O2);
+                kc5 kc5Var = xe5Var.T2;
+                if (W) {
+                    kc5Var.b(kh6.M0(2131743032, null), true);
+                } else {
+                    kc5Var.b(kh6.M0(2131742891, null), true);
+                }
+                Calendar calendar = Calendar.getInstance();
+                boolean g = dk.g(null, null, 0L, 604800L, 3, by7Var, id5Var, jd5Var);
+                calendar.setTimeInMillis((by7Var.getValue() * 86400000) + System.currentTimeMillis());
+                calendar.set(11, id5Var.getValue());
+                calendar.set(12, jd5Var.getValue());
+                if (g) {
+                    calendar.set(13, 0);
+                }
+                xe5Var.Y3 = (int) (calendar.getTimeInMillis() / 1000);
+                xe5Var.E1(false);
+                TL_phone.createGroupCall creategroupcall = new TL_phone.createGroupCall();
+                creategroupcall.peer = xi7.l1(chat);
+                creategroupcall.random_id = Utilities.b.nextInt();
+                creategroupcall.schedule_date = xe5Var.Y3;
+                creategroupcall.flags |= 2;
+                ConnectionsManager.getInstance(k5Var.a).sendRequest(creategroupcall, new no0(xe5Var, chat, inputPeer, (byte) 28), 2);
+                return;
+            case 1:
+                ((VideoAds) obj7).lambda$show$17((e41) obj6, (TLRPC.TL_sponsoredMessage) obj5, (Context) obj4, (iwb) obj3, (VideoAds.AdLayout) obj2, (vmc) obj, view);
+                return;
+            default:
+                l61 l61Var = (l61) obj7;
+                syc sycVar = (syc) obj6;
+                blc blcVar = (blc) obj5;
+                String[] strArr = (String[]) obj4;
+                boolean[] zArr = (boolean[]) obj3;
+                lr7[] lr7VarArr = (lr7[]) obj2;
+                iwb iwbVar = (iwb) obj;
+                if (!l61Var.R) {
+                    if (sycVar != null && sycVar.getText().toString().getBytes(StandardCharsets.UTF_8).length > 960) {
+                        bm.E3(sycVar);
+                        return;
+                    }
+                    l61Var.setLoading(true);
+                    blcVar.a(strArr[0], Boolean.valueOf(zArr[0]), new cg7(l61Var, lr7VarArr, iwbVar, (byte) 16));
+                    return;
+                }
+                return;
         }
     }
 }

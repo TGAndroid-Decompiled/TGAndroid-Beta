@@ -1,27 +1,34 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Bundle;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-import android.view.inputmethod.InputContentInfo;
-public final class nu5 extends InputConnectionWrapper {
-    public final pu5 a;
-
-    public nu5(InputConnection inputConnection, pu5 pu5Var) {
-        super(inputConnection, false);
-        this.a = pu5Var;
+import j$.util.Objects;
+public final class nu5 extends ut5 {
+    @Override
+    public final vt5 a(Object obj) {
+        f(obj);
+        return this;
     }
 
-    @Override
-    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
-        kt4 kt4Var = null;
-        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
-            kt4Var = new kt4(new qu5(inputContentInfo), (byte) 6);
+    public final void f(Object obj) {
+        obj.getClass();
+        c(obj);
+    }
+
+    public final ou5 g() {
+        int i = this.b;
+        if (i != 0) {
+            Object[] objArr = this.a;
+            if (i != 1) {
+                ou5 p = ou5.p(i, objArr);
+                this.b = p.size();
+                this.c = true;
+                return p;
+            }
+            Object obj = objArr[0];
+            Objects.requireNonNull(obj);
+            int i2 = ou5.c;
+            return new ava(obj);
         }
-        if (this.a.e(kt4Var, i, bundle)) {
-            return true;
-        }
-        return super.commitContent(inputContentInfo, i, bundle);
+        int i3 = ou5.c;
+        return th9.s;
     }
 }

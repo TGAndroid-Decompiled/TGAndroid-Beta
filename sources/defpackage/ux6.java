@@ -1,23 +1,32 @@
 package defpackage;
 
-import java.util.HashSet;
-public abstract class ux6 {
-    public static final HashSet a = new HashSet();
-    public static String b = "media3.common";
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ux6 implements RequestDelegate {
+    public final byte a;
+    public final boolean b;
+    public final long c;
+    public final zg0 d;
 
-    public static synchronized void a(String str) {
-        synchronized (ux6.class) {
-            if (a.add(str)) {
-                b += ", " + str;
-            }
-        }
+    public ux6(zg0 zg0Var, boolean z, long j, byte b) {
+        this.a = b;
+        this.d = zg0Var;
+        this.b = z;
+        this.c = j;
     }
 
-    public static synchronized String b() {
-        String str;
-        synchronized (ux6.class) {
-            str = b;
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        zg0 zg0Var = this.d;
+        switch (b) {
+            case 0:
+                bm.f3(new s71((dy6) zg0Var, tLObject, this.b, this.c, (byte) 4));
+                return;
+            default:
+                bm.f3(new s71((xi7) zg0Var, tLObject, this.b, this.c, (byte) 6));
+                return;
         }
-        return str;
     }
 }

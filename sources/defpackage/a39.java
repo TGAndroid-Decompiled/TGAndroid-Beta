@@ -1,88 +1,163 @@
 package defpackage;
 
-import java.io.IOException;
-public final class a39 implements c0a {
-    public final int a;
-    public final boolean b;
-    public final c39 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class a39 extends LinearLayout implements fwb {
+    public final nz8 a;
+    public final qg6 b;
+    public final ImageReceiver c;
+    public final TextView d;
+    public boolean e;
 
-    public a39(c39 c39Var, int i, boolean z) {
-        this.c = c39Var;
-        this.a = i;
-        this.b = z;
-    }
-
-    @Override
-    public final int a() {
-        if (this.b) {
-            return 4;
+    public a39(Context context, nz8 nz8Var) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.c = imageReceiver;
+        this.a = nz8Var;
+        setOrientation(1);
+        qg6 qg6Var = new qg6();
+        this.b = qg6Var;
+        int i6 = nwb.G6;
+        int w0 = nwb.w0(i6, nz8Var);
+        qg6Var.g(nwb.r1(0.05f, w0), nwb.r1(0.15f, w0), nwb.r1(0.1f, w0), nwb.r1(0.3f, w0));
+        qg6Var.j(4.0f);
+        qg6Var.x.setStrokeWidth(bm.M(1.0f));
+        imageReceiver.q0(bm.M(4.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        if (kh6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
-        return 0;
+        textView.setGravity(i);
+        lxb.X(textView, i6, nz8Var);
+        textView.setTextSize(1, 16.0f);
+        boolean z = kh6.a0;
+        if (z) {
+            i2 = 70;
+        } else {
+            i2 = 18;
+        }
+        if (z) {
+            i3 = 18;
+        } else {
+            i3 = 70;
+        }
+        addView(textView, k1f.t(-1, -2, 55, i2, 10, i3, 4));
+        TextView textView2 = new TextView(context);
+        textView2.setGravity(kh6.a0 ? 5 : 3);
+        lxb.X(textView2, nwb.z6, nz8Var);
+        textView2.setText(kh6.M0(2131752663, null));
+        textView2.setTextSize(1, 13.0f);
+        boolean z2 = kh6.a0;
+        if (z2) {
+            i4 = 70;
+        } else {
+            i4 = 18;
+        }
+        if (z2) {
+            i5 = 18;
+        } else {
+            i5 = 70;
+        }
+        addView(textView2, k1f.t(-1, -2, 55, i4, 0, i5, 8));
+        setWillNotDraw(false);
     }
 
-    @Override
-    public final void f() {
-        int i = this.a;
-        c39 c39Var = this.c;
-        c39Var.M[i].C();
-        f27 f27Var = c39Var.y;
-        int u3 = c39Var.d.u3(c39Var.W);
-        IOException iOException = (IOException) f27Var.d;
-        if (iOException == null) {
-            df6 df6Var = (df6) f27Var.c;
-            if (df6Var != null) {
-                if (u3 == Integer.MIN_VALUE) {
-                    u3 = df6Var.a;
-                }
-                IOException iOException2 = df6Var.e;
-                if (iOException2 != null && df6Var.f > u3) {
-                    throw iOException2;
-                }
-                return;
+    public final void a(TLRPC.TL_businessLocation tL_businessLocation, boolean z) {
+        if (tL_businessLocation != null) {
+            this.d.setText(tL_businessLocation.address);
+            TLRPC.GeoPoint geoPoint = tL_businessLocation.geo_point;
+            ImageReceiver imageReceiver = this.c;
+            if (geoPoint != null) {
+                imageReceiver.c0(ws5.p(q6d.b(tL_businessLocation.geo_point, bm.M(44.0f), bm.M(44.0f), 15, Math.min(2, (int) Math.ceil(bm.p)))), "44_44", this.b, 0L, null, null, 0);
+            } else {
+                imageReceiver.g0(null);
             }
-            return;
         }
-        throw iOException;
+        this.e = z;
+        setPadding(0, 0, 0, z ? 1 : 0);
+        invalidate();
     }
 
     @Override
-    public final boolean i() {
-        c39 c39Var = this.c;
-        if (!c39Var.C() && c39Var.M[this.a].A(c39Var.j0)) {
-            return true;
+    public final void onDraw(Canvas canvas) {
+        int width;
+        float f;
+        if (kh6.a0) {
+            width = bm.M(16.0f);
+        } else {
+            width = getWidth() - bm.M(60.0f);
         }
-        return false;
+        float f2 = width;
+        ImageReceiver imageReceiver = this.c;
+        imageReceiver.i0(f2, bm.M(8.0f), bm.M(44.0f), bm.M(44.0f));
+        imageReceiver.h(canvas, null);
+        super.onDraw(canvas);
+        if (this.e) {
+            Paint V0 = nwb.V0("paintDivider", this.a);
+            if (V0 == null) {
+                V0 = nwb.j0;
+            }
+            Paint paint = V0;
+            float f3 = 21.33f;
+            if (kh6.a0) {
+                f = 0.0f;
+            } else {
+                f = 21.33f;
+            }
+            float M = bm.M(f);
+            float measuredHeight = getMeasuredHeight() - 1;
+            int width2 = getWidth();
+            if (!kh6.a0) {
+                f3 = 0.0f;
+            }
+            canvas.drawRect(M, measuredHeight, width2 - bm.M(f3), getMeasuredHeight(), paint);
+        }
     }
 
     @Override
-    public final int m(long j) {
-        c39 c39Var = this.c;
-        if (c39Var.C()) {
-            return 0;
-        }
-        int i = this.a;
-        c39Var.v(i);
-        a0a a0aVar = c39Var.M[i];
-        int x = a0aVar.x(j, c39Var.j0);
-        a0aVar.L(x);
-        if (x == 0) {
-            c39Var.x(i);
-        }
-        return x;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 
     @Override
-    public final int q(xp4 xp4Var, wb3 wb3Var, int i) {
-        c39 c39Var = this.c;
-        if (c39Var.C()) {
-            return -3;
+    public final void updateColors() {
+        qg6 qg6Var = this.b;
+        if (qg6Var != null) {
+            try {
+                int w0 = nwb.w0(nwb.G6, this.a);
+                qg6Var.g(nwb.r1(0.05f, w0), nwb.r1(0.15f, w0), nwb.r1(0.1f, w0), nwb.r1(0.3f, w0));
+                invalidate();
+            } catch (Exception e) {
+                mf4.g(e, true);
+            }
         }
-        int i2 = this.a;
-        c39Var.v(i2);
-        int F = c39Var.M[i2].F(xp4Var, wb3Var, i, c39Var.j0);
-        if (F == -3) {
-            c39Var.x(i2);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.b && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        return F;
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

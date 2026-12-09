@@ -1,12 +1,30 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import java.util.ArrayList;
-public final class d86 {
-    public boolean a;
-    public final ArrayList b = new ArrayList();
-    public float c;
-    public boolean d;
-    public float e;
-    public ValueAnimator f;
+import j$.util.DesugarCollections;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Collections;
+import java.util.Set;
+public final class d86 implements g59 {
+    public volatile Set a;
+    public volatile Set b;
+
+    public final synchronized void a() {
+        for (g59 g59Var : this.a) {
+            this.b.add(g59Var.get());
+        }
+        this.a = null;
+    }
+
+    @Override
+    public final Object get() {
+        if (this.b == null) {
+            synchronized (this) {
+                if (this.b == null) {
+                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
+                    a();
+                }
+            }
+        }
+        return DesugarCollections.unmodifiableSet(this.b);
+    }
 }

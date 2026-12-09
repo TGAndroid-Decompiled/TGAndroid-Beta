@@ -1,50 +1,110 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class jse extends use {
-    public final String a;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class jse extends AbstractList implements g3f {
+    public boolean a = true;
 
-    public jse(String str) {
-        this.a = str;
+    @Override
+    public boolean add(Object obj) {
+        h();
+        return super.add(obj);
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        use useVar = (use) obj;
-        int zza = useVar.zza();
-        int c = use.c((byte) 96);
-        if (c != zza) {
-            return c - useVar.zza();
-        }
-        String str = ((jse) useVar).a;
-        int length = str.length();
-        String str2 = this.a;
-        if (str2.length() != length) {
-            return str2.length() - str.length();
-        }
-        return str2.compareTo(str);
+    public boolean addAll(Collection collection) {
+        h();
+        return super.addAll(collection);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+    @Override
+    public void clear() {
+        h();
+        super.clear();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) {
             return true;
         }
-        if (obj == null || jse.class != obj.getClass()) {
+        if (!(obj instanceof List)) {
             return false;
         }
-        return this.a.equals(((jse) obj).a);
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(use.c((byte) 96)), this.a});
-    }
-
-    public final String toString() {
-        return f10.k(new StringBuilder("\""), this.a, "\"");
+    public final void h() {
+        if (this.a) {
+            return;
+        }
+        c9d.b();
     }
 
     @Override
-    public final int zza() {
-        return use.c((byte) 96);
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public abstract Object remove(int i);
+
+    @Override
+    public final boolean remove(Object obj) {
+        h();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        h();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        h();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public final boolean zza() {
+        return this.a;
+    }
+
+    @Override
+    public final void zzb() {
+        this.a = false;
+    }
+
+    @Override
+    public boolean addAll(int i, Collection collection) {
+        h();
+        return super.addAll(i, collection);
     }
 }

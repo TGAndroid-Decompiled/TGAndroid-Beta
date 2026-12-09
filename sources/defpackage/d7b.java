@@ -1,31 +1,95 @@
 package defpackage;
-public final class d7b implements Runnable {
-    public final byte a;
-    public final t7b b;
 
-    public d7b(t7b t7bVar, byte b) {
-        this.a = b;
-        this.b = t7bVar;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+public final class d7b extends o3b {
+    public Paint[] r;
+    public final short s;
+    public final byte w;
+
+    public d7b(Context context, int i, int i2) {
+        super(context);
+        this.s = i;
+        this.w = i2;
+        c();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        t7b t7bVar = this.b;
-        switch (b) {
-            case 0:
-                t7bVar.J1 = true;
-                t7bVar.z0(null);
-                ul.f3(new d7b(t7bVar, (byte) 1), 240L);
-                return;
-            case 1:
-                t7bVar.dismiss();
-                return;
-            default:
-                i7b i7bVar = t7bVar.o1;
-                i7bVar.G = false;
-                i7bVar.invalidate();
-                return;
+    public final void a() {
+        int i;
+        int f;
+        float f2;
+        int i2;
+        int i3;
+        n3b n3bVar = new n3b(this.s);
+        this.a = n3bVar;
+        n3bVar.N = 105;
+        int i4 = 0;
+        n3bVar.L = false;
+        n3bVar.G = false;
+        n3bVar.J = true;
+        n3bVar.H = true;
+        n3bVar.I = false;
+        n3bVar.m = true;
+        n3bVar.h = true;
+        byte b = this.w;
+        if (b == 1) {
+            n3bVar.k = bm.M(24.0f);
         }
+        if (b == 2) {
+            i = 40;
+        } else {
+            i = 20;
+        }
+        this.r = new Paint[i];
+        while (true) {
+            Paint[] paintArr = this.r;
+            if (i4 >= paintArr.length) {
+                break;
+            }
+            paintArr[i4] = new Paint(1);
+            if (b == 2) {
+                if (i4 >= 20) {
+                    f2 = (i4 - 20) / 19.0f;
+                    i2 = -1005568;
+                    i3 = -2062336;
+                } else if (i4 % 5 == 0) {
+                    f = -2340;
+                } else {
+                    f2 = i4 / 19.0f;
+                    i2 = -10645;
+                    i3 = -20165;
+                }
+                f = vo2.f(f2, i2, i3);
+            } else {
+                f = vo2.f(i4 / (this.r.length - 1), -371690, -14281);
+            }
+            this.r[i4].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
+            i4++;
+        }
+        n3b n3bVar2 = this.a;
+        n3bVar2.l = new h32(this, (byte) 9);
+        n3bVar2.r = (byte) 17;
+        n3bVar2.s = (byte) 18;
+        n3bVar2.t = (byte) 19;
+        if (b == 2) {
+            n3bVar2.M = true;
+            n3bVar2.r = (byte) 9;
+            n3bVar2.s = (byte) 11;
+            n3bVar2.t = (byte) 13;
+            n3bVar2.o = 1.6f;
+            n3bVar2.x = (short) 1400;
+            n3bVar2.y = (short) 1600;
+            n3bVar2.K = true;
+        }
+        n3bVar2.P = nwb.G6;
+        n3bVar2.c();
+    }
+
+    @Override
+    public final int getStarsRectWidth() {
+        return getMeasuredWidth();
     }
 }

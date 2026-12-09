@@ -1,151 +1,176 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.util.Property;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Space;
 import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.Components.RadioButton;
-public class k99 extends FrameLayout {
-    public final TextView a;
-    public final RadioButton b;
-    public boolean c;
+import java.util.HashSet;
+public final class k99 extends LinearLayout implements fwb {
+    public final byte a = 0;
+    public final iwb b;
+    public final TextView c;
+    public final View d;
+    public final TextView e;
 
-    public k99(Context context, nvb nvbVar) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        qwb.X(textView, svb.G6, nvbVar);
-        er8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (fg6.a0) {
-            i = 5;
+    public k99(Activity activity, int i, long j, String str, iwb iwbVar) {
+        super(activity);
+        String str2;
+        setOrientation(1);
+        this.b = iwbVar;
+        TextView textView = new TextView(activity);
+        this.c = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(bm.o());
+        textView.setTextAlignment(4);
+        textView.setLineSpacing(bm.M(1.66f), 1.0f);
+        textView.setGravity(17);
+        j99 j99Var = new j99(activity, (byte) 0);
+        this.d = j99Var;
+        j99Var.setTextAlignment(4);
+        j99Var.setGravity(17);
+        j99Var.setTextSize(1, 12.0f);
+        j99Var.setLineSpacing(bm.M(2.0f), 1.0f);
+        j99Var.setGravity(1);
+        ImageView imageView = new ImageView(activity);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        j99Var.setMaxWidth(bm.M(160.0f));
+        int i2 = 22;
+        if (i == 9) {
+            imageView.setImageResource(2131231613);
+            textView.setText(kh6.M0(2131742387, null));
+            j99Var.setText(kh6.M0(2131742388, null));
+            j99Var.setMaxWidth(Math.min(bm.M(160.0f), yl5.a(j99Var.getText(), j99Var.getPaint())));
+        } else if ("hello".equalsIgnoreCase(str)) {
+            imageView.setImageResource(2131231613);
+            textView.setText(kh6.M0(2131752739, null));
+            j99Var.setText(kh6.M0(2131752740, null));
+            j99Var.setMaxWidth(Math.min(bm.M(160.0f), yl5.a(j99Var.getText(), j99Var.getPaint())));
+        } else if ("away".equalsIgnoreCase(str)) {
+            imageView.setImageResource(2131231610);
+            textView.setText(kh6.M0(2131752807, null));
+            j99Var.setText(kh6.M0(2131752808, null));
+            j99Var.setMaxWidth(Math.min(bm.M(160.0f), yl5.a(j99Var.getText(), j99Var.getPaint())));
         } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        if (fg6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(textView, n0f.d(-1, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-        RadioButton radioButton = new RadioButton(context);
-        this.b = radioButton;
-        radioButton.setSize(ul.M(20.0f));
-        qwb.O(radioButton, svb.g7, svb.h7, nvbVar);
-        boolean z = fg6.a0;
-        int i4 = (z ? 3 : 5) | 48;
-        if (z) {
-            i3 = 22;
-        } else {
-            i3 = 0;
-        }
-        addView(radioButton, n0f.d(22, 22.0f, i4, i3, 14.0f, z ? 0 : 22, 0.0f));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        this.b.a(z, z2);
-    }
-
-    public final void b(ArrayList arrayList, boolean z) {
-        float f;
-        float f2;
-        super.setEnabled(z);
-        RadioButton radioButton = this.b;
-        float f3 = 0.5f;
-        TextView textView = this.a;
-        if (arrayList != null) {
-            if (z) {
-                f2 = 1.0f;
-            } else {
-                f2 = 0.5f;
+            if (i == 5) {
+                imageView.setImageResource(2131231621);
+                h99 c = i99.f(njc.t0).c(j);
+                if (c == null) {
+                    str2 = str;
+                } else {
+                    str2 = c.b;
+                }
+                textView.setText(kh6.M0(2131752641, null));
+                j99Var.setMaxWidth(bm.M(208.0f));
+                j99Var.setTextAlignment(2);
+                j99Var.setGravity(3);
+                j99Var.setText(bm.V2(kh6.a0(null, null, 2131752643, str2)));
+                j99Var.setPadding(bm.M(28.0f), 0, 0, 0);
+                j99 j99Var2 = new j99(activity, (byte) 0);
+                this.e = j99Var2;
+                j99Var2.setMaxWidth(bm.M(208.0f));
+                j99Var2.setTextAlignment(2);
+                j99Var2.setGravity(3);
+                j99Var2.setTextSize(1, 13.0f);
+                j99Var2.setText(bm.V2(kh6.M0(2131752642, null)));
+                j99Var2.setPadding(bm.M(28.0f), 0, 0, 0);
             }
-            float[] fArr = {f2};
-            Property property = View.ALPHA;
-            arrayList.add(ObjectAnimator.ofFloat(textView, property, fArr));
-            if (z) {
-                f3 = 1.0f;
-            }
-            arrayList.add(ObjectAnimator.ofFloat(radioButton, property, f3));
-            return;
+            i2 = 12;
         }
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.5f;
+        int i3 = i2;
+        addView(imageView, k1f.t(78, 78, 49, 20, 17, 20, 9));
+        addView(textView, k1f.t(-2, -2, 49, 20, 0, 20, 6));
+        addView(j99Var, k1f.t(-2, -2, 49, i3, 0, i3, ((j99) this.e) == null ? 19 : 9));
+        View view = (j99) this.e;
+        if (view != null) {
+            addView(view, k1f.t(-2, -2, 49, 12, 0, 12, 19));
         }
-        textView.setAlpha(f);
-        if (z) {
-            f3 = 1.0f;
-        }
-        radioButton.setAlpha(f3);
-    }
-
-    public final void c(String str, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.a(z, false);
-        this.c = z2;
-        setWillNotDraw(!z2);
+        updateColors();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.c) {
-            if (fg6.a0) {
-                M = 0.0f;
-            } else {
-                M = ul.M(20.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (fg6.a0) {
-                i = ul.M(20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, svb.j0);
+    public final void addColorKeys(HashSet hashSet) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                hashSet.add(Integer.valueOf(nwb.G6));
+                return;
         }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.f);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), ul.M(50.0f) + (this.c ? 1 : 0));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - ul.M(34.0f);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(ul.M(22.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ul.M(22.0f), 1073741824));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
     }
 
-    public void setRadioIcon(Drawable drawable) {
-        this.b.setIcon(drawable);
+    @Override
+    public final void updateColors() {
+        byte b = this.a;
+        TextView textView = this.e;
+        TextView textView2 = this.c;
+        iwb iwbVar = this.b;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                j99 j99Var = (j99) view;
+                if (textView2 != null && j99Var != null) {
+                    int i = nwb.Zc;
+                    textView2.setTextColor(nwb.w0(i, iwbVar));
+                    j99Var.setTextColor(nwb.w0(i, iwbVar));
+                    j99 j99Var2 = (j99) textView;
+                    if (j99Var2 != null) {
+                        j99Var2.setTextColor(nwb.w0(i, iwbVar));
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                int i2 = nwb.G6;
+                ((ImageView) view).setColorFilter(new PorterDuffColorFilter(nwb.w0(i2, iwbVar), PorterDuff.Mode.SRC_IN));
+                textView2.setTextColor(nwb.w0(i2, iwbVar));
+                textView.setTextColor(nwb.r1(0.75f, nwb.w0(i2, iwbVar)));
+                return;
+        }
     }
 
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
+    private final void a(HashSet hashSet) {
     }
 
-    public k99(Context context) {
-        this(context, null);
+    public k99(Context context, gn9 gn9Var, iwb iwbVar) {
+        super(context);
+        this.b = iwbVar;
+        setOrientation(0);
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, k1f.t(42, 42, 19, 0, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 16.0f);
+        textView2.setGravity(5);
+        addView(textView, k1f.t(-2, -2, 19, 8, 0, 0, 0));
+        addView(new Space(context), k1f.p(0, -2, 1.0f, 119));
+        addView(textView2, k1f.t(-2, -2, 21, 8, 0, 0, 0));
+        imageView.setImageResource(gn9Var.a);
+        textView.setText(gn9Var.b);
+        textView2.setText((CharSequence) gn9Var.c.get(0));
+        updateColors();
     }
 }

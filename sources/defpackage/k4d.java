@@ -1,137 +1,113 @@
 package defpackage;
 
 import android.graphics.Bitmap;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.util.regex.Pattern;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class k4d {
-    public String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public int f;
-    public TLRPC.TL_wallPaper g;
-    public float h;
-    public final boolean i;
-    public final boolean j;
-    public TLRPC.WallPaper k;
-    public Bitmap l;
+import org.telegram.messenger.a;
+public abstract class k4d {
+    public static final Pattern a = Pattern.compile("^(.+_\\d+_.+_v\\d+(_debug)?\\.jpg|-?\\d+_-?\\d+\\.jpg|wallpaper_thumb_-?\\d+\\.png)$");
+    public static final Object b = new Object();
+    public static volatile File c;
 
-    public k4d(String str, int i, int i2, int i3, int i4, int i5, float f, boolean z) {
-        int i6;
-        int i7;
-        this.a = str;
-        this.b = i | (-16777216);
-        if (i2 == 0) {
-            i6 = 0;
-        } else {
-            i6 = i2 | (-16777216);
+    public static boolean a(File file, File file2) {
+        boolean renameTo;
+        if (file == null) {
+            return false;
         }
-        this.c = i6;
-        if (i3 == 0) {
-            i7 = 0;
-        } else {
-            i7 = i3 | (-16777216);
+        if (file.equals(file2)) {
+            return true;
         }
-        this.d = i7;
-        this.e = i4 != 0 ? i4 | (-16777216) : 0;
-        this.f = i6 == 0 ? 45 : i5;
-        this.h = f;
-        this.i = z;
+        synchronized (b) {
+            File parentFile = file2.getParentFile();
+            File file3 = new File(parentFile, file2.getName() + ".tmp");
+            FileInputStream fileInputStream = new FileInputStream(file);
+            FileOutputStream fileOutputStream = new FileOutputStream(file3);
+            try {
+                fileOutputStream.getChannel().transferFrom(fileInputStream.getChannel(), 0L, fileInputStream.getChannel().size());
+                fileOutputStream.getFD().sync();
+                fileOutputStream.close();
+                fileInputStream.close();
+                renameTo = file3.renameTo(file2);
+                if (!renameTo) {
+                    file3.delete();
+                }
+            } catch (Throwable th) {
+                try {
+                    fileOutputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
+            }
+        }
+        return renameTo;
     }
 
-    public final String a() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(String.valueOf(this.b));
-        sb.append(this.c);
-        sb.append(this.d);
-        sb.append(this.e);
-        sb.append(this.f);
-        sb.append(this.h);
-        String str = this.a;
+    public static File b(String str) {
+        File file = c;
+        if (file == null) {
+            file = new File(a.h(), "wallpaper");
+            file.mkdirs();
+            c = file;
+        }
         if (str == null) {
-            str = "";
+            return new File(file, ".none");
         }
-        sb.append(str);
-        return Utilities.a(sb.toString());
+        File file2 = new File(file, str);
+        if (!file2.exists()) {
+            synchronized (b) {
+                File file3 = new File(a.h(), str);
+                if (file3.isFile() && !file2.exists() && !file3.renameTo(file2)) {
+                    return file3;
+                }
+                return file2;
+            }
+        }
+        return file2;
     }
 
-    public final String b() {
-        String str;
+    public static boolean c(Bitmap bitmap, Bitmap.CompressFormat compressFormat, File file) {
+        if (bitmap == null) {
+            return false;
+        }
+        synchronized (b) {
+            File parentFile = file.getParentFile();
+            File file2 = new File(parentFile, file.getName() + ".tmp");
+            FileOutputStream fileOutputStream = new FileOutputStream(file2);
+            if (!bitmap.compress(compressFormat, 87, fileOutputStream)) {
+                fileOutputStream.close();
+                file2.delete();
+                return false;
+            }
+            fileOutputStream.flush();
+            fileOutputStream.getFD().sync();
+            fileOutputStream.close();
+            boolean renameTo = file2.renameTo(file);
+            if (!renameTo) {
+                file2.delete();
+            }
+            return renameTo;
+        }
+    }
+
+    public static File d(String str) {
         String str2;
-        String str3 = null;
-        int i = this.c;
-        if (i != 0) {
-            str = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i >> 16)) & 255), Integer.valueOf(((byte) (i >> 8)) & 255), Byte.valueOf((byte) (i & 255))).toLowerCase();
+        if (TextUtils.isEmpty(str)) {
+            str2 = null;
         } else {
+            str2 = Utilities.a(str) + ".wp";
+        }
+        return b(str2);
+    }
+
+    public static File e(String str) {
+        if (TextUtils.isEmpty(str)) {
             str = null;
         }
-        int i2 = this.b;
-        String lowerCase = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i2 >> 16)) & 255), Integer.valueOf(((byte) (i2 >> 8)) & 255), Byte.valueOf((byte) (i2 & 255))).toLowerCase();
-        int i3 = this.d;
-        if (i3 != 0) {
-            str2 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i3 >> 16)) & 255), Integer.valueOf(((byte) (i3 >> 8)) & 255), Byte.valueOf((byte) (i3 & 255))).toLowerCase();
-        } else {
-            str2 = null;
-        }
-        int i4 = this.e;
-        if (i4 != 0) {
-            str3 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i4 >> 16)) & 255), Integer.valueOf(((byte) (i4 >> 8)) & 255), Byte.valueOf((byte) (i4 & 255))).toLowerCase();
-        }
-        if (str != null) {
-            if (str2 != null) {
-                if (str3 != null) {
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(lowerCase);
-                    sb.append("~");
-                    sb.append(str);
-                    sb.append("~");
-                    sb.append(str2);
-                    lowerCase = f10.k(sb, "~", str3);
-                } else {
-                    lowerCase = lowerCase + "~" + str + "~" + str2;
-                }
-            } else {
-                String p = xg4.p(lowerCase, "-", str);
-                if (this.g != null) {
-                    StringBuilder l = f10.l(p, "&rotation=");
-                    l.append(ul.s1(this.f, true));
-                    lowerCase = l.toString();
-                } else {
-                    StringBuilder l2 = f10.l(p, "?rotation=");
-                    l2.append(ul.s1(this.f, true));
-                    lowerCase = l2.toString();
-                }
-            }
-        }
-        TLRPC.TL_wallPaper tL_wallPaper = this.g;
-        int i5 = uic.t0;
-        if (tL_wallPaper != null) {
-            String str4 = "https://" + qh7.s1(i5).P2 + "/bg/" + this.g.slug + "?intensity=" + ((int) (this.h * 100.0f)) + "&bg_color=" + lowerCase;
-            if (this.i) {
-                return str4.concat("&mode=motion");
-            }
-            return str4;
-        }
-        return ez6.o(qh7.s1(i5).P2, "/bg/", lowerCase, new StringBuilder("https://"));
-    }
-
-    public k4d(int i, int i2, int i3, int i4, String str) {
-        this.a = str;
-        this.b = i | (-16777216);
-        this.c = i2 == 0 ? 0 : i2 | (-16777216);
-        this.d = i3 == 0 ? 0 : i3 | (-16777216);
-        this.e = i4 != 0 ? i4 | (-16777216) : 0;
-        this.h = 1.0f;
-        this.j = true;
-    }
-
-    public k4d(int i, int i2, int i3, String str) {
-        this.a = str;
-        this.b = i | (-16777216);
-        int i4 = i2 == 0 ? 0 : i2 | (-16777216);
-        this.c = i4;
-        this.f = i4 == 0 ? 0 : i3;
-        this.h = 1.0f;
+        return b(str);
     }
 }

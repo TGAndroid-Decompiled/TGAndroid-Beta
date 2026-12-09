@@ -1,42 +1,31 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.view.View;
-public final class wh3 extends vve {
-    public final byte a = 1;
-    public final ks4 b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class wh3 extends ReplacementSpan {
+    public final int a;
 
-    public wh3(xh3 xh3Var, wh3 wh3Var) {
-        this.b = xh3Var;
+    public wh3(int i) {
+        this.a = i;
     }
 
     @Override
-    public final View b(int i) {
-        byte b = this.a;
-        ks4 ks4Var = this.b;
-        switch (b) {
-            case 0:
-                Dialog dialog = ((xh3) ks4Var).w0;
-                if (dialog != null) {
-                    return dialog.findViewById(i);
-                }
-                return null;
-            default:
-                throw new IllegalStateException("Fragment " + ks4Var + " does not have a view");
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt == null) {
+            fontMetricsInt = paint.getFontMetricsInt();
         }
+        if (fontMetricsInt != null) {
+            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
+            fontMetricsInt.descent = i3;
+            fontMetricsInt.bottom = i3;
+            fontMetricsInt.ascent = -1;
+            fontMetricsInt.top = -1;
+        }
+        return this.a;
     }
 
     @Override
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-                return ((xh3) this.b).A0;
-            default:
-                return false;
-        }
-    }
-
-    public wh3(ks4 ks4Var) {
-        this.b = ks4Var;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

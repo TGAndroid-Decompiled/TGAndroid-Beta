@@ -1,81 +1,25 @@
 package defpackage;
+public final class ws1 implements Runnable {
+    public final kw1 a;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class ws1 extends FrameLayout {
-    public final byte a;
-    public final gw1 b;
-
-    public ws1(gw1 gw1Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = gw1Var;
+    public ws1(kw1 kw1Var) {
+        this.a = kw1Var;
     }
 
     @Override
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        int i5;
-        switch (this.a) {
-            case 1:
-                gw1 gw1Var = this.b;
-                if (view == gw1Var.j3) {
-                    ImageView imageView = gw1Var.h3;
-                    if (imageView != null && imageView.getVisibility() != 8) {
-                        i5 = 66;
-                    } else {
-                        i5 = 18;
-                    }
-                    ImageView imageView2 = gw1Var.i3;
-                    if (imageView2 != null && imageView2.getVisibility() != 8) {
-                        i5 += 48;
-                    }
-                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = ul.M(i5);
-                }
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                return;
-            default:
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        switch (this.a) {
-            case 2:
-                super.setTranslationY(f);
-                this.b.m1.invalidate();
-                return;
-            default:
-                super.setTranslationY(f);
-                return;
-        }
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                ktf ktfVar = this.b.Gd;
-                boolean z2 = false;
-                if (i == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (getMeasuredWidth() > 0) {
-                    z2 = true;
-                }
-                ktfVar.s(2, z, z2);
-                return;
-            default:
-                super.setVisibility(i);
-                return;
+    public final void run() {
+        String G;
+        kw1 kw1Var = this.a;
+        pa7 pa7Var = kw1Var.v5;
+        if (pa7Var != null && kw1Var.n9 != null) {
+            int max = Math.max(0, pa7Var.k.ttl_period - (kw1Var.getConnectionsManager().getCurrentTime() - kw1Var.v5.k.date));
+            if (max < 86400) {
+                G = bm.h0(max, false, true);
+            } else {
+                G = kh6.G(Math.round(max / 86400.0f), "Days", new Object[0]);
+            }
+            kw1Var.n9.setSubtext(kh6.a0(null, null, 2131753838, G));
+            bm.g3(kw1Var.o9, 1000L);
         }
     }
 }

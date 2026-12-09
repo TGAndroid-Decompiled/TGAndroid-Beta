@@ -1,29 +1,18 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
 import android.view.View;
-public final class nl extends ClickableSpan {
-    public final int a;
+public final class nl implements View.OnLayoutChangeListener {
+    public final hf9 a;
     public final Runnable b;
 
-    public nl(int i, Runnable runnable) {
-        this.a = i;
+    public nl(hf9 hf9Var, Runnable runnable) {
+        this.a = hf9Var;
         this.b = runnable;
     }
 
     @Override
-    public final void onClick(View view) {
-        Runnable runnable = this.b;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(this.a);
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        this.a.removeOnLayoutChangeListener(this);
+        this.b.run();
     }
 }

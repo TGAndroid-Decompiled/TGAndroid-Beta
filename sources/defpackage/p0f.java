@@ -1,129 +1,95 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
-public abstract class p0f extends sqe {
-    private static Map<Object, p0f> zzd = new ConcurrentHashMap();
-    protected tcf zzb;
-    private int zzc;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+public final class p0f implements Runnable {
+    public final byte a;
+    public final hlf b;
 
-    public p0f() {
-        this.zza = 0;
-        this.zzb = tcf.f;
-        this.zzc = -1;
+    public p0f(hlf hlfVar, byte b) {
+        this.a = b;
+        this.b = hlfVar;
     }
 
-    public static Object e(Method method, p0f p0fVar, Object... objArr) {
-        try {
-            return method.invoke(p0fVar, objArr);
-        } catch (IllegalAccessException e) {
-            lec.g("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (!(cause instanceof RuntimeException)) {
-                if (!(cause instanceof Error)) {
-                    lec.g("Unexpected exception thrown by generated accessor method.", cause);
-                    return null;
+    private final void a() {
+        while (true) {
+            hlf hlfVar = this.b;
+            synchronized (hlfVar) {
+                if (hlfVar.a == 2) {
+                    ArrayDeque arrayDeque = hlfVar.d;
+                    if (arrayDeque.isEmpty()) {
+                        hlfVar.d();
+                        return;
+                    }
+                    zof zofVar = (zof) arrayDeque.poll();
+                    SparseArray sparseArray = hlfVar.e;
+                    int i = zofVar.a;
+                    sparseArray.put(i, zofVar);
+                    ((ScheduledExecutorService) hlfVar.f.c).schedule(new iw4(hlfVar, zofVar, (byte) 22), 30L, TimeUnit.SECONDS);
+                    if (Log.isLoggable("MessengerIpcClient", 3)) {
+                        Log.d("MessengerIpcClient", "Sending ".concat(String.valueOf(zofVar)));
+                    }
+                    duf dufVar = hlfVar.f;
+                    Messenger messenger = hlfVar.b;
+                    byte b = zofVar.c;
+                    Message obtain = Message.obtain();
+                    obtain.what = b;
+                    obtain.arg1 = i;
+                    obtain.replyTo = messenger;
+                    Bundle bundle = new Bundle();
+                    bundle.putBoolean("oneWay", zofVar.a());
+                    bundle.putString("pkg", ((Context) dufVar.b).getPackageName());
+                    bundle.putBundle("data", zofVar.d);
+                    obtain.setData(bundle);
+                    try {
+                        vec vecVar = hlfVar.c;
+                        Messenger messenger2 = (Messenger) vecVar.b;
+                        if (messenger2 != null) {
+                            messenger2.send(obtain);
+                        } else {
+                            e1e e1eVar = (e1e) vecVar.c;
+                            if (e1eVar != null) {
+                                e1eVar.a.send(obtain);
+                            } else {
+                                throw new IllegalStateException("Both messengers are null");
+                                break;
+                            }
+                        }
+                    } catch (RemoteException e) {
+                        hlfVar.b(e.getMessage());
+                    }
+                } else {
+                    return;
                 }
-                throw ((Error) cause);
-            }
-            throw ((RuntimeException) cause);
-        }
-    }
-
-    public static p0f f(Class cls) {
-        p0f p0fVar = zzd.get(cls);
-        if (p0fVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                p0fVar = zzd.get(cls);
-            } catch (ClassNotFoundException e) {
-                du3.e("Class initialization cannot fail.", e);
-                return null;
             }
         }
-        if (p0fVar == null) {
-            try {
-                p0f p0fVar2 = (p0f) ((p0f) mdf.a.allocateInstance(cls)).d(6);
-                if (p0fVar2 != null) {
-                    zzd.put(cls, p0fVar2);
-                    return p0fVar2;
-                }
-                fpb.b();
-                return null;
-            } catch (InstantiationException e2) {
-                dma.k(e2);
-                return null;
-            }
-        }
-        return p0fVar;
-    }
-
-    public static void g(Class cls, p0f p0fVar) {
-        zzd.put(cls, p0fVar);
-    }
-
-    public static b2f i() {
-        return y0f.d;
     }
 
     @Override
-    public final void b(int i) {
-        this.zzc = i;
-    }
-
-    @Override
-    public final int c() {
-        return this.zzc;
-    }
-
-    public abstract Object d(int i);
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                hlf hlfVar = this.b;
+                synchronized (hlfVar) {
+                    if (hlfVar.a == 1) {
+                        hlfVar.b("Timed out while binding");
+                    }
+                }
+                return;
+            case 1:
+                a();
+                return;
+            default:
+                this.b.b("Service disconnected");
+                return;
         }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        h9f h9fVar = h9f.c;
-        h9fVar.getClass();
-        return h9fVar.a(getClass()).f(this, (p0f) obj);
-    }
-
-    public final int h() {
-        int i = this.zzc;
-        if (i == -1) {
-            h9f h9fVar = h9f.c;
-            h9fVar.getClass();
-            int zzb = h9fVar.a(getClass()).zzb(this);
-            this.zzc = zzb;
-            return zzb;
-        }
-        return i;
-    }
-
-    public final int hashCode() {
-        int i = this.zza;
-        if (i != 0) {
-            return i;
-        }
-        h9f h9fVar = h9f.c;
-        h9fVar.getClass();
-        int g = h9fVar.a(getClass()).g(this);
-        this.zza = g;
-        return g;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        uxd.c(this, sb, 0);
-        return sb.toString();
     }
 }

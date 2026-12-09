@@ -1,47 +1,33 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class tka extends ue9 {
-    public final byte a;
-    public final qla b;
+import org.telegram.messenger.Utilities;
+public final class tka {
+    public final gd a;
+    public final long b;
+    public final float c;
+    public final float d;
+    public final float e;
 
-    public tka(qla qlaVar, byte b) {
-        this.a = b;
-        this.b = qlaVar;
+    public tka(View view) {
+        gd gdVar = new gd(view, (byte) 5);
+        this.b = System.currentTimeMillis();
+        this.a = gdVar;
+        ucd ucdVar = Utilities.c;
+        this.c = bm.U1(5.0f, 9.0f, Utilities.l(ucdVar.nextFloat()));
+        this.d = bm.U1(2.5f, 5.0f, Utilities.l(ucdVar.nextFloat()));
+        this.e = bm.U1(2.5f, 5.2f, Utilities.l(ucdVar.nextFloat()));
     }
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        d31 d31Var;
-        byte b = this.a;
-        qla qlaVar = this.b;
-        switch (b) {
-            case 0:
-                if (i2 != 0) {
-                    qlaVar.P0();
-                    qlaVar.h2 = qlaVar.g2;
-                }
-                z31 z31Var = z31.x;
-                if (z31Var != null && (d31Var = z31Var.e) != null && (d31Var.getParent() instanceof View) && ((View) z31.x.e.getParent()).getParent() == qlaVar.s1) {
-                    z31.e();
-                    return;
-                }
-                return;
-            case 1:
-                if (i2 != 0) {
-                    qlaVar.P0();
-                    qlaVar.h2 = qlaVar.g2;
-                    return;
-                }
-                return;
-            default:
-                if (i2 != 0) {
-                    qlaVar.P0();
-                    qlaVar.h2 = qlaVar.g2;
-                    return;
-                }
-                return;
+    public final void a(Canvas canvas, float f) {
+        float currentTimeMillis = ((float) (System.currentTimeMillis() - this.b)) / 1000.0f;
+        canvas.translate(0.0f, 0.0f);
+        canvas.rotate(((float) Math.sin(this.c * currentTimeMillis * 3.141592653589793d)) * 1.0f * f);
+        canvas.translate(((float) Math.cos(this.d * currentTimeMillis * 3.141592653589793d)) * bm.M(0.5f) * f, ((float) Math.sin(currentTimeMillis * this.e * 3.141592653589793d)) * bm.M(0.5f) * f);
+        canvas.translate(-0.0f, -0.0f);
+        if (f > 0.0f) {
+            this.a.run();
         }
     }
 }

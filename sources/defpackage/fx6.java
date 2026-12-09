@@ -1,30 +1,84 @@
 package defpackage;
 
-import android.net.Uri;
-public final class fx6 {
-    public static final String b;
-    public final Uri a;
+import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class fx6 implements Runnable {
+    public final byte a = 0;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
+    public final Serializable h;
 
-    static {
-        String str = dkc.a;
-        b = "0";
+    public fx6(dy6 dy6Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, int i, String str, boolean z2) {
+        this.e = dy6Var;
+        this.c = z;
+        this.f = tL_messages_stickerSet;
+        this.b = i;
+        this.h = str;
+        this.d = z2;
     }
 
-    public fx6(xu4 xu4Var) {
-        this.a = (Uri) xu4Var.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if ((obj instanceof fx6) && this.a.equals(((fx6) obj).a)) {
-                return true;
-            }
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.f;
+        Serializable serializable = this.h;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                dy6 dy6Var = (dy6) obj2;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+                String str = (String) serializable;
+                boolean z = this.c;
+                int i = this.b;
+                if (z) {
+                    long j = 1000;
+                    if (tL_messages_stickerSet == null || Math.abs((System.currentTimeMillis() / 1000) - i) >= 86400) {
+                        bm.g3(new lv6(dy6Var, str, this.d, (byte) 0), (tL_messages_stickerSet != null || z) ? 0L : 0L);
+                        if (tL_messages_stickerSet == null) {
+                            return;
+                        }
+                    }
+                }
+                if (tL_messages_stickerSet != null) {
+                    if (!z) {
+                        dy6Var.J1(str, tL_messages_stickerSet, i);
+                    }
+                    bm.f3(new fn6(dy6Var, str, tL_messages_stickerSet, (byte) 2));
+                    return;
+                } else if (!z) {
+                    dy6Var.J1(str, null, i);
+                    return;
+                } else {
+                    return;
+                }
+            case 1:
+                ((k77) obj2).U((CharSequence) obj, this.b, (ArrayList) serializable, this.c, this.d);
+                return;
+            default:
+                bm.f3(new psb(nwb.p1((hwb) obj2, (String) serializable, this.b, this.c, (TLRPC.Document) obj, this.d), (byte) 7));
+                return;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
+    public fx6(k77 k77Var, CharSequence charSequence, int i, ArrayList arrayList, boolean z, boolean z2) {
+        this.e = k77Var;
+        this.f = charSequence;
+        this.b = i;
+        this.h = arrayList;
+        this.c = z;
+        this.d = z2;
+    }
+
+    public fx6(hwb hwbVar, String str, int i, boolean z, TLRPC.Document document, boolean z2) {
+        this.e = hwbVar;
+        this.h = str;
+        this.b = i;
+        this.c = z;
+        this.f = document;
+        this.d = z2;
     }
 }

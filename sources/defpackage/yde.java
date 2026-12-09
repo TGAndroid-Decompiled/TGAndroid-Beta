@@ -1,30 +1,17 @@
 package defpackage;
+public final class yde implements sy7 {
+    public static final yde a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-public final class yde extends dff {
-    public final cxa b = new cxa((byte) 17);
+    static {
+        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)));
+    }
 
     @Override
-    public final void b(Exception exc) {
-        exc.printStackTrace();
-        cxa cxaVar = this.b;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) cxaVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) cxaVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new nde(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+        throw new ClassCastException();
     }
 }

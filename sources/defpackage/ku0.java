@@ -1,58 +1,96 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ku0 implements DialogInterface.OnCancelListener {
+import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ku0 implements RequestDelegate {
     public final byte a;
-    public final int b;
-    public final Object c;
+    public final tu0 b;
+    public final long c;
 
-    public ku0(Object obj, int i, byte b) {
+    public ku0(tu0 tu0Var, long j, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = i;
+        this.b = tu0Var;
+        this.c = j;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                ConnectionsManager.getInstance(((ou0) obj).a).cancelRequest(i, true);
-                return;
-            case 1:
-                ((cg1) obj).h0(i);
-                return;
-            case 2:
-                ((qv1) obj).a.getConnectionsManager().cancelRequest(i, true);
-                return;
-            case 3:
-                int i2 = ChatActivityEnterView.W7;
-                ((ChatActivityEnterView) obj).E3.getConnectionsManager().cancelRequest(i, true);
-                return;
-            case 4:
-                za2 za2Var = (za2) obj;
-                za2Var.O0 = false;
-                za2Var.b = null;
-                za2Var.getConnectionsManager().cancelRequest(i, true);
-                return;
-            case 5:
-                ConnectionsManager.getInstance(((w34) ((t34) obj).c.b).G.d1).cancelRequest(i, true);
-                return;
-            case 6:
-                ConnectionsManager.getInstance(((td5) obj).j1.a).cancelRequest(i, true);
-                return;
-            case 7:
-                ((lh6) obj).getConnectionsManager().cancelRequest(i, true);
-                return;
-            case 8:
-                ((z4a) obj).getConnectionsManager().cancelRequest(i, true);
+                final tu0 tu0Var = this.b;
+                final long j = this.c;
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r5;
+                        long j2 = j;
+                        TLObject tLObject2 = tLObject;
+                        tu0 tu0Var2 = tu0Var;
+                        switch (b) {
+                            case 0:
+                                boolean z = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
+                                HashMap hashMap = tu0Var2.e;
+                                if (z) {
+                                    hashMap.put(Long.valueOf(j2), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
+                                } else {
+                                    hashMap.put(Long.valueOf(j2), null);
+                                }
+                                tu0Var2.d.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
+                                dv7.f(tu0Var2.a).k(229, Long.valueOf(j2));
+                                return;
+                            default:
+                                boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
+                                HashMap hashMap2 = tu0Var2.c;
+                                if (z2) {
+                                    hashMap2.put(Long.valueOf(j2), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
+                                } else {
+                                    hashMap2.put(Long.valueOf(j2), null);
+                                }
+                                tu0Var2.b.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
+                                dv7.f(tu0Var2.a).k(229, Long.valueOf(j2));
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                ((syb) obj).d0(i);
+                final tu0 tu0Var2 = this.b;
+                final long j2 = this.c;
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r5;
+                        long j22 = j2;
+                        TLObject tLObject2 = tLObject;
+                        tu0 tu0Var22 = tu0Var2;
+                        switch (b) {
+                            case 0:
+                                boolean z = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
+                                HashMap hashMap = tu0Var22.e;
+                                if (z) {
+                                    hashMap.put(Long.valueOf(j22), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
+                                } else {
+                                    hashMap.put(Long.valueOf(j22), null);
+                                }
+                                tu0Var22.d.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
+                                dv7.f(tu0Var22.a).k(229, Long.valueOf(j22));
+                                return;
+                            default:
+                                boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
+                                HashMap hashMap2 = tu0Var22.c;
+                                if (z2) {
+                                    hashMap2.put(Long.valueOf(j22), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
+                                } else {
+                                    hashMap2.put(Long.valueOf(j22), null);
+                                }
+                                tu0Var22.b.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
+                                dv7.f(tu0Var22.a).k(229, Long.valueOf(j22));
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }

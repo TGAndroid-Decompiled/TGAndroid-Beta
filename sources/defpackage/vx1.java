@@ -1,119 +1,54 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
-import android.widget.ImageView;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class vx1 extends AnimatorListenerAdapter {
+public final class vx1 implements dlc {
     public final byte a;
-    public boolean b;
-    public final ChatActivityEnterView c;
+    public final ChatActivityEnterView b;
+    public final long c;
 
-    public vx1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
+    public vx1(ChatActivityEnterView chatActivityEnterView, long j, byte b) {
         this.a = b;
-        this.c = chatActivityEnterView;
-        this.b = z;
+        this.b = chatActivityEnterView;
+        this.c = j;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 2:
-                this.b = true;
-                return;
-            case 3:
-                ChatActivityEnterView chatActivityEnterView = this.c;
-                if (animator.equals(chatActivityEnterView.h3)) {
-                    chatActivityEnterView.h3 = null;
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        jy1 jy1Var;
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
-        int i = 0;
-        float f = 0.0f;
-        ChatActivityEnterView chatActivityEnterView = this.c;
+        long j = this.c;
         switch (b) {
             case 0:
-                if (this.b) {
-                    f = 1.0f;
-                }
-                chatActivityEnterView.x0 = f;
-                tz1 tz1Var = chatActivityEnterView.V0;
-                if (tz1Var != null) {
-                    tz1Var.Z();
+                Integer num = (Integer) obj2;
+                Integer num2 = (Integer) obj3;
+                Boolean bool = (Boolean) obj4;
+                int i = ChatActivityEnterView.W7;
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                chatActivityEnterView.B1((TL_iv.RichMessage) obj);
+                if (chatActivityEnterView.c() && num.intValue() == 0) {
+                    dk.I(chatActivityEnterView.D3, j, new ty1(chatActivityEnterView), chatActivityEnterView.K4);
+                    return;
+                } else {
+                    chatActivityEnterView.E1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
                     return;
                 }
-                return;
-            case 1:
-                if (chatActivityEnterView.S7) {
-                    ImageView imageView = chatActivityEnterView.l2;
-                    if (!this.b) {
-                        i = 8;
-                    }
-                    imageView.setVisibility(i);
-                    return;
-                }
-                return;
-            case 2:
-                if (!this.b) {
-                    int i2 = ChatActivityEnterView.W7;
-                    chatActivityEnterView.t(1.0f);
-                }
-                chatActivityEnterView.R0.setRotation(0.0f);
-                chatActivityEnterView.X5 = false;
-                k02 k02Var = chatActivityEnterView.Z0;
-                if (k02Var != null) {
-                    k02Var.setScaleX(1.0f);
-                    chatActivityEnterView.Z0.setScaleY(1.0f);
-                }
-                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
-                if (recordCircle != null) {
-                    recordCircle.P = false;
-                    recordCircle.invalidate();
-                }
-                b3b b3bVar = chatActivityEnterView.L5;
-                if (b3bVar != null) {
-                    b3bVar.a();
-                }
-                Bitmap bitmap = chatActivityEnterView.O5;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    chatActivityEnterView.O5 = null;
-                    return;
-                }
-                return;
-            case 3:
-                if (animator.equals(chatActivityEnterView.h3)) {
-                    chatActivityEnterView.e2.setVisibility(8);
-                    if (this.b && (jy1Var = chatActivityEnterView.y2) != null) {
-                        jy1Var.setVisibility(8);
-                    }
-                    chatActivityEnterView.h3 = null;
-                    return;
-                }
-                return;
             default:
-                chatActivityEnterView.B2 = null;
-                if (!this.b) {
-                    chatActivityEnterView.y2.setVisibility(8);
+                Integer num3 = (Integer) obj2;
+                Integer num4 = (Integer) obj3;
+                Boolean bool2 = (Boolean) obj4;
+                int i2 = ChatActivityEnterView.W7;
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                chatActivityEnterView2.F0.setText((CharSequence) obj);
+                if (chatActivityEnterView2.O2 != null) {
+                    chatActivityEnterView2.v0();
+                    return;
+                } else if (chatActivityEnterView2.c() && num3.intValue() == 0) {
+                    dk.I(chatActivityEnterView2.D3, j, new qy1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
+                    return;
+                } else {
+                    chatActivityEnterView2.E1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
                     return;
                 }
-                return;
         }
-    }
-
-    public vx1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = (byte) 2;
-        this.c = chatActivityEnterView;
     }
 }

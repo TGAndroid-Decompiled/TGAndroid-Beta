@@ -1,17 +1,35 @@
 package defpackage;
-public final class pmf {
-    public final String a;
-    public final long b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public long f;
+public final class pmf extends qsf {
+    private static final pmf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
 
-    public pmf(qkf qkfVar) {
-        this.a = qkfVar.a;
-        this.b = qkfVar.b;
-        this.c = qkfVar.c;
-        this.d = qkfVar.d;
-        this.e = qkfVar.e;
+    static {
+        ?? qsfVar = new qsf();
+        zzb = qsfVar;
+        qsf.e(pmf.class, qsfVar);
+    }
+
+    @Override
+    public final Object h(int i, qsf qsfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new psf(zzb);
+                }
+                return new qsf();
+            }
+            return new nuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+        }
+        return (byte) 1;
     }
 }

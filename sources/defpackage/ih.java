@@ -1,54 +1,82 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.FragmentContextView;
-import org.telegram.ui.PhotoViewer;
-public final class ih implements Runnable {
+import android.content.Context;
+import android.content.DialogInterface;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.p;
+public final class ih implements DialogInterface.OnClickListener {
     public final byte a;
-    public final uk5 b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public ih(uk5 uk5Var, byte b) {
+    public ih(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.b = uk5Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        int i2;
         byte b = this.a;
-        uk5 uk5Var = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                ul.D2(uk5Var);
-                return;
-            case 1:
-                ul.D2(uk5Var);
-                return;
-            case 2:
-                ul.D2(uk5Var);
-                return;
-            case 3:
-                float[] fArr = FragmentContextView.W0;
-                ul.D2(uk5Var);
-                return;
-            case 4:
-            case 7:
-                uk5Var.f(true);
-                return;
-            case 5:
-                uk5Var.z();
-                return;
-            case 6:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                ul.D2(uk5Var);
-                return;
-            case 8:
-                ul.D2(uk5Var);
-                return;
-            case 9:
-                ul.D2(uk5Var);
-                return;
+                Context context = (Context) obj3;
+                g83 g83Var = (g83) obj2;
+                hh hhVar = (hh) obj;
+                int i3 = ((int[]) obj4)[i];
+                if (i3 == 100) {
+                    new rj(context, i3, g83Var, hhVar).show();
+                    return;
+                } else {
+                    hhVar.a(Integer.valueOf(i3), "");
+                    return;
+                }
             default:
-                ul.D2(uk5Var);
+                p pVar = (p) obj4;
+                ArrayList arrayList = (ArrayList) obj2;
+                ArrayList arrayList2 = (ArrayList) obj;
+                ka8 ka8Var = new ka8(pVar, (Runnable) obj3);
+                TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard = pVar.z0;
+                if (tL_paymentSavedCredentialsCard == null && pVar.y0 == null) {
+                    i2 = 0;
+                } else {
+                    i2 = 1;
+                }
+                if ((tL_paymentSavedCredentialsCard == null && pVar.y0 == null) || i != 0) {
+                    if (i >= i2 && i < arrayList.size() + i2) {
+                        TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard2 = (TLRPC.TL_paymentSavedCredentialsCard) arrayList.get(i - i2);
+                        pVar.z0 = tL_paymentSavedCredentialsCard2;
+                        ka8Var.c(null, tL_paymentSavedCredentialsCard2.title, true, null, tL_paymentSavedCredentialsCard2);
+                        return;
+                    } else if (i < arrayList2.size() - 1) {
+                        p pVar2 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 2, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
+                        pVar2.d1 = pVar.d1;
+                        pVar2.e1 = pVar.e1;
+                        pVar2.G0 = pVar.D0.additional_methods.get((i - arrayList.size()) - i2);
+                        pVar2.U = ka8Var;
+                        pVar.presentFragment(pVar2);
+                        return;
+                    } else if (i == arrayList2.size() - 1) {
+                        p pVar3 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 2, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
+                        pVar3.d1 = pVar.d1;
+                        pVar3.e1 = pVar.e1;
+                        pVar3.U = ka8Var;
+                        pVar.presentFragment(pVar3);
+                        return;
+                    } else {
+                        return;
+                    }
+                }
                 return;
         }
     }

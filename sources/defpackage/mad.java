@@ -1,55 +1,21 @@
 package defpackage;
+public final class mad {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
+    public final float[][] g;
+    public nad h;
 
-import android.view.WindowInsets;
-public class mad extends pad {
-    public final WindowInsets.Builder c;
-
-    public mad(zad zadVar) {
-        super(zadVar);
-        WindowInsets.Builder h;
-        WindowInsets g = zadVar.g();
-        if (g != null) {
-            h = cm1.i(g);
-        } else {
-            h = cm1.h();
-        }
-        this.c = h;
-    }
-
-    @Override
-    public zad b() {
-        a();
-        zad h = zad.h(null, this.c.build());
-        h.a.q(this.b);
-        return h;
-    }
-
-    @Override
-    public void d(uu5 uu5Var) {
-        this.c.setMandatorySystemGestureInsets(uu5Var.d());
-    }
-
-    @Override
-    public void e(uu5 uu5Var) {
-        this.c.setStableInsets(uu5Var.d());
-    }
-
-    @Override
-    public void f(uu5 uu5Var) {
-        this.c.setSystemGestureInsets(uu5Var.d());
-    }
-
-    @Override
-    public void g(uu5 uu5Var) {
-        this.c.setSystemWindowInsets(uu5Var.d());
-    }
-
-    @Override
-    public void h(uu5 uu5Var) {
-        this.c.setTappableElementInsets(uu5Var.d());
-    }
-
-    public mad() {
-        this.c = cm1.h();
+    public mad(String str, int i, int i2, int i3, int[] iArr, int[] iArr2, float[][] fArr) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = iArr2;
+        this.g = fArr;
     }
 }

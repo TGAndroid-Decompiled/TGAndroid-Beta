@@ -1,26 +1,26 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class qba extends k6a {
-    public final AtomicReferenceArray g;
+import org.telegram.tgnet.tl.TL_stories;
+public final class qba {
+    public final byte a;
+    public final TL_stories.StoryView b;
+    public final TL_stories.StoryReaction c;
 
-    public qba(long j, qba qbaVar, int i) {
-        super(j, qbaVar, i);
-        this.g = new AtomicReferenceArray(pba.f);
+    public qba(TL_stories.StoryView storyView) {
+        this.a = (byte) 1;
+        this.b = storyView;
+        this.c = null;
     }
 
-    @Override
-    public final int g() {
-        return pba.f;
+    public qba(int i) {
+        this.a = i;
+        this.b = null;
+        this.c = null;
     }
 
-    @Override
-    public final void h(int i, oz2 oz2Var) {
-        this.g.set(i, pba.e);
-        i();
-    }
-
-    public final String toString() {
-        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
+    public qba(TL_stories.StoryReaction storyReaction) {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = storyReaction;
     }
 }

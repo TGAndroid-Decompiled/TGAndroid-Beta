@@ -1,8 +1,51 @@
 package defpackage;
-public abstract class fqd {
-    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
 
-    public static defpackage.iva a(defpackage.ja4 r23, boolean r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fqd.a(ja4, boolean):iva");
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+public final class fqd implements oqd, usf, vh9 {
+    public static final mle a(Object obj, Object obj2) {
+        mle mleVar = (mle) obj;
+        mle mleVar2 = (mle) obj2;
+        if (!mleVar2.isEmpty()) {
+            if (!mleVar.a) {
+                if (mleVar.isEmpty()) {
+                    mleVar = new mle();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(mleVar);
+                    linkedHashMap.a = true;
+                    mleVar = linkedHashMap;
+                }
+            }
+            mleVar.c();
+            if (!mleVar2.isEmpty()) {
+                mleVar.putAll(mleVar2);
+            }
+        }
+        return mleVar;
+    }
+
+    @Override
+    public final void accept(Object obj, Object obj2) {
+        hqe hqeVar = (hqe) ((vuf) obj).k();
+        rce rceVar = new rce((TaskCompletionSource) obj2, (byte) 2);
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        int i = fvd.a;
+        obtain.writeStrongBinder(rceVar);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            hqeVar.a.transact(1, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
+        }
+    }
+
+    @Override
+    public final byte[] c(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 }

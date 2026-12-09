@@ -1,41 +1,36 @@
 package defpackage;
-public final class kkf {
-    public Object a;
-    public krf b;
-    public htf c;
-    public boolean d;
+public final class kkf extends qsf {
+    private static final kkf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private ysf zzh = muf.d;
 
-    public final void a(Object obj) {
-        this.d = true;
-        krf krfVar = this.b;
-        if (krfVar != null) {
-            wpf wpfVar = krfVar.b;
-            wpfVar.getClass();
-            if (obj == null) {
-                obj = bif.h;
-            }
-            if (bif.f.d(wpfVar, null, obj)) {
-                bif.d(wpfVar);
-                this.a = null;
-                this.b = null;
-                this.c = null;
-            }
-        }
+    static {
+        kkf kkfVar = new kkf();
+        zzb = kkfVar;
+        qsf.e(kkf.class, kkfVar);
     }
 
-    public final void finalize() {
-        htf htfVar;
-        krf krfVar = this.b;
-        if (krfVar != null) {
-            wpf wpfVar = krfVar.b;
-            if (!wpfVar.isDone()) {
-                if (bif.f.d(wpfVar, null, new cje(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
-                    bif.d(wpfVar);
+    @Override
+    public final Object h(int i, qsf qsfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new psf(zzb);
                 }
+                return new kkf();
             }
+            return new nuf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0001\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", ikf.class});
         }
-        if (!this.d && (htfVar = this.c) != null) {
-            htfVar.i(null);
-        }
+        return (byte) 1;
     }
 }

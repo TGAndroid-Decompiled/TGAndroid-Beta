@@ -1,15 +1,12 @@
 package defpackage;
 
-import android.graphics.RectF;
-public final class bjc {
-    public final hsb a;
-    public hsb b;
-    public final boolean c;
-    public final RectF d = new RectF();
+import android.text.SpannableStringBuilder;
+public final class bjc extends l61 {
+    public SpannableStringBuilder m0;
 
-    public bjc(CharSequence charSequence, String str, boolean z) {
-        this.a = new hsb(str, 12.0f, null);
-        this.b = new hsb(charSequence, 12.0f, ul.o());
-        this.c = z;
+    public void setLvlRequiredState(int i) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) this.m0).append((CharSequence) kh6.G(i, "ReactionLevelRequiredBtn", new Object[0]));
+        g(spannableStringBuilder, true);
     }
 }

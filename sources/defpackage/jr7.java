@@ -1,18 +1,26 @@
 package defpackage;
-public final class jr7 {
-    public float a;
-    public float b;
-    public boolean c;
-    public boolean d;
-    public int e;
-    public float f;
-    public float g;
-    public boolean h;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public float n;
-    public float o;
+
+import android.telephony.TelephonyCallback;
+import android.telephony.TelephonyDisplayInfo;
+public final class jr7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
+    public final fy2 a;
+
+    public jr7(fy2 fy2Var) {
+        this.a = fy2Var;
+    }
+
+    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
+        boolean z;
+        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
+        int i = 5;
+        if (overrideNetworkType != 3 && overrideNetworkType != 4 && overrideNetworkType != 5) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (z) {
+            i = 10;
+        }
+        this.a.i(i);
+    }
 }

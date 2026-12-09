@@ -1,39 +1,30 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.os.Build;
-import android.util.Log;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-import java.lang.reflect.Method;
-import java.util.WeakHashMap;
-public abstract class drc {
-    public static final Method a;
-    public static final boolean b;
+public final class drc extends AnimatorListenerAdapter {
+    public boolean a;
+    public final View b;
+    public final float c;
+    public final mrc d;
 
-    static {
-        boolean z;
-        if (Build.VERSION.SDK_INT >= 27) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = z;
-        try {
-            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
-            a = declaredMethod;
-            if (!declaredMethod.isAccessible()) {
-                declaredMethod.setAccessible(true);
-            }
-        } catch (NoSuchMethodException unused) {
-            Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
-        }
+    public drc(mrc mrcVar, View view, float f) {
+        this.d = mrcVar;
+        this.b = view;
+        this.c = f;
     }
 
-    public static boolean a(View view) {
-        WeakHashMap weakHashMap = gpc.a;
-        if (view.getLayoutDirection() == 1) {
-            return true;
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        super.onAnimationCancel(animator);
+        this.a = true;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        if (!this.a) {
+            this.d.F(this.b, this.c);
         }
-        return false;
     }
 }

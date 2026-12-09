@@ -1,79 +1,67 @@
 package defpackage;
-public final class uee extends p0f {
-    private static final uee zzi;
-    private static volatile f9f zzj;
+public final class uee extends j1f {
+    private static final uee zzf;
+    private static volatile z9f zzg;
     private int zzc;
-    private int zzd;
-    private long zze;
-    private long zzf;
-    private long zzg;
-    private long zzh;
+    private String zzd = "";
+    private String zze = "";
 
     static {
-        ?? p0fVar = new p0f();
-        zzi = p0fVar;
-        p0f.g(uee.class, p0fVar);
+        uee ueeVar = new uee();
+        zzf = ueeVar;
+        j1f.g(uee.class, ueeVar);
     }
 
-    public static tee j() {
-        return (tee) ((l0f) zzi.d(5));
+    public static tee k() {
+        return (tee) ((f1f) zzf.d(5));
     }
 
     @Override
     public final Object d(int i) {
-        f9f f9fVar;
-        switch (ofe.a[i - 1]) {
+        z9f z9fVar;
+        switch (hge.a[i - 1]) {
             case 1:
-                return new p0f();
+                return new uee();
             case 2:
-                return new l0f(zzi);
+                return new f1f(zzf);
             case 3:
-                return new u9f(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဂ\u0004\u0005ဂ\u0003", new Object[]{"zzc", "zzd", ege.g, "zze", "zzf", "zzh", "zzg"});
+                return new oaf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzc", "zzd", "zze"});
             case 4:
-                return zzi;
+                return zzf;
             case 5:
-                f9f f9fVar2 = zzj;
-                if (f9fVar2 == null) {
+                z9f z9fVar2 = zzg;
+                if (z9fVar2 == null) {
                     synchronized (uee.class) {
-                        f9f f9fVar3 = zzj;
-                        f9fVar = f9fVar3;
-                        if (f9fVar3 == null) {
+                        z9f z9fVar3 = zzg;
+                        z9fVar = z9fVar3;
+                        if (z9fVar3 == null) {
                             ?? obj = new Object();
-                            zzj = obj;
-                            f9fVar = obj;
+                            zzg = obj;
+                            z9fVar = obj;
                         }
                     }
-                    return f9fVar;
+                    return z9fVar;
                 }
-                return f9fVar2;
+                return z9fVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                i8d.b();
+                c9d.b();
                 break;
         }
         return null;
     }
 
-    public final void k(long j) {
+    public final void j(String str) {
+        str.getClass();
+        this.zzc |= 1;
+        this.zzd = str;
+    }
+
+    public final void m(String str) {
         this.zzc |= 2;
-        this.zze = j;
-    }
-
-    public final void l(long j) {
-        this.zzc |= 4;
-        this.zzf = j;
-    }
-
-    public final void m(long j) {
-        this.zzc |= 8;
-        this.zzg = j;
-    }
-
-    public final void n(long j) {
-        this.zzc |= 16;
-        this.zzh = j;
+        this.zze = str;
     }
 }

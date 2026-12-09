@@ -1,31 +1,293 @@
 package defpackage;
-public abstract class zxa {
-    public static final int a = 0;
 
-    static {
-        Object il9Var;
-        Object il9Var2;
-        Exception exc = new Exception();
-        String simpleName = ecd.class.getSimpleName();
-        StackTraceElement stackTraceElement = exc.getStackTrace()[0];
-        new StackTraceElement("_COROUTINE.".concat(simpleName), "_", stackTraceElement.getFileName(), stackTraceElement.getLineNumber());
-        try {
-            il9Var = tg0.class.getCanonicalName();
-        } catch (Throwable th) {
-            il9Var = new il9(th);
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Stack;
+import org.telegram.messenger.Utilities;
+public final class zxa {
+    public static zxa l;
+    public final er3 a = new er3("SpoilerEffectBitmapFactory", 3);
+    public final qd[] b = new qd[wxa.C.length];
+    public final yxa[] c = new yxa[2];
+    public int d = 0;
+    public Bitmap e;
+    public Canvas f;
+    public Paint g;
+    public long h;
+    public ArrayList i;
+    public boolean j;
+    public final int k;
+
+    public zxa() {
+        float f;
+        if (bna.o() == 2) {
+            f = 150.0f;
+        } else {
+            f = 100.0f;
         }
-        if (jl9.a(il9Var) != null) {
-            il9Var = "kotlin.coroutines.jvm.internal.BaseContinuationImpl";
+        int M = bm.M(f);
+        Point point = bm.q;
+        int min = (int) Math.min(Math.min(point.x, point.y) * 0.5f, M);
+        this.k = min < bm.M(80.0f) ? bm.M(80.0f) : min;
+        int i = 0;
+        while (true) {
+            qd[] qdVarArr = this.b;
+            if (i < qdVarArr.length) {
+                qd qdVar = new qd((byte) 17, false);
+                qdVar.c = new float[64];
+                qdVar.b = 0;
+                qdVarArr[i] = qdVar;
+                i++;
+            } else {
+                return;
+            }
         }
-        String str = (String) il9Var;
-        try {
-            il9Var2 = zxa.class.getCanonicalName();
-        } catch (Throwable th2) {
-            il9Var2 = new il9(th2);
+    }
+
+    public final void a(Canvas canvas) {
+        ArrayList arrayList;
+        int i;
+        int[] iArr;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        sxa sxaVar;
+        ucd ucdVar;
+        int i7;
+        int i8;
+        boolean z;
+        zxa zxaVar = this;
+        qd[] qdVarArr = zxaVar.b;
+        int i9 = 0;
+        for (qd qdVar : qdVarArr) {
+            qdVar.b = 0;
         }
-        if (jl9.a(il9Var2) != null) {
-            il9Var2 = "kotlinx.coroutines.internal.StackTraceRecoveryKt";
+        int i10 = 0;
+        while (true) {
+            arrayList = zxaVar.i;
+            if (i10 >= 100) {
+                break;
+            }
+            wxa wxaVar = (wxa) arrayList.get(i10);
+            float[][] fArr = wxa.D;
+            int[] iArr2 = wxaVar.f;
+            float[] fArr2 = wxaVar.e;
+            int length = qdVarArr.length;
+            float[] fArr3 = wxa.C;
+            if (length != fArr3.length) {
+                i = i10;
+                i2 = i9;
+            } else {
+                long currentTimeMillis = System.currentTimeMillis();
+                int min = (int) Math.min(currentTimeMillis - wxaVar.j, 34L);
+                wxaVar.j = currentTimeMillis;
+                ArrayList arrayList2 = wxaVar.h;
+                Stack stack = wxaVar.c;
+                int i11 = wxaVar.d;
+                int length2 = fArr3.length;
+                Rect bounds = wxaVar.getBounds();
+                float f = bounds.left;
+                float f2 = bounds.top;
+                float width = bounds.width();
+                float height = bounds.height();
+                RectF rectF = wxaVar.z;
+                i = i10;
+                float f3 = rectF.left;
+                float f4 = rectF.top;
+                float f5 = rectF.right;
+                float f6 = rectF.bottom;
+                float f7 = min;
+                float f8 = f7 / 500.0f;
+                int size = arrayList2.size();
+                int i12 = 0;
+                while (i12 < size) {
+                    int i13 = size;
+                    sxa sxaVar2 = (sxa) arrayList2.get(i12);
+                    float f9 = width;
+                    float[][] fArr4 = fArr;
+                    float min2 = Math.min(sxaVar2.g + f7, sxaVar2.f);
+                    sxaVar2.g = min2;
+                    float f10 = sxaVar2.a;
+                    float f11 = sxaVar2.b;
+                    if (f10 >= f3 && f10 <= f5 && f11 >= f4 && f11 <= f6) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    if (min2 < sxaVar2.f && !z) {
+                        float f12 = sxaVar2.e * f8;
+                        sxaVar2.a = (sxaVar2.c * f12) + f10;
+                        sxaVar2.b = (sxaVar2.d * f12) + f11;
+                        size = i13;
+                    } else {
+                        if (stack.size() < i11) {
+                            stack.push(sxaVar2);
+                        }
+                        int i14 = i13 - 1;
+                        if (i12 != i14) {
+                            arrayList2.set(i12, (sxa) arrayList2.get(i14));
+                        }
+                        arrayList2.remove(i14);
+                        size = i13 - 1;
+                        i12--;
+                    }
+                    i12++;
+                    width = f9;
+                    fArr = fArr4;
+                }
+                float f13 = width;
+                float[][] fArr5 = fArr;
+                int size2 = arrayList2.size();
+                if (size2 < i11) {
+                    int i15 = i11 - size2;
+                    int i16 = 14;
+                    float f14 = -1.0f;
+                    Arrays.fill(fArr2, 0, Math.min(i15, 14), -1.0f);
+                    int i17 = 0;
+                    int i18 = 0;
+                    while (i17 < i15) {
+                        float f15 = fArr2[i18];
+                        if (f15 == f14) {
+                            f15 = Utilities.c.nextFloat();
+                            fArr2[i18] = f15;
+                        }
+                        int i19 = i18 + 1;
+                        if (i19 == i16) {
+                            i19 = 0;
+                        }
+                        if (!stack.isEmpty()) {
+                            sxaVar = (sxa) stack.pop();
+                        } else {
+                            sxaVar = new Object();
+                        }
+                        sxa sxaVar3 = sxaVar;
+                        int i20 = 0;
+                        while (true) {
+                            ucdVar = Utilities.c;
+                            i7 = i17;
+                            sxaVar3.a = (ucdVar.nextFloat() * f13) + f;
+                            float nextFloat = (ucdVar.nextFloat() * height) + f2;
+                            sxaVar3.b = nextFloat;
+                            int i21 = i20 + 1;
+                            i8 = i19;
+                            float f16 = sxaVar3.a;
+                            if ((f16 < f3 || f16 > f5 || nextFloat < f4 || nextFloat > f6) && i21 < 4) {
+                                i19 = i8;
+                                i20 = i21;
+                                i17 = i7;
+                            }
+                        }
+                        double d = ((f15 * 3.141592653589793d) * 2.0d) - 3.141592653589793d;
+                        sxaVar3.c = (float) Math.cos(d);
+                        sxaVar3.d = (float) Math.sin(d);
+                        sxaVar3.g = 0.0f;
+                        sxaVar3.f = ucdVar.nextInt(2000) + 1000;
+                        sxaVar3.e = (f15 * 6.0f) + 4.0f;
+                        sxaVar3.h = ucdVar.nextInt(length2);
+                        arrayList2.add(sxaVar3);
+                        i17 = i7 + 1;
+                        i18 = i8;
+                        iArr2 = iArr2;
+                        i16 = 14;
+                        f14 = -1.0f;
+                    }
+                    iArr = iArr2;
+                    size2 = arrayList2.size();
+                } else {
+                    iArr = iArr2;
+                }
+                for (int i22 = 0; i22 < length2; i22++) {
+                    iArr[i22] = 0;
+                }
+                int i23 = wxaVar.x;
+                int i24 = 0;
+                while (i24 < size2) {
+                    sxa sxaVar4 = (sxa) arrayList2.get(i24);
+                    float f17 = sxaVar4.a;
+                    float f18 = sxaVar4.b;
+                    int i25 = sxaVar4.h;
+                    float[] fArr6 = fArr5[i25];
+                    int i26 = iArr[i25];
+                    int i27 = i26 + 1;
+                    if (i27 >= fArr6.length) {
+                        i3 = size2;
+                    } else {
+                        fArr6[i26] = f17;
+                        fArr6[i27] = f18;
+                        int i28 = i26 + 2;
+                        float f19 = wxaVar.b[i25];
+                        if (f17 < f19 && (i6 = i26 + 3) < fArr6.length) {
+                            fArr6[i28] = i23 + f17;
+                            fArr6[i6] = f18;
+                            i28 = i26 + 4;
+                        }
+                        float f20 = i23;
+                        float f21 = f20 - f19;
+                        if (f17 > f21) {
+                            int i29 = i28 + 1;
+                            i3 = size2;
+                            if (i29 < fArr6.length) {
+                                fArr6[i28] = f17 - f20;
+                                fArr6[i29] = f18;
+                                i28 += 2;
+                            }
+                        } else {
+                            i3 = size2;
+                        }
+                        if (f18 < f19 && (i5 = i28 + 1) < fArr6.length) {
+                            fArr6[i28] = f17;
+                            fArr6[i5] = f18 + f20;
+                            i28 += 2;
+                        }
+                        if (f18 > f21 && (i4 = i28 + 1) < fArr6.length) {
+                            fArr6[i28] = f17;
+                            fArr6[i4] = f18 - f20;
+                            i28 += 2;
+                        }
+                        iArr[i25] = i28;
+                    }
+                    i24++;
+                    size2 = i3;
+                }
+                for (int i30 = 0; i30 < length2; i30++) {
+                    qd qdVar2 = qdVarArr[i30];
+                    float[] fArr7 = fArr5[i30];
+                    int i31 = iArr[i30];
+                    int i32 = qdVar2.b + i31;
+                    float[] fArr8 = (float[]) qdVar2.c;
+                    if (i32 > fArr8.length) {
+                        fArr8 = Arrays.copyOf((float[]) qdVar2.c, Math.max(i32, fArr8.length << 1));
+                        qdVar2.c = fArr8;
+                    }
+                    System.arraycopy(fArr7, 0, fArr8, qdVar2.b, i31);
+                    qdVar2.b += i31;
+                }
+                i2 = 0;
+            }
+            i10 = i + 1;
+            zxaVar = this;
+            i9 = i2;
         }
-        String str2 = (String) il9Var2;
+        wxa wxaVar2 = (wxa) arrayList.get(i9);
+        wxaVar2.getClass();
+        float[] fArr9 = wxa.C;
+        if (qdVarArr.length == fArr9.length) {
+            for (int i33 = 0; i33 < fArr9.length; i33++) {
+                qd qdVar3 = qdVarArr[i33];
+                Paint paint = wxaVar2.a[i33];
+                int i34 = qdVar3.b;
+                if (i34 > 0) {
+                    canvas.drawPoints((float[]) qdVar3.c, 0, i34, paint);
+                }
+            }
+        }
     }
 }

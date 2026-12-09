@@ -1,96 +1,55 @@
 package defpackage;
+public final class bac {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final long f;
+    public final ur4 g;
+    public final boolean h;
+    public final eu5 i;
+    public final eu5 j;
+    public final int k;
+    public final int l;
+    public final boolean m;
+    public final dac[] n;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class bac extends xfc {
-    public static final int b = 0;
-
-    static {
-        xfc.h(new xfc());
+    public bac(aac aacVar) {
+        this.a = aacVar.a;
+        this.b = aacVar.b;
+        this.c = aacVar.c;
+        this.d = aacVar.d;
+        this.e = aacVar.e;
+        this.f = aacVar.f;
+        ur4 ur4Var = aacVar.g;
+        ur4Var.getClass();
+        this.g = ur4Var;
+        this.h = aacVar.h;
+        this.n = aacVar.i;
+        this.k = aacVar.j;
+        this.i = aacVar.k;
+        this.j = aacVar.l;
+        this.m = aacVar.m;
+        this.l = aacVar.n;
     }
 
-    public static yfc i(TL_wallet.walletTransaction wallettransaction, cac cacVar) {
-        String a;
-        yfc L = yfc.L(bac.class);
-        aac aacVar = new aac(wallettransaction);
-        aacVar.set(wallettransaction);
-        aacVar.id = wallettransaction.id;
-        aacVar.random_id = wallettransaction.random_id;
-        aacVar.gasless = wallettransaction.gasless;
-        aacVar.gaslessMessageBodyHash = wallettransaction.gaslessMessageBodyHash;
-        aacVar.normalMessageBodyHash = wallettransaction.normalMessageBodyHash;
-        aacVar.nft = wallettransaction.nft;
-        L.H = aacVar;
-        L.I = cacVar;
-        TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
-        if (walletTransactionPeer == null) {
-            a = null;
-        } else {
-            a = cacVar.a(walletTransactionPeer.address);
-        }
-        L.m = a;
-        return L;
-    }
-
-    public static boolean j(TL_wallet.walletTransaction wallettransaction, TL_wallet.walletTransaction wallettransaction2) {
-        TL_wallet.walletTransaction wallettransaction3;
-        TL_wallet.walletTransaction wallettransaction4;
-        if (wallettransaction instanceof aac) {
-            wallettransaction3 = ((aac) wallettransaction).a;
-        } else {
-            wallettransaction3 = wallettransaction;
-        }
-        if (wallettransaction2 instanceof aac) {
-            wallettransaction4 = ((aac) wallettransaction2).a;
-        } else {
-            wallettransaction4 = wallettransaction2;
-        }
-        if (wallettransaction3 != wallettransaction4 && !c.z0(wallettransaction, wallettransaction2) && !c.z0(wallettransaction3, wallettransaction4)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        ((dac) view).h((TL_wallet.walletTransaction) yfcVar.H, (cac) yfcVar.I, z);
-    }
-
-    @Override
-    public final boolean c(yfc yfcVar, yfc yfcVar2) {
-        Object obj = yfcVar.H;
-        if (obj instanceof TL_wallet.walletTransaction) {
-            Object obj2 = yfcVar2.H;
-            if (obj2 instanceof TL_wallet.walletTransaction) {
-                return ((TL_wallet.walletTransaction) obj).equals((TL_wallet.walletTransaction) obj2);
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        return new dac(i, nvbVar, context);
-    }
-
-    @Override
-    public final boolean e(yfc yfcVar, yfc yfcVar2) {
-        Object obj = yfcVar.H;
-        if (obj instanceof TL_wallet.walletTransaction) {
-            Object obj2 = yfcVar2.H;
-            if (obj2 instanceof TL_wallet.walletTransaction) {
-                return j((TL_wallet.walletTransaction) obj, (TL_wallet.walletTransaction) obj2);
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
+    public final aac a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        obj.f = this.f;
+        obj.g = this.g;
+        obj.h = this.h;
+        obj.i = this.n;
+        obj.j = this.k;
+        obj.k = this.i;
+        obj.l = this.j;
+        obj.m = this.m;
+        obj.n = this.l;
+        return obj;
     }
 }

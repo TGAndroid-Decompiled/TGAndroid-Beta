@@ -1,15 +1,45 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class fu1 extends qj8 {
-    public final gw1 a;
+import java.util.ArrayList;
+public final class fu1 extends xk8 {
+    public final ArrayList a;
+    public final boolean[] b;
+    public final kw1 c;
 
-    public fu1(gw1 gw1Var) {
-        this.a = gw1Var;
+    public fu1(kw1 kw1Var, ArrayList arrayList, boolean[] zArr) {
+        this.c = kw1Var;
+        this.a = arrayList;
+        this.b = zArr;
     }
 
     @Override
-    public final xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.a.c7(k97Var, fileLocation, i, z, false);
+    public final void L(int i, gnc gncVar, boolean z, int i2, int i3, boolean z2) {
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (!this.b[size]) {
+                arrayList.remove(size);
+            }
+        }
+        this.c.Cb(i2, arrayList, z, z2);
+    }
+
+    @Override
+    public final boolean T() {
+        return false;
+    }
+
+    @Override
+    public final zs5 k(int i) {
+        return null;
+    }
+
+    @Override
+    public final boolean w(int i) {
+        return this.b[i];
+    }
+
+    @Override
+    public final int D(int i, gnc gncVar) {
+        return i;
     }
 }

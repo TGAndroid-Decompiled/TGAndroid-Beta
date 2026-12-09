@@ -1,167 +1,241 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Color;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
+import android.widget.FrameLayout;
 import android.widget.TextView;
-import java.util.HashMap;
-public class m59 extends qy0 {
-    public final Bitmap h1;
-    public final TextView i1;
-    public final TextView j1;
-    public final TextView k1;
-    public final int l1;
-    public final g99 m1;
-    public boolean n1;
-    public int o1;
+import org.telegram.tgnet.TLRPC;
+public final class m59 extends FrameLayout {
+    public int E;
+    public boolean F;
+    public t63 G;
+    public by7 H;
+    public by7 I;
+    public yh6 J;
+    public k59 K;
+    public TextView L;
+    public boolean M;
+    public TLRPC.User N;
+    public int O;
+    public boolean P;
+    public j59 Q;
+    public zh6 R;
+    public VelocityTracker a;
+    public int b;
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public AnimatorSet h;
+    public Rect n;
+    public boolean r;
+    public AnimatorSet s;
+    public i59 w;
+    public boolean x;
+    public int y;
 
-    public m59(Context context, String str, String str2, String str3, boolean z) {
-        super(1, (nvb) null, context, false);
-        Bitmap bitmap;
-        F();
-        this.O = str;
-        this.P = true;
-        h51 h51Var = new h51(context, (byte) 4);
-        h51Var.setScaleType(ImageView.ScaleType.FIT_XY);
-        h51Var.setOutlineProvider(new mj((byte) 12));
-        h51Var.setClipToOutline(true);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(0, ul.M(16.0f), 0, 0);
-        Bitmap bitmap2 = this.h1;
-        try {
-            HashMap hashMap = new HashMap();
-            hashMap.put(q54.a, x64.M);
-            hashMap.put(q54.c, 0);
-            wrb wrbVar = new wrb((byte) 0);
-            bitmap = wrbVar.a(str2, 768, 768, hashMap, bitmap2, 1.0f, -1, -16777216);
-            this.l1 = wrbVar.e;
-        } catch (Exception e) {
-            if4.g(e, true);
-            bitmap = null;
+    public final void a() {
+        i59 i59Var = this.w;
+        if (this.r) {
+            return;
         }
-        this.h1 = bitmap;
-        h51Var.setImageBitmap(bitmap);
-        ?? imageView = new ImageView(context);
-        this.m1 = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView.setBackgroundColor(-1);
-        r68 r68Var = new r68(this, context, h51Var);
-        r68Var.addView(h51Var, n0f.c(-1.0f, -1));
-        r68Var.addView((View) imageView, n0f.e(60, 60, 17));
-        linearLayout.addView(r68Var, n0f.t(220, 220, 1, 30, 0, 30, 0));
-        TextView textView = new TextView(context);
-        this.i1 = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setText(str3);
-        textView.setGravity(1);
-        linearLayout.addView(textView, n0f.d(-1, -2.0f, 0, 40.0f, 8.0f, 40.0f, 8.0f));
-        TextView textView2 = new TextView(context);
-        this.j1 = textView2;
-        textView2.setPadding(ul.M(34.0f), 0, ul.M(34.0f), 0);
-        textView2.setGravity(17);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(ul.o());
-        textView2.setText(fg6.M0(2131745121, null));
-        textView2.setOnClickListener(new x39(this, context, (byte) 2));
-        linearLayout.addView(textView2, n0f.t(-1, 48, 80, 16, 15, 16, 3));
-        if (z) {
-            TextView textView3 = new TextView(context);
-            this.k1 = textView3;
-            textView3.setPadding(ul.M(34.0f), 0, ul.M(34.0f), 0);
-            textView3.setGravity(17);
-            textView3.setTextSize(1, 14.0f);
-            textView3.setText(fg6.M0(2131745131, null));
-            textView3.setOnClickListener(new x39(str2, context, (byte) 3));
-            linearLayout.addView(textView3, n0f.t(-1, 48, 80, 16, 3, 16, 16));
+        this.r = true;
+        AnimatorSet animatorSet = this.s;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.s = null;
         }
-        updateColors();
-        ScrollView scrollView = new ScrollView(context);
-        scrollView.addView(linearLayout);
-        this.N = scrollView;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.s = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(i59Var, View.TRANSLATION_Y, bm.M(10.0f) + i59Var.getMeasuredHeight()));
+        if (this.F) {
+            float measuredHeight = i59Var.getMeasuredHeight();
+            this.s.setDuration(Math.max(60, (int) (((measuredHeight - i59Var.getTranslationY()) * 250.0f) / measuredHeight)));
+            this.F = false;
+        } else {
+            this.s.setDuration(250L);
+        }
+        this.s.setInterpolator(t63.f);
+        this.s.addListener(new l59(this, (byte) 2));
+        dv7.e().k(dv7.l1, 512);
+        this.s.start();
+    }
+
+    public final boolean b(MotionEvent motionEvent, boolean z) {
+        float translationY;
+        i59 i59Var = this.w;
+        if (!this.r) {
+            if (motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.f && !this.e && motionEvent.getPointerCount() == 1)) {
+                this.b = (int) motionEvent.getX();
+                int y = (int) motionEvent.getY();
+                this.c = y;
+                if (y >= i59Var.getTop() && this.b >= i59Var.getLeft() && this.b <= i59Var.getRight()) {
+                    this.d = motionEvent.getPointerId(0);
+                    this.e = true;
+                    AnimatorSet animatorSet = this.h;
+                    if (animatorSet != null) {
+                        animatorSet.cancel();
+                        this.h = null;
+                    }
+                    VelocityTracker velocityTracker = this.a;
+                    if (velocityTracker != null) {
+                        velocityTracker.clear();
+                    }
+                } else {
+                    requestDisallowInterceptTouchEvent(true);
+                    a();
+                    return true;
+                }
+            } else {
+                float f = 0.0f;
+                if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.d) {
+                    if (this.a == null) {
+                        this.a = VelocityTracker.obtain();
+                    }
+                    float abs = Math.abs((int) (motionEvent.getX() - this.b));
+                    float y2 = ((int) motionEvent.getY()) - this.c;
+                    this.a.addMovement(motionEvent);
+                    if (this.e && !this.f && y2 > 0.0f && y2 / 3.0f > Math.abs(abs) && Math.abs(y2) >= this.E) {
+                        this.c = (int) motionEvent.getY();
+                        this.e = false;
+                        this.f = true;
+                        requestDisallowInterceptTouchEvent(true);
+                    } else if (this.f) {
+                        float translationY2 = i59Var.getTranslationY() + y2;
+                        if (translationY2 >= 0.0f) {
+                            f = translationY2;
+                        }
+                        i59Var.setTranslationY(f);
+                        this.c = (int) motionEvent.getY();
+                    }
+                } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.d && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
+                    VelocityTracker velocityTracker2 = this.a;
+                    if (velocityTracker2 == null) {
+                        velocityTracker2 = VelocityTracker.obtain();
+                        this.a = velocityTracker2;
+                    }
+                    velocityTracker2.computeCurrentVelocity(1000);
+                    float translationY3 = i59Var.getTranslationY();
+                    if (!this.f && translationY3 == 0.0f) {
+                        this.e = false;
+                        this.f = false;
+                    } else {
+                        float xVelocity = this.a.getXVelocity();
+                        float yVelocity = this.a.getYVelocity();
+                        if ((i59Var.getTranslationY() < bm.c1(false, 0.8f) && (yVelocity < 3500.0f || Math.abs(yVelocity) < Math.abs(xVelocity))) || (yVelocity < 0.0f && Math.abs(yVelocity) >= 3500.0f)) {
+                            AnimatorSet animatorSet2 = new AnimatorSet();
+                            this.h = animatorSet2;
+                            animatorSet2.playTogether(ObjectAnimator.ofFloat(i59Var, View.TRANSLATION_Y, 0.0f));
+                            this.h.setDuration((int) ((Math.max(0.0f, translationY) / bm.c1(false, 0.8f)) * 150.0f));
+                            this.h.setInterpolator(t63.g);
+                            this.h.addListener(new l59(this, (byte) 0));
+                            dv7.e().k(dv7.l1, 512);
+                            this.h.start();
+                        } else {
+                            this.F = true;
+                            a();
+                        }
+                        this.f = false;
+                    }
+                    VelocityTracker velocityTracker3 = this.a;
+                    if (velocityTracker3 != null) {
+                        velocityTracker3.recycle();
+                        this.a = null;
+                    }
+                    this.d = -1;
+                }
+            }
+            if ((!z && this.e) || this.f) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void c(boolean r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m59.c(boolean):void");
     }
 
     @Override
-    public final void l0() {
-        super.l0();
-        try {
-            int i = svb.Hi;
-            int i2 = svb.Di;
-            int w0 = (svb.w0(i2, this.H0) * 17) + (svb.w0(i, this.H0) * 31);
-            int i3 = svb.Fi;
-            int w02 = (svb.w0(i3, this.H0) * 13) + w0;
-            int i4 = svb.i6;
-            int w03 = (svb.w0(i4, this.H0) * 7) + w02;
-            int i5 = svb.y6;
-            int w04 = (svb.w0(i5, this.H0) * 5) + w03;
-            int i6 = svb.G6;
-            int w05 = (svb.w0(i6, this.H0) * 3) + w04;
-            int i7 = svb.h5;
-            int w06 = w05 + svb.w0(i7, this.H0);
-            if (this.n1 && w06 == this.o1) {
-                return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.r) {
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public View getCustomView() {
+        return this.Q;
+    }
+
+    public boolean getRadiusSet() {
+        return this.M;
+    }
+
+    public float getValue() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m59.getValue():float");
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.r || b(motionEvent, true)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean r9, int r10, int r11, int r12, int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m59.onLayout(boolean, int, int, int, int):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        m59 m59Var;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        getRootView();
+        getWindowVisibleDisplayFrame(this.n);
+        setMeasuredDimension(size, size2);
+        i59 i59Var = this.w;
+        i59Var.measure(View.MeasureSpec.makeMeasureSpec((this.y << 1) + size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+        int childCount = getChildCount();
+        int i3 = 0;
+        while (i3 < childCount) {
+            View childAt = this.getChildAt(i3);
+            if (childAt.getVisibility() != 8 && childAt != i59Var) {
+                m59Var = this;
+                m59Var.measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(size, 1073741824), 0, View.MeasureSpec.makeMeasureSpec(size2, 1073741824), 0);
+            } else {
+                m59Var = this;
             }
-            this.n1 = true;
-            this.o1 = w06;
-            TextView textView = this.j1;
-            if (textView != null) {
-                textView.setTextColor(svb.w0(i, this.H0));
-                svb.H1(textView.getBackground(), svb.w0(i2, this.H0), false);
-                svb.H1(textView.getBackground(), svb.w0(i3, this.H0), true);
-            }
-            TextView textView2 = this.k1;
-            if (textView2 != null) {
-                textView2.setTextColor(svb.w0(i2, this.H0));
-                svb.H1(textView2.getBackground(), qo2.o(svb.w0(i2, this.H0), Math.min(255, Color.alpha(svb.w0(i4, this.H0)) << 1)), true);
-            }
-            TextView textView3 = this.i1;
-            if (textView3 != null) {
-                textView3.setTextColor(svb.w0(i5, this.H0));
-            }
-            iy0 iy0Var = this.k0;
-            if (iy0Var != null) {
-                iy0Var.setTextColor(svb.w0(i6, this.H0));
-            }
-            o0(svb.w0(i7, this.H0));
-        } catch (Exception e) {
-            if4.g(e, true);
+            i3++;
+            this = m59Var;
         }
     }
 
-    public final void updateColors() {
-        int w0 = svb.w0(svb.Hi, this.H0);
-        TextView textView = this.j1;
-        textView.setTextColor(w0);
-        int M = ul.M(24.0f);
-        int i = svb.Di;
-        int w02 = svb.w0(i, this.H0);
-        int w03 = svb.w0(svb.Fi, this.H0);
-        textView.setBackground(svb.i0(M, M, M, M, w02, w03, w03));
-        TextView textView2 = this.k1;
-        if (textView2 != null) {
-            textView2.setTextColor(svb.w0(i, this.H0));
-            textView2.setBackground(svb.f0(qo2.o(svb.w0(i, this.H0), Math.min(255, Color.alpha(svb.w0(svb.i6, this.H0)) << 1)), 7, -1));
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.r && !b(motionEvent, false)) {
+            return false;
         }
-        int i2 = svb.y6;
-        int w04 = svb.w0(i2, this.H0);
-        TextView textView3 = this.i1;
-        textView3.setTextColor(w04);
-        textView3.setTextColor(svb.w0(i2, this.H0));
-        iy0 iy0Var = this.k0;
-        if (iy0Var != null) {
-            iy0Var.setTextColor(svb.w0(svb.G6, this.H0));
-        }
-        o0(svb.w0(svb.h5, this.H0));
+        return true;
     }
 
-    public final void y0() {
-        g99 g99Var = this.m1;
-        g99Var.setAutoRepeat(true);
-        g99Var.f(2131624170, 60, 60, null);
-        g99Var.d();
+    @Override
+    public final void requestDisallowInterceptTouchEvent(boolean z) {
+        if (this.e && !this.f) {
+            onTouchEvent(null);
+        }
+        super.requestDisallowInterceptTouchEvent(z);
     }
 }

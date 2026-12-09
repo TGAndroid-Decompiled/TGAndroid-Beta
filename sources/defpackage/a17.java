@@ -1,15 +1,6 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Bundle;
-public final class a17 {
-    public byte a = 1;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public Bundle e;
-
-    public a17() {
-        this.b = Build.VERSION.SDK_INT >= 30;
-    }
+import android.widget.TextView;
+public final class a17 extends ig9 {
+    public TextView v;
 }

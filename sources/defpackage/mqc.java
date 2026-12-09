@@ -1,45 +1,38 @@
 package defpackage;
 
 import android.view.View;
-public final class mqc implements rd9, sd9 {
-    public final sqc a;
-
-    public mqc(sqc sqcVar) {
-        this.a = sqcVar;
-    }
-
+import java.util.ArrayList;
+public final class mqc implements View.OnAttachStateChangeListener {
     @Override
-    public final void c(float f, float f2, int i, View view) {
-        sqc sqcVar = this.a;
-        rqc rqcVar = sqcVar.E;
-        if (rqcVar == null || rqcVar.b()) {
-            qqc qqcVar = (qqc) view;
-            if (i == sqcVar.G && sqcVar.E != null) {
-                return;
+    public final void onViewAttachedToWindow(View view) {
+        lqc a;
+        nqc nqcVar = (nqc) view.getTag(2131296699);
+        if (nqcVar != null && (a = ccf.a(view, nqcVar)) != null) {
+            ArrayList arrayList = nqcVar.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((ug9) a.a.b).add((p35) obj);
             }
-            gkc gkcVar = sqcVar.m0;
-            if (gkcVar != null && ((Boolean) gkcVar.f(Integer.valueOf(qqcVar.a.a), Integer.valueOf(i))).booleanValue()) {
-                return;
-            }
-            sqcVar.e(qqcVar.a.a, i);
         }
     }
 
     @Override
-    public final boolean d(int i, View view) {
-        gkc gkcVar = this.a.b;
-        if (gkcVar == null) {
-            return false;
+    public final void onViewDetachedFromWindow(View view) {
+        lqc lqcVar;
+        nqc nqcVar = (nqc) view.getTag(2131296699);
+        if (nqcVar != null && (lqcVar = nqcVar.b) != null) {
+            ArrayList arrayList = nqcVar.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((ug9) lqcVar.a.b).remove((p35) obj);
+            }
+            nqcVar.b = null;
         }
-        return ((Boolean) gkcVar.f(Integer.valueOf(((qqc) view).a.a), view)).booleanValue();
-    }
-
-    @Override
-    public final boolean o0(View view) {
-        return false;
-    }
-
-    @Override
-    public final void Q(View view, float f, float f2) {
     }
 }

@@ -1,35 +1,31 @@
 package defpackage;
-public enum x3c extends m4c {
+public enum x3c extends g5c {
     public x3c() {
-        super("DoctypePublicIdentifier_singleQuoted", 57);
+        super("Rcdata", 2);
     }
 
     @Override
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        n1c n1cVar = w1cVar.m;
-        char d = pl1Var.d();
-        if (d != 0) {
-            if (d != '\'') {
-                h2c h2cVar = m4c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        n1cVar.f.append(d);
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        char i = ul1Var.i();
+        if (i != 0) {
+            if (i != '&') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        q2cVar.h(ul1Var.g('&', '<', 0));
+                        return;
+                    } else {
+                        q2cVar.g(new i2c());
                         return;
                     }
-                    w1cVar.l(this);
-                    w1cVar.j();
-                    w1cVar.c = h2cVar;
-                    return;
                 }
-                w1cVar.m(this);
-                w1cVar.j();
-                w1cVar.c = h2cVar;
+                q2cVar.a(g5c.s);
                 return;
             }
-            w1cVar.c = m4c.w0;
+            q2cVar.a(g5c.d);
             return;
         }
-        w1cVar.m(this);
-        n1cVar.f.append((char) 65533);
+        q2cVar.m(this);
+        ul1Var.a();
+        q2cVar.f((char) 65533);
     }
 }

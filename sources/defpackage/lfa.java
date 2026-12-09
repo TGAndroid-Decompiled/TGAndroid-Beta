@@ -1,91 +1,84 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public final class lfa implements Iterator, bz2 {
-    public byte a;
-    public Object b;
-    public bz2 c;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.tgnet.TLRPC;
+public final class lfa {
+    public String e;
+    public String f;
+    public String g;
+    public long h;
+    public long i;
+    public int j;
+    public double k;
+    public long l;
+    public long m;
+    public final qfa o;
+    public final HashMap a = new HashMap();
+    public final HashMap b = new HashMap();
+    public final HashMap c = new HashMap();
+    public final ArrayList d = new ArrayList();
+    public int n = Integer.MAX_VALUE;
 
-    public final RuntimeException a() {
-        byte b = this.a;
-        if (b != 4) {
-            if (b != 5) {
-                return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
-            }
-            return new IllegalStateException("Iterator has failed.");
+    public lfa(qfa qfaVar) {
+        this.o = qfaVar;
+    }
+
+    public final void a(String str, long j, float f) {
+        this.b.put(str, Float.valueOf(f));
+        Long valueOf = Long.valueOf(j);
+        HashMap hashMap = this.c;
+        hashMap.put(str, valueOf);
+        this.i = 0L;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            this.i = ((Long) entry.getValue()).longValue() + this.i;
         }
-        return new NoSuchElementException();
-    }
-
-    public final void c(Object obj, hl9 hl9Var) {
-        this.b = obj;
-        this.a = (byte) 3;
-        this.c = hl9Var;
-    }
-
-    @Override
-    public final oz2 getContext() {
-        return c54.a;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        byte b;
-        while (true) {
-            b = this.a;
-            if (b != 0) {
-                break;
-            }
-            this.a = (byte) 5;
-            bz2 bz2Var = this.c;
-            bz2Var.getClass();
-            this.c = null;
-            bz2Var.resumeWith(chc.a);
-        }
-        if (b != 1) {
-            if (b == 2 || b == 3) {
-                return true;
-            }
-            if (b == 4) {
-                return false;
-            }
-            throw a();
-        }
-        throw null;
-    }
-
-    @Override
-    public final Object next() {
-        byte b = this.a;
-        if (b != 0 && b != 1) {
-            if (b != 2) {
-                if (b == 3) {
-                    this.a = (byte) 0;
-                    Object obj = this.b;
-                    this.b = null;
-                    return obj;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j2 = this.i;
+        long j3 = this.m;
+        if (j2 != j3) {
+            long j4 = this.l;
+            if (elapsedRealtime != j4) {
+                double d = (j2 - j3) / ((elapsedRealtime - j4) / 1000.0d);
+                double d2 = this.k;
+                if (d2 == 0.0d) {
+                    this.k = d;
+                } else {
+                    d = (d * 0.01d) + (0.99d * d2);
+                    this.k = d;
                 }
-                throw a();
+                this.n = (int) (((this.h - j2) * 1000) / d);
+                this.m = j2;
+                this.l = elapsedRealtime;
             }
-            this.a = (byte) 1;
-            throw null;
-        } else if (hasNext()) {
-            return next();
-        } else {
-            ka5.n();
-            return null;
+        }
+        int i = (int) ((((float) j2) / ((float) this.h)) * 100.0f);
+        if (this.j != i) {
+            this.j = i;
+            this.o.getNotificationCenter().k(dv7.y1, this.e);
         }
     }
 
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        i6f.b(obj);
-        this.a = (byte) 4;
+    public final void b() {
+        TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet = new TLRPC.TL_stickers_createStickerSet();
+        tL_stickers_createStickerSet.user_id = new TLRPC.TL_inputUserSelf();
+        tL_stickers_createStickerSet.title = this.f;
+        tL_stickers_createStickerSet.short_name = this.e;
+        String str = this.g;
+        if (str != null) {
+            tL_stickers_createStickerSet.software = str;
+            tL_stickers_createStickerSet.flags |= 8;
+        }
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            TLRPC.TL_inputStickerSetItem tL_inputStickerSetItem = ((jfa) arrayList.get(i)).f;
+            if (tL_inputStickerSetItem != null) {
+                tL_stickers_createStickerSet.stickers.add(tL_inputStickerSetItem);
+            }
+        }
+        this.o.getConnectionsManager().sendRequest(tL_stickers_createStickerSet, new kfa(this, tL_stickers_createStickerSet));
     }
 }

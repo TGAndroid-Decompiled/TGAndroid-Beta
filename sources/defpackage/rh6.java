@@ -1,42 +1,96 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class rh6 implements RequestDelegate {
-    public final byte a;
-    public final zh6 b;
+import android.content.Context;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.tgnet.SerializedData;
+public final class rh6 {
+    public static SparseIntArray b;
+    public static final rh6 c = new rh6();
+    public final SparseArray a;
 
-    public rh6(zh6 zh6Var, byte b) {
-        this.a = b;
-        this.b = zh6Var;
+    public rh6(qh6 qh6Var) {
+        SparseArray sparseArray = qh6Var.a;
+        this.a = sparseArray == null ? new SparseArray() : sparseArray;
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        zh6 zh6Var = this.b;
-        switch (b) {
-            case 0:
-                if (tL_error == null) {
-                    zh6Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    return;
+    public static SparseArray c(Context context, String str, SparseArray sparseArray) {
+        BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getAssets().open(str));
+        try {
+            SerializedData serializedData = new SerializedData(bufferedInputStream);
+            int readInt32 = serializedData.readInt32(true);
+            int i = 0;
+            if (sparseArray == null) {
+                sparseArray = new SparseArray(readInt32);
+                while (i < readInt32) {
+                    sparseArray.append(serializedData.readInt32(true), serializedData.readString(true));
+                    i++;
                 }
-                return;
-            case 1:
-                if (tL_error == null) {
-                    zh6Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    return;
+            } else {
+                while (i < readInt32) {
+                    sparseArray.put(serializedData.readInt32(true), serializedData.readString(true));
+                    i++;
                 }
-                return;
-            default:
-                if (tLObject instanceof TLRPC.TL_messages_affectedMessages) {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    zh6Var.getMessagesController().X3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
-                    return;
-                }
-                zh6Var.getClass();
-                return;
+            }
+            bufferedInputStream.close();
+            return sparseArray;
+        } catch (Throwable th) {
+            try {
+                bufferedInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
         }
+    }
+
+    public final String a(String str) {
+        if (str != null) {
+            return (String) this.a.get(str.hashCode());
+        }
+        return null;
+    }
+
+    public final String b(int i, Context context, String str) {
+        String str2;
+        if (str != null) {
+            str2 = a(str);
+        } else {
+            str2 = null;
+        }
+        if (str2 == null && i != 0) {
+            if (context != null && i != 0) {
+                SparseIntArray sparseIntArray = b;
+                if (sparseIntArray == null) {
+                    try {
+                        BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getResources().getAssets().open("string_resource_ids.bin"));
+                        SerializedData serializedData = new SerializedData(bufferedInputStream);
+                        int readInt32 = serializedData.readInt32(true);
+                        SparseIntArray sparseIntArray2 = new SparseIntArray(readInt32);
+                        for (int i2 = 0; i2 < readInt32; i2++) {
+                            sparseIntArray2.append(serializedData.readInt32(true), serializedData.readInt32(true));
+                        }
+                        bufferedInputStream.close();
+                        b = sparseIntArray2;
+                        sparseIntArray = sparseIntArray2;
+                    } catch (IOException e) {
+                        bqb.f(e);
+                        return null;
+                    }
+                }
+                int i3 = sparseIntArray.get(i);
+                if (i3 != 0) {
+                    return (String) this.a.get(i3);
+                }
+            }
+            return null;
+        }
+        return str2;
+    }
+
+    public rh6() {
+        this.a = new SparseArray();
     }
 }

@@ -1,17 +1,24 @@
 package defpackage;
-public final class ake implements nx7 {
-    public static final ake a = new Object();
 
-    static {
-        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)));
+import android.os.Bundle;
+public final class ake extends kid {
+    public final qh0 g;
+
+    public ake(qh0 qh0Var, int i, Bundle bundle) {
+        super(qh0Var, i, bundle);
+        this.g = qh0Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final boolean a() {
+        this.g.o.a(bv2.f);
+        return true;
+    }
+
+    @Override
+    public final void b(bv2 bv2Var) {
+        qh0 qh0Var = this.g;
+        qh0Var.o.a(bv2Var);
+        qh0Var.s(bv2Var);
     }
 }

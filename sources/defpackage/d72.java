@@ -1,158 +1,187 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class d72 extends ue9 {
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class d72 extends fse {
     public final byte a;
-    public boolean b;
+    public final Object b;
     public final Object c;
 
-    public d72(syc sycVar) {
-        this.a = (byte) 1;
-        this.c = sycVar;
-        this.b = false;
+    public d72(Object[] objArr, Object[] objArr2) {
+        this.a = (byte) 0;
+        this.b = objArr;
+        this.c = objArr2;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        md9 md9Var;
-        int topScrollOffset;
-        int topScrollOffset2;
+    public final boolean a(int i, int i2) {
         byte b = this.a;
-        boolean z = false;
-        Object obj = this.c;
+        Object obj = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                x62 x62Var = chatAttachAlertPhotoLayout.Q;
-                b32 b32Var = chatAttachAlertPhotoLayout.d;
-                if (i == 0) {
-                    int q0 = b32Var.q0();
-                    int i2 = b32Var.s;
-                    if (((b32Var.f3.b[0] - i2) - q0) + i2 < b32Var.N0() && (md9Var = (md9) x62Var.L(0)) != null) {
-                        View view = md9Var.a;
-                        int top = view.getTop();
-                        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
-                        if (top > topScrollOffset) {
-                            int top2 = view.getTop();
-                            topScrollOffset2 = chatAttachAlertPhotoLayout.getTopScrollOffset();
-                            x62Var.A0(0, top2 - topScrollOffset2, null);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
+                Object obj3 = ((Object[]) obj)[i];
+                Object obj4 = ((Object[]) obj2)[i2];
+                if (obj3 != obj4 && (!(obj3 instanceof Integer) || !obj3.equals(obj4))) {
+                    return false;
                 }
-                return;
+                return true;
             case 1:
-                if (i == 0 && this.b) {
-                    this.b = false;
-                    ((syc) obj).g();
-                    return;
+                if (((km3) ((mm3) obj2).O.get(i)).a != ((km3) ((ArrayList) obj).get(i2)).a) {
+                    return false;
                 }
-                return;
+                return true;
+            case 2:
+            case 3:
+            case 4:
+                return true;
+            case 5:
+                return b(i, i2);
+            case 6:
+                return true;
             default:
-                jhb jhbVar = (jhb) obj;
-                ce9 ce9Var = jhbVar.f;
-                if (i == 1) {
-                    ohb ohbVar = jhbVar.a0;
-                    int i3 = ohb.T1;
-                    if (ohbVar.d && jhbVar.y != null) {
-                        ohbVar.A0();
+                return false;
+        }
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        TLRPC.TL_contact tL_contact;
+        String str;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Object obj3 = ((Object[]) obj2)[i];
+                Object obj4 = ((Object[]) obj)[i2];
+                if ((obj3 instanceof xw4) && (obj4 instanceof xw4)) {
+                    xw4 xw4Var = (xw4) obj3;
+                    xw4 xw4Var2 = (xw4) obj4;
+                    if (xw4Var.a == xw4Var2.a && xw4Var.c == xw4Var2.c) {
+                        return true;
                     }
-                }
-                if (i == 0) {
-                    jhbVar.T = !ce9Var.canScrollVertically(-1);
-                    ce9Var.canScrollVertically(1);
+                } else if (obj3 == obj4) {
+                    return true;
                 } else {
-                    z = true;
+                    if ((obj3 instanceof Integer) && obj3.equals(obj4)) {
+                        return true;
+                    }
                 }
-                jhbVar.N = z;
-                return;
+                return false;
+            case 1:
+                km3 km3Var = (km3) ((mm3) obj).O.get(i);
+                km3 km3Var2 = (km3) ((ArrayList) obj2).get(i2);
+                TLRPC.Dialog dialog = km3Var.c;
+                int i3 = km3Var.a;
+                int i4 = km3Var2.a;
+                TLRPC.Dialog dialog2 = km3Var2.c;
+                if (i3 == i4) {
+                    if (i3 == 0) {
+                        if (dialog != null && dialog2 != null && dialog.id == dialog2.id && km3Var.h == km3Var2.h && km3Var.f == km3Var2.f && km3Var.g == km3Var2.g) {
+                            return true;
+                        }
+                    } else if (i3 == 14) {
+                        if (dialog != null && dialog2 != null && dialog.id == dialog2.id && dialog.isFolder == dialog2.isFolder) {
+                            return true;
+                        }
+                    } else if (i3 == 4) {
+                        TLRPC.RecentMeUrl recentMeUrl = km3Var.d;
+                        if (recentMeUrl != null && km3Var2.d != null && (str = recentMeUrl.url) != null && str.equals(str)) {
+                            return true;
+                        }
+                    } else if (i3 == 6) {
+                        TLRPC.TL_contact tL_contact2 = km3Var.e;
+                        if (tL_contact2 != null && (tL_contact = km3Var2.e) != null && tL_contact2.user_id == tL_contact.user_id) {
+                            return true;
+                        }
+                    } else if (i3 == 5) {
+                        if (km3Var.j == km3Var2.j) {
+                            return true;
+                        }
+                    } else if (i3 != 10) {
+                        return true;
+                    }
+                }
+                return false;
+            case 2:
+                return ((Integer) ((ArrayList) obj2).get(i)).equals(((k34) obj).n.get(i2));
+            case 3:
+                if (((Long) ((ArrayList) obj2).get(i)).longValue() == ((c05) ((g05) obj).j1.get(i2)).a) {
+                    return true;
+                }
+                return false;
+            case 4:
+                fh5 fh5Var = (fh5) obj;
+                ArrayList arrayList = (ArrayList) obj2;
+                if (i >= arrayList.size() || i2 >= fh5Var.e.size()) {
+                    return false;
+                }
+                return ((ve2) arrayList.get(i)).equals(fh5Var.e.get(i2));
+            case 5:
+                return Objects.equals(((ArrayList) obj2).get(i), ((cf9) obj).n.get(i2));
+            case 6:
+                return ((Long) ((ArrayList) obj2).get(i)).equals(((m9a) obj).w0.get(i2));
+            default:
+                if (((v8c) ((ArrayList) obj2).get(i)).a() == ((v8c) ((u8c) obj).c.get(i2)).a()) {
+                    return true;
+                }
+                return false;
         }
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        float f;
+    public final int c() {
         byte b = this.a;
         Object obj = this.c;
         switch (b) {
             case 0:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                m72 m72Var = chatAttachAlertPhotoLayout.S;
-                b32 b32Var = chatAttachAlertPhotoLayout.d;
-                x62 x62Var = chatAttachAlertPhotoLayout.Q;
-                if (x62Var.getChildCount() > 0) {
-                    b32Var.q1(chatAttachAlertPhotoLayout, i2);
-                    if (m72Var.b() > 30) {
-                        boolean z = this.b;
-                        boolean z2 = b32Var.S0;
-                        if (z != z2) {
-                            this.b = z2;
-                            if (z2) {
-                                f = 1.0f;
-                            } else {
-                                f = 0.0f;
-                            }
-                            ObjectAnimator objectAnimator = chatAttachAlertPhotoLayout.A1;
-                            if (objectAnimator != null) {
-                                objectAnimator.cancel();
-                            }
-                            jd9 fastScroll = x62Var.getFastScroll();
-                            if (f > 0.0f) {
-                                fastScroll.setIsVisible(m72Var.E(x62Var));
-                            }
-                            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(fastScroll, View.ALPHA, fastScroll.getAlpha(), f);
-                            chatAttachAlertPhotoLayout.A1 = ofFloat;
-                            ofFloat.setDuration(100L);
-                            chatAttachAlertPhotoLayout.A1.start();
-                        }
-                    } else {
-                        ObjectAnimator objectAnimator2 = chatAttachAlertPhotoLayout.A1;
-                        if (objectAnimator2 != null) {
-                            objectAnimator2.cancel();
-                        }
-                        x62Var.getFastScroll().setAlpha(0.0f);
-                    }
-                    if (i2 != 0) {
-                        chatAttachAlertPhotoLayout.k0();
-                        return;
-                    }
-                    return;
-                }
-                return;
+                return ((Object[]) obj).length;
             case 1:
-                if (i != 0 || i2 != 0) {
-                    this.b = true;
-                    return;
-                }
-                return;
+                return ((ArrayList) this.b).size();
+            case 2:
+                return ((k34) obj).n.size();
+            case 3:
+                return ((g05) obj).j1.size();
+            case 4:
+                return ((fh5) obj).e.size();
+            case 5:
+                return ((cf9) obj).n.size();
+            case 6:
+                return ((m9a) obj).w0.size();
             default:
-                jhb jhbVar = (jhb) obj;
-                ohb ohbVar = jhbVar.a0;
-                ce9 ce9Var = jhbVar.f;
-                boolean canScrollVertically = ce9Var.canScrollVertically(1);
-                if (canScrollVertically != this.b) {
-                    jhbVar.r.invalidate();
-                    this.b = canScrollVertically;
-                }
-                jhbVar.e.invalidate();
-                int i3 = ohb.T1;
-                ohbVar.b.invalidate();
-                if (jhbVar.a == 6 && ce9Var.getChildCount() > 0 && RecyclerView.S(ce9Var.getChildAt(0)) >= qh7.s1(ohbVar.a).O1().L.size()) {
-                    qh7.s1(ohbVar.a).O1().R();
-                    return;
-                }
-                return;
+                return ((u8c) obj).c.size();
         }
     }
 
-    public d72(FrameLayout frameLayout, byte b) {
+    @Override
+    public final int d() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Object[]) obj).length;
+            case 1:
+                return ((mm3) this.c).O.size();
+            case 2:
+                return ((ArrayList) obj).size();
+            case 3:
+                return ((ArrayList) obj).size();
+            case 4:
+                return ((ArrayList) obj).size();
+            case 5:
+                return ((ArrayList) obj).size();
+            case 6:
+                return ((ArrayList) obj).size();
+            default:
+                return ((ArrayList) obj).size();
+        }
+    }
+
+    public d72(Object obj, ArrayList arrayList, byte b) {
         this.a = b;
-        this.c = frameLayout;
+        this.c = obj;
+        this.b = arrayList;
     }
 }

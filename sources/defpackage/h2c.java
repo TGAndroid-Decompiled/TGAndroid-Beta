@@ -1,11 +1,21 @@
 package defpackage;
-public enum h2c extends m4c {
+public final class h2c extends zz5 {
+    public final StringBuilder e;
+    public final StringBuilder f;
+    public final StringBuilder g;
+
     public h2c() {
-        super("Data", 0);
+        super(1, (byte) 2);
+        this.e = new StringBuilder();
+        this.f = new StringBuilder();
+        this.g = new StringBuilder();
     }
 
     @Override
-    public final void c(defpackage.w1c r7, defpackage.pl1 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h2c.c(w1c, pl1):void");
+    public final zz5 s() {
+        zz5.t(this.e);
+        zz5.t(this.f);
+        zz5.t(this.g);
+        return this;
     }
 }

@@ -1,10 +1,6 @@
 package defpackage;
-public abstract class jlc {
-    public boolean a() {
-        return false;
-    }
 
-    public boolean b(int[] iArr) {
-        return false;
-    }
+import org.telegram.tgnet.TLObject;
+public interface jlc {
+    void b(int i, TLObject tLObject);
 }

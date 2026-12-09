@@ -1,22 +1,27 @@
 package defpackage;
+public final class g58 implements Runnable {
+    public final byte a;
+    public final i58 b;
+    public final oy c;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class g58 extends FrameLayout {
-    public final g99 a;
+    public g58(i58 i58Var, oy oyVar, byte b) {
+        this.a = b;
+        this.b = i58Var;
+        this.c = oyVar;
+    }
 
-    public g58(Context context) {
-        super(context);
-        ?? imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setOnClickListener(new os7(this, (byte) 6));
-        int M = ul.M(120.0f);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
-        layoutParams.gravity = 1;
-        addView((View) imageView, layoutParams);
-        setPadding(0, ul.M(32.0f), 0, 0);
-        setLayoutParams(new qe9(-1, -2));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        oy oyVar = this.c;
+        i58 i58Var = this.b;
+        switch (b) {
+            case 0:
+                i58Var.p(oyVar, true);
+                return;
+            default:
+                i58Var.f.f(new g58(i58Var, oyVar, (byte) 0));
+                return;
+        }
     }
 }

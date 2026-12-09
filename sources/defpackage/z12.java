@@ -1,197 +1,62 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
-import android.view.KeyEvent;
-public final class z12 implements TextWatcher {
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class z12 extends FrameLayout {
     public final byte a;
-    public boolean b;
-    public boolean c;
-    public final KeyEvent.Callback d;
+    public final f32 b;
 
-    public z12(KeyEvent.Callback callback, byte b) {
+    public z12(f32 f32Var, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.d = callback;
+        this.b = f32Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        boolean z2;
-        int i;
-        boolean z3;
-        byte b = this.a;
-        boolean z4 = false;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                b32 b32Var = (b32) callback;
-                nvb nvbVar = b32Var.a;
-                ao aoVar = b32Var.B0;
-                y12 y12Var = b32Var.N1;
-                ao aoVar2 = b32Var.A0;
-                if (this.c != TextUtils.isEmpty(editable)) {
-                    p22 p22Var = b32Var.H1;
-                    if (p22Var != null) {
-                        p22Var.P(p22Var.getSelectedItemsCount());
-                    }
-                    this.c = !this.c;
-                }
-                if (this.b) {
-                    for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                        editable.removeSpan(imageSpan);
-                    }
-                    yx3.l(editable, y12Var.getEditText().getPaint().getFontMetricsInt(), false);
-                    this.b = false;
-                }
-                int codePointCount = Character.codePointCount(editable, 0, editable.length());
-                b32Var.M0 = codePointCount;
-                in0 in0Var = b32Var.v0;
-                if (codePointCount > 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                in0Var.a(z, true);
-                int i2 = b32Var.L0;
-                if (i2 > 0 && (i = i2 - b32Var.M0) <= 100) {
-                    if (i < -9999) {
-                        i = -9999;
-                    }
-                    long j = i;
-                    String E = fg6.E(j, ',');
-                    if (aoVar2.getVisibility() == 0) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    aoVar2.c(E, z3, true);
-                    if (aoVar2.getVisibility() != 0) {
-                        aoVar2.setVisibility(0);
-                        aoVar2.setAlpha(0.0f);
-                        aoVar2.setScaleX(0.5f);
-                        aoVar2.setScaleY(0.5f);
-                    }
-                    aoVar2.animate().setListener(null).cancel();
-                    aoVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
-                    if (i < 0) {
-                        qwb.U(aoVar2, svb.p7, nvbVar);
-                        z2 = false;
-                    } else {
-                        qwb.U(aoVar2, svb.y6, nvbVar);
-                        z2 = true;
-                    }
-                    aoVar.c(fg6.E(j, ','), false, true);
-                    aoVar.setAlpha(1.0f);
-                } else {
-                    aoVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new f91(this, (byte) 13));
-                    aoVar.setAlpha(0.0f);
-                    z2 = true;
-                }
-                if (b32Var.d2 != z2) {
-                    b32Var.d2 = z2;
-                    b32Var.R1.invalidate();
-                }
-                if (!b32Var.h1) {
-                    if (y12Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(y12Var.getText().toString().trim())) {
-                        z4 = true;
-                    }
-                    b32Var.Z0(z4);
-                }
-                b32Var.P(true);
-                return;
-            default:
-                d2d d2dVar = (d2d) callback;
-                if (this.b) {
-                    this.b = false;
-                    this.c = true;
-                    try {
-                        editable.append('.');
-                        this.c = false;
-                        d2dVar.c.setSelection(editable.length());
-                        return;
-                    } catch (Throwable th) {
-                        this.c = false;
-                        throw th;
-                    }
-                }
-                d2dVar.f(editable);
-                return;
-        }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void dispatchDraw(Canvas canvas) {
         switch (this.a) {
-            case 0:
+            case 1:
+                canvas.save();
+                canvas.clipRect(0.0f, this.b.Z2, getMeasuredWidth(), getMeasuredHeight());
+                super.dispatchDraw(canvas);
+                canvas.restore();
                 return;
             default:
-                d2d d2dVar = (d2d) this.d;
-                z1d z1dVar = d2dVar.c;
-                if (charSequence.length() > 0 && i2 == charSequence.length() && i3 == 0 && z1dVar.getLayout() != null) {
-                    d2dVar.O = z1dVar.getLayout().getLineLeft(0) - z1dVar.getScrollX();
-                    return;
-                }
+                super.dispatchDraw(canvas);
                 return;
         }
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        boolean z;
-        float f;
-        byte b = this.a;
-        KeyEvent.Callback callback = this.d;
-        boolean z2 = true;
-        switch (b) {
-            case 0:
-                b32 b32Var = (b32) callback;
-                if (i3 - i2 >= 1) {
-                    this.b = true;
-                }
-                if (b32Var.G4 == null) {
-                    b32Var.U();
-                }
-                if (b32Var.G4.getAdapter() != null) {
-                    b32Var.G4.setReversed(false);
-                    b32Var.G4.getAdapter().U(charSequence, b32Var.N1.getEditText().getSelectionStart(), null, false, false);
-                    b32Var.l1();
-                    return;
-                }
-                return;
-            default:
-                if (i3 > 0 && TextUtils.equals(charSequence, "0")) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                this.b = z;
-                d2d d2dVar = (d2d) callback;
-                if (!d2dVar.S && !this.c) {
-                    if (i2 != 0 || i3 != 0) {
-                        c0d c0dVar = d2dVar.d;
-                        if (i3 <= 0 || i3 < i2) {
-                            z2 = false;
-                        }
-                        if (c0dVar.y && c0dVar.r && c0dVar.E == -1) {
-                            g99 g99Var = c0dVar.h;
-                            if (g99Var != null) {
-                                if (!g99Var.b()) {
-                                    c0dVar.h.setProgress(0.0f);
-                                    c0dVar.h.d();
-                                    return;
-                                }
-                                return;
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                f32 f32Var = this.b;
+                if (f32Var.L1.getAlpha() > 0.0f) {
+                    int top = f32Var.M1.getTop() + f32Var.o3.a;
+                    float f = f32Var.a3;
+                    if (f != 0.0f) {
+                        float f2 = top;
+                        if (f != f2 + f) {
+                            ValueAnimator valueAnimator = f32Var.b3;
+                            if (valueAnimator != null) {
+                                valueAnimator.cancel();
                             }
-                            float f2 = c0dVar.e0;
-                            if (z2) {
-                                f = -160.0f;
-                            } else {
-                                f = 160.0f;
-                            }
-                            c0dVar.e0 = pvb.f(f2, f, 360.0f, -360.0f);
+                            float f3 = f32Var.a3 - (f2 + f32Var.Z2);
+                            f32Var.Z2 = f3;
+                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, 0.0f);
+                            f32Var.b3 = ofFloat;
+                            ofFloat.addUpdateListener(new eq1(this, (byte) 4));
+                            f32Var.b3.setInterpolator(t63.f);
+                            f32Var.b3.setDuration(200L);
+                            f32Var.b3.start();
+                            f32Var.a3 = 0.0f;
                             return;
                         }
                         return;
@@ -199,9 +64,83 @@ public final class z12 implements TextWatcher {
                     return;
                 }
                 return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
     }
 
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 2:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                f32 f32Var = this.b;
+                t22 t22Var = f32Var.H1;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = f32Var.p1;
+                if (t22Var == chatAttachAlertPhotoLayout) {
+                    accessibilityNodeInfo.setText(kh6.G(chatAttachAlertPhotoLayout.getSelectedItemsCount(), "AccDescrSendPhotos", new Object[0]));
+                } else {
+                    l52 l52Var = f32Var.v1;
+                    if (t22Var == l52Var) {
+                        accessibilityNodeInfo.setText(kh6.G(l52Var.getSelectedItemsCount(), "AccDescrSendFiles", new Object[0]));
+                    } else {
+                        p32 p32Var = f32Var.r1;
+                        if (t22Var == p32Var) {
+                            accessibilityNodeInfo.setText(kh6.G(p32Var.getSelectedItemsCount(), "AccDescrSendAudio", new Object[0]));
+                        }
+                    }
+                }
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                f32 f32Var = this.b;
+                if (f32Var.I0 && f32Var.J0 != 0) {
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), bm.M(36.0f) + (bm.M(80.0f) * Integer.bitCount(f32Var.J0))), 1073741824), i2);
+                    return;
+                }
+                super.onMeasure(i, i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 1:
+                super.setAlpha(f);
+                invalidate();
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        switch (this.a) {
+            case 0:
+                super.setTranslationY(f);
+                this.b.H1.s();
+                return;
+            default:
+                super.setTranslationY(f);
+                return;
+        }
     }
 }

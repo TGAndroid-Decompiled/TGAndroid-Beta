@@ -1,18 +1,36 @@
 package defpackage;
-public final class mia {
-    public final j40 a;
-    public final n10 b;
-    public final long c;
-    public final double d;
-    public final double e;
-    public final int f;
 
-    public mia(long j, j40 j40Var, n10 n10Var, double d, double d2, int i) {
-        this.c = j;
-        this.a = j40Var;
-        this.b = n10Var;
-        this.d = d;
-        this.e = d2;
-        this.f = i;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.SessionsActivity;
+public final class mia implements glc {
+    public final byte a;
+    public final SessionsActivity b;
+
+    public mia(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+    }
+
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
+                if (connectedbots != null) {
+                    sessionsActivity.f = connectedbots.connected_bots;
+                    if (sessionsActivity.a != null) {
+                        sessionsActivity.r0();
+                        sessionsActivity.a.f();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                sessionsActivity.n0((Boolean) obj);
+                return;
+        }
     }
 }

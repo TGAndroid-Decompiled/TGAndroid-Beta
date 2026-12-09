@@ -1,3 +1,9 @@
 package defpackage;
-public interface fk {
+public final class fk extends gm9 {
+    public final float c;
+
+    public fk(float f, float f2, float f3) {
+        super(f, f2);
+        this.c = f3;
+    }
 }

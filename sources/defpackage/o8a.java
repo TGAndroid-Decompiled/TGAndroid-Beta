@@ -1,10 +1,21 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class o8a extends TLRPC.Document {
-    public final CharSequence a;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class o8a extends FrameLayout {
+    public FrameLayout a;
+    public mj b;
+    public ps8 c;
+    public String d;
+    public ValueAnimator e;
+    public float f;
+    public Boolean h;
+    public ValueAnimator n;
 
-    public o8a(CharSequence charSequence) {
-        this.a = charSequence;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setPadding(bm.M(5.0f), bm.M(8.0f), bm.M(5.0f), bm.M(8.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + bm.M(44.0f), 1073741824));
     }
 }

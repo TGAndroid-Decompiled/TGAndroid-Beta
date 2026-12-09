@@ -1,44 +1,29 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ruc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final suc b;
+import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
+public final class ruc implements NativeInstance.AudioLevelsCallback, NativeInstance.VideoSourcesCallback, Instance.OnStateUpdatedListener {
+    public final VoIPService a;
+    public final int b;
 
-    public ruc(suc sucVar, byte b) {
-        this.a = b;
-        this.b = sucVar;
+    public ruc(VoIPService voIPService, int i) {
+        this.a = voIPService;
+        this.b = i;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        suc sucVar = this.b;
-        switch (b) {
-            case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                sucVar.d = intValue;
-                sucVar.e = intValue;
-                sucVar.f = intValue;
-                sucVar.h = intValue;
-                sucVar.n = intValue;
-                sucVar.invalidate();
-                return;
-            default:
-                sucVar.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sucVar.d = ul.W1(floatValue, sucVar.G, ul.M(56.0f));
-                sucVar.e = ul.W1(floatValue, sucVar.G, ul.M(36.0f));
-                sucVar.f = ul.W1(floatValue, sucVar.G, ul.M(60.0f));
-                sucVar.h = ul.W1(floatValue, sucVar.G, ul.M(36.0f));
-                sucVar.n = ul.W1(floatValue, sucVar.G, ul.M(64.0f));
-                sucVar.r = ul.W1(floatValue, 0, ul.M(50.0f));
-                sucVar.s = ul.W1(floatValue, 0, ul.M(20.0f));
-                sucVar.w = ul.W1(floatValue, 0, 0);
-                sucVar.x = ul.W1(floatValue, 0, ul.M(-20.0f));
-                sucVar.y = ul.W1(floatValue, 0, ul.M(-40.0f));
-                sucVar.invalidate();
-                return;
-        }
+    public final void onStateUpdated(int i, boolean z) {
+        this.a.lambda$createGroupInstance$75(this.b, i, z);
+    }
+
+    @Override
+    public final void run(long j, int[] iArr) {
+        this.a.lambda$createGroupInstance$74(this.b, j, iArr);
+    }
+
+    @Override
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        this.a.lambda$createGroupInstance$72(this.b, iArr, fArr, zArr);
     }
 }

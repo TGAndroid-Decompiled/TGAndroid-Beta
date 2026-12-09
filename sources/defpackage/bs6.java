@@ -1,33 +1,22 @@
 package defpackage;
+public abstract class bs6 extends pj2 {
+    public final long s;
 
-import android.net.Uri;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-public final class bs6 implements Runnable {
-    public final byte a;
-    public final mkc b;
-    public final Uri c;
-
-    public bs6(mkc mkcVar, Uri uri, byte b) {
-        this.a = b;
-        this.b = mkcVar;
-        this.c = uri;
+    public bs6(q93 q93Var, w93 w93Var, ur4 ur4Var, int i, Object obj, long j, long j2, long j3, String str) {
+        super(q93Var, w93Var, 1, ur4Var, i, obj, j, j2, str);
+        ur4Var.getClass();
+        this.s = j3;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Uri uri = this.c;
-        mkc mkcVar = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                mkcVar.a(uri);
-                return;
-            default:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                mkcVar.a(uri);
-                return;
+    public long b() {
+        long j = this.s;
+        if (j == -1) {
+            return -1L;
         }
+        return j + 1;
+    }
+
+    public boolean d() {
+        throw null;
     }
 }

@@ -1,35 +1,59 @@
 package defpackage;
+public final class zu5 implements b7a {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final yu5 d;
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.r;
-public final class zu5 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final r b;
-
-    public zu5(r rVar, byte b) {
-        this.a = b;
-        this.b = rVar;
+    public zu5(long j, long j2, long j3) {
+        this.d = new yu5(j, new long[]{j2}, new long[]{0});
+        this.a = j2;
+        this.b = j3;
+        this.c = o3f.a(j3 - j2, j);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        r rVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
-                rVar.z0 = floatValue;
-                rVar.w.setTranslationY(floatValue + rVar.y0);
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rVar.B0 = floatValue2;
-                jw9 jw9Var = rVar.Q;
-                if (jw9Var != null) {
-                    jw9Var.y(floatValue2);
-                    return;
-                }
-                return;
+    public final long a() {
+        return this.b;
+    }
+
+    @Override
+    public final long b() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean c() {
+        return this.d.c();
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final long e(long j) {
+        yu5 yu5Var = this.d;
+        qd qdVar = yu5Var.b;
+        if (qdVar.b == 0) {
+            return -9223372036854775807L;
         }
+        return qdVar.i0(wkc.c(yu5Var.a, j));
+    }
+
+    @Override
+    public final v6a f(long j) {
+        return this.d.f(j);
+    }
+
+    @Override
+    public final int g() {
+        return this.c;
+    }
+
+    @Override
+    public final long h() {
+        return this.d.c;
     }
 }

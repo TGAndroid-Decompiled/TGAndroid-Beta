@@ -1,8 +1,11 @@
 package defpackage;
 
-import android.view.Window;
-public abstract class aad {
-    public static void a(Window.Callback callback, boolean z) {
-        callback.onPointerCaptureChanged(z);
-    }
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+public interface aad {
+    Bitmap canvas(int i);
+
+    Paint deviceFont(int i);
+
+    Bitmap image(int i);
 }

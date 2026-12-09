@@ -1,8 +1,17 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public abstract class igd extends o76 implements DialogInterface.OnCancelListener {
-    public abstract void a(wu2 wu2Var, int i);
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+public final class igd extends BasePendingResult {
+    public final Status o;
 
-    public abstract void b();
+    public igd(Status status) {
+        super(null);
+        this.o = status;
+    }
+
+    @Override
+    public final em9 d(Status status) {
+        return this.o;
+    }
 }

@@ -1,65 +1,75 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class s02 extends md0 {
-    public final byte e;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+public class s02 extends la9 {
+    public final gn E;
+    public final p02 F;
+    public q02 r;
+    public r02 s;
+    public final byte w;
+    public boolean x;
+    public Drawable y;
 
-    public s02(byte b, Context context, boolean z) {
-        super(context, z);
-        this.e = b;
+    public s02(Context context, int i) {
+        super(context);
+        this.E = new gn(this, 0L, 320L, t63.h);
+        this.F = new p02(this, (byte) 0);
+        this.w = i;
+    }
+
+    public q02 getCurrentState() {
+        return this.r;
+    }
+
+    public final void j(defpackage.q02 r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s02.j(q02, boolean):void");
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.e) {
-            case 1:
-                if (bn5.c) {
-                    bn5.b.add(this);
-                    return;
-                } else {
-                    super.invalidate();
-                    return;
-                }
-            default:
-                super.invalidate();
-                return;
+    public void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.E.d(this.x);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        if (d < 1.0f) {
+            if (d > 0.0f) {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+            } else {
+                canvas2 = canvas;
+                canvas2.save();
+            }
+            float A = bh4.A(1.0f, d, 0.6f, 0.4f);
+            canvas2.scale(A, A, width, height);
+            super.onDraw(canvas);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
+        }
+        if (d > 0.0f) {
+            Drawable drawable = this.y;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(2131232126).mutate();
+                this.y = drawable;
+            }
+            int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
+            int intrinsicHeight = this.y.getIntrinsicHeight() / 2;
+            int i = (int) width;
+            int i2 = (int) height;
+            this.y.setBounds(i - intrinsicWidth, i2 - intrinsicHeight, i + intrinsicWidth, i2 + intrinsicHeight);
+            this.y.setColorFilter(getColorFilter());
+            this.y.setAlpha((int) (255.0f * d));
+            canvas2.save();
+            float f = (d * 0.6f) + 0.4f;
+            canvas2.scale(f, f, width, height);
+            this.y.draw(canvas2);
+            canvas2.restore();
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int j;
-        switch (this.e) {
-            case 0:
-                int i3 = this.a.n;
-                if (i3 == 0) {
-                    j = 0;
-                } else {
-                    j = iq1.j(i3, 1, 20, 24);
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(ul.M(j), 1073741824), i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.e) {
-            case 1:
-                if (bn5.c) {
-                    bn5.b.add(this);
-                    return;
-                } else {
-                    super.invalidate(i, i2, i3, i4);
-                    return;
-                }
-            default:
-                super.invalidate(i, i2, i3, i4);
-                return;
-        }
+    public s02(Context context) {
+        this(context, 32);
     }
 }

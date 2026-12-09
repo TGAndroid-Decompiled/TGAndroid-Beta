@@ -1,73 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class nfb extends TLObject {
-    public final TL_stories.StoryItem a;
-    public int b;
+import android.animation.ValueAnimator;
+public final class nfb implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ufb b;
+    public final float c;
+    public final float d;
 
-    public nfb(TL_stories.StoryItem storyItem) {
-        int i;
-        int i2;
-        this.b = 0;
-        this.a = storyItem;
-        boolean z = storyItem.translated;
-        this.b = z ? 1 : 0;
-        if (storyItem.detectedLng != null) {
-            i = 2;
-        } else {
-            i = 0;
-        }
-        int i3 = (z ? 1 : 0) + i;
-        this.b = i3;
-        if (storyItem.translatedText != null) {
-            i2 = 4;
-        } else {
-            i2 = 0;
-        }
-        int i4 = i3 + i2;
-        this.b = i4;
-        this.b = i4 + (storyItem.translatedLng != null ? 8 : 0);
+    public nfb(ufb ufbVar, float f, float f2, byte b) {
+        this.a = b;
+        this.b = ufbVar;
+        this.c = f;
+        this.d = f2;
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        boolean z2 = true;
-        int readInt32 = inputSerializedData.readInt32(true);
-        this.b = readInt32;
-        if ((readInt32 & 1) == 0) {
-            z2 = false;
-        }
-        TL_stories.StoryItem storyItem = this.a;
-        storyItem.translated = z2;
-        if ((readInt32 & 2) != 0) {
-            storyItem.detectedLng = inputSerializedData.readString(z);
-        }
-        if ((this.b & 4) != 0) {
-            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.b & 8) != 0) {
-            storyItem.translatedLng = inputSerializedData.readString(z);
-        }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1);
-        outputSerializedData.writeInt32(this.b);
-        int i = this.b & 2;
-        TL_stories.StoryItem storyItem = this.a;
-        if (i != 0) {
-            outputSerializedData.writeString(storyItem.detectedLng);
-        }
-        if ((this.b & 4) != 0) {
-            storyItem.translatedText.serializeToStream(outputSerializedData);
-        }
-        if ((this.b & 8) != 0) {
-            outputSerializedData.writeString(storyItem.translatedLng);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.d;
+        float f2 = this.c;
+        ufb ufbVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ufbVar.setScrollY((int) bm.U1(f2, 0.0f, floatValue));
+                tfb tfbVar = ufbVar.b0;
+                tfbVar.x = bm.U1(f, 0.0f, floatValue);
+                tfbVar.invalidate();
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ufbVar.setScrollY((int) bm.U1(f2, Math.min((ufbVar.getMeasuredHeight() - ufbVar.u0) - bm.M(64.0f), ufbVar.r0.getBottom() - ufbVar.getMeasuredHeight()), floatValue2));
+                tfb tfbVar2 = ufbVar.b0;
+                tfbVar2.x = bm.U1(f, 1.0f, floatValue2);
+                tfbVar2.invalidate();
+                return;
         }
     }
 }

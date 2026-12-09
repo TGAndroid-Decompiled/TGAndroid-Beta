@@ -1,19 +1,30 @@
 package defpackage;
 public abstract class dff {
-    public static acf a;
-
-    public static synchronized ief a(ndf ndfVar) {
-        ief iefVar;
-        synchronized (dff.class) {
-            acf acfVar = a;
-            if (acfVar == null) {
-                acfVar = new acf((byte) 1);
-                a = acfVar;
-            }
-            iefVar = (ief) acfVar.c(ndfVar);
-        }
-        return iefVar;
+    public jxd a(p2e p2eVar) {
+        return (jxd) oxd.d.getAndSet(p2eVar, jxd.d);
     }
 
-    public abstract void b(Exception exc);
+    public rxd b(p2e p2eVar) {
+        return (rxd) oxd.c.getAndSet(p2eVar, rxd.c);
+    }
+
+    public void c(rxd rxdVar, rxd rxdVar2) {
+        oxd.b.lazySet(rxdVar, rxdVar2);
+    }
+
+    public void d(rxd rxdVar, Thread thread) {
+        oxd.a.lazySet(rxdVar, thread);
+    }
+
+    public boolean e(p2e p2eVar, jxd jxdVar, jxd jxdVar2) {
+        return eff.a(oxd.d, p2eVar, jxdVar, jxdVar2);
+    }
+
+    public boolean f(xxd xxdVar, Object obj, Object obj2) {
+        return eff.a(oxd.e, xxdVar, obj, obj2);
+    }
+
+    public boolean g(xxd xxdVar, rxd rxdVar, rxd rxdVar2) {
+        return eff.a(oxd.c, xxdVar, rxdVar, rxdVar2);
+    }
 }

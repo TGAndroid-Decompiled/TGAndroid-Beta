@@ -1,46 +1,60 @@
 package defpackage;
-public final class f34 implements Runnable {
-    public final byte a;
-    public final float b;
-    public final int c;
-    public final Object d;
 
-    public f34(Object obj, float f, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = i;
+import android.content.Context;
+import android.graphics.ColorFilter;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class f34 extends k14 {
+    public final a54 g0;
+
+    public f34(a54 a54Var, Context context, iwb iwbVar, boolean z, t14 t14Var, boolean z2) {
+        super(context, iwbVar, true, false, true, z, 0, t14Var, nwb.w0(nwb.v6, iwbVar), z2);
+        this.g0 = a54Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        float f = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                w44 w44Var = ((g34) obj).G;
-                try {
-                    n96 n96Var = new n96(w44Var.Q.getContext(), 0, f);
-                    n96Var.a = i;
-                    w44Var.R.v0(n96Var);
-                    return;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    return;
-                }
-            default:
-                r8a r8aVar = (r8a) obj;
-                try {
-                    n96 n96Var2 = new n96(r8aVar.i0.getContext(), 0, f);
-                    n96Var2.a = i;
-                    r8aVar.s0.v0(n96Var2);
-                    return;
-                } catch (Exception e2) {
-                    if4.g(e2, true);
-                    return;
-                }
+    public final boolean d() {
+        return this.g0.V0;
+    }
+
+    @Override
+    public final void e() {
+        a54 a54Var = this.g0;
+        ArrayList arrayList = a54Var.o1;
+        if (arrayList.size() > 0 && ((TLRPC.StickerSetCovered) arrayList.get(0)).set != null && xi7.s1(a54Var.d1).b4.getLong("emoji_featured_hidden", 0L) != ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id) {
+            njc.h(njc.t0);
+        }
+    }
+
+    @Override
+    public final boolean g(o34 o34Var) {
+        if (!o34Var.f && !this.g0.q1.contains(Long.valueOf(o34Var.b.id))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final ColorFilter getEmojiColorFilter() {
+        return this.g0.f2;
+    }
+
+    @Override
+    public final boolean h(int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f34.h(int):boolean");
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            a54 a54Var = this.g0;
+            View view = a54Var.P;
+            if (view != null) {
+                view.setTranslationY(f);
+            }
+            a54Var.K.invalidate();
         }
     }
 }

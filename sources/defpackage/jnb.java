@@ -1,189 +1,303 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.os.Build;
-import android.util.Log;
-import android.view.InflateException;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
-public final class jnb {
-    public CharSequence A;
-    public CharSequence B;
-    public final knb E;
-    public final Menu a;
-    public boolean h;
-    public int i;
-    public int j;
-    public CharSequence k;
-    public CharSequence l;
-    public int m;
-    public char n;
-    public int o;
-    public char p;
-    public int q;
-    public int r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public int v;
-    public int w;
-    public String x;
-    public String y;
-    public z67 z;
-    public ColorStateList C = null;
-    public PorterDuff.Mode D = null;
-    public int b = 0;
-    public int c = 0;
-    public int d = 0;
-    public int e = 0;
-    public boolean f = true;
-    public boolean g = true;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class jnb implements wy2 {
+    public final nnb a;
 
-    public jnb(knb knbVar, Menu menu) {
-        this.E = knbVar;
-        this.a = menu;
+    public jnb(nnb nnbVar) {
+        this.a = nnbVar;
     }
 
-    public final Object a(String str, Class[] clsArr, Object[] objArr) {
-        try {
-            Constructor<?> constructor = Class.forName(str, false, this.E.c.getClassLoader()).getConstructor(clsArr);
-            constructor.setAccessible(true);
-            return constructor.newInstance(objArr);
-        } catch (Exception e) {
-            Log.w("SupportMenuInflater", "Cannot instantiate class: " + str, e);
-            return null;
+    @Override
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final boolean B(TLRPC.Document document) {
+        if (this.a.E) {
+            return false;
+        }
+        return njc.h(njc.t0).p();
+    }
+
+    @Override
+    public final String E(boolean z) {
+        return null;
+    }
+
+    @Override
+    public final void G(TLRPC.Document document) {
+        lnb lnbVar;
+        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(pa7.U(document));
+        valueOf.setSpan(new bn(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
+        if (bm.g(valueOf) && (lnbVar = this.a.c) != null) {
+            m41.b0(lnbVar.getParentFragment()).i(kh6.M0(2131751142, null)).j();
         }
     }
 
-    public final void b(MenuItem menuItem) {
+    @Override
+    public final boolean H() {
+        return false;
+    }
+
+    @Override
+    public final wz5 I(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override
+    public final boolean M() {
+        return false;
+    }
+
+    @Override
+    public final boolean R(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final Boolean T(TLRPC.Document document) {
+        TLRPC.User f;
         boolean z;
-        knb knbVar = this.E;
-        Context context = knbVar.c;
-        MenuItem enabled = menuItem.setChecked(this.s).setVisible(this.t).setEnabled(this.u);
-        boolean z2 = false;
-        if (this.r >= 1) {
+        if (this.a.F || !njc.h(njc.t0).p() || (f = njc.h(njc.t0).f()) == null) {
+            return null;
+        }
+        Long i = bkc.i(f);
+        if (document != null && (i == null || i.longValue() != document.id)) {
             z = true;
         } else {
             z = false;
         }
-        enabled.setCheckable(z).setTitleCondensed(this.l).setIcon(this.m);
-        int i = this.v;
-        if (i >= 0) {
-            menuItem.setShowAsAction(i);
+        return Boolean.valueOf(z);
+    }
+
+    @Override
+    public final boolean U() {
+        return true;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        lnb lnbVar = this.a.c;
+        if (lnbVar != null) {
+            e parentFragment = lnbVar.getParentFragment();
+            if (parentFragment instanceof kw1) {
+                return ((kw1) parentFragment).W7();
+            }
+            return false;
         }
-        if (this.y != null) {
-            if (!context.isRestricted()) {
-                Object obj = knbVar.d;
-                if (obj == null) {
-                    obj = knb.a(context);
-                    knbVar.d = obj;
+        return false;
+    }
+
+    @Override
+    public final TLRPC.TL_messageMediaPoll d() {
+        return null;
+    }
+
+    @Override
+    public final boolean e(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.PollAnswer g() {
+        return null;
+    }
+
+    @Override
+    public final boolean h() {
+        return true;
+    }
+
+    @Override
+    public final boolean i() {
+        return false;
+    }
+
+    @Override
+    public final boolean j(int i) {
+        lnb lnbVar = this.a.c;
+        if (lnbVar != null) {
+            e parentFragment = lnbVar.getParentFragment();
+            if (parentFragment instanceof kw1) {
+                kw1 kw1Var = (kw1) parentFragment;
+                if (kw1Var.N4()) {
+                    if (!njc.h(njc.t0).p()) {
+                        if (kw1Var.i() != null && bkc.D(kw1Var.i())) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return true;
                 }
-                String str = this.y;
-                inb inbVar = new inb();
-                inbVar.b = obj;
-                Class<?> cls = obj.getClass();
-                try {
-                    inbVar.c = cls.getMethod(str, inb.d);
-                    menuItem.setOnMenuItemClickListener(inbVar);
-                } catch (Exception e) {
-                    StringBuilder p = er8.p("Couldn't resolve menu item onClick handler ", str, " in class ");
-                    p.append(cls.getName());
-                    InflateException inflateException = new InflateException(p.toString());
-                    inflateException.initCause(e);
-                    throw inflateException;
-                }
-            } else {
-                fpb.c("The android:onClick attribute cannot be used within a restricted context");
+                return false;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean n() {
+        return false;
+    }
+
+    @Override
+    public final void r(TLRPC.Document document) {
+        TLRPC.EmojiStatus emojiStatus;
+        Object obj;
+        e parentFragment;
+        nnb nnbVar = this.a;
+        iwb iwbVar = nnbVar.b;
+        if (document == null) {
+            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
+        } else {
+            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+            tL_emojiStatus.document_id = document.id;
+            emojiStatus = tL_emojiStatus;
+        }
+        TLRPC.User f = njc.h(njc.t0).f();
+        if (f == null) {
+            obj = new TLRPC.TL_emojiStatusEmpty();
+        } else {
+            obj = f.emoji_status;
+        }
+        xi7.s1(nnbVar.a).w5(emojiStatus, null);
+        xdb xdbVar = new xdb(this, obj, (byte) 29);
+        lnb lnbVar = nnbVar.c;
+        if (lnbVar == null) {
+            parentFragment = null;
+        } else {
+            parentFragment = lnbVar.getParentFragment();
+        }
+        if (parentFragment != null) {
+            if (document == null) {
+                w31 w31Var = new w31(nnbVar.getContext(), iwbVar);
+                w31Var.b.setText(kh6.M0(2131745953, null));
+                w31Var.a.setImageResource(2131232372);
+                c41 c41Var = new c41(iwbVar, nnbVar.getContext(), true);
+                c41Var.b = xdbVar;
+                w31Var.setButton(c41Var);
+                e41.g(parentFragment, w31Var, 1500).j();
                 return;
             }
+            m41.b0(parentFragment).r(document, kh6.M0(2131745209, null), kh6.M0(2131743473, null), xdbVar).j();
         }
-        if (this.r >= 2) {
-            if (menuItem instanceof y67) {
-                y67 y67Var = (y67) menuItem;
-                y67Var.x = (y67Var.x & (-5)) | 4;
-            } else if (menuItem instanceof c77) {
-                c77 c77Var = (c77) menuItem;
-                lnb lnbVar = c77Var.c;
-                try {
-                    Method method = c77Var.d;
-                    if (method == null) {
-                        method = lnbVar.getClass().getDeclaredMethod("setExclusiveCheckable", Boolean.TYPE);
-                        c77Var.d = method;
-                    }
-                    method.invoke(lnbVar, Boolean.TRUE);
-                } catch (Exception e2) {
-                    Log.w("MenuItemWrapper", "Error while calling setExclusiveCheckable", e2);
-                }
+    }
+
+    @Override
+    public final boolean t() {
+        return true;
+    }
+
+    @Override
+    public final pa7 x() {
+        return null;
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
+    }
+
+    @Override
+    public final void z(TLRPC.Document document) {
+        nnb nnbVar = this.a;
+        lnb lnbVar = nnbVar.c;
+        if (lnbVar != null) {
+            e parentFragment = lnbVar.getParentFragment();
+            if (parentFragment instanceof kw1) {
+                ((kw1) parentFragment).yb(document);
+                nnbVar.c.setFieldText("");
             }
         }
-        String str2 = this.x;
-        if (str2 != null) {
-            menuItem.setActionView((View) a(str2, knb.e, knbVar.a));
-            z2 = true;
-        }
-        int i2 = this.w;
-        if (i2 > 0) {
-            if (!z2) {
-                menuItem.setActionView(i2);
-            } else {
-                Log.w("SupportMenuInflater", "Ignoring attribute 'itemActionViewLayout'. Action view already specified.");
-            }
-        }
-        z67 z67Var = this.z;
-        if (z67Var != null) {
-            if (menuItem instanceof lnb) {
-                ((lnb) menuItem).a(z67Var);
-            } else {
-                Log.w("MenuItemCompat", "setActionProvider: item does not implement SupportMenuItem; ignoring");
-            }
-        }
-        CharSequence charSequence = this.A;
-        boolean z3 = menuItem instanceof lnb;
-        if (z3) {
-            ((lnb) menuItem).setContentDescription(charSequence);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            m10.l(menuItem, charSequence);
-        }
-        CharSequence charSequence2 = this.B;
-        if (z3) {
-            ((lnb) menuItem).setTooltipText(charSequence2);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            m10.p(menuItem, charSequence2);
-        }
-        char c = this.n;
-        int i3 = this.o;
-        if (z3) {
-            ((lnb) menuItem).setAlphabeticShortcut(c, i3);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            m10.k(menuItem, c, i3);
-        }
-        char c2 = this.p;
-        int i4 = this.q;
-        if (z3) {
-            ((lnb) menuItem).setNumericShortcut(c2, i4);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            m10.o(menuItem, c2, i4);
-        }
-        PorterDuff.Mode mode = this.D;
-        if (mode != null) {
-            if (z3) {
-                ((lnb) menuItem).setIconTintMode(mode);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                m10.n(menuItem, mode);
-            }
-        }
-        ColorStateList colorStateList = this.C;
-        if (colorStateList != null) {
-            if (z3) {
-                ((lnb) menuItem).setIconTintList(colorStateList);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                m10.m(menuItem, colorStateList);
-            }
-        }
+    }
+
+    @Override
+    public final void D(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void J(jfa jfaVar) {
+    }
+
+    @Override
+    public final void N() {
+    }
+
+    @Override
+    public final void O() {
+    }
+
+    @Override
+    public final void S(String str) {
+    }
+
+    @Override
+    public final void l(String str) {
+    }
+
+    @Override
+    public final void m(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void o(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void q() {
+    }
+
+    @Override
+    public final void v(String str) {
+    }
+
+    @Override
+    public final void K(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void s(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override
+    public final void w(CharSequence charSequence, String str, xx1 xx1Var) {
+    }
+
+    @Override
+    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

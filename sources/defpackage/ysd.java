@@ -1,17 +1,11 @@
 package defpackage;
-public final class ysd implements nx7 {
-    public static final ysd a = new Object();
+public final class ysd {
+    public static final int a = 0;
 
     static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+        try {
+            Class.forName("com.google.protobuf.Extension");
+        } catch (ClassNotFoundException unused) {
         }
-        throw new ClassCastException();
     }
 }

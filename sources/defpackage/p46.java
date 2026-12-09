@@ -1,50 +1,52 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class p46 implements Runnable {
-    public final byte a = 1;
-    public final LaunchActivity b;
-    public final byte[] c;
-    public final int d;
-    public final Integer e;
-    public final String f;
-    public final int h;
-    public final long n;
-    public final Object r;
-    public final Object s;
-    public final Object w;
+import j$.util.Objects;
+public final class p46 {
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final String b;
 
-    public p46(LaunchActivity launchActivity, Bundle bundle, byte[] bArr, int i, Integer num, String str, int i2, long j, nu nuVar, e eVar) {
-        this.b = launchActivity;
-        this.r = bundle;
-        this.c = bArr;
-        this.d = i;
-        this.e = num;
-        this.f = str;
-        this.h = i2;
-        this.n = j;
-        this.s = nuVar;
-        this.w = eVar;
+    static {
+        String str = wkc.a;
+        c = "0";
+        d = "1";
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p46.run():void");
+    public p46(String str, String str2) {
+        this.a = wkc.U(str);
+        this.b = str2;
     }
 
-    public p46(LaunchActivity launchActivity, TLObject tLObject, Integer num, Integer num2, byte[] bArr, long j, Runnable runnable, String str, int i, int i2) {
-        this.b = launchActivity;
-        this.r = tLObject;
-        this.e = num;
-        this.s = num2;
-        this.c = bArr;
-        this.n = j;
-        this.w = runnable;
-        this.f = str;
-        this.d = i;
-        this.h = i2;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && p46.class == obj.getClass()) {
+            p46 p46Var = (p46) obj;
+            if (Objects.equals(this.a, p46Var.a) && Objects.equals(this.b, p46Var.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int hashCode = this.b.hashCode() * 31;
+        String str = this.a;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        return hashCode + i;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("{ lang=");
+        sb.append(this.a);
+        sb.append(", '");
+        return k10.k(sb, this.b, "' }");
     }
 }

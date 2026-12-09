@@ -1,3 +1,3 @@
 package defpackage;
-public final class ba4 {
+public abstract class ba4 extends bh0 {
 }

@@ -1,4 +1,11 @@
 package defpackage;
-public interface t67 {
-    boolean a(y67 y67Var);
+
+import android.graphics.Canvas;
+public final class t67 extends ad0 {
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.Q.getRealCount() > 1) {
+            super.onDraw(canvas);
+        }
+    }
 }

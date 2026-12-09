@@ -1,55 +1,24 @@
 package defpackage;
 
-import android.database.ContentObserver;
-import android.database.Cursor;
-import android.os.Handler;
-public final class w63 extends ContentObserver {
-    public final byte a;
-    public final Object b;
+import java.util.List;
+public final class w63 {
+    public static final m61 c = new m61(new y41((byte) 2), rq7.b);
+    public static final w63 d;
+    public static final String e;
+    public static final String f;
+    public final mh9 a;
+    public final long b;
 
-    public w63(xmb xmbVar) {
-        super(new Handler());
-        this.a = (byte) 0;
-        this.b = xmbVar;
+    static {
+        au5 au5Var = cu5.b;
+        d = new w63(0L, mh9.e);
+        String str = wkc.a;
+        e = "0";
+        f = "1";
     }
 
-    @Override
-    public final boolean deliverSelfNotifications() {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.deliverSelfNotifications();
-        }
-    }
-
-    @Override
-    public final void onChange(boolean z) {
-        Cursor cursor;
-        switch (this.a) {
-            case 0:
-                xmb xmbVar = (xmb) this.b;
-                if (xmbVar.b && (cursor = xmbVar.c) != null && !cursor.isClosed()) {
-                    xmbVar.a = xmbVar.c.requery();
-                    return;
-                }
-                return;
-            case 1:
-                ul.e3(new sk4(this, (byte) 14));
-                return;
-            default:
-                uid uidVar = (uid) this.b;
-                synchronized (uidVar.d) {
-                    uidVar.e = null;
-                }
-                ((uid) this.b).b();
-                return;
-        }
-    }
-
-    public w63(Object obj, byte b) {
-        super(null);
-        this.a = b;
-        this.b = obj;
+    public w63(long j, List list) {
+        this.a = cu5.w(c, list);
+        this.b = j;
     }
 }

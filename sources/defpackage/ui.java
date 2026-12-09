@@ -1,226 +1,254 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.Spannable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.style.CharacterStyle;
-import android.text.style.ParagraphStyle;
-import android.text.style.SuggestionSpan;
-import android.util.Pair;
-import java.util.HashMap;
-import java.util.Map;
-import org.telegram.messenger.Utilities;
-public final class ui implements TextWatcher {
-    public final byte a = 2;
-    public int b;
-    public boolean c;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.widget.LinearLayout;
+public final class ui extends LinearLayout {
+    public final byte a;
+    public boolean b;
+    public final Object c;
     public Object d;
+    public final by7 e;
 
-    public ui(hw3 hw3Var, int i, boolean z) {
-        this.d = hw3Var;
-        this.b = i;
-        this.c = z;
+    public ui(Activity activity, ti tiVar) {
+        super(activity);
+        this.a = (byte) 0;
+        this.e = tiVar;
+        this.c = new dtb(":", 18.0f, null);
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z = true;
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        dtb dtbVar;
+        String str;
         switch (this.a) {
             case 0:
-                wj wjVar = (wj) this.d;
-                if (!this.c) {
-                    int length = editable.length();
-                    int i = this.b;
-                    if (length > i) {
-                        this.c = true;
-                        editable.delete(i, editable.length());
-                        ul.B3(wjVar);
-                        try {
-                            wjVar.performHapticFeedback(3, 2);
-                        } catch (Exception unused) {
-                        }
-                        this.c = false;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                int i2 = this.b;
-                hw3 hw3Var = (hw3) this.d;
-                gw3 gw3Var = hw3Var.d;
-                if (!hw3Var.c) {
-                    if (i2 > 0 && editable != null && editable.length() > i2) {
-                        hw3Var.c = true;
-                        gw3Var.setText(editable.subSequence(0, i2));
-                        gw3Var.setSelection(gw3Var.length());
-                        hw3Var.c = false;
-                    }
-                    hw3Var.b(editable);
-                }
-                if (this.c) {
-                    return;
-                }
-                while (true) {
-                    int indexOf = editable.toString().indexOf("\n");
-                    if (indexOf >= 0) {
-                        editable.delete(indexOf, indexOf + 1);
+                Object obj = this.c;
+                int i = nwb.G6;
+                ((dtb) obj).c((getWidth() - ((dtb) obj).c) / 2.0f, getHeight() / 2.0f, 1.0f, nwb.x0(null, i, false), canvas);
+                if (!kh6.c0) {
+                    if (((ti) this.e).getValue() % 24 < 12) {
+                        z = true;
                     } else {
-                        return;
+                        z = false;
                     }
+                    if (this.b != z || (dtbVar = (dtb) this.d) == null) {
+                        this.b = z;
+                        if (z) {
+                            str = "AM";
+                        } else {
+                            str = "PM";
+                        }
+                        dtbVar = new dtb(str, 18.0f, null);
+                        this.d = dtbVar;
+                    }
+                    dtbVar.c((getWidth() / 2.0f) + bm.M(43.0f), (getHeight() / 2.0f) + bm.M(1.0f), 1.0f, nwb.x0(null, i, false), canvas);
                 }
-            case 2:
+                super.dispatchDraw(canvas);
                 return;
             default:
-                kk6 kk6Var = (kk6) this.d;
-                n7 n7Var = kk6Var.c;
-                if (!this.c) {
-                    kk6Var.p(true);
-                    ul.r(kk6Var.W);
-                    kk6Var.n(false);
-                    if (TextUtils.isEmpty(editable)) {
-                        kk6Var.E = false;
-                    }
-                    if (!kk6Var.o(editable.toString())) {
-                        kk6Var.r(true);
-                        this.c = true;
-                        if (n7Var.getSelectionEnd() < n7Var.getText().length()) {
-                            z = false;
-                        }
-                        if (!kk6Var.E) {
-                            String str = kk6Var.L;
-                            n7Var.setText(str.substring(0, Utilities.j(this.b, str.length(), 0)));
-                            if (z) {
-                                n7Var.setSelection(n7Var.getText().length());
-                            }
-                        }
-                        this.c = false;
-                        return;
-                    }
-                    return;
-                }
+                super.dispatchDraw(canvas);
                 return;
         }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        int i4 = 0;
-        switch (this.a) {
-            case 0:
-                return;
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        int i3 = 5;
+        Object obj = this.c;
+        by7 by7Var = this.e;
+        switch (b) {
             case 1:
-                hw3 hw3Var = (hw3) this.d;
-                if (!hw3Var.c) {
-                    hw3Var.r = false;
-                    return;
+                yi yiVar = (yi) by7Var;
+                xi xiVar = (xi) this.d;
+                by7 by7Var2 = (by7) obj;
+                this.b = true;
+                Point point = bm.q;
+                if (point.x > point.y) {
+                    i3 = 3;
                 }
+                by7Var2.setItemCount(i3);
+                xiVar.setItemCount(i3);
+                yiVar.setItemCount(i3);
+                by7Var2.getLayoutParams().height = bm.M(42.0f) * i3;
+                xiVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                yiVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
                 return;
             case 2:
-                if (!this.c) {
-                    HashMap hashMap = new HashMap();
-                    boolean z = charSequence instanceof Spannable;
-                    if (z) {
-                        Spannable spannable = (Spannable) charSequence;
-                        CharacterStyle[] characterStyleArr = (CharacterStyle[]) spannable.getSpans(0, spannable.length(), CharacterStyle.class);
-                        ParagraphStyle[] paragraphStyleArr = (ParagraphStyle[]) spannable.getSpans(0, spannable.length(), ParagraphStyle.class);
-                        if (characterStyleArr != null && characterStyleArr.length > 0) {
-                            for (CharacterStyle characterStyle : characterStyleArr) {
-                                if (characterStyle != null && !(characterStyle instanceof SuggestionSpan)) {
-                                    hashMap.put(characterStyle, new Pair(Integer.valueOf(spannable.getSpanStart(characterStyle)), Integer.valueOf(spannable.getSpanEnd(characterStyle))));
-                                }
-                            }
-                        }
-                        if (paragraphStyleArr != null && paragraphStyleArr.length > 0) {
-                            for (ParagraphStyle paragraphStyle : paragraphStyleArr) {
-                                if (paragraphStyle != null && !(paragraphStyle instanceof SuggestionSpan)) {
-                                    hashMap.put(paragraphStyle, new Pair(Integer.valueOf(spannable.getSpanStart(paragraphStyle)), Integer.valueOf(spannable.getSpanEnd(paragraphStyle))));
-                                }
-                            }
-                        }
-                    }
-                    this.d = hashMap;
-                    if (z) {
-                        i4 = ((SuggestionSpan[]) ((Spannable) charSequence).getSpans(0, charSequence.length(), SuggestionSpan.class)).length;
-                    }
-                    this.b = i4;
-                    return;
+                bj bjVar = (bj) by7Var;
+                zi ziVar = (zi) this.d;
+                by7 by7Var3 = (by7) obj;
+                this.b = true;
+                Point point2 = bm.q;
+                if (point2.x > point2.y) {
+                    i3 = 3;
                 }
+                by7Var3.setItemCount(i3);
+                ziVar.setItemCount(i3);
+                bjVar.setItemCount(i3);
+                by7Var3.getLayoutParams().height = bm.M(42.0f) * i3;
+                ziVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                bjVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                return;
+            case 3:
+                gj gjVar = (gj) by7Var;
+                fj fjVar = (fj) this.d;
+                by7 by7Var4 = (by7) obj;
+                this.b = true;
+                Point point3 = bm.q;
+                if (point3.x > point3.y) {
+                    i3 = 3;
+                }
+                by7Var4.setItemCount(i3);
+                fjVar.setItemCount(i3);
+                gjVar.setItemCount(i3);
+                by7Var4.getLayoutParams().height = bm.M(42.0f) * i3;
+                fjVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                gjVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                return;
+            case 4:
+                jj jjVar = (jj) by7Var;
+                ij ijVar = (ij) this.d;
+                by7 by7Var5 = (by7) obj;
+                this.b = true;
+                Point point4 = bm.q;
+                if (point4.x > point4.y) {
+                    i3 = 3;
+                }
+                by7Var5.setItemCount(i3);
+                ijVar.setItemCount(i3);
+                jjVar.setItemCount(i3);
+                by7Var5.getLayoutParams().height = bm.M(42.0f) * i3;
+                ijVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                jjVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                return;
+            case 5:
+                oj ojVar = (oj) this.d;
+                nj njVar = (nj) obj;
+                this.b = true;
+                Point point5 = bm.q;
+                if (point5.x > point5.y) {
+                    i3 = 3;
+                }
+                njVar.setItemCount(i3);
+                njVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                ojVar.setItemCount(i3);
+                ojVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                by7Var.setItemCount(i3);
+                by7Var.getLayoutParams().height = bm.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                return;
+            case 6:
+                by7 by7Var6 = (by7) this.d;
+                by7 by7Var7 = (by7) obj;
+                this.b = true;
+                Point point6 = bm.q;
+                if (point6.x > point6.y) {
+                    i3 = 3;
+                }
+                by7Var7.setItemCount(i3);
+                by7Var6.setItemCount(i3);
+                by7Var.setItemCount(i3);
+                by7Var7.getLayoutParams().height = bm.M(42.0f) * i3;
+                by7Var6.getLayoutParams().height = bm.M(42.0f) * i3;
+                by7Var.getLayoutParams().height = bm.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                return;
+            case 7:
+                wj wjVar = (wj) by7Var;
+                vj vjVar = (vj) this.d;
+                by7 by7Var8 = (by7) obj;
+                this.b = true;
+                Point point7 = bm.q;
+                if (point7.x > point7.y) {
+                    i3 = 3;
+                }
+                by7Var8.setItemCount(i3);
+                vjVar.setItemCount(i3);
+                wjVar.setItemCount(i3);
+                by7Var8.getLayoutParams().height = bm.M(42.0f) * i3;
+                vjVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                wjVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
                 return;
             default:
-                if (!this.c && charSequence != null && ((kk6) this.d).L != null) {
-                    this.b = kk6.s(charSequence.toString()).length();
-                    return;
-                }
+                super.onMeasure(i, i2);
                 return;
         }
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        int i4;
+    public final void requestLayout() {
         switch (this.a) {
-            case 0:
             case 1:
+                if (!this.b) {
+                    super.requestLayout();
+                    return;
+                }
                 return;
             case 2:
-                if (!this.c) {
-                    boolean z = charSequence instanceof Spannable;
-                    if (z) {
-                        i4 = ((SuggestionSpan[]) ((Spannable) charSequence).getSpans(0, charSequence.length(), SuggestionSpan.class)).length;
-                    } else {
-                        i4 = 0;
-                    }
-                    HashMap hashMap = (HashMap) this.d;
-                    if (hashMap != null) {
-                        if ((i4 > 0 || this.b > 0) && i == 0 && i2 == i3) {
-                            this.c = true;
-                            if (z) {
-                                Spannable spannable = (Spannable) charSequence;
-                                for (Map.Entry entry : hashMap.entrySet()) {
-                                    if (spannable.getSpanStart(entry.getKey()) == -1) {
-                                        spannable.setSpan(entry.getKey(), ((Integer) ((Pair) entry.getValue()).first).intValue(), ((Integer) ((Pair) entry.getValue()).second).intValue(), 33);
-                                    }
-                                }
-                            }
-                            this.c = false;
-                            return;
-                        }
-                        return;
-                    }
+                if (!this.b) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
+            case 3:
+                if (!this.b) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
+            case 4:
+                if (!this.b) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
+            case 5:
+                if (!this.b) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
+            case 6:
+                if (!this.b) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
+            case 7:
+                if (!this.b) {
+                    super.requestLayout();
                     return;
                 }
                 return;
             default:
+                super.requestLayout();
                 return;
         }
     }
 
-    public ui() {
-    }
-
-    public ui(int i, wj wjVar) {
-        this.b = i;
-        this.d = wjVar;
-    }
-
-    public ui(kk6 kk6Var) {
-        this.d = kk6Var;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    public ui(Context context, by7 by7Var, by7 by7Var2, by7 by7Var3, byte b) {
+        super(context);
+        this.a = b;
+        this.c = by7Var;
+        this.d = by7Var2;
+        this.e = by7Var3;
+        this.b = false;
     }
 }

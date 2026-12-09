@@ -1,21 +1,18 @@
 package defpackage;
 
-import android.opengl.EGLContext;
-import org.webrtc.EglBase14;
-public final class krc implements EglBase14.Context {
-    public final EGLContext a;
+import java.util.ArrayList;
+public interface krc {
+    void N(ArrayList arrayList);
 
-    public krc(EGLContext eGLContext) {
-        this.a = eGLContext;
-    }
+    void W();
 
-    @Override
-    public final long getNativeEglContext() {
-        return this.a.getNativeHandle();
-    }
+    void a(float f);
 
-    @Override
-    public final EGLContext getRawContext() {
-        return this.a;
-    }
+    boolean b();
+
+    void c(int i, boolean z);
+
+    void i();
+
+    boolean z(int i);
 }

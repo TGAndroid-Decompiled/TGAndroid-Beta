@@ -1,32 +1,26 @@
 package defpackage;
-public final class dm7 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public boolean f;
 
-    public final void a(float f, float f2, float f3, float f4) {
-        boolean z;
-        this.a = f;
-        this.d = f3;
-        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
-        this.c = Math.max(f, f3);
-        if (this.b <= f4 + 0.5f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.f = z;
-        this.e = 0.0f;
+import android.util.SparseArray;
+public final class dm7 {
+    public final SparseArray a;
+    public c04 b;
+
+    public dm7(int i) {
+        this.a = new SparseArray(i);
     }
 
-    public final float b() {
-        if (this.f) {
-            return this.c;
+    public final void a(c04 c04Var, int i, int i2) {
+        int a = c04Var.a(i);
+        SparseArray sparseArray = this.a;
+        dm7 dm7Var = (dm7) sparseArray.get(a);
+        if (dm7Var == null) {
+            dm7Var = new dm7(1);
+            sparseArray.put(c04Var.a(i), dm7Var);
         }
-        float f = this.b;
-        return ((this.c - f) * this.e) + f;
+        if (i2 > i) {
+            dm7Var.a(c04Var, i + 1, i2);
+        } else {
+            dm7Var.b = c04Var;
+        }
     }
 }

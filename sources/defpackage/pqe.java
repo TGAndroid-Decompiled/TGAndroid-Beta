@@ -1,6 +1,13 @@
 package defpackage;
+
+import java.io.IOException;
 public abstract class pqe {
-    public static defpackage.ar4 a(android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pqe.a(android.content.Context):ar4");
+    public static void a(q93 q93Var) {
+        if (q93Var != null) {
+            try {
+                q93Var.close();
+            } catch (IOException unused) {
+            }
+        }
     }
 }

@@ -1,55 +1,71 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class sh4 implements td, sd9 {
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class sh4 implements TextWatcher {
     public final byte a;
-    public final vi4 b;
+    public boolean b;
+    public final EditTextBoldCursor c;
 
-    public sh4(vi4 vi4Var, byte b) {
+    public sh4(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = vi4Var;
+        this.c = editTextBoldCursor;
     }
 
     @Override
-    public final boolean d(int i, View view) {
-        vi4 vi4Var = this.b;
-        mi4 mi4Var = (mi4) vi4Var.Q.get(i);
-        if (mi4Var != null && (view instanceof ric)) {
-            ric ricVar = (ric) view;
-            vi4Var.B0(mi4Var, ricVar.getName(), ricVar.getCurrentObject(), mi4Var.g);
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void r(wd wdVar, int i) {
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        vi4 vi4Var = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.c;
         switch (b) {
             case 0:
-                vi4Var.w0();
-                return;
-            case 1:
-            default:
-                vi4Var.finishFragment();
-                return;
-            case 2:
-                wd wdVar2 = null;
-                if (vi4Var.getParentActivity() != null) {
-                    wd wdVar3 = new wd(3, null, vi4Var.getParentActivity());
-                    wdVar3.j0 = false;
-                    wdVar3.show();
-                    wdVar2 = wdVar3;
+                if (!this.b && editable.length() > 32) {
+                    this.b = true;
+                    editable.delete(32, editable.length());
+                    bm.C3(editTextBoldCursor);
+                    try {
+                        editTextBoldCursor.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    this.b = false;
+                    return;
                 }
-                TLRPC.TL_messages_updateDialogFilter tL_messages_updateDialogFilter = new TLRPC.TL_messages_updateDialogFilter();
-                tL_messages_updateDialogFilter.id = vi4Var.r.a;
-                vi4Var.getConnectionsManager().sendRequest(tL_messages_updateDialogFilter, new vy3(vi4Var, wdVar2, (byte) 2));
                 return;
-            case 3:
-                vi4Var.w0();
+            default:
+                if (!this.b && editable.length() > 40) {
+                    this.b = true;
+                    editable.delete(40, editable.length());
+                    bm.C3(editTextBoldCursor);
+                    try {
+                        editTextBoldCursor.performHapticFeedback(3, 2);
+                    } catch (Exception unused2) {
+                    }
+                    this.b = false;
+                    return;
+                }
                 return;
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

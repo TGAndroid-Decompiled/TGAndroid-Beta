@@ -1,6 +1,6 @@
 package defpackage;
-public abstract class yn4 {
-    public abstract float a(Object obj);
+public interface yn4 {
+    void invalidate();
 
-    public abstract void b(Object obj, float f);
+    void setInvert(float f);
 }

@@ -1,24 +1,152 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
-public final class zr extends u21 {
-    public zr(LaunchActivity launchActivity, s66 s66Var) {
-        super(launchActivity, null);
-        es esVar = new es(getContext());
-        TextView textView = new TextView(getContext());
-        addView(esVar, n0f.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
-        textView.setGravity(8388611);
-        textView.setPadding(0, ul.M(8.0f), 0, ul.M(8.0f));
-        qwb.X(textView, svb.wj, null);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(Typeface.SANS_SERIF);
-        addView(textView, n0f.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
-        esVar.setImageDrawable(launchActivity.getDrawable(s66Var.b));
-        esVar.setOuterPadding(ul.M(8.0f));
-        esVar.setBackgroundOuterPadding(ul.M(24.0f));
-        esVar.setForeground(s66Var.c);
-        to9.r(null, null, 2131754223, new Object[]{fg6.M0(s66Var.d, null)}, textView);
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.InputFilter;
+import android.util.AttributeSet;
+import android.widget.ToggleButton;
+public final class zr extends ToggleButton implements o1c {
+    public final cy4 a;
+    public final or b;
+    public hq c;
+
+    public zr(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, 16842827);
+        qzb.a(getContext(), this);
+        cy4 cy4Var = new cy4(this);
+        this.a = cy4Var;
+        cy4Var.h(attributeSet, 16842827);
+        or orVar = new or(this);
+        this.b = orVar;
+        orVar.f(attributeSet, 16842827);
+        getEmojiTextViewHelper().a(attributeSet, 16842827);
+    }
+
+    private hq getEmojiTextViewHelper() {
+        hq hqVar = this.c;
+        if (hqVar == null) {
+            hq hqVar2 = new hq(this);
+            this.c = hqVar2;
+            return hqVar2;
+        }
+        return hqVar;
+    }
+
+    @Override
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            cy4Var.b();
+        }
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.b();
+        }
+    }
+
+    public ColorStateList getSupportBackgroundTintList() {
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            return cy4Var.f();
+        }
+        return null;
+    }
+
+    public PorterDuff.Mode getSupportBackgroundTintMode() {
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            return cy4Var.g();
+        }
+        return null;
+    }
+
+    public ColorStateList getSupportCompoundDrawablesTintList() {
+        return this.b.d();
+    }
+
+    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
+        return this.b.e();
+    }
+
+    @Override
+    public void setAllCaps(boolean z) {
+        super.setAllCaps(z);
+        getEmojiTextViewHelper().b(z);
+    }
+
+    @Override
+    public void setBackgroundDrawable(Drawable drawable) {
+        super.setBackgroundDrawable(drawable);
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            cy4Var.i();
+        }
+    }
+
+    @Override
+    public void setBackgroundResource(int i) {
+        super.setBackgroundResource(i);
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            cy4Var.j(i);
+        }
+    }
+
+    @Override
+    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.b();
+        }
+    }
+
+    @Override
+    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.b();
+        }
+    }
+
+    public void setEmojiCompatEnabled(boolean z) {
+        getEmojiTextViewHelper().c(z);
+    }
+
+    @Override
+    public void setFilters(InputFilter[] inputFilterArr) {
+        super.setFilters(((kte) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+    }
+
+    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            cy4Var.p(colorStateList);
+        }
+    }
+
+    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            cy4Var.q(mode);
+        }
+    }
+
+    @Override
+    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
+        or orVar = this.b;
+        orVar.l(colorStateList);
+        orVar.b();
+    }
+
+    @Override
+    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
+        or orVar = this.b;
+        orVar.m(mode);
+        orVar.b();
     }
 }

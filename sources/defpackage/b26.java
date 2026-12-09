@@ -1,36 +1,27 @@
 package defpackage;
+public final class b26 implements Runnable {
+    public final byte a;
+    public final d26 b;
+    public final boolean c;
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-public final class b26 implements View.OnAttachStateChangeListener {
-    public final boolean a;
-    public final View b;
-    public final c26 c;
-
-    public b26(c26 c26Var, boolean z, View view) {
-        this.c = c26Var;
-        this.a = z;
-        this.b = view;
+    public b26(d26 d26Var, boolean z, byte b) {
+        this.a = b;
+        this.b = d26Var;
+        this.c = z;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        c26 c26Var = this.c;
-        if (z) {
-            c26Var.b = view.getRootView();
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        d26 d26Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new b26(d26Var, z, (byte) 1));
+                return;
+            default:
+                d26Var.setJoinRequest(z);
+                return;
         }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(c26Var.j);
-        view2.addOnLayoutChangeListener(c26Var.i);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        c26 c26Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(c26Var.j);
-        view2.removeOnLayoutChangeListener(c26Var.i);
     }
 }

@@ -1,64 +1,90 @@
 package defpackage;
-
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
-public final class qha {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public final int a;
-    public final String b;
-    public final g47 c;
-    public final Bundle d;
-    public final MediaSession.Token e;
+public final class qha implements my4 {
+    public static final qha a;
+    private static final oga descriptor;
 
     static {
-        String str = dkc.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
-        l = "6";
-        m = "7";
-        n = "8";
-        o = "9";
+        ?? obj = new Object();
+        a = obj;
+        vo8 vo8Var = new vo8("com.google.firebase.sessions.SessionDetails", obj, 4);
+        vo8Var.j("sessionId", false);
+        vo8Var.j("firstSessionId", false);
+        vo8Var.j("sessionIndex", false);
+        vo8Var.j("sessionStartTimestampUs", false);
+        descriptor = vo8Var;
     }
 
-    public qha(int i2, String str, g47 g47Var, Bundle bundle, MediaSession.Token token) {
+    @Override
+    public final x26[] a() {
+        olb olbVar = olb.a;
+        return new x26[]{olbVar, olbVar, ww5.a, vn6.a};
+    }
+
+    @Override
+    public final void b(k40 k40Var, Object obj) {
+        sha shaVar = (sha) obj;
+        shaVar.getClass();
+        oga ogaVar = descriptor;
+        k40 a2 = k40Var.a(ogaVar);
+        String str = shaVar.a;
         str.getClass();
-        this.a = i2;
-        this.b = str;
-        this.c = g47Var;
-        this.d = bundle;
-        this.e = token;
+        a2.c(ogaVar, 0);
+        a2.k(str);
+        String str2 = shaVar.b;
+        str2.getClass();
+        a2.c(ogaVar, 1);
+        a2.k(str2);
+        int i = shaVar.c;
+        a2.c(ogaVar, 2);
+        a2.d(i);
+        a2.f(ogaVar, 3, shaVar.d);
+        a2.l(ogaVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof qha) {
-            qha qhaVar = (qha) obj;
-            if (this.a == qhaVar.a && TextUtils.equals(this.b, qhaVar.b) && this.c == qhaVar.c && Objects.equals(this.e, qhaVar.e)) {
-                return true;
+    @Override
+    public final Object c(duf dufVar) {
+        oga ogaVar = descriptor;
+        duf b = dufVar.b(ogaVar);
+        int i = 0;
+        int i2 = 0;
+        String str = null;
+        String str2 = null;
+        long j = 0;
+        boolean z = true;
+        while (z) {
+            int c = b.c(ogaVar);
+            if (c != -1) {
+                if (c != 0) {
+                    if (c != 1) {
+                        if (c != 2) {
+                            if (c == 3) {
+                                j = b.g(ogaVar, 3);
+                                i |= 8;
+                            } else {
+                                throw new o26(c);
+                            }
+                        } else {
+                            i2 = b.e(ogaVar, 2);
+                            i |= 4;
+                        }
+                    } else {
+                        str2 = b.n(ogaVar, 1);
+                        i |= 2;
+                    }
+                } else {
+                    str = b.n(ogaVar, 0);
+                    i |= 1;
+                }
+            } else {
+                z = false;
             }
         }
-        return false;
+        b.o(ogaVar);
+        return new sha(i, str, str2, i2, j);
     }
 
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
-    }
-
-    public final String toString() {
-        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
+    @Override
+    public final oga d() {
+        return descriptor;
     }
 }

@@ -1,4 +1,15 @@
 package defpackage;
-public interface nmc {
-    void invalidate();
+public final class nmc {
+    public final byte a;
+    public final byte b;
+
+    public nmc(int i) {
+        this.a = (byte) (i & 224);
+        this.b = (byte) (i & 31);
+    }
+
+    public nmc(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
 }

@@ -1,125 +1,124 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import java.security.SecureRandom;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.net.Uri;
+import j$.util.Objects;
 public final class n0c {
-    public long a;
-    public boolean b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final byte e;
-    public boolean f;
-    public float g;
-    public float h;
+    public static final String A;
+    public static final String B;
+    public static final String C;
+    public static final String D;
+    public static final String E;
+    public static final Object p = new Object();
+    public static final yy6 q;
+    public static final String r;
+    public static final String s;
+    public static final String t;
+    public static final String u;
+    public static final String v;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public static final String z;
+    public Object a = p;
+    public yy6 b = q;
+    public Object c;
+    public long d;
+    public long e;
+    public long f;
+    public boolean g;
+    public boolean h;
+    public sy6 i;
+    public boolean j;
+    public long k;
+    public long l;
+    public int m;
+    public int n;
+    public long o;
 
-    public n0c(int i) {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.e = i;
-        for (int i2 = 0; i2 < i; i2++) {
-            this.d.add(new Object());
-        }
+    static {
+        ly6 ly6Var = new ly6();
+        ly6Var.a = "androidx.media3.common.Timeline";
+        ly6Var.b = Uri.EMPTY;
+        q = ly6Var.a();
+        r = "1";
+        s = "2";
+        t = "3";
+        u = "4";
+        v = "5";
+        w = "6";
+        x = "7";
+        y = "8";
+        z = "9";
+        A = "a";
+        B = "b";
+        C = "c";
+        D = "d";
+        E = "e";
     }
 
-    public final void a(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
-        m0c m0cVar;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            m0c m0cVar2 = (m0c) arrayList.get(i2);
-            paint.setAlpha((int) (m0cVar2.f * 255.0f * f2));
-            canvas.drawPoint(m0cVar2.a, m0cVar2.b, paint);
+    public final boolean a() {
+        if (this.i != null) {
+            return true;
         }
-        double d = (f - 90.0f) * 0.017453292519943295d;
-        double sin = Math.sin(d);
-        double d2 = -Math.cos(d);
-        double width = rectF.width() / 2.0f;
-        float centerX = (float) (((-d2) * width) + rectF.centerX());
-        float centerY = (float) ((width * sin) + rectF.centerY());
-        ArrayList arrayList2 = this.d;
-        boolean z = true;
-        int j = Utilities.j(arrayList2.size() / 12, 3, 1);
-        int i3 = 0;
-        while (i3 < j) {
-            if (!arrayList2.isEmpty()) {
-                arrayList2.remove(i);
-                m0cVar = (m0c) arrayList2.get(i);
-            } else {
-                m0cVar = new Object();
-            }
-            if (this.b && this.f) {
-                float f3 = (i3 + 1) / j;
-                m0cVar.a = ul.T1(this.g, centerX, f3);
-                m0cVar.b = ul.T1(this.h, centerY, f3);
-            } else {
-                m0cVar.a = centerX;
-                m0cVar.b = centerY;
-            }
-            SecureRandom secureRandom = Utilities.b;
-            double d3 = sin;
-            double nextInt = (secureRandom.nextInt(140) - 70) * 0.017453292519943295d;
-            if (nextInt < 0.0d) {
-                nextInt += 6.283185307179586d;
-            }
-            m0cVar.c = (float) ((Math.cos(nextInt) * d3) - (Math.sin(nextInt) * d2));
-            double d4 = nextInt;
-            m0c m0cVar3 = m0cVar;
-            m0cVar3.d = (float) er8.d(d4, d2, Math.sin(nextInt) * d3);
-            m0cVar3.f = 1.0f;
-            m0cVar3.h = 0.0f;
-            if (this.b) {
-                m0cVar3.g = secureRandom.nextInt(200) + 600;
-                m0cVar3.e = (secureRandom.nextFloat() * 20.0f) + 30.0f;
-            } else {
-                m0cVar3.g = secureRandom.nextInt(100) + 400;
-                m0cVar3.e = (secureRandom.nextFloat() * 4.0f) + 20.0f;
-            }
-            arrayList.add(m0cVar3);
-            i3++;
-            sin = d3;
-            i = 0;
-            z = true;
+        return false;
+    }
+
+    public final void b(Object obj, yy6 yy6Var, Object obj2, long j, long j2, long j3, boolean z2, boolean z3, sy6 sy6Var, long j4, long j5, int i, int i2, long j6) {
+        this.a = obj;
+        if (yy6Var == null) {
+            yy6Var = q;
         }
-        this.f = z;
-        this.g = centerX;
-        this.h = centerY;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long min = Math.min(20L, elapsedRealtime - this.a);
-        int size2 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            m0c m0cVar4 = (m0c) arrayList.get(i4);
-            float f4 = m0cVar4.h;
-            float f5 = m0cVar4.g;
-            if (f4 >= f5) {
-                if (arrayList2.size() < this.e) {
-                    arrayList2.add(m0cVar4);
+        this.b = yy6Var;
+        this.c = obj2;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
+        this.g = z2;
+        this.h = z3;
+        this.i = sy6Var;
+        this.k = j4;
+        this.l = j5;
+        this.m = i;
+        this.n = i2;
+        this.o = j6;
+        this.j = false;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && n0c.class.equals(obj.getClass())) {
+                n0c n0cVar = (n0c) obj;
+                if (Objects.equals(this.a, n0cVar.a) && Objects.equals(this.b, n0cVar.b) && Objects.equals(this.c, n0cVar.c) && Objects.equals(this.i, n0cVar.i) && this.d == n0cVar.d && this.e == n0cVar.e && this.f == n0cVar.f && this.g == n0cVar.g && this.h == n0cVar.h && this.j == n0cVar.j && this.k == n0cVar.k && this.l == n0cVar.l && this.m == n0cVar.m && this.n == n0cVar.n && this.o == n0cVar.o) {
+                    return true;
                 }
-                arrayList.remove(i4);
-                i4--;
-                size2--;
-            } else {
-                m0cVar4.f = 1.0f - ul.F.getInterpolation(f4 / f5);
-                float f6 = m0cVar4.a;
-                float f7 = m0cVar4.c;
-                float f8 = m0cVar4.e;
-                float f9 = (float) min;
-                m0cVar4.a = ez6.d(f7 * f8, f9, 200.0f, f6);
-                m0cVar4.b = (((m0cVar4.d * f8) * f9) / 200.0f) + m0cVar4.b;
-                m0cVar4.h += f9;
+                return false;
             }
-            i4++;
+            return false;
         }
-        this.a = elapsedRealtime;
+        return true;
     }
 
-    public n0c() {
-        this(40);
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = (this.b.hashCode() + ((this.a.hashCode() + 217) * 31)) * 31;
+        Object obj = this.c;
+        int i = 0;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
+        }
+        int i2 = (hashCode2 + hashCode) * 31;
+        sy6 sy6Var = this.i;
+        if (sy6Var != null) {
+            i = sy6Var.hashCode();
+        }
+        long j = this.d;
+        long j2 = this.e;
+        long j3 = this.f;
+        long j4 = this.k;
+        long j5 = this.l;
+        long j6 = this.o;
+        return ((((((((((((((((((((((i2 + i) * 31) + ((int) (j ^ (j >>> 32)))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.j ? 1 : 0)) * 31) + ((int) (j4 ^ (j4 >>> 32)))) * 31) + ((int) (j5 ^ (j5 >>> 32)))) * 31) + this.m) * 31) + this.n) * 31) + ((int) (j6 ^ (j6 >>> 32)));
     }
 }

@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class gre {
-    public static int a(android.content.Context r15, java.lang.String r16, java.lang.String r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gre.a(android.content.Context, java.lang.String, java.lang.String):int");
+public final class gre implements sy7 {
+    public static final gre a = new Object();
+
+    static {
+        kwb.y(kwb.p(dwd.class, new xtd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

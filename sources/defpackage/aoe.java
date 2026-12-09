@@ -1,17 +1,30 @@
 package defpackage;
-public final class aoe implements nx7 {
-    public static final aoe a = new Object();
+public abstract class aoe {
+    public static dsa a;
 
-    static {
-        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
+    public static final void a() {
+        try {
+            dsa dsaVar = a;
+            if (dsaVar == null) {
+                dsaVar = (dsa) ((c83) ((sm4) sl4.c().b(sm4.class))).o.mo9get();
+                dsaVar.getClass();
+                a = dsaVar;
+            }
+            if (dsaVar != null) {
+                if (dsaVar.i) {
+                    if (dsaVar != null) {
+                        dsaVar.a();
+                        return;
+                    } else {
+                        hx5.e("sharedSessionRepository");
+                        throw null;
+                    }
+                }
+                return;
+            }
+            hx5.e("sharedSessionRepository");
             throw null;
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
     }
 }

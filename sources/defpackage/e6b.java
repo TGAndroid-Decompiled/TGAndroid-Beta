@@ -1,13 +1,51 @@
 package defpackage;
-public final class e6b extends p11 {
-    public final g61 d;
 
-    public e6b(g61 g61Var) {
-        this.d = g61Var;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+public final class e6b implements Runnable {
+    public final byte a;
+    public final vy0[] b;
+    public final Context c;
+
+    public e6b(Context context, vy0[] vy0VarArr) {
+        this.a = (byte) 0;
+        this.c = context;
+        this.b = vy0VarArr;
     }
 
     @Override
-    public final void b() {
-        this.d.setLoading(false);
+    public final void run() {
+        vy0 vy0Var;
+        e eVar;
+        byte b = this.a;
+        Context context = this.c;
+        vy0[] vy0VarArr = this.b;
+        switch (b) {
+            case 0:
+                gza gzaVar = new gza(context);
+                if (!bm.R1() && !bm.v1(vy0VarArr[0].f1) && (vy0Var = vy0VarArr[0]) != null && (eVar = vy0Var.f1) != null) {
+                    gzaVar.U(eVar);
+                }
+                gzaVar.show();
+                return;
+            case 1:
+                vy0VarArr[0].dismiss();
+                v11.u(context, kh6.M0(2131751993, null));
+                return;
+            case 2:
+                vy0VarArr[0].dismiss();
+                v11.w(context, kh6.M0(2131751988, null), false);
+                return;
+            default:
+                vy0VarArr[0].dismiss();
+                v11.u(context, kh6.M0(2131751985, null));
+                return;
+        }
+    }
+
+    public e6b(vy0[] vy0VarArr, Context context, byte b) {
+        this.a = b;
+        this.b = vy0VarArr;
+        this.c = context;
     }
 }

@@ -1,15 +1,13 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.os.LocaleList;
 import android.widget.TextView;
 public abstract class lr {
-    public static StaticLayout a(CharSequence charSequence, Layout.Alignment alignment, int i, TextView textView, TextPaint textPaint) {
-        return new StaticLayout(charSequence, textPaint, i, alignment, textView.getLineSpacingMultiplier(), textView.getLineSpacingExtra(), textView.getIncludeFontPadding());
+    public static LocaleList a(String str) {
+        return LocaleList.forLanguageTags(str);
     }
 
-    public static int b(TextView textView) {
-        return textView.getMaxLines();
+    public static void b(TextView textView, LocaleList localeList) {
+        textView.setTextLocales(localeList);
     }
 }

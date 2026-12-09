@@ -1,12 +1,43 @@
 package defpackage;
 
-import android.app.AlertDialog;
-public final class hgd extends icf {
-    public final AlertDialog a;
-    public final jra b;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Message;
+import android.util.Log;
+public final class hgd extends eh9 {
+    public final Context a;
+    public final l55 b;
 
-    public hgd(jra jraVar, AlertDialog alertDialog) {
-        this.a = alertDialog;
-        this.b = jraVar;
+    public hgd(defpackage.l55 r2, android.content.Context r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hgd.<init>(l55, android.content.Context):void");
+    }
+
+    @Override
+    public final void handleMessage(Message message) {
+        PendingIntent activity;
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
+            sb.append("Don't know how to handle this message: ");
+            sb.append(i);
+            Log.w("GoogleApiAvailability", sb.toString());
+            return;
+        }
+        int i2 = m55.a;
+        l55 l55Var = this.b;
+        Context context = this.a;
+        int c = l55Var.c(context, i2);
+        int i3 = f65.e;
+        if (c != 1 && c != 2 && c != 3 && c != 9) {
+            return;
+        }
+        Intent a = l55Var.a(c, context, "n");
+        if (a == null) {
+            activity = null;
+        } else {
+            activity = PendingIntent.getActivity(context, 0, a, 201326592);
+        }
+        l55Var.g(context, c, activity);
     }
 }

@@ -1,79 +1,38 @@
 package defpackage;
+public final class aj0 {
+    public static final byte[] e = new byte[1792];
+    public final CharSequence a;
+    public final int b;
+    public int c;
+    public char d;
 
-import org.telegram.messenger.a;
-public final class aj0 implements Runnable {
-    public final byte a;
-    public final wd[] b;
-
-    public aj0(wd[] wdVarArr, byte b) {
-        this.a = b;
-        this.b = wdVarArr;
+    static {
+        for (int i = 0; i < 1792; i++) {
+            e[i] = Character.getDirectionality(i);
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        wd[] wdVarArr = this.b;
-        switch (b) {
-            case 0:
-                wd wdVar = new wd(3, null, a.b);
-                wdVarArr[0] = wdVar;
-                wdVar.t(500L);
-                return;
-            case 1:
-                wd wdVar2 = wdVarArr[0];
-                if (wdVar2 != null) {
-                    wdVar2.dismiss();
-                    return;
-                }
-                return;
-            case 2:
-                try {
-                    wdVarArr[0].dismiss();
-                } catch (Throwable unused) {
-                }
-                wdVarArr[0] = null;
-                return;
-            case 3:
-                try {
-                    wdVarArr[0].dismiss();
-                } catch (Throwable unused2) {
-                }
-                wdVarArr[0] = null;
-                return;
-            case 4:
-                ul.e3(new aj0(wdVarArr, (byte) 6));
-                return;
-            case 5:
-                ul.e3(new aj0(wdVarArr, (byte) 7));
-                return;
-            case 6:
-                wdVarArr[0].dismiss();
-                return;
-            case 7:
-                wdVarArr[0].dismiss();
-                return;
-            case 8:
-                wd wdVar3 = wdVarArr[0];
-                if (wdVar3 != null) {
-                    wdVar3.dismiss();
-                    return;
-                }
-                return;
-            case 9:
-                try {
-                    wdVarArr[0].dismiss();
-                } catch (Throwable unused3) {
-                }
-                wdVarArr[0] = null;
-                return;
-            default:
-                try {
-                    wdVarArr[0].dismiss();
-                } catch (Throwable unused4) {
-                }
-                wdVarArr[0] = null;
-                return;
+    public aj0(CharSequence charSequence) {
+        this.a = charSequence;
+        this.b = charSequence.length();
+    }
+
+    public final byte a() {
+        CharSequence charSequence = this.a;
+        char charAt = charSequence.charAt(this.c - 1);
+        this.d = charAt;
+        boolean isLowSurrogate = Character.isLowSurrogate(charAt);
+        int i = this.c;
+        if (isLowSurrogate) {
+            int codePointBefore = Character.codePointBefore(charSequence, i);
+            this.c -= Character.charCount(codePointBefore);
+            return Character.getDirectionality(codePointBefore);
         }
+        this.c = i - 1;
+        char c = this.d;
+        if (c < 1792) {
+            return e[c];
+        }
+        return Character.getDirectionality(c);
     }
 }

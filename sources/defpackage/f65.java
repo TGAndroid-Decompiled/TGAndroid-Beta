@@ -1,75 +1,71 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.c;
-public final class f65 implements Runnable {
-    public final byte a;
-    public final fkc b;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageInstaller;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.util.Log;
+import java.util.concurrent.atomic.AtomicBoolean;
+public abstract class f65 {
+    public static boolean b = false;
+    public static boolean c = false;
+    public static final int e = 0;
+    public static final AtomicBoolean a = new AtomicBoolean();
+    public static final AtomicBoolean d = new AtomicBoolean();
 
-    public f65(c cVar, fkc fkcVar) {
-        this.a = (byte) 0;
-        this.b = fkcVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        fkc fkcVar = this.b;
-        switch (b) {
-            case 0:
-                c.m("getSecretPhrase: password request closed without a result");
-                fkcVar.a(null, "WALLET_SEND_CANCELLED");
-                return;
-            case 1:
-                fkcVar.a(null, "CANCELLED");
-                return;
-            case 2:
-                fkcVar.a(null, "EMPTY");
-                return;
-            case 3:
-                fkcVar.a(Boolean.FALSE, null);
-                return;
-            case 4:
-                fkcVar.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                return;
-            case 5:
-                fkcVar.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                return;
-            case 6:
-                if4.b("StarsController.buy onCanceled");
-                ul.e3(new f65(fkcVar, (byte) 3));
-                return;
-            case 7:
-                fkcVar.a(null, Boolean.FALSE);
-                return;
-            case 8:
-                fkcVar.a(null, "Wallet engine is closed");
-                return;
-            case 9:
-                fkcVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            case 10:
-                fkcVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            case 11:
-                fkcVar.a(null, "Recovery phrase is required");
-                return;
-            case 12:
-                fkcVar.a(null, "Transaction hash is required");
-                return;
-            case 13:
-                fkcVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            case 14:
-                fkcVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            default:
-                fkcVar.a(null, "NO_WALLET_ENGINE");
-                return;
+    public static int a(Context context) {
+        try {
+            return context.getPackageManager().getPackageInfo("com.google.android.gms", 0).versionCode;
+        } catch (PackageManager.NameNotFoundException unused) {
+            Log.w("GooglePlayServicesUtil", "Google Play services is missing.");
+            return 0;
         }
     }
 
-    public f65(fkc fkcVar, byte b) {
-        this.a = b;
-        this.b = fkcVar;
+    public static boolean b(Context context) {
+        int i;
+        try {
+            if (!c) {
+                e53 a2 = ncd.a(context);
+                if (Build.VERSION.SDK_INT >= 28) {
+                    i = 134217792;
+                } else {
+                    i = 64;
+                }
+                PackageInfo b2 = a2.b(i, "com.google.android.gms");
+                j65.a(context);
+                if (b2 != null && !j65.b(b2, false) && j65.b(b2, true)) {
+                    b = true;
+                } else {
+                    b = false;
+                }
+            }
+        } catch (PackageManager.NameNotFoundException e2) {
+            Log.w("GooglePlayServicesUtil", "Cannot find Google Play services package name.", e2);
+        } finally {
+            c = true;
+        }
+        if (!b && "user".equals(Build.TYPE)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static int c(android.content.Context r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f65.c(android.content.Context, int):int");
+    }
+
+    public static boolean d(Context context) {
+        try {
+            for (PackageInstaller.SessionInfo sessionInfo : context.getPackageManager().getPackageInstaller().getAllSessions()) {
+                if ("com.google.android.gms".equals(sessionInfo.getAppPackageName())) {
+                    return true;
+                }
+            }
+            return context.getPackageManager().getApplicationInfo("com.google.android.gms", 8192).enabled;
+        } catch (PackageManager.NameNotFoundException | Exception unused) {
+            return false;
+        }
     }
 }

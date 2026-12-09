@@ -1,170 +1,31 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-public final class ssf extends nqf implements RandomAccess, usf {
-    public final List b;
+import android.content.Context;
+public final class ssf implements hsf {
+    public final b86 a;
+    public final bsf b;
 
-    static {
-        new ssf();
-    }
-
-    public ssf(int i) {
-        super(true);
-        ArrayList arrayList = new ArrayList(i);
-        this.b = arrayList;
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        h();
-        this.b.add(i, (String) obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        h();
-        if (collection instanceof usf) {
-            collection = ((usf) collection).zzh();
+    public ssf(Context context, bsf bsfVar) {
+        this.b = bsfVar;
+        z61 z61Var = z61.e;
+        udc.b(context);
+        sdc c = udc.a().c(z61Var);
+        if (z61.d.contains(new z54("json"))) {
+            new b86(new fcf(c, (byte) 6));
         }
-        boolean addAll = this.b.addAll(i, collection);
-        ((AbstractList) this).modCount++;
-        return addAll;
+        this.a = new b86(new fcf(c, (byte) 7));
     }
 
     @Override
-    public final Object b(int i) {
-        return this.b.get(i);
-    }
-
-    @Override
-    public final void clear() {
-        h();
-        this.b.clear();
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final String get(int i) {
-        String str;
-        List list = this.b;
-        Object obj = list.get(i);
-        if (obj instanceof String) {
-            return (String) obj;
+    public final void a(oy oyVar) {
+        xa0 xa0Var;
+        this.b.getClass();
+        tdc tdcVar = (tdc) this.a.get();
+        if (oyVar.b) {
+            xa0Var = xa0.a(oyVar.k());
+        } else {
+            xa0Var = new xa0(null, oyVar.k(), su8.b, null);
         }
-        if (obj instanceof zqf) {
-            zqf zqfVar = (zqf) obj;
-            Charset charset = gsf.a;
-            if (zqfVar.j() == 0) {
-                str = "";
-            } else {
-                str = new String(zqfVar.b, 0, zqfVar.j(), charset);
-            }
-            int j = zqfVar.j();
-            byte[] bArr = zqfVar.b;
-            luf.a.getClass();
-            if (rod.b(j, bArr)) {
-                list.set(i, str);
-            }
-            return str;
-        }
-        byte[] bArr2 = (byte[]) obj;
-        String str2 = new String(bArr2, gsf.a);
-        rod rodVar = luf.a;
-        int length = bArr2.length;
-        rodVar.getClass();
-        if (rod.b(length, bArr2)) {
-            list.set(i, str2);
-        }
-        return str2;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        h();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        if (remove instanceof String) {
-            return (String) remove;
-        }
-        if (remove instanceof zqf) {
-            zqf zqfVar = (zqf) remove;
-            Charset charset = gsf.a;
-            if (zqfVar.j() == 0) {
-                return "";
-            }
-            return new String(zqfVar.b, 0, zqfVar.j(), charset);
-        }
-        return new String((byte[]) remove, gsf.a);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        h();
-        Object obj2 = this.b.set(i, (String) obj);
-        if (obj2 instanceof String) {
-            return (String) obj2;
-        }
-        if (obj2 instanceof zqf) {
-            zqf zqfVar = (zqf) obj2;
-            Charset charset = gsf.a;
-            if (zqfVar.j() == 0) {
-                return "";
-            }
-            return new String(zqfVar.b, 0, zqfVar.j(), charset);
-        }
-        return new String((byte[]) obj2, gsf.a);
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
-    }
-
-    @Override
-    public final usf zzd() {
-        if (this.a) {
-            return new guf(this);
-        }
-        return this;
-    }
-
-    @Override
-    public final fsf zzg(int i) {
-        List list = this.b;
-        if (i >= list.size()) {
-            ArrayList arrayList = new ArrayList(i);
-            arrayList.addAll(list);
-            return new ssf(arrayList);
-        }
-        hb8.i();
-        return null;
-    }
-
-    @Override
-    public final List zzh() {
-        return DesugarCollections.unmodifiableList(this.b);
-    }
-
-    public ssf(ArrayList arrayList) {
-        super(true);
-        this.b = arrayList;
-    }
-
-    public ssf() {
-        super(false);
-        this.b = Collections.EMPTY_LIST;
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        return addAll(this.b.size(), collection);
+        tdcVar.a(xa0Var, new bqb((byte) 26));
     }
 }

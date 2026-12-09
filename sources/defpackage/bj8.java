@@ -1,63 +1,22 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.transition.Fade;
-import android.transition.TransitionValues;
-import android.view.View;
-import android.view.ViewGroup;
 import org.telegram.ui.PhotoViewer;
-public final class bj8 extends Fade {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final PhotoViewer d;
+public final class bj8 extends d6 {
+    public final iwb a;
+    public final PhotoViewer b;
 
-    public bj8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
-        super(1);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                super(2);
-                return;
-            default:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                return;
-        }
+    public bj8(PhotoViewer photoViewer, iwb iwbVar) {
+        this.b = photoViewer;
+        this.a = iwbVar;
     }
 
     @Override
-    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 0:
-                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-                if (this.b && !this.c && view == this.d.R1) {
-                    onAppear.addListener(new m58(this, (byte) 13));
-                    ((ObjectAnimator) onAppear).addUpdateListener(new ud6(this, (byte) 11));
-                }
-                return onAppear;
-            default:
-                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-        }
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bj8.a():boolean");
     }
 
     @Override
-    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 1:
-                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-                if (!this.b && this.c && view == this.d.R1) {
-                    onDisappear.addListener(new m58(this, (byte) 14));
-                    ((ObjectAnimator) onDisappear).addUpdateListener(new ud6(this, (byte) 12));
-                }
-                return onDisappear;
-            default:
-                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-        }
+    public final void b(int r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bj8.b(int):void");
     }
 }

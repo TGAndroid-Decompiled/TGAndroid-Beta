@@ -1,127 +1,110 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class hi4 extends na {
-    public final ii4 d;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class hi4 extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
+    public boolean c;
 
-    public hi4(ii4 ii4Var) {
-        this.d = ii4Var;
-    }
-
-    @Override
-    public final boolean D(ef9 ef9Var) {
-        int i = ef9Var.f;
-        if (i != 8 && i != 7) {
-            return false;
-        }
-        return true;
-    }
-
-    public final ie9 F() {
-        return this.d.j1.getAdapter();
-    }
-
-    @Override
-    public final int b() {
-        return this.d.V1.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return ((mi4) this.d.V1.get(i)).a;
-    }
-
-    @Override
-    public final void f() {
-        F().f();
-    }
-
-    @Override
-    public final void g(int i) {
-        F().g(i + 1);
-    }
-
-    @Override
-    public final void j(int i, int i2) {
-        F().j(i + 1, i2);
-    }
-
-    @Override
-    public final void m(int i, int i2) {
-        F().m(i + 1, i2);
-    }
-
-    @Override
-    public final void n(int i, int i2, Object obj) {
-        F().n(i + 1, i2, obj);
-    }
-
-    @Override
-    public final void p(int i, int i2) {
-        F().p(i + 1, i2);
-    }
-
-    @Override
-    public final void q(int i, int i2) {
-        F().q(i + 1, i2);
-    }
-
-    @Override
-    public final void t(ef9 ef9Var, int i) {
-        boolean z;
+    public hi4(Context context) {
+        super(context);
+        int i;
         int i2;
-        int i3 = ef9Var.f;
-        View view = ef9Var.a;
-        ArrayList arrayList = this.d.V1;
-        mi4 mi4Var = (mi4) arrayList.get(i);
-        int i4 = i + 1;
-        if (i4 < arrayList.size() && (i2 = ((mi4) arrayList.get(i4)).a) != 3 && i2 != 6) {
-            z = true;
+        int i3;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        lxb.X(textView, nwb.q6, null);
+        lu2.q(16.0f, 1, 2131751671, textView, null);
+        if (kh6.a0) {
+            i = 5;
         } else {
-            z = false;
+            i = 3;
         }
-        if (i3 == 7) {
-            ((pi4) view).e(mi4Var.m, z);
-        } else if (i3 != 6 && i3 != 3) {
-            if (i3 != 0 && i3 == 8) {
-                di4 di4Var = (di4) view;
-                di4Var.a.setText(fg6.M0(2131751672, null));
-                if (di4Var.c != z) {
-                    di4Var.c = z;
-                    di4Var.setWillNotDraw(!z);
-                }
-            }
+        textView.setGravity(i);
+        if (kh6.a0) {
+            i3 = 16;
+            i2 = 0;
         } else {
-            atb atbVar = (atb) view;
-            if (i3 == 6) {
-                atbVar.setFixedSize(0);
-                atbVar.setText(mi4Var.d);
-                return;
-            }
-            atbVar.setFixedSize(12);
-            atbVar.setText("");
+            i2 = 16;
+            i3 = 0;
+        }
+        textView.setPadding(i3, 0, i2, 0);
+        boolean z = kh6.a0;
+        if (z) {
+            f = 0.0f;
+        } else {
+            f = 64.0f;
+        }
+        if (z) {
+            f2 = 64.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        addView(textView, k1f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        Drawable drawable = context.getResources().getDrawable(2131232585);
+        Drawable drawable2 = context.getResources().getDrawable(2131232586);
+        int i4 = nwb.Di;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        lxb.x(this, drawable, i4, null, mode);
+        lxb.x(this, drawable2, nwb.k7, null, mode);
+        imageView.setImageDrawable(new zo2(drawable, drawable2));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        boolean z2 = kh6.a0;
+        int i5 = (z2 ? 5 : 3) | 16;
+        if (z2) {
+            f3 = 0.0f;
+        } else {
+            f3 = 16.0f;
+        }
+        if (z2) {
+            f4 = 16.0f;
+        } else {
+            f4 = 0.0f;
+        }
+        addView(imageView, k1f.d(32, 32.0f, i5, f3, 0.0f, f4, 0.0f));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            TextView textView = this.a;
+            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), nwb.j0);
         }
     }
 
     @Override
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        View atbVar;
-        ii4 ii4Var = this.d;
-        if (i == 8) {
-            atbVar = new di4(ii4Var.getContext());
-            qwb.h(svb.h5, null, atbVar);
-        } else if (i == 7) {
-            gi4 gi4Var = new gi4(this, ii4Var.getContext(), ii4Var.a, ii4Var.P1.a);
-            qwb.h(svb.h5, null, gi4Var);
-            atbVar = gi4Var;
-        } else if (i != 6 && i != 3) {
-            atbVar = new ld(ii4Var, ii4Var.getContext());
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(45.0f), 1073741824));
+    }
+
+    @Override
+    public final void setEnabled(boolean z) {
+        float f;
+        super.setEnabled(z);
+        float f2 = 0.5f;
+        if (z) {
+            f = 1.0f;
         } else {
-            atbVar = new atb(ii4Var.getContext());
-            qwb.h(svb.a7, null, atbVar);
+            f = 0.5f;
         }
-        return new ef9(atbVar);
+        this.a.setAlpha(f);
+        if (z) {
+            f2 = 1.0f;
+        }
+        this.b.setAlpha(f2);
     }
 }

@@ -1,66 +1,139 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.RectF;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.text.SpannableString;
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class l7b extends AnimatorListenerAdapter {
-    public final ub9 a;
-    public final View b;
-    public final yd6[] c;
-    public final boolean[] d;
-    public final RectF e;
-    public final t4b f;
-    public final t7b h;
+import android.view.animation.OvershootInterpolator;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+public final class l7b extends LinearLayout implements zu7 {
+    public long a;
+    public final int b;
+    public final pi2 c;
+    public SpannableString d;
+    public long e;
+    public ValueAnimator f;
 
-    public l7b(t7b t7bVar, ub9 ub9Var, View view, yd6[] yd6VarArr, boolean[] zArr, RectF rectF, t4b t4bVar) {
-        this.h = t7bVar;
-        this.a = ub9Var;
-        this.b = view;
-        this.c = yd6VarArr;
-        this.d = zArr;
-        this.e = rectF;
-        this.f = t4bVar;
+    public l7b(int i, iwb iwbVar, Context context) {
+        super(context);
+        this.e = -1L;
+        this.b = i;
+        this.a = njc.h(i).e();
+        setOrientation(1);
+        setGravity(21);
+        TextView textView = new TextView(context);
+        int i2 = nwb.G6;
+        lxb.X(textView, i2, iwbVar);
+        lu2.q(13.0f, 1, 2131744745, textView, null);
+        textView.setGravity(5);
+        textView.setTypeface(bm.o());
+        addView(textView, k1f.r(-2, -2, 5));
+        pi2 pi2Var = new pi2(this, context, context.getResources().getDrawable(2131232786).mutate());
+        this.c = pi2Var;
+        pi2Var.n = true;
+        pi2Var.getDrawable().r(false, true);
+        pi2Var.setTypeface(bm.o());
+        lxb.U(pi2Var, i2, iwbVar);
+        pi2Var.setTextSize(bm.M(13.0f));
+        pi2Var.setGravity(5);
+        pi2Var.setPadding(bm.M(19.0f), 0, 0, 0);
+        addView(pi2Var, k1f.t(-2, 20, 5, 0, -2, 0, 0));
+        a(false);
+        setPadding(bm.M(15.0f), bm.M(4.0f), bm.M(15.0f), bm.M(4.0f));
+    }
+
+    public final void a(boolean z) {
+        boolean z2;
+        long j;
+        boolean z3;
+        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
+        int i = this.b;
+        s5b v = s5b.v(i, false);
+        pi2 pi2Var = this.c;
+        pi2Var.a();
+        if (this.a == njc.h(i).e()) {
+            z3 = !v.e;
+            j = v.m().amount;
+        } else {
+            TLRPC.TL_payments_starsRevenueStats h = tu0.g(i).h(this.a, false);
+            if (h != null && h.status != null) {
+                z2 = false;
+            } else {
+                z2 = true;
+            }
+            if (h != null && (tL_starsRevenueStatus = h.status) != null) {
+                j = tL_starsRevenueStatus.current_balance.amount;
+            } else {
+                j = 0;
+            }
+            z3 = z2;
+        }
+        long j2 = this.e;
+        if (j > j2 && j2 != -1) {
+            ValueAnimator valueAnimator = this.f;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.9f, 1.0f);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new y8a(this, (byte) 19));
+            this.f.addListener(new h39(this, (byte) 27));
+            this.f.setDuration(320L);
+            this.f.setInterpolator(new OvershootInterpolator());
+            this.f.start();
+        }
+        if (z3) {
+            if (this.d == null) {
+                SpannableString spannableString = new SpannableString("x");
+                this.d = spannableString;
+                spannableString.setSpan(new tg6(bm.M(48.0f), pi2Var), 0, this.d.length(), 33);
+            }
+            pi2Var.c(this.d, z, true);
+            this.e = -1L;
+            return;
+        }
+        pi2Var.setText(kh6.E(j, ' '));
+        this.e = j;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        k66 k66Var;
-        t7b t7bVar = this.h;
-        mb4 mb4Var = t7bVar.A1;
-        mb4Var.setVisibility(4);
-        mb4Var.setPaused(true);
-        ub9 ub9Var = this.a;
-        if (ub9Var != null) {
-            ub9Var.k = true;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == dv7.B3) {
+            a(true);
+        } else if (i == dv7.F3 && ((Long) objArr[0]).longValue() == this.a) {
+            a(true);
         }
-        View view = this.b;
-        if (view != null) {
-            view.invalidate();
-        }
-        yd6 yd6Var = this.c[0];
-        if (yd6Var != null) {
-            yd6Var.setDrawStar(true);
-        }
-        super/*qy0*/.E();
-        boolean[] zArr = this.d;
-        if (!zArr[0]) {
-            zArr[0] = true;
-            RectF rectF = this.e;
-            LaunchActivity.a0(rectF.centerX(), rectF.centerY(), 1.5f);
-            try {
-                t7bVar.c.performHapticFeedback(0, 1);
-            } catch (Exception unused) {
-            }
-            t4b t4bVar = this.f;
-            if (t4bVar != null) {
-                t4bVar.run();
-            }
-        }
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity != null && (k66Var = launchActivity.w0) != null) {
-            k66Var.c(true);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a(false);
+        int i = this.b;
+        dv7.f(i).b(this, dv7.B3);
+        dv7.f(i).b(this, dv7.F3);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.b;
+        dv7.f(i).n(this, dv7.B3);
+        dv7.f(i).n(this, dv7.F3);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
+    }
+
+    public void setDialogId(long j) {
+        if (this.a != j) {
+            this.a = j;
+            a(true);
         }
     }
 }

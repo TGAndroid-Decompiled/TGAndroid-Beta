@@ -1,64 +1,121 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class jg8 {
-    public static void a(TLRPC.Photo photo, TLRPC.User user, boolean z) {
-        ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
-        boolean z2 = false;
-        TLRPC.PhotoSize x = df4.x(arrayList, 100, false, null, false);
-        TLRPC.PhotoSize x2 = df4.x(arrayList, 1000, false, null, false);
-        user.flags |= 32;
-        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
-        user.photo = tL_userProfilePhoto;
-        tL_userProfilePhoto.personal = z;
-        tL_userProfilePhoto.photo_id = photo.id;
-        ArrayList<TLRPC.VideoSize> arrayList2 = photo.video_sizes;
-        if (arrayList2 != null && arrayList2.size() > 0) {
-            z2 = true;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+import android.view.View;
+public final class jg8 extends View {
+    public Paint a;
+    public Paint b;
+    public int c;
+    public int d;
+    public float e;
+    public boolean f;
+    public int h;
+    public byte n;
+    public ig8 r;
+
+    public final void a(int i, boolean z) {
+        ig8 ig8Var;
+        int i2 = this.h;
+        if (i < i2) {
+            i = i2;
+        } else {
+            byte b = this.n;
+            if (i > b) {
+                i = b;
+            }
         }
-        tL_userProfilePhoto.has_video = z2;
-        if (x != null) {
-            user.photo.photo_small = x.location;
-        }
-        if (x2 != null) {
-            user.photo.photo_big = x2.location;
+        this.e = (i - i2) / (this.n - i2);
+        invalidate();
+        if (z && (ig8Var = this.r) != null) {
+            ig8Var.k(((Integer) getTag()).intValue(), getProgress());
         }
     }
 
-    public static void b(int i, TLRPC.Photo photo, TLRPC.Photo photo2) {
-        TLRPC.PhotoSize x = df4.x(photo.sizes, 100, false, null, false);
-        TLRPC.PhotoSize x2 = df4.x(photo.sizes, 1000, false, null, false);
-        TLRPC.PhotoSize x3 = df4.x(photo2.sizes, 100, false, null, false);
-        TLRPC.PhotoSize x4 = df4.x(photo2.sizes, 1000, false, null, false);
-        if (x3 != null && x != null) {
-            df4.H(i);
-            File L = df4.L(x3, null, true, true);
-            df4.H(i);
-            df4.L(x, null, true, true).renameTo(L);
-            StringBuilder sb = new StringBuilder();
-            sb.append(x.location.volume_id);
-            sb.append("_");
-            String l = to9.l(sb, x.location.local_id, "@50_50");
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(x3.location.volume_id);
-            sb2.append("_");
-            rr5.z().P(l, to9.l(sb2, x3.location.local_id, "@50_50"), sr5.i(x, photo));
+    public int getProgress() {
+        int i = this.h;
+        return (int) ((this.e * (this.n - i)) + i);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        float f;
+        Paint paint = this.b;
+        int measuredHeight = getMeasuredHeight();
+        int i2 = this.c;
+        int i3 = (measuredHeight - i2) / 2;
+        int measuredWidth = (int) ((getMeasuredWidth() - i2) * this.e);
+        float f2 = i2 / 2;
+        canvas.drawRect(f2, (getMeasuredHeight() / 2) - bm.M(1.0f), getMeasuredWidth() - i, bm.M(1.0f) + (getMeasuredHeight() / 2), this.a);
+        if (this.h == 0) {
+            canvas.drawRect(f2, (getMeasuredHeight() / 2) - bm.M(1.0f), measuredWidth, bm.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            f = f2;
+        } else {
+            f = f2;
+            if (this.e > 0.5f) {
+                canvas.drawRect((getMeasuredWidth() / 2) - bm.M(1.0f), (getMeasuredHeight() - i2) / 2, getMeasuredWidth() / 2, (getMeasuredHeight() + i2) / 2, paint);
+                paint = paint;
+                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() / 2) - bm.M(1.0f), measuredWidth, bm.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            } else {
+                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() - i2) / 2, bm.M(1.0f) + (getMeasuredWidth() / 2), (getMeasuredHeight() + i2) / 2, paint);
+                paint = paint;
+                canvas.drawRect(measuredWidth, (getMeasuredHeight() / 2) - bm.M(1.0f), getMeasuredWidth() / 2, bm.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            }
         }
-        if (x4 != null && x2 != null) {
-            df4.H(i);
-            File L2 = df4.L(x4, null, true, true);
-            df4.H(i);
-            df4.L(x2, null, true, true).renameTo(L2);
-            StringBuilder sb3 = new StringBuilder();
-            sb3.append(x2.location.volume_id);
-            sb3.append("_");
-            String l2 = to9.l(sb3, x2.location.local_id, "@150_150");
-            StringBuilder sb4 = new StringBuilder();
-            sb4.append(x4.location.volume_id);
-            sb4.append("_");
-            rr5.z().P(l2, to9.l(sb4, x4.location.local_id, "@150_150"), sr5.i(x2, photo));
+        canvas.drawCircle(measuredWidth + i, i + i3, f, paint);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i = this.c;
+        if (motionEvent != null) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            float measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
+            float f = 0.0f;
+            if (motionEvent.getAction() == 0) {
+                float measuredHeight = (getMeasuredHeight() - i) / 2;
+                if (measuredWidth - measuredHeight <= x && x <= i + measuredWidth + measuredHeight && y >= 0.0f && y <= getMeasuredHeight()) {
+                    this.f = true;
+                    this.d = (int) (x - measuredWidth);
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    invalidate();
+                    return true;
+                }
+            } else if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
+                if (motionEvent.getAction() == 2 && this.f) {
+                    float f2 = (int) (x - this.d);
+                    if (f2 >= 0.0f) {
+                        if (f2 > getMeasuredWidth() - i) {
+                            f = getMeasuredWidth() - i;
+                        } else {
+                            f = f2;
+                        }
+                    }
+                    this.e = f / (getMeasuredWidth() - i);
+                    ig8 ig8Var = this.r;
+                    if (ig8Var != null) {
+                        ig8Var.k(((Integer) getTag()).intValue(), getProgress());
+                    }
+                    invalidate();
+                    return true;
+                }
+            } else if (this.f) {
+                this.f = false;
+                invalidate();
+                return true;
+            }
         }
+        return false;
+    }
+
+    public void setDelegate(ig8 ig8Var) {
+        this.r = ig8Var;
+    }
+
+    public void setProgress(int i) {
+        a(i, true);
     }
 }

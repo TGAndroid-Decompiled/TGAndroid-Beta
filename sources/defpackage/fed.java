@@ -1,29 +1,21 @@
 package defpackage;
-public final class fed extends ted {
-    public final byte b = 0;
-    public final Object c;
 
-    public fed(ged gedVar, ged gedVar2) {
-        super(gedVar2);
-        this.c = gedVar;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class fed extends c4 {
+    public static final Parcelable.Creator<fed> CREATOR = new e37((byte) 25);
+    public final String a;
+
+    public fed(String str) {
+        str.getClass();
+        this.a = str;
     }
 
     @Override
-    public final void a() {
-        byte b = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ((ged) obj).E0(1);
-                return;
-            default:
-                ((ih0) obj).a(new wu2(16, null, null));
-                return;
-        }
-    }
-
-    public fed(jed jedVar, sed sedVar, ih0 ih0Var) {
-        super(sedVar);
-        this.c = ih0Var;
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = r7f.r(parcel, 20293);
+        r7f.l(parcel, 1, this.a);
+        r7f.s(parcel, r);
     }
 }

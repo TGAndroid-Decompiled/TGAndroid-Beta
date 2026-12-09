@@ -1,46 +1,25 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class y7c extends Drawable {
-    public final Paint a = new Paint(1);
-    public final RectF b = new RectF();
-    public final int c;
-    public final f8c d;
+import org.telegram.tgnet.TLRPC;
+public final class y7c extends na {
+    public final TLRPC.TL_forumTopic c;
 
-    public y7c(f8c f8cVar, int i) {
-        this.d = f8cVar;
-        this.c = i;
+    public y7c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, true);
+        this.c = tL_forumTopic;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float f = this.c;
-        rectF.inset(f, f);
-        float height = rectF.height() / 2.0f;
-        int w0 = svb.w0(svb.O5, this.d.e);
-        Paint paint = this.a;
-        paint.setColor(w0);
-        canvas.drawRoundRect(rectF, height, height, paint);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && y7c.class == obj.getClass()) {
+            y7c y7cVar = (y7c) obj;
+            int i = this.a;
+            if (i == y7cVar.a && i == 0 && this.c.id == y7cVar.c.id) {
+                return true;
+            }
+        }
+        return false;
     }
 }

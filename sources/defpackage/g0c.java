@@ -1,11 +1,8 @@
 package defpackage;
+public final class g0c {
+    public static final g0c a = new Object();
 
-import java.util.concurrent.CancellationException;
-public final class g0c extends CancellationException {
-    public final transient h0c a;
-
-    public g0c(String str, h0c h0cVar) {
-        super(str);
-        this.a = h0cVar;
+    public static c0c a() {
+        return new c0c(System.currentTimeMillis());
     }
 }

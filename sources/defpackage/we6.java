@@ -1,27 +1,19 @@
 package defpackage;
-public final class we6 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
 
-    public we6(boolean z, int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = z;
+import java.util.Comparator;
+public final class we6 implements Comparator {
+    public final byte a;
+
+    public we6(byte b) {
+        this.a = b;
     }
 
-    public final boolean a(int i) {
-        if (i == 1) {
-            if (this.a - this.b <= 1) {
-                return false;
-            }
-        } else if (this.c - this.d <= 1) {
-            return false;
-        }
-        return true;
+    @Override
+    public final int compare(java.lang.Object r8, java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.we6.compare(java.lang.Object, java.lang.Object):int");
+    }
+
+    public we6(zu7 zu7Var, byte b) {
+        this.a = b;
     }
 }

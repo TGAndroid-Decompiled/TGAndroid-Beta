@@ -1,18 +1,46 @@
 package defpackage;
-public final class o5c extends kua {
-    public boolean T;
+
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class o5c extends gf9 {
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public n5c e;
+    public int f;
+    public final p5c h;
+
+    public o5c(p5c p5cVar) {
+        this.h = p5cVar;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        J();
-        if (getKeyboardHeight() == 0 && !this.T) {
-            int i3 = qh7.d1().getInt("kbd_height", ul.M(200.0f));
-            this.f = i3;
-            setPadding(0, 0, 0, i3);
-        } else {
-            this.T = true;
-            setPadding(0, 0, 0, 0);
+    public final boolean D(ig9 ig9Var) {
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override
+    public final void t(ig9 ig9Var, int i) {
+        ArrayList arrayList = this.c;
+        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
+        String str = (String) this.d.get(i);
+        ni5 ni5Var = (ni5) ig9Var.a;
+        String str2 = chat.title;
+        boolean z = true;
+        if (i == arrayList.size() - 1) {
+            z = false;
         }
-        super.onMeasure(i, i2);
+        ni5Var.e(chat, str2, str, z);
+        ni5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
+    }
+
+    @Override
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        return new ig9(new ni5(viewGroup.getContext(), 1, 0, false));
     }
 }

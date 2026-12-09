@@ -1,23 +1,26 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class vm4 {
-    public long a;
-    public Object b;
-    public Serializable c;
-    public Object d;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+public final class vm4 extends hz2 {
+    public LinkedHashMap a;
+    public Iterator b;
+    public iia c;
+    public LinkedHashMap d;
+    public Object e;
+    public Object f;
+    public final wm4 h;
+    public int n;
 
-    public final void a(d26 d26Var, boolean z) {
-        dd5 dd5Var = (dd5) this.d;
-        if (((d26) this.c) != d26Var) {
-            ul.r(dd5Var);
-            this.c = d26Var;
-            if (z) {
-                ((ax9) this.b).a(d26Var);
-            }
-            if (d26Var == d26.b || d26Var == d26.c) {
-                ul.f3(dd5Var, this.a);
-            }
-        }
+    public vm4(wm4 wm4Var, gz2 gz2Var) {
+        super(gz2Var);
+        this.h = wm4Var;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.f = obj;
+        this.n |= Integer.MIN_VALUE;
+        return this.h.b(this);
     }
 }

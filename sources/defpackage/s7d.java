@@ -1,12 +1,15 @@
 package defpackage;
 
-import android.webkit.WebView;
-import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
-import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
-public interface s7d {
-    String[] P0();
+import org.telegram.tgnet.RequestTimeDelegate;
+public final class s7d {
+    public final nv2 a;
+    public final u59 b;
+    public final RequestTimeDelegate c;
+    public int d;
 
-    WebViewProviderBoundaryInterface createWebView(WebView webView);
-
-    StaticsBoundaryInterface getStatics();
+    public s7d(nv2 nv2Var, u59 u59Var, RequestTimeDelegate requestTimeDelegate) {
+        this.a = nv2Var;
+        this.b = u59Var;
+        this.c = requestTimeDelegate;
+    }
 }

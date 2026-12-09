@@ -1,52 +1,284 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.WallpapersListActivity;
-public final class i4d extends d6 {
-    public final WallpapersListActivity a;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.ui.Components.CheckBox;
+public abstract class i4d extends FrameLayout implements fwb {
+    public int a;
+    public boolean b;
+    public final h4d[] c;
+    public byte d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public final Paint n;
+    public final Paint r;
+    public final Paint s;
+    public final Drawable w;
 
-    public i4d(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    public i4d(Context context, int i) {
+        super(context);
+        this.b = true;
+        this.d = (byte) 3;
+        this.c = new h4d[i];
+        final int i2 = 0;
+        while (true) {
+            h4d[] h4dVarArr = this.c;
+            if (i2 < h4dVarArr.length) {
+                final h4d h4dVar = new h4d(this, context);
+                h4dVarArr[i2] = h4dVar;
+                h4dVar.setClipToOutline(true);
+                addView(h4dVar);
+                h4dVar.setOnClickListener(new ue(this, h4dVar, i2, (byte) 22));
+                h4dVar.setOnLongClickListener(new View.OnLongClickListener() {
+                    @Override
+                    public final boolean onLongClick(View view) {
+                        int i3 = i2;
+                        return i4d.this.b(h4dVar.h, i3);
+                    }
+                });
+                i2++;
+            } else {
+                Paint paint = new Paint();
+                this.n = paint;
+                paint.setColor(855638016);
+                this.r = new Paint(1);
+                this.w = k10.e(context, 2131230883);
+                Paint paint2 = new Paint();
+                this.s = paint2;
+                paint2.setColor(nwb.x0(null, nwb.Ai, false));
+                return;
+            }
+        }
+    }
+
+    public abstract void a(int i, Object obj);
+
+    public boolean b(Object obj, int i) {
+        return false;
+    }
+
+    public final void c(int i, boolean z, boolean z2) {
+        float f;
+        float f2;
+        h4d h4dVar = this.c[i];
+        uc0 uc0Var = h4dVar.a;
+        CheckBox checkBox = h4dVar.c;
+        if (checkBox.getVisibility() != 0) {
+            checkBox.setVisibility(0);
+        }
+        checkBox.b(z, z2);
+        AnimatorSet animatorSet = h4dVar.f;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            h4dVar.f = null;
+        }
+        float f3 = 1.0f;
+        if (z2) {
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            h4dVar.f = animatorSet2;
+            if (z) {
+                f2 = 0.8875f;
+            } else {
+                f2 = 1.0f;
+            }
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(uc0Var, "scaleX", f2);
+            if (z) {
+                f3 = 0.8875f;
+            }
+            animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(uc0Var, "scaleY", f3));
+            h4dVar.f.setDuration(200L);
+            h4dVar.f.addListener(new h9a((byte) 16, h4dVar, z));
+            h4dVar.f.start();
+        } else {
+            if (z) {
+                f = 0.8875f;
+            } else {
+                f = 1.0f;
+            }
+            uc0Var.setScaleX(f);
+            if (z) {
+                f3 = 0.8875f;
+            }
+            uc0Var.setScaleY(f3);
+        }
+        h4dVar.invalidate();
+    }
+
+    public final void d(int i, boolean z, boolean z2) {
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        int i2;
+        this.d = i;
+        this.e = z;
+        this.f = z2;
+        int i3 = 0;
+        while (true) {
+            h4d[] h4dVarArr = this.c;
+            if (i3 < h4dVarArr.length) {
+                pqc pqcVar = null;
+                if ((!z && !z2) || (i3 != 0 && i3 != i - 1)) {
+                    h4dVarArr[i3].setOutlineProvider(null);
+                    z5 = z;
+                    z6 = z2;
+                } else {
+                    h4d h4dVar = h4dVarArr[i3];
+                    int M = bm.M(16.0f);
+                    if (i3 == 0) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    if (i3 == i - 1) {
+                        z4 = true;
+                    } else {
+                        z4 = false;
+                    }
+                    sj sjVar = qqc.a;
+                    if ((!z3 && !z4) || (!z && !z2)) {
+                        z5 = z;
+                        z6 = z2;
+                    } else {
+                        z5 = z;
+                        z6 = z2;
+                        pqcVar = new pqc(M, z3, z5, z4, z6);
+                    }
+                    h4dVar.setOutlineProvider(pqcVar);
+                }
+                h4d h4dVar2 = h4dVarArr[i3];
+                if (i3 < i) {
+                    i2 = 0;
+                } else {
+                    i2 = 8;
+                }
+                h4dVar2.setVisibility(i2);
+                h4dVarArr[i3].clearAnimation();
+                i3++;
+                z = z5;
+                z2 = z6;
+            } else {
+                return;
+            }
+        }
+    }
+
+    public final void e(Object obj, int i, int i2, Object obj2) {
+        this.h = i;
+        h4d[] h4dVarArr = this.c;
+        if (obj == null) {
+            h4dVarArr[i2].setVisibility(8);
+            h4dVarArr[i2].clearAnimation();
+            return;
+        }
+        h4dVarArr[i2].setVisibility(0);
+        h4dVarArr[i2].a(obj, obj2);
     }
 
     @Override
-    public final void b(int i) {
-        ata ataVar;
-        ata ataVar2;
-        WallpapersListActivity wallpapersListActivity = this.a;
-        LongSparseArray longSparseArray = wallpapersListActivity.f0;
-        if (i == -1) {
-            ataVar = ((e) wallpapersListActivity).simpleActionBar;
-            if (ataVar.M()) {
-                longSparseArray.clear();
-                ataVar2 = ((e) wallpapersListActivity).simpleActionBar;
-                ataVar2.L();
-                wallpapersListActivity.I0();
+    public final void invalidate() {
+        super.invalidate();
+        for (int i = 0; i < this.d; i++) {
+            this.c[i].invalidate();
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        if (this.d == 1) {
+            super.onLayout(z, i, i2, i3, i4);
+            return;
+        }
+        int M = bm.M(12.0f);
+        if (this.e) {
+            i5 = bm.M(12.0f);
+        } else {
+            i5 = 0;
+        }
+        for (int i6 = 0; i6 < this.d; i6++) {
+            h4d[] h4dVarArr = this.c;
+            int measuredWidth = h4dVarArr[i6].getMeasuredWidth();
+            h4d h4dVar = h4dVarArr[i6];
+            h4dVar.layout(M, i5, M + measuredWidth, h4dVar.getMeasuredHeight() + i5);
+            M = op9.w(3.0f, measuredWidth, M);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int M;
+        int i3;
+        int i4;
+        float f = 3.0f;
+        int i5 = 0;
+        if (this.d == 1) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.a, 1073741824), js8.B(3.0f, this.a, 1073741824));
+            setPadding(0, 0, 0, bm.M(3.0f));
+            return;
+        }
+        int size = View.MeasureSpec.getSize(i);
+        int M2 = size - bm.M(nq1.j(this.d, 1, 3, 24));
+        int i6 = M2 / this.d;
+        boolean z = this.h;
+        if (z && !z && !z) {
+            M = i6;
+        } else {
+            M = bm.M(180.0f);
+        }
+        if (this.e) {
+            i3 = bm.M(12.0f);
+        } else {
+            i3 = 0;
+        }
+        int i7 = i3 + M;
+        if (this.f) {
+            f = 12.0f;
+        }
+        setMeasuredDimension(size, bm.M(f) + i7);
+        while (true) {
+            byte b = this.d;
+            if (i5 < b) {
+                h4d h4dVar = this.c[i5];
+                if (i5 == b - 1) {
+                    i4 = M2;
+                } else {
+                    i4 = i6;
+                }
+                h4dVar.measure(View.MeasureSpec.makeMeasureSpec(i4, 1073741824), View.MeasureSpec.makeMeasureSpec(M, 1073741824));
+                M2 -= i6;
+                i5++;
+            } else {
                 return;
             }
-            wallpapersListActivity.finishFragment();
-        } else if (i == 4) {
-            if (wallpapersListActivity.getParentActivity() != null) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wallpapersListActivity.getParentActivity());
-                String G = fg6.G(longSparseArray.size(), "DeleteBackground", new Object[0]);
-                wd wdVar = alertDialog$Builder.a;
-                wdVar.S = G;
-                wdVar.U = fg6.a0("DeleteChatBackgroundsAlert", null, 2131751512, new Object[0]);
-                alertDialog$Builder.j(fg6.M0(2131751556, null), new h4d(this));
-                alertDialog$Builder.g(fg6.M0(2131752563, null), null);
-                wallpapersListActivity.showDialog(wdVar);
-                TextView textView = (TextView) wdVar.f(-1);
-                if (textView != null) {
-                    qwb.X(textView, svb.q7, null);
-                }
-            }
-        } else if (i == 3) {
-            xl3 xl3Var = new xl3(xg4.j(3, "onlySelect", "dialogsType", true));
-            xl3Var.E2 = new h4d(this);
-            wallpapersListActivity.presentFragment(xl3Var);
         }
+    }
+
+    public void setSize(int i) {
+        if (this.a != i) {
+            this.a = i;
+            requestLayout();
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.s.setColor(nwb.x0(null, nwb.Ai, false));
+            invalidate();
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

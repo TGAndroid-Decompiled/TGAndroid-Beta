@@ -1,23 +1,21 @@
 package defpackage;
-public final class n70 implements nx7 {
+public final class n70 implements sy7 {
     public static final n70 a = new Object();
-    public static final yd4 b = yd4.c("batteryLevel");
-    public static final yd4 c = yd4.c("batteryVelocity");
-    public static final yd4 d = yd4.c("proximityOn");
-    public static final yd4 e = yd4.c("orientation");
-    public static final yd4 f = yd4.c("ramUsed");
-    public static final yd4 g = yd4.c("diskUsed");
+    public static final ce4 b = ce4.c("type");
+    public static final ce4 c = ce4.c("reason");
+    public static final ce4 d = ce4.c("frames");
+    public static final ce4 e = ce4.c("causedBy");
+    public static final ce4 f = ce4.c("overflowCount");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        u13 u13Var = (u13) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, ((ia0) u13Var).a);
-        ia0 ia0Var = (ia0) u13Var;
-        ox7Var.e(c, ia0Var.b);
-        ox7Var.d(d, ia0Var.c);
-        ox7Var.e(e, ia0Var.d);
-        ox7Var.g(f, ia0Var.e);
-        ox7Var.g(g, ia0Var.f);
+        s13 s13Var = (s13) obj;
+        ty7 ty7Var = (ty7) obj2;
+        ty7Var.a(b, ((ga0) s13Var).a);
+        ga0 ga0Var = (ga0) s13Var;
+        ty7Var.a(c, ga0Var.b);
+        ty7Var.a(d, ga0Var.c);
+        ty7Var.a(e, ga0Var.d);
+        ty7Var.e(f, ga0Var.e);
     }
 }

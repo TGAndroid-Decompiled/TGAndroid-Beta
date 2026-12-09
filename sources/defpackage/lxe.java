@@ -1,167 +1,42 @@
 package defpackage;
 
-import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
 import android.os.Looper;
-import android.util.Log;
-import java.io.File;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class lxe extends c45 {
-    public final ExecutorService F;
-    public final yg9 G;
-    public final yg9 H;
-    public final yg9 I;
-    public final yg9 J;
-    public final yg9 K;
-    public final yg9 L;
-    public final yg9 M;
-    public final yg9 N;
-    public final yg9 O;
-    public final yg9 P;
-    public final vye Q;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+public abstract class lxe {
+    public static ae4 a(Context context, GoogleSignInOptions googleSignInOptions) {
+        o5f.h(googleSignInOptions);
+        return new k55(context, x50.a, googleSignInOptions, new j55(new zrf((byte) 13), Looper.getMainLooper()));
+    }
 
-    public lxe(ng4 ng4Var, j45 j45Var, k45 k45Var, Context context, Looper looper) {
-        super(14, ng4Var, j45Var, k45Var, context, looper);
-        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
-        vye a = vye.a(context);
-        this.G = new yg9((byte) 2);
-        this.H = new yg9((byte) 2);
-        this.I = new yg9((byte) 2);
-        this.J = new yg9((byte) 2);
-        this.K = new yg9((byte) 2);
-        this.L = new yg9((byte) 2);
-        this.M = new yg9((byte) 2);
-        this.N = new yg9((byte) 2);
-        this.O = new yg9((byte) 2);
-        this.P = new yg9((byte) 2);
-        r4f.h(unconfigurableExecutorService);
-        this.F = unconfigurableExecutorService;
-        this.Q = a;
-        File file = new File(new File(context.getFilesDir(), "wearos_assets"), "streamtmp");
-        file.mkdirs();
-        File[] listFiles = file.listFiles();
-        if (listFiles != null) {
-            for (File file2 : listFiles) {
-                file2.delete();
+    public static Task b(Intent intent) {
+        i65 i65Var;
+        GoogleSignInAccount googleSignInAccount;
+        ui0 ui0Var = eid.a;
+        Status status = Status.h;
+        if (intent == null) {
+            i65Var = new i65(null, status);
+        } else {
+            Status status2 = (Status) intent.getParcelableExtra("googleSignInStatus");
+            GoogleSignInAccount googleSignInAccount2 = (GoogleSignInAccount) intent.getParcelableExtra("googleSignInAccount");
+            if (googleSignInAccount2 == null) {
+                if (status2 != null) {
+                    status = status2;
+                }
+                i65Var = new i65(null, status);
+            } else {
+                i65Var = new i65(googleSignInAccount2, Status.e);
             }
         }
-    }
-
-    @Override
-    public final void a(ih0 ih0Var) {
-        int i;
-        vod vodVar = this.k;
-        AtomicInteger atomicInteger = this.C;
-        Context context = this.h;
-        if (!v()) {
-            try {
-                Bundle bundle = context.getPackageManager().getApplicationInfo("com.google.android.wearable.app.cn", 128).metaData;
-                if (bundle != null) {
-                    i = bundle.getInt("com.google.android.wearable.api.version", 0);
-                } else {
-                    i = 0;
-                }
-                if (i < 8600000) {
-                    Log.w("WearableClient", "The Wear OS app is out of date. Requires API version 8600000 but found " + i);
-                    Intent intent = new Intent("com.google.android.wearable.app.cn.UPDATE_ANDROID_WEAR").setPackage("com.google.android.wearable.app.cn");
-                    if (context.getPackageManager().resolveActivity(intent, 65536) == null) {
-                        intent = new Intent("android.intent.action.VIEW", Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.wearable.app.cn").build());
-                    }
-                    PendingIntent activity = PendingIntent.getActivity(context, 0, intent, i0e.a);
-                    r4f.i(ih0Var, "Connection progress callbacks cannot be null.");
-                    this.o = ih0Var;
-                    vodVar.sendMessage(vodVar.obtainMessage(3, atomicInteger.get(), 6, activity));
-                    return;
-                }
-            } catch (PackageManager.NameNotFoundException unused) {
-                r4f.i(ih0Var, "Connection progress callbacks cannot be null.");
-                this.o = ih0Var;
-                vodVar.sendMessage(vodVar.obtainMessage(3, atomicInteger.get(), 16, null));
-                return;
-            }
+        Status status3 = i65Var.a;
+        if (status3.b() && (googleSignInAccount = i65Var.b) != null) {
+            return Tasks.forResult(googleSignInAccount);
         }
-        super.a(ih0Var);
-    }
-
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
-        if (queryLocalInterface instanceof oce) {
-            return (oce) queryLocalInterface;
-        }
-        return new hcd(iBinder, "com.google.android.gms.wearable.internal.IWearableService", (byte) 9);
-    }
-
-    @Override
-    public final eb4[] f() {
-        return csd.a;
-    }
-
-    @Override
-    public final int i() {
-        return 8600000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.wearable.internal.IWearableService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.wearable.BIND";
-    }
-
-    @Override
-    public final String o() {
-        if (this.Q.b()) {
-            return "com.google.android.wearable.app.cn";
-        }
-        return "com.google.android.gms";
-    }
-
-    @Override
-    public final void u(int i, IBinder iBinder, Bundle bundle, int i2) {
-        if (Log.isLoggable("WearableClient", 2)) {
-            Log.v("WearableClient", "onPostInitHandler: statusCode " + i);
-        }
-        if (i == 0) {
-            this.G.a(iBinder);
-            this.H.a(iBinder);
-            this.I.a(iBinder);
-            this.K.a(iBinder);
-            this.L.a(iBinder);
-            this.M.a(iBinder);
-            this.N.a(iBinder);
-            this.O.a(iBinder);
-            this.P.a(iBinder);
-            this.J.a(iBinder);
-            i = 0;
-        }
-        super.u(i, iBinder, bundle, i2);
-    }
-
-    @Override
-    public final boolean v() {
-        if (!this.Q.b()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        return Tasks.forException(d0e.a(status3));
     }
 }

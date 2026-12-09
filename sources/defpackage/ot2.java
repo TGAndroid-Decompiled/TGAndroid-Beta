@@ -1,78 +1,67 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class ot2 {
-    public final mob a;
-    public boolean b;
+import android.graphics.Paint;
+import android.util.Pair;
+import java.util.Arrays;
+import java.util.List;
+public abstract class ot2 {
+    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
+    public static final Paint b = new Paint(2);
 
-    public ot2() {
-        this(mob.a);
-    }
-
-    public final synchronized void a() {
-        while (!this.b) {
-            this.a.getClass();
-            wait();
-        }
-    }
-
-    public final synchronized void b() {
-        boolean z = false;
-        while (!this.b) {
-            try {
-                this.a.getClass();
-                wait();
-            } catch (InterruptedException unused) {
-                z = true;
+    public static mt2 a(String str, Integer num, Integer num2) {
+        Pair c;
+        if (str != null && (c = c(str)) != null) {
+            if (num == null) {
+                num = (Integer) c.first;
             }
+            nt2 nt2Var = new nt2(num.intValue(), 0);
+            if (num2 == null) {
+                num2 = (Integer) c.second;
+            }
+            nt2 nt2Var2 = new nt2(num2.intValue(), 1);
+            ?? zx3Var = new zx3();
+            zx3Var.c = nt2Var;
+            zx3Var.d = nt2Var2;
+            return zx3Var;
         }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
+        return null;
     }
 
-    public final synchronized boolean c(long j) {
-        if (j <= 0) {
-            return this.b;
+    public static int b(String str) {
+        if (str == null) {
+            return -1;
         }
-        this.a.getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = j + elapsedRealtime;
-        if (j2 < elapsedRealtime) {
-            b();
-        } else {
-            boolean z = false;
-            while (!this.b && elapsedRealtime < j2) {
-                try {
-                    this.a.getClass();
-                    wait(j2 - elapsedRealtime);
-                } catch (InterruptedException unused) {
-                    z = true;
+        return a.indexOf(str.substring(str.length() - 2));
+    }
+
+    public static Pair c(String str) {
+        int i;
+        String[] split;
+        int i2 = -1;
+        if (str.startsWith("🤝")) {
+            if (str.length() != 2) {
+                if (str.length() == 4) {
+                    i = b(str);
+                    if (i >= 0) {
+                        i2 = i;
+                    }
+                    split = str.split("\u200d");
+                    if (split.length != 2 && split[0].startsWith("🫱") && split[1].startsWith("🫲")) {
+                        if (split[0].length() == 2 || (split[0].length() == 4 && (i = b(split[0])) >= 0)) {
+                            if (split[1].length() == 2 || (split[1].length() == 4 && (i2 = b(split[1])) >= 0)) {
+                                return new Pair(Integer.valueOf(i), Integer.valueOf(i2));
+                            }
+                            return null;
+                        }
+                        return null;
+                    }
+                    return null;
                 }
-                this.a.getClass();
-                elapsedRealtime = SystemClock.elapsedRealtime();
             }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
+            return new Pair(Integer.valueOf(i2), Integer.valueOf(i2));
         }
-        return this.b;
-    }
-
-    public final synchronized void d() {
-        this.b = false;
-    }
-
-    public final synchronized boolean e() {
-        if (this.b) {
-            return false;
-        }
-        this.b = true;
-        notifyAll();
-        return true;
-    }
-
-    public ot2(mob mobVar) {
-        this.a = mobVar;
+        i = -1;
+        split = str.split("\u200d");
+        return split.length != 2 ? null : null;
     }
 }

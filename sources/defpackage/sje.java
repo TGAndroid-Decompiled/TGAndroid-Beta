@@ -1,17 +1,25 @@
 package defpackage;
-public final class sje implements nx7 {
-    public static final sje a = new Object();
 
-    static {
-        pvb.y(pvb.o(nld.class, new gkd(1)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+public final class sje extends c4 implements em9 {
+    public static final Parcelable.Creator<sje> CREATOR = new mce((byte) 20);
+    public final Status a;
+
+    public sje(Status status) {
+        this.a = status;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Status a() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.k(parcel, 1, this.a, i);
+        r7f.s(parcel, r);
     }
 }

@@ -9,7 +9,7 @@ import android.view.View;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
-public class RadialProgressView extends View implements kvb {
+public class RadialProgressView extends View implements fwb {
     public float E;
     public float F;
     public int G;
@@ -17,7 +17,7 @@ public class RadialProgressView extends View implements kvb {
     public boolean I;
     public float J;
     public boolean K;
-    public final nvb L;
+    public final iwb L;
     public int M;
     public int N;
     public long a;
@@ -34,22 +34,22 @@ public class RadialProgressView extends View implements kvb {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, nvb nvbVar) {
+    public RadialProgressView(Context context, iwb iwbVar) {
         super(context);
         this.f = new RectF();
         this.K = true;
-        int i = svb.h6;
+        int i = nwb.h6;
         this.M = i;
-        this.L = nvbVar;
-        this.y = ul.M(40.0f);
-        this.r = svb.w0(i, nvbVar);
+        this.L = iwbVar;
+        this.y = bm.M(40.0f);
+        this.r = nwb.w0(i, iwbVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
         this.x = paint;
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(ul.M(3.0f));
+        paint.setStrokeWidth(bm.M(3.0f));
         paint.setColor(this.r);
         this.N = this.r;
     }
@@ -157,7 +157,7 @@ public class RadialProgressView extends View implements kvb {
                     this.H = f9;
                     this.G = 0;
                 } else {
-                    this.H = (ul.F.getInterpolation(f12 / 200.0f) * f11) + f10;
+                    this.H = (bm.F.getInterpolation(f12 / 200.0f) * f11) + f10;
                 }
             }
             this.c = Math.max(4.0f, this.H * 360.0f);
@@ -221,7 +221,7 @@ public class RadialProgressView extends View implements kvb {
 
     public void setProgressColorKey(int i) {
         this.M = i;
-        setProgressColor(svb.w0(i, this.L));
+        setProgressColor(nwb.w0(i, this.L));
         this.N = this.r;
     }
 
@@ -231,7 +231,7 @@ public class RadialProgressView extends View implements kvb {
     }
 
     public void setStrokeWidth(float f) {
-        this.x.setStrokeWidth(ul.M(f));
+        this.x.setStrokeWidth(bm.M(f));
     }
 
     public void setUseSelfAlpha(boolean z) {
@@ -244,7 +244,7 @@ public class RadialProgressView extends View implements kvb {
         if (paint != null) {
             try {
                 if (this.r == this.N) {
-                    int w0 = svb.w0(this.M, this.L);
+                    int w0 = nwb.w0(this.M, this.L);
                     this.N = w0;
                     if (w0 != this.r) {
                         int alpha = paint.getAlpha();
@@ -257,7 +257,7 @@ public class RadialProgressView extends View implements kvb {
                     }
                 }
             } catch (Exception e) {
-                if4.g(e, true);
+                mf4.g(e, true);
             }
         }
     }

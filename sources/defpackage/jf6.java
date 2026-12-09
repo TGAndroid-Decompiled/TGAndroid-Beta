@@ -1,44 +1,68 @@
 package defpackage;
-public class jf6 extends lpc {
-    public static final zj5 d = new zj5((byte) 21);
-    public final yva b = new yva();
-    public boolean c = false;
 
-    @Override
-    public final void b() {
-        yva yvaVar = this.b;
-        int i = yvaVar.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if6 if6Var = (if6) yvaVar.b[i2];
-            zgd zgdVar = if6Var.l;
-            zgdVar.b();
-            zgdVar.c = true;
-            r41 r41Var = if6Var.n;
-            if (r41Var != null) {
-                if6Var.h(r41Var);
-            }
-            if6 if6Var2 = zgdVar.a;
-            if (if6Var2 != null) {
-                if (if6Var2 == if6Var) {
-                    zgdVar.a = null;
-                    zgdVar.d = true;
-                    zgdVar.b = false;
-                    zgdVar.c = false;
-                    zgdVar.e = false;
-                } else {
-                    eg6.i("Attempting to unregister the wrong listener");
-                    return;
-                }
-            } else {
-                fpb.c("No listener register");
-                return;
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+public final class jf6 {
+    public int a;
+    public long b;
+    public int c;
+    public long d;
+    public int e;
+    public ArrayList f;
+
+    public final float a() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = currentTime;
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            if6 if6Var = (if6) obj;
+            if (if6Var.g > 0) {
+                i = Math.min(i, if6Var.d);
+                i2 = Math.max(i2, rl5.b(this.a, (int) if6Var.g, 0) + if6Var.d);
             }
         }
-        int i3 = yvaVar.c;
-        Object[] objArr = yvaVar.b;
-        for (int i4 = 0; i4 < i3; i4++) {
-            objArr[i4] = null;
+        Typeface typeface = bm.a;
+        return (currentTime - i2) / (i - i2);
+    }
+
+    public final int b() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            if6 if6Var = (if6) obj;
+            long j = if6Var.g;
+            if (j > 0 && currentTime - if6Var.d <= rl5.b(this.a, (int) j, 0)) {
+                i += (int) if6Var.g;
+            }
         }
-        yvaVar.c = 0;
+        this.d = Math.max(this.d, i);
+        return i;
+    }
+
+    public final void c() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if6 if6Var = (if6) obj;
+            if (if6Var.g > 0) {
+                currentTime = Math.min(currentTime, if6Var.d);
+            }
+        }
+        this.c = currentTime;
     }
 }

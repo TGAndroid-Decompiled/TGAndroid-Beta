@@ -1,148 +1,27 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.InsetDrawable;
-import android.graphics.drawable.RippleDrawable;
-import android.os.ProfilingResult;
-import android.util.Log;
-import android.view.View;
-import j$.util.function.Consumer$CC;
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.CopyOption;
-import java.nio.file.Files;
-import java.nio.file.LinkOption;
-import java.nio.file.Path;
-import java.util.WeakHashMap;
-import java.util.function.Consumer;
-import org.telegram.messenger.FilesMigrationService;
-public final class w03 implements Consumer {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import androidx.recyclerview.widget.RecyclerView;
+public final class w03 extends sf9 {
+    public final q65 a = new q65(2);
+    public final iwb b;
+    public final y03 c;
 
-    public w03(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public w03(y03 y03Var, iwb iwbVar) {
+        this.c = y03Var;
+        this.b = iwbVar;
     }
 
     @Override
-    public final void accept(Object obj) {
-        int i;
-        a69 a69Var;
-        float f;
-        float f2;
-        float[] fArr;
-        byte b = this.a;
-        int i2 = 0;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                ((z03) obj3).g((String) obj2, (ProfilingResult) obj);
-                return;
-            case 1:
-                FilesMigrationService filesMigrationService = (FilesMigrationService) obj3;
-                Path path = (Path) obj;
-                boolean z = FilesMigrationService.c;
-                File file = new File((File) obj2, path.getFileName().toString());
-                if (Files.isDirectory(path, new LinkOption[0])) {
-                    filesMigrationService.c(path.toFile(), file);
-                    return;
-                }
-                try {
-                    Files.move(path, file.toPath(), new CopyOption[0]);
-                } catch (Exception e) {
-                    if4.g(e, false);
-                    try {
-                        path.toFile().delete();
-                    } catch (Exception e2) {
-                        if4.g(e2, true);
-                    }
-                }
-                filesMigrationService.b++;
-                if (System.currentTimeMillis() > 20 || filesMigrationService.b >= filesMigrationService.a - 1) {
-                    ul.e3(new kn3(filesMigrationService, filesMigrationService.b, (byte) 9));
-                    return;
-                }
-                return;
-            case 2:
-                u69 u69Var = (u69) obj3;
-                a69 a69Var2 = (a69) obj2;
-                Canvas canvas = (Canvas) obj;
-                v04 v04Var = u69Var.y;
-                RectF rectF = v04Var.N;
-                WeakHashMap weakHashMap = v04Var.O;
-                Paint paint = v04Var.c;
-                long currentTimeMillis = System.currentTimeMillis() - v04.g0;
-                while (i2 < a69Var2.getChildCount()) {
-                    View childAt = a69Var2.getChildAt(i2);
-                    if ((childAt instanceof z59) && childAt.getVisibility() == 0) {
-                        if (!weakHashMap.containsKey(childAt)) {
-                            weakHashMap.put(childAt, Boolean.TRUE);
-                            GradientDrawable gradientDrawable = new GradientDrawable();
-                            gradientDrawable.setColor(-1);
-                            gradientDrawable.setCornerRadius(ul.M(10.0f));
-                            f2 = 2.5f;
-                            f = 10.0f;
-                            childAt.setBackground(new RippleDrawable(ColorStateList.valueOf(788529151), null, new InsetDrawable((Drawable) gradientDrawable, (int) ul.O(2.5f))));
-                        } else {
-                            f = 10.0f;
-                            f2 = 2.5f;
-                        }
-                        String key = ((z59) childAt).getKey();
-                        if (key != null && (fArr = (float[]) v04Var.n.get(key)) != null) {
-                            float b2 = v04.b(fArr, currentTimeMillis);
-                            if (b2 > 0.004f) {
-                                float translationX = childAt.getTranslationX() + childAt.getLeft();
-                                float translationY = childAt.getTranslationY() + childAt.getTop();
-                                i = i2;
-                                float O = (int) ul.O(f2);
-                                a69Var = a69Var2;
-                                rectF.set(translationX + O, translationY + O, (translationX + childAt.getWidth()) - O, (translationY + childAt.getHeight()) - O);
-                                if (!childAt.isPressed()) {
-                                    paint.setColor(788529151);
-                                    paint.setAlpha((int) (46.0f * b2));
-                                    canvas.drawRoundRect(rectF, ul.M(f), ul.M(f), paint);
-                                }
-                                i2 = i + 1;
-                                a69Var2 = a69Var;
-                            }
-                        }
-                    }
-                    i = i2;
-                    a69Var = a69Var2;
-                    i2 = i + 1;
-                    a69Var2 = a69Var;
-                }
-                if (!u69Var.d.J.isEmpty()) {
-                    u69Var.y.invalidate();
-                    return;
-                }
-                return;
-            default:
-                String str = (String) obj2;
-                h23 h23Var = ((kha) obj3).b;
-                n90 n90Var = new n90(new o90(((Integer) obj).intValue()));
-                try {
-                    h23.g.getClass();
-                    h23.g(h23Var.b.b(str, "profiling-manager-info"), f23.a.z(n90Var));
-                    return;
-                } catch (IOException e3) {
-                    Log.w("FirebaseCrashlytics", "Could not persist Profiling Manager info " + str, e3);
-                    return;
-                }
-        }
-    }
-
-    public final Consumer andThen(Consumer consumer) {
-        byte b = this.a;
-        return Consumer$CC.$default$andThen(this, consumer);
+    public final void g(Canvas canvas, RecyclerView recyclerView) {
+        y03 y03Var = this.c;
+        int max = Math.max(0, bm.M(80.0f) + ((int) y03Var.X1.getTranslationY()) + ((int) y03Var.O1.f));
+        int w0 = nwb.w0(nwb.h5, this.b);
+        q65 q65Var = this.a;
+        q65Var.b(w0);
+        q65Var.setBounds(0, max, recyclerView.getWidth(), bm.M(8.0f) + max);
+        q65Var.draw(canvas);
+        y03Var.T0();
+        y03Var.U0();
     }
 }

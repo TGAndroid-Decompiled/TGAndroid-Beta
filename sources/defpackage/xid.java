@@ -1,26 +1,38 @@
 package defpackage;
-public final class xid extends lsf {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
 
-    public xid(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+public final class xid implements ts2, OnSuccessListener, OnFailureListener {
+    public final byte a;
+
+    public xid(te1 te1Var) {
+        this.a = (byte) 3;
     }
 
     @Override
-    public final Object get(int i) {
-        ngf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final Object e0(ao2 ao2Var) {
+        switch (this.a) {
+            case 0:
+                mm7 mm7Var = (mm7) ao2Var.a(mm7.class);
+                return new um7((byte) 0);
+            default:
+                return new bi9(ao2Var.H(ai9.class));
+        }
     }
 
     @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        ldf.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
+    }
+
+    public xid(byte b) {
+        this.a = b;
     }
 }

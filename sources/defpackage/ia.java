@@ -2,7 +2,7 @@ package defpackage;
 
 import java.io.Serializable;
 import java.util.concurrent.atomic.AtomicReference;
-public final class ia implements yv4, Serializable {
+public final class ia implements dw4, Serializable {
     public final AtomicReference a;
     public final boolean b = false;
     public final int c = 2;
@@ -17,7 +17,7 @@ public final class ia implements yv4, Serializable {
         }
         if (obj instanceof ia) {
             ia iaVar = (ia) obj;
-            if (this.b == iaVar.b && this.c == iaVar.c && dw5.a(this.a, iaVar.a) && AtomicReference.class.equals(AtomicReference.class)) {
+            if (this.b == iaVar.b && this.c == iaVar.c && hx5.a(this.a, iaVar.a) && AtomicReference.class.equals(AtomicReference.class)) {
                 return true;
             }
             return false;
@@ -49,7 +49,7 @@ public final class ia implements yv4, Serializable {
     }
 
     public final String toString() {
-        rf9.a.getClass();
-        return sf9.a(this);
+        vg9.a.getClass();
+        return wg9.a(this);
     }
 }

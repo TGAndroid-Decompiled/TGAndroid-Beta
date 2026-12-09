@@ -1,8 +1,17 @@
 package defpackage;
+public final class vve implements sy7 {
+    public static final vve a = new Object();
 
-import android.view.View;
-public abstract class vve {
-    public abstract View b(int i);
+    static {
+        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)));
+    }
 
-    public abstract boolean c();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

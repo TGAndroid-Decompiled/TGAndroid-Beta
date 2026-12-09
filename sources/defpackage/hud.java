@@ -1,4 +1,8 @@
 package defpackage;
-public final class hud {
-    public int a;
+public abstract class hud {
+    public static final int a = 0;
+
+    static {
+        hud.class.getClassLoader();
+    }
 }

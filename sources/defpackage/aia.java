@@ -1,31 +1,46 @@
 package defpackage;
-public final class aia implements Runnable {
-    public final byte a;
-    public final bia b;
+public final class aia {
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
+    public final c93 e;
+    public final String f;
+    public final String g;
 
-    public aia(bia biaVar, byte b) {
-        this.a = b;
-        this.b = biaVar;
+    public aia(String str, String str2, int i, long j, c93 c93Var, String str3, String str4) {
+        str.getClass();
+        str2.getClass();
+        str4.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
+        this.e = c93Var;
+        this.f = str3;
+        this.g = str4;
     }
 
-    @Override
-    public final void run() {
-        String str;
-        byte b = this.a;
-        bia biaVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = biaVar.b.text;
-                if (str2 != null && str2.equals("AUTH_TOKEN_EXCEPTION")) {
-                    str = fg6.M0(2131754704, null);
-                } else {
-                    str = fg6.M0(2131751063, null) + "\n" + biaVar.b.text;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof aia) {
+                aia aiaVar = (aia) obj;
+                if (!hx5.a(this.a, aiaVar.a) || !hx5.a(this.b, aiaVar.b) || this.c != aiaVar.c || this.d != aiaVar.d || !this.e.equals(aiaVar.e) || !this.f.equals(aiaVar.f) || !hx5.a(this.g, aiaVar.g)) {
+                    return false;
                 }
-                xj.r0(biaVar.c, fg6.M0(2131753879, null), str, null);
-                return;
-            default:
-                xj.r0(biaVar.c, fg6.M0(2131753879, null), fg6.M0(2131751063, null), null);
-                return;
+                return true;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        long j = this.d;
+        return this.g.hashCode() + lu2.i((this.e.hashCode() + ((((lu2.i(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
+    }
+
+    public final String toString() {
+        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
     }
 }

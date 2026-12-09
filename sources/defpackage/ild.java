@@ -1,4 +1,76 @@
 package defpackage;
-public abstract class ild extends gcd implements jld {
-    public static final int b = 0;
+
+import java.util.Map;
+public final class ild extends n3 {
+    public final Object b;
+    public int c;
+    public final lr2 d;
+
+    public ild(lr2 lr2Var, int i) {
+        super((byte) 2, false);
+        this.d = lr2Var;
+        Object[] objArr = lr2Var.d;
+        objArr.getClass();
+        this.b = objArr[i];
+        this.c = i;
+    }
+
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        lr2 lr2Var = this.d;
+        if (i != -1 && i < lr2Var.size()) {
+            int i2 = this.c;
+            Object[] objArr = lr2Var.d;
+            objArr.getClass();
+            if (qff.a(obj, objArr[i2])) {
+                return;
+            }
+        }
+        Object obj2 = lr2.w;
+        this.c = lr2Var.s(obj);
+    }
+
+    @Override
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override
+    public final Object getValue() {
+        lr2 lr2Var = this.d;
+        Map m = lr2Var.m();
+        if (m != null) {
+            return m.get(this.b);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        Object[] objArr = lr2Var.e;
+        objArr.getClass();
+        return objArr[i];
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        lr2 lr2Var = this.d;
+        Map m = lr2Var.m();
+        Object obj2 = this.b;
+        if (m != null) {
+            return m.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            lr2Var.put(obj2, obj);
+            return null;
+        }
+        Object[] objArr = lr2Var.e;
+        objArr.getClass();
+        Object obj3 = objArr[i];
+        objArr[i] = obj;
+        return obj3;
+    }
 }

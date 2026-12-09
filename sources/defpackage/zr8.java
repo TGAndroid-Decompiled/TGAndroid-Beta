@@ -1,34 +1,31 @@
 package defpackage;
 
 import android.content.Context;
-public final class zr8 implements Runnable {
-    public final byte a;
-    public final gs8 b;
+import android.content.SharedPreferences;
+public final class zr8 extends s46 implements dv4 {
+    public final byte b;
+    public final Context c;
+    public final Object d;
 
-    public zr8(gs8 gs8Var, byte b) {
-        this.a = b;
-        this.b = gs8Var;
+    public zr8(byte b, Context context, Object obj) {
+        super(0);
+        this.b = b;
+        this.c = context;
+        this.d = obj;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        gs8 gs8Var = this.b;
+    public final Object invoke() {
+        byte b = this.b;
+        Object obj = this.d;
+        Context context = this.c;
         switch (b) {
             case 0:
-                Context context = gs8Var.getContext();
-                q11.u(context, "https://" + qh7.s1(gs8Var.P1).P2 + "/nft/" + gs8Var.u2.slug);
-                return;
-            case 1:
-                try {
-                    gs8Var.c.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                gs8Var.f2.c(gs8Var.B2);
-                return;
+                return vqe.a(context, ((String) ((c86) obj).a).concat(".preferences_pb"));
             default:
-                gs8Var.F2[0].setVisibility(8);
-                return;
+                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
+                sharedPreferences.getClass();
+                return sharedPreferences;
         }
     }
 }

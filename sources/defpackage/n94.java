@@ -1,34 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-public final class n94 extends hhc {
-    public final byte Q;
+import java.util.List;
+public interface n94 {
+    boolean a(int i, long j);
 
-    public n94(ce9 ce9Var, Context context, int i, int i2, boolean z, fkc fkcVar, nvb nvbVar, byte b) {
-        super(ce9Var, context, i, i2, z, fkcVar, nvbVar);
-        this.Q = b;
-    }
+    void b(long j, long j2, long j3, List list, cs6[] cs6VarArr);
 
-    @Override
-    public final boolean D(ef9 ef9Var) {
-        switch (this.Q) {
-            case 0:
-                return false;
-            default:
-                return super.D(ef9Var);
-        }
-    }
+    fac c();
 
-    @Override
-    public final int I(int i) {
-        switch (this.Q) {
-            case 1:
-                if (i == svb.i5) {
-                    return -15921907;
-                }
-                return svb.w0(i, this.x);
-            default:
-                return super.I(i);
-        }
-    }
+    int d();
+
+    int e(ur4 ur4Var);
+
+    void enable();
+
+    void f();
+
+    boolean g(long j, pj2 pj2Var, List list);
+
+    void h(boolean z);
+
+    ur4 i(int i);
+
+    int j(int i);
+
+    int k(long j, List list);
+
+    void l();
+
+    int length();
+
+    int m();
+
+    ur4 n();
+
+    int o();
+
+    boolean p(int i, long j);
+
+    void q(float f);
+
+    Object r();
+
+    void s();
+
+    void t();
+
+    int u(int i);
 }

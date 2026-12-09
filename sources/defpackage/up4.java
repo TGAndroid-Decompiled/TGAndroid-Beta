@@ -1,20 +1,8 @@
 package defpackage;
-public final class up4 extends cz2 {
-    public Object a;
-    public int b;
-    public final vp4 c;
-    public Object d;
-    public rp4 e;
+public interface up4 {
+    void a(int i, int i2, int i3);
 
-    public up4(vp4 vp4Var, bz2 bz2Var) {
-        super(bz2Var);
-        this.c = vp4Var;
-    }
+    void b(int i, int i2, int i3);
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.j(null, this);
-    }
+    int c(int i, int i2);
 }

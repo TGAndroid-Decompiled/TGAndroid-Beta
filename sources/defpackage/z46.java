@@ -1,33 +1,17 @@
 package defpackage;
+public final class z46 {
+    public final pbf a;
+    public final zje b;
+    public final z74 c;
 
-import org.telegram.ui.LaunchActivity;
-public final class z46 implements p98 {
-    public final byte a;
-    public final vba b;
-
-    public z46(vba vbaVar, byte b) {
-        this.a = b;
-        this.b = vbaVar;
-    }
-
-    @Override
-    public final void d(int i) {
-        byte b = this.a;
-        vba vbaVar = this.b;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.C1;
-                if (i == 1) {
-                    vbaVar.run();
-                    return;
-                }
-                return;
-            default:
-                if (i == 1) {
-                    vbaVar.run();
-                    return;
-                }
-                return;
+    public z46(zje zjeVar, z74 z74Var) {
+        pbf b;
+        this.b = zjeVar;
+        this.c = z74Var;
+        zjeVar.getClass();
+        synchronized (adf.class) {
+            b = adf.b(new daf("language-id"));
         }
+        this.a = b;
     }
 }

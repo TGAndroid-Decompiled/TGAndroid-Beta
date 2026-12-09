@@ -1,12 +1,17 @@
 package defpackage;
-public final class vte extends hde {
-    public final void c(ove oveVar) {
-        b();
-        hue.q((hue) this.b, (hwe) oveVar.a());
+public final class vte implements sy7 {
+    public static final vte a = new Object();
+
+    static {
+        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)));
     }
 
-    public final void d(x3f x3fVar) {
-        b();
-        hue.s((hue) this.b, (f4f) x3fVar.a());
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

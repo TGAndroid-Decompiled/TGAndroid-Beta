@@ -1,244 +1,147 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
+import android.graphics.Outline;
 import android.graphics.RectF;
-public final class km0 {
-    public int d;
-    public boolean e;
-    public int f;
-    public float i;
-    public float j;
-    public float o;
-    public float p;
-    public float q;
-    public float r;
-    public float t;
-    public float u;
-    public float v;
-    public float w;
-    public long x;
-    public final Rect a = new Rect();
-    public final float[] b = new float[8];
-    public final float[] c = new float[8];
-    public float g = 0.75f;
-    public final float h = 1.5f;
-    final Path k = new Path();
-    public boolean l = true;
-    public final Rect m = new Rect();
-    public int n = -1;
-    public final RectF s = new RectF();
-    public final Matrix y = new Matrix();
-    public final RectF z = new RectF();
-    public final float[] A = new float[4];
+import android.view.View;
+import android.view.ViewOutlineProvider;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class km0 extends ViewOutlineProvider {
+    public final byte a;
+    public final Object b;
 
-    public static long f(int i, long j) {
-        return (j ^ i) * 1099511628211L;
+    public km0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        boolean z;
-        float width;
-        float height;
-        int i;
-        float[] fArr;
+    @Override
+    public final void getOutline(View view, Outline outline) {
         float f;
-        float f2;
-        float f3;
-        float[] fArr2 = this.b;
-        this.l = s5f.a(fArr2);
-        Rect rect = this.a;
-        Rect rect2 = this.m;
-        rect2.set(rect);
-        int i2 = this.d;
-        rect2.inset(i2, i2);
-        RectF rectF = this.s;
-        rectF.set(rect2);
-        this.k.rewind();
-        if (e()) {
-            int i3 = this.n;
-            if (i3 != 0 && i3 != 2) {
-                z = false;
-            } else {
-                z = true;
-            }
-            if (i3 == 0) {
-                rectF.left += this.p;
-            } else if (i3 == 1) {
-                rectF.top += this.p;
-            } else if (i3 != 2) {
-                rectF.bottom -= this.p;
-            } else {
-                rectF.right -= this.p;
-            }
-            if (z) {
-                width = rectF.height();
-                height = rectF.width();
-            } else {
-                width = rectF.width();
-                height = rectF.height();
-            }
-            int i4 = this.n;
-            if (i4 != 0) {
-                if (i4 != 1) {
-                    if (i4 != 2) {
-                        i = 2;
-                    } else {
-                        i = 1;
+        a aVar;
+        byte b = this.a;
+        float f2 = 0.0f;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((qm0) obj).getOutline(outline);
+                return;
+            case 1:
+                pu puVar = (pu) obj;
+                zs0 zs0Var = (zs0) puVar.c;
+                RectF rectF = (RectF) puVar.b;
+                t63 t63Var = zs0.F;
+                zs0Var.i0(rectF);
+                dq dqVar = zs0Var.s;
+                if (dqVar != null) {
+                    float height = ((RectF) dqVar.a).height() / 2.0f;
+                    float m0 = zs0Var.m0();
+                    f2 = Math.min(bm.U1(height, m0, zs0Var.x), Math.max(height, m0));
+                }
+                outline.setRoundRect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom, f2);
+                return;
+            case 2:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), ((za1) obj).d);
+                return;
+            case 3:
+                kw1 kw1Var = (kw1) obj;
+                ImageReceiver imageReceiver = (ImageReceiver) view.getTag(2131296593);
+                if (imageReceiver != null) {
+                    int[] iArr = imageReceiver.X0;
+                    int i = 0;
+                    for (int i2 = 0; i2 < 4; i2++) {
+                        i = Math.max(i, iArr[i2]);
                     }
+                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), i);
+                    return;
+                }
+                outline.setOval(0, 0, bm.e3(kw1Var.e8(), kw1Var.T7()), bm.e3(kw1Var.e8(), kw1Var.T7()));
+                return;
+            case 4:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                f32 f32Var = chatAttachAlertPhotoLayout.d;
+                float f3 = f32Var.P1[1];
+                wc1 wc1Var = f32Var.G4;
+                if (wc1Var != null) {
+                    f = wc1Var.d() + bm.M(16.0f);
                 } else {
-                    i = 0;
+                    f = 0.0f;
                 }
-            } else {
-                i = 3;
-            }
-            float max = Math.max(0.0f, Math.min(width, height) / 2.0f);
-            int i5 = 0;
-            while (true) {
-                fArr = this.A;
-                if (i5 >= 4) {
-                    break;
+                int min = (int) Math.min((f32Var.d.getTranslationY() + (f3 - f)) - view.getTranslationY(), view.getMeasuredHeight());
+                if (chatAttachAlertPhotoLayout.n0) {
+                    min = view.getMeasuredHeight();
+                } else if (chatAttachAlertPhotoLayout.p0) {
+                    min = bm.X1(chatAttachAlertPhotoLayout.q0, min, view.getMeasuredHeight());
                 }
-                fArr[i5] = Math.min(fArr2[((i + i5) % 4) << 1], max);
-                i5++;
-            }
-            float f4 = fArr[0];
-            float f5 = fArr[1];
-            float f6 = fArr[2];
-            float f7 = fArr[3];
-            float f8 = this.p;
-            float min = Math.min(this.q, f8);
-            float f9 = this.r;
-            float v = to9.v(min, f9, 0.41421354f, f8);
-            this.u = v;
-            int i6 = this.n;
-            if (i6 != 0) {
-                if (i6 != 1) {
-                    if (i6 != 2) {
-                        f = rectF.right;
-                        f2 = this.o;
+                boolean z = chatAttachAlertPhotoLayout.p0;
+                if (z) {
+                    RectF rectF2 = bm.P;
+                    rectF2.set(bh4.A(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.G1), Math.max(chatAttachAlertPhotoLayout.D1, chatAttachAlertPhotoLayout.r0(view)), chatAttachAlertPhotoLayout.F1, Math.min(chatAttachAlertPhotoLayout.E1, chatAttachAlertPhotoLayout.q0(view)));
+                    outline.setRect((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, Math.min(min, (int) rectF2.bottom));
+                    return;
+                } else if (!z && !chatAttachAlertPhotoLayout.n0) {
+                    int M = bm.M(16.0f);
+                    outline.setRoundRect(0, (int) chatAttachAlertPhotoLayout.l0, view.getMeasuredWidth() + M, Math.min(min, view.getMeasuredHeight()) + M, M);
+                    return;
+                } else {
+                    outline.setRect(0, 0, view.getMeasuredWidth(), Math.min(min, view.getMeasuredHeight()));
+                    return;
+                }
+            case 5:
+                int M2 = bm.M(16.0f);
+                q72 q72Var = (q72) obj;
+                if ((view.getTag() instanceof Integer) && q72Var.N(((Integer) view.getTag()).intValue()) == 0) {
+                    outline.setRoundRect(0, 0, view.getMeasuredWidth() + M2, view.getMeasuredHeight() + M2, M2);
+                    return;
+                } else {
+                    outline.setRoundRect(-M2, 0, view.getMeasuredWidth(), view.getMeasuredHeight() + M2, M2);
+                    return;
+                }
+            case 6:
+                outline.setRoundRect(0, ((lb7) obj).U + 1, view.getMeasuredWidth(), view.getMeasuredHeight(), bm.M(8.0f));
+                return;
+            case 7:
+                int M3 = bm.M(12.0f);
+                aVar = ((e) ((PremiumPreviewFragment) obj)).actionBar;
+                outline.setRoundRect(M3, bm.M(12.0f) + aVar.getBottom(), view.getWidth() - bm.M(12.0f), bm.M(16.0f) + view.getMeasuredHeight(), bm.M(16.0f));
+                return;
+            case 8:
+                msc mscVar = (msc) obj;
+                float f4 = mscVar.R;
+                if (f4 >= 0.0f) {
+                    if (f4 < 1.0f) {
+                        outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+                        return;
                     } else {
-                        f = this.o;
-                        f2 = rectF.top;
+                        outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), mscVar.R);
+                        return;
                     }
+                } else if (!mscVar.N) {
+                    outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+                    return;
                 } else {
-                    f = this.o;
-                    f2 = rectF.left;
-                }
-            } else {
-                f = rectF.bottom;
-                f2 = this.o;
-            }
-            float f10 = f - f2;
-            float f11 = f4 + v;
-            float f12 = width - f5;
-            float f13 = f12 - v;
-            if (f11 <= f13) {
-                f3 = t1f.a(f10, f11, f13);
-            } else {
-                f3 = width / 2.0f;
-            }
-            this.t = f3;
-            this.v = f3 - f4;
-            this.w = f12 - f3;
-            this.k.moveTo(f4, 0.0f);
-            float f14 = this.u;
-            float f15 = f3 - f14;
-            float f16 = f15 - f9;
-            float f17 = width;
-            float f18 = f9 * (-2.0f);
-            float f19 = f3;
-            float f20 = f15 + f9;
-            RectF rectF2 = this.z;
-            rectF2.set(f16, f18, f20, 0.0f);
-            float f21 = height;
-            this.k.arcTo(rectF2, 90.0f, -45.0f, false);
-            float f22 = -f8;
-            rectF2.set(f19 - min, f22, f19 + min, (min * 2.0f) + f22);
-            this.k.arcTo(rectF2, 225.0f, 90.0f, false);
-            float f23 = f19 + f14;
-            rectF2.set(f23 - f9, f18, f23 + f9, 0.0f);
-            this.k.arcTo(rectF2, 135.0f, -45.0f, false);
-            b(f17 - (f5 * 2.0f), 0.0f, f5, 270.0f);
-            float f24 = f6 * 2.0f;
-            b(f17 - f24, f21 - f24, f6, 0.0f);
-            b(0.0f, f21 - (f7 * 2.0f), f7, 90.0f);
-            b(0.0f, 0.0f, f4, 180.0f);
-            int i7 = this.n;
-            Matrix matrix = this.y;
-            if (i7 != 0) {
-                if (i7 != 1) {
-                    if (i7 != 2) {
-                        matrix.setRotate(180.0f);
-                        matrix.postTranslate(rectF.right, rectF.bottom);
-                    } else {
-                        matrix.setRotate(90.0f);
-                        matrix.postTranslate(rectF.right, rectF.top);
+                    int measuredWidth = view.getMeasuredWidth();
+                    int measuredHeight = view.getMeasuredHeight();
+                    if (mscVar.N) {
+                        f2 = bm.M(4.0f);
                     }
-                } else {
-                    matrix.setTranslate(rectF.left, rectF.top);
+                    outline.setRoundRect(0, 0, measuredWidth, measuredHeight, f2);
+                    return;
                 }
-            } else {
-                matrix.setRotate(-90.0f);
-                matrix.postTranslate(rectF.left, rectF.bottom);
-            }
-            this.k.transform(matrix);
-            long f25 = f(Math.round(f9 * 4.0f), f(Math.round(min * 4.0f), f(Math.round(f8 * 4.0f), f(Math.round(f19 * 4.0f), f(Math.round(f21 * 4.0f), f(Math.round(f17 * 4.0f), f(this.n, -3750763034362895579L)))))));
-            for (float f26 : fArr) {
-                f25 = f(Math.round(f26 * 4.0f), f25);
-            }
-            this.x = f(Math.round((rectF.top - rect2.top) * 4.0f), f(Math.round((rectF.left - rect2.left) * 4.0f), f25));
-        } else {
-            this.k.addRoundRect(rect2.left, rect2.top, rect2.right, rect2.bottom, fArr2, Path.Direction.CW);
+            default:
+                yuc yucVar = (yuc) obj;
+                int i3 = (yucVar.b > 1.0f ? 1 : (yucVar.b == 1.0f ? 0 : -1));
+                float f5 = yucVar.P;
+                if (i3 < 0) {
+                    outline.setRect((int) f5, (int) yucVar.O, (int) (view.getMeasuredWidth() - yucVar.P), (int) (view.getMeasuredHeight() - yucVar.O));
+                    return;
+                } else {
+                    outline.setRoundRect((int) f5, (int) yucVar.O, (int) (view.getMeasuredWidth() - yucVar.P), (int) (view.getMeasuredHeight() - yucVar.O), yucVar.b);
+                    return;
+                }
         }
-        this.k.close();
-    }
-
-    public final void b(float f, float f2, float f3, float f4) {
-        if (f3 <= 0.0f) {
-            this.k.lineTo(f, f2);
-            return;
-        }
-        float f5 = f3 * 2.0f;
-        RectF rectF = this.z;
-        rectF.set(f, f2, f + f5, f5 + f2);
-        this.k.arcTo(rectF, f4, 90.0f, false);
-    }
-
-    public final void c(Canvas canvas, Paint paint) {
-        if (this.l && !e()) {
-            Rect rect = this.m;
-            float f = this.b[0];
-            canvas.drawRoundRect(rect.left, rect.top, rect.right, rect.bottom, f, f, paint);
-            return;
-        }
-        canvas.drawPath(this.k, paint);
-    }
-
-    public final void d(Canvas canvas, Paint paint, boolean z) {
-        Rect rect;
-        if (z && !e()) {
-            float f = this.m.top;
-            float[] fArr = this.b;
-            float a = t1f.a((fArr[0] * 2.0f) + f, f, rect.bottom);
-            canvas.save();
-            Rect rect2 = this.a;
-            canvas.clipRect(rect2.left, rect2.top, rect2.right, a);
-            float f2 = fArr[0];
-            canvas.drawRoundRect(rect.left, rect.top, rect.right, a, f2, f2, paint);
-            canvas.restore();
-            return;
-        }
-        c(canvas, paint);
-    }
-
-    public final boolean e() {
-        if (this.n != -1 && this.p > 0.0f) {
-            return true;
-        }
-        return false;
     }
 }

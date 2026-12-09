@@ -1,84 +1,31 @@
 package defpackage;
-
-import android.net.Uri;
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class os extends c4 {
-    public static final Parcelable.Creator<os> CREATOR = new mtd((byte) 27);
-    public final String a;
+public final class os implements vl7 {
+    public final int a;
     public final String b;
-    public final ArrayList c;
-    public final String d;
-    public final Uri e;
-    public final String f;
-    public final String h;
-    public final Boolean n;
-    public final Boolean r;
 
-    public os(String str, String str2, ArrayList arrayList, String str3, Uri uri, String str4, String str5, Boolean bool, Boolean bool2) {
-        this.a = str;
-        this.b = str2;
-        this.c = arrayList;
-        this.d = str3;
-        this.e = uri;
-        this.f = str4;
-        this.h = str5;
-        this.n = bool;
-        this.r = bool2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof os) {
-                os osVar = (os) obj;
-                if (we1.d(this.a, osVar.a) && we1.d(this.b, osVar.b) && we1.d(this.c, osVar.c) && we1.d(this.d, osVar.d) && we1.d(this.e, osVar.e) && we1.d(this.f, osVar.f) && we1.d(this.h, osVar.h)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f});
-    }
-
-    public final String toString() {
-        int size;
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            size = 0;
-        } else {
-            size = arrayList.size();
-        }
-        String valueOf = String.valueOf(this.e);
-        StringBuilder l = pvb.l("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
-        l.append(size);
-        l.append(", senderAppIdentifier: ");
-        l.append(this.d);
-        l.append(", senderAppLaunchUrl: ");
-        ez6.u(l, valueOf, ", iconUrl: ", this.f, ", type: ");
-        l.append(this.h);
-        return l.toString();
+    public os(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.l(parcel, 2, this.a);
-        u6f.l(parcel, 3, this.b);
-        u6f.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
-        u6f.l(parcel, 6, this.d);
-        u6f.k(parcel, 7, this.e, i);
-        u6f.l(parcel, 8, this.f);
-        u6f.l(parcel, 9, this.h);
-        u6f.a(parcel, 10, this.n);
-        u6f.a(parcel, 11, this.r);
-        u6f.s(parcel, r);
+    public final ur4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Ait(controlCode=");
+        sb.append(this.a);
+        sb.append(",url=");
+        return k10.k(sb, this.b, ")");
+    }
+
+    @Override
+    public final void b(ez6 ez6Var) {
     }
 }

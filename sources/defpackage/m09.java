@@ -1,51 +1,57 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
-public final class m09 implements View.OnClickListener {
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ThemeActivity;
+public final class m09 implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final int c;
-    public final FrameLayout d;
+    public final e b;
 
-    public m09(FrameLayout frameLayout, boolean z, int i, byte b) {
+    public m09(e eVar, byte b) {
         this.a = b;
-        this.d = frameLayout;
-        this.b = z;
-        this.c = i;
+        this.b = eVar;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.d;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                mna mnaVar = (mna) frameLayout;
-                if (mnaVar.e.h() && mnaVar.h.getCurrentPosition() != 0) {
-                    mnaVar.a();
-                    return;
-                }
-                int i = this.c;
-                if (z) {
-                    w15 w15Var = new w15(mnaVar.getContext(), i, mnaVar.c, null, null);
-                    w15Var.V0(tk0.a(i).c(mnaVar.c));
-                    w15Var.show();
-                    return;
-                }
-                z05.a1(false, tk0.a(i).b());
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 1:
+                eVar.presentFragment(new sc9());
+                return;
+            case 2:
+                eVar.presentFragment(new ozc());
+                return;
+            case 3:
+                ozc.N0(eVar.getContext(), eVar.getResourceProvider());
+                return;
+            case 4:
+                dk.q0(7, null, eVar);
+                return;
+            case 5:
+                dk.q0(8, null, eVar);
+                return;
+            case 6:
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.U0 = true;
+                eVar.presentFragment(themeActivity);
+                return;
+            case 7:
+                op9.o(1, eVar);
+                return;
+            case 8:
+                eVar.presentFragment(new PremiumPreviewFragment(0, "summarize_limit"));
                 return;
             default:
-                oqa oqaVar = (oqa) frameLayout;
-                e eVar = oqaVar.y1;
-                if (z) {
-                    oqaVar.Y0(this.c, oqaVar.m1, eVar);
+                if (m41.a(eVar)) {
+                    m41.b0(eVar).I(2131623990, kh6.M0(2131742734, null), kh6.M0(2131742733, null)).j();
                     return;
                 }
-                eVar.getMessagesController().a4.edit().putBoolean("story_keep", true).apply();
-                kjb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
                 return;
         }
     }

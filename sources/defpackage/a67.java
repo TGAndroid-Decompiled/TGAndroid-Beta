@@ -1,61 +1,152 @@
 package defpackage;
 
+import android.os.Handler;
 import java.util.ArrayList;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class a67 implements Comparator {
-    public final ArrayList a;
-    public final ArrayList b;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+public final class a67 {
+    public final jo8 a;
+    public final uc3 b;
+    public final l94 f;
+    public final nc3 i;
+    public final kpb j;
+    public boolean l;
+    public vsa k = new vsa();
+    public final IdentityHashMap d = new IdentityHashMap();
+    public final HashMap e = new HashMap();
+    public final ArrayList c = new ArrayList();
+    public final HashMap g = new HashMap();
+    public final HashSet h = new HashSet();
 
-    public a67(ArrayList arrayList, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = arrayList2;
+    public a67(l94 l94Var, nc3 nc3Var, kpb kpbVar, jo8 jo8Var, uc3 uc3Var) {
+        this.a = jo8Var;
+        this.b = uc3Var;
+        this.f = l94Var;
+        this.i = nc3Var;
+        this.j = kpbVar;
     }
 
-    public final int a(f67 f67Var) {
-        TLRPC.Document document = f67Var.a;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i2 >= arrayList.size()) {
-                while (true) {
-                    ArrayList arrayList2 = this.b;
-                    if (i < Math.min(20, arrayList2.size())) {
-                        if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
-                            return (arrayList2.size() - i) + 1000000;
-                        }
-                        i++;
+    public final o0c a(int i, ArrayList arrayList, vsa vsaVar) {
+        if (!arrayList.isEmpty()) {
+            this.k = vsaVar;
+            for (int i2 = i; i2 < arrayList.size() + i; i2++) {
+                z57 z57Var = (z57) arrayList.get(i2 - i);
+                ArrayList arrayList2 = this.c;
+                if (i2 > 0) {
+                    z57 z57Var2 = (z57) arrayList2.get(i2 - 1);
+                    z57Var.d = z57Var2.a.o.e.o() + z57Var2.d;
+                    z57Var.e = false;
+                    z57Var.c.clear();
+                } else {
+                    z57Var.d = 0;
+                    z57Var.e = false;
+                    z57Var.c.clear();
+                }
+                int o = z57Var.a.o.e.o();
+                for (int i3 = i2; i3 < arrayList2.size(); i3++) {
+                    ((z57) arrayList2.get(i3)).d += o;
+                }
+                arrayList2.add(i2, z57Var);
+                this.e.put(z57Var.b, z57Var);
+                if (this.l) {
+                    e(z57Var);
+                    if (this.d.isEmpty()) {
+                        this.h.add(z57Var);
                     } else {
-                        return -1;
+                        y57 y57Var = (y57) this.g.get(z57Var);
+                        if (y57Var != null) {
+                            y57Var.a.d(y57Var.b);
+                        }
                     }
                 }
-            } else if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
-                return i2 + 2000000;
-            } else {
-                i2++;
+            }
+        }
+        return b();
+    }
+
+    public final o0c b() {
+        ArrayList arrayList = this.c;
+        if (arrayList.isEmpty()) {
+            return o0c.a;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            z57 z57Var = (z57) arrayList.get(i2);
+            z57Var.d = i;
+            i += z57Var.a.o.e.o();
+        }
+        return new so8(arrayList, this.k);
+    }
+
+    public final void c() {
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            z57 z57Var = (z57) it.next();
+            if (z57Var.c.isEmpty()) {
+                y57 y57Var = (y57) this.g.get(z57Var);
+                if (y57Var != null) {
+                    y57Var.a.d(y57Var.b);
+                }
+                it.remove();
             }
         }
     }
 
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        f67 f67Var = (f67) obj;
-        f67 f67Var2 = (f67) obj2;
-        boolean L2 = k97.L2(f67Var.a, true);
-        if (L2 == k97.L2(f67Var2.a, true)) {
-            int a = a(f67Var);
-            int a2 = a(f67Var2);
-            if (a <= a2) {
-                if (a >= a2) {
-                    return 0;
-                }
-            } else {
-                return -1;
-            }
-        } else if (L2) {
-            return -1;
+    public final void d(z57 z57Var) {
+        if (z57Var.e && z57Var.c.isEmpty()) {
+            y57 y57Var = (y57) this.g.remove(z57Var);
+            y57Var.getClass();
+            x57 x57Var = y57Var.c;
+            ai0 ai0Var = y57Var.a;
+            ai0Var.p(y57Var.b);
+            ai0Var.s(x57Var);
+            ai0Var.r(x57Var);
+            this.h.remove(z57Var);
         }
-        return 1;
+    }
+
+    public final void e(z57 z57Var) {
+        jr6 jr6Var = z57Var.a;
+        ?? r1 = new o57() {
+            @Override
+            public final void a(ai0 ai0Var, o0c o0cVar) {
+                kpb kpbVar = a67.this.f.h;
+                kpbVar.g(2);
+                kpbVar.h(22);
+            }
+        };
+        x57 x57Var = new x57(this, z57Var);
+        this.g.put(z57Var, new y57(jr6Var, r1, x57Var));
+        Handler handler = new Handler(wkc.z(), null);
+        ?? obj = new Object();
+        obj.a = handler;
+        obj.b = x57Var;
+        ((CopyOnWriteArrayList) jr6Var.c.d).add(obj);
+        Handler handler2 = new Handler(wkc.z(), null);
+        CopyOnWriteArrayList copyOnWriteArrayList = jr6Var.d.c;
+        ?? obj2 = new Object();
+        obj2.a = handler2;
+        obj2.b = x57Var;
+        copyOnWriteArrayList.add(obj2);
+        jr6Var.l(r1, this.a, this.b);
+    }
+
+    public final void f(int i, int i2) {
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            ArrayList arrayList = this.c;
+            z57 z57Var = (z57) arrayList.remove(i3);
+            this.e.remove(z57Var.b);
+            int i4 = -z57Var.a.o.e.o();
+            for (int i5 = i3; i5 < arrayList.size(); i5++) {
+                ((z57) arrayList.get(i5)).d += i4;
+            }
+            z57Var.e = true;
+            if (this.l) {
+                d(z57Var);
+            }
+        }
     }
 }

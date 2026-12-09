@@ -1,15 +1,19 @@
 package defpackage;
+public final class va3 extends hz2 {
+    public qg9 a;
+    public Object b;
+    public final xa3 c;
+    public int d;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class va3 extends MetricAffectingSpan {
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.baselineShift += (int) (textPaint.ascent() * 0.1d);
+    public va3(xa3 xa3Var, hz2 hz2Var) {
+        super(hz2Var);
+        this.c = xa3Var;
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.baselineShift += (int) (textPaint.ascent() * 0.1d);
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.i(null, false, this);
     }
 }

@@ -1,4 +1,8 @@
 package defpackage;
+
+import android.location.Location;
 public interface mfa {
-    void q(nfa nfaVar);
+    void M();
+
+    void S(Location location);
 }

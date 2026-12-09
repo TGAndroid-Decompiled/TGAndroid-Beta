@@ -1,27 +1,43 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class tf0 extends c4 {
-    public static final Parcelable.Creator<tf0> CREATOR = new u2e((byte) 16);
-    public xf0 a;
-    public String b;
-    public String c;
-    public yf0[] d;
-    public vf0[] e;
-    public String[] f;
-    public qf0[] h;
+import android.graphics.Canvas;
+import java.util.ArrayList;
+public final class tf0 extends xg0 {
+    @Override
+    public float getMinDistance() {
+        return 0.1f;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.k(parcel, 2, this.a, i);
-        u6f.l(parcel, 3, this.b);
-        u6f.l(parcel, 4, this.c);
-        u6f.o(parcel, 5, this.d, i);
-        u6f.o(parcel, 6, this.e, i);
-        u6f.m(parcel, 7, this.f);
-        u6f.o(parcel, 8, this.h, i);
-        u6f.s(parcel, r);
+    public final void k(android.graphics.Canvas r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tf0.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        F();
+        k(canvas);
+        i(canvas);
+        ArrayList arrayList = this.b;
+        this.n0 = arrayList.size();
+        int i = 0;
+        while (true) {
+            this.o0 = i;
+            int i2 = this.o0;
+            if (i2 < this.n0) {
+                l(canvas, (dm1) arrayList.get(i2));
+                p(canvas, (dm1) arrayList.get(this.o0));
+                i = this.o0 + 1;
+            } else {
+                j(canvas);
+                m(canvas);
+                super.onDraw(canvas);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final void o(Canvas canvas) {
     }
 }

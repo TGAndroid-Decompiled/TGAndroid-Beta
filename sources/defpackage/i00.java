@@ -2,33 +2,28 @@ package defpackage;
 
 import android.content.Context;
 import org.telegram.tgnet.tl.TL_stars;
-public final class i00 extends d6 {
-    public final TL_stars.StarGift a;
+public final class i00 implements Runnable {
+    public final byte a;
     public final Context b;
-    public final nvb c;
+    public final iwb c;
+    public final TL_stars.StarGift d;
 
-    public i00(nvb nvbVar, Context context, TL_stars.StarGift starGift) {
-        this.a = starGift;
+    public i00(Context context, iwb iwbVar, TL_stars.StarGift starGift, byte b) {
+        this.a = b;
         this.b = context;
-        this.c = nvbVar;
+        this.c = iwbVar;
+        this.d = starGift;
     }
 
     @Override
-    public final void b(int i) {
-        Context context = this.b;
-        TL_stars.StarGift starGift = this.a;
-        if (i != 3 && i != 2) {
-            if (i == 4) {
-                j00.W0(this.c, context, starGift);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                p00.W0(this.c, this.b, this.d);
                 return;
-            }
-            return;
-        }
-        String str = qh7.s1(uic.t0).P2 + "/auction/" + starGift.auction_slug;
-        if (i == 3) {
-            ul.g(str);
-        } else {
-            qla.B0(context, null, str, false, str).show();
+            default:
+                p00.W0(this.c, this.b, this.d);
+                return;
         }
     }
 }

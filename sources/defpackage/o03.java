@@ -1,41 +1,183 @@
 package defpackage;
 
+import android.content.Context;
+import android.os.Build;
 import android.view.View;
-import android.view.WindowInsets;
-public final class o03 implements xt4, by7 {
-    public final t03 a;
+import android.view.ViewGroup;
+import j$.util.Objects;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.text.Collator;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Locale;
+import org.telegram.messenger.a;
+public final class o03 extends cf9 {
+    public final Context r;
+    public final HashMap s = new HashMap();
+    public final ArrayList w = new ArrayList();
+    public final r03 x;
 
-    public o03(t03 t03Var) {
-        this.a = t03Var;
-    }
-
-    @Override
-    public final void a(int i) {
-        int min = Math.min(i, ul.M(144.0f));
-        if (i > 0) {
-            min -= ul.M(8.0f);
-        }
-        t03 t03Var = this.a;
-        if (t03Var.c2 != min) {
-            t03Var.c2 = min;
-            t03Var.O1.a(min);
-            t03Var.Y1.postOnAnimation(new ge2(t03Var, (byte) 20));
-        }
-    }
-
-    @Override
-    public final zad w0(View view, zad zadVar) {
-        boolean z;
-        WindowInsets g = zadVar.g();
-        t03 t03Var = this.a;
-        t03Var.m0(g);
-        in0 in0Var = t03Var.P1;
-        if (zadVar.a.f(8).d > 0) {
-            z = true;
+    public o03(r03 r03Var, Context context, ArrayList arrayList, boolean z) {
+        Comparator waVar;
+        Locale locale;
+        this.x = r03Var;
+        this.r = context;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                n03 n03Var = (n03) arrayList.get(i);
+                String upperCase = n03Var.a.substring(0, 1).toUpperCase();
+                ArrayList arrayList2 = (ArrayList) this.s.get(upperCase);
+                if (arrayList2 == null) {
+                    arrayList2 = new ArrayList();
+                    this.s.put(upperCase, arrayList2);
+                    this.w.add(upperCase);
+                }
+                arrayList2.add(n03Var);
+            }
         } else {
-            z = false;
+            try {
+                InputStream open = a.b.getResources().getAssets().open("countries.txt");
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(open));
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
+                    }
+                    String[] split = readLine.split(";");
+                    ?? obj = new Object();
+                    obj.a = split[2];
+                    obj.c = split[0];
+                    String str = split[1];
+                    obj.d = str;
+                    if (!str.equals("FT") || !z) {
+                        String upperCase2 = obj.a.substring(0, 1).toUpperCase();
+                        ArrayList arrayList3 = (ArrayList) this.s.get(upperCase2);
+                        if (arrayList3 == null) {
+                            arrayList3 = new ArrayList();
+                            this.s.put(upperCase2, arrayList3);
+                            this.w.add(upperCase2);
+                        }
+                        arrayList3.add(obj);
+                    }
+                }
+                bufferedReader.close();
+                open.close();
+            } catch (Exception e) {
+                mf4.g(e, true);
+            }
         }
-        in0Var.a(z, true);
-        return zad.b;
+        if (Build.VERSION.SDK_INT >= 24) {
+            if (kh6.D0().y != null) {
+                locale = kh6.D0().y;
+            } else {
+                locale = Locale.getDefault();
+            }
+            Collator collator = Collator.getInstance(locale);
+            Objects.requireNonNull(collator);
+            waVar = new so0(collator, (byte) 0);
+        } else {
+            waVar = new wa((byte) 9);
+        }
+        Collections.sort(this.w, waVar);
+        for (ArrayList arrayList4 : this.s.values()) {
+            Collections.sort(arrayList4, new to0(waVar, (byte) 2));
+        }
+    }
+
+    @Override
+    public final String F(int i) {
+        int S = S(i);
+        ArrayList arrayList = this.w;
+        if (S == -1) {
+            S = arrayList.size() - 1;
+        }
+        return (String) arrayList.get(S);
+    }
+
+    @Override
+    public final void G(hf9 hf9Var, float f, int[] iArr) {
+        iArr[0] = (int) (b() * f);
+        iArr[1] = 0;
+    }
+
+    @Override
+    public final int M(int i) {
+        ArrayList arrayList = this.w;
+        int size = ((ArrayList) this.s.get(arrayList.get(i))).size();
+        if (i != arrayList.size() - 1) {
+            return size + 1;
+        }
+        return size;
+    }
+
+    @Override
+    public final int P(int i, int i2) {
+        if (i2 < ((ArrayList) this.s.get(this.w.get(i))).size()) {
+            return 0;
+        }
+        return 1;
+    }
+
+    @Override
+    public final int R() {
+        return this.w.size();
+    }
+
+    @Override
+    public final View T(int i, View view) {
+        return null;
+    }
+
+    @Override
+    public final boolean V(int i, int i2, ig9 ig9Var) {
+        if (i2 < ((ArrayList) this.s.get(this.w.get(i))).size()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void W(int i, int i2, ig9 ig9Var) {
+        if (ig9Var.f == 0) {
+            n03 n03Var = (n03) ((ArrayList) this.s.get(this.w.get(i))).get(i2);
+            evb evbVar = (evb) ig9Var.a;
+            String str = null;
+            CharSequence m = dy3.m(r03.a0(n03Var), evbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
+            if (this.x.h) {
+                str = "+" + n03Var.c;
+            }
+            evbVar.c(m, str, false, false);
+        }
+    }
+
+    @Override
+    public final n03 O(int i, int i2) {
+        if (i >= 0) {
+            ArrayList arrayList = this.w;
+            if (i < arrayList.size()) {
+                ArrayList arrayList2 = (ArrayList) this.s.get(arrayList.get(i));
+                if (i2 >= 0 && i2 < arrayList2.size()) {
+                    return (n03) arrayList2.get(i2);
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        View Z;
+        Context context = this.r;
+        if (i != 0) {
+            Z = new rr3(context, null);
+            Z.setPadding(bm.M(24.0f), bm.M(8.0f), bm.M(24.0f), bm.M(8.0f));
+        } else {
+            Z = r03.Z(context);
+        }
+        return new ig9(Z);
     }
 }

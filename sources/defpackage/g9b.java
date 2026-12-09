@@ -1,88 +1,60 @@
 package defpackage;
 
-import java.util.Locale;
-import org.telegram.tgnet.tl.TL_stats;
-public final class g9b {
-    public String A;
-    public boolean B;
-    public boolean C;
-    public String D;
-    public String E;
-    public String F;
-    public boolean G;
-    public boolean H;
-    public String a;
-    public String b;
-    public String c;
-    public boolean d;
-    public String e;
-    public String f;
-    public String g;
-    public boolean h;
-    public String i;
-    public String j;
-    public String k;
-    public boolean l;
-    public String m;
-    public String n;
-    public String o;
-    public String p;
-    public String q;
-    public boolean r;
-    public boolean s;
-    public String t;
-    public String u;
-    public String v;
-    public boolean w;
-    public boolean x;
-    public String y;
-    public String z;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class g9b extends erc {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final FrameLayout d;
+    public final hab e;
 
-    public static z6d a(TL_stats.TL_statsAbsValueAndPrev tL_statsAbsValueAndPrev) {
-        float abs;
-        boolean z;
-        double d = tL_statsAbsValueAndPrev.current;
-        double d2 = tL_statsAbsValueAndPrev.previous;
-        int i = (int) (d - d2);
-        if (d2 == 0.0d) {
-            abs = 0.0f;
-        } else {
-            abs = Math.abs((i / ((float) d2)) * 100.0f);
+    public g9b(hab habVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
+        this.e = habVar;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = frameLayout;
+    }
+
+    @Override
+    public final View d(int i) {
+        hab habVar = this.e;
+        if (habVar.o0) {
+            return habVar.j0;
         }
-        String p0 = ul.p0((int) tL_statsAbsValueAndPrev.current, 0);
-        boolean z2 = true;
-        String str = "";
-        if (i != 0 && abs != 0.0f) {
-            int i2 = (int) abs;
-            if (abs == i2) {
-                Locale locale = Locale.ENGLISH;
-                if (i > 0) {
-                    str = "+";
-                }
-                str = (str + ul.p0(i, 0)) + " (" + i2 + "%)";
-            } else {
-                Locale locale2 = Locale.ENGLISH;
-                if (i > 0) {
-                    str = "+";
-                }
-                str = String.format(locale2, "%s (%.1f%s)", str + ul.p0(i, 0), Float.valueOf(abs), "%");
+        if (this.a) {
+            if (i != 0) {
+                i--;
             }
+            return this.d;
         }
-        if (i >= 0) {
-            z = true;
-        } else {
-            z = false;
+        if (this.b) {
+            if (i == 0) {
+                return habVar.j0;
+            }
+            i--;
         }
-        if (i == 0 && tL_statsAbsValueAndPrev.current == 0.0d) {
-            z2 = false;
+        if (this.c && i == 0) {
+            return habVar.k0;
         }
-        Boolean valueOf = Boolean.valueOf(z);
-        Boolean valueOf2 = Boolean.valueOf(z2);
-        z6d z6dVar = new z6d((byte) 15, false);
-        z6dVar.b = p0;
-        z6dVar.c = str;
-        z6dVar.d = valueOf;
-        z6dVar.e = valueOf2;
-        return z6dVar;
+        return this.d;
+    }
+
+    @Override
+    public final int e() {
+        if (this.e.o0) {
+            return 1;
+        }
+        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
+    }
+
+    @Override
+    public final int h(int i) {
+        return i;
+    }
+
+    @Override
+    public final void b(View view, int i, int i2) {
     }
 }

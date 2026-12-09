@@ -1,15 +1,15 @@
 package defpackage;
-public final class tae implements nx7 {
+public final class tae implements sy7 {
     public static final tae a = new Object();
 
     static {
-        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)), 3)), 4)), 5)));
+        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)), 4)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
+            ty7 ty7Var = (ty7) obj2;
             throw null;
         }
         throw new ClassCastException();

@@ -1,408 +1,166 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.graphics.RectF;
-import android.location.Address;
-import android.location.Geocoder;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.util.SparseArray;
-import android.view.View;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.messenger.NotificationBadge$ZukHomeBadger;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
+import android.app.Dialog;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Components.EditTextBoldCursor;
 public final class sj7 implements Runnable {
     public final byte a;
     public final Object b;
     public final Object c;
+    public final Object d;
 
-    public sj7(Object obj, Object obj2, byte b) {
+    public sj7(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
         this.b = obj;
         this.c = obj2;
+        this.d = obj3;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sj7.a():void");
+    }
+
+    private final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sj7.b():void");
+    }
+
+    private final void c() {
+        String G;
+        w88 w88Var = (w88) this.b;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
+        TLObject tLObject = (TLObject) this.d;
+        w88Var.A1();
+        if (tL_error == null) {
+            TLRPC.TL_auth_passwordRecovery tL_auth_passwordRecovery = (TLRPC.TL_auth_passwordRecovery) tLObject;
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(w88Var.getParentActivity());
+            String a0 = kh6.a0("RestoreEmailSent", null, 2131745743, tL_auth_passwordRecovery.email_pattern);
+            de deVar = alertDialog$Builder.a;
+            deVar.U = a0;
+            deVar.S = kh6.M0(2131745741, null);
+            alertDialog$Builder.j(kh6.M0(2131747497, null), new ns6(w88Var, tL_auth_passwordRecovery, (byte) 15));
+            Dialog showDialog = w88Var.showDialog(deVar);
+            if (showDialog != null) {
+                showDialog.setCanceledOnTouchOutside(false);
+                showDialog.setCancelable(false);
+            }
+        } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+            int intValue = Utilities.z(tL_error.text).intValue();
+            if (intValue < 60) {
+                G = kh6.G(intValue, "Seconds", new Object[0]);
+            } else {
+                G = kh6.G(intValue / 60, "Minutes", new Object[0]);
+            }
+            w88Var.P1(kh6.M0(2131689472, null), kh6.a0("FloodWaitTime", null, 2131750639, G));
+        } else {
+            w88Var.P1(kh6.M0(2131689472, null), tL_error.text);
+        }
+    }
+
+    private final void d() {
+        int i;
+        m88 m88Var = (m88) this.b;
+        byte[] bArr = (byte[]) this.c;
+        String str = (String) this.d;
+        SecureRandom secureRandom = Utilities.b;
+        w88 w88Var = m88Var.e;
+        secureRandom.setSeed(w88Var.K.secure_random);
+        TL_account.updatePasswordSettings updatepasswordsettings = new TL_account.updatePasswordSettings();
+        TL_account.Password password = w88Var.K;
+        TLRPC.PasswordKdfAlgo passwordKdfAlgo = password.current_algo;
+        if (passwordKdfAlgo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
+            updatepasswordsettings.password = b0a.d(bArr, password.srp_id, password.srp_B, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo);
+        }
+        updatepasswordsettings.new_settings = new TL_account.passwordInputSettings();
+        byte[] j1 = w88.j1();
+        w88Var.d1 = j1;
+        w88Var.c1 = Utilities.g(Utilities.o(32L, j1));
+        TLRPC.SecurePasswordKdfAlgo securePasswordKdfAlgo = w88Var.K.new_secure_algo;
+        if (securePasswordKdfAlgo instanceof TLRPC.TL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000) {
+            TLRPC.TL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000 tL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000 = (TLRPC.TL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000) securePasswordKdfAlgo;
+            byte[] m = Utilities.m(bm.j1(str), tL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000.salt);
+            w88Var.f1 = m;
+            byte[] bArr2 = new byte[32];
+            System.arraycopy(m, 0, bArr2, 0, 32);
+            byte[] bArr3 = new byte[16];
+            System.arraycopy(w88Var.f1, 32, bArr3, 0, 16);
+            byte[] bArr4 = w88Var.d1;
+            Utilities.b(bArr4, bArr2, bArr3, 0, bArr4.length, 0, 1);
+            updatepasswordsettings.new_settings.new_secure_settings = new TLRPC.TL_secureSecretSettings();
+            TL_account.passwordInputSettings passwordinputsettings = updatepasswordsettings.new_settings;
+            TLRPC.TL_secureSecretSettings tL_secureSecretSettings = passwordinputsettings.new_secure_settings;
+            tL_secureSecretSettings.secure_algo = tL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000;
+            tL_secureSecretSettings.secure_secret = w88Var.d1;
+            tL_secureSecretSettings.secure_secret_id = w88Var.c1;
+            passwordinputsettings.flags |= 4;
+        }
+        i = ((e) w88Var).currentAccount;
+        ConnectionsManager.getInstance(i).sendRequest(updatepasswordsettings, new j88(m88Var, (byte) 0));
+    }
+
+    private final void e() {
+        int i;
+        int i2;
+        int i3;
+        s88 s88Var = (s88) this.b;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
+        TL_account.verifyPhone verifyphone = (TL_account.verifyPhone) this.d;
+        int i4 = s88Var.M;
+        w88 w88Var = s88Var.R;
+        w88Var.A1();
+        s88Var.K = false;
+        if (tL_error == null) {
+            s88Var.r();
+            s88Var.q();
+            w88Var.C1.c(w88Var.F, (String) w88Var.t1.get("phone"), null, null, null, null, null, null, null, null, new n78(w88Var, (byte) 6), null);
+            return;
+        }
+        s88Var.L = tL_error.text;
+        if ((i4 == 3 && ((i3 = s88Var.N) == 4 || i3 == 2)) || ((i4 == 2 && ((i = s88Var.N) == 4 || i == 3)) || (i4 == 4 && s88Var.N == 2))) {
+            s88Var.p();
+        }
+        if (i4 == 2) {
+            bm.B3(true);
+            dv7.e().a(s88Var, dv7.l4);
+        } else if (i4 == 3) {
+            bm.A3(true);
+            dv7.e().a(s88Var, dv7.m4);
+        }
+        s88Var.J = true;
+        if (i4 != 3) {
+            i2 = ((e) w88Var).currentAccount;
+            dk.c0(i2, tL_error, w88Var, verifyphone, new Object[0]);
+        }
+        w88Var.Q1(true, false);
+        if (!tL_error.text.contains("PHONE_CODE_EMPTY") && !tL_error.text.contains("PHONE_CODE_INVALID")) {
+            if (tL_error.text.contains("PHONE_CODE_EXPIRED")) {
+                s88Var.c(true);
+                w88Var.N1(null, 0, true);
+                return;
+            }
+            return;
+        }
+        int i5 = 0;
+        while (true) {
+            EditTextBoldCursor[] editTextBoldCursorArr = s88Var.d;
+            if (i5 < editTextBoldCursorArr.length) {
+                editTextBoldCursorArr[i5].setText("");
+                i5++;
+            } else {
+                editTextBoldCursorArr[0].requestFocus();
+                return;
+            }
+        }
     }
 
     @Override
     public final void run() {
-        long j;
-        h41 Y;
-        z31 Q;
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                gk7 gk7Var = (gk7) this.b;
-                HashMap hashMap = (HashMap) this.c;
-                for (fk7 fk7Var : hashMap.keySet()) {
-                    Integer num = (Integer) hashMap.get(fk7Var);
-                    num.getClass();
-                    try {
-                        SQLiteDatabase sQLiteDatabase = gk7Var.b;
-                        Locale locale = Locale.US;
-                        long j2 = fk7Var.a;
-                        long j3 = fk7Var.b;
-                        sQLiteDatabase.executeFast("UPDATE topics SET read_outbox = max((SELECT read_outbox FROM topics WHERE did = " + j2 + " AND topic_id = " + j3 + "), " + num + ") WHERE did = " + j2 + " AND topic_id = " + j3).stepThis().dispose();
-                    } catch (SQLiteException e) {
-                        gk7Var.p(e, true);
-                    }
-                }
-                return;
-            case 1:
-                IntentFilter intentFilter = new IntentFilter();
-                intentFilter.addAction("android.net.conn.CONNECTIVITY_CHANGE");
-                ((Context) this.c).registerReceiver(new ok((ay2) this.b, (byte) 10), intentFilter);
-                return;
-            case 2:
-                Context context = (Context) this.c;
-                ay2 ay2Var = (ay2) ((ok) this.b).b;
-                ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
-                if (connectivityManager != null) {
-                    try {
-                        NetworkInfo activeNetworkInfo = connectivityManager.getActiveNetworkInfo();
-                        if (activeNetworkInfo != null && activeNetworkInfo.isConnected()) {
-                            int type = activeNetworkInfo.getType();
-                            if (type != 0) {
-                                if (type != 1) {
-                                    if (type != 4 && type != 5) {
-                                        if (type != 6) {
-                                            i = type != 9 ? 8 : 7;
-                                        }
-                                        i = 5;
-                                    }
-                                }
-                                i = 2;
-                            }
-                            switch (activeNetworkInfo.getSubtype()) {
-                                case 1:
-                                case 2:
-                                    i = 3;
-                                    break;
-                                case 3:
-                                case 4:
-                                case 5:
-                                case 6:
-                                case 7:
-                                case 8:
-                                case 9:
-                                case 10:
-                                case 11:
-                                case 12:
-                                case 14:
-                                case 15:
-                                case 17:
-                                    i = 4;
-                                    break;
-                                case 13:
-                                    i = 5;
-                                    break;
-                                case 16:
-                                case 19:
-                                default:
-                                    i = 6;
-                                    break;
-                                case 18:
-                                    i = 2;
-                                    break;
-                                case 20:
-                                    if (Build.VERSION.SDK_INT >= 29) {
-                                        i = 9;
-                                        break;
-                                    }
-                                    break;
-                            }
-                        } else {
-                            i = 1;
-                        }
-                    } catch (SecurityException unused) {
-                    }
-                }
-                if (Build.VERSION.SDK_INT >= 31 && i == 5) {
-                    az.i(context, ay2Var);
-                    return;
-                } else {
-                    ay2Var.i(i);
-                    return;
-                }
-            case 3:
-                Intent intent = new Intent("android.intent.action.VIEW");
-                intent.setData(Uri.parse("sms:+" + ((String) this.c)));
-                intent.putExtra("sms_body", fg6.a0(null, null, 2131748863, "https://telegram.org/dl"));
-                ((kq7) this.b).getContext().startActivity(intent);
-                return;
-            case 4:
-                TLRPC.User user = (TLRPC.User) this.c;
-                ((kq7) this.b).dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(ProfileActivity.a3(user.id));
-                    return;
-                }
-                return;
-            case 5:
-                ((j75) this.b).a((TLRPC.User) this.c);
-                return;
-            case 6:
-                rr7 rr7Var = (rr7) this.b;
-                uk5 uk5Var = (uk5) this.c;
-                rr7Var.getClass();
-                ul.D2(uk5Var);
-                if (rr7Var.z0 == uk5Var) {
-                    rr7Var.z0 = null;
-                    return;
-                }
-                return;
-            case 7:
-                ((rr7) this.b).e1((TLObject) this.c);
-                return;
-            case 8:
-                ((rr7) this.b).Z0((mr7) this.c);
-                return;
-            case 9:
-                h41.b0((e) this.b).Q(2131624110, 36, (SpannableStringBuilder) this.c).j();
-                return;
-            case 10:
-                ((hs7) this.b).a.presentFragment(gw1.ga(((TLRPC.User) this.c).id));
-                return;
-            case 11:
-                ((hs7) this.b).a.presentFragment(ProfileActivity.a3(((TLRPC.User[]) this.c)[0].id));
-                return;
-            case 12:
-                q11.r(((hs7) this.b).a.getParentActivity(), Uri.parse(((TLRPC.TL_bankCardOpenUrl) this.c).url), true, false);
-                return;
-            case 13:
-                ((v85) this.b).a((TLRPC.User) this.c);
-                return;
-            case 14:
-                ((ov0) this.b).a((String) this.c);
-                return;
-            case 15:
-                ys7 ys7Var = (ys7) this.b;
-                ArrayList arrayList = (ArrayList) this.c;
-                try {
-                    SerializedData serializedData = new SerializedData();
-                    serializedData.writeInt32(1);
-                    serializedData.writeInt32(arrayList.size());
-                    int size = arrayList.size();
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        Map.Entry entry = (Map.Entry) obj;
-                        serializedData.writeString((String) entry.getKey());
-                        serializedData.writeString(((zs7) entry.getValue()).a);
-                        ((zs7) entry.getValue()).b.serializeToStream(serializedData);
-                    }
-                    File file = new File(ys7Var.a().getPath() + ".tmp");
-                    FileOutputStream fileOutputStream = new FileOutputStream(file);
-                    fileOutputStream.write(serializedData.toByteArray());
-                    fileOutputStream.close();
-                    serializedData.cleanup();
-                    if (!file.renameTo(ys7Var.a())) {
-                        if4.b("news translations: can't save");
-                        return;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    if4.g(e2, true);
-                    return;
-                }
-            case 16:
-                ys7 ys7Var2 = (ys7) this.b;
-                ArrayList arrayList2 = ys7Var2.e;
-                wu4 wu4Var = ys7Var2.b;
-                for (Map.Entry entry2 : ((LinkedHashMap) this.c).entrySet()) {
-                    if (!wu4Var.containsKey(entry2.getKey())) {
-                        wu4Var.put((String) entry2.getKey(), (zs7) entry2.getValue());
-                    }
-                }
-                ys7Var2.c = true;
-                ys7Var2.d = false;
-                ArrayList arrayList3 = new ArrayList(arrayList2);
-                arrayList2.clear();
-                int size2 = arrayList3.size();
-                while (i < size2) {
-                    Object obj2 = arrayList3.get(i);
-                    i++;
-                    ((Runnable) obj2).run();
-                }
-                return;
-            case 17:
-                a.b.sendBroadcast((Intent) this.b);
-                a.b.sendBroadcast((Intent) this.c);
-                return;
-            case 18:
-                try {
-                    a.b.getContentResolver().call(((NotificationBadge$ZukHomeBadger) this.b).a, "setAppBadgeCount", (String) null, (Bundle) this.c);
-                    return;
-                } catch (Exception e3) {
-                    if4.g(e3, true);
-                    return;
-                }
-            case 19:
-                Uri uri = (Uri) this.b;
-                File file2 = (File) this.c;
-                try {
-                    a.b.revokeUriPermission(uri, 1);
-                } catch (Exception e4) {
-                    if4.g(e4, true);
-                }
-                if (file2 != null) {
-                    try {
-                        file2.delete();
-                        return;
-                    } catch (Exception e5) {
-                        if4.g(e5, true);
-                        return;
-                    }
-                }
-                return;
-            case 20:
-                xv7 xv7Var = (xv7) this.b;
-                if (xv7Var.s.remove((String) this.c)) {
-                    xv7Var.Z(true);
-                    return;
-                }
-                return;
-            case 21:
-                ((ow8) this.b).accept((HashSet) this.c);
-                return;
-            case 22:
-                xv7 xv7Var2 = (xv7) this.b;
-                qm6 qm6Var = (qm6) this.c;
-                ArrayList arrayList4 = xv7Var2.b;
-                ArrayList arrayList5 = xv7Var2.a;
-                int m = qm6Var.m();
-                boolean z = false;
-                for (int i2 = 0; i2 < m; i2++) {
-                    qm6Var.j(i2);
-                    ArrayList arrayList6 = (ArrayList) qm6Var.n(i2);
-                    int size3 = arrayList6.size();
-                    for (int i3 = 0; i3 < size3; i3++) {
-                        k97 k97Var = (k97) arrayList6.get(i3);
-                        boolean z2 = k97Var.J;
-                        TLRPC.Message message = k97Var.k;
-                        if (z2) {
-                            j = k97.B0(message);
-                        } else {
-                            long j4 = message.peer_id.channel_id;
-                            if (j4 != 0) {
-                                j = -j4;
-                            } else {
-                                j = 0;
-                            }
-                        }
-                        SparseArray sparseArray = (SparseArray) xv7Var2.c.f(j);
-                        if (sparseArray != null) {
-                            k97 k97Var2 = (k97) sparseArray.get(k97Var.f1());
-                            if (k97Var2 != null && (k97Var2.I || k97Var2.J)) {
-                                k97Var2 = null;
-                            }
-                            if (k97Var2 != null) {
-                                sparseArray.put(k97Var.f1(), k97Var);
-                                int indexOf = arrayList5.indexOf(k97Var2);
-                                if (indexOf >= 0) {
-                                    arrayList5.set(indexOf, k97Var);
-                                }
-                                int indexOf2 = arrayList4.indexOf(k97Var2);
-                                if (indexOf2 >= 0) {
-                                    arrayList4.set(indexOf2, k97Var);
-                                }
-                                z = true;
-                            }
-                        }
-                    }
-                }
-                if (z) {
-                    xv7Var2.Z(false);
-                    return;
-                }
-                return;
-            case 23:
-                ((NotificationsCustomSettingsActivity) this.b).n0((ArrayList) this.c);
-                return;
-            case 24:
-                ((qy0[]) this.b)[0] = null;
-                ix7.a = null;
-                ((boolean[]) this.c)[0] = true;
-                return;
-            case 25:
-                TL_stars.StarGift starGift = (TL_stars.StarGift) this.b;
-                String str = (String) this.c;
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    Y = h41.b0(S2);
-                } else {
-                    Y = h41.Y();
-                }
-                TLRPC.Document document = starGift.getDocument();
-                if (document != null) {
-                    Q = Y.q(document, str);
-                } else {
-                    Q = Y.Q(2131623990, 36, str);
-                }
-                Q.u = true;
-                Q.j();
-                return;
-            case 26:
-                ((i08) this.b).Z(((yfc) this.c).d);
-                return;
-            case 27:
-                q38 q38Var = (q38) this.b;
-                View view = (View) this.c;
-                if (view instanceof n64) {
-                    n64 n64Var = (n64) view;
-                    n64Var.m();
-                    q38Var.x0(n64Var, true);
-                    return;
-                }
-                return;
-            case 28:
-                TLRPC.MessageMedia messageMedia = (TLRPC.MessageMedia) this.b;
-                TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint = (TL_stories.TL_mediaAreaGeoPoint) this.c;
-                try {
-                    List<Address> fromLocationName = new Geocoder(a.b, fg6.D0().y).getFromLocationName(messageMedia.title, 1);
-                    if (fromLocationName.size() > 0) {
-                        tL_mediaAreaGeoPoint.geo.lat = fromLocationName.get(0).getLatitude();
-                        tL_mediaAreaGeoPoint.geo._long = fromLocationName.get(0).getLongitude();
-                        return;
-                    }
-                    return;
-                } catch (Exception unused2) {
-                    return;
-                }
-            default:
-                a48 a48Var = (a48) this.b;
-                a48Var.v = true;
-                RectF f = a48Var.f();
-                Object obj3 = a48Var.a.b;
-                a48Var.w = new jy((ByteBuffer) a48Var.h(a48Var.f(), true, false, false).c, 0, f);
-                a48Var.a(false);
-                ((kh9) this.c).run();
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sj7.run():void");
     }
 }

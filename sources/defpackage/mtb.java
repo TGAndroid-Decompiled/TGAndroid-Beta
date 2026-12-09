@@ -1,101 +1,128 @@
 package defpackage;
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.util.Property;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
+import java.util.ArrayList;
 public final class mtb extends FrameLayout {
+    public static Paint d;
+    public static final int[] e = {-1031100, -29183, -12769, -8792480, -12521994, -12140801, -2984711, -45162, -4473925};
+    public static final int[] f = {-65536, -29183, -256, -16711936, -16711681, -16776961, -2984711, -65281, -1};
     public final TextView a;
-    public final TextView b;
+    public boolean b;
+    public int c;
 
-    public mtb(Context context) {
+    public mtb(Context context, iwb iwbVar) {
         super(context);
         int i;
-        int i2;
-        int i3;
-        setWillNotDraw(false);
+        if (d == null) {
+            d = new Paint(1);
+        }
         TextView textView = new TextView(context);
         this.a = textView;
-        er8.w(textView, 1, 16.0f, 1, 1);
+        lxb.X(textView, nwb.G6, iwbVar);
+        js8.w(textView, 1, 16.0f, 1, 1);
         textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        if (fg6.a0) {
+        if (kh6.a0) {
             i = 5;
         } else {
             i = 3;
         }
         textView.setGravity(i | 16);
-        if (fg6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(textView, n0f.d(-2, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 16.0f);
-        textView2.setTypeface(ul.o());
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        if (fg6.a0) {
-            i3 = 3;
-        } else {
-            i3 = 5;
-        }
-        textView2.setGravity(i3 | 16);
-        addView(textView2, n0f.d(-2, -1.0f, (fg6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(textView, k1f.d(-1, -1.0f, (kh6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    public final void a(String str, String str2, boolean z) {
+    public final void a(ArrayList arrayList, boolean z) {
+        float f2;
+        float f3;
+        setEnabled(z);
+        float f4 = 0.5f;
         TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        if (str2 != null) {
-            textView2.setText(str2);
-            textView2.setVisibility(0);
-        } else {
-            textView2.setVisibility(4);
+        if (arrayList != null) {
+            if (z) {
+                f3 = 1.0f;
+            } else {
+                f3 = 0.5f;
+            }
+            float[] fArr = {f3};
+            Property property = View.ALPHA;
+            arrayList.add(ObjectAnimator.ofFloat(textView, property, fArr));
+            if (z) {
+                f4 = 1.0f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(this, property, f4));
+            return;
         }
         if (z) {
-            int i = svb.G6;
-            setTag(Integer.valueOf(i));
-            qwb.X(textView, i, null);
-            qwb.X(textView2, i, null);
-            textView.setTypeface(ul.o());
-            textView2.setTypeface(ul.o());
+            f2 = 1.0f;
         } else {
-            int i2 = svb.z6;
-            setTag(Integer.valueOf(i2));
-            qwb.X(textView, i2, null);
-            qwb.X(textView2, i2, null);
-            Typeface typeface = Typeface.DEFAULT;
-            textView.setTypeface(typeface);
-            textView2.setTypeface(typeface);
+            f2 = 0.5f;
         }
-        requestLayout();
+        textView.setAlpha(f2);
+        if (z) {
+            f4 = 1.0f;
+        }
+        setAlpha(f4);
+    }
+
+    public final void b(int i, String str, boolean z) {
+        boolean z2;
+        this.a.setText(str);
+        this.b = z;
+        this.c = i;
+        if (!z && i == 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        setWillNotDraw(z2);
+        invalidate();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        int measuredWidth;
+        float M;
+        int i;
+        if (this.b) {
+            if (kh6.a0) {
+                M = 0.0f;
+            } else {
+                M = bm.M(20.0f);
+            }
+            float f2 = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth2 = getMeasuredWidth();
+            if (kh6.a0) {
+                i = bm.M(20.0f);
+            } else {
+                i = 0;
+            }
+            canvas2 = canvas;
+            canvas2.drawLine(f2, measuredHeight, measuredWidth2 - i, getMeasuredHeight() - 1, nwb.j0);
+        } else {
+            canvas2 = canvas;
+        }
+        int i2 = this.c;
+        if (i2 != 0) {
+            d.setColor(i2);
+            if (kh6.a0) {
+                measuredWidth = bm.M(33.0f);
+            } else {
+                measuredWidth = getMeasuredWidth() - bm.M(33.0f);
+            }
+            canvas2.drawCircle(measuredWidth, getMeasuredHeight() / 2, bm.M(10.0f), d);
+        }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), ul.M(40.0f));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - ul.M(34.0f);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth / 2, Integer.MIN_VALUE);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824);
-        TextView textView = this.b;
-        textView.measure(makeMeasureSpec, makeMeasureSpec2);
-        this.a.measure(View.MeasureSpec.makeMeasureSpec((measuredWidth - textView.getMeasuredWidth()) - ul.M(8.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    public void setTextValueColor(int i) {
-        this.b.setTextColor(i);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f) + (this.b ? 1 : 0), 1073741824));
     }
 }

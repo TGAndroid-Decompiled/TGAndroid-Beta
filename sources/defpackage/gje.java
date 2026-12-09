@@ -1,76 +1,17 @@
 package defpackage;
+public final class gje implements sy7 {
+    public static final gje a = new Object();
 
-import android.content.Context;
-import com.google.mlkit.nl.languageid.IdentifiedLanguage;
-import com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdentifier;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
-public final class gje extends us2 {
-    public ThickLanguageIdentifier d;
-    public final Context e;
-    public final ygd f;
-
-    public gje(Context context, ygd ygdVar) {
-        super((byte) 1);
-        this.e = context;
-        this.f = ygdVar;
-        ygdVar.getClass();
+    static {
+        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
     }
 
     @Override
-    public final void d() {
-        r4f.k(Thread.currentThread().equals(((AtomicReference) ((dl4) this.a).d).get()));
-        if (this.d == null) {
-            this.f.getClass();
-            ThickLanguageIdentifier thickLanguageIdentifier = new ThickLanguageIdentifier(this.e);
-            this.d = thickLanguageIdentifier;
-            thickLanguageIdentifier.b();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final void e() {
-        r4f.k(Thread.currentThread().equals(((AtomicReference) ((dl4) this.a).d).get()));
-        ThickLanguageIdentifier thickLanguageIdentifier = this.d;
-        if (thickLanguageIdentifier != null) {
-            thickLanguageIdentifier.c();
-            this.d = null;
-        }
-    }
-
-    public final String h(String str) {
-        String str2;
-        if (this.d == null) {
-            d();
-        }
-        if (!str.isEmpty()) {
-            ThickLanguageIdentifier thickLanguageIdentifier = this.d;
-            r4f.h(thickLanguageIdentifier);
-            ArrayList a = thickLanguageIdentifier.a(str);
-            int size = a.size();
-            int i = 0;
-            while (true) {
-                if (i < size) {
-                    Object obj = a.get(i);
-                    i++;
-                    IdentifiedLanguage identifiedLanguage = (IdentifiedLanguage) obj;
-                    if (!"unknown".equals(identifiedLanguage.a)) {
-                        str2 = identifiedLanguage.a;
-                        break;
-                    }
-                } else {
-                    str2 = "";
-                    break;
-                }
-            }
-            if (str2.isEmpty()) {
-                return "und";
-            }
-            if ("iw".equals(str2)) {
-                return "he";
-            }
-            return str2;
-        }
-        return "und";
+        throw new ClassCastException();
     }
 }

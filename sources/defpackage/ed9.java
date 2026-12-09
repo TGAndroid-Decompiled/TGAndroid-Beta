@@ -1,84 +1,105 @@
 package defpackage;
 
+import android.graphics.Paint;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import java.util.ArrayList;
-public abstract class ed9 extends be9 {
-    public boolean c;
-    public boolean d;
-    public ArrayList e;
-    public ArrayList f;
-
-    public final void E() {
-        this.c = false;
-        if (!this.d && this.e.isEmpty() && this.f.isEmpty()) {
-            return;
+import java.util.LinkedHashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public abstract class ed9 {
+    public static void a(TLRPC.TL_availableReaction tL_availableReaction, LinkedHashMap linkedHashMap, ArrayList arrayList, SpannableStringBuilder spannableStringBuilder, oa2 oa2Var, Paint.FontMetricsInt fontMetricsInt) {
+        TLRPC.Document document = tL_availableReaction.activate_animation;
+        long j = document.id;
+        bn e = e(document, Long.valueOf(j), fontMetricsInt);
+        linkedHashMap.put(Long.valueOf(j), e);
+        arrayList.add(Long.valueOf(j));
+        SpannableString spannableString = new SpannableString(tL_availableReaction.reaction);
+        spannableString.setSpan(e, 0, spannableString.length(), 33);
+        spannableStringBuilder.append((CharSequence) spannableString);
+        if (oa2Var != null) {
+            oa2Var.x(Long.valueOf(j), false);
         }
-        ((pu1) this).J(false);
     }
 
-    @Override
-    public void f() {
-        if (!this.c) {
-            super.f();
+    public static void b(TLRPC.Reaction reaction, TLRPC.Reaction reaction2, TL_stories.StoryViews storyViews) {
+        if (storyViews != null) {
+            int i = 0;
+            boolean z = false;
+            while (i < storyViews.reactions.size()) {
+                TLRPC.ReactionCount reactionCount = storyViews.reactions.get(i);
+                if (reaction != null && d(reactionCount.reaction, reaction)) {
+                    int i2 = reactionCount.count - 1;
+                    reactionCount.count = i2;
+                    if (i2 <= 0) {
+                        storyViews.reactions.remove(i);
+                        i--;
+                        i++;
+                    }
+                }
+                if (reaction2 != null && d(reactionCount.reaction, reaction2)) {
+                    reactionCount.count++;
+                    z = true;
+                }
+                i++;
+            }
+            if (!z) {
+                TLRPC.TL_reactionCount tL_reactionCount = new TLRPC.TL_reactionCount();
+                tL_reactionCount.count = 1;
+                tL_reactionCount.reaction = reaction2;
+                storyViews.reactions.add(tL_reactionCount);
+            }
+        }
+    }
+
+    public static boolean c(TLRPC.Reaction reaction, bd9 bd9Var) {
+        if ((reaction instanceof TLRPC.TL_reactionEmoji) && bd9Var.g == 0 && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, bd9Var.f)) {
+            return true;
+        }
+        if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
+            long j = bd9Var.g;
+            if (j != 0 && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == j) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public static boolean d(TLRPC.Reaction reaction, TLRPC.Reaction reaction2) {
+        if ((reaction instanceof TLRPC.TL_reactionEmoji) && (reaction2 instanceof TLRPC.TL_reactionEmoji) && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, ((TLRPC.TL_reactionEmoji) reaction2).emoticon)) {
+            return true;
+        }
+        if ((reaction instanceof TLRPC.TL_reactionCustomEmoji) && (reaction2 instanceof TLRPC.TL_reactionCustomEmoji) && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == ((TLRPC.TL_reactionCustomEmoji) reaction2).document_id) {
+            return true;
+        }
+        return false;
+    }
+
+    public static bn e(TLRPC.Document document, Long l, Paint.FontMetricsInt fontMetricsInt) {
+        bn bnVar;
+        if (document != null) {
+            bnVar = new bn(document.id, 1.0f, fontMetricsInt);
+            bnVar.document = document;
         } else {
-            this.d = true;
+            bnVar = new bn(l.longValue(), 1.0f, fontMetricsInt);
         }
+        bnVar.cacheType = qm.f();
+        return bnVar;
     }
 
-    @Override
-    public void g(int i) {
-        if (!this.c) {
-            super.g(i);
+    public static void f(long j, int i, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        e Q = LaunchActivity.Q();
+        if (Q != null && tL_premium_boostsStatus != null) {
+            fa6 fa6Var = new fa6(21, njc.t0, Q.getResourceProvider(), Q.getContext(), Q);
+            fa6Var.I2 = i;
+            fa6Var.l1(tL_premium_boostsStatus, true);
+            fa6Var.n1(j);
+            fa6Var.H2 = new dd9(Q, j);
+            fa6Var.show();
         }
-    }
-
-    @Override
-    public void i(int i) {
-        ArrayList arrayList = this.e;
-        if (!this.c) {
-            super.i(i);
-            return;
-        }
-        arrayList.add(Integer.valueOf(i));
-        arrayList.add(1);
-    }
-
-    @Override
-    public void m(int i, int i2) {
-        if (!this.c) {
-            super.m(i, i2);
-        }
-    }
-
-    @Override
-    public void p(int i, int i2) {
-        ArrayList arrayList = this.e;
-        if (!this.c) {
-            super.p(i, i2);
-            return;
-        }
-        arrayList.add(Integer.valueOf(i));
-        arrayList.add(Integer.valueOf(i2));
-    }
-
-    @Override
-    public void q(int i, int i2) {
-        ArrayList arrayList = this.f;
-        if (!this.c) {
-            super.q(i, i2);
-            return;
-        }
-        arrayList.add(Integer.valueOf(i));
-        arrayList.add(Integer.valueOf(i2));
-    }
-
-    @Override
-    public void r(int i) {
-        ArrayList arrayList = this.f;
-        if (!this.c) {
-            super.r(i);
-            return;
-        }
-        arrayList.add(Integer.valueOf(i));
-        arrayList.add(1);
     }
 }

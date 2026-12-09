@@ -1,12 +1,14 @@
 package defpackage;
-public final class xra {
-    public final String a;
-    public final String b;
-    public final rra c;
 
-    public xra(rra rraVar, String str, String str2) {
-        this.c = rraVar;
-        this.a = str;
-        this.b = str2;
+import android.content.SharedPreferences;
+import java.util.LinkedHashSet;
+public final class xra {
+    public final SharedPreferences a;
+    public final LinkedHashSet b;
+
+    public xra(SharedPreferences sharedPreferences, LinkedHashSet linkedHashSet) {
+        sharedPreferences.getClass();
+        this.a = sharedPreferences;
+        this.b = linkedHashSet;
     }
 }

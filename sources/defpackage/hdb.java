@@ -1,24 +1,10 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_stories;
-public final class hdb extends TL_stories.StoryItem {
-    public final idb a;
-
-    public hdb(idb idbVar, long j, TL_bots.botPreviewMedia botpreviewmedia) {
-        this.a = idbVar;
-        this.dialogId = j;
-        TLRPC.MessageMedia messageMedia = botpreviewmedia.media;
-        this.media = messageMedia;
-        TLRPC.Document document = messageMedia.document;
-        if (document != null) {
-            document.date = botpreviewmedia.date;
-            return;
-        }
-        TLRPC.Photo photo = messageMedia.photo;
-        if (photo != null) {
-            photo.date = botpreviewmedia.date;
-        }
-    }
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class hdb extends AlertDialog$Builder {
+    public ArrayList c;
+    public boolean d;
+    public e e;
 }

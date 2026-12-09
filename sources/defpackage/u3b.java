@@ -1,37 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 public final class u3b implements Runnable {
     public final byte a;
-    public final x4b b;
-    public final TLRPC.TL_payments_paymentResult c;
+    public final v3b b;
 
-    public u3b(x4b x4bVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
+    public u3b(v3b v3bVar, byte b) {
         this.a = b;
-        this.b = x4bVar;
-        this.c = tL_payments_paymentResult;
+        this.b = v3bVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
-        x4b x4bVar = this.b;
+        int i = 0;
+        v3b v3bVar = this.b;
         switch (b) {
             case 0:
-                qh7.s1(x4bVar.a).Z3(tL_payments_paymentResult.updates, false);
+                v3bVar.r = false;
+                v3bVar.invalidate();
+                v3bVar.a();
+                v3bVar.c();
                 return;
             case 1:
-                qh7.s1(x4bVar.a).Z3(tL_payments_paymentResult.updates, false);
-                return;
-            case 2:
-                qh7.s1(x4bVar.a).Z3(tL_payments_paymentResult.updates, false);
-                return;
-            case 3:
-                qh7.s1(x4bVar.a).Z3(tL_payments_paymentResult.updates, false);
+                v3bVar.invalidate();
                 return;
             default:
-                qh7.s1(x4bVar.a).Z3(tL_payments_paymentResult.updates, false);
+                v3bVar.setMessageCell(null);
+                ArrayList arrayList = v3bVar.K;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((ia9) obj).y(true);
+                }
+                arrayList.clear();
                 return;
         }
     }

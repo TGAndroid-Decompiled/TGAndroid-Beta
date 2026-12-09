@@ -1,36 +1,22 @@
 package defpackage;
-public enum c4c extends m4c {
+public enum c4c extends g5c {
     public c4c() {
-        super("BeforeDoctypeSystemIdentifier", 61);
+        super("MarkupDeclarationOpen", 43);
     }
 
     @Override
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        char d = pl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    h2c h2cVar = m4c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            w1cVar.m(this);
-                            w1cVar.c = m4c.D0;
-                            return;
-                        }
-                        w1cVar.l(this);
-                        w1cVar.j();
-                        w1cVar.c = h2cVar;
-                        return;
-                    }
-                    w1cVar.m(this);
-                    w1cVar.j();
-                    w1cVar.c = h2cVar;
-                    return;
-                }
-                w1cVar.c = m4c.B0;
-                return;
-            }
-            w1cVar.c = m4c.A0;
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        if (ul1Var.k("--")) {
+            q2cVar.n.s();
+            q2cVar.c = g5c.i0;
+        } else if (ul1Var.l("DOCTYPE")) {
+            q2cVar.c = g5c.o0;
+        } else if (ul1Var.k("[CDATA[")) {
+            q2cVar.e();
+            q2cVar.c = g5c.E0;
+        } else {
+            q2cVar.m(this);
+            q2cVar.a(g5c.g0);
         }
     }
 }

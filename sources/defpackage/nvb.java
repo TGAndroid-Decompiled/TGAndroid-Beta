@@ -1,30 +1,18 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public interface nvb {
-    boolean b();
+import org.telegram.messenger.voip.OrientationHelper;
+public final class nvb extends OrientationHelper {
+    public final pvb a;
 
-    void c(float f, float f2, int i, int i2);
+    public nvb(pvb pvbVar) {
+        this.a = pvbVar;
+    }
 
-    ColorFilter d();
-
-    Paint e(String str);
-
-    boolean f();
-
-    int g(int i);
-
-    Drawable getDrawable(String str);
-
-    boolean h();
-
-    nvb i();
-
-    int j(int i);
-
-    void k(int i, int i2);
-
-    int l(int i);
+    @Override
+    public final void onOrientationUpdate(int i) {
+        pvb pvbVar = this.a;
+        if (!pvbVar.x) {
+            pvbVar.f();
+        }
+    }
 }

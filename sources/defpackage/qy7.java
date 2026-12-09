@@ -1,3 +1,3 @@
 package defpackage;
-public interface qy7 {
+public abstract class qy7 extends bh0 {
 }

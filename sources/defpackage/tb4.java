@@ -1,3 +1,10 @@
 package defpackage;
-public interface tb4 {
+
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class tb4 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
 }

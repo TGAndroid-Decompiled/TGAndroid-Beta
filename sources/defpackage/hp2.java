@@ -1,23 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class hp2 implements kkc, ek7 {
-    public final lp2 a;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.util.Log;
+public abstract class hp2 {
+    public static final h33 a = new h33("CommonUtils", "", (byte) 1);
 
-    @Override
-    public final void a(String str) {
-        lp2 lp2Var = this.a;
-        lp2Var.getMessagesController().M0(Long.valueOf(-lp2Var.b));
-        lp2Var.showDialog(new ep2(lp2Var.getParentActivity(), null, lp2Var.b, new yy1(lp2Var, str, (byte) 9)));
-    }
-
-    @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.b0((yfc) obj);
+    public static String a(Context context) {
+        try {
+            return String.valueOf(context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode);
+        } catch (PackageManager.NameNotFoundException e) {
+            String concat = "Exception thrown when trying to get app version ".concat(e.toString());
+            h33 h33Var = a;
+            if (Log.isLoggable(h33Var.a, 6)) {
+                String str = h33Var.b;
+                if (str != null) {
+                    concat = str.concat(concat);
+                }
+                Log.e("CommonUtils", concat);
+                return "";
+            }
+            return "";
+        }
     }
 }

@@ -1,17 +1,20 @@
 package defpackage;
-public final class i7f implements nx7 {
-    public static final i7f a = new Object();
 
-    static {
-        pvb.y(pvb.p(kvd.class, new ftd(1)));
-    }
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+public abstract class i7f {
+    public static StaticLayout a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+    public static wm9 a(int i, int i2, int i3, int i4) {
+        Rect rect = new Rect(i, i2, i3, i4);
+        StaticLayout staticLayout = a;
+        if (staticLayout == null) {
+            StaticLayout staticLayout2 = new StaticLayout(" ", new TextPaint(), 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            a = staticLayout2;
+            staticLayout = staticLayout2;
         }
-        throw new ClassCastException();
+        return new wm9(staticLayout, rect);
     }
 }

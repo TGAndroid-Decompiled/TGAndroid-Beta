@@ -1,20 +1,36 @@
 package defpackage;
+public final class t33 implements Runnable {
+    public final byte a;
+    public final z33 b;
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-public final class t33 extends s43 {
-    public final Context e;
-    public j43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final s33 i;
+    public t33(z33 z33Var, byte b) {
+        this.a = b;
+        this.b = z33Var;
+    }
 
-    public t33(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new s33(this, new Handler(Looper.getMainLooper()), (byte) 0);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        z33 z33Var = this.b;
+        switch (b) {
+            case 0:
+                p43 p43Var = z33Var.f;
+                if (p43Var != null) {
+                    p43Var.F(new c33("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                    return;
+                } else {
+                    hx5.e("callback");
+                    throw null;
+                }
+            default:
+                p43 p43Var2 = z33Var.f;
+                if (p43Var2 != null) {
+                    p43Var2.F(new c33("No provider data returned.", (byte) 2));
+                    return;
+                } else {
+                    hx5.e("callback");
+                    throw null;
+                }
+        }
     }
 }

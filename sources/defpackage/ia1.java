@@ -1,41 +1,40 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
-public final class ia1 extends ah5 {
-    public final int w0;
-    public final e x0;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class ia1 extends yf9 {
+    public boolean a;
+    public final ta1 b;
 
-    public ia1(Bundle bundle, int i, e eVar) {
-        super(bundle);
-        this.w0 = i;
-        this.x0 = eVar;
+    public ia1(ta1 ta1Var) {
+        this.b = ta1Var;
     }
 
     @Override
-    public final void r0(HashSet hashSet) {
-        int size = hashSet.size();
-        int i = this.w0;
-        if (size == 1) {
-            TLRPC.User X1 = qh7.s1(i).X1((Long) hashSet.iterator().next());
-            TLRPC.UserFull Y1 = qh7.s1(i).Y1(X1.id);
-            if (Y1 == null) {
-                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
-                tL_users_getFullUser.id = qh7.s1(i).o1(X1.id);
-                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new dg7(this, i, X1, (byte) 2));
-                return;
-            }
-            xsc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, k5.a(i));
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int abs;
+        ta1 ta1Var = this.b;
+        ArrayList arrayList = ta1Var.x;
+        int K0 = ta1Var.b.K0();
+        boolean z = false;
+        if (K0 == -1) {
+            abs = 0;
         } else {
-            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
-            createconferencecall.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new dg7(i, hashSet, this.x0, (byte) 3));
+            abs = Math.abs(ta1Var.b.M0() - K0) + 1;
         }
-        finishFragment();
+        if (abs > 0) {
+            int size = ta1Var.c.h3.E.size();
+            if (!ta1Var.F && !ta1Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
+                bm.f3(new i41(this, (qa1) k10.g(1, arrayList), (byte) 7));
+            }
+        }
+        if (i2 != 0 && this.a) {
+            it4 it4Var = ta1Var.f;
+            if (i2 < 0) {
+                z = true;
+            }
+            it4Var.e(z, true);
+        }
+        this.a = true;
     }
 }

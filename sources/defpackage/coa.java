@@ -1,18 +1,29 @@
 package defpackage;
+public final class coa implements glc {
+    public final byte a;
+    public final kra b;
 
-import android.content.Context;
-import org.telegram.ui.Components.ClippingImageView;
-public final class coa extends ClippingImageView {
-    public final tna S;
-
-    public coa(Context context, tna tnaVar) {
-        super(context);
-        this.S = tnaVar;
+    public coa(kra kraVar, byte b) {
+        this.a = b;
+        this.b = kraVar;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.S.invalidate();
+    public final void a(Object obj) {
+        wx9 wx9Var;
+        byte b = this.a;
+        kra kraVar = this.b;
+        leb lebVar = (leb) obj;
+        switch (b) {
+            case 0:
+                kraVar.getClass();
+                wx9Var = new wx9(kraVar, lebVar, (byte) 28);
+                break;
+            default:
+                int[] iArr = kra.y2;
+                wx9Var = new wx9(kraVar, lebVar, (byte) 28);
+                break;
+        }
+        bm.g3(wx9Var, 100L);
     }
 }

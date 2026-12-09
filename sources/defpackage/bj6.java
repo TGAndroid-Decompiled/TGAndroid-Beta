@@ -1,37 +1,46 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class bj6 implements ValueAnimator.AnimatorUpdateListener {
+import android.location.Location;
+import java.io.Serializable;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+public final class bj6 implements Runnable {
     public final byte a;
-    public final im6 b;
+    public final byte b;
+    public final Object c;
+    public final Serializable d;
+    public final Object e;
+    public final Object f;
 
-    public bj6(im6 im6Var, byte b) {
-        this.a = b;
-        this.b = im6Var;
+    public bj6(ml7 ml7Var, String str, int i, Object[] objArr, CountDownLatch countDownLatch) {
+        this.a = (byte) 2;
+        this.c = ml7Var;
+        this.d = str;
+        this.b = i;
+        this.e = objArr;
+        this.f = countDownLatch;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        im6 im6Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                im6Var.c.setAlpha(floatValue);
-                im6Var.c.setTranslationY((1.0f - floatValue) * ul.M(230.0f));
-                return;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                im6Var.c.setAlpha(floatValue2);
-                im6Var.c.setTranslationY((1.0f - floatValue2) * ul.M(230.0f));
-                return;
-            default:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = (0.9f * floatValue3) + 0.1f;
-                im6Var.W.setScaleX(f);
-                im6Var.W.setScaleY(f);
-                im6Var.W.setAlpha(floatValue3);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bj6.run():void");
+    }
+
+    public bj6(zg0 zg0Var, Serializable serializable, Object obj, int i, Serializable serializable2, byte b) {
+        this.a = b;
+        this.c = zg0Var;
+        this.d = serializable;
+        this.e = obj;
+        this.b = i;
+        this.f = serializable2;
+    }
+
+    public bj6(Locale locale, Location location, int i, Locale locale2, ri6 ri6Var) {
+        this.a = (byte) 0;
+        this.c = locale;
+        this.e = location;
+        this.b = i;
+        this.d = locale2;
+        this.f = ri6Var;
     }
 }

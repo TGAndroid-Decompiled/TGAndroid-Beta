@@ -1,1069 +1,269 @@
 package defpackage;
 
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.method.TransformationMethod;
+import android.util.Log;
+import android.util.TypedValue;
+import android.widget.TextView;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashSet;
-import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
 public final class yr {
-    public static final String[] R3 = {"stories_stealth_future_period", "stories_stealth_past_period", "stories_stealth_cooldown_period", "authorization_autoconfirm_period"};
-    public final ut2 A;
-    public final lu2 A0;
-    public final cu2 A1;
-    public final cu2 A2;
-    public final xt2 A3;
-    public final cu2 B;
-    public final ut2 B0;
-    public final cu2 B1;
-    public final fu2 B2;
-    public final xt2 B3;
-    public final cu2 C;
-    public final iu2 C0;
-    public final cu2 C1;
-    public final fu2 C2;
-    public final xt2 C3;
-    public final ou2 D;
-    public final ut2 D0;
-    public final cu2 D1;
-    public final cu2 D2;
-    public final xt2 D3;
-    public final ou2 E;
-    public final cu2 E0;
-    public final cu2 E1;
-    public final ku2 E2;
-    public final cu2 E3;
-    public final cu2 F;
-    public final ut2 F0;
-    public final cu2 F1;
-    public final ku2 F2;
-    public final cu2 F3;
-    public final cu2 G;
-    public final ut2 G0;
-    public final cu2 G1;
-    public final ut2 G2;
-    public final ou2 G3;
-    public final cu2 H;
-    public final fu2 H0;
-    public final cu2 H1;
-    public final ut2 H2;
-    public final cu2 H3;
-    public final ut2 I;
-    public final fu2 I0;
-    public final cu2 I1;
-    public final ut2 I2;
-    public final cu2 I3;
-    public final ku2 J;
-    public final fu2 J0;
-    public final cu2 J1;
-    public final fu2 J2;
-    public final ut2 J3;
-    public final ku2 K;
-    public final fu2 K0;
-    public final cu2 K1;
-    public final fu2 K2;
-    public final ut2 K3;
-    public final cu2 L;
-    public final fu2 L0;
-    public final cu2 L1;
-    public final ut2 L2;
-    public final lu2 L3;
-    public final ut2 M;
-    public final ut2 M0;
-    public final cu2 M1;
-    public final ut2 M2;
-    public final lu2 M3;
-    public final ut2 N;
-    public final ut2 N0;
-    public final cu2 N1;
-    public final ut2 N2;
-    public final lu2 N3;
-    public final ut2 O;
-    public final ut2 O0;
-    public final cu2 O1;
-    public final cu2 O2;
-    public final lu2 O3;
-    public final ut2 P;
-    public final ku2 P0;
-    public final cu2 P1;
-    public final cu2 P2;
-    public final lu2 P3;
-    public final ou2 Q;
-    public final cu2 Q0;
-    public final ut2 Q1;
-    public final cu2 Q2;
-    public final lu2 Q3;
-    public final ou2 R;
-    public final ku2 R0;
-    public final ku2 R1;
-    public final ut2 R2;
-    public final ku2 S;
-    public final ut2 S0;
-    public final fu2 S1;
-    public final cu2 S2;
-    public final cu2 T;
-    public final ku2 T0;
-    public final cu2 T1;
-    public final cu2 T2;
-    public final cu2 U;
-    public final ut2 U0;
-    public final cu2 U1;
-    public final ku2 U2;
-    public final cu2 V;
-    public final ut2 V0;
-    public final ut2 V1;
-    public final ku2 V2;
-    public final cu2 W;
-    public final ut2 W0;
-    public final ut2 W1;
-    public final cu2 W2;
-    public final ou2 X;
-    public final cu2 X0;
-    public final ku2 X1;
-    public final fu2 X2;
-    public final cu2 Y;
-    public final cu2 Y0;
-    public final cu2 Y1;
-    public final fu2 Y2;
-    public final cu2 Z;
-    public final cu2 Z0;
-    public final ut2 Z1;
-    public final ut2 Z2;
-    public final ju2 a;
-    public final cu2 a0;
-    public final cu2 a1;
-    public final cu2 a2;
-    public final ku2 a3;
-    public final int b;
-    public final ku2 b0;
-    public final ut2 b1;
-    public final cu2 b2;
-    public final ku2 b3;
-    public final cu2 c;
-    public final cu2 c0;
-    public final cu2 c1;
-    public final cu2 c2;
-    public final ut2 c3;
-    public final cu2 d;
-    public final cu2 d0;
-    public final cu2 d1;
-    public final cu2 d2;
-    public final ut2 d3;
-    public final cu2 e;
-    public final cu2 e0;
-    public final cu2 e1;
-    public final cu2 e2;
-    public final ut2 e3;
-    public final cu2 f;
-    public final cu2 f0;
-    public final cu2 f1;
-    public final cu2 f2;
-    public final ut2 f3;
-    public final cu2 g;
-    public final cu2 g0;
-    public final cu2 g1;
-    public final cu2 g2;
-    public final ut2 g3;
-    public final ou2 h;
-    public final ut2 h0;
-    public final cu2 h1;
-    public final cu2 h2;
-    public final cu2 h3;
-    public final ou2 i;
-    public final cu2 i0;
-    public final cu2 i1;
-    public final cu2 i2;
-    public final fu2 i3;
-    public final ou2 j;
-    public final cu2 j0;
-    public final cu2 j1;
-    public final cu2 j2;
-    public final fu2 j3;
-    public final xt2 k;
-    public final cu2 k0;
-    public final cu2 k1;
-    public final cu2 k2;
-    public final ku2 k3;
-    public final ut2 l;
-    public final cu2 l0;
-    public final cu2 l1;
-    public final cu2 l2;
-    public final ut2 l3;
-    public final cu2 m;
-    public final cu2 m0;
-    public final cu2 m1;
-    public final cu2 m2;
-    public final au2 m3;
-    public final cu2 n;
-    public final ku2 n0;
-    public final cu2 n1;
-    public final cu2 n2;
-    public final fu2 n3;
-    public final cu2 o;
-    public final ku2 o0;
-    public final cu2 o1;
-    public final cu2 o2;
-    public final ou2 o3;
-    public final cu2 p;
-    public final ku2 p0;
-    public final cu2 p1;
-    public final cu2 p2;
-    public final ou2 p3;
-    public final fu2 q;
-    public final cu2 q0;
-    public final cu2 q1;
-    public final cu2 q2;
-    public final cu2 q3;
-    public final fu2 r;
-    public final cu2 r0;
-    public final cu2 r1;
-    public final cu2 r2;
-    public final cu2 r3;
-    public final ut2 s;
-    public final cu2 s0;
-    public final cu2 s1;
-    public final cu2 s2;
-    public final cu2 s3;
-    public final ut2 t;
-    public final cu2 t0;
-    public final cu2 t1;
-    public final cu2 t2;
-    public final ou2 t3;
-    public final ku2 u;
-    public final ut2 u0;
-    public final cu2 u1;
-    public final cu2 u2;
-    public final cu2 u3;
-    public final ku2 v;
-    public final ut2 v0;
-    public final cu2 v1;
-    public final cu2 v2;
-    public final ut2 v3;
-    public final cu2 w;
-    public final lu2 w0;
-    public final cu2 w1;
-    public final cu2 w2;
-    public final cu2 w3;
-    public final ut2 x;
-    public final ut2 x0;
-    public final cu2 x1;
-    public final cu2 x2;
-    public final cu2 x3;
-    public final ut2 y;
-    public final ut2 y0;
-    public final cu2 y1;
-    public final ut2 y2;
-    public final cu2 y3;
-    public final ut2 z;
-    public final fu2 z0;
-    public final cu2 z1;
-    public final ku2 z2;
-    public final cu2 z3;
+    public static final RectF l = new RectF();
+    public static final ConcurrentHashMap m = new ConcurrentHashMap();
+    public int a = 0;
+    public boolean b = false;
+    public float c = -1.0f;
+    public float d = -1.0f;
+    public float e = -1.0f;
+    public int[] f = new int[0];
+    public boolean g = false;
+    public TextPaint h;
+    public final TextView i;
+    public final Context j;
+    public final vr k;
 
-    public yr(int i) {
-        ju2 ju2Var = new ju2();
-        this.a = ju2Var;
-        this.c = er8.j("stars_paid_messages_channel_amount_default", 10, 0, Integer.MAX_VALUE, ju2Var);
-        this.d = er8.j("stars_suggested_post_commission_permille", 850, 0, 1000, ju2Var);
-        this.e = er8.j("stars_suggested_post_amount_min", 5, 0, Integer.MAX_VALUE, ju2Var);
-        this.f = er8.j("stars_suggested_post_amount_max", 100000, 0, Integer.MAX_VALUE, ju2Var);
-        this.g = er8.j("ton_suggested_post_commission_permille", 850, 0, 1000, ju2Var);
-        nu2 c = gu2.c();
-        c.o("stars_suggested_post_age_min");
-        TimeUnit timeUnit = TimeUnit.SECONDS;
-        c.f = timeUnit;
-        c.v(86400L);
-        this.h = c.u(ju2Var);
-        nu2 c2 = gu2.c();
-        c2.o("stars_suggested_post_future_min");
-        c2.f = timeUnit;
-        c2.v(300L);
-        this.i = c2.u(ju2Var);
-        nu2 c3 = gu2.c();
-        c3.o("stars_suggested_post_future_max");
-        c3.f = timeUnit;
-        c3.v(2678400L);
-        this.j = c3.u(ju2Var);
-        wt2 c4 = iq1.c();
-        c4.o("ton_usd_rate");
-        c4.d = 3.0d;
-        c4.w();
-        this.k = c4.u(ju2Var);
-        hu2 d = gu2.d();
-        d.o("stars_rating_learnmore_url");
-        d.d = "https://telegram.org/blog/telegram-stars";
-        d.v(ju2Var);
-        tt2 b = iq1.b();
-        b.o("need_age_video_verification");
-        this.l = b.u(ju2Var);
-        this.m = er8.j("stars_stargift_resale_commission_permille", 800, 0, 1000, ju2Var);
-        this.n = er8.j("ton_stargift_resale_commission_permille", 800, 0, 1000, ju2Var);
-        this.o = er8.j("stars_stargift_resale_amount_min", 125, 0, Integer.MAX_VALUE, ju2Var);
-        this.p = er8.j("stars_stargift_resale_amount_max", 35000, 0, Integer.MAX_VALUE, ju2Var);
-        eu2 f = iq1.f();
-        f.o("ton_stargift_resale_amount_min");
-        f.d = 10000000L;
-        f.v();
-        this.q = f.u(ju2Var);
-        eu2 f2 = iq1.f();
-        f2.o("ton_stargift_resale_amount_max");
-        f2.d = 10000000000000L;
-        f2.v();
-        this.r = f2.u(ju2Var);
-        tt2 b2 = iq1.b();
-        b2.o("stargifts_fragment_resale_enabled");
-        b2.n();
-        this.s = b2.u(ju2Var);
-        tt2 b3 = iq1.b();
-        b3.o("stargifts_fixed_sale_enabled");
-        b3.n();
-        this.t = b3.u(ju2Var);
-        hu2 d2 = gu2.d();
-        d2.o("stargifts_stars_resale");
-        d2.d = "default";
-        d2.n();
-        this.u = d2.v(ju2Var);
-        hu2 d3 = gu2.d();
-        d3.o("stargifts_ton_resale");
-        d3.d = "default";
-        d3.n();
-        this.v = d3.v(ju2Var);
-        this.w = er8.j("stargifts_merged_resale_collections_limit", 5, 1, Integer.MAX_VALUE, ju2Var);
-        tt2 b4 = iq1.b();
-        b4.o("stars_resale_ton_topup_enabled");
-        b4.n();
-        this.x = b4.u(ju2Var);
-        tt2 b5 = iq1.b();
-        b5.o("stargifts_craft_minted_first_source");
-        this.y = b5.u(ju2Var);
-        tt2 b6 = iq1.b();
-        b6.o("android_mtproto_engine");
-        b6.d = true;
-        b6.n();
-        this.z = b6.u(ju2Var);
-        tt2 b7 = iq1.b();
-        b7.o("sim_bind_diagnostics");
-        b7.n();
-        this.A = b7.u(ju2Var);
-        this.B = er8.j("stargifts_collections_limit", 100, 1, Integer.MAX_VALUE, ju2Var);
-        bu2 e = iq1.e();
-        e.o("stargifts_collection_gifts_limit");
-        e.w(100);
-        e.x(1, Integer.MAX_VALUE);
-        e.v(ju2Var);
-        bu2 e2 = iq1.e();
-        e2.o("stories_albums_limit");
-        e2.w(100);
-        e2.x(1, Integer.MAX_VALUE);
-        this.C = e2.v(ju2Var);
-        bu2 e3 = iq1.e();
-        e3.o("stories_album_stories_limit");
-        e3.w(100);
-        e3.x(1, Integer.MAX_VALUE);
-        e3.v(ju2Var);
-        nu2 c5 = gu2.c();
-        c5.o("message_typing_draft_ttl");
-        c5.f = timeUnit;
-        c5.v(30L);
-        this.D = c5.u(ju2Var);
-        nu2 c6 = gu2.c();
-        c6.o("group_call_message_ttl");
-        c6.f = timeUnit;
-        c6.v(10L);
-        this.E = c6.u(ju2Var);
-        this.F = er8.j("group_call_message_length_limit", 128, 1, Integer.MAX_VALUE, ju2Var);
-        this.G = er8.j("contact_note_length_limit", 128, 1, Integer.MAX_VALUE, ju2Var);
-        this.H = er8.j("passkeys_account_passkeys_max", 5, 1, Integer.MAX_VALUE, ju2Var);
-        tt2 b8 = iq1.b();
-        b8.o("settings_display_passkeys");
-        boolean z = j21.a;
-        b8.d = true;
-        this.I = b8.u(ju2Var);
-        hu2 d4 = gu2.d();
-        d4.o("android_call_audio_device");
-        d4.d = "java";
-        this.J = d4.v(ju2Var);
-        hu2 d5 = gu2.d();
-        d5.o("android_group_call_engine");
-        d5.d = "reference";
-        this.K = d5.v(ju2Var);
-        bu2 e4 = iq1.e();
-        e4.o("group_call_dred_loss");
-        e4.w(25);
-        e4.x(0, 100);
-        e4.u();
-        e4.n();
-        this.L = e4.v(ju2Var);
-        tt2 b9 = iq1.b();
-        b9.o("android_killswitch_disable_group_call_dred_receive");
-        b9.n();
-        this.M = b9.u(ju2Var);
-        tt2 b10 = iq1.b();
-        b10.o("android_killswitch_disable_call_dred");
-        b10.n();
-        this.N = b10.u(ju2Var);
-        tt2 b11 = iq1.b();
-        b11.o("android_disable_blur_in_light_theme");
-        this.O = b11.u(ju2Var);
-        tt2 b12 = iq1.b();
-        b12.o("android_disable_blur_in_dark_theme");
-        this.P = b12.u(ju2Var);
-        nu2 c7 = gu2.c();
-        c7.o("no_forwards_request_expire_period");
-        c7.f = timeUnit;
-        c7.v(86400L);
-        this.Q = c7.u(ju2Var);
-        nu2 c8 = gu2.c();
-        c8.o("poll_close_period_max");
-        c8.f = timeUnit;
-        c8.v(2592000L);
-        this.R = c8.u(ju2Var);
-        hu2 d6 = gu2.d();
-        d6.o("music_search_username");
-        this.S = d6.v(ju2Var);
-        this.T = er8.j("poll_answers_max", 12, 1, Integer.MAX_VALUE, ju2Var);
-        this.U = er8.j("poll_countries_max", 12, 1, Integer.MAX_VALUE, ju2Var);
-        this.V = er8.j("poll_answer_length_max", 100, 1, Integer.MAX_VALUE, ju2Var);
-        bu2 e5 = iq1.e();
-        e5.o("poll_question_length_max");
-        e5.w(255);
-        e5.x(1, Integer.MAX_VALUE);
-        e5.v(ju2Var);
-        bu2 e6 = iq1.e();
-        e6.o("poll_solution_length_max");
-        e6.w(200);
-        e6.x(1, Integer.MAX_VALUE);
-        e6.v(ju2Var);
-        bu2 e7 = iq1.e();
-        e7.o("poll_caption_length_max");
-        e7.w(300);
-        e7.x(1, Integer.MAX_VALUE);
-        this.W = e7.v(ju2Var);
-        nu2 c9 = gu2.c();
-        c9.o("poll_answer_delete_period");
-        c9.f = timeUnit;
-        c9.v(300L);
-        this.X = c9.u(ju2Var);
-        this.Y = er8.j("bots_create_limit_default", 20, 1, Integer.MAX_VALUE, ju2Var);
-        this.Z = er8.j("bots_create_limit_premium", 40, 1, Integer.MAX_VALUE, ju2Var);
-        this.a0 = er8.j("bot_additional_usernames_limit", 2, 0, Integer.MAX_VALUE, ju2Var);
-        hu2 d7 = gu2.d();
-        d7.o("phone_country_iso2");
-        d7.d = "en";
-        this.b0 = d7.v(ju2Var);
-        this.c0 = er8.j("aicompose_tone_examples_num", 3, 1, 10, ju2Var);
-        this.d0 = er8.j("aicompose_tone_title_length_max", 12, 1, Integer.MAX_VALUE, ju2Var);
-        this.e0 = er8.j("aicompose_tone_prompt_length_max", 1024, 1, Integer.MAX_VALUE, ju2Var);
-        this.f0 = er8.j("aicompose_tone_saved_limit_default", 5, 1, Integer.MAX_VALUE, ju2Var);
-        this.g0 = er8.j("aicompose_tone_saved_limit_premium", 20, 1, Integer.MAX_VALUE, ju2Var);
-        tt2 b13 = iq1.b();
-        b13.o("message_primary_edited_date");
-        this.h0 = b13.u(ju2Var);
-        this.i0 = er8.j("rich_message_length_limit", 32768, 1, Integer.MAX_VALUE, ju2Var);
-        this.j0 = er8.j("rich_message_max_blocks", 500, 1, Integer.MAX_VALUE, ju2Var);
-        this.k0 = er8.j("rich_message_max_depth", 16, 1, Integer.MAX_VALUE, ju2Var);
-        this.l0 = er8.j("rich_message_max_media", 50, 1, Integer.MAX_VALUE, ju2Var);
-        this.m0 = er8.j("rich_message_max_table_cols", 20, 1, Integer.MAX_VALUE, ju2Var);
-        hu2 d8 = gu2.d();
-        d8.o("rich_message_posting");
-        d8.d = "premium";
-        this.n0 = d8.v(ju2Var);
-        hu2 d9 = gu2.d();
-        d9.o("speech_to_text");
-        d9.d = "enabled";
-        this.o0 = d9.v(ju2Var);
-        hu2 d10 = gu2.d();
-        d10.o("news_feed");
-        d10.d = "premium";
-        this.p0 = d10.v(ju2Var);
-        bu2 e8 = iq1.e();
-        e8.o("community_peers_limit");
-        e8.w(100);
-        e8.x(1, Integer.MAX_VALUE);
-        e8.v(ju2Var);
-        bu2 e9 = iq1.e();
-        e9.o("community_bot_peers_limit");
-        e9.w(100);
-        e9.x(1, Integer.MAX_VALUE);
-        e9.v(ju2Var);
-        bu2 e10 = iq1.e();
-        e10.o("message_length_limit_default");
-        e10.w(4096);
-        e10.x(1, Integer.MAX_VALUE);
-        this.q0 = e10.v(ju2Var);
-        this.r0 = er8.j("message_length_limit_premium", 8192, 1, Integer.MAX_VALUE, ju2Var);
-        this.s0 = er8.j("quick_reply_messages_limit", 20, 1, Integer.MAX_VALUE, ju2Var);
-        this.t0 = er8.j("ephemeral_welcome_messages_max", 5, 1, Integer.MAX_VALUE, ju2Var);
-        tt2 b14 = iq1.b();
-        b14.o("android_audio_recorder_v2_disabled");
-        this.u0 = b14.u(ju2Var);
-        tt2 b15 = iq1.b();
-        b15.o("stars_spend_topup_invoice_disabled");
-        this.v0 = b15.u(ju2Var);
-        hu2 e11 = gu2.e();
-        e11.o("bot_allowed_suffixes");
-        e11.d = Collections.singleton("bot");
-        this.w0 = e11.w(ju2Var);
-        tt2 b16 = iq1.b();
-        b16.o("wallet_available");
-        b16.d = true;
-        b16.n();
-        this.x0 = b16.u(ju2Var);
-        tt2 b17 = iq1.b();
-        b17.o("wallet_paid_message_recipient_message_amount_check");
-        b17.d = true;
-        this.y0 = b17.u(ju2Var);
-        eu2 f3 = iq1.f();
-        f3.o("wallet_transfer_min_nanos");
-        f3.d = 100000000L;
-        f3.v();
-        this.z0 = f3.u(ju2Var);
-        eu2 f4 = iq1.f();
-        f4.o("wallet_gasless_min_nanos");
-        f4.d = 100000000L;
-        f4.v();
-        f4.u(ju2Var);
-        hu2 e12 = gu2.e();
-        e12.o("wallet_card_bg_gifts");
-        this.A0 = e12.w(ju2Var);
-        tt2 b18 = iq1.b();
-        b18.o("wallet_staking");
-        b18.n();
-        this.B0 = b18.u(ju2Var);
-        hu2 b19 = gu2.b();
-        b19.o("agent_bot_ids");
-        this.C0 = b19.u(ju2Var);
-        tt2 b20 = iq1.b();
-        b20.o("widgets_disabled");
-        this.D0 = b20.u(ju2Var);
-        this.E0 = er8.j("widgets_processes", 6, 1, 8, ju2Var);
-        tt2 b21 = iq1.b();
-        b21.o("android_download_improvement_killswitch");
-        b21.n();
-        this.F0 = b21.u(ju2Var);
-        tt2 b22 = iq1.b();
-        b22.o("pkpass_preview_disabled");
-        this.G0 = b22.u(ju2Var);
-        eu2 f5 = iq1.f();
-        f5.o("boosts_per_sent_gift");
-        f5.d = 3L;
-        this.H0 = f5.u(ju2Var);
-        eu2 f6 = iq1.f();
-        f6.o("giveaway_boosts_per_premium");
-        f6.d = 4L;
-        this.I0 = f6.u(ju2Var);
-        eu2 f7 = iq1.f();
-        f7.o("giveaway_period_max");
-        f7.d = 7L;
-        this.J0 = f7.u(ju2Var);
-        eu2 f8 = iq1.f();
-        f8.o("giveaway_add_peers_max");
-        f8.d = 10L;
-        this.K0 = f8.u(ju2Var);
-        eu2 f9 = iq1.f();
-        f9.o("giveaway_countries_max");
-        f9.d = 10L;
-        this.L0 = f9.u(ju2Var);
-        tt2 b23 = iq1.b();
-        b23.o("premium_gift_text_field_icon");
-        b23.t("giftTextFieldIcon");
-        this.M0 = b23.u(ju2Var);
-        tt2 b24 = iq1.b();
-        b24.o("premium_gift_attach_menu_icon");
-        b24.t("giftAttachMenuIcon");
-        this.N0 = b24.u(ju2Var);
-        tt2 b25 = iq1.b();
-        b25.o("upload_markup_video");
-        b25.t("uploadMarkupVideo");
-        b25.d = true;
-        this.O0 = b25.u(ju2Var);
-        hu2 d11 = gu2.d();
-        d11.o("premium_bot_username");
-        d11.t("premiumBotUsername");
-        this.P0 = d11.v(ju2Var);
-        this.Q0 = er8.k("verify_age_min", "verifyAgeMin", 18, ju2Var);
-        hu2 d12 = gu2.d();
-        d12.o("premium_invoice_slug");
-        d12.t("premiumInvoiceSlug");
-        this.R0 = d12.v(ju2Var);
-        tt2 b26 = iq1.b();
-        b26.o("dialog_filters_enabled");
-        b26.t("filtersEnabled");
-        this.S0 = b26.u(ju2Var);
-        hu2 d13 = gu2.d();
-        d13.o("youtube_pip");
-        d13.t("youtubePipType");
-        d13.d = "disabled";
-        this.T0 = d13.v(ju2Var);
-        tt2 b27 = iq1.b();
-        b27.o("qr_login_camera");
-        b27.t("qrLoginCamera");
-        b27.d = true;
-        this.U0 = b27.u(ju2Var);
-        tt2 b28 = iq1.b();
-        b28.o("save_gifs_with_stickers");
-        b28.t("saveGifsWithStickers");
-        this.V0 = b28.u(ju2Var);
-        tt2 b29 = iq1.b();
-        b29.o("autoarchive_setting_available");
-        b29.t("autoarchiveAvailable");
-        this.W0 = b29.u(ju2Var);
-        this.X0 = er8.k("groupcall_video_participants_max", "groipCallVideoMaxParticipants", 30, ju2Var);
-        this.Y0 = er8.k("chat_read_mark_size_threshold", "chatReadMarkSizeThreshold", 100, ju2Var);
-        this.Z0 = er8.k("chat_read_mark_expire_period", "chatReadMarkExpirePeriod", 604800, ju2Var);
-        this.a1 = er8.k("pm_read_date_expire_period", "pmReadDateExpirePeriod", 604800, ju2Var);
-        tt2 b30 = iq1.b();
-        b30.o("stickers_emoji_suggest_only_api");
-        b30.t("suggestStickersApiOnly");
-        this.b1 = b30.u(ju2Var);
-        this.c1 = er8.k("ringtone_size_max", "ringtoneSizeMax", 102400, ju2Var);
-        this.d1 = er8.k("ringtone_duration_max", "ringtoneDurationMax", 5, ju2Var);
-        this.e1 = er8.k("saved_gifs_limit_default", "savedGifsLimitDefault", 200, ju2Var);
-        this.f1 = er8.k("saved_gifs_limit_premium", "savedGifsLimitPremium", 400, ju2Var);
-        this.g1 = er8.k("stickers_faved_limit_default", "stickersFavedLimitDefault", 5, ju2Var);
-        this.h1 = er8.k("stickers_faved_limit_premium", "stickersFavedLimitPremium", 200, ju2Var);
-        this.i1 = er8.k("pinned_dialogs_count_max_default", "maxPinnedDialogsCountDefault", 5, ju2Var);
-        this.j1 = er8.k("pinned_dialogs_count_max_premium", "maxPinnedDialogsCountPremium", 5, ju2Var);
-        this.k1 = er8.k("dialog_filters_limit_default", "dialogFiltersLimitDefault", 10, ju2Var);
-        this.l1 = er8.k("dialog_filters_limit_premium", "dialogFiltersLimitPremium", 20, ju2Var);
-        this.m1 = er8.k("dialog_filters_chats_limit_default", "dialogFiltersChatsLimitDefault", 100, ju2Var);
-        this.n1 = er8.k("dialog_filters_chats_limit_premium", "dialogFiltersChatsLimitPremium", 200, ju2Var);
-        this.o1 = er8.k("dialog_filters_pinned_limit_default", "dialogFiltersPinnedLimitDefault", 5, ju2Var);
-        this.p1 = er8.k("dialog_filters_pinned_limit_premium", "dialogFiltersPinnedLimitPremium", 10, ju2Var);
-        this.q1 = er8.k("channels_public_limit_premium", "publicLinksLimitPremium", 20, ju2Var);
-        this.r1 = er8.k("caption_length_limit_default", "captionLengthLimitDefault", 1024, ju2Var);
-        this.s1 = er8.k("caption_length_limit_premium", "captionLengthLimitPremium", 4096, ju2Var);
-        this.t1 = er8.k("story_caption_length_limit_default", "storyCaptionLengthLimit", 200, ju2Var);
-        this.u1 = er8.k("story_caption_length_limit_premium", "storyCaptionLengthLimitPremium", 2048, ju2Var);
-        this.v1 = er8.k("about_length_limit_default", "aboutLengthLimitDefault", 70, ju2Var);
-        this.w1 = er8.k("about_length_limit_premium", "aboutLengthLimitPremium", 140, ju2Var);
-        this.x1 = er8.k("reactions_user_max_default", "reactionsUserMaxDefault", 1, ju2Var);
-        this.y1 = er8.k("reactions_user_max_premium", "reactionsUserMaxPremium", 3, ju2Var);
-        bu2 e13 = iq1.e();
-        e13.o("reactions_in_chat_max");
-        e13.t("reactionsInChatMax");
-        e13.w(3);
-        e13.v(ju2Var);
-        bu2 e14 = iq1.e();
-        e14.o("forum_upgrade_participants_min");
-        e14.t("forumUpgradeParticipantsMin");
-        e14.w(200);
-        this.z1 = e14.v(ju2Var);
-        this.A1 = er8.k("topics_pinned_limit", "topicsPinnedLimit", 3, ju2Var);
-        this.B1 = er8.k("telegram_antispam_group_size_min", "telegramAntispamGroupSizeMin", 100, ju2Var);
-        this.C1 = er8.k("hidden_members_group_size_min", "hiddenMembersGroupSizeMin", 100, ju2Var);
-        this.D1 = er8.k("chatlist_update_period", "chatlistUpdatePeriod", 3600, ju2Var);
-        bu2 e15 = iq1.e();
-        e15.o("android_check_reset_langpack");
-        e15.t("checkResetLangpack");
-        this.E1 = e15.v(ju2Var);
-        this.F1 = er8.k("chatlist_invites_limit_default", "chatlistInvitesLimitDefault", 3, ju2Var);
-        this.G1 = er8.k("story_expiring_limit_default", "storyExpiringLimitDefault", 50, ju2Var);
-        this.H1 = er8.k("story_expiring_limit_premium", "storyExpiringLimitPremium", 100, ju2Var);
-        this.I1 = er8.k("stories_suggested_reactions_limit_default", "storiesSuggestedReactionsLimitDefault", 1, ju2Var);
-        this.J1 = er8.k("stories_suggested_reactions_limit_premium", "storiesSuggestedReactionsLimitPremium", 5, ju2Var);
-        this.K1 = er8.k("stories_sent_weekly_limit_default", "storiesSentWeeklyLimitDefault", 7, ju2Var);
-        this.L1 = er8.k("stories_sent_weekly_limit_premium", "storiesSentWeeklyLimitPremium", 70, ju2Var);
-        this.M1 = er8.k("stories_sent_monthly_limit_default", "storiesSentMonthlyLimitDefault", 30, ju2Var);
-        this.N1 = er8.k("stories_sent_monthly_limit_premium", "storiesSentMonthlyLimitPremium", 300, ju2Var);
-        this.O1 = er8.k("chatlists_joined_limit_default", "chatlistJoinedLimitDefault", 2, ju2Var);
-        this.P1 = er8.k("stargifts_message_length_max", "stargiftsMessageLengthMax", 255, ju2Var);
-        tt2 b31 = iq1.b();
-        b31.o("bot_fullscreen_blur_disable");
-        b31.t("disableBotFullscreenBlur");
-        this.Q1 = b31.u(ju2Var);
-        hu2 d14 = gu2.d();
-        d14.o("ton_blockchain_explorer_url");
-        d14.t("tonBlockchainExplorerUrl");
-        d14.d = "https://tonviewer.com/";
-        this.R1 = d14.v(ju2Var);
-        eu2 f10 = iq1.f();
-        f10.o("stars_paid_message_amount_max");
-        f10.t("starsPaidMessageAmountMax");
-        f10.d = 10000L;
-        this.S1 = f10.u(ju2Var);
-        this.T1 = er8.k("stars_paid_message_commission_permille", "starsPaidMessageCommissionPermille", 850, ju2Var);
-        this.U1 = er8.k("stargifts_pinned_to_top_limit", "stargiftsPinnedToTopLimit", 6, ju2Var);
-        tt2 b32 = iq1.b();
-        b32.o("stars_paid_messages_available");
-        b32.t("starsPaidMessagesAvailable");
-        b32.d = true;
-        this.V1 = b32.u(ju2Var);
-        tt2 b33 = iq1.b();
-        b33.o("enable_gifts_in_profile");
-        b33.t("enableGiftsInProfile");
-        b33.d = true;
-        this.W1 = b33.u(ju2Var);
-        hu2 d15 = gu2.d();
-        d15.o("stories_entities");
-        d15.t("storiesEntities");
-        d15.d = "premium";
-        this.X1 = d15.v(ju2Var);
-        tt2 b34 = iq1.b();
-        b34.o("stories_export_nopublic_link");
-        b34.t("storiesExportNopublicLink");
-        b34.u(ju2Var);
-        bu2 e16 = iq1.e();
-        e16.o("quote_length_max");
-        e16.t("quoteLengthMax");
-        e16.w(1024);
-        this.Y1 = e16.v(ju2Var);
-        tt2 b35 = iq1.b();
-        b35.o("giveaway_gifts_purchase_available");
-        b35.t("giveawayGiftsPurchaseAvailable");
-        this.Z1 = b35.u(ju2Var);
-        this.a2 = er8.k("transcribe_audio_trial_duration_max", "transcribeAudioTrialDurationMax", 300, ju2Var);
-        this.b2 = er8.k("recommended_channels_limit_default", "recommendedChannelsLimitDefault", 10, ju2Var);
-        this.c2 = er8.k("recommended_channels_limit_premium", "recommendedChannelsLimitPremium", 100, ju2Var);
-        this.d2 = er8.k("boosts_channel_level_max", "boostsChannelLevelMax", 100, ju2Var);
-        this.e2 = er8.k("channel_restrict_sponsored_level_min", "channelRestrictSponsoredLevelMin", 30, ju2Var);
-        this.f2 = er8.k("channel_autotranslation_level_min", "channelAutotranslationLevelMin", 3, ju2Var);
-        this.g2 = er8.k("channel_bg_icon_level_min", "channelBgIconLevelMin", 1, ju2Var);
-        this.h2 = er8.k("channel_profile_bg_icon_level_min", "channelProfileIconLevelMin", 1, ju2Var);
-        this.i2 = er8.k("channel_emoji_status_level_min", "channelEmojiStatusLevelMin", 1, ju2Var);
-        this.j2 = er8.k("group_custom_wallpaper_level_min", "groupCustomWallpaperLevelMin", 1, ju2Var);
-        this.k2 = er8.k("group_transcribe_level_min", "groupTranscribeLevelMin", 1, ju2Var);
-        this.l2 = er8.k("quick_replies_limit", "quickRepliesLimit", 10, ju2Var);
-        this.m2 = er8.k("group_wallpaper_level_min", "groupWallpaperLevelMin", 1, ju2Var);
-        this.n2 = er8.k("group_emoji_status_level_min", "groupEmojiStatusLevelMin", 1, ju2Var);
-        this.o2 = er8.k("group_emoji_stickers_level_min", "groupEmojiStickersLevelMin", 1, ju2Var);
-        this.p2 = er8.k("group_profile_bg_icon_level_min", "groupProfileBgIconLevelMin", 1, ju2Var);
-        this.q2 = er8.k("channel_wallpaper_level_min", "channelWallpaperLevelMin", 1, ju2Var);
-        this.r2 = er8.k("channel_custom_wallpaper_level_min", "channelCustomWallpaperLevelMin", 1, ju2Var);
-        this.s2 = er8.k("saved_dialogs_pinned_limit_default", "savedDialogsPinnedLimitDefault", 4, ju2Var);
-        this.t2 = er8.k("saved_dialogs_pinned_limit_premium", "savedDialogsPinnedLimitPremium", 6, ju2Var);
-        this.u2 = er8.k("upload_premium_speedup_notify_period", "uploadPremiumSpeedupNotifyPeriod2", 3600, ju2Var);
-        this.v2 = er8.k("intro_title_length_limit", "introTitleLengthLimit", 32, ju2Var);
-        this.w2 = er8.k("intro_description_length_limit", "introDescriptionLengthLimit", 72, ju2Var);
-        this.x2 = er8.k("business_chat_links_limit", "businessChatLinksLimit", 100, ju2Var);
-        tt2 b36 = iq1.b();
-        b36.o("new_noncontact_peers_require_premium_without_ownpremium");
-        b36.t("newNoncontactPeersRequirePremiumWithoutOwnpremium");
-        this.y2 = b36.u(ju2Var);
-        hu2 d16 = gu2.d();
-        d16.o("premium_manage_subscription_url");
-        d16.t("premiumManageSubscriptionUrl");
-        a.t();
-        d16.d = "https://play.google.com/store/account/subscriptions?sku=telegram_premium&package=org.telegram.messenger";
-        this.z2 = d16.v(ju2Var);
-        this.A2 = er8.k("stories_pinned_to_top_count_max", "storiesPinnedToTopCountMax", 3, ju2Var);
-        eu2 f11 = iq1.f();
-        f11.o("stars_revenue_withdrawal_min");
-        f11.t("starsRevenueWithdrawalMin");
-        f11.d = 1000L;
-        this.B2 = f11.u(ju2Var);
-        eu2 f12 = iq1.f();
-        f12.o("stars_paid_post_amount_max");
-        f12.t("starsPaidPostAmountMax");
-        f12.d = 10000L;
-        this.C2 = f12.u(ju2Var);
-        this.D2 = er8.k("bot_preview_medias_max", "botPreviewMediasMax", 10, ju2Var);
-        hu2 d17 = gu2.d();
-        d17.o("ton_proxy_address");
-        d17.t("tonProxyAddress");
-        d17.d = "magic.org";
-        this.E2 = d17.v(ju2Var);
-        hu2 d18 = gu2.d();
-        d18.o("weather_search_username");
-        d18.t("weatherSearchUsername");
-        d18.d = "izweatherbot";
-        this.F2 = d18.v(ju2Var);
-        tt2 b37 = iq1.b();
-        b37.o("story_weather_preload");
-        b37.t("storyWeatherPreload");
-        b37.d = true;
-        this.G2 = b37.u(ju2Var);
-        tt2 b38 = iq1.b();
-        b38.o("stars_gifts_enabled");
-        b38.t("starsGiftsEnabled");
-        b38.d = true;
-        this.H2 = b38.u(ju2Var);
-        tt2 b39 = iq1.b();
-        b39.o("stargifts_blocked");
-        b39.t("stargiftsBlocked");
-        b39.d = true;
-        this.I2 = b39.u(ju2Var);
-        eu2 f13 = iq1.f();
-        f13.o("stars_paid_reaction_amount_max");
-        f13.t("starsPaidReactionAmountMax");
-        f13.d = 10000L;
-        this.J2 = f13.u(ju2Var);
-        eu2 f14 = iq1.f();
-        f14.o("stars_subscription_amount_max");
-        f14.t("starsSubscriptionAmountMax");
-        f14.d = 2500L;
-        this.K2 = f14.u(ju2Var);
-        tt2 b40 = iq1.b();
-        b40.o("sponsored_links_inapp_allow");
-        b40.t("sponsoredLinksInappAllow");
-        this.L2 = b40.u(ju2Var);
-        tt2 b41 = iq1.b();
-        b41.o("starref_program_allowed");
-        b41.t("starrefProgramAllowed");
-        this.M2 = b41.u(ju2Var);
-        tt2 b42 = iq1.b();
-        b42.o("starref_connect_allowed");
-        b42.t("starrefConnectAllowed");
-        this.N2 = b42.u(ju2Var);
-        this.O2 = er8.k("starref_min_commission_permille", "starrefMinCommissionPermille", 1, ju2Var);
-        this.P2 = er8.k("starref_max_commission_permille", "starrefMaxCommissionPermille", 400, ju2Var);
-        this.Q2 = er8.k("bot_verification_description_length_limit", "botVerificationDescriptionLengthLimit", 70, ju2Var);
-        tt2 b43 = iq1.b();
-        b43.o("call_requests_disabled");
-        b43.t("callRequestsDisabled");
-        this.R2 = b43.u(ju2Var);
-        this.S2 = er8.k("todo_title_length_max", "todoTitleLengthMax", 32, ju2Var);
-        this.T2 = er8.k("todo_item_length_max", "todoItemLengthMax", 64, ju2Var);
-        hu2 d19 = gu2.d();
-        d19.o("translations_manual_enabled");
-        d19.t("translationsManualEnabled");
-        d19.d = "enabled";
-        this.U2 = d19.v(ju2Var);
-        hu2 d20 = gu2.d();
-        d20.o("translations_auto_enabled");
-        d20.t("translationsAutoEnabled");
-        d20.d = "enabled";
-        this.V2 = d20.v(ju2Var);
-        this.W2 = er8.k("stars_groupcall_message_amount_max", "starsGroupcallMessageAmountMax", 10000, ju2Var);
-        eu2 f15 = iq1.f();
-        f15.o("ton_stakedice_stake_amount_min");
-        f15.t("tonStakeddiceStakeAmountMin");
-        f15.d = 100000000L;
-        this.X2 = f15.u(ju2Var);
-        eu2 f16 = iq1.f();
-        f16.o("ton_stakedice_stake_amount_max");
-        f16.t("tonStakeddiceStakeAmountMax");
-        f16.d = 50000000000L;
-        this.Y2 = f16.u(ju2Var);
-        tt2 b44 = iq1.b();
-        b44.o("stars_purchase_blocked");
-        b44.t("starsLocked");
-        b44.d = true;
-        b44.n();
-        this.Z2 = b44.u(ju2Var);
-        hu2 d21 = gu2.d();
-        d21.o("verify_age_bot_username");
-        d21.t("verifyAgeBotUsername");
-        d21.n();
-        this.a3 = d21.v(ju2Var);
-        hu2 d22 = gu2.d();
-        d22.o("verify_age_country");
-        d22.t("verifyAgeCountry");
-        d22.d = "GB";
-        d22.n();
-        this.b3 = d22.v(ju2Var);
-        tt2 b45 = iq1.b();
-        b45.o("getfile_experimental_params");
-        b45.t("getfileExperimentalParams");
-        b45.n();
-        this.c3 = b45.u(ju2Var);
-        tt2 b46 = iq1.b();
-        b46.o("smsjobs_sticky_notification_enabled");
-        b46.t("smsjobsStickyNotificationEnabled");
-        b46.n();
-        b46.u(ju2Var);
-        tt2 b47 = iq1.b();
-        b47.o("video_ignore_alt_documents");
-        b47.t("videoIgnoreAltDocuments");
-        b47.n();
-        this.d3 = b47.u(ju2Var);
-        tt2 b48 = iq1.b();
-        b48.o("channel_revenue_withdrawal_enabled");
-        b48.t("channelRevenueWithdrawalEnabled");
-        b48.n();
-        this.e3 = b48.u(ju2Var);
-        tt2 b49 = iq1.b();
-        b49.o("show_annual_per_month");
-        b49.t("showAnnualPerMonth");
-        b49.n();
-        this.f3 = b49.u(ju2Var);
-        tt2 b50 = iq1.b();
-        b50.o("can_edit_factcheck");
-        b50.t("canEditFactcheck");
-        b50.n();
-        this.g3 = b50.u(ju2Var);
-        bu2 e17 = iq1.e();
-        e17.o("factcheck_length_limit");
-        e17.t("factcheckLengthLimit");
-        e17.w(1024);
-        e17.n();
-        this.h3 = e17.v(ju2Var);
-        eu2 f17 = iq1.f();
-        f17.o("freeze_since_date");
-        f17.t("freezeSinceDate");
-        f17.n();
-        this.i3 = f17.u(ju2Var);
-        eu2 f18 = iq1.f();
-        f18.o("freeze_until_date");
-        f18.t("freezeUntilDate");
-        f18.n();
-        this.j3 = f18.u(ju2Var);
-        hu2 d23 = gu2.d();
-        d23.o("freeze_appeal_url");
-        d23.t("freezeAppealUrl");
-        d23.d = "t.me/spambot";
-        d23.n();
-        this.k3 = d23.v(ju2Var);
-        tt2 b51 = iq1.b();
-        b51.o("premium_purchase_blocked");
-        b51.t("premiumLocked");
-        this.l3 = b51.u(ju2Var);
-        zt2 d24 = iq1.d();
-        d24.o("emojies_animated_zoom");
-        d24.t("animatedEmojisZoom");
-        d24.d = 0.625f;
-        this.m3 = d24.u(ju2Var);
-        eu2 f19 = iq1.f();
-        f19.o("stories_changelog_user_id");
-        f19.d = 777000L;
-        this.n3 = f19.u(ju2Var);
-        nu2 c10 = gu2.c();
-        c10.o("stories_stealth_future_period");
-        c10.t("storiesStealthFuturePeriodSec");
-        c10.f = timeUnit;
-        c10.v(1500L);
-        this.o3 = c10.u(ju2Var);
-        nu2 c11 = gu2.c();
-        c11.o("stories_stealth_past_period");
-        c11.t("storiesStealthPastPeriodSec");
-        c11.f = timeUnit;
-        c11.v(300L);
-        c11.u(ju2Var);
-        nu2 c12 = gu2.c();
-        c12.o("stories_stealth_cooldown_period");
-        c12.t("storiesStealthCooldownPeriodSec");
-        c12.f = timeUnit;
-        c12.v(3600L);
-        this.p3 = c12.u(ju2Var);
-        this.q3 = er8.k("large_queue_max_active_operations_count", "largeQueueMaxActiveOperations", 2, ju2Var);
-        this.r3 = er8.k("small_queue_max_active_operations_count", "smallQueueMaxActiveOperations", 5, ju2Var);
-        bu2 e18 = iq1.e();
-        e18.o("channels_public_limit_default");
-        e18.w(10);
-        this.s3 = e18.v(ju2Var);
-        nu2 c13 = gu2.c();
-        c13.o("authorization_autoconfirm_period");
-        c13.t("authorizationAutoconfirmPeriodSec");
-        c13.f = timeUnit;
-        c13.v(604800L);
-        this.t3 = c13.u(ju2Var);
-        bu2 e19 = iq1.e();
-        e19.o("reactions_uniq_max");
-        e19.w(11);
-        this.u3 = e19.v(ju2Var);
-        tt2 b52 = iq1.b();
-        b52.o("android_collect_device_stats");
-        b52.n();
-        this.v3 = b52.u(ju2Var);
-        this.w3 = er8.k("channels_limit_default", "channelsLimitDefault", 500, ju2Var);
-        bu2 e20 = iq1.e();
-        e20.o("channels_limit_premium");
-        e20.t("channelsLimitPremium");
-        e20.e = new wr(this, (byte) 0);
-        this.x3 = e20.v(ju2Var);
-        this.y3 = er8.k("upload_max_fileparts_default", "uploadMaxFileParts", 4000, ju2Var);
-        bu2 e21 = iq1.e();
-        e21.o("upload_max_fileparts_premium");
-        e21.t("uploadMaxFilePartsPremium");
-        e21.e = new wr(this, (byte) 1);
-        this.z3 = e21.v(ju2Var);
-        wt2 c14 = iq1.c();
-        c14.o("upload_premium_speedup_upload");
-        c14.d = 10.0d;
-        c14.v(0.01d);
-        this.A3 = c14.u(ju2Var);
-        wt2 c15 = iq1.c();
-        c15.o("upload_premium_speedup_download");
-        c15.d = 10.0d;
-        c15.v(0.01d);
-        this.B3 = c15.u(ju2Var);
-        wt2 c16 = iq1.c();
-        c16.o("stars_usd_sell_rate_x1000");
-        c16.d = 2000.0d;
-        c16.v(0.001d);
-        this.C3 = c16.u(ju2Var);
-        wt2 c17 = iq1.c();
-        c17.o("stars_usd_withdraw_rate_x1000");
-        c17.d = 1200.0d;
-        c17.v(0.001d);
-        this.D3 = c17.u(ju2Var);
-        bu2 e22 = iq1.e();
-        e22.o("chatlist_invites_limit_premium");
-        e22.t("chatlistInvitesLimitPremium");
-        e22.e = new wr(this, (byte) 2);
-        this.E3 = e22.v(ju2Var);
-        bu2 e23 = iq1.e();
-        e23.o("chatlists_joined_limit_premium");
-        e23.t("chatlistJoinedLimitPremium");
-        e23.e = new wr(this, (byte) 3);
-        this.F3 = e23.v(ju2Var);
-        nu2 c18 = gu2.c();
-        c18.o("stargifts_convert_period_max");
-        c18.f = timeUnit;
-        c18.e = new LongSupplier() {
-            @Override
-            public final long getAsLong() {
-                if (ConnectionsManager.getInstance(yr.this.b).isTestBackend()) {
-                    return 300L;
-                }
-                return 7776000L;
-            }
-        };
-        this.G3 = c18.u(ju2Var);
-        bu2 e24 = iq1.e();
-        e24.o("conference_call_size_limit");
-        e24.t("conferenceCallSizeLimit");
-        e24.e = new wr(this, (byte) 4);
-        this.H3 = e24.v(ju2Var);
-        bu2 e25 = iq1.e();
-        e25.o("todo_items_max");
-        e25.t("todoItemsMax");
-        e25.e = new wr(this, (byte) 5);
-        this.I3 = e25.v(ju2Var);
-        tt2 b53 = iq1.b();
-        b53.o("keep_alive_service");
-        b53.t("keepAliveService");
-        this.J3 = b53.u(ju2Var);
-        tt2 b54 = iq1.b();
-        b54.o("background_connection");
-        b54.t("backgroundConnection");
-        this.K3 = b54.u(ju2Var);
-        hu2 e26 = gu2.e();
-        e26.o("premium_playmarket_direct_currency_list");
-        e26.t("directPaymentsCurrency");
-        this.L3 = e26.w(ju2Var);
-        hu2 e27 = gu2.e();
-        e27.o("url_auth_domains");
-        e27.t("authDomains");
-        this.M3 = e27.w(ju2Var);
-        hu2 e28 = gu2.e();
-        e28.o("autologin_domains");
-        e28.t("autologinDomains");
-        this.N3 = e28.w(ju2Var);
-        hu2 e29 = gu2.e();
-        e29.o("export_regex");
-        e29.t("exportUri2");
-        e29.d = new HashSet(Arrays.asList("content://(\\d+@)?com\\.whatsapp\\.provider\\.media/export_chat/", "content://(\\d+@)?com\\.whatsapp\\.w4b\\.provider\\.media/export_chat/", "content://jp\\.naver\\.line\\.android\\.line\\.common\\.FileProvider/export-chat/", ".*WhatsApp.*\\.txt$", ".*WhatsApp.*\\.zip$"));
-        this.O3 = e29.w(ju2Var);
-        hu2 e30 = gu2.e();
-        e30.o("export_group_urls");
-        e30.t("exportGroupUri");
-        e30.d = Collections.singleton("@g.us/");
-        this.P3 = e30.w(ju2Var);
-        hu2 e31 = gu2.e();
-        e31.o("export_private_urls");
-        e31.t("exportPrivateUri");
-        e31.d = Collections.singleton("@s.whatsapp.net/");
-        this.Q3 = e31.w(ju2Var);
-        this.b = i;
+    public yr(TextView textView) {
+        this.i = textView;
+        this.j = textView.getContext();
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.k = new wr();
+        } else {
+            this.k = new vr();
+        }
     }
 
-    public static String a(ku2 ku2Var) {
-        String str = ku2Var.f;
-        if (!"visible".equals(str) && !"hidden".equals(str)) {
-            return "default";
+    public static int[] b(int[] iArr) {
+        int length = iArr.length;
+        if (length != 0) {
+            Arrays.sort(iArr);
+            ArrayList arrayList = new ArrayList();
+            for (int i : iArr) {
+                if (i > 0 && Collections.binarySearch(arrayList, Integer.valueOf(i)) < 0) {
+                    arrayList.add(Integer.valueOf(i));
+                }
+            }
+            if (length != arrayList.size()) {
+                int size = arrayList.size();
+                int[] iArr2 = new int[size];
+                for (int i2 = 0; i2 < size; i2++) {
+                    iArr2[i2] = ((Integer) arrayList.get(i2)).intValue();
+                }
+                return iArr2;
+            }
         }
-        return str;
+        return iArr;
+    }
+
+    public static Method d(String str) {
+        try {
+            ConcurrentHashMap concurrentHashMap = m;
+            Method method = (Method) concurrentHashMap.get(str);
+            if (method == null && (method = TextView.class.getDeclaredMethod(str, null)) != null) {
+                method.setAccessible(true);
+                concurrentHashMap.put(str, method);
+            }
+            return method;
+        } catch (Exception e) {
+            Log.w("ACTVAutoSizeHelper", "Failed to retrieve TextView#" + str + "() method", e);
+            return null;
+        }
+    }
+
+    public static Object e(Object obj, Object obj2, String str) {
+        try {
+            return d(str).invoke(obj, null);
+        } catch (Exception e) {
+            Log.w("ACTVAutoSizeHelper", "Failed to invoke TextView#" + str + "() method", e);
+            return obj2;
+        }
+    }
+
+    public final void a() {
+        int measuredWidth;
+        if (f()) {
+            if (this.b) {
+                if (this.i.getMeasuredHeight() > 0 && this.i.getMeasuredWidth() > 0) {
+                    if (this.k.b(this.i)) {
+                        measuredWidth = 1048576;
+                    } else {
+                        measuredWidth = (this.i.getMeasuredWidth() - this.i.getTotalPaddingLeft()) - this.i.getTotalPaddingRight();
+                    }
+                    int height = (this.i.getHeight() - this.i.getCompoundPaddingBottom()) - this.i.getCompoundPaddingTop();
+                    if (measuredWidth > 0 && height > 0) {
+                        RectF rectF = l;
+                        synchronized (rectF) {
+                            rectF.setEmpty();
+                            rectF.right = measuredWidth;
+                            rectF.bottom = height;
+                            float c = c(rectF);
+                            if (c != this.i.getTextSize()) {
+                                g(c, 0);
+                            }
+                        }
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            }
+            this.b = true;
+        }
+    }
+
+    public final int c(RectF rectF) {
+        CharSequence charSequence;
+        CharSequence transformation;
+        int length = this.f.length;
+        if (length != 0) {
+            int i = length - 1;
+            int i2 = 0;
+            int i3 = 1;
+            while (true) {
+                int[] iArr = this.f;
+                if (i3 <= i) {
+                    int i4 = (i3 + i) / 2;
+                    int i5 = iArr[i4];
+                    TextView textView = this.i;
+                    CharSequence text = textView.getText();
+                    TransformationMethod transformationMethod = textView.getTransformationMethod();
+                    if (transformationMethod != null && (transformation = transformationMethod.getTransformation(text, textView)) != null) {
+                        charSequence = transformation;
+                    } else {
+                        charSequence = text;
+                    }
+                    int b = sr.b(textView);
+                    TextPaint textPaint = this.h;
+                    if (textPaint == null) {
+                        this.h = new TextPaint();
+                    } else {
+                        textPaint.reset();
+                    }
+                    this.h.set(textView.getPaint());
+                    this.h.setTextSize(i5);
+                    StaticLayout a = ur.a(charSequence, (Layout.Alignment) e(textView, Layout.Alignment.ALIGN_NORMAL, "getLayoutAlignment"), Math.round(rectF.right), b, this.i, this.h, this.k);
+                    if ((b != -1 && (a.getLineCount() > b || a.getLineEnd(a.getLineCount() - 1) != charSequence.length())) || a.getHeight() > rectF.bottom) {
+                        i2 = i4 - 1;
+                        i = i2;
+                    } else {
+                        int i6 = i4 + 1;
+                        i2 = i3;
+                        i3 = i6;
+                    }
+                } else {
+                    return iArr[i2];
+                }
+            }
+        } else {
+            bqb.d("No available text sizes to choose from.");
+            return 0;
+        }
+    }
+
+    public final boolean f() {
+        if (j() && this.a != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void g(float f, int i) {
+        Resources resources;
+        Context context = this.j;
+        if (context == null) {
+            resources = Resources.getSystem();
+        } else {
+            resources = context.getResources();
+        }
+        float applyDimension = TypedValue.applyDimension(i, f, resources.getDisplayMetrics());
+        TextView textView = this.i;
+        if (applyDimension != textView.getPaint().getTextSize()) {
+            textView.getPaint().setTextSize(applyDimension);
+            boolean a = tr.a(textView);
+            if (textView.getLayout() != null) {
+                this.b = false;
+                try {
+                    Method d = d("nullLayouts");
+                    if (d != null) {
+                        d.invoke(textView, null);
+                    }
+                } catch (Exception e) {
+                    Log.w("ACTVAutoSizeHelper", "Failed to invoke TextView#nullLayouts() method", e);
+                }
+                if (!a) {
+                    textView.requestLayout();
+                } else {
+                    textView.forceLayout();
+                }
+                textView.invalidate();
+            }
+        }
+    }
+
+    public final boolean h() {
+        if (j() && this.a == 1) {
+            if (!this.g || this.f.length == 0) {
+                int floor = ((int) Math.floor((this.e - this.d) / this.c)) + 1;
+                int[] iArr = new int[floor];
+                for (int i = 0; i < floor; i++) {
+                    iArr[i] = Math.round((i * this.c) + this.d);
+                }
+                this.f = b(iArr);
+            }
+            this.b = true;
+            return true;
+        }
+        this.b = false;
+        return false;
+    }
+
+    public final boolean i() {
+        int[] iArr;
+        int length;
+        boolean z;
+        if (this.f.length > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.g = z;
+        if (z) {
+            this.a = 1;
+            this.d = iArr[0];
+            this.e = iArr[length - 1];
+            this.c = -1.0f;
+        }
+        return z;
+    }
+
+    public final boolean j() {
+        return !(this.i instanceof gq);
+    }
+
+    public final void k(float f, float f2, float f3) {
+        if (f > 0.0f) {
+            if (f2 > f) {
+                if (f3 > 0.0f) {
+                    this.a = 1;
+                    this.d = f;
+                    this.e = f2;
+                    this.c = f3;
+                    this.g = false;
+                    return;
+                }
+                throw new IllegalArgumentException("The auto-size step granularity (" + f3 + "px) is less or equal to (0px)");
+            }
+            throw new IllegalArgumentException("Maximum auto-size text size (" + f2 + "px) is less or equal to minimum auto-size text size (" + f + "px)");
+        }
+        throw new IllegalArgumentException("Minimum auto-size text size (" + f + "px) is less or equal to (0px)");
     }
 }

@@ -1,32 +1,26 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class g0d implements Runnable {
-    public final byte a;
-    public final WalletEngine2 b;
-    public final fkc c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class g0d extends FrameLayout {
+    public final j0d a;
 
-    public g0d(WalletEngine2 walletEngine2, fkc fkcVar, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = fkcVar;
+    public g0d(j0d j0dVar, Context context) {
+        super(context);
+        this.a = j0dVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        fkc fkcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$33(fkcVar);
-                return;
-            case 1:
-                walletEngine2.lambda$prepareSendNFT$27(fkcVar);
-                return;
-            default:
-                walletEngine2.lambda$balance$17(fkcVar);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        c3d c3dVar = this.a.j;
+        c3dVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (c3dVar.d()) {
+            postInvalidateOnAnimation();
         }
     }
 }

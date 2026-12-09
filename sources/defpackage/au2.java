@@ -1,67 +1,85 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
-public final class au2 extends yt2 {
-    public final float d;
-    public final int e;
-    public volatile float f;
+import android.view.View;
+import java.util.HashMap;
+public abstract class au2 {
+    public int a = 1;
+    public Object b;
+    public Object c;
 
-    public au2(String str, int i, float f) {
-        super(str);
-        this.d = f;
-        this.e = i;
-        this.f = f;
+    public abstract int a(View view);
+
+    public abstract int b(View view);
+
+    public abstract int c(View view);
+
+    public abstract int d(View view);
+
+    public abstract int e();
+
+    public abstract int f();
+
+    public abstract int g();
+
+    public abstract int h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract int k();
+
+    public abstract int l(View view);
+
+    public abstract int m(View view);
+
+    public final void n() {
+        this.a = 2;
     }
 
-    @Override
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
-            float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
-            if (!Float.isNaN(f) && !Float.isInfinite(f)) {
-                float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
-                if (max != this.f) {
-                    this.f = max;
-                    editor.putFloat(e(), max);
-                    return true;
-                }
-                return false;
+    public final void o(String str) {
+        this.b = str;
+    }
+
+    public abstract void p(int i);
+
+    public final void q(ou2 ou2Var, du2 du2Var) {
+        String str = (String) this.c;
+        if (str != null && !str.isEmpty()) {
+            du2Var.b = (String) this.c;
+        }
+        HashMap hashMap = ou2Var.a;
+        String str2 = du2Var.a;
+        if (!hashMap.containsKey(str2)) {
+            if (ou2Var.b.add(du2Var.e())) {
+                hashMap.put(str2, du2Var);
+                return;
+            } else {
+                pb5.p(du2Var.e(), "Config storage key used twice: ");
+                return;
             }
-            return false;
         }
-        return false;
+        bqb.d(k10.i("Config key registered twice: ", str2));
     }
 
-    @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e == 2) {
-            float f = this.f;
-            float f2 = this.d;
-            if (f != f2) {
-                this.f = f2;
-                editor.remove(e());
-                return true;
-            }
-            return false;
+    public final void r(boolean z, Number number) {
+        if (z) {
+            return;
         }
-        return false;
+        String s = s();
+        throw new IllegalStateException("Config key " + s + ": default " + number + " is outside its range");
     }
 
-    @Override
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
-        } catch (ClassCastException e) {
-            if4.g(e, true);
-            this.f = this.d;
+    public final String s() {
+        String str = (String) this.b;
+        if (str != null && !str.isEmpty()) {
+            return (String) this.b;
         }
+        bqb.d("Config key without a name");
+        return null;
     }
 
-    public final float f() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
+    public final void t(String str) {
+        this.c = str;
     }
 }

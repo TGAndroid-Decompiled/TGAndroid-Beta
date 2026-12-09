@@ -1,23 +1,25 @@
 package defpackage;
+
+import java.util.concurrent.atomic.AtomicBoolean;
 public final class co0 implements Runnable {
     public final byte a;
-    public final go0 b;
+    public final AtomicBoolean b;
 
-    public co0(go0 go0Var, byte b) {
+    public co0(AtomicBoolean atomicBoolean, byte b) {
         this.a = b;
-        this.b = go0Var;
+        this.b = atomicBoolean;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        go0 go0Var = this.b;
+        AtomicBoolean atomicBoolean = this.b;
         switch (b) {
             case 0:
-                go0Var.dismiss();
+                atomicBoolean.set(true);
                 return;
             default:
-                go0Var.onBackPressed();
+                atomicBoolean.set(true);
                 return;
         }
     }

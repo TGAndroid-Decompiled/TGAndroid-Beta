@@ -1,87 +1,96 @@
 package defpackage;
-public final class w90 extends z13 {
-    public final long a;
+public final class w90 extends p13 {
+    public final String a;
     public final String b;
-    public final y90 c;
-    public final ia0 d;
-    public final ja0 e;
-    public final na0 f;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public w90(long j, String str, y90 y90Var, ia0 ia0Var, ja0 ja0Var, na0 na0Var) {
-        this.a = j;
-        this.b = str;
-        this.c = y90Var;
-        this.d = ia0Var;
-        this.e = ja0Var;
-        this.f = na0Var;
-    }
-
-    public final v90 a() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.b = this.b;
-        obj.c = this.c;
-        obj.d = this.d;
-        obj.e = this.e;
-        obj.f = this.f;
-        obj.g = (byte) 1;
-        return obj;
+    public w90(String str, String str2, String str3, String str4, String str5, String str6) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = str6;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof z13) {
-                w90 w90Var = (w90) ((z13) obj);
-                if (this.a == w90Var.a && this.b.equals(w90Var.b) && this.c.equals(w90Var.c) && this.d.equals(w90Var.d)) {
-                    ja0 ja0Var = w90Var.e;
-                    ja0 ja0Var2 = this.e;
-                    if (ja0Var2 == null) {
-                        if (ja0Var != null) {
-                            return false;
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof p13) {
+            w90 w90Var = (w90) ((p13) obj);
+            if (this.a.equals(w90Var.a) && this.b.equals(w90Var.b)) {
+                String str = w90Var.c;
+                String str2 = this.c;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    String str3 = w90Var.d;
+                    String str4 = this.d;
+                    if (str4 != null ? str4.equals(str3) : str3 == null) {
+                        String str5 = w90Var.e;
+                        String str6 = this.e;
+                        if (str6 != null ? str6.equals(str5) : str5 == null) {
+                            String str7 = w90Var.f;
+                            String str8 = this.f;
+                            if (str8 != null ? str8.equals(str7) : str7 == null) {
+                                return true;
+                            }
                         }
-                    } else if (!ja0Var2.equals(ja0Var)) {
-                        return false;
-                    }
-                    na0 na0Var = w90Var.f;
-                    na0 na0Var2 = this.f;
-                    if (na0Var2 == null) {
-                        if (na0Var == null) {
-                            return true;
-                        }
-                        return false;
-                    } else if (na0Var2.equals(na0Var)) {
-                        return true;
-                    } else {
-                        return false;
                     }
                 }
-                return false;
             }
-            return false;
         }
-        return true;
+        return false;
     }
 
     public final int hashCode() {
         int hashCode;
-        long j = this.a;
-        int hashCode2 = (((((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4 = (((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
         int i = 0;
-        ja0 ja0Var = this.e;
-        if (ja0Var == null) {
+        String str = this.c;
+        if (str == null) {
             hashCode = 0;
         } else {
-            hashCode = ja0Var.hashCode();
+            hashCode = str.hashCode();
         }
-        int i2 = (hashCode2 ^ hashCode) * 1000003;
-        na0 na0Var = this.f;
-        if (na0Var != null) {
-            i = na0Var.hashCode();
+        int i2 = (hashCode4 ^ hashCode) * (-721379959);
+        String str2 = this.d;
+        if (str2 == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = str2.hashCode();
         }
-        return i2 ^ i;
+        int i3 = (i2 ^ hashCode2) * 1000003;
+        String str3 = this.e;
+        if (str3 == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = str3.hashCode();
+        }
+        int i4 = (i3 ^ hashCode3) * 1000003;
+        String str4 = this.f;
+        if (str4 != null) {
+            i = str4.hashCode();
+        }
+        return i4 ^ i;
     }
 
     public final String toString() {
-        return "Event{timestamp=" + this.a + ", type=" + this.b + ", app=" + this.c + ", device=" + this.d + ", log=" + this.e + ", rollouts=" + this.f + "}";
+        StringBuilder sb = new StringBuilder("Application{identifier=");
+        sb.append(this.a);
+        sb.append(", version=");
+        sb.append(this.b);
+        sb.append(", displayVersion=");
+        sb.append(this.c);
+        sb.append(", organization=null, installationUuid=");
+        sb.append(this.d);
+        sb.append(", developmentPlatform=");
+        sb.append(this.e);
+        sb.append(", developmentPlatformVersion=");
+        return k10.k(sb, this.f, "}");
     }
 }

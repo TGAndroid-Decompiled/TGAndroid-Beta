@@ -1,228 +1,382 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-public final class qd0 extends z1 {
-    public static final xu4 E;
-    public static final xu4 b;
-    public static final xu4 c;
-    public static final xu4 d;
-    public static final xu4 e;
-    public static final xu4 f;
-    public static final xu4 h;
-    public static final xu4 n;
-    public static final xu4 r;
-    public static final xu4 s;
-    public static final xu4 w;
-    public static final xu4 x;
-    public static final xu4 y;
-    public rd0 a;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.view.View;
+import java.util.Random;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class qd0 {
+    public float A;
+    public boolean B;
+    public boolean a;
+    public boolean d;
+    public ValueAnimator f;
+    public boolean g;
+    public Runnable j;
+    public int k;
+    public boolean l;
+    public final boolean m;
+    public int n;
+    public int o;
+    public int p;
+    public final View r;
+    public int s;
+    public boolean w;
+    public boolean x;
+    public seb y;
+    public final Random z;
+    public final pd0[] b = new pd0[3];
+    public final pd0[] c = new pd0[3];
+    public float e = 1.0f;
+    public final Paint h = new Paint(1);
+    public final Paint i = new Paint(1);
+    public int q = bm.M(1.67f);
+    public float t = 0.8f;
+    public float u = 1.0f;
+    public short v = 220;
 
-    static {
-        ya4 ya4Var = new ya4(qd0.class, "AvcConfigurationBox.java");
-        ya4Var.e(ya4Var.d("getConfigurationVersion", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        ya4Var.e(ya4Var.d("getAvcProfileIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        e = ya4Var.e(ya4Var.d("setAvcLevelIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "avcLevelIndication", "void"));
-        f = ya4Var.e(ya4Var.d("setLengthSizeMinusOne", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "lengthSizeMinusOne", "void"));
-        h = ya4Var.e(ya4Var.d("setSequenceParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "sequenceParameterSets", "void"));
-        n = ya4Var.e(ya4Var.d("setPictureParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "pictureParameterSets", "void"));
-        ya4Var.e(ya4Var.d("getChromaFormat", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        r = ya4Var.e(ya4Var.d("setChromaFormat", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "chromaFormat", "void"));
-        ya4Var.e(ya4Var.d("getBitDepthLumaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        s = ya4Var.e(ya4Var.d("setBitDepthLumaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "bitDepthLumaMinus8", "void"));
-        ya4Var.e(ya4Var.d("getBitDepthChromaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        w = ya4Var.e(ya4Var.d("setBitDepthChromaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "bitDepthChromaMinus8", "void"));
-        ya4Var.e(ya4Var.d("getProfileCompatibility", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        ya4Var.e(ya4Var.d("getSequenceParameterSetExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
-        ya4Var.e(ya4Var.d("setSequenceParameterSetExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "sequenceParameterSetExts", "void"));
-        ya4Var.e(ya4Var.d("hasExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "boolean"));
-        ya4Var.e(ya4Var.d("setHasExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "boolean", "hasExts", "void"));
-        x = ya4Var.e(ya4Var.d("getContentSize", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "long"));
-        y = ya4Var.e(ya4Var.d("getContent", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.nio.ByteBuffer", "byteBuffer", "void"));
-        ya4Var.e(ya4Var.d("getSPS", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "[Ljava.lang.String;"));
-        ya4Var.e(ya4Var.d("getPPS", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "[Ljava.lang.String;"));
-        ya4Var.e(ya4Var.d("getavcDecoderConfigurationRecord", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "com.mp4parser.iso14496.part15.AvcDecoderConfigurationRecord"));
-        E = ya4Var.e(ya4Var.d("toString", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.lang.String"));
-        ya4Var.e(ya4Var.d("getAvcLevelIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        ya4Var.e(ya4Var.d("getLengthSizeMinusOne", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        ya4Var.e(ya4Var.d("getSequenceParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
-        ya4Var.e(ya4Var.d("getPictureParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
-        b = ya4Var.e(ya4Var.d("setConfigurationVersion", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "configurationVersion", "void"));
-        c = ya4Var.e(ya4Var.d("setAvcProfileIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "avcProfileIndication", "void"));
-        d = ya4Var.e(ya4Var.d("setProfileCompatibility", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "profileCompatibility", "void"));
+    public qd0(View view, boolean z) {
+        t63 t63Var = t63.f;
+        this.z = new Random();
+        this.r = view;
+        for (int i = 0; i < 3; i++) {
+            pd0[] pd0VarArr = this.b;
+            ?? obj = new Object();
+            pd0VarArr[i] = obj;
+            obj.e = new ImageReceiver(view);
+            ImageReceiver imageReceiver = this.b[i].e;
+            imageReceiver.K0 = true;
+            imageReceiver.q0(bm.M(12.0f));
+            this.b[i].a = new zc0((iwb) null);
+            this.b[i].a.s(bm.M(12.0f));
+            pd0[] pd0VarArr2 = this.c;
+            ?? obj2 = new Object();
+            pd0VarArr2[i] = obj2;
+            obj2.e = new ImageReceiver(view);
+            ImageReceiver imageReceiver2 = this.c[i].e;
+            imageReceiver2.K0 = true;
+            imageReceiver2.q0(bm.M(12.0f));
+            this.c[i].a = new zc0((iwb) null);
+            this.c[i].a.s(bm.M(12.0f));
+        }
+        this.m = z;
+        this.i.setColor(0);
+        this.i.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
-    @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        int i;
-        ?? obj = new Object();
-        obj.f = new ArrayList();
-        obj.g = new ArrayList();
-        obj.h = true;
-        obj.i = 1;
-        obj.j = 0;
-        obj.k = 0;
-        obj.l = new ArrayList();
-        obj.m = 63;
-        obj.n = 7;
-        obj.o = 31;
-        obj.p = 31;
-        obj.q = 31;
-        obj.a = pye.i(byteBuffer);
-        obj.b = pye.a(byteBuffer.get());
-        obj.c = pye.a(byteBuffer.get());
-        obj.d = pye.a(byteBuffer.get());
-        wx7 wx7Var = new wx7(byteBuffer, (byte) 1);
-        obj.m = wx7Var.a(6);
-        obj.e = wx7Var.a(2);
-        obj.n = wx7Var.a(3);
-        int a = wx7Var.a(5);
-        for (int i2 = 0; i2 < a; i2++) {
-            byte[] bArr = new byte[pye.f(byteBuffer)];
-            byteBuffer.get(bArr);
-            obj.f.add(bArr);
-        }
-        long a2 = pye.a(byteBuffer.get());
-        for (int i3 = 0; i3 < a2; i3++) {
-            byte[] bArr2 = new byte[pye.f(byteBuffer)];
-            byteBuffer.get(bArr2);
-            obj.g.add(bArr2);
-        }
-        if (byteBuffer.remaining() < 4) {
-            obj.h = false;
-        }
-        if (obj.h && ((i = obj.b) == 100 || i == 110 || i == 122 || i == 144)) {
-            wx7 wx7Var2 = new wx7(byteBuffer, (byte) 1);
-            obj.o = wx7Var2.a(6);
-            obj.i = wx7Var2.a(2);
-            obj.p = wx7Var2.a(5);
-            obj.j = wx7Var2.a(3);
-            obj.q = wx7Var2.a(5);
-            obj.k = wx7Var2.a(3);
-            long a3 = pye.a(byteBuffer.get());
-            for (int i4 = 0; i4 < a3; i4++) {
-                byte[] bArr3 = new byte[pye.f(byteBuffer)];
-                byteBuffer.get(bArr3);
-                obj.l.add(bArr3);
+    public final void a(boolean z, boolean z2) {
+        pd0[] pd0VarArr;
+        pd0[] pd0VarArr2;
+        if (this.d && z) {
+            pd0[] pd0VarArr3 = new pd0[3];
+            int i = 0;
+            boolean z3 = false;
+            while (true) {
+                pd0VarArr = this.b;
+                pd0VarArr2 = this.c;
+                if (i >= 3) {
+                    break;
+                }
+                pd0VarArr3[i] = pd0VarArr[i];
+                pd0 pd0Var = pd0VarArr[i];
+                long j = pd0Var.g;
+                pd0 pd0Var2 = pd0VarArr2[i];
+                if (j != pd0Var2.g) {
+                    z3 = true;
+                } else {
+                    pd0Var.d = pd0Var2.d;
+                }
+                i++;
             }
-        } else {
-            obj.i = -1;
-            obj.j = -1;
-            obj.k = -1;
-        }
-        this.a = obj;
-    }
-
-    public final void d(int i) {
-        iq1.s(ya4.c(e, this, this, new Integer(i)));
-        this.a.d = i;
-    }
-
-    public final void e(int i) {
-        iq1.s(ya4.c(c, this, this, new Integer(i)));
-        this.a.b = i;
-    }
-
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        iq1.s(ya4.c(y, this, this, byteBuffer));
-        rd0 rd0Var = this.a;
-        rye.f(rd0Var.a, byteBuffer);
-        byteBuffer.put((byte) (rd0Var.b & 255));
-        byteBuffer.put((byte) (rd0Var.c & 255));
-        byteBuffer.put((byte) (rd0Var.d & 255));
-        wx7 wx7Var = new wx7(byteBuffer, (byte) 2);
-        wx7Var.c(rd0Var.m, 6);
-        wx7Var.c(rd0Var.e, 2);
-        wx7Var.c(rd0Var.n, 3);
-        wx7Var.c(rd0Var.g.size(), 5);
-        ArrayList arrayList = rd0Var.f;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            byte[] bArr = (byte[]) obj;
-            rye.d(bArr.length, byteBuffer);
-            byteBuffer.put(bArr);
-        }
-        byteBuffer.put((byte) (rd0Var.g.size() & 255));
-        ArrayList arrayList2 = rd0Var.g;
-        int size2 = arrayList2.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList2.get(i3);
-            i3++;
-            byte[] bArr2 = (byte[]) obj2;
-            rye.d(bArr2.length, byteBuffer);
-            byteBuffer.put(bArr2);
-        }
-        if (rd0Var.h) {
-            int i4 = rd0Var.b;
-            if (i4 == 100 || i4 == 110 || i4 == 122 || i4 == 144) {
-                wx7 wx7Var2 = new wx7(byteBuffer, (byte) 2);
-                wx7Var2.c(rd0Var.o, 6);
-                wx7Var2.c(rd0Var.i, 2);
-                wx7Var2.c(rd0Var.p, 5);
-                wx7Var2.c(rd0Var.j, 3);
-                wx7Var2.c(rd0Var.q, 5);
-                wx7Var2.c(rd0Var.k, 3);
-                ArrayList arrayList3 = rd0Var.l;
-                int size3 = arrayList3.size();
-                while (i < size3) {
-                    Object obj3 = arrayList3.get(i);
-                    i++;
-                    byte[] bArr3 = (byte[]) obj3;
-                    rye.d(bArr3.length, byteBuffer);
-                    byteBuffer.put(bArr3);
+            if (!z3) {
+                this.e = 1.0f;
+                return;
+            }
+            for (int i2 = 0; i2 < 3; i2++) {
+                int i3 = 0;
+                while (true) {
+                    if (i3 < 3) {
+                        if (pd0VarArr[i3].g == pd0VarArr2[i2].g) {
+                            pd0VarArr3[i3] = null;
+                            if (i2 == i3) {
+                                pd0 pd0Var3 = pd0VarArr2[i2];
+                                pd0Var3.i = -1;
+                                lh5 lh5Var = pd0Var3.b;
+                                pd0 pd0Var4 = pd0VarArr[i2];
+                                pd0Var3.b = pd0Var4.b;
+                                pd0Var4.b = lh5Var;
+                            } else {
+                                pd0 pd0Var5 = pd0VarArr2[i2];
+                                pd0Var5.i = 2;
+                                pd0Var5.j = i3;
+                            }
+                        } else {
+                            i3++;
+                        }
+                    } else {
+                        pd0VarArr2[i2].i = 0;
+                        break;
+                    }
                 }
             }
-        }
-    }
-
-    @Override
-    public final long getContentSize() {
-        int i;
-        iq1.s(ya4.b(x, this, this));
-        rd0 rd0Var = this.a;
-        ArrayList arrayList = rd0Var.f;
-        int size = arrayList.size();
-        long j = 6;
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            j = j + 2 + ((byte[]) obj).length;
-        }
-        long j2 = j + 1;
-        ArrayList arrayList2 = rd0Var.g;
-        int size2 = arrayList2.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            Object obj2 = arrayList2.get(i4);
-            i4++;
-            j2 = j2 + 2 + ((byte[]) obj2).length;
-        }
-        if (rd0Var.h && ((i = rd0Var.b) == 100 || i == 110 || i == 122 || i == 144)) {
-            long j3 = j2 + 4;
-            ArrayList arrayList3 = rd0Var.l;
-            int size3 = arrayList3.size();
-            while (i2 < size3) {
-                Object obj3 = arrayList3.get(i2);
-                i2++;
-                j3 = j3 + 2 + ((byte[]) obj3).length;
+            for (int i4 = 0; i4 < 3; i4++) {
+                pd0 pd0Var6 = pd0VarArr3[i4];
+                if (pd0Var6 != null) {
+                    pd0Var6.i = 1;
+                }
             }
-            return j3;
+            ValueAnimator valueAnimator = this.f;
+            if (valueAnimator != null) {
+                valueAnimator.removeAllListeners();
+                this.f.cancel();
+                if (this.w) {
+                    k();
+                    this.w = false;
+                }
+            }
+            this.e = 0.0f;
+            if (z2) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.f = ofFloat;
+                ofFloat.addUpdateListener(new g0(this, (byte) 14));
+                this.f.addListener(new h0(this, (byte) 20));
+                this.f.setDuration(this.v);
+                this.f.setInterpolator(t63.f);
+                this.f.start();
+            } else {
+                this.w = true;
+            }
+            d();
+            return;
         }
-        return j2;
+        this.e = 1.0f;
+        k();
     }
 
-    public final String toString() {
-        z6d b2 = ya4.b(E, this, this);
-        bj9.a().getClass();
-        bj9.b(b2);
-        return "AvcConfigurationBox{avcDecoderConfigurationRecord=" + this.a + '}';
+    public final int b() {
+        float f;
+        int i = this.s;
+        if (i != 0) {
+            return i;
+        }
+        int i2 = this.k;
+        if (i2 != 4 && i2 != 10) {
+            f = 24.0f;
+        } else {
+            f = 32.0f;
+        }
+        return bm.M(f);
+    }
+
+    public final float c() {
+        boolean z;
+        float f;
+        int M;
+        int i = this.k;
+        int i2 = 0;
+        if (i != 4 && i != 10) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (i == 11) {
+            M = bm.M(12.0f);
+        } else {
+            int i3 = this.s;
+            if (i3 != 0) {
+                M = (int) (i3 * this.t);
+            } else {
+                if (z) {
+                    f = 24.0f;
+                } else {
+                    f = 20.0f;
+                }
+                M = bm.M(f);
+            }
+        }
+        int i4 = 0;
+        for (int i5 = 0; i5 < 3; i5++) {
+            if (this.b[i5].g != 0) {
+                i4++;
+            }
+        }
+        int max = Math.max(0, i4 - 1) * M;
+        if (i4 > 0) {
+            i2 = b();
+        }
+        return max + i2;
+    }
+
+    public final void d() {
+        View view = this.r;
+        if (view != null) {
+            view.invalidate();
+        }
+    }
+
+    public final void e() {
+        if (!this.B) {
+            this.B = true;
+            for (int i = 0; i < 3; i++) {
+                this.b[i].e.I();
+                this.c[i].e.I();
+            }
+        }
+    }
+
+    public final void f() {
+        if (this.B) {
+            this.B = false;
+            this.d = false;
+            for (int i = 0; i < 3; i++) {
+                this.b[i].e.K();
+                this.c[i].e.K();
+            }
+            if (this.k == 3) {
+                nwb.F0().a(0.0f);
+            }
+        }
+    }
+
+    public final void g(android.graphics.Canvas r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qd0.g(android.graphics.Canvas):void");
+    }
+
+    public final void h(int i) {
+        zc0 zc0Var;
+        zc0 zc0Var2;
+        for (int i2 = 0; i2 < 3; i2++) {
+            pd0 pd0Var = this.b[i2];
+            if (pd0Var != null && (zc0Var2 = pd0Var.a) != null) {
+                zc0Var2.s(i);
+            }
+            pd0 pd0Var2 = this.c[i2];
+            if (pd0Var2 != null && (zc0Var = pd0Var2.a) != null) {
+                zc0Var.s(i);
+            }
+        }
+    }
+
+    public final void i(int i) {
+        this.n = i;
+        View view = this.r;
+        if (view != null) {
+            view.requestLayout();
+        }
+    }
+
+    public final void j(int i, int i2, TLObject tLObject) {
+        TLRPC.User user;
+        TLRPC.Chat chat;
+        pd0[] pd0VarArr = this.c;
+        pd0 pd0Var = pd0VarArr[i];
+        pd0Var.g = 0L;
+        pd0Var.f = null;
+        if (tLObject == null) {
+            pd0Var.e.g0(null);
+            d();
+            return;
+        }
+        pd0Var.d = -1L;
+        pd0Var.h = tLObject;
+        if (tLObject instanceof TLRPC.GroupCallParticipant) {
+            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) tLObject;
+            pd0Var.f = groupCallParticipant;
+            long C1 = pa7.C1(groupCallParticipant.peer);
+            if (gi3.D(C1)) {
+                user = xi7.s1(i2).X1(Long.valueOf(C1));
+                pd0VarArr[i].a.q(user);
+                chat = null;
+            } else {
+                TLRPC.Chat M0 = xi7.s1(i2).M0(Long.valueOf(-C1));
+                pd0VarArr[i].a.p(M0);
+                chat = M0;
+                user = null;
+            }
+            if (this.k == 4) {
+                if (C1 == njc.h(k5.a(i2).a).e()) {
+                    pd0VarArr[i].d = 0L;
+                } else if (this.m) {
+                    pd0VarArr[i].d = groupCallParticipant.lastActiveDate;
+                } else {
+                    pd0VarArr[i].d = groupCallParticipant.active_date;
+                }
+            } else {
+                pd0VarArr[i].d = groupCallParticipant.active_date;
+            }
+            pd0VarArr[i].g = C1;
+        } else if (tLObject instanceof TLRPC.User) {
+            TLRPC.User user2 = (TLRPC.User) tLObject;
+            if (user2.self && this.a) {
+                pd0Var.a.f(1);
+                pd0VarArr[i].a.p = 0.6f;
+            } else {
+                pd0Var.a.f(0);
+                zc0 zc0Var = pd0VarArr[i].a;
+                zc0Var.p = 1.0f;
+                zc0Var.q(user2);
+            }
+            pd0VarArr[i].g = user2.id;
+            user = user2;
+            chat = null;
+        } else if (tLObject instanceof TLRPC.Chat) {
+            chat = (TLRPC.Chat) tLObject;
+            pd0Var.a.f(0);
+            zc0 zc0Var2 = pd0VarArr[i].a;
+            zc0Var2.p = 1.0f;
+            zc0Var2.p(chat);
+            pd0VarArr[i].g = -chat.id;
+            user = null;
+        } else {
+            user = null;
+            chat = null;
+        }
+        int b = b();
+        if (tLObject instanceof TL_stories.StoryItem) {
+            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) tLObject;
+            pd0VarArr[i].g = storyItem.id;
+            TLRPC.MessageMedia messageMedia = storyItem.media;
+            TLRPC.Document document = messageMedia.document;
+            if (document != null) {
+                TLRPC.PhotoSize x = hf4.x(document.thumbs, 50, true, null, false);
+                pd0VarArr[i].e.Z(ws5.c(hf4.x(storyItem.media.document.thumbs, 50, true, x, true), storyItem.media.document), bh4.m(b, b, "_"), ws5.c(x, storyItem.media.document), bh4.m(b, b, "_"), null, 0L, null, storyItem, 0);
+            } else {
+                TLRPC.Photo photo = messageMedia.photo;
+                if (photo != null) {
+                    TLRPC.PhotoSize x2 = hf4.x(photo.sizes, 50, true, null, false);
+                    pd0VarArr[i].e.Z(ws5.i(hf4.x(storyItem.media.photo.sizes, 50, true, x2, true), storyItem.media.photo), bh4.m(b, b, "_"), ws5.i(x2, storyItem.media.photo), bh4.m(b, b, "_"), null, 0L, null, storyItem, 0);
+                }
+            }
+        } else if (user != null) {
+            if (user.self && this.a) {
+                pd0 pd0Var2 = pd0VarArr[i];
+                pd0Var2.e.g0(pd0Var2.a);
+            } else {
+                pd0 pd0Var3 = pd0VarArr[i];
+                pd0Var3.e.U(user, pd0Var3.a, null);
+            }
+        } else {
+            pd0 pd0Var4 = pd0VarArr[i];
+            pd0Var4.e.U(chat, pd0Var4.a, null);
+        }
+        pd0VarArr[i].e.q0(b / 2);
+        float f = b;
+        pd0VarArr[i].e.i0(0.0f, 0.0f, f, f);
+        d();
+    }
+
+    public final void k() {
+        for (int i = 0; i < 3; i++) {
+            pd0[] pd0VarArr = this.b;
+            pd0 pd0Var = pd0VarArr[i];
+            pd0[] pd0VarArr2 = this.c;
+            pd0VarArr[i] = pd0VarArr2[i];
+            pd0VarArr2[i] = pd0Var;
+        }
     }
 }

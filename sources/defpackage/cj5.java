@@ -1,52 +1,57 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class cj5 extends AnimatorListenerAdapter {
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class cj5 implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final dj5 c;
+    public final ej5 b;
+    public final String c;
+    public final int d;
 
-    public cj5(dj5 dj5Var, boolean z, byte b) {
+    public cj5(ej5 ej5Var, String str, int i, byte b) {
         this.a = b;
-        this.c = dj5Var;
-        this.b = z;
+        this.b = ej5Var;
+        this.c = str;
+        this.d = i;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        nw1 nw1Var;
-        xu xuVar;
-        byte b = this.a;
-        float f = 0.0f;
-        boolean z = this.b;
-        dj5 dj5Var = this.c;
-        switch (b) {
+    public final void run() {
+        long j;
+        ArrayList arrayList = null;
+        switch (this.a) {
             case 0:
-                if (z) {
-                    f = 1.0f;
-                }
-                dj5Var.x = f;
-                dj5Var.e.setTranslationY(f * ul.M(48.0f));
-                dj5Var.e.setPadding(0, 0, 0, (int) (dj5Var.x * ul.M(48.0f)));
-                return;
-            default:
-                if (z) {
-                    f = 1.0f;
-                }
-                dj5Var.F = f;
-                dj5Var.n.setScaleX(ul.T1(0.95f, 1.0f, f));
-                dj5Var.n.setScaleY(ul.T1(0.95f, 1.0f, dj5Var.F));
-                ps1 ps1Var = dj5Var.f;
-                if (ps1Var != null && (nw1Var = ps1Var.a) != null && (xuVar = nw1Var.a4) != null) {
-                    xuVar.setScaleX(ul.T1(1.0f, 0.95f, dj5Var.F));
-                    dj5Var.f.a.a4.setScaleY(ul.T1(1.0f, 0.95f, dj5Var.F));
-                }
-                dj5Var.h.setAlpha(dj5Var.F);
-                if (!z) {
-                    dj5Var.h.setVisibility(8);
+                ej5 ej5Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                if (ej5Var.e != null) {
+                    ej5Var.e = null;
+                    bm.f3(new cj5(ej5Var, str, i, (byte) 1));
                     return;
                 }
+                return;
+            default:
+                ej5 ej5Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                ej5Var2.e = null;
+                if (!we2.T(ej5Var2.x.L1) && ej5Var2.x.M1 != null) {
+                    arrayList = new ArrayList(ej5Var2.x.M1.participants.participants);
+                }
+                ArrayList arrayList2 = arrayList;
+                if (arrayList2 != null) {
+                    Utilities.g.b(new av6(ej5Var2, str2, i2, arrayList2, (byte) 27));
+                } else {
+                    ej5Var2.h = false;
+                }
+                p3a p3aVar = ej5Var2.d;
+                boolean w = we2.w(3, ej5Var2.x.L1);
+                if (we2.T(ej5Var2.x.L1)) {
+                    j = ej5Var2.x.L1.id;
+                } else {
+                    j = 0;
+                }
+                p3aVar.g(str2, w, false, true, false, j, false, 2, i2);
                 return;
         }
     }

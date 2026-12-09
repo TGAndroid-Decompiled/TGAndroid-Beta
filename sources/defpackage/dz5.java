@@ -1,25 +1,18 @@
 package defpackage;
-public final class dz5 extends rhc {
-    public final Object b;
-    public boolean c;
+public final class dz5 extends z06 {
+    public final fv4 e;
 
-    public dz5(Object obj) {
-        super((byte) 0);
-        this.b = obj;
+    public dz5(fv4 fv4Var) {
+        this.e = fv4Var;
     }
 
     @Override
-    public final boolean hasNext() {
-        return !this.c;
+    public final boolean k() {
+        return false;
     }
 
     @Override
-    public final Object next() {
-        if (!this.c) {
-            this.c = true;
-            return this.b;
-        }
-        ka5.n();
-        return null;
+    public final void l(Throwable th) {
+        this.e.invoke(th);
     }
 }

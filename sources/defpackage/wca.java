@@ -1,37 +1,21 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class wca implements Runnable {
-    public final byte a;
-    public final vea b;
-    public final TLRPC.Message c;
-    public final boolean d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class wca extends FrameLayout {
+    public final float a;
 
-    public wca(vea veaVar, TLRPC.Message message, boolean z, byte b) {
-        this.a = b;
-        this.b = veaVar;
-        this.c = message;
-        this.d = z;
+    public wca(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        TLRPC.Message message = this.c;
-        vea veaVar = this.b;
-        switch (b) {
-            case 0:
-                veaVar.c0(message.id);
-                veaVar.h0(message.id, z);
-                return;
-            case 1:
-                veaVar.c0(message.id);
-                veaVar.h0(message.id, z);
-                return;
-            default:
-                veaVar.f0(message, z);
-                return;
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 }

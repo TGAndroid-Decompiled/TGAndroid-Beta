@@ -1,82 +1,73 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.KeyEvent;
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class zj1 implements RequestDelegate {
+public final class zj1 implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final vk1 b;
 
-    public zj1(py3 py3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
-        this.a = (byte) 4;
-        this.c = py3Var;
-        this.b = z;
-        this.d = tL_messages_getInlineBotResults;
-        this.e = str;
+    public zj1(vk1 vk1Var, byte b) {
+        this.a = b;
+        this.b = vk1Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
+        boolean z;
         byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.e;
-        Object obj3 = this.c;
+        boolean z2 = false;
+        vk1 vk1Var = this.b;
         switch (b) {
             case 0:
-                ul.e3(new cea((KeyEvent.Callback) ((pk1) obj3), tL_error, (Object) ((TwoStepVerificationActivity) obj), (Object) ((Activity) obj2), this.b, tLObject, (byte) 2));
+                v11.u(vk1Var.getContext(), kh6.M0(2131748139, null));
                 return;
             case 1:
-                ul.e3(new pf7((Object) ((gw1) obj3), (Object) ((jr1) obj), (Object) tLObject, (Object) ((wn1) obj2), this.b, (byte) 7));
+                v11.u(vk1Var.getContext(), kh6.M0(2131748105, null));
                 return;
             case 2:
-                ul.e3(new cea((lb2) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
+                gic gicVar = vk1Var.X0;
+                if (gicVar != null) {
+                    boolean z3 = vk1Var.f0;
+                    if (vk1Var.R0 != -1) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    bic bicVar = gicVar.h3;
+                    if (z == vk1Var.a1.a()) {
+                        z2 = true;
+                    }
+                    bicVar.O(z2);
+                    if (z3 && vk1Var.R0 != -1) {
+                        vk1Var.a();
+                        return;
+                    }
+                    return;
+                }
                 return;
             case 3:
-                ul.e3(new cea((l33) obj3, tLObject, (g61) obj, this.b, (HashSet) obj2, tL_error));
+                vk1Var.k1 = vk1Var.j1;
                 return;
             case 4:
-                ul.e3(new pf7((py3) obj3, tLObject, this.b, (TLRPC.TL_messages_getInlineBotResults) obj, (String) obj2, (byte) 11));
+                vk1Var.J0.setLoading(false);
                 return;
             case 5:
-                ul.e3(new pf7((e44) obj3, (String) obj, this.b, (String) obj2, tLObject, (byte) 12));
+                vk1Var.Y0.setVisibility(8);
                 return;
             case 6:
-                ul.e3(new pf7((ua4) obj3, tLObject, (TLRPC.TL_textWithEntities) obj, this.b, (wd) obj2, (byte) 13));
+                vk1Var.Y0.setVisibility(8);
                 return;
             default:
-                ul.e3(new cea((KeyEvent.Callback) ((m2b) obj3), tL_error, (Object) ((z85) obj2), (Object) ((TwoStepVerificationActivity) obj), this.b, tLObject, (byte) 14));
+                int i = vk1Var.o0;
+                bm.r(vk1Var.s1);
+                if (vk1Var.j1 != vk1Var.k1) {
+                    TLRPC.TL_channels_restrictSponsoredMessages tL_channels_restrictSponsoredMessages = new TLRPC.TL_channels_restrictSponsoredMessages();
+                    tL_channels_restrictSponsoredMessages.channel = xi7.s1(i).h1(-vk1Var.p0);
+                    tL_channels_restrictSponsoredMessages.restricted = vk1Var.j1;
+                    ConnectionsManager.getInstance(i).sendRequest(tL_channels_restrictSponsoredMessages, new dk1(vk1Var, (byte) 0));
+                    return;
+                }
                 return;
         }
-    }
-
-    public zj1(m2b m2bVar, z85 z85Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
-        this.a = (byte) 7;
-        this.c = m2bVar;
-        this.e = z85Var;
-        this.d = twoStepVerificationActivity;
-        this.b = z;
-    }
-
-    public zj1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = z;
-    }
-
-    public zj1(Object obj, Object obj2, boolean z, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
-        this.e = obj3;
     }
 }

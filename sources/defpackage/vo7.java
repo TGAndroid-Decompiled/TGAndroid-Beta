@@ -1,16 +1,22 @@
 package defpackage;
-public final class vo7 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
 
-    public vo7(int i, int i2, int i3, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
+import java.io.FileOutputStream;
+public final class vo7 extends hz2 {
+    public FileOutputStream a;
+    public long b;
+    public Object c;
+    public final yje d;
+    public int e;
+
+    public vo7(yje yjeVar, gz2 gz2Var) {
+        super(gz2Var);
+        this.d = yjeVar;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.h(null, this);
     }
 }

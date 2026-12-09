@@ -1,39 +1,17 @@
 package defpackage;
+public final class l0e implements sy7 {
+    public static final l0e a = new Object();
 
-import android.os.IBinder;
-import android.os.Messenger;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class l0e implements Parcelable {
-    public static final Parcelable.Creator<l0e> CREATOR = new pmd((byte) 17);
-    public final Messenger a;
-
-    public l0e(IBinder iBinder) {
-        this.a = new Messenger(iBinder);
+    static {
+        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)));
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != null) {
-            try {
-                return this.a.getBinder().equals(((l0e) obj).a.getBinder());
-            } catch (ClassCastException unused) {
-                return false;
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.getBinder().hashCode();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStrongBinder(this.a.getBinder());
+        throw new ClassCastException();
     }
 }

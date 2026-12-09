@@ -1,26 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class vaa {
-    public final byte a;
-    public final TL_stories.StoryView b;
-    public final TL_stories.StoryReaction c;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class vaa extends FrameLayout {
+    public final iwb a;
+    public final TextView b;
 
-    public vaa(TL_stories.StoryView storyView) {
-        this.a = (byte) 1;
-        this.b = storyView;
-        this.c = null;
+    public vaa(Context context, iwb iwbVar) {
+        super(context);
+        int i;
+        this.a = iwbVar;
+        lxb.h(nwb.e7, iwbVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        lu2.s(textView, 1, 14.0f);
+        lxb.X(textView, nwb.f7, iwbVar);
+        if (kh6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        addView(textView, k1f.d(-1, -1.0f, (kh6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
-    public vaa(int i) {
-        this.a = i;
-        this.b = null;
-        this.c = null;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), 1073741824));
     }
 
-    public vaa(TL_stories.StoryReaction storyReaction) {
-        this.a = (byte) 1;
-        this.b = null;
-        this.c = storyReaction;
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        lxb.X(this.b, i, this.a);
     }
 }

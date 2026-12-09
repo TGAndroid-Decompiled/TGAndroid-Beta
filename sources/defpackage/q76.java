@@ -1,6 +1,16 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicBoolean;
-public abstract class q76 {
-    public static final AtomicBoolean a = new AtomicBoolean(false);
+import j$.util.function.Consumer$CC;
+import java.util.function.Consumer;
+import org.telegram.ui.LaunchActivity;
+public final class q76 implements Consumer {
+    @Override
+    public final void accept(Object obj) {
+        ((Boolean) obj).getClass();
+        String str = LaunchActivity.C1;
+    }
+
+    public final Consumer andThen(Consumer consumer) {
+        return Consumer$CC.$default$andThen(this, consumer);
+    }
 }

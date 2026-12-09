@@ -1,33 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class wf4 implements Runnable {
-    public final byte a;
-    public final eg4 b;
-    public final TLRPC.TL_messages_sendMultiMedia c;
-    public final Object[] d;
+import java.io.File;
+import java.util.concurrent.atomic.AtomicBoolean;
+public class wf4 implements rl2 {
+    public final File a;
+    public final sga b;
+    public final AtomicBoolean c;
 
-    public wf4(eg4 eg4Var, TLRPC.TL_messages_sendMultiMedia tL_messages_sendMultiMedia, Object[] objArr, byte b) {
-        this.a = b;
-        this.b = eg4Var;
-        this.c = tL_messages_sendMultiMedia;
-        this.d = objArr;
+    public wf4(File file, sga sgaVar) {
+        sgaVar.getClass();
+        this.a = file;
+        this.b = sgaVar;
+        this.c = new AtomicBoolean(false);
+    }
+
+    public static java.lang.Object a(defpackage.wf4 r7, defpackage.hz2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wf4.a(wf4, hz2):java.lang.Object");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = this.d;
-        eg4 eg4Var = this.b;
-        switch (b) {
-            case 0:
-                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
-                eg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (hea) objArr[4], booleanValue);
-                return;
-            default:
-                eg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (hea) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                return;
-        }
+    public final void close() {
+        this.c.set(true);
     }
 }

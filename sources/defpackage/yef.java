@@ -1,57 +1,11 @@
 package defpackage;
 public abstract class yef {
-    public static String a(iqd iqdVar) {
-        String str;
-        StringBuilder sb = new StringBuilder(iqdVar.size());
-        for (int i = 0; i < iqdVar.size(); i++) {
-            int j = iqdVar.j(i);
-            if (j != 34) {
-                if (j != 39) {
-                    if (j != 92) {
-                        switch (j) {
-                            case 7:
-                                str = "\\a";
-                                break;
-                            case 8:
-                                str = "\\b";
-                                break;
-                            case 9:
-                                str = "\\t";
-                                break;
-                            case 10:
-                                str = "\\n";
-                                break;
-                            case 11:
-                                str = "\\v";
-                                break;
-                            case 12:
-                                str = "\\f";
-                                break;
-                            case 13:
-                                str = "\\r";
-                                break;
-                            default:
-                                if (j < 32 || j > 126) {
-                                    sb.append('\\');
-                                    sb.append((char) (((j >>> 6) & 3) + 48));
-                                    sb.append((char) (((j >>> 3) & 7) + 48));
-                                    j = (j & 7) + 48;
-                                }
-                                sb.append((char) j);
-                                continue;
-                                break;
-                        }
-                    } else {
-                        str = "\\\\";
-                    }
-                } else {
-                    str = "\\'";
-                }
-            } else {
-                str = "\\\"";
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                c9d.i(op9.k(i2, "at index "));
+                return;
             }
-            sb.append(str);
         }
-        return sb.toString();
     }
 }

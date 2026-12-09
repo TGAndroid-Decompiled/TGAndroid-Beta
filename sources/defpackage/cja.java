@@ -1,47 +1,82 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReference;
-public final class cja {
-    public final mzb a;
-    public final s93 b;
-    public final AtomicReference c;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+public final class cja extends AbstractSet {
+    public final ou5 a;
+    public final ou5 b;
 
-    public cja(oz2 oz2Var, mzb mzbVar, s93 s93Var) {
-        oz2Var.getClass();
-        mzbVar.getClass();
-        s93Var.getClass();
-        this.a = mzbVar;
-        this.b = s93Var;
-        this.c = new AtomicReference();
-        e3e.b(cne.a(oz2Var), new aja(this, null, (byte) 0));
+    public cja(ou5 ou5Var, ou5 ou5Var2) {
+        this.a = ou5Var;
+        this.b = ou5Var2;
     }
 
-    public final qga a() {
-        AtomicReference atomicReference = this.c;
-        if (atomicReference.get() == null) {
-            Object a = z2e.a(new aja(this, null, (byte) 1));
-            while (!atomicReference.compareAndSet(null, a) && atomicReference.get() == null) {
-            }
-        }
-        Object obj = atomicReference.get();
-        obj.getClass();
-        return (qga) obj;
+    @Override
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public final boolean b() {
-        Long l = a().e;
-        Integer num = a().d;
-        if (l != null && num != null) {
-            this.a.getClass();
-            if (mzb.a().c - l.longValue() < num.intValue()) {
-                return false;
-            }
+    @Override
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.a.contains(obj) && this.b.contains(obj)) {
             return true;
         }
-        return true;
+        return false;
     }
 
-    public final java.lang.Object c(defpackage.qga r5, defpackage.cz2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cja.c(qga, cz2):java.lang.Object");
+    @Override
+    public final boolean containsAll(Collection collection) {
+        if (this.a.containsAll(collection) && this.b.containsAll(collection)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return Collections.disjoint(this.b, this.a);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new d06(this);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int size() {
+        int i = 0;
+        for (Object obj : this.a) {
+            if (this.b.contains(obj)) {
+                i++;
+            }
+        }
+        return i;
     }
 }

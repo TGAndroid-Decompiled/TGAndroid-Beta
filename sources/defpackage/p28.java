@@ -1,28 +1,46 @@
 package defpackage;
-public final class p28 implements Runnable {
-    public final byte a;
-    public final oib b;
 
-    public p28(oib oibVar, byte b) {
-        this.a = b;
-        this.b = oibVar;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+public final class p28 extends TextView {
+    public final q28 a;
+
+    public p28(q28 q28Var, Context context, int i) {
+        super(context);
+        this.a = q28Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        oib oibVar = this.b;
-        switch (b) {
-            case 0:
-                f38 f38Var = oibVar.O1;
-                if (f38Var != null) {
-                    f38Var.D0();
-                    return;
-                }
-                return;
-            default:
-                oibVar.e2.q1.setVisibility(8);
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        q28 q28Var = this.a;
+        if (q28Var.e.getAdapter() instanceof u34) {
+            ((u34) q28Var.e.getAdapter()).getClass();
         }
+    }
+
+    @Override
+    public final void setSelected(boolean z) {
+        float f;
+        float f2;
+        super.setSelected(z);
+        Drawable background = getBackground();
+        q28 q28Var = this.a;
+        if (background != null) {
+            if (z) {
+                f2 = 0.1f;
+            } else {
+                f2 = 0.05f;
+            }
+            nwb.H1(background, q28Var.b(f2), true);
+        }
+        if (z) {
+            f = 0.8f;
+        } else {
+            f = 0.6f;
+        }
+        setTextColor(q28Var.b(f));
     }
 }

@@ -1,19 +1,16 @@
 package defpackage;
-public final class oad extends nad {
-    public oad() {
+
+import android.text.TextPaint;
+import java.util.ArrayList;
+public final class oad {
+    public static final TextPaint b = new TextPaint();
+    public final ArrayList a;
+
+    public oad(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
-    @Override
-    public void c(int i, uu5 uu5Var) {
-        this.c.setInsets(yad.a(i), uu5Var.d());
-    }
-
-    @Override
-    public void i(int i, boolean z) {
-        this.c.setVisible(yad.a(i), z);
-    }
-
-    public oad(zad zadVar) {
-        super(zadVar);
+    public static defpackage.oad a(java.lang.String r38, defpackage.j1c r39, float r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oad.a(java.lang.String, j1c, float):oad");
     }
 }

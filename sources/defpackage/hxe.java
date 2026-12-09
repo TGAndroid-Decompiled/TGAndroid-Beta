@@ -1,14 +1,12 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class hxe {
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-            return;
-        }
-        parcel.writeInt(0);
+import java.io.IOException;
+public final class hxe extends IOException {
+    public hxe(java.lang.String r3, java.lang.IndexOutOfBoundsException r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hxe.<init>(java.lang.String, java.lang.IndexOutOfBoundsException):void");
+    }
+
+    public hxe(IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
     }
 }

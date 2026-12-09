@@ -1,10 +1,10 @@
 package defpackage;
 public final class ml0 {
-    public final byte[] a;
-    public final byte[] b;
+    public final int a;
+    public int b;
+    public int c;
 
-    public ml0(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
+    public ml0(int i) {
+        this.a = i;
     }
 }

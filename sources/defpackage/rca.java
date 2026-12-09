@@ -1,46 +1,78 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
-public final class rca implements Runnable {
-    public final byte a;
-    public final vea b;
-    public final TLObject c;
-    public final k97 d;
-    public final String e;
-    public final hea f;
-    public final boolean h;
-    public final hea n;
-    public final Object r;
-    public final HashMap s;
-    public final boolean w;
-
-    public rca(vea veaVar, TLObject tLObject, k97 k97Var, String str, hea heaVar, boolean z, hea heaVar2, Object obj, HashMap hashMap, boolean z2, byte b) {
-        this.a = b;
-        this.b = veaVar;
-        this.c = tLObject;
-        this.d = k97Var;
-        this.e = str;
-        this.f = heaVar;
-        this.h = z;
-        this.n = heaVar2;
-        this.r = obj;
-        this.s = hashMap;
-        this.w = z2;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class rca implements mm1 {
+    @Override
+    public final long a() {
+        return 0L;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                return;
-            case 1:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                return;
-            default:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                return;
-        }
+    public final boolean b0(pm1 pm1Var, float f, float f2) {
+        return false;
+    }
+
+    @Override
+    public final long c() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final e v() {
+        return null;
+    }
+
+    @Override
+    public final void H(long j) {
+    }
+
+    @Override
+    public final void I(pm1 pm1Var) {
+    }
+
+    @Override
+    public final void W(pm1 pm1Var) {
+    }
+
+    @Override
+    public final void h(pm1 pm1Var) {
+    }
+
+    @Override
+    public final void n(pm1 pm1Var) {
+    }
+
+    @Override
+    public final void w(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override
+    public final void B(pm1 pm1Var, int i) {
+    }
+
+    @Override
+    public final void j(pm1 pm1Var, String str) {
+    }
+
+    @Override
+    public final void a0(pm1 pm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override
+    public final void l(pm1 pm1Var, int i, int i2) {
+    }
+
+    @Override
+    public final void p(pm1 pm1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override
+    public final void x(pm1 pm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

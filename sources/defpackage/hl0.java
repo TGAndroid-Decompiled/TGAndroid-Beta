@@ -1,10 +1,6 @@
 package defpackage;
-public final class hl0 {
-    public final int a;
-    public int b;
-    public int c;
+public interface hl0 {
+    qd6 F(gz6 gz6Var);
 
-    public hl0(int i) {
-        this.a = i;
-    }
+    qd6 Q(byte[] bArr);
 }

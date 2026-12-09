@@ -1,58 +1,127 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class no2 extends LinearLayout {
-    public final lo2 a;
-    public final lo2 b;
-    public final lo2 c;
-    public final EditTextBoldCursor d;
-    public boolean e;
-    public final oo2 f;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.MotionEvent;
+import android.view.View;
+public final class no2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public byte c;
+    public int d;
+    public final to2 e;
 
-    public no2(oo2 oo2Var, Context context) {
+    public no2(to2 to2Var, Context context) {
         super(context);
-        this.f = oo2Var;
-        setOrientation(1);
-        setPadding(ul.M(14.0f), 0, ul.M(14.0f), 0);
-        lo2 lo2Var = new lo2(oo2Var, context);
-        this.a = lo2Var;
-        lo2Var.a(0);
-        addView(lo2Var, n0f.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
-        lo2 lo2Var2 = new lo2(oo2Var, context);
-        this.b = lo2Var2;
-        lo2Var2.a(1);
-        addView(lo2Var2, n0f.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
-        lo2 lo2Var3 = new lo2(oo2Var, context);
-        this.c = lo2Var3;
-        lo2Var3.a(2);
-        addView(lo2Var3, n0f.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setGravity(21);
-        addView(linearLayout, n0f.c(64.0f, -1));
-        TextView textView = new TextView(context);
-        textView.setTextColor(-1711276033);
-        textView.setTextSize(1, 16.0f);
-        textView.setText(fg6.M0(2131747340, null).toUpperCase());
-        textView.setTypeface(ul.o());
-        linearLayout.addView(textView, n0f.k(0.0f, 0.0f, 8.0f, 0.0f, -2, -2));
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.d = editTextBoldCursor;
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setBackground(svb.b0(ul.M(10.0f), 436207615));
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setTextColor(-1);
-        editTextBoldCursor.setGravity(17);
-        editTextBoldCursor.setSingleLine();
-        editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setImeActionLabel(fg6.M0(2131751312, null), 6);
-        editTextBoldCursor.setTypeface(ul.o());
-        editTextBoldCursor.addTextChangedListener(new mo2(this));
-        editTextBoldCursor.setOnFocusChangeListener(new xt0(this, (byte) 3));
-        editTextBoldCursor.setOnEditorActionListener(new ai((byte) 3));
-        linearLayout.addView(editTextBoldCursor, n0f.o(72, 36));
+        this.e = to2Var;
+        this.a = new Paint(1);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(bm.M(3.0f));
+    }
+
+    public final void a() {
+        int argb;
+        int argb2;
+        byte b = this.c;
+        to2 to2Var = this.e;
+        if (b != 1) {
+            int i = to2Var.l1;
+            if (b != 2) {
+                argb = Color.argb(255, 0, Color.green(i), Color.blue(to2Var.l1));
+                argb2 = Color.argb(255, 255, Color.green(to2Var.l1), Color.blue(to2Var.l1));
+            } else {
+                argb = Color.argb(255, Color.red(i), Color.green(to2Var.l1), 0);
+                argb2 = Color.argb(255, Color.red(to2Var.l1), Color.green(to2Var.l1), 255);
+            }
+        } else {
+            argb = Color.argb(255, Color.red(to2Var.l1), 0, Color.blue(to2Var.l1));
+            argb2 = Color.argb(255, Color.red(to2Var.l1), 255, Color.blue(to2Var.l1));
+        }
+        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{argb, argb2}, (float[]) null, Shader.TileMode.CLAMP));
+    }
+
+    public final void b(float f) {
+        int argb;
+        float M = bm.M(6.0f);
+        float a = r2f.a(((f - M) + (bm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        byte b = this.c;
+        to2 to2Var = this.e;
+        if (b != 1) {
+            int i = to2Var.l1;
+            if (b != 2) {
+                argb = Color.argb(255, (int) (a * 255.0f), Color.green(i), Color.blue(to2Var.l1));
+            } else {
+                argb = Color.argb(255, Color.red(i), Color.green(to2Var.l1), (int) (a * 255.0f));
+            }
+        } else {
+            argb = Color.argb(255, Color.red(to2Var.l1), (int) (a * 255.0f), Color.blue(to2Var.l1));
+        }
+        to2Var.z0(vo2.o(argb, Color.alpha(to2Var.l1)), 4);
+        invalidate();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int green;
+        super.onDraw(canvas);
+        float height = getHeight() / 2.0f;
+        float M = bm.M(6.0f);
+        RectF rectF = bm.P;
+        rectF.set(M, height - M, getWidth() - M, height + M);
+        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), this.a);
+        byte b = this.c;
+        to2 to2Var = this.e;
+        if (b != 1) {
+            int i = to2Var.l1;
+            if (b != 2) {
+                green = Color.red(i);
+            } else {
+                green = Color.blue(i);
+            }
+        } else {
+            green = Color.green(to2Var.l1);
+        }
+        float f = green / 255.0f;
+        float M2 = bm.M(13.0f);
+        Paint paint = this.b;
+        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
+        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
+        canvas.drawCircle(max, height, M2, paint);
+        y28.H1(max, height, strokeWidth, this.d, canvas);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 0) {
+            if (actionMasked != 1) {
+                if (actionMasked != 2) {
+                    if (actionMasked == 3) {
+                        getParent().requestDisallowInterceptTouchEvent(false);
+                    }
+                }
+            } else {
+                b(motionEvent.getX());
+                getParent().requestDisallowInterceptTouchEvent(false);
+            }
+            return true;
+        }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        b(motionEvent.getX());
+        return true;
     }
 }

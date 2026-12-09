@@ -1,17 +1,25 @@
 package defpackage;
-public final class za5 extends ee3 {
-    public final td5 F;
 
-    public za5(td5 td5Var) {
-        this.F = td5Var;
+import android.os.SystemClock;
+public final class za5 {
+    public final uq7 a;
+    public final xa5 b;
+    public final long c = SystemClock.uptimeMillis();
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public Runnable g;
+    public v23 h;
+
+    public za5(uq7 uq7Var, xa5 xa5Var) {
+        this.a = uq7Var;
+        this.b = xa5Var;
     }
 
-    @Override
-    public final void P(ef9 ef9Var) {
-        td5 td5Var = this.F;
-        td5Var.F1.invalidate();
-        td5Var.P3.invalidate();
-        td5Var.b.invalidate();
-        td5Var.A1();
+    public final boolean a() {
+        if (SystemClock.uptimeMillis() - this.c < 700) {
+            return true;
+        }
+        return false;
     }
 }

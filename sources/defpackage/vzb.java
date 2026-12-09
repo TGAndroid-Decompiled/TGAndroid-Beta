@@ -1,43 +1,15 @@
 package defpackage;
-public final class vzb implements Runnable {
-    public final byte a;
-    public final e0c b;
 
-    public vzb(e0c e0cVar, byte b) {
-        this.a = b;
-        this.b = e0cVar;
-    }
+import android.os.Handler;
+import android.os.Looper;
+public abstract class vzb {
+    public static final Handler a = new Handler(Looper.getMainLooper());
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        e0c e0cVar = this.b;
-        switch (b) {
-            case 0:
-                c0c c0cVar = e0cVar.N;
-                if (c0cVar != null) {
-                    long j = c0cVar.a;
-                    if (j > 0) {
-                        e0cVar.I = j;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                yzb yzbVar = e0cVar.a;
-                if (yzbVar != null) {
-                    yzbVar.R1();
-                    return;
-                }
-                return;
-            default:
-                yzb yzbVar2 = e0cVar.a;
-                if (yzbVar2 != null) {
-                    yzbVar2.U();
-                    return;
-                }
-                return;
+    public static void a(Runnable runnable) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            runnable.run();
+        } else {
+            a.post(runnable);
         }
     }
 }

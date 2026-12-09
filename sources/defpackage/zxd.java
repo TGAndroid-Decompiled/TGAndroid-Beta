@@ -1,12 +1,17 @@
 package defpackage;
+public final class zxd implements sy7 {
+    public static final zxd a = new Object();
 
-import java.io.IOException;
-public final class zxd extends IOException {
-    public static zxd a() {
-        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+    static {
+        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)), 4)));
     }
 
-    public static zxd b() {
-        return new IOException("Failed to parse the message.");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

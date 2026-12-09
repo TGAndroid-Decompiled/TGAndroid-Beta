@@ -1,35 +1,58 @@
 package defpackage;
-public final class y27 implements Runnable {
-    public final byte a;
-    public final e37 b;
-    public final in8 c;
 
-    public y27(e37 e37Var, in8 in8Var, byte b) {
-        this.a = b;
-        this.b = e37Var;
-        this.c = in8Var;
+import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+import android.os.RemoteCallbackList;
+import java.util.ArrayList;
+public class y27 {
+    public final MediaSession a;
+    public final x27 b;
+    public final h37 c;
+    public final Bundle e;
+    public tn8 g;
+    public ArrayList h;
+    public iz6 i;
+    public byte j;
+    public int k;
+    public v27 l;
+    public j47 m;
+    public final Object d = new Object();
+    public final RemoteCallbackList f = new RemoteCallbackList();
+
+    public y27(Context context, String str, Bundle bundle) {
+        MediaSession a = a(context, str, bundle);
+        this.a = a;
+        x27 x27Var = new x27(this);
+        this.b = x27Var;
+        this.c = new h37(a.getSessionToken(), x27Var);
+        this.e = bundle;
+        a.setFlags(3);
     }
 
-    @Override
-    public final void run() {
-        uzb uzbVar;
-        byte b = this.a;
-        in8 in8Var = this.c;
-        e37 e37Var = this.b;
-        switch (b) {
-            case 0:
-                e37Var.p.S(e37Var.f0(in8Var));
-                d80 d80Var = e37Var.l;
-                if (in8Var.q().a(17)) {
-                    uzbVar = in8Var.y0();
-                } else {
-                    uzbVar = uzb.a;
-                }
-                d80Var.w(uzbVar);
-                return;
-            default:
-                e37Var.p.S(e37Var.f0(in8Var));
-                return;
+    public MediaSession a(Context context, String str, Bundle bundle) {
+        return new MediaSession(context, str);
+    }
+
+    public final v27 b() {
+        v27 v27Var;
+        synchronized (this.d) {
+            v27Var = this.l;
+        }
+        return v27Var;
+    }
+
+    public j47 c() {
+        j47 j47Var;
+        synchronized (this.d) {
+            j47Var = this.m;
+        }
+        return j47Var;
+    }
+
+    public void d(j47 j47Var) {
+        synchronized (this.d) {
+            this.m = j47Var;
         }
     }
 }

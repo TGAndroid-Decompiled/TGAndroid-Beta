@@ -1,30 +1,35 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class g0b implements RequestDelegate {
+public final class g0b implements glc {
     public final byte a;
-    public final m2b b;
-    public final TwoStepVerificationActivity c;
-    public final boolean d;
+    public final h3b b;
+    public final j15 c;
 
-    public g0b(m2b m2bVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
+    public g0b(h3b h3bVar, j15 j15Var, byte b) {
         this.a = b;
-        this.b = m2bVar;
-        this.c = twoStepVerificationActivity;
-        this.d = z;
+        this.b = h3bVar;
+        this.c = j15Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        j15 j15Var = this.c;
+        h3b h3bVar = this.b;
+        Boolean bool = (Boolean) obj;
+        switch (b) {
             case 0:
-                ul.e3(new m0b(this.b, tLObject, this.c, this.d, tL_error));
+                h3bVar.b2.setLoading(bool.booleanValue());
+                if (j15Var != null) {
+                    j15Var.A0(bool.booleanValue());
+                    return;
+                }
                 return;
             default:
-                ul.e3(new m0b(this.b, tL_error, this.c, tLObject, this.d));
+                h3bVar.b2.setLoading(bool.booleanValue());
+                if (j15Var != null) {
+                    j15Var.A0(bool.booleanValue());
+                    return;
+                }
                 return;
         }
     }

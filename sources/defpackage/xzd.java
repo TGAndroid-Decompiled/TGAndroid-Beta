@@ -1,17 +1,13 @@
 package defpackage;
-public final class xzd implements nx7 {
-    public static final xzd a = new Object();
-
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)));
+public abstract class xzd {
+    public boolean a() {
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public abstract void c();
+
+    public abstract void d();
+
+    public void b() {
     }
 }

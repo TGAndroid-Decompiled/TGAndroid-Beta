@@ -1,207 +1,52 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.voip.GroupCallMessagesController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class ne5 extends RecyclerView {
-    public final ke5 T0;
-    public final Paint U0;
-    public RenderNode V0;
-    public float W0;
-    public View X0;
-    public me5 Y0;
-    public ce5 Z0;
-    public int a1;
-    public int b1;
-    public int c1;
+import android.animation.ValueAnimator;
+import java.util.HashSet;
+public final class ne5 extends je3 {
+    public float F;
+    public ValueAnimator G;
+    public final HashSet H = new HashSet();
+    public final HashSet I = new HashSet();
+    public float J;
+    public float K;
+    public final xe5 L;
 
-    public ne5(LaunchActivity launchActivity) {
-        super(launchActivity);
-        Paint paint = new Paint(1);
-        this.U0 = paint;
-        this.b1 = Integer.MIN_VALUE;
-        this.c1 = Integer.MIN_VALUE;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, ul.M(16.0f), 0, -16777216, Shader.TileMode.CLAMP));
-        setLayoutManager(new rs((byte) 7, 1, true));
-        i(new hs1((byte) 7));
-        ke5 ke5Var = new ke5(this);
-        this.T0 = ke5Var;
-        setAdapter(ke5Var);
-        le5 le5Var = new le5(this);
-        le5Var.m = false;
-        le5Var.C = false;
-        le5Var.o(n63.h);
-        le5Var.n(320L);
-        setItemAnimator(le5Var);
-    }
-
-    private float getMinChildY() {
-        int childCount = getChildCount();
-        float f = 2.1474836E9f;
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt.getVisibility() == 0) {
-                f = Math.min(f, childAt.getY());
-            }
-        }
-        return f;
-    }
-
-    public final void H0(int i, TLRPC.InputGroupCall inputGroupCall) {
-        int i2;
-        ke5 ke5Var = this.T0;
-        if (ke5Var.d && (i2 = ke5Var.e) != -1 && ke5Var.f != null) {
-            GroupCallMessagesController.getInstance(i2).unsubscribeFromCallMessages(ke5Var.f.id, ke5Var);
-        }
-        ke5Var.e = i;
-        ke5Var.f = inputGroupCall;
-        if (ke5Var.d) {
-            ke5Var.c = GroupCallMessagesController.getInstance(i).getCallMessages(ke5Var.f.id);
-            ke5Var.f();
-            GroupCallMessagesController.getInstance(i).subscribeToCallMessages(ke5Var.f.id, ke5Var);
-        }
+    public ne5(xe5 xe5Var) {
+        this.L = xe5Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int measuredHeight = getMeasuredHeight() - this.a1;
-        int M = ul.M(16.0f);
-        int i = measuredHeight + M;
-        int measuredHeight2 = getMeasuredHeight();
-        int measuredWidth = getMeasuredWidth();
-        float f = i;
-        if (f < getMinChildY()) {
-            super.dispatchDraw(canvas);
-            return;
-        }
-        float f2 = measuredHeight;
-        float f3 = measuredWidth;
-        int saveLayer = canvas.saveLayer(0.0f, f2, f3, f, null);
-        canvas.clipRect(0, measuredHeight, measuredWidth, i);
-        this.b1 = measuredHeight;
-        this.c1 = i;
-        super.dispatchDraw(canvas);
-        canvas.translate(0.0f, f2);
-        canvas.drawRect(0.0f, 0.0f, f3, M, this.U0);
-        canvas.restoreToCount(saveLayer);
-        canvas.save();
-        canvas.clipRect(0, i, measuredWidth, measuredHeight2);
-        this.b1 = i;
-        this.c1 = getMeasuredHeight();
-        super.dispatchDraw(canvas);
-        canvas.restore();
-        this.b1 = Integer.MIN_VALUE;
-        this.c1 = Integer.MIN_VALUE;
+    public final void g() {
+        super.g();
+        this.I.clear();
+        this.H.clear();
+        this.K = Float.MAX_VALUE;
+        this.L.F1.invalidate();
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        boolean contains;
-        if (motionEvent.getAction() == 0) {
-            int x = (int) motionEvent.getX();
-            int y = (int) motionEvent.getY();
-            if (y >= getMeasuredHeight() - this.a1) {
-                int childCount = getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    View childAt = getChildAt(i);
-                    if (childAt instanceof fe5) {
-                        fe5 fe5Var = (fe5) childAt;
-                        if (fe5Var.getVisibility() == 0) {
-                            float x2 = x - childAt.getX();
-                            float y2 = y - childAt.getY();
-                            de5 de5Var = fe5Var.x;
-                            if (de5Var == null) {
-                                contains = false;
-                            } else {
-                                contains = de5Var.c.contains(x2, y2);
-                            }
-                            if (!contains) {
-                            }
-                        } else {
-                            continue;
-                        }
-                    }
-                }
-            }
-            return false;
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.q.isEmpty();
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.G = null;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.b1 != Integer.MIN_VALUE && view.getY() + view.getHeight() < this.b1) {
-            return true;
+        if (!isEmpty || !isEmpty2 || !isEmpty3) {
+            this.F = 0.0f;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.G = ofFloat;
+            ofFloat.addUpdateListener(new gc4(this, (byte) 18));
+            this.G.addListener(new cx4(this, (byte) 5));
+            this.G.setDuration(350L);
+            this.G.setInterpolator(t63.f);
+            this.G.start();
+            xe5 xe5Var = this.L;
+            xe5Var.F1.invalidate();
+            xe5Var.P3.invalidate();
         }
-        if (this.c1 != Integer.MIN_VALUE && view.getY() > this.c1) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ke5 ke5Var = this.T0;
-        ke5Var.d = true;
-        int i = ke5Var.e;
-        if (i != -1 && ke5Var.f != null) {
-            ke5Var.c = GroupCallMessagesController.getInstance(i).getCallMessages(ke5Var.f.id);
-            ke5Var.f();
-            GroupCallMessagesController.getInstance(ke5Var.e).subscribeToCallMessages(ke5Var.f.id, ke5Var);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ke5 ke5Var = this.T0;
-        ke5Var.d = false;
-        int i = ke5Var.e;
-        if (i != -1 && ke5Var.f != null) {
-            GroupCallMessagesController.getInstance(i).unsubscribeFromCallMessages(ke5Var.f.id, ke5Var);
-        }
-    }
-
-    public void setBlurRoot(View view) {
-        this.X0 = view;
-    }
-
-    public void setClickCellDelegate(ce5 ce5Var) {
-        this.Z0 = ce5Var;
-    }
-
-    public void setDelegate(me5 me5Var) {
-        this.Y0 = me5Var;
-    }
-
-    @Override
-    public void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            invalidate();
-            int childCount = getChildCount();
-            for (int i = 0; i < childCount; i++) {
-                getChildAt(i).invalidate();
-            }
-        }
-    }
-
-    public void setVisibleHeight(int i) {
-        if (this.a1 != i) {
-            this.a1 = i;
-            invalidate();
-        }
+        super.m();
     }
 }

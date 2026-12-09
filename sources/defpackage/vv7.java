@@ -1,12 +1,13 @@
 package defpackage;
-public final class vv7 {
-    public final long a;
-    public final long b;
-    public final boolean c;
 
-    public vv7(long j, long j2, boolean z) {
-        this.a = j;
-        this.b = j2;
-        this.c = z;
+import android.app.Notification;
+import android.net.Uri;
+public abstract class vv7 {
+    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
+        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
+    }
+
+    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
+        return message.setData(str, uri);
     }
 }

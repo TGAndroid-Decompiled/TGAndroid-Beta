@@ -1,6 +1,4 @@
 package defpackage;
 public abstract class x50 {
-    public abstract void a(int i, CharSequence charSequence);
-
-    public abstract void b(kk0 kk0Var);
+    public static final zo a = new zo("Auth.GOOGLE_SIGN_IN_API", new ex5((byte) 9), new Object());
 }

@@ -1,22 +1,17 @@
 package defpackage;
+public final class ayd implements sy7 {
+    public static final ayd a = new Object();
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class ayd extends c0f {
-    public final TaskCompletionSource b;
-    public final hzd c;
-
-    public ayd(TaskCompletionSource taskCompletionSource, hzd hzdVar) {
-        this.b = taskCompletionSource;
-        this.c = hzdVar;
+    static {
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void t(zie zieVar) {
-        n8f.a(zieVar.a, null, this.b);
-    }
-
-    @Override
-    public final void zze() {
-        this.c.T();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

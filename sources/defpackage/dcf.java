@@ -1,17 +1,11 @@
 package defpackage;
-public final class dcf implements nx7 {
-    public static final dcf a = new Object();
 
-    static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+import org.telegram.ui.Dictation.DictationAsr;
+public abstract class dcf {
+    public static boolean a() {
+        if (xi7.e1().getBoolean("asr_live_text", true) && DictationAsr.N()) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

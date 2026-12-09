@@ -1,14 +1,47 @@
 package defpackage;
 
-import android.util.DisplayMetrics;
-public final class ds extends m96 {
-    @Override
-    public final int i(int i, int i2, int i3, int i4, int i5) {
-        return ul.M(16.0f) + (i3 - i);
+import java.util.function.IntSupplier;
+import org.telegram.tgnet.ConnectionsManager;
+public final class ds implements IntSupplier {
+    public final byte a;
+    public final Object b;
+
+    public ds(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final float l(DisplayMetrics displayMetrics) {
-        return super.l(displayMetrics) * 3.0f;
+    public final int getAsInt() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((fs) obj).w3.f() << 1;
+            case 1:
+                return ((fs) obj).y3.f() << 1;
+            case 2:
+                if (!ConnectionsManager.getInstance(((fs) obj).b).isTestBackend()) {
+                    return 20;
+                }
+                return 5;
+            case 3:
+                if (!ConnectionsManager.getInstance(((fs) obj).b).isTestBackend()) {
+                    return 20;
+                }
+                return 5;
+            case 4:
+                if (ConnectionsManager.getInstance(((fs) obj).b).isTestBackend()) {
+                    return 5;
+                }
+                return 100;
+            case 5:
+                if (ConnectionsManager.getInstance(((fs) obj).b).isTestBackend()) {
+                    return 10;
+                }
+                return 30;
+            default:
+                return vo2.f(((dz9) obj).U, -1290001879, 1375731712);
+        }
     }
 }

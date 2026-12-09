@@ -1,43 +1,35 @@
 package defpackage;
+public final class os5 implements Runnable {
+    public final byte a;
+    public final qs5 b;
+    public final Boolean c;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Set;
-public abstract class os5 extends ct5 {
-    public static os5 g(HashMap hashMap) {
-        int i;
-        Set entrySet = hashMap.entrySet();
-        if (entrySet != null) {
-            i = entrySet.size();
-        } else {
-            i = 4;
-        }
-        ?? cqVar = new cq(i);
-        cqVar.G(entrySet);
-        return cqVar.E();
+    public os5(qs5 qs5Var, Boolean bool, byte b) {
+        this.a = b;
+        this.b = qs5Var;
+        this.c = bool;
     }
 
     @Override
-    public final ss5 f() {
-        hg9 hg9Var = ((hg9) this).n;
-        kt5 kt5Var = hg9Var.b;
-        if (kt5Var == null) {
-            lg9 d = hg9Var.d();
-            hg9Var.b = d;
-            return d;
+    public final void run() {
+        byte b = this.a;
+        Boolean bool = this.c;
+        qs5 qs5Var = this.b;
+        switch (b) {
+            case 0:
+                qs5Var.h.u.remove(qs5Var.a.e);
+                bm.f3(new os5(qs5Var, bool, (byte) 1));
+                return;
+            default:
+                boolean booleanValue = bool.booleanValue();
+                js5 js5Var = qs5Var.a;
+                if (booleanValue) {
+                    dv7.f(js5Var.o).k(145, js5Var.e, js5Var.p);
+                    return;
+                } else {
+                    dv7.f(js5Var.o).k(146, js5Var.e, 2);
+                    return;
+                }
         }
-        return kt5Var;
-    }
-
-    @Override
-    public final Collection values() {
-        hg9 hg9Var = ((hg9) this).n;
-        kt5 kt5Var = hg9Var.b;
-        if (kt5Var == null) {
-            lg9 d = hg9Var.d();
-            hg9Var.b = d;
-            return d;
-        }
-        return kt5Var;
     }
 }

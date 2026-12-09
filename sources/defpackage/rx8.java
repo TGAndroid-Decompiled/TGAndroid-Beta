@@ -1,17 +1,36 @@
 package defpackage;
 
+import android.app.Activity;
+import android.graphics.RectF;
+import android.view.View;
 import org.telegram.ui.ProfileActivity;
-public final class rx8 extends h8a {
-    public final ProfileActivity e;
+public final class rx8 implements View.OnClickListener {
+    public final byte a;
+    public final ProfileActivity b;
+    public final String c;
 
-    public rx8(ProfileActivity profileActivity, qx8 qx8Var) {
-        super(qx8Var);
-        this.e = profileActivity;
+    public rx8(ProfileActivity profileActivity, String str, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+        this.c = str;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.e.k6 = null;
+    public final void onClick(View view) {
+        byte b = this.a;
+        String str = this.c;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.s7;
+                Activity parentActivity = profileActivity.getParentActivity();
+                v11.u(parentActivity, "https://" + profileActivity.getMessagesController().P2 + "/nft/" + str);
+                return;
+            default:
+                RectF rectF2 = ProfileActivity.s7;
+                Activity parentActivity2 = profileActivity.getParentActivity();
+                v11.u(parentActivity2, "https://" + profileActivity.getMessagesController().P2 + "/nft/" + str);
+                return;
+        }
     }
 }

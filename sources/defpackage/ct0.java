@@ -1,206 +1,221 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.content.DialogInterface;
+import android.os.StatFs;
 import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.view.View;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.json.JSONObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.LaunchActivity;
-public final class ct0 implements View.OnClickListener {
-    public final byte a = 0;
-    public final long b;
-    public final int c;
-    public final KeyEvent.Callback d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+public final class ct0 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public ct0(pt0 pt0Var, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, p pVar, int i, long j, fv0 fv0Var) {
-        this.d = pt0Var;
-        this.e = tL_messages_preparedInlineMessage;
-        this.f = pVar;
-        this.c = i;
-        this.b = j;
-        this.h = fv0Var;
+    public ct0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onClick(View view) {
-        fv0 fv0Var;
+    public final void run() {
         byte b = this.a;
-        int i = 0;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        KeyEvent.Callback callback = this.d;
+        boolean z = true;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                final pt0 pt0Var = (pt0) callback;
-                final TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage = (TLRPC.TL_messages_preparedInlineMessage) obj3;
-                final p pVar = (p) obj2;
-                fv0 fv0Var2 = (fv0) obj;
-                final e S = LaunchActivity.S();
-                if (S != null) {
-                    pt0Var.S1 = true;
-                    Bundle bundle = new Bundle();
-                    bundle.putBoolean("onlySelect", true);
-                    bundle.putBoolean("canSelectTopics", true);
-                    bundle.putInt("dialogsType", 1);
-                    if (!tL_messages_preparedInlineMessage.peer_types.isEmpty()) {
-                        bundle.putBoolean("allowGroups", false);
-                        bundle.putBoolean("allowMegagroups", false);
-                        bundle.putBoolean("allowLegacyGroups", false);
-                        bundle.putBoolean("allowUsers", false);
-                        bundle.putBoolean("allowChannels", false);
-                        bundle.putBoolean("allowBots", false);
-                        ArrayList<TLRPC.InlineQueryPeerType> arrayList = tL_messages_preparedInlineMessage.peer_types;
-                        int size = arrayList.size();
-                        while (i < size) {
-                            TLRPC.InlineQueryPeerType inlineQueryPeerType = arrayList.get(i);
-                            int i2 = i + 1;
-                            TLRPC.InlineQueryPeerType inlineQueryPeerType2 = inlineQueryPeerType;
-                            if (inlineQueryPeerType2 instanceof TLRPC.TL_inlineQueryPeerTypePM) {
-                                bundle.putBoolean("allowUsers", true);
-                                fv0Var = fv0Var2;
-                            } else {
-                                fv0Var = fv0Var2;
-                                if (inlineQueryPeerType2 instanceof TLRPC.TL_inlineQueryPeerTypeBotPM) {
-                                    bundle.putBoolean("allowBots", true);
-                                } else if (inlineQueryPeerType2 instanceof TLRPC.TL_inlineQueryPeerTypeBroadcast) {
-                                    bundle.putBoolean("allowChannels", true);
-                                } else if (inlineQueryPeerType2 instanceof TLRPC.TL_inlineQueryPeerTypeChat) {
-                                    bundle.putBoolean("allowLegacyGroups", true);
-                                } else if (inlineQueryPeerType2 instanceof TLRPC.TL_inlineQueryPeerTypeMegagroup) {
-                                    bundle.putBoolean("allowMegagroups", true);
-                                }
-                            }
-                            fv0Var2 = fv0Var;
-                            i = i2;
+                ((bt0) obj).c();
+                return;
+            case 1:
+                ((dt0) obj).a();
+                return;
+            case 2:
+                ((et0) obj).a();
+                return;
+            case 3:
+                iu0 iu0Var = (iu0) obj;
+                if (iu0Var.isAttachedToWindow() && !iu0Var.c.canScrollVertically(1)) {
+                    iu0Var.a();
+                    return;
+                }
+                return;
+            case 4:
+                ((jw3) obj).requestFocus();
+                return;
+            case 5:
+                v11.u(((rw0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                return;
+            case 6:
+                ((ey0) obj).invalidate();
+                return;
+            case 7:
+                ((po) obj).e();
+                return;
+            case 8:
+                vy0 vy0Var = (vy0) ((co) obj).c;
+                DialogInterface.OnDismissListener onDismissListener = vy0Var.G0;
+                if (onDismissListener != null) {
+                    onDismissListener.onDismiss(vy0Var);
+                }
+                try {
+                    vy0Var.F();
+                    return;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                    return;
+                }
+            case 9:
+                try {
+                    ((oy0) obj).b.F();
+                    return;
+                } catch (Exception e2) {
+                    mf4.g(e2, true);
+                    return;
+                }
+            case 10:
+                mz0 mz0Var = (mz0) obj;
+                if (mz0Var.mo22d() != null) {
+                    mz0Var.mo22d().setDrawingFromOverlay(true);
+                    return;
+                }
+                return;
+            case 11:
+                ((pz0) obj).f();
+                return;
+            case 12:
+                p11 p11Var = (p11) obj;
+                p11Var.d.C();
+                p11Var.a.quitSafely();
+                return;
+            case 13:
+                e41 e41Var = ((v21) obj).b;
+                i31 i31Var = e41Var.e;
+                i31Var.transitionRunningEnter = false;
+                i31Var.onEnterTransitionEnd();
+                if (e41Var.v) {
+                    e41Var.i(true);
+                    return;
+                }
+                return;
+            case 14:
+                bm.g(((TL_account.TL_businessChatLink) obj).link);
+                m41.b0(LaunchActivity.Q()).k(false).j();
+                return;
+            case 15:
+                m71 m71Var = (m71) obj;
+                m71Var.d.clear();
+                m71Var.getMessagesController().k4.h(m71Var.e, m71Var.d);
+                m71Var.Z();
+                m71Var.finishFragment();
+                return;
+            case 16:
+                ka2 ka2Var = (ka2) obj;
+                ArrayList f1 = bm.f1();
+                File file = (File) f1.get(0);
+                file.getAbsolutePath();
+                if (!TextUtils.isEmpty(bna.d0)) {
+                    int size = f1.size();
+                    for (int i = 0; i < size; i++) {
+                        File file2 = (File) f1.get(i);
+                        if (file2.getAbsolutePath().startsWith(bna.d0) && file2.canWrite()) {
+                            file = file2;
                         }
                     }
-                    nt0 nt0Var = new nt0(pt0Var, bundle, pVar);
-                    final int i3 = this.c;
-                    final long j = this.b;
-                    nt0Var.E2 = new rl3() {
-                        @Override
-                        public final boolean F() {
-                            return false;
-                        }
-
-                        @Override
-                        public final boolean s(xl3 xl3Var, ArrayList arrayList2, CharSequence charSequence, boolean z, boolean z2, int i4, int i5, l7c l7cVar) {
-                            String str;
-                            TLRPC.TL_forumTopic f;
-                            TLRPC.Message message;
-                            ArrayList arrayList3 = new ArrayList();
-                            int size2 = arrayList2.size();
-                            int i6 = 0;
-                            while (true) {
-                                str = null;
-                                r5 = null;
-                                r5 = null;
-                                k97 k97Var = null;
-                                if (i6 >= size2) {
-                                    break;
-                                }
-                                Object obj4 = arrayList2.get(i6);
-                                i6++;
-                                fk7 fk7Var = (fk7) obj4;
-                                long j2 = fk7Var.a;
-                                long j3 = fk7Var.b;
-                                if (!ai3.B(j2)) {
-                                    int i7 = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
-                                    int i8 = i3;
-                                    if (i7 != 0 && (f = qh7.s1(i8).j4.f(-j2, j3)) != null && (message = f.topicStartMessage) != null) {
-                                        k97Var = new k97(i8, message, false, false);
-                                        k97Var.p = true;
-                                    }
-                                    k97 k97Var2 = k97Var;
-                                    HashMap hashMap = new HashMap();
-                                    TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage2 = tL_messages_preparedInlineMessage;
-                                    hashMap.put("query_id", String.valueOf(tL_messages_preparedInlineMessage2.query_id));
-                                    hashMap.put("id", String.valueOf(tL_messages_preparedInlineMessage2.result.id));
-                                    hashMap.put("bot", String.valueOf(j));
-                                    vea.R(i4, j2, 0L, 0L, k5.a(i8), null, k97Var2, k97Var2, null, hashMap, tL_messages_preparedInlineMessage2.result, null, S, z2);
-                                    if (charSequence != null) {
-                                        vea.B(i8).q0(tea.b(charSequence.toString(), j2, k97Var2, k97Var2, null, true, null, null, null, true, 0, 0, null, false));
-                                    }
-                                    arrayList3.add(Long.valueOf(j2));
-                                }
-                            }
-                            pt0 pt0Var2 = pt0.this;
-                            if (!pt0Var2.T1) {
-                                pt0Var2.T1 = true;
-                                if (arrayList3.size() <= 0) {
-                                    str = "USER_DECLINED";
-                                }
-                                pVar.a(str, arrayList3);
-                            }
-                            if (l7cVar != null) {
-                                l7cVar.finishFragment();
-                                xl3Var.removeSelfFromStack();
-                                return true;
-                            }
-                            xl3Var.finishFragment();
-                            return true;
-                        }
-
-                        @Override
-                        public final boolean u(xl3 xl3Var) {
-                            return false;
-                        }
-                    };
-                    S.presentFragment(nt0Var);
-                    pt0Var.dismiss();
-                    fv0Var2.run();
+                }
+                try {
+                    StatFs statFs = new StatFs(file.getPath());
+                    bm.f3(new hr0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), ka2Var));
+                    return;
+                } catch (Exception e3) {
+                    mf4.g(e3, true);
+                    return;
+                }
+            case 17:
+                ((z71) obj).dismiss();
+                return;
+            case 18:
+                ((ta1) ((t8) obj).b).l0(true);
+                return;
+            case 19:
+                ((CameraController) obj).lambda$initCamera$1();
+                return;
+            case 20:
+                wb1 wb1Var = (wb1) ((p1) obj).b;
+                try {
+                    CameraView cameraView = wb1Var.d;
+                    cameraView.focusToPoint(cameraView.getWidth() / 2, wb1Var.d.getHeight() / 2, false);
+                } catch (Exception unused) {
+                }
+                CameraView cameraView2 = wb1Var.d;
+                if (cameraView2 != null) {
+                    wb1Var.h0(cameraView2.getTextureView().getBitmap());
+                    return;
+                }
+                return;
+            case 21:
+                nc1 nc1Var = (nc1) obj;
+                if (be6.e(512)) {
+                    nc1Var.invalidateSelf();
+                    return;
+                }
+                return;
+            case 22:
+                ((vc1) obj).c.a0 = false;
+                return;
+            case 23:
+                ((zc1) obj).invalidateSelf();
+                return;
+            case 24:
+                Runnable runnable = ((qd1) obj).d;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 25:
+                rd1 rd1Var = (rd1) obj;
+                rd1Var.h = null;
+                rd1Var.g = null;
+                ((Runnable) rd1Var.f).run();
+                return;
+            case 26:
+                tf1 tf1Var = (tf1) obj;
+                sf1 sf1Var = tf1Var.a;
+                if (sf1Var != null) {
+                    sf1Var.requestFocus();
+                    bm.H3(tf1Var.a);
+                    return;
+                }
+                return;
+            case 27:
+                gg1 gg1Var = (gg1) obj;
+                String str = gg1Var.r;
+                if (str == null || str.length() > 0) {
+                    gg1Var.n = true;
+                    if (gg1Var.w.size() > 0) {
+                        z = false;
+                    }
+                    gg1Var.d0(z);
+                    gg1Var.n = false;
+                    return;
+                }
+                return;
+            case 28:
+                yg1 yg1Var = (yg1) obj;
+                if (yg1Var.W != -1) {
+                    yg1Var.Y.getNotificationCenter().j(yg1Var.W);
+                    yg1Var.W = -1;
+                }
+                if (o21.a) {
+                    mf4.b("admin logs chatItemAnimator enable notifications");
                     return;
                 }
                 return;
             default:
-                rl6 rl6Var = (rl6) callback;
-                String str = (String) obj3;
-                String str2 = (String) obj2;
-                String str3 = (String) obj;
-                g61 g61Var = rl6Var.b;
-                if (!g61Var.R) {
-                    g61Var.setLoading(true);
-                    TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode = new TLRPC.TL_inputStorePaymentAuthCode();
-                    tL_inputStorePaymentAuthCode.currency = str;
-                    tL_inputStorePaymentAuthCode.amount = this.b;
-                    if (TextUtils.isEmpty(str2)) {
-                        str2 = "";
-                    }
-                    tL_inputStorePaymentAuthCode.phone_code_hash = str2;
-                    tL_inputStorePaymentAuthCode.phone_number = str3;
-                    tL_inputStorePaymentAuthCode.premium_days = this.c;
-                    TLRPC.TL_inputInvoicePremiumAuthCode tL_inputInvoicePremiumAuthCode = new TLRPC.TL_inputInvoicePremiumAuthCode();
-                    tL_inputInvoicePremiumAuthCode.purpose = tL_inputStorePaymentAuthCode;
-                    TLRPC.TL_payments_getPaymentForm tL_payments_getPaymentForm = new TLRPC.TL_payments_getPaymentForm();
-                    tL_payments_getPaymentForm.invoice = tL_inputInvoicePremiumAuthCode;
-                    JSONObject u = ay0.u(null, false);
-                    if (u != null) {
-                        TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
-                        tL_payments_getPaymentForm.theme_params = tL_dataJSON;
-                        tL_dataJSON.data = u.toString();
-                        tL_payments_getPaymentForm.flags |= 1;
-                    }
-                    rl6Var.w.getConnectionsManager().sendRequest(tL_payments_getPaymentForm, new ua5(rl6Var, tL_inputInvoicePremiumAuthCode, tL_inputStorePaymentAuthCode, (byte) 10), 74);
-                    return;
-                }
+                hh1 hh1Var = ((gh1) obj).f;
+                hh1Var.getNotificationCenter().j(hh1Var.L0);
                 return;
         }
-    }
-
-    public ct0(rl6 rl6Var, String str, long j, String str2, String str3, int i) {
-        this.d = rl6Var;
-        this.e = str;
-        this.b = j;
-        this.f = str2;
-        this.h = str3;
-        this.c = i;
     }
 }

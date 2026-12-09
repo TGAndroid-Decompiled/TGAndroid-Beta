@@ -1,27 +1,36 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class p4c extends AnimatorListenerAdapter {
-    public final byte a;
-    public final q4c b;
-
-    public p4c(q4c q4cVar, byte b) {
-        this.a = b;
-        this.b = q4cVar;
+public enum p4c extends g5c {
+    public p4c() {
+        super("BeforeDoctypePublicIdentifier", 55);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        q4c q4cVar = this.b;
-        switch (b) {
-            case 0:
-                q4cVar.b.s.setVisibility(8);
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        char d = ul1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    b3c b3cVar = g5c.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            q2cVar.m(this);
+                            q2cVar.c = g5c.D0;
+                            return;
+                        }
+                        q2cVar.l(this);
+                        q2cVar.j();
+                        q2cVar.c = b3cVar;
+                        return;
+                    }
+                    q2cVar.m(this);
+                    q2cVar.j();
+                    q2cVar.c = b3cVar;
+                    return;
+                }
+                q2cVar.c = g5c.v0;
                 return;
-            default:
-                q4cVar.b.a.setVisibility(8);
-                return;
+            }
+            q2cVar.c = g5c.u0;
         }
     }
 }

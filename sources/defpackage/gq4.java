@@ -1,24 +1,19 @@
 package defpackage;
-public final class gq4 implements rp4 {
-    public final byte a;
-    public final of9 b;
+public final class gq4 extends hz2 {
+    public hq4 a;
+    public Object b;
+    public final hq4 c;
+    public int d;
 
-    public gq4(of9 of9Var, byte b) {
-        this.a = b;
-        this.b = of9Var;
+    public gq4(hq4 hq4Var, gz2 gz2Var) {
+        super(gz2Var);
+        this.c = hq4Var;
     }
 
     @Override
-    public final Object c(Object obj, bz2 bz2Var) {
-        byte b = this.a;
-        of9 of9Var = this.b;
-        switch (b) {
-            case 0:
-                of9Var.a = obj;
-                throw new j1(this);
-            default:
-                of9Var.a = obj;
-                throw new j1(this);
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.c(null, this);
     }
 }

@@ -1,20 +1,17 @@
 package defpackage;
+public final class wbe implements sy7 {
+    public static final wbe a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class wbe extends c4 {
-    public static final Parcelable.Creator<wbe> CREATOR = new tbe((byte) 11);
-    public final int a;
-
-    public wbe(int i) {
-        this.a = i;
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u6f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,20 +1,20 @@
 package defpackage;
-
-import java.util.HashSet;
 public final class c89 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public k97 e;
-    public int f;
-    public boolean g;
-    public final HashSet h = new HashSet();
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final long f;
+    public final boolean g;
 
-    public final int a() {
-        if (this.g) {
-            return this.h.size();
-        }
-        return this.f;
+    public c89(String str, String str2, boolean z, boolean z2, boolean z3, long j, boolean z4) {
+        this.a = str;
+        this.b = str2;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
+        this.f = j;
+        this.g = z4;
     }
 }

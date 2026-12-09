@@ -1,32 +1,50 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class zuf extends c4 {
-    public static final Parcelable.Creator<zuf> CREATOR = new yhd((byte) 7);
-    public final boolean a;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public final class zuf extends AbstractList implements RandomAccess, ntf {
+    public final ltf a;
 
-    public zuf(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof zuf) || this.a != ((zuf) obj).a) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    public zuf(ltf ltfVar) {
+        this.a = ltfVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u6f.s(parcel, r);
+    public final Object b(int i) {
+        return this.a.b.get(i);
+    }
+
+    @Override
+    public final Object get(int i) {
+        return this.a.get(i);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new cqd(this);
+    }
+
+    @Override
+    public final ListIterator listIterator(int i) {
+        return new bde(this, i);
+    }
+
+    @Override
+    public final int size() {
+        return this.a.b.size();
+    }
+
+    @Override
+    public final List zzh() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override
+    public final ntf zzd() {
+        return this;
     }
 }

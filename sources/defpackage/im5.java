@@ -1,205 +1,182 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-public final class im5 extends HorizontalScrollView {
-    public static final RectF w = new RectF();
-    public final nvb a;
-    public final zm b;
-    public final zm c;
-    public final LinearLayout d;
-    public final Paint e;
-    public final TextPaint f;
-    public boolean h;
-    public int n;
-    private final Path r;
-    private final Path s;
+import android.net.Uri;
+import java.io.EOFException;
+import java.math.BigInteger;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class im5 extends bs6 {
+    public static final AtomicInteger d0 = new AtomicInteger();
+    public final boolean E;
+    public final int F;
+    public final q93 G;
+    public final w93 H;
+    public final z41 I;
+    public final boolean J;
+    public final boolean K;
+    public final i1c L;
+    public final sd3 M;
+    public final List N;
+    public final st3 O;
+    public final jr5 P;
+    public final z58 Q;
+    public final boolean R;
+    public final boolean S;
+    public z41 T;
+    public in5 U;
+    public int V;
+    public boolean W;
+    public volatile boolean X;
+    public boolean Y;
+    public mh9 Z;
+    public boolean a0;
+    public long b0;
+    public boolean c0;
+    public final int w;
+    public final int x;
+    public final Uri y;
 
-    public im5(Context context, nvb nvbVar) {
-        super(context);
-        this.e = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.f = textPaint;
-        this.r = new Path();
-        this.s = new Path();
-        this.a = nvbVar;
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.d = linearLayout;
-        linearLayout.setLayerType(0, null);
-        linearLayout.setOrientation(0);
-        addView(linearLayout, n0f.x(-1, -1, 8388611));
-        textPaint.setTextSize(ul.M(13.0f));
-        textPaint.setTypeface(ul.o());
-        zm zmVar = new zm(new Runnable(this) {
-            public final im5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                byte b = r2;
-                int i = 0;
-                im5 im5Var = this.b;
-                switch (b) {
-                    case 0:
-                        im5Var.invalidate();
-                        LinearLayout linearLayout2 = im5Var.d;
-                        linearLayout2.invalidate();
-                        while (i < linearLayout2.getChildCount()) {
-                            linearLayout2.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        return;
-                    default:
-                        im5Var.invalidate();
-                        LinearLayout linearLayout3 = im5Var.d;
-                        linearLayout3.invalidate();
-                        while (i < linearLayout3.getChildCount()) {
-                            linearLayout3.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        return;
-                }
-            }
-        });
-        this.b = zmVar;
-        zmVar.g = 180L;
-        zm zmVar2 = new zm(new Runnable(this) {
-            public final im5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                byte b = r2;
-                int i = 0;
-                im5 im5Var = this.b;
-                switch (b) {
-                    case 0:
-                        im5Var.invalidate();
-                        LinearLayout linearLayout2 = im5Var.d;
-                        linearLayout2.invalidate();
-                        while (i < linearLayout2.getChildCount()) {
-                            linearLayout2.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        return;
-                    default:
-                        im5Var.invalidate();
-                        LinearLayout linearLayout3 = im5Var.d;
-                        linearLayout3.invalidate();
-                        while (i < linearLayout3.getChildCount()) {
-                            linearLayout3.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        return;
-                }
-            }
-        });
-        this.c = zmVar2;
-        zmVar2.g = 180L;
-        setVerticalScrollBarEnabled(false);
-        setHorizontalScrollBarEnabled(false);
+    public im5(sd3 sd3Var, q93 q93Var, w93 w93Var, ur4 ur4Var, boolean z, q93 q93Var2, w93 w93Var2, boolean z2, Uri uri, List list, int i, Object obj, long j, long j2, long j3, int i2, boolean z3, int i3, boolean z4, boolean z5, i1c i1cVar, st3 st3Var, z41 z41Var, jr5 jr5Var, z58 z58Var, boolean z6, boolean z7, jo8 jo8Var, String str) {
+        super(q93Var, w93Var, ur4Var, i, obj, j, j2, j3, str);
+        this.R = z;
+        this.F = i2;
+        this.b0 = z3 ? j2 - j : -9223372036854775807L;
+        this.x = i3;
+        this.H = w93Var2;
+        this.G = q93Var2;
+        this.W = w93Var2 != null;
+        this.S = z2;
+        this.y = uri;
+        this.J = z5;
+        this.L = i1cVar;
+        this.K = z4;
+        this.M = sd3Var;
+        this.N = list;
+        this.O = st3Var;
+        this.I = z41Var;
+        this.P = jr5Var;
+        this.Q = z58Var;
+        this.c0 = z6;
+        this.E = z7;
+        au5 au5Var = cu5.b;
+        this.Z = mh9.e;
+        this.w = d0.getAndIncrement();
     }
 
-    public final void a(int i, boolean z) {
-        this.n = i;
-        LinearLayout linearLayout = this.d;
-        boolean z2 = !z;
-        this.b.e(z2, linearLayout.getChildAt(i).getLeft());
-        this.c.e(z2, linearLayout.getChildAt(i).getRight());
+    public static byte[] f(String str) {
+        int i;
+        if (t0e.c(str).startsWith("0x")) {
+            str = str.substring(2);
+        }
+        byte[] byteArray = new BigInteger(str, 16).toByteArray();
+        byte[] bArr = new byte[16];
+        if (byteArray.length > 16) {
+            i = byteArray.length - 16;
+        } else {
+            i = 0;
+        }
+        System.arraycopy(byteArray, i, bArr, (16 - byteArray.length) + i, byteArray.length - i);
+        return bArr;
     }
 
-    public final void b(ArrayList arrayList, zj7 zj7Var) {
-        LinearLayout linearLayout = this.d;
-        linearLayout.removeAllViews();
-        for (int i = 0; i < arrayList.size(); i++) {
-            CharSequence charSequence = (CharSequence) arrayList.get(i);
-            vb vbVar = new vb(getContext(), (byte) 16);
-            vbVar.setDrawingCacheEnabled(false);
-            vbVar.setOnClickListener(new oe(this, i, zj7Var, (byte) 8));
-            vbVar.setPadding(ul.M(12.0f), ul.M(5.0f), ul.M(12.0f), ul.M(5.0f));
-            LinearLayout.LayoutParams o = n0f.o(-2, -2);
-            if (i < arrayList.size() - 1) {
-                o.rightMargin = ul.M(4.0f);
+    @Override
+    public final void a() {
+        z41 z41Var;
+        this.U.getClass();
+        if (this.T == null && (z41Var = this.I) != null) {
+            ma4 a = ((ma4) z41Var.b).a();
+            if ((a instanceof wec) || (a instanceof ru4)) {
+                this.T = this.I;
+                this.W = false;
             }
-            vbVar.b = new hsb(charSequence, this.f);
-            linearLayout.addView(vbVar, o);
+        }
+        w93 w93Var = this.H;
+        q93 q93Var = this.G;
+        if (this.W) {
+            q93Var.getClass();
+            w93Var.getClass();
+            e(q93Var, w93Var, this.S);
+            this.V = 0;
+            this.W = false;
+        }
+        if (!this.X) {
+            if (!this.K) {
+                e(this.r, this.b, this.R);
+            }
+            this.Y = !this.X;
         }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int w0;
-        int w02;
-        RectF rectF = w;
-        rectF.set(this.b.c(), 0.0f, this.c.c(), getMeasuredHeight());
-        this.r.rewind();
-        Path.Direction direction = Path.Direction.CW;
-        this.r.addRoundRect(rectF, ul.M(13.0f), ul.M(13.0f), direction);
-        this.r.close();
-        this.s.rewind();
-        Path path = this.s;
-        LinearLayout linearLayout = this.d;
-        path.addRect(0.0f, 0.0f, linearLayout.getMeasuredWidth(), getMeasuredHeight(), direction);
-        this.s.addRoundRect(rectF, ul.M(13.0f), ul.M(13.0f), Path.Direction.CCW);
-        this.s.close();
-        boolean z = this.h;
-        nvb nvbVar = this.a;
+    public final void c() {
+        this.X = true;
+    }
+
+    public final void e(q93 q93Var, w93 w93Var, boolean z) {
+        w93 b;
+        boolean z2;
+        boolean z3;
+        int i = this.V;
         if (z) {
-            w0 = svb.r1(0.1f, svb.w0(svb.Di, nvbVar));
-        } else {
-            w0 = svb.w0(svb.y6, nvbVar) & 520093695;
-        }
-        Paint paint = this.e;
-        paint.setColor(w0);
-        canvas.drawPath(this.r, paint);
-        int w03 = svb.w0(svb.y6, nvbVar);
-        TextPaint textPaint = this.f;
-        textPaint.setColor(w03);
-        canvas.save();
-        canvas.clipPath(this.s);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-        if (this.h) {
-            w02 = svb.w0(svb.Di, nvbVar);
-        } else {
-            w02 = svb.w0(svb.Y8, nvbVar);
-        }
-        textPaint.setColor(w02);
-        canvas.save();
-        canvas.clipPath(this.r);
-        for (int i = 0; i < linearLayout.getChildCount(); i++) {
-            View childAt = linearLayout.getChildAt(i);
-            if (rectF.right >= childAt.getLeft() && rectF.left <= childAt.getRight()) {
-                canvas.save();
-                canvas.translate(childAt.getLeft(), childAt.getTop());
-                childAt.draw(canvas);
-                canvas.restore();
+            if (i != 0) {
+                z3 = true;
+            } else {
+                z3 = false;
             }
+            z2 = z3;
+            b = w93Var;
+        } else {
+            b = w93Var.b(i);
+            z2 = false;
         }
-        canvas.restore();
+        try {
+            md3 i2 = i(q93Var, b);
+            if (z2) {
+                i2.l(this.V, false);
+            }
+            do {
+                try {
+                    if (this.X) {
+                        break;
+                    }
+                } catch (EOFException e) {
+                    if ((this.d.f & 16384) != 0) {
+                        ((ma4) this.T.b).d(0L, 0L);
+                    } else {
+                        long j = w93Var.f;
+                        if (j != -1 && i2.d >= w93Var.e + j) {
+                            throw c68.a(null, e);
+                        }
+                        throw e;
+                    }
+                }
+            } while (((ma4) this.T.b).b(i2, z41.f) == 0);
+            this.V = (int) (i2.d - w93Var.e);
+        } catch (Exception unused) {
+        } catch (Throwable th) {
+            pqe.a(q93Var);
+            throw th;
+        }
+        pqe.a(q93Var);
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a(this.n, false);
+    public final int g(int i) {
+        p5f.p(!this.c0);
+        mh9 mh9Var = this.Z;
+        if (i >= mh9Var.d) {
+            return 0;
+        }
+        return ((Integer) mh9Var.get(i)).intValue();
     }
 
-    public void setAccent(boolean z) {
-        this.h = z;
+    public final boolean h() {
+        if (this.b0 != -9223372036854775807L) {
+            return true;
+        }
+        return false;
+    }
+
+    public final defpackage.md3 i(defpackage.q93 r33, defpackage.w93 r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.im5.i(q93, w93):md3");
     }
 }

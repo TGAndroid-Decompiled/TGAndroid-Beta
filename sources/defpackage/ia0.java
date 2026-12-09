@@ -1,70 +1,35 @@
 package defpackage;
-public final class ia0 extends u13 {
-    public final Double a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final long e;
-    public final long f;
 
-    public ia0(Double d, int i, boolean z, int i2, long j, long j2) {
-        this.a = d;
+import java.util.List;
+public final class ia0 extends v13 {
+    public final String a;
+    public final int b;
+    public final List c;
+
+    public ia0(String str, int i, List list) {
+        this.a = str;
         this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = j;
-        this.f = j2;
+        this.c = list;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof u13) {
-            u13 u13Var = (u13) obj;
-            Double d = this.a;
-            if (d != null ? d.equals(((ia0) u13Var).a) : ((ia0) u13Var).a == null) {
-                ia0 ia0Var = (ia0) u13Var;
-                if (this.b == ia0Var.b && this.c == ia0Var.c && this.d == ia0Var.d && this.e == ia0Var.e && this.f == ia0Var.f) {
-                    return true;
-                }
+        if (obj instanceof v13) {
+            ia0 ia0Var = (ia0) ((v13) obj);
+            if (this.a.equals(ia0Var.a) && this.b == ia0Var.b && this.c.equals(ia0Var.c)) {
+                return true;
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int i;
-        Double d = this.a;
-        if (d == null) {
-            hashCode = 0;
-        } else {
-            hashCode = d.hashCode();
-        }
-        int i2 = (((hashCode ^ 1000003) * 1000003) ^ this.b) * 1000003;
-        if (this.c) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        long j = this.e;
-        long j2 = this.f;
-        return ((((((i2 ^ i) * 1000003) ^ this.d) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Device{batteryLevel=");
-        sb.append(this.a);
-        sb.append(", batteryVelocity=");
-        sb.append(this.b);
-        sb.append(", proximityOn=");
-        sb.append(this.c);
-        sb.append(", orientation=");
-        sb.append(this.d);
-        sb.append(", ramUsed=");
-        sb.append(this.e);
-        sb.append(", diskUsed=");
-        return ez6.p(sb, this.f, "}");
+        return "Thread{name=" + this.a + ", importance=" + this.b + ", frames=" + this.c + "}";
     }
 }

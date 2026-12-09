@@ -1,6 +1,6 @@
 package defpackage;
-public final class v05 {
-    public String a;
-    public String b;
-    public mr0 c;
+
+import android.graphics.Canvas;
+public interface v05 {
+    void b(Canvas canvas);
 }

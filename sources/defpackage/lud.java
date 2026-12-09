@@ -1,8 +1,18 @@
 package defpackage;
 
-import android.os.StrictMode;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class lud {
-    public static StrictMode.VmPolicy.Builder a(StrictMode.VmPolicy.Builder builder) {
-        return builder.permitUnsafeIntentLaunch();
+    public static final int a = 0;
+
+    static {
+        lud.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

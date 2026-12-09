@@ -1,49 +1,96 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
-import androidx.recyclerview.widget.RecyclerView;
-public final class vac extends ue9 {
-    public final jbc a;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class vac extends rgc {
+    public static final int b = 0;
 
-    public vac(jbc jbcVar) {
-        this.a = jbcVar;
+    static {
+        rgc.h(new rgc());
     }
 
-    @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        jbc jbcVar = this.a;
-        uac uacVar = jbcVar.C1;
-        if (i == 0) {
-            jbcVar.B1 = false;
-        } else if (i != 2) {
-            return;
-        }
-        if (jbcVar.B0(false) > 0.0f && jbcVar.B0(false) < ul.M(96.0f) && uacVar.canScrollVertically(1) && jbcVar.E0()) {
-            jbcVar.B1 = true;
-            uacVar.A0(0, (int) jbcVar.B0(false), null);
-        }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        float f;
-        jbc jbcVar = this.a;
-        jbcVar.b.invalidate();
-        boolean canScrollVertically = jbcVar.C1.canScrollVertically(1);
-        View view = jbcVar.G1;
-        Boolean bool = jbcVar.M1;
-        if (bool != null && bool.booleanValue() == canScrollVertically) {
-            return;
-        }
-        jbcVar.M1 = Boolean.valueOf(canScrollVertically);
-        view.animate().cancel();
-        ViewPropertyAnimator animate = view.animate();
-        if (canScrollVertically) {
-            f = 1.0f;
+    public static sgc i(TL_wallet.walletTransaction wallettransaction, wac wacVar) {
+        String a;
+        sgc L = sgc.L(vac.class);
+        uac uacVar = new uac(wallettransaction);
+        uacVar.set(wallettransaction);
+        uacVar.id = wallettransaction.id;
+        uacVar.random_id = wallettransaction.random_id;
+        uacVar.gasless = wallettransaction.gasless;
+        uacVar.gaslessMessageBodyHash = wallettransaction.gaslessMessageBodyHash;
+        uacVar.normalMessageBodyHash = wallettransaction.normalMessageBodyHash;
+        uacVar.nft = wallettransaction.nft;
+        L.H = uacVar;
+        L.I = wacVar;
+        TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
+        if (walletTransactionPeer == null) {
+            a = null;
         } else {
-            f = 0.0f;
+            a = wacVar.a(walletTransactionPeer.address);
         }
-        er8.t(animate.alpha(f), n63.h, 320L);
+        L.m = a;
+        return L;
+    }
+
+    public static boolean j(TL_wallet.walletTransaction wallettransaction, TL_wallet.walletTransaction wallettransaction2) {
+        TL_wallet.walletTransaction wallettransaction3;
+        TL_wallet.walletTransaction wallettransaction4;
+        if (wallettransaction instanceof uac) {
+            wallettransaction3 = ((uac) wallettransaction).a;
+        } else {
+            wallettransaction3 = wallettransaction;
+        }
+        if (wallettransaction2 instanceof uac) {
+            wallettransaction4 = ((uac) wallettransaction2).a;
+        } else {
+            wallettransaction4 = wallettransaction2;
+        }
+        if (wallettransaction3 != wallettransaction4 && !c.z0(wallettransaction, wallettransaction2) && !c.z0(wallettransaction3, wallettransaction4)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        ((xac) view).h((TL_wallet.walletTransaction) sgcVar.H, (wac) sgcVar.I, z);
+    }
+
+    @Override
+    public final boolean c(sgc sgcVar, sgc sgcVar2) {
+        Object obj = sgcVar.H;
+        if (obj instanceof TL_wallet.walletTransaction) {
+            Object obj2 = sgcVar2.H;
+            if (obj2 instanceof TL_wallet.walletTransaction) {
+                return ((TL_wallet.walletTransaction) obj).equals((TL_wallet.walletTransaction) obj2);
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        return new xac(i, iwbVar, context);
+    }
+
+    @Override
+    public final boolean e(sgc sgcVar, sgc sgcVar2) {
+        Object obj = sgcVar.H;
+        if (obj instanceof TL_wallet.walletTransaction) {
+            Object obj2 = sgcVar2.H;
+            if (obj2 instanceof TL_wallet.walletTransaction) {
+                return j((TL_wallet.walletTransaction) obj, (TL_wallet.walletTransaction) obj2);
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
     }
 }

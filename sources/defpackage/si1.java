@@ -1,59 +1,60 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class si1 extends be9 {
-    public final Activity c;
-    public final nvb d;
-    public final int e;
-    public final ui1 f;
+import android.animation.ValueAnimator;
+public final class si1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public boolean b = false;
+    public final zu7 c;
 
-    public si1(ui1 ui1Var, Activity activity, nvb nvbVar, int i) {
-        this.f = ui1Var;
-        this.c = activity;
-        this.d = nvbVar;
-        this.e = i;
+    public si1(zu7 zu7Var, byte b) {
+        this.a = b;
+        this.c = zu7Var;
     }
 
     @Override
-    public final boolean D(ef9 ef9Var) {
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        hh7 hh7Var = qh7.s1(this.e).H3;
-        if (hh7Var == null) {
-            return 0;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        zu7 zu7Var = this.c;
+        switch (b) {
+            case 0:
+                hj1 hj1Var = (hj1) zu7Var;
+                hj1Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hj1Var.n0.invalidate();
+                if (!this.b && hj1Var.o0 > 0.5f) {
+                    this.b = true;
+                    return;
+                }
+                return;
+            case 1:
+                bc8 bc8Var = (bc8) zu7Var;
+                bc8Var.Z = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bc8Var.Y.invalidate();
+                if (!this.b && bc8Var.Z > 0.5f) {
+                    this.b = true;
+                    return;
+                }
+                return;
+            case 2:
+                gkb gkbVar = (gkb) zu7Var;
+                gkbVar.F2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qjb qjbVar = gkbVar.E2;
+                if (qjbVar != null) {
+                    qjbVar.invalidate();
+                }
+                if (!this.b && gkbVar.F2 > 0.5f) {
+                    this.b = true;
+                    return;
+                }
+                return;
+            default:
+                dzb dzbVar = (dzb) zu7Var;
+                dzbVar.k2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dzbVar.j2.invalidate();
+                if (!this.b && dzbVar.k2 > 0.5f) {
+                    this.b = true;
+                    return;
+                }
+                return;
         }
-        return hh7Var.c.size();
-    }
-
-    @Override
-    public final void t(ef9 ef9Var, int i) {
-        boolean z;
-        ti1 ti1Var = (ti1) ef9Var.a;
-        qwb.h(svb.d6, this.d, ti1Var);
-        if (i == this.f.e) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ti1Var.s = z;
-        ti1Var.w.f(z, true);
-        ti1Var.invalidate();
-        hh7 hh7Var = qh7.s1(this.e).H3;
-        if (hh7Var != null) {
-            ArrayList arrayList = hh7Var.c;
-            if (i >= 0 && i < arrayList.size()) {
-                ti1Var.a((gh7) arrayList.get(i));
-            }
-        }
-    }
-
-    @Override
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        return new ef9(new ti1(this.f, this.c));
     }
 }

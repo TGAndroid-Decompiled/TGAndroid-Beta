@@ -1,3 +1,5 @@
 package defpackage;
-public interface ia7 extends nvb {
+public final class ia7 {
+    public int[] a;
+    public float[] b;
 }

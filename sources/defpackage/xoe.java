@@ -1,86 +1,77 @@
 package defpackage;
 
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.a;
-import org.telegram.ui.LaunchActivity;
+import android.os.Bundle;
+import org.json.JSONObject;
 public abstract class xoe {
-    public static String a;
-
-    public static String a(LaunchActivity launchActivity) {
-        String str;
-        PackageManager packageManager;
-        ApplicationInfo applicationInfo;
-        String str2 = a;
-        if (str2 != null) {
-            return str2;
-        }
-        PackageManager packageManager2 = launchActivity.getPackageManager();
-        Intent intent = new Intent("android.intent.action.VIEW", Uri.parse("http://www.example.com"));
-        ResolveInfo resolveActivity = packageManager2.resolveActivity(intent, 0);
-        if (resolveActivity != null) {
-            str = resolveActivity.activityInfo.packageName;
-        } else {
-            str = null;
-        }
-        List<ResolveInfo> queryIntentActivities = packageManager2.queryIntentActivities(intent, 0);
-        ArrayList arrayList = new ArrayList();
-        for (ResolveInfo resolveInfo : queryIntentActivities) {
-            Intent intent2 = new Intent();
-            intent2.setAction("android.support.customtabs.action.CustomTabsService");
-            intent2.setPackage(resolveInfo.activityInfo.packageName);
-            if (packageManager2.resolveService(intent2, 0) != null) {
-                arrayList.add(resolveInfo.activityInfo.packageName);
-            }
-        }
-        if (arrayList.isEmpty()) {
-            a = null;
-        } else if (arrayList.size() == 1) {
-            a = (String) arrayList.get(0);
-        } else {
-            if (!TextUtils.isEmpty(str)) {
-                try {
-                    List<ResolveInfo> queryIntentActivities2 = launchActivity.getPackageManager().queryIntentActivities(intent, 64);
-                    if (queryIntentActivities2 != null && queryIntentActivities2.size() != 0) {
-                        for (ResolveInfo resolveInfo2 : queryIntentActivities2) {
-                            IntentFilter intentFilter = resolveInfo2.filter;
-                            if (intentFilter != null && intentFilter.countDataAuthorities() != 0 && intentFilter.countDataPaths() != 0 && resolveInfo2.activityInfo != null) {
-                                break;
+    public static m43 a(String str, Bundle bundle) {
+        bundle.getClass();
+        try {
+            switch (str.hashCode()) {
+                case -1678407252:
+                    if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
+                        try {
+                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON");
+                            string.getClass();
+                            m43 m43Var = new m43("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle);
+                            if (string.length() != 0) {
+                                try {
+                                    new JSONObject(string);
+                                    return m43Var;
+                                } catch (Exception unused) {
+                                }
                             }
+                            throw new IllegalArgumentException("credentialJson must not be empty, and must be a valid JSON");
+                        } catch (Exception unused2) {
+                            throw new Exception();
                         }
                     }
-                } catch (RuntimeException unused) {
-                    Log.e("CustomTabsHelper", "Runtime exception while getting specialized handlers");
-                }
-                if (arrayList.contains(str)) {
-                    a = str;
-                }
+                    throw new Exception();
+                case -1072734346:
+                    if (str.equals("androidx.credentials.TYPE_RESTORE_CREDENTIAL")) {
+                        String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_GET_RESTORE_CREDENTIAL_RESPONSE");
+                        if (string2 != null) {
+                            m43 m43Var2 = new m43("androidx.credentials.TYPE_RESTORE_CREDENTIAL", bundle);
+                            if (string2.length() != 0) {
+                                try {
+                                    new JSONObject(string2);
+                                    return m43Var2;
+                                } catch (Exception unused3) {
+                                }
+                            }
+                            throw new IllegalArgumentException("authenticationResponseJson must not be empty, and must be a valid JSON");
+                        }
+                        throw new iu7("The device does not contain a restore credential.");
+                    }
+                    throw new Exception();
+                case -543568185:
+                    if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
+                        try {
+                            String string3 = bundle.getString("androidx.credentials.BUNDLE_KEY_ID");
+                            String string4 = bundle.getString("androidx.credentials.BUNDLE_KEY_PASSWORD");
+                            string3.getClass();
+                            string4.getClass();
+                            return new g73(string4, bundle, (byte) 2);
+                        } catch (Exception unused4) {
+                            throw new Exception();
+                        }
+                    }
+                    throw new Exception();
+                case -95037569:
+                    if (str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
+                        try {
+                            String string5 = bundle.getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON");
+                            string5.getClass();
+                            return new g73(string5, bundle, (byte) 3);
+                        } catch (Exception unused5) {
+                            throw new Exception();
+                        }
+                    }
+                    throw new Exception();
+                default:
+                    throw new Exception();
             }
-            if (arrayList.contains("com.android.chrome")) {
-                a = "com.android.chrome";
-            } else if (arrayList.contains("com.chrome.beta")) {
-                a = "com.chrome.beta";
-            } else if (arrayList.contains("com.chrome.dev")) {
-                a = "com.chrome.dev";
-            } else if (arrayList.contains("com.google.android.apps.chrome")) {
-                a = "com.google.android.apps.chrome";
-            }
+        } catch (xu4 unused6) {
+            return new g73(str, bundle, (byte) 0);
         }
-        try {
-            if ("com.sec.android.app.sbrowser".equalsIgnoreCase(a) && (applicationInfo = (packageManager = a.b.getPackageManager()).getApplicationInfo("com.android.chrome", 0)) != null && applicationInfo.enabled) {
-                packageManager.getPackageInfo("com.android.chrome", 1);
-                a = "com.android.chrome";
-            }
-        } catch (Throwable unused2) {
-        }
-        return a;
     }
 }

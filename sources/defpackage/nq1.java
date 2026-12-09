@@ -1,63 +1,143 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-public final class nq1 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a = 0;
-    public boolean b;
-    public final Object c;
-    public final Object d;
-
-    public nq1(td5 td5Var, re2 re2Var, boolean z) {
-        this.d = td5Var;
-        this.c = re2Var;
-        this.b = z;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.drawable.Drawable;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+public abstract class nq1 {
+    public static int A(int i, int i2, Drawable drawable) {
+        return i2 - (drawable.getIntrinsicWidth() / i);
     }
 
-    @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                gw1 gw1Var = (gw1) obj2;
-                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
-                if (viewTreeObserver.isAlive()) {
-                    viewTreeObserver.removeOnPreDrawListener(this);
-                }
-                xr1 xr1Var = gw1Var.p1;
-                if (xr1Var != null) {
-                    xr1Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                if (this.b) {
-                    return true;
-                }
-                this.b = true;
-                return gw1Var.O6();
-            default:
-                td5 td5Var = (td5) obj2;
-                bd5 bd5Var = td5Var.F1;
-                bd5Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                td5Var.e4 = null;
-                re2 re2Var = (re2) obj;
-                td5Var.P3.h(re2Var);
-                if (td5Var.h2) {
-                    td5Var.h2 = false;
-                    td5Var.y0(true);
-                    if (this.b && re2Var != null) {
-                        bd5Var.z0(0);
-                    }
-                    td5Var.h2 = true;
-                } else {
-                    td5Var.y0(true);
-                }
-                td5Var.b.requestLayout();
-                return false;
+    public static boolean a(pa7 pa7Var) {
+        if (pa7Var != null && pa7.B0(pa7Var.k) == 1271266957) {
+            return true;
         }
+        return false;
     }
 
-    public nq1(gw1 gw1Var, ViewTreeObserver viewTreeObserver) {
-        this.d = gw1Var;
-        this.c = viewTreeObserver;
+    public static yt2 b() {
+        return new au2();
+    }
+
+    public static bu2 c() {
+        ?? au2Var = new au2();
+        au2Var.e = -1.7976931348623157E308d;
+        au2Var.f = Double.MAX_VALUE;
+        return au2Var;
+    }
+
+    public static eu2 d() {
+        return new au2();
+    }
+
+    public static gu2 e() {
+        ?? au2Var = new au2();
+        au2Var.f = Integer.MIN_VALUE;
+        au2Var.g = Integer.MAX_VALUE;
+        return au2Var;
+    }
+
+    public static ju2 f() {
+        ?? au2Var = new au2();
+        au2Var.e = Long.MIN_VALUE;
+        au2Var.f = Long.MAX_VALUE;
+        return au2Var;
+    }
+
+    public static float g(float f, float f2, float f3) {
+        return (bm.O(f) * f2) + f3;
+    }
+
+    public static float h(float f, float f2, float f3, float f4) {
+        return f4 - ((f * f2) * f3);
+    }
+
+    public static float i(float f, float f2, float f3, float f4, float f5) {
+        return (((f * f2) + f3) * f4) + f5;
+    }
+
+    public static int j(int i, int i2, int i3, int i4) {
+        return ((i - i2) * i3) + i4;
+    }
+
+    public static int k(int i, int i2, Drawable drawable) {
+        return (drawable.getIntrinsicHeight() / i) + i2;
+    }
+
+    public static gya l(float f, float f2, float f3) {
+        gya gyaVar = new gya(f);
+        gyaVar.b(f2);
+        gyaVar.a(f3);
+        return gyaVar;
+    }
+
+    public static SharedPreferences m(StringBuilder sb, int i, Context context, int i2) {
+        sb.append(i);
+        return context.getSharedPreferences(sb.toString(), i2);
+    }
+
+    public static Integer n(int i, ArrayList arrayList, int i2, ArrayList arrayList2, int i3) {
+        arrayList.add(kh6.M0(i, null));
+        arrayList2.add(Integer.valueOf(i2));
+        return Integer.valueOf(i3);
+    }
+
+    public static Object o(int i, List list) {
+        return list.get(list.size() - i);
+    }
+
+    public static String p(int i, String str) {
+        return i + str;
+    }
+
+    public static void q(int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
+        arrayList.add(kh6.M0(i, null));
+        arrayList2.add(num);
+    }
+
+    public static void r(int i, HashMap hashMap, String str, int i2, String str2) {
+        hashMap.put(str, Integer.valueOf(i));
+        hashMap.put(str2, Integer.valueOf(i2));
+    }
+
+    public static void s(uga ugaVar) {
+        gk9.a().getClass();
+        gk9.b(ugaVar);
+    }
+
+    public static void t(String str, String str2, String str3) {
+        ood.f(str3, str + str2);
+    }
+
+    public static boolean u(String str) {
+        return new File(str).exists();
+    }
+
+    public static boolean v(TLRPC.TL_game tL_game) {
+        if (tL_game != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public static float w(float f, float f2, float f3, float f4) {
+        return Math.max(f4, f3 - (f / f2));
+    }
+
+    public static int x(int i, int i2, Drawable drawable) {
+        return (drawable.getIntrinsicWidth() / i) + i2;
+    }
+
+    public static float y(float f, float f2, float f3, float f4) {
+        return ((f - f2) / f3) + f4;
+    }
+
+    public static int z(int i, int i2, Drawable drawable) {
+        return i2 - (drawable.getIntrinsicHeight() / i);
     }
 }

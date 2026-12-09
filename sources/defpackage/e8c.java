@@ -1,191 +1,113 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import android.text.TextPaint;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class e8c extends FrameLayout implements ry5 {
-    public final gf0 a;
-    public final Paint b;
-    public boolean c;
-    public StaticLayout d;
-    public StaticLayout e;
-    public StaticLayout f;
-    public String h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public Drawable w;
-    public Drawable x;
-    public final f8c y;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class e8c extends zz5 {
+    public boolean e;
+    public final f8c f;
 
-    public e8c(f8c f8cVar, Context context) {
-        super(context);
-        this.y = f8cVar;
-        this.b = new Paint(1);
-        setWillNotDraw(false);
-        gf0 gf0Var = new gf0(context);
-        this.a = gf0Var;
-        addView(gf0Var, n0f.d(20, 20.0f, 51, 12.0f, 10.0f, 0.0f, 0.0f));
+    public e8c(f8c f8cVar) {
+        this.f = f8cVar;
     }
 
     @Override
-    public final void d(RectF rectF) {
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+    public final void a(RecyclerView recyclerView, ig9 ig9Var) {
+        super.a(recyclerView, ig9Var);
+        ig9Var.a.setPressed(false);
     }
 
     @Override
-    public final void e(Canvas canvas, float f) {
-        int w0 = svb.w0(svb.d6, this.y.e);
-        Paint paint = this.b;
-        paint.setColor(w0);
-        RectF rectF = ul.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawRoundRect(rectF, ul.M(16.0f), ul.M(16.0f), paint);
-        draw(canvas);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        StaticLayout staticLayout;
-        float f;
-        float f2;
-        float f3;
-        int i;
-        Drawable drawable;
-        Drawable drawable2;
-        f8c f8cVar = this.y;
-        TextPaint textPaint = f8cVar.q0;
-        nvb nvbVar = f8cVar.e;
-        int i2 = (getTranslationY() > 0.0f ? 1 : (getTranslationY() == 0.0f ? 0 : -1));
-        Paint paint = this.b;
-        if (i2 != 0) {
-            paint.setColor(svb.w0(svb.d6, nvbVar));
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-            paint = paint;
-        } else {
-            canvas2 = canvas;
-        }
-        if (this.s) {
-            paint.setColor(svb.r1(0.06f, svb.w0(svb.G6, nvbVar)));
-            RectF rectF = ul.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas2.drawRoundRect(rectF, ul.M(16.0f), ul.M(16.0f), paint);
-        }
-        int M = ul.M(12.0f);
-        int width = getWidth() - ul.M(12.0f);
-        if (this.d != null) {
-            canvas2.save();
-            canvas2.translate(ul.M(26.0f) + M, ((ul.M(20.0f) - this.d.getHeight()) / 2.0f) + ul.M(10.0f));
-            this.d.draw(canvas2);
-            canvas2.restore();
-        }
-        float f4 = width;
-        if (this.f != null) {
-            float width2 = f4 - staticLayout.getWidth();
-            canvas2.save();
-            canvas2.translate(width2, ((ul.M(20.0f) - this.f.getHeight()) / 2.0f) + ul.M(10.0f));
-            this.f.draw(canvas2);
-            canvas2.restore();
-            f = width2 - ul.M(6.0f);
-        } else {
-            f = f4;
-        }
-        int w0 = svb.w0(svb.y6, nvbVar);
-        if (this.r && (drawable2 = this.x) != null) {
-            drawable2.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-            int M2 = ul.M(13.0f);
-            int i3 = (int) f;
-            f2 = 12.0f;
-            f3 = 2.0f;
-            this.x.setBounds(i3 - M2, ul.M(14.0f), i3, ul.M(14.0f) + M2);
-            this.x.draw(canvas2);
-            f -= ul.M(6.0f) + M2;
-        } else {
-            f2 = 12.0f;
-            f3 = 2.0f;
-        }
-        if (this.n && (drawable = this.w) != null) {
-            drawable.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-            int M3 = ul.M(f2);
-            int i4 = (int) f;
-            this.w.setBounds(i4 - M3, ul.M(14.0f), i4, ul.M(14.0f) + M3);
-            this.w.draw(canvas2);
-        }
-        if (this.e != null) {
-            canvas2.save();
-            canvas2.translate(M, ul.M(34.0f));
-            this.e.draw(canvas2);
-            canvas2.restore();
-        }
-        if (this.h != null) {
-            float max = Math.max(ul.M(23.0f), textPaint.measureText(this.h) + ul.M(14.0f));
-            if (this.n) {
-                i = svb.V8;
-            } else {
-                i = svb.U8;
+    public final int f(RecyclerView recyclerView, ig9 ig9Var) {
+        f8c f8cVar = this.f;
+        ArrayList arrayList = f8cVar.b;
+        int m = zz5.m(0, 0);
+        int b = ig9Var.b();
+        if (b >= 0 && b < arrayList.size() && ((y7c) arrayList.get(b)).c != null && we2.y(15, f8cVar.f())) {
+            TLRPC.TL_forumTopic tL_forumTopic = ((y7c) arrayList.get(b)).c;
+            if (f8cVar.b0.isEmpty()) {
+                View view = ig9Var.a;
+                if ((view instanceof c8c) && tL_forumTopic.id == 1) {
+                    this.e = true;
+                    ((c8c) view).setSliding(true);
+                    return zz5.m(0, 4);
+                }
             }
-            paint.setColor(svb.w0(i, nvbVar));
-            RectF rectF2 = ul.P;
-            rectF2.set(f4 - max, ul.M(34.0f), f4, ul.M(57.0f));
-            canvas2.drawRoundRect(rectF2, ul.M(11.5f), ul.M(11.5f), paint);
-            textPaint.setColor(svb.w0(svb.W8, nvbVar));
-            canvas2.drawText(this.h, rectF2.centerX() - (textPaint.measureText(this.h) / f3), rectF2.centerY() - ((textPaint.ascent() + textPaint.descent()) / f3), textPaint);
+            if (tL_forumTopic.pinned) {
+                return zz5.m(3, 0);
+            }
         }
-        if (this.c && !this.s) {
-            paint.setColor(svb.w0(svb.d7, nvbVar));
-            canvas2.drawRect(M, getHeight() - 1, f4, getHeight(), paint);
-        }
+        return m;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        float f;
-        StaticLayout staticLayout = this.e;
-        if (staticLayout != null && staticLayout.getText().length() > 0) {
-            i3 = this.e.getHeight();
-        } else {
-            i3 = 0;
-        }
-        int M = ul.M(34.0f) + i3;
-        if (i3 > ul.M(24.0f)) {
-            f = 6.0f;
-        } else {
-            f = 10.0f;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(ul.M(48.0f), ul.M(f) + M), 1073741824));
+    public final boolean l() {
+        return !this.f.b0.isEmpty();
     }
 
     @Override
-    public final void setScrimHidden(boolean z) {
-        xg4.a(this, z);
+    public final boolean o(RecyclerView recyclerView, ig9 ig9Var, ig9 ig9Var2) {
+        int b;
+        f8c f8cVar = this.f;
+        ArrayList arrayList = f8cVar.b;
+        if (ig9Var.f == ig9Var2.f && (b = ig9Var2.b()) >= 0 && b < arrayList.size() && ((y7c) arrayList.get(b)).c != null && ((y7c) arrayList.get(b)).c.pinned) {
+            x7c x7cVar = f8cVar.r;
+            int b2 = ig9Var.b();
+            int b3 = ig9Var2.b();
+            f8c f8cVar2 = x7cVar.d;
+            ArrayList arrayList2 = f8cVar2.b;
+            arrayList2.add(b3, (y7c) arrayList2.remove(b2));
+            rf9 itemAnimator = f8cVar2.O.getItemAnimator();
+            u7c u7cVar = f8cVar2.J0;
+            if (itemAnimator != u7cVar) {
+                f8cVar2.O.setItemAnimator(u7cVar);
+            }
+            x7cVar.j(b2, b3);
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        boolean z;
-        boolean z2 = false;
-        if (getTranslationY() != 0.0f) {
-            z = true;
-        } else {
-            z = false;
+    public final void q(ig9 ig9Var, int i) {
+        f8c f8cVar = this.f;
+        if (i == 0) {
+            ArrayList arrayList = f8cVar.b;
+            ArrayList arrayList2 = new ArrayList();
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                TLRPC.TL_forumTopic tL_forumTopic = ((y7c) arrayList.get(i2)).c;
+                if (tL_forumTopic != null && tL_forumTopic.pinned) {
+                    arrayList2.add(Integer.valueOf(tL_forumTopic.id));
+                }
+            }
+            f8cVar.getMessagesController().j4.w(arrayList2, f8cVar.a);
+            return;
         }
-        if (f != 0.0f) {
-            z2 = true;
+        f8cVar.O.N0(false);
+        ig9Var.a.setPressed(true);
+    }
+
+    @Override
+    public final void r(ig9 ig9Var) {
+        if (ig9Var != null) {
+            c8c c8cVar = (c8c) ig9Var.a;
+            TLRPC.TL_forumTopic tL_forumTopic = c8cVar.N;
+            f8c f8cVar = this.f;
+            if (tL_forumTopic != null) {
+                f7c f7cVar = f8cVar.getMessagesController().j4;
+                long j = f8cVar.a;
+                TLRPC.TL_forumTopic tL_forumTopic2 = c8cVar.N;
+                f7cVar.A(tL_forumTopic2.id, j, tL_forumTopic2.hidden);
+            }
+            f8cVar.d1 = c8cVar;
+            int i = d8c.p3;
+            f8cVar.O.I1(!c8cVar.N.hidden, c8cVar);
+            f8cVar.Z0(true, true);
+            TLRPC.TL_forumTopic tL_forumTopic3 = c8cVar.c5;
+            if (tL_forumTopic3 != null) {
+                c8cVar.setTopicIcon(tL_forumTopic3);
+            }
         }
-        if (z != z2) {
-            invalidate();
-        }
-        super.setTranslationY(f);
     }
 }

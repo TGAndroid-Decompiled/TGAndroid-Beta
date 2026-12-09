@@ -1,39 +1,82 @@
 package defpackage;
 
-import android.location.Address;
-import android.location.Geocoder;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.ui.ThemeActivity;
-public final class awb implements Runnable {
-    public final byte a;
-    public final ThemeActivity b;
+import android.util.SparseIntArray;
+public final class awb extends n97 {
+    public final byte U;
+    public final Object V;
 
-    public awb(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
+    public awb(boolean z, SparseIntArray sparseIntArray, byte b) {
+        super(2, z, false, null);
+        this.U = b;
+        this.V = sparseIntArray;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ThemeActivity themeActivity = this.b;
+    public final int g(int i) {
+        byte b = this.U;
+        Object obj = this.V;
         switch (b) {
             case 0:
-                themeActivity.b.j1(new bwb(themeActivity, (byte) 0));
+                SparseIntArray sparseIntArray = (SparseIntArray) obj;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                if (indexOfKey > 0) {
+                    return sparseIntArray.valueAt(indexOfKey);
+                }
+                return nwb.fm[i];
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.g(i);
+        }
+    }
+
+    @Override
+    public final int i(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                return ((SparseIntArray) obj).get(i);
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.i(i);
+        }
+    }
+
+    @Override
+    public final void o(int i, int i2, int i3) {
+        switch (this.U) {
+            case 2:
+                if (!((dzb) this.V).f2) {
+                    super.o(i, i2, i3);
+                    return;
+                }
                 return;
             default:
-                String str = null;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(svb.x, svb.y, 1);
-                    if (fromLocation.size() > 0) {
-                        str = fromLocation.get(0).getLocality();
-                    }
-                } catch (Exception unused) {
-                }
-                ul.e3(new geb(themeActivity, str, (byte) 22));
+                super.o(i, i2, i3);
                 return;
         }
+    }
+
+    @Override
+    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
+        switch (this.U) {
+            case 2:
+                if (!((dzb) this.V).f2) {
+                    super.p(i, i2, i3, i4, i5, i6, z, z2);
+                    return;
+                }
+                return;
+            default:
+                super.p(i, i2, i3, i4, i5, i6, z, z2);
+                return;
+        }
+    }
+
+    public awb(dzb dzbVar, int i, boolean z) {
+        super(i, true, z, null);
+        this.U = (byte) 2;
+        this.V = dzbVar;
     }
 }

@@ -1,102 +1,91 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
+import android.net.Uri;
+import j$.util.Objects;
 import java.util.Arrays;
-import java.util.List;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class qy6 extends c4 {
-    public static final Parcelable.Creator<qy6> CREATOR = new mtd((byte) 12);
-    public int a;
-    public String b;
-    public ArrayList c;
-    public ArrayList d;
-    public double e;
+import java.util.UUID;
+public final class qy6 {
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final UUID a;
+    public final Uri b;
+    public final gu5 c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final cu5 g;
+    public final byte[] h;
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            int i = this.a;
-            if (i != 0) {
-                if (i == 1) {
-                    jSONObject.put("containerType", "AUDIOBOOK_CONTAINER");
-                }
-            } else {
-                jSONObject.put("containerType", "GENERIC_CONTAINER");
-            }
-            if (!TextUtils.isEmpty(this.b)) {
-                jSONObject.put("title", this.b);
-            }
-            ArrayList arrayList = this.c;
-            if (arrayList != null && !arrayList.isEmpty()) {
-                JSONArray jSONArray = new JSONArray();
-                ArrayList arrayList2 = this.c;
-                int size = arrayList2.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList2.get(i2);
-                    i2++;
-                    jSONArray.put(((ay6) obj).d());
-                }
-                jSONObject.put("sections", jSONArray);
-            }
-            ArrayList arrayList3 = this.d;
-            if (arrayList3 != null && !arrayList3.isEmpty()) {
-                jSONObject.put("containerImages", gid.b(this.d));
-            }
-            jSONObject.put("containerDuration", this.e);
-        } catch (JSONException unused) {
+    static {
+        String str = wkc.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+        o = "6";
+        p = "7";
+    }
+
+    public qy6(py6 py6Var) {
+        boolean z;
+        byte[] bArr;
+        if (py6Var.f && py6Var.b == null) {
+            z = false;
+        } else {
+            z = true;
         }
-        return jSONObject;
+        p5f.p(z);
+        UUID uuid = py6Var.a;
+        uuid.getClass();
+        this.a = uuid;
+        this.b = py6Var.b;
+        this.c = py6Var.c;
+        this.d = py6Var.d;
+        this.f = py6Var.f;
+        this.e = py6Var.e;
+        this.g = py6Var.g;
+        byte[] bArr2 = py6Var.h;
+        if (bArr2 != null) {
+            bArr = Arrays.copyOf(bArr2, bArr2.length);
+        } else {
+            bArr = null;
+        }
+        this.h = bArr;
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof qy6) {
-                qy6 qy6Var = (qy6) obj;
-                if (this.a == qy6Var.a && TextUtils.equals(this.b, qy6Var.b) && o3f.a(this.c, qy6Var.c) && o3f.a(this.d, qy6Var.d) && this.e == qy6Var.e) {
-                    return true;
-                }
-                return false;
-            }
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof qy6)) {
             return false;
         }
-        return true;
+        qy6 qy6Var = (qy6) obj;
+        if (this.a.equals(qy6Var.a) && Objects.equals(this.b, qy6Var.b) && Objects.equals(this.c, qy6Var.c) && this.d == qy6Var.d && this.f == qy6Var.f && this.e == qy6Var.e && this.g.equals(qy6Var.g) && Arrays.equals(this.h, qy6Var.h)) {
+            return true;
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b, this.c, this.d, Double.valueOf(this.e)});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        List unmodifiableList;
-        int r = u6f.r(parcel, 20293);
-        int i2 = this.a;
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        u6f.l(parcel, 3, this.b);
-        ArrayList arrayList = this.c;
-        List list = null;
-        if (arrayList == null) {
-            unmodifiableList = null;
+        int i2;
+        int hashCode = this.a.hashCode() * 31;
+        Uri uri = this.b;
+        if (uri != null) {
+            i2 = uri.hashCode();
         } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
+            i2 = 0;
         }
-        u6f.p(parcel, 4, unmodifiableList);
-        ArrayList arrayList2 = this.d;
-        if (arrayList2 != null) {
-            list = DesugarCollections.unmodifiableList(arrayList2);
-        }
-        u6f.p(parcel, 5, list);
-        double d = this.e;
-        u6f.q(parcel, 6, 8);
-        parcel.writeDouble(d);
-        u6f.s(parcel, r);
+        int hashCode2 = this.c.hashCode();
+        int hashCode3 = this.g.hashCode();
+        return Arrays.hashCode(this.h) + ((hashCode3 + ((((((((hashCode2 + ((hashCode + i2) * 31)) * 31) + (this.d ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.e ? 1 : 0)) * 31)) * 31);
     }
 }

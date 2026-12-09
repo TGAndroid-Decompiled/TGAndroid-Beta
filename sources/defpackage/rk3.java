@@ -1,15 +1,29 @@
 package defpackage;
-public final class rk3 extends h8a {
-    public final xl3 e;
 
-    public rk3(xl3 xl3Var, qk3 qk3Var) {
-        super(qk3Var);
-        this.e = xl3Var;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+public final class rk3 extends an0 {
+    @Override
+    public final int G1() {
+        return bm.M(48.0f);
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.e.N0 = null;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
     }
 }

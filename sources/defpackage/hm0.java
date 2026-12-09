@@ -1,75 +1,121 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Color;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Rect;
-public final class hm0 extends z1e {
-    public final Paint a = new Paint(1);
-    public final Paint b;
-    public final lm0 c;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.Utilities;
+public final class hm0 extends Drawable {
+    public final gm0 b;
+    public Bitmap c;
+    public Canvas d;
+    public int e;
+    public float f;
+    public int g;
+    public int h;
+    public final Paint a = new Paint(2);
+    public int i = 255;
 
-    public hm0(lm0 lm0Var) {
-        this.c = lm0Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(0);
+    public hm0(gm0 gm0Var) {
+        this.b = gm0Var;
+    }
+
+    public final void a() {
+        Bitmap bitmap = this.c;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.c = null;
+        }
+    }
+
+    public final void b(int i, int i2, float f, int i3) {
+        int i4 = i3 << 1;
+        int i5 = (int) ((i + i4) / f);
+        int i6 = (int) ((i2 + i4) / f);
+        Bitmap bitmap = this.c;
+        if (bitmap != null && bitmap.getWidth() == i5 && this.c.getHeight() == i6) {
+            this.c.eraseColor(0);
+        } else {
+            Bitmap bitmap2 = this.c;
+            if (bitmap2 != null) {
+                bitmap2.recycle();
+            }
+            this.c = Bitmap.createBitmap(i5, i6, Bitmap.Config.ARGB_8888);
+            this.d = new Canvas(this.c);
+        }
+        this.f = f;
+        this.e = i3;
+        this.d.save();
+        float f2 = i3 / f;
+        this.d.translate(f2, f2);
+        float f3 = 1.0f / f;
+        this.d.scale(f3, f3);
+        this.b.o(this.d, 255);
+        Utilities.stackBlurBitmap(this.c, (int) f2);
+        this.d.restore();
     }
 
     @Override
-    public final void b(Canvas canvas, l35 l35Var) {
-        boolean z;
-        lm0 lm0Var = this.c;
-        km0 km0Var = lm0Var.T;
-        int i = lm0Var.c;
-        if (i != 0) {
-            int r1 = svb.r1(i / 255.0f, lm0Var.y);
-            if (Color.alpha(lm0Var.x) > 0 && i == 255) {
-                float f = lm0Var.Z;
-                if (f > 0.0f) {
-                    float f2 = lm0Var.W;
-                    float f3 = lm0Var.X;
-                    float f4 = lm0Var.Y;
-                    int r12 = svb.r1(f, lm0Var.x);
-                    Paint paint = this.b;
-                    paint.setShadowLayer(f2, f3, f4, r12);
-                    km0Var.d(canvas, paint, lm0Var.V);
-                }
-            }
-            Rect rect = km0Var.m;
-            float f5 = rect.left;
-            float f6 = lm0Var.d;
-            float f7 = f5 + f6;
-            float f8 = rect.top;
-            float f9 = lm0Var.e;
-            float f10 = f8 + f9;
-            float f11 = rect.right;
-            float f12 = f11 + f6;
-            float f13 = rect.bottom;
-            float f14 = f13 + f9;
-            if (i != 255) {
-                z = true;
-            } else {
-                z = false;
-            }
-            boolean z2 = z;
-            if (z2) {
-                canvas.saveLayerAlpha(f5, f8, f11, f13, i);
-            }
+    public final void draw(Canvas canvas) {
+        int i = this.i;
+        gm0 gm0Var = this.b;
+        if (i == 255) {
             canvas.save();
-            canvas.clipPath(km0Var.k);
-            canvas.translate(rect.left, rect.top);
-            canvas.translate(-f7, -f10);
-            l35Var.B(f7, f10, f12, f14, canvas);
+            canvas.translate(this.g, this.h);
+            gm0Var.o(canvas, 255);
             canvas.restore();
-            if (Color.alpha(r1) > 0) {
-                Paint paint2 = this.a;
-                paint2.setColor(r1);
-                km0Var.c(canvas, paint2);
+        } else if (i != 0) {
+            double d = i / 255.0d;
+            double d2 = d / ((1.0d - d) * 6.0d);
+            double d3 = 1.0d + d2;
+            double sqrt = ((-d3) + Math.sqrt((d3 * d3) - (((-d2) * 4.0d) * (-d)))) / ((-2.0d) * d2);
+            int b = r2f.b((int) (d2 * sqrt * 255.0d), 0, 255);
+            int b2 = r2f.b((int) (sqrt * 255.0d), 0, 255);
+            if (b2 > 0 && this.c != null) {
+                Paint paint = this.a;
+                paint.setAlpha(b2);
+                canvas.save();
+                int i2 = this.g;
+                int i3 = this.e;
+                canvas.translate(i2 - i3, this.h - i3);
+                float f = this.f;
+                canvas.scale(f, f);
+                canvas.drawBitmap(this.c, 0.0f, 0.0f, paint);
+                canvas.restore();
             }
-            if (z2) {
+            if (b > 0) {
+                canvas.save();
+                canvas.translate(this.g, this.h);
+                gm0Var.o(canvas, b);
                 canvas.restore();
             }
         }
+    }
+
+    @Override
+    public final int getAlpha() {
+        return this.i;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.i = i;
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        this.g = i;
+        this.h = i2;
+        super.setBounds(i, i2, i3, i4);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

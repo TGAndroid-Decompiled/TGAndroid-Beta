@@ -1,6 +1,10 @@
 package defpackage;
-public final class sga {
-    public final s16 serializer() {
-        return rga.a;
-    }
+
+import java.io.FileInputStream;
+public interface sga {
+    Object d();
+
+    void n(Object obj, fhc fhcVar);
+
+    Object p(FileInputStream fileInputStream);
 }

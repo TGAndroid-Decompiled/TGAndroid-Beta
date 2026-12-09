@@ -1,155 +1,119 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
-public abstract class qhb extends View {
-    public static final int a = 0;
+public final class qhb extends vy0 implements zu7 {
+    public final int h1;
+    public ArrayList i1;
+    public final TLRPC.InputPeer j1;
+    public final hf9 k1;
+    public final phb l1;
+    public final TextView m1;
 
-    public static void a(int i, ufb ufbVar) {
-        mhb mhbVar;
-        if (ufbVar != null) {
-            try {
-                String string = qh7.s1(i).a4.getString("story_privacy2", null);
-                if (string == null) {
-                    mhbVar = new mhb();
-                } else {
-                    SerializedData serializedData = new SerializedData(Utilities.v(string));
-                    mhbVar = b(serializedData);
-                    serializedData.cleanup();
-                    if (mhbVar.f.isEmpty() && mhbVar.b.isEmpty()) {
-                        mhbVar = new mhb();
-                    } else {
-                        HashSet hashSet = new HashSet();
-                        hashSet.addAll(mhbVar.c);
-                        for (ArrayList arrayList : mhbVar.d.values()) {
-                            hashSet.addAll(arrayList);
-                        }
-                        if (!hashSet.isEmpty()) {
-                            gk7 a0 = gk7.a0(i);
-                            a0.a.b(new j69(a0, hashSet, i, (byte) 21));
-                        }
-                    }
+    public qhb(Context context, final int i, boolean z, TLRPC.InputPeer inputPeer, final glc glcVar, final iwb iwbVar) {
+        super(1, iwbVar, context, false);
+        int i2;
+        G();
+        xi7.s1(i).O1().T();
+        this.h1 = i;
+        this.i1 = xi7.s1(i).O1().T;
+        this.j1 = inputPeer;
+        this.b = new nhb(this, context, iwbVar);
+        hf9 hf9Var = new hf9(context, iwbVar);
+        this.k1 = hf9Var;
+        int i3 = this.s0;
+        hf9Var.setPadding(i3, 0, i3, 0);
+        phb phbVar = new phb(this);
+        this.l1 = phbVar;
+        hf9Var.setAdapter(phbVar);
+        hf9Var.setLayoutManager(new ra6());
+        this.b.addView(hf9Var, k1f.e(-1, -1, 119));
+        hf9Var.setOnItemClickListener(new ve9() {
+            @Override
+            public final void d(int i4, View view) {
+                if (i4 <= 1) {
+                    return;
                 }
-            } catch (Exception e) {
-                if4.g(e, true);
-                mhbVar = new mhb();
+                qhb qhbVar = qhb.this;
+                TLRPC.InputPeer inputPeer2 = (TLRPC.InputPeer) qhbVar.i1.get(i4 - 2);
+                int i5 = (inputPeer2.channel_id > 0L ? 1 : (inputPeer2.channel_id == 0L ? 0 : -1));
+                glc glcVar2 = glcVar;
+                if (i5 == 0 && inputPeer2.chat_id == 0) {
+                    glcVar2.a(inputPeer2);
+                    qhbVar.dismiss();
+                    return;
+                }
+                Context context2 = qhbVar.getContext();
+                iwb iwbVar2 = iwbVar;
+                de deVar = new de(3, iwbVar2, context2);
+                deVar.r(200L);
+                xi7.s1(i).O1().j(gi3.m(inputPeer2), new cg7(deVar, glcVar2, inputPeer2, (byte) 14), true, iwbVar2);
+                qhbVar.dismiss();
             }
-            ufbVar.E0 = mhbVar;
-            ufbVar.F0.clear();
-            ufbVar.F0.addAll(ufbVar.E0.b);
-            if (uic.h(i).p()) {
-                ufbVar.I0 = qh7.s1(i).a4.getInt("story_period", 86400);
+        });
+        hf9Var.setOnScrollListener(new ohb(this));
+        TextView textView = new TextView(getContext());
+        this.m1 = textView;
+        lxb.X(textView, nwb.G6, iwbVar);
+        textView.setTextSize(1, 20.0f);
+        textView.setPadding(bm.M(22.0f) + this.s0, bm.M(2.0f), bm.M(22.0f) + this.s0, bm.M(14.0f));
+        lxb.h(nwb.h5, iwbVar, textView);
+        textView.setTypeface(bm.o());
+        if (z) {
+            i2 = 2131744104;
+        } else {
+            i2 = 2131744105;
+        }
+        textView.setText(kh6.M0(i2, null));
+        this.b.addView(textView, k1f.c(-2.0f, -1));
+    }
+
+    @Override
+    public final boolean A() {
+        if (y0() > ((int) (bm.q.y * 0.5f))) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == dv7.f3) {
+            this.i1 = xi7.s1(this.h1).O1().T;
+            this.l1.f();
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        dv7.f(this.h1).b(this, dv7.f3);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        dv7.f(this.h1).n(this, dv7.f3);
+    }
+
+    public final float y0() {
+        int S;
+        float measuredHeight = this.b.getMeasuredHeight();
+        int i = 0;
+        while (true) {
+            hf9 hf9Var = this.k1;
+            if (i < hf9Var.getChildCount()) {
+                View childAt = hf9Var.getChildAt(i);
+                if (childAt != null && (S = RecyclerView.S(childAt)) != -1 && S > 0) {
+                    measuredHeight = Math.min(bm.U1(measuredHeight, childAt.getY(), childAt.getAlpha()), measuredHeight);
+                }
+                i++;
             } else {
-                ufbVar.I0 = 86400;
-            }
-        }
-    }
-
-    public static mhb b(SerializedData serializedData) {
-        boolean z = true;
-        int readInt32 = serializedData.readInt32(true);
-        if (serializedData.readInt32(true) == 481674261) {
-            int readInt322 = serializedData.readInt32(true);
-            ArrayList arrayList = new ArrayList(readInt322);
-            for (int i = 0; i < readInt322; i++) {
-                arrayList.add(TLRPC.InputUser.TLdeserialize(serializedData, serializedData.readInt32(true), true));
-            }
-            if (serializedData.readInt32(true) == 481674261) {
-                int readInt323 = serializedData.readInt32(true);
-                ArrayList arrayList2 = new ArrayList(readInt323);
-                for (int i2 = 0; i2 < readInt323; i2++) {
-                    arrayList2.add(Long.valueOf(serializedData.readInt64(true)));
-                }
-                if (serializedData.readInt32(true) == 481674261) {
-                    int readInt324 = serializedData.readInt32(true);
-                    HashMap hashMap = new HashMap();
-                    int i3 = 0;
-                    while (i3 < readInt324) {
-                        long readInt64 = serializedData.readInt64(z);
-                        if (serializedData.readInt32(z) == 481674261) {
-                            int readInt325 = serializedData.readInt32(z);
-                            ArrayList arrayList3 = new ArrayList(readInt325);
-                            int i4 = 0;
-                            while (i4 < readInt325) {
-                                arrayList3.add(Long.valueOf(serializedData.readInt64(z)));
-                                i4++;
-                                z = true;
-                            }
-                            hashMap.put(Long.valueOf(readInt64), arrayList3);
-                            i3++;
-                            z = true;
-                        } else {
-                            ql4.i("wrong Vector magic in TL_StoryPrivacy (4)");
-                            return null;
-                        }
-                    }
-                    HashSet hashSet = new HashSet();
-                    hashSet.addAll(arrayList2);
-                    for (ArrayList arrayList4 : hashMap.values()) {
-                        hashSet.addAll(arrayList4);
-                    }
-                    mhb mhbVar = new mhb(readInt32, arrayList, 0);
-                    ArrayList arrayList5 = mhbVar.c;
-                    arrayList5.clear();
-                    arrayList5.addAll(arrayList2);
-                    HashMap hashMap2 = mhbVar.d;
-                    hashMap2.clear();
-                    hashMap2.putAll(hashMap);
-                    return mhbVar;
-                }
-                ql4.i("wrong Vector magic in TL_StoryPrivacy (3)");
-                return null;
-            }
-            ql4.i("wrong Vector magic in TL_StoryPrivacy (2)");
-            return null;
-        }
-        ql4.i("wrong Vector magic in TL_StoryPrivacy");
-        return null;
-    }
-
-    public static void c(SerializedData serializedData, mhb mhbVar) {
-        int i = mhbVar.a;
-        HashMap hashMap = mhbVar.d;
-        ArrayList arrayList = mhbVar.c;
-        serializedData.writeInt32(i);
-        serializedData.writeInt32(481674261);
-        ArrayList arrayList2 = mhbVar.e;
-        serializedData.writeInt32(arrayList2.size());
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            ((TLRPC.InputUser) obj).serializeToStream(serializedData);
-        }
-        serializedData.writeInt32(481674261);
-        serializedData.writeInt32(arrayList.size());
-        int size2 = arrayList.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            serializedData.writeInt64(((Long) obj2).longValue());
-        }
-        serializedData.writeInt32(481674261);
-        serializedData.writeInt32(hashMap.size());
-        for (Map.Entry entry : hashMap.entrySet()) {
-            serializedData.writeInt64(((Long) entry.getKey()).longValue());
-            serializedData.writeInt32(481674261);
-            serializedData.writeInt32(((ArrayList) entry.getValue()).size());
-            ArrayList arrayList3 = (ArrayList) entry.getValue();
-            int size3 = arrayList3.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj3 = arrayList3.get(i4);
-                i4++;
-                serializedData.writeInt64(((Long) obj3).longValue());
+                return measuredHeight;
             }
         }
     }

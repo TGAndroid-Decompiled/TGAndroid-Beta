@@ -19,7 +19,7 @@ public final class x6 implements View.OnClickListener {
 
     @Override
     public final void onClick(View view) {
-        kb7 kb7Var;
+        pc7 pc7Var;
         boolean z;
         int i;
         int i2;
@@ -44,95 +44,95 @@ public final class x6 implements View.OnClickListener {
                 }
                 o7 o7Var = t7Var.Q;
                 if (o7Var != null) {
-                    o7Var.g(((Integer) view.getTag()).intValue());
+                    o7Var.k(((Integer) view.getTag()).intValue());
                     return;
                 }
                 return;
             case 1:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
                 int i3 = ChatActivityEnterView.W7;
-                tw1 tw1Var = chatActivityEnterView.o6;
+                xw1 xw1Var = chatActivityEnterView.o6;
                 chatActivityEnterView.N0 = System.currentTimeMillis();
                 boolean D1 = chatActivityEnterView.D1();
-                if (!z2 && (kb7Var = chatActivityEnterView.M0) != null) {
-                    kb7Var.f(!D1);
+                if (!z2 && (pc7Var = chatActivityEnterView.M0) != null) {
+                    pc7Var.f(!D1);
                     chatActivityEnterView.M0 = null;
                     return;
                 }
                 chatActivityEnterView.n6 = !D1;
-                ul.r(tw1Var);
-                ul.f3(tw1Var, 500L);
+                bm.r(xw1Var);
+                bm.g3(xw1Var, 500L);
                 return;
             case 2:
-                b32 b32Var = (b32) obj;
-                e eVar = b32Var.k1;
-                if (b32Var.Z1 != 0) {
-                    b32Var.d3.Q();
-                    b32Var.dismiss();
+                f32 f32Var = (f32) obj;
+                e eVar = f32Var.k1;
+                if (f32Var.Z1 != 0) {
+                    f32Var.d3.H();
+                    f32Var.dismiss();
                     return;
                 }
                 HashMap hashMap = new HashMap();
                 ArrayList arrayList = new ArrayList();
-                hg8 hg8Var = new hg8(hashMap, arrayList, 0, true, (gw1) eVar);
-                n22 n22Var = new n22(b32Var, hashMap, arrayList);
-                zf8 zf8Var = hg8Var.a;
-                zf8Var.t0 = n22Var;
-                zf8 zf8Var2 = hg8Var.b;
-                zf8Var2.t0 = n22Var;
-                zf8Var.u0 = new kt4(hg8Var, (byte) 23);
-                zf8Var2.u0 = new xu4(hg8Var, (byte) 22);
-                int i4 = b32Var.W2;
-                boolean z3 = b32Var.X2;
-                zf8Var.k0(i4, z3);
-                zf8Var2.k0(i4, z3);
+                mh8 mh8Var = new mh8(hashMap, arrayList, 0, true, (kw1) eVar);
+                r22 r22Var = new r22(f32Var, hashMap, arrayList);
+                eh8 eh8Var = mh8Var.a;
+                eh8Var.t0 = r22Var;
+                eh8 eh8Var2 = mh8Var.b;
+                eh8Var2.t0 = r22Var;
+                eh8Var.u0 = new wr3(mh8Var, (byte) 28);
+                eh8Var2.u0 = new so4(mh8Var, (byte) 25);
+                int i4 = f32Var.W2;
+                boolean z3 = f32Var.X2;
+                eh8Var.k0(i4, z3);
+                eh8Var2.k0(i4, z3);
                 if (z2) {
-                    eVar.showAsSheet(hg8Var);
+                    eVar.showAsSheet(mh8Var);
                 } else {
-                    eVar.presentFragment(hg8Var);
+                    eVar.presentFragment(mh8Var);
                 }
-                b32Var.dismiss();
+                f32Var.dismiss();
                 return;
             case 3:
-                gwb gwbVar = (gwb) obj;
+                bxb bxbVar = (bxb) obj;
                 for (int i5 = 0; i5 < 2; i5++) {
-                    jc2 jc2Var = ((jc2[]) gwbVar.b)[i5];
-                    ic2 ic2Var = (ic2) jc2Var.d;
-                    if (jc2Var == view) {
+                    oc2 oc2Var = ((oc2[]) bxbVar.b)[i5];
+                    nc2 nc2Var = (nc2) oc2Var.d;
+                    if (oc2Var == view) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    ic2Var.a(z, true);
+                    nc2Var.a(z, true);
                 }
-                fma.k1 = z2;
-                SharedPreferences.Editor edit = qh7.e1().edit();
-                edit.putBoolean("useThreeLinesLayout", fma.k1);
+                bna.k1 = z2;
+                SharedPreferences.Editor edit = xi7.e1().edit();
+                edit.putBoolean("useThreeLinesLayout", bna.k1);
                 edit.apply();
-                yt7.e().k(3, Boolean.TRUE);
+                dv7.e().k(3, Boolean.TRUE);
                 return;
             case 4:
-                ja6 ja6Var = (ja6) obj;
+                pb6 pb6Var = (pb6) obj;
                 if (!z2) {
-                    osb osbVar = ja6Var.n;
-                    if (osbVar != null && osbVar.e.h) {
-                        int i6 = -ja6Var.N;
-                        ja6Var.N = i6;
-                        ul.C3(i6, osbVar, null);
+                    ktb ktbVar = pb6Var.n;
+                    if (ktbVar != null && ktbVar.e.h) {
+                        int i6 = -pb6Var.N;
+                        pb6Var.N = i6;
+                        bm.D3(i6, ktbVar, null);
                         return;
                     }
-                    osb osbVar2 = (osb) view;
-                    boolean z4 = osbVar2.e.h;
-                    osbVar2.setChecked(!z4);
-                    ja6Var.e0(z4);
-                    osb osbVar3 = ja6Var.n;
-                    if (osbVar3 != null) {
-                        if (osbVar2.e.h) {
-                            osbVar3.setChecked(false);
-                            ja6Var.n.setCheckBoxIcon(2131232537);
-                            ja6Var.r.setVisibility(8);
+                    ktb ktbVar2 = (ktb) view;
+                    boolean z4 = ktbVar2.e.h;
+                    ktbVar2.setChecked(!z4);
+                    pb6Var.e0(z4);
+                    ktb ktbVar3 = pb6Var.n;
+                    if (ktbVar3 != null) {
+                        if (ktbVar2.e.h) {
+                            ktbVar3.setChecked(false);
+                            pb6Var.n.setCheckBoxIcon(2131232539);
+                            pb6Var.r.setVisibility(8);
                             return;
-                        } else if (ja6Var.e == null) {
-                            osbVar3.setCheckBoxIcon(0);
+                        } else if (pb6Var.e == null) {
+                            ktbVar3.setCheckBoxIcon(0);
                             return;
                         } else {
                             return;
@@ -142,43 +142,43 @@ public final class x6 implements View.OnClickListener {
                 }
                 return;
             case 5:
-                dd8 dd8Var = (dd8) obj;
+                ie8 ie8Var = (ie8) obj;
                 boolean z5 = !z2;
-                qh7 s1 = qh7.s1(dd8Var.c2);
+                xi7 s1 = xi7.s1(ie8Var.c2);
                 if (s1.T3 != z5) {
                     SharedPreferences.Editor edit2 = s1.a4.edit();
                     s1.T3 = z5;
                     edit2.putBoolean("storyQualityFull", z5).apply();
                     s1.getNotificationCenter().k(213, new Object[0]);
                 }
-                h41 h41Var = new h41(dd8Var.C0, dd8Var.b0);
+                m41 m41Var = new m41(ie8Var.C0, ie8Var.b0);
                 if (!z2) {
-                    i = 2131744103;
+                    i = 2131744094;
                 } else {
-                    i = 2131744106;
+                    i = 2131744097;
                 }
-                String M0 = fg6.M0(i, null);
+                String M0 = kh6.M0(i, null);
                 if (!z2) {
-                    i2 = 2131744104;
+                    i2 = 2131744095;
                 } else {
-                    i2 = 2131744107;
+                    i2 = 2131744098;
                 }
-                h41Var.I(2131623982, M0, fg6.M0(i2, null)).j();
-                yc8 yc8Var = dd8Var.T0;
-                if (yc8Var != null) {
-                    yc8Var.a();
+                m41Var.I(2131623982, M0, kh6.M0(i2, null)).j();
+                de8 de8Var = ie8Var.T0;
+                if (de8Var != null) {
+                    de8Var.a();
                     return;
                 }
                 return;
             default:
-                yc8 yc8Var2 = (yc8) obj;
-                ne6 ne6Var = ne6.N;
-                if (ne6Var != null) {
-                    ne6Var.D(!z2);
+                de8 de8Var2 = (de8) obj;
+                sf6 sf6Var = sf6.N;
+                if (sf6Var != null) {
+                    sf6Var.D(!z2);
                 }
-                yc8 yc8Var3 = yc8Var2.x.T0;
-                if (yc8Var3 != null) {
-                    yc8Var3.a();
+                de8 de8Var3 = de8Var2.x.T0;
+                if (de8Var3 != null) {
+                    de8Var3.a();
                     return;
                 }
                 return;

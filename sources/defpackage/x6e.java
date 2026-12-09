@@ -1,17 +1,14 @@
 package defpackage;
-public final class x6e implements nx7 {
-    public static final x6e a = new Object();
 
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)));
-    }
+import android.os.IInterface;
+public interface x6e extends IInterface {
+    boolean getBooleanFlagValue(String str, boolean z, int i);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    int getIntFlagValue(String str, int i, int i2);
+
+    long getLongFlagValue(String str, long j, int i);
+
+    String getStringFlagValue(String str, String str2, int i);
+
+    void init(nq5 nq5Var);
 }

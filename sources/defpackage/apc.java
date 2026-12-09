@@ -1,12 +1,15 @@
 package defpackage;
+public final class apc extends m43 {
+    public final z58 b;
+    public final z58 c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public int g;
 
-import android.view.View;
-public abstract class apc {
-    public static int a(View view) {
-        return view.getImportantForAutofill();
-    }
-
-    public static void b(View view, int i) {
-        view.setImportantForAutofill(i);
+    public apc(jac jacVar) {
+        super(jacVar);
+        this.b = new z58(yod.a);
+        this.c = new z58(4);
     }
 }

@@ -1,40 +1,26 @@
 package defpackage;
-public final class db0 {
-    public final String a;
-    public final String b;
+public final class db0 extends la4 {
+    public final cb0 a;
 
-    public db0(String str, String str2) {
-        this.a = str;
-        if (str2 != null) {
-            this.b = str2;
-        } else {
-            i8d.i("Null version");
-            throw null;
-        }
+    public db0(cb0 cb0Var) {
+        this.a = cb0Var;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof db0) {
-                db0 db0Var = (db0) obj;
-                if (this.a.equals(db0Var.a) && this.b.equals(db0Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof la4) {
+            return this.a.equals(((db0) ((la4) obj)).a);
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
-        sb.append(this.a);
-        sb.append(", version=");
-        return f10.k(sb, this.b, "}");
+        return "ExternalPrivacyContext{prequest=" + this.a + "}";
     }
 }

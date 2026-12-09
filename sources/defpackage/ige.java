@@ -1,17 +1,17 @@
 package defpackage;
-public final class ige implements nx7 {
-    public static final ige a = new Object();
 
-    static {
-        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)));
+import com.google.android.gms.common.api.Status;
+public final class ige implements em9 {
+    public final Status a;
+    public final int b;
+
+    public ige(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Status a() {
+        return this.a;
     }
 }

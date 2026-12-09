@@ -1,26 +1,39 @@
 package defpackage;
+public abstract class w17 {
+    public abstract void e(b27 b27Var);
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
-public class w17 extends s17 {
-    @Override
-    public final g37 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        ?? obj = new Object();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName != null) {
-            if (!TextUtils.isEmpty(packageName)) {
-                obj.a = new k37(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-                return obj;
-            }
-            eg6.i("packageName should be nonempty");
-            return null;
-        }
-        i8d.i("package shouldn't be null");
-        return null;
+    public void h(d27 d27Var, b27 b27Var, int i) {
+        g(b27Var);
     }
 
-    @Override
-    public final void e(g37 g37Var) {
+    public void j(d27 d27Var, b27 b27Var, int i) {
+        i();
+    }
+
+    public void a() {
+    }
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void i() {
+    }
+
+    public void d(b27 b27Var) {
+    }
+
+    public void f(b27 b27Var) {
+    }
+
+    public void g(b27 b27Var) {
+    }
+
+    public void k(b27 b27Var) {
+    }
+
+    public void l(f27 f27Var) {
     }
 }

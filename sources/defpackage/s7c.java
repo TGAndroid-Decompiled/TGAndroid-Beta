@@ -1,50 +1,27 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class s7c implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final f8c b;
+import android.content.Context;
+import java.util.ArrayList;
+public final class s7c extends d8c {
+    public final f8c q3;
 
-    public s7c(f8c f8cVar, byte b) {
-        this.a = b;
-        this.b = f8cVar;
+    public s7c(f8c f8cVar, Context context) {
+        super(f8cVar, context);
+        this.q3 = f8cVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        byte b = this.a;
-        f8c f8cVar = this.b;
-        switch (b) {
-            case 0:
-                f8cVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                f8cVar.a0 = floatValue;
-                iwb iwbVar = f8cVar.S;
-                if (floatValue > 0.0f) {
-                    i = 0;
-                } else {
-                    i = 8;
-                }
-                iwbVar.setVisibility(i);
-                iwbVar.setAlpha(floatValue);
-                iwbVar.setTranslationY((1.0f - floatValue) * (-ul.M(8.0f)));
-                f8cVar.b(floatValue);
-                int M = ul.M(100.0f) + ul.m + ((int) (ul.M(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) f8cVar.r.getLayoutParams()).topMargin = M;
-                View view = f8cVar.F;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
-                }
-                f8cVar.h.requestLayout();
-                return;
-            default:
-                f8cVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+    public final boolean X0() {
+        ArrayList arrayList = this.q3.b;
+        if (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((y7c) arrayList.get(0)).c == null || ((y7c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) {
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.q3.z0();
     }
 }

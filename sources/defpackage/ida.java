@@ -1,45 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ida implements RequestDelegate {
+public final class ida implements Runnable {
     public final byte a;
-    public final vea b;
-    public final TLRPC.InputMedia c;
-    public final hea d;
+    public final qfa b;
+    public final TLRPC.Updates c;
 
-    public ida(vea veaVar, TLRPC.InputMedia inputMedia, hea heaVar, byte b) {
+    public ida(qfa qfaVar, TLRPC.Updates updates, byte b) {
         this.a = b;
-        this.b = veaVar;
-        this.c = inputMedia;
-        this.d = heaVar;
+        this.b = qfaVar;
+        this.c = updates;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Updates updates = this.c;
+        qfa qfaVar = this.b;
+        switch (b) {
             case 0:
-                final vea veaVar = this.b;
-                final TLRPC.InputMedia inputMedia = this.c;
-                final hea heaVar = this.d;
-                ul.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.wda.run():void");
-                    }
-                });
+                qfaVar.getMessagesController().Z3(updates, false);
                 return;
             default:
-                final vea veaVar2 = this.b;
-                final TLRPC.InputMedia inputMedia2 = this.c;
-                final hea heaVar2 = this.d;
-                ul.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.wda.run():void");
-                    }
-                });
+                qfaVar.getMessagesController().Z3(updates, false);
                 return;
         }
     }

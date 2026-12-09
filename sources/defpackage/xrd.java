@@ -1,79 +1,14 @@
 package defpackage;
+public abstract class xrd {
+    public static final ib4 a;
+    public static final ib4 b;
+    public static final ib4[] c;
 
-import java.util.ListIterator;
-public final class xrd extends rhc implements ListIterator {
-    public final int b;
-    public int c;
-    public final jsd d;
-
-    public xrd(jsd jsdVar, int i) {
-        super((byte) 9);
-        int size = jsdVar.size();
-        pdf.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = jsdVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ka5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ka5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    static {
+        ib4 ib4Var = new ib4("CLIENT_TELEMETRY", 1L);
+        a = ib4Var;
+        ib4 ib4Var2 = new ib4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
+        b = ib4Var2;
+        c = new ib4[]{ib4Var, ib4Var2};
     }
 }

@@ -1,146 +1,92 @@
 package defpackage;
 
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteDatabaseLockedException;
-import android.os.SystemClock;
-import android.util.Base64;
-import j$.util.Objects;
-import java.io.Closeable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
-public final class fz9 implements Closeable {
-    public static final v54 f = new v54("proto");
-    public final j1a a;
-    public final jl2 b;
-    public final jl2 c;
-    public final va0 d;
-    public final u39 e;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import java.nio.ByteBuffer;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.webrtc.JavaI420Buffer;
+import org.webrtc.VideoFrame;
+public final class fz9 {
+    public final ImageReceiver a;
+    public VideoFrame b;
 
-    public fz9(jl2 jl2Var, jl2 jl2Var2, va0 va0Var, j1a j1aVar, u39 u39Var) {
-        this.a = j1aVar;
-        this.b = jl2Var;
-        this.c = jl2Var2;
-        this.d = va0Var;
-        this.e = u39Var;
-    }
-
-    public static Long b(SQLiteDatabase sQLiteDatabase, wb0 wb0Var) {
-        Long valueOf;
-        StringBuilder sb = new StringBuilder("backend_name = ? and priority = ?");
-        ArrayList arrayList = new ArrayList(Arrays.asList(wb0Var.a, String.valueOf(nt8.a(wb0Var.c))));
-        byte[] bArr = wb0Var.b;
-        if (bArr != null) {
-            sb.append(" and extras = ?");
-            arrayList.add(Base64.encodeToString(bArr, 0));
+    public fz9() {
+        TLRPC.Chat chat;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.a = imageReceiver;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            chat = sharedInstance.getChat();
         } else {
-            sb.append(" and extras is null");
+            chat = null;
         }
-        Cursor query = sQLiteDatabase.query("transport_contexts", new String[]{"_id"}, sb.toString(), (String[]) arrayList.toArray(new String[0]), null, null, null);
-        try {
-            if (!query.moveToNext()) {
-                valueOf = null;
-            } else {
-                valueOf = Long.valueOf(query.getLong(0));
-            }
-            return valueOf;
-        } finally {
-            query.close();
+        zc0 zc0Var = new zc0((iwb) null);
+        if (chat != null) {
+            sharedInstance.getAccount();
+            zc0Var.p(chat);
+            imageReceiver.d = sharedInstance.getAccount();
         }
+        imageReceiver.q0(60);
+        imageReceiver.h1 = new qj9(this, (byte) 14);
+        imageReceiver.I();
+        imageReceiver.d0(chat != null ? ws5.a(1, chat) : null, "100_100", zc0Var, null, chat, 0);
+        a();
     }
 
-    public static String g(Iterable iterable) {
-        StringBuilder sb = new StringBuilder("(");
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            sb.append(((jb0) it.next()).a);
-            if (it.hasNext()) {
-                sb.append(',');
-            }
-        }
-        sb.append(')');
-        return sb.toString();
-    }
-
-    public static Object h(Cursor cursor, dz9 dz9Var) {
-        try {
-            return dz9Var.apply(cursor);
-        } finally {
-            cursor.close();
-        }
-    }
-
-    public final SQLiteDatabase a() {
-        j1a j1aVar = this.a;
-        Objects.requireNonNull(j1aVar);
-        jl2 jl2Var = this.c;
-        long d = jl2Var.d();
-        while (true) {
-            try {
-                return j1aVar.getWritableDatabase();
-            } catch (SQLiteDatabaseLockedException e) {
-                if (jl2Var.d() < this.d.c + d) {
-                    SystemClock.sleep(50L);
+    public final void a() {
+        ByteBuffer byteBuffer;
+        Bitmap createBitmap = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.drawColor(-14999773);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(260.0f, 120.0f, 120.0f, 120.0f);
+        imageReceiver.h(canvas, null);
+        int width = createBitmap.getWidth();
+        int height = createBitmap.getHeight();
+        int[] iArr = new int[width * height];
+        createBitmap.getPixels(iArr, 0, width, 0, 0, width, height);
+        JavaI420Buffer allocate = JavaI420Buffer.allocate(width, height);
+        ByteBuffer dataY = allocate.getDataY();
+        ByteBuffer dataU = allocate.getDataU();
+        ByteBuffer dataV = allocate.getDataV();
+        int strideY = allocate.getStrideY();
+        int strideU = allocate.getStrideU();
+        int strideV = allocate.getStrideV();
+        for (int i = 0; i < height; i++) {
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = iArr[(i * width) + i2];
+                Bitmap bitmap = createBitmap;
+                int i4 = (i3 >> 16) & 255;
+                int i5 = (i3 >> 8) & 255;
+                int i6 = i3 & 255;
+                int[] iArr2 = iArr;
+                int i7 = width;
+                dataY.put((i * strideY) + i2, (byte) (((((i6 * 25) + ((i5 * 129) + (i4 * 66))) + 128) >> 8) + 16));
+                if ((i & 1) == 0 && (i2 & 1) == 0) {
+                    int i8 = i >> 1;
+                    int i9 = i2 >> 1;
+                    byteBuffer = dataY;
+                    dataU.put((i8 * strideU) + i9, (byte) (((((i6 * 112) + ((i4 * (-38)) - (i5 * 74))) + 128) >> 8) + 128));
+                    dataV.put((i8 * strideV) + i9, (byte) ((((((i4 * 112) - (i5 * 94)) - (i6 * 18)) + 128) >> 8) + 128));
                 } else {
-                    throw new RuntimeException("Timed out while trying to open db.", e);
+                    byteBuffer = dataY;
                 }
+                i2++;
+                createBitmap = bitmap;
+                iArr = iArr2;
+                width = i7;
+                dataY = byteBuffer;
             }
         }
-    }
-
-    public final Object c(dz9 dz9Var) {
-        SQLiteDatabase a = a();
-        a.beginTransaction();
-        try {
-            Object apply = dz9Var.apply(a);
-            a.setTransactionSuccessful();
-            return apply;
-        } finally {
-            a.endTransaction();
+        VideoFrame videoFrame = new VideoFrame(allocate, 0, 0L);
+        createBitmap.recycle();
+        VideoFrame videoFrame2 = this.b;
+        if (videoFrame2 != null) {
+            videoFrame2.release();
         }
-    }
-
-    @Override
-    public final void close() {
-        this.a.close();
-    }
-
-    public final ArrayList d(SQLiteDatabase sQLiteDatabase, wb0 wb0Var, int i) {
-        ArrayList arrayList = new ArrayList();
-        Long b = b(sQLiteDatabase, wb0Var);
-        if (b == null) {
-            return arrayList;
-        }
-        h(sQLiteDatabase.query("events", new String[]{"_id", "transport_name", "timestamp_ms", "uptime_ms", "payload_encoding", "payload", "code", "inline", "product_id", "pseudonymous_id", "experiment_ids_clear_blob", "experiment_ids_encrypted_blob"}, "context_id = ?", new String[]{b.toString()}, null, null, null, String.valueOf(i)), new db8(this, arrayList, wb0Var, (byte) 9));
-        return arrayList;
-    }
-
-    public final void e(long j, ti6 ti6Var, String str) {
-        c(new tt0(str, ti6Var, j, (byte) 8));
-    }
-
-    public final Object f(job jobVar) {
-        SQLiteDatabase a = a();
-        jl2 jl2Var = this.c;
-        long d = jl2Var.d();
-        while (true) {
-            try {
-                a.beginTransaction();
-                try {
-                    Object f2 = jobVar.f();
-                    a.setTransactionSuccessful();
-                    return f2;
-                } finally {
-                    a.endTransaction();
-                }
-            } catch (SQLiteDatabaseLockedException e) {
-                if (jl2Var.d() < this.d.c + d) {
-                    SystemClock.sleep(50L);
-                } else {
-                    throw new RuntimeException("Timed out while trying to acquire the lock.", e);
-                }
-            }
-        }
+        this.b = videoFrame;
     }
 }

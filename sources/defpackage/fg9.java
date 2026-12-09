@@ -1,34 +1,37 @@
 package defpackage;
 public final class fg9 {
-    public rg9 a;
-    public rg9 b;
-    public oc6 c;
-    public eb4[] d;
-    public boolean e;
-    public short f;
+    public int a;
+    public int b;
+    public int c;
+    public byte d;
+    public int e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public int l;
+    public long m;
+    public int n;
 
-    public final xp4 a() {
-        boolean z;
-        boolean z2;
-        boolean z3 = true;
-        if (this.a != null) {
-            z = true;
-        } else {
-            z = false;
+    public final void a(int i) {
+        if ((this.d & i) != 0) {
+            return;
         }
-        r4f.a("Must set register function", z);
-        if (this.b != null) {
-            z2 = true;
-        } else {
-            z2 = false;
+        String binaryString = Integer.toBinaryString(i);
+        String binaryString2 = Integer.toBinaryString(this.d);
+        throw new IllegalStateException("Layout state should be one of " + binaryString + " but it is " + binaryString2);
+    }
+
+    public final int b() {
+        if (this.g) {
+            return this.b - this.c;
         }
-        r4f.a("Must set unregister function", z2);
-        if (this.c == null) {
-            z3 = false;
-        }
-        r4f.a("Must set holder", z3);
-        mc6 mc6Var = this.c.b;
-        r4f.i(mc6Var, "Key must not be null");
-        return new xp4(new kfd(this, this.c, this.d, this.e, this.f), new cxa(this, mc6Var, false, (byte) 10), (byte) 20);
+        return this.e;
+    }
+
+    public final String toString() {
+        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
     }
 }

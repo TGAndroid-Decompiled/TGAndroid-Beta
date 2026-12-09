@@ -1,306 +1,294 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.RadialProgress2;
+import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.o;
-public final class uv extends FrameLayout implements qs3, stb {
-    public int E;
-    public boolean F;
-    public int G;
-    public boolean H;
-    public TLRPC.PhotoSize I;
-    public String J;
-    public TLRPC.PhotoSize K;
-    public String L;
-    public TLRPC.Photo M;
-    public final int N;
-    public TL_iv.pageBlockPhoto O;
-    public TLObject P;
-    public TL_iv.PageBlock Q;
-    public boolean R;
-    public c97 S;
-    public Drawable T;
-    public boolean U;
-    public final gn5 a;
-    public final vx b;
-    public tw c;
-    public tw d;
-    public final ImageReceiver e;
-    public final RadialProgress2 f;
-    public final wu h;
-    public final byte n;
-    public boolean r;
-    public int s;
+public final class uv extends ViewGroup implements oub, ax {
+    public CheckBoxBase E;
+    public final ko5 a;
+    public final ay b;
+    public yw c;
+    public re9 d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public boolean s;
     public int w;
-    public int x;
-    public int y;
+    public sx x;
+    public boolean y;
 
-    public uv(Context context, gn5 gn5Var, vx vxVar, int i) {
-        super(context);
-        this.a = gn5Var;
-        this.b = vxVar;
+    public uv(Activity activity, ko5 ko5Var, ay ayVar) {
+        super(activity);
+        this.a = ko5Var;
+        this.b = ayVar;
         setWillNotDraw(false);
-        this.e = new ImageReceiver(this);
-        wu wuVar = new wu(context, gn5Var, vxVar, 1);
-        this.h = wuVar;
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, null);
-        this.f = radialProgress2;
-        radialProgress2.d = -1;
-        radialProgress2.setColors(1711276032, 2130706432, -1, -2500135);
-        this.N = ss3.q(((o) gn5Var).Y).k();
-        addView(wuVar, n0f.c(-2.0f, -1));
-        this.n = i;
     }
 
-    private int getIconForCurrentState() {
-        int i = this.G;
-        if (i == 0) {
-            return 2;
+    public final int a() {
+        yw ywVar;
+        sx sxVar = this.x;
+        if (sxVar != null) {
+            ywVar = sxVar.i;
+        } else {
+            ywVar = null;
         }
-        if (i == 1) {
-            return 3;
+        if (ywVar == null) {
+            return 0;
         }
-        return 4;
+        ko5 ko5Var = this.a;
+        ay ayVar = this.b;
+        if (ayVar != null && ayVar.H) {
+            int h = js8.h(ko5Var, 15.0f, getMeasuredWidth());
+            tx txVar = this.x.c;
+            return (h - txVar.c) - (bm.M(12.0f) * txVar.f);
+        }
+        ko5Var.getClass();
+        return op9.y(12.0f, this.x.c.f, (bm.M(15.0f) + this.x.c.c) - ((int) Math.ceil(ywVar.d.getLineWidth(0))));
     }
 
     @Override
-    public final void C(boolean z) {
-        b(false);
-    }
-
-    @Override
-    public final void O(String str) {
-        this.f.o(true, 1.0f);
-        b(true);
-    }
-
-    public final void a(TL_iv.pageBlockPhoto pageblockphoto, TLObject tLObject, boolean z, boolean z2) {
-        this.Q = null;
-        this.O = pageblockphoto;
-        this.P = tLObject;
-        this.R = z;
-        this.r = z2;
-        this.h.setVisibility(4);
-        if (!TextUtils.isEmpty(this.O.url)) {
-            this.T = getResources().getDrawable(2131232199);
+    public int getBoundLeft() {
+        int i;
+        int boundLeft;
+        this.a.getClass();
+        int M = bm.M(18.0f);
+        if (this.E != null) {
+            i = Math.min(Integer.MAX_VALUE, (this.e - bm.M(26.0f)) - M);
+        } else {
+            i = Integer.MAX_VALUE;
         }
-        TL_iv.pageBlockPhoto pageblockphoto2 = this.O;
-        if (pageblockphoto2 != null) {
-            TLRPC.Photo d = ux.d(pageblockphoto2.photo_id, this.P);
-            if (d != null) {
-                this.I = df4.x(d.sizes, ul.Z0(false), false, null, false);
-            } else {
-                this.I = null;
+        sx sxVar = this.x;
+        if (sxVar != null && sxVar.i != null) {
+            i = Math.min(i, (this.x.i.m() + a()) - M);
+        }
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            i = Math.min(i, (ywVar.m() + ywVar.s) - M);
+        }
+        re9 re9Var = this.d;
+        if (re9Var != null) {
+            View view = re9Var.a;
+            if ((view instanceof ax) && (boundLeft = ((ax) view).getBoundLeft()) != -1) {
+                i = Math.min(i, this.n + boundLeft);
             }
-        } else {
-            this.I = null;
         }
-        b(false);
-        requestLayout();
+        if (i == Integer.MAX_VALUE) {
+            return -1;
+        }
+        return i;
     }
 
-    public final void b(boolean z) {
-        boolean z2;
-        int i = ((o) this.a).Y;
-        String s = df4.s(null, this.I);
-        df4.H(i);
-        File L = df4.L(this.I, null, true, true);
-        df4.H(i);
-        File L2 = df4.L(this.I, null, false, true);
-        if (!L.exists() && (L2 == null || !L2.exists())) {
-            z2 = false;
+    @Override
+    public int getBoundRight() {
+        int i;
+        int boundRight;
+        this.a.getClass();
+        int M = bm.M(18.0f);
+        sx sxVar = this.x;
+        if (sxVar != null && sxVar.i != null) {
+            i = Math.max(Integer.MIN_VALUE, this.x.i.n() + a() + M);
         } else {
-            z2 = true;
+            i = Integer.MIN_VALUE;
         }
-        boolean isEmpty = TextUtils.isEmpty(s);
-        RadialProgress2 radialProgress2 = this.f;
-        if (isEmpty) {
-            radialProgress2.setIcon(4, false, false);
-            return;
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            i = Math.max(i, ywVar.n() + ywVar.s + M);
         }
-        if (z2) {
-            ss3.q(i).v(this);
-            this.G = -1;
-            radialProgress2.setIcon(getIconForCurrentState(), false, z);
-        } else {
-            ss3.q(i).a(s, null, this);
-            float f = 0.0f;
-            if (!this.U && !df4.H(i).U(s)) {
-                this.G = 0;
-            } else {
-                this.G = 1;
-                Float s2 = rr5.z().s(s);
-                if (s2 != null) {
-                    f = s2.floatValue();
-                }
+        re9 re9Var = this.d;
+        if (re9Var != null) {
+            View view = re9Var.a;
+            if ((view instanceof ax) && (boundRight = ((ax) view).getBoundRight()) != -1) {
+                i = Math.max(i, this.n + boundRight);
             }
-            radialProgress2.setIcon(getIconForCurrentState(), true, z);
-            radialProgress2.o(false, f);
         }
-        invalidate();
-    }
-
-    public View getChannelCell() {
-        return this.h;
-    }
-
-    public TL_iv.pageBlockPhoto getCurrentBlock() {
-        return this.O;
-    }
-
-    public TLObject getCurrentPage() {
-        return this.P;
-    }
-
-    public ImageReceiver getImageView() {
-        return this.e;
+        if (i == Integer.MIN_VALUE) {
+            return -1;
+        }
+        return i;
     }
 
     @Override
-    public int getObserverTag() {
-        return this.N;
+    public int getLastLineBoundRight() {
+        int lastLineBoundRight;
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            return js8.C(this.a, 18.0f, ywVar.o() + ywVar.s);
+        }
+        re9 re9Var = this.d;
+        if (re9Var != null) {
+            View view = re9Var.a;
+            if ((view instanceof ax) && (lastLineBoundRight = ((ax) view).getLastLineBoundRight()) != -1) {
+                return this.n + lastLineBoundRight;
+            }
+        }
+        return -1;
+    }
+
+    public int getMinWidth() {
+        return js8.a(this);
     }
 
     @Override
-    public final void h(long j, long j2) {
-        this.f.o(true, Math.min(1.0f, ((float) j) / ((float) j2)));
-        if (this.G != 1) {
-            b(true);
+    public final void invalidate() {
+        super.invalidate();
+        re9 re9Var = this.d;
+        if (re9Var != null) {
+            re9Var.a.invalidate();
         }
     }
 
     @Override
     public final void j(ArrayList arrayList) {
-        tw twVar = this.c;
-        if (twVar != null) {
-            arrayList.add(twVar);
+        re9 re9Var = this.d;
+        if (re9Var != null) {
+            View view = re9Var.a;
+            if (view instanceof oub) {
+                ((oub) view).j(arrayList);
+            }
         }
-        tw twVar2 = this.d;
-        if (twVar2 != null) {
-            arrayList.add(twVar2);
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            arrayList.add(ywVar);
         }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.e.I();
-        b(false);
-        tw twVar = this.c;
-        if (twVar != null) {
-            twVar.k(this);
-        }
-        tw twVar2 = this.d;
-        if (twVar2 != null) {
-            twVar2.k(this);
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            ywVar.k(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        this.e.K();
-        ss3.q(((o) this.a).Y).v(this);
-        tw twVar = this.c;
-        if (twVar != null) {
-            twVar.h(this);
-        }
-        tw twVar2 = this.d;
-        if (twVar2 != null) {
-            twVar2.h(this);
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            ywVar.h(this);
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.O == null) {
-            return;
+        sx sxVar;
+        int i;
+        int i2;
+        if (this.x != null) {
+            int measuredWidth = getMeasuredWidth();
+            yw ywVar = this.x.i;
+            ko5 ko5Var = this.a;
+            if (ywVar != null) {
+                canvas.save();
+                ay ayVar = this.b;
+                if (ayVar != null && ayVar.H) {
+                    int h = js8.h(ko5Var, 15.0f, measuredWidth);
+                    tx txVar = this.x.c;
+                    float M = (h - txVar.c) - (bm.M(12.0f) * txVar.f);
+                    int i3 = this.f + this.h;
+                    if (this.y) {
+                        i2 = bm.M(1.0f);
+                    } else {
+                        i2 = 0;
+                    }
+                    canvas.translate(M, i3 - i2);
+                } else {
+                    ko5Var.getClass();
+                    float y = op9.y(12.0f, this.x.c.f, (bm.M(15.0f) + this.x.c.c) - ((int) Math.ceil(sxVar.i.d.getLineWidth(0))));
+                    int i4 = this.f + this.h;
+                    if (this.y) {
+                        i = bm.M(1.0f);
+                    } else {
+                        i = 0;
+                    }
+                    canvas.translate(y, i4 - i);
+                }
+                this.x.i.d(canvas, this);
+                canvas.restore();
+            }
+            CheckBoxBase checkBoxBase = this.E;
+            if (checkBoxBase != null) {
+                checkBoxBase.e(this.e - bm.M(26.0f), this.f, bm.M(20.0f), bm.M(20.0f));
+                this.E.a(canvas);
+            }
+            if (this.c != null) {
+                canvas.save();
+                canvas.translate(this.e, this.f);
+                o.s(ko5Var, canvas, this, 0);
+                this.c.d(canvas, this);
+                canvas.restore();
+            }
         }
-        ImageReceiver imageReceiver = this.e;
-        if (imageReceiver.B() && imageReceiver.i1 == 1.0f) {
-            canvas2 = canvas;
-        } else {
-            canvas2 = canvas;
-            canvas2.drawRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), imageReceiver.x(), o.q1);
-        }
-        imageReceiver.h(canvas2, null);
-        if (imageReceiver.R0) {
-            this.f.draw(canvas2);
-        }
-        if (!TextUtils.isEmpty(this.O.url) && !(this.M instanceof e6d)) {
-            int measuredWidth = getMeasuredWidth() - ul.M(35.0f);
-            int M = (int) (imageReceiver.M0 + ul.M(11.0f));
-            this.T.setBounds(measuredWidth, M, ul.M(24.0f) + measuredWidth, ul.M(24.0f) + M);
-            this.T.draw(canvas2);
-        }
-        tw twVar = this.c;
-        gn5 gn5Var = this.a;
-        int i = 0;
-        if (twVar != null) {
-            canvas2.save();
-            canvas2.translate(this.s, this.w);
-            o.s(gn5Var, canvas2, this, 0);
-            this.c.d(canvas2, this);
-            canvas2.restore();
-            i = 1;
-        }
-        if (this.d != null) {
-            canvas2.save();
-            canvas2.translate(this.s, this.w + this.x);
-            o.s(gn5Var, canvas2, this, i);
-            this.d.d(canvas2, this);
-            canvas2.restore();
-        }
-        o.r(canvas2, gn5Var, this.O, getMeasuredHeight());
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(fg6.M0(2131753933, null));
-        if (this.c != null) {
-            sb.append(", ");
-            sb.append(this.c.d.getText());
+        yw ywVar = this.c;
+        if (ywVar == null) {
+            return;
         }
-        accessibilityNodeInfo.setText(sb.toString());
+        accessibilityNodeInfo.setText(o.g(this.a, this.b, ywVar));
     }
 
     @Override
-    public final void onMeasure(int r30, int r31) {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        re9 re9Var = this.d;
+        if (re9Var != null) {
+            View view = re9Var.a;
+            int i5 = this.n;
+            view.layout(i5, this.r, view.getMeasuredWidth() + i5, this.d.a.getMeasuredHeight() + this.r);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int r18, int r19) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.uv.onMeasure(int, int):void");
     }
 
     @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uv.onTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public void setParentBlock(TL_iv.PageBlock pageBlock) {
-        TL_iv.pageBlockChannel pageblockchannel;
-        this.Q = pageBlock;
-        vx vxVar = this.b;
-        if (vxVar != null && (pageblockchannel = vxVar.G) != null && (pageBlock instanceof TL_iv.pageBlockCover)) {
-            wu wuVar = this.h;
-            wuVar.setBlock(pageblockchannel);
-            wuVar.setVisibility(0);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (o.i(this.a, this.b, motionEvent, this, this.c, this.e, this.f)) {
+            return true;
         }
+        return super.onTouchEvent(motionEvent);
     }
 
-    @Override
-    public final void m(long j, long j2) {
+    public void setBlock(sx sxVar) {
+        sx sxVar2 = this.x;
+        ay ayVar = this.b;
+        if (sxVar2 != sxVar) {
+            this.x = sxVar;
+            re9 re9Var = this.d;
+            if (re9Var != null) {
+                removeView(re9Var.a);
+                this.d = null;
+            }
+            TL_iv.PageBlock pageBlock = this.x.d;
+            if (pageBlock != null && ayVar != null) {
+                int I = ay.I(pageBlock);
+                this.w = I;
+                ig9 x = ayVar.x(this, I);
+                this.d = (re9) x;
+                addView(x.a);
+            }
+        }
+        TL_iv.PageBlock pageBlock2 = this.x.d;
+        if (pageBlock2 != null && ayVar != null) {
+            ayVar.H(this.w, this.d, pageBlock2, 0, 0, false);
+        }
+        requestLayout();
     }
 }

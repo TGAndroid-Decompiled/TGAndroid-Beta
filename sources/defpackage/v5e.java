@@ -1,12 +1,17 @@
 package defpackage;
-public final class v5e {
-    public final l5e a;
-    public final Integer b;
-    public final ggf c;
+public final class v5e implements sy7 {
+    public static final v5e a = new Object();
 
-    public v5e(g0e g0eVar) {
-        this.a = (l5e) g0eVar.b;
-        this.b = (Integer) g0eVar.c;
-        this.c = (ggf) g0eVar.d;
+    static {
+        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

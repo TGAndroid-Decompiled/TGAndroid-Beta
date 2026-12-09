@@ -95,7 +95,7 @@ public final class aa extends Drawable {
             case 1:
                 if (this.b != i) {
                     this.b = i;
-                    ((ty) this.c).run();
+                    ((yy) this.c).run();
                     return;
                 }
                 return;
@@ -117,10 +117,10 @@ public final class aa extends Drawable {
         }
     }
 
-    public aa(ty tyVar) {
+    public aa(yy yyVar) {
         this.a = (byte) 1;
         this.b = 255;
-        this.c = tyVar;
+        this.c = yyVar;
     }
 
     private final void a(Canvas canvas) {

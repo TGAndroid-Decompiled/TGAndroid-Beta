@@ -1,16 +1,32 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class vqc {
-    public final ViewGroup a;
-    public final uqc b;
-    public final RectF c = new RectF();
-    public boolean d;
-    public boolean e;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class vqc extends x1 {
+    public static final Parcelable.Creator<vqc> CREATOR = new w1((byte) 4);
+    public int c;
+    public Parcelable d;
+    public final ClassLoader e;
 
-    public vqc(ViewGroup viewGroup, uqc uqcVar) {
-        this.a = viewGroup;
-        this.b = uqcVar;
+    public vqc(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        classLoader = classLoader == null ? vqc.class.getClassLoader() : classLoader;
+        this.c = parcel.readInt();
+        this.d = parcel.readParcelable(classLoader);
+        this.e = classLoader;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" position=");
+        return op9.l(sb, this.c, "}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeParcelable(this.d, i);
     }
 }

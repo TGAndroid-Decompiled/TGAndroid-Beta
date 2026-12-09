@@ -1,30 +1,20 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class by9 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final hy9 b;
+import java.util.ArrayList;
+public final class by9 implements jz9 {
+    public final cy9 a;
 
-    public by9(hy9 hy9Var, byte b) {
-        this.a = b;
-        this.b = hy9Var;
+    public by9(cy9 cy9Var) {
+        this.a = cy9Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        hy9 hy9Var = this.b;
-        switch (b) {
-            case 0:
-                hy9Var.Y = null;
-                return;
-            case 1:
-                hy9Var.V = null;
-                return;
-            default:
-                hy9Var.p0 = null;
-                return;
-        }
+    public final void onRejoinRequested() {
+        bm.f3(new ku9(this, (byte) 4));
+    }
+
+    @Override
+    public final void onStreamChannels(ArrayList arrayList) {
+        bm.f3(new wx9(this, arrayList, (byte) 1));
     }
 }

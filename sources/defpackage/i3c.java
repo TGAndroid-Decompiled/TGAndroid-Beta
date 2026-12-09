@@ -1,22 +1,22 @@
 package defpackage;
-public enum i3c extends m4c {
+public enum i3c extends g5c {
     public i3c() {
-        super("MarkupDeclarationOpen", 43);
+        super("ScriptDataEscapedEndTagOpen", 25);
     }
 
     @Override
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        if (pl1Var.k("--")) {
-            w1cVar.n.s();
-            w1cVar.c = m4c.i0;
-        } else if (pl1Var.l("DOCTYPE")) {
-            w1cVar.c = m4c.o0;
-        } else if (pl1Var.k("[CDATA[")) {
-            w1cVar.e();
-            w1cVar.c = m4c.E0;
-        } else {
-            w1cVar.m(this);
-            w1cVar.a(m4c.g0);
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        if (ul1Var.o()) {
+            q2cVar.d(false);
+            l2c l2cVar = q2cVar.i;
+            char i = ul1Var.i();
+            l2cVar.getClass();
+            l2cVar.y(String.valueOf(i));
+            q2cVar.h.append(ul1Var.i());
+            q2cVar.a(g5c.Q);
+            return;
         }
+        q2cVar.h("</");
+        q2cVar.c = g5c.L;
     }
 }

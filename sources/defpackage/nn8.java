@@ -1,31 +1,71 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class nn8 implements yu4 {
-    public final byte a = 1;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.AnimationUtils;
+public final class nn8 extends Drawable {
+    public final Paint a;
+    public final int b;
+    public boolean c;
+    public float d;
+    public long e;
+    public View f;
+    public int g = 255;
+    public float h = 300.0f;
 
-    public nn8() {
+    public nn8(int i) {
+        this.b = bm.M(i);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
     }
 
-    @Override
-    public final Object invoke() {
-        tfa[] tfaVarArr;
-        switch (this.a) {
-            case 0:
-                ArrayList arrayList = new ArrayList(0);
-                if (arrayList.isEmpty()) {
-                    arrayList = null;
+    public final void a(boolean z, boolean z2) {
+        float f;
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
                 }
-                if (arrayList == null || (tfaVarArr = (tfa[]) arrayList.toArray(new tfa[0])) == null) {
-                    return hpd.a;
-                }
-                return tfaVarArr;
-            default:
-                skb skbVar = skb.a;
-                return new ib6(dv8.a);
+                this.d = f;
+            }
+            this.e = AnimationUtils.currentAnimationTimeMillis();
+            invalidateSelf();
         }
     }
 
-    public nn8(on8 on8Var) {
+    @Override
+    public final void draw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nn8.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.b;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

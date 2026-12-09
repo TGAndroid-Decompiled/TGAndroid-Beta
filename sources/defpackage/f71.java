@@ -1,97 +1,189 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-public final class f71 extends na {
-    public final h71 d;
+public final class f71 {
+    public final int a;
+    public boolean b = false;
+    public final int[] c = {-1, -1, -1, -1};
 
-    public f71(h71 h71Var) {
-        this.d = h71Var;
+    public f71(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final boolean D(ef9 ef9Var) {
-        int i = ef9Var.f;
-        if (i == 1 || i == 2 || i == 4) {
-            return true;
+    public static long a(int i) {
+        if (i == 0) {
+            return 604800L;
         }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.c.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return ((g71) this.d.c.get(i)).a;
-    }
-
-    @Override
-    public final void t(ef9 ef9Var, int i) {
-        String m;
-        h71 h71Var = this.d;
-        ArrayList arrayList = h71Var.c;
-        if (((g71) arrayList.get(i)).a == 2) {
-            ric ricVar = (ric) ef9Var.a;
-            y61 y61Var = ((g71) arrayList.get(i)).c;
-            TLObject b2 = h71Var.getMessagesController().b2(y61Var.a);
-            boolean z = false;
-            String str = null;
-            if (b2 instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) b2;
-                if (user.self) {
-                    m = fg6.M0(2131745574, null);
-                } else {
-                    m = nx2.m(0, user.first_name, user.last_name);
-                }
-                str = m;
-            } else if (b2 instanceof TLRPC.Chat) {
-                str = ((TLRPC.Chat) b2).title;
-            }
-            ricVar.setSelfAsSavedMessages(true);
-            String f = a71.f(y61Var.b);
-            if (i == arrayList.size() - 1 || ((g71) arrayList.get(i + 1)).a == 2) {
-                z = true;
-            }
-            ricVar.d(b2, str, f, z);
+        if (i == 1) {
+            return 2592000L;
         }
+        if (i == 3) {
+            return 86400L;
+        }
+        if (i == 6) {
+            return 172800L;
+        }
+        if (i == 5) {
+            boolean z = o21.a;
+            return Long.MAX_VALUE;
+        }
+        return Long.MAX_VALUE;
     }
 
-    @Override
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        ksb ksbVar;
-        View view = null;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i == 4) {
-                        ksb ksbVar2 = new ksb(viewGroup.getContext());
-                        ksbVar2.k(fg6.M0(2131747590, null), false);
-                        ksbVar2.g(-1, svb.p7);
-                        qwb.h(svb.d6, null, ksbVar2);
-                        ksbVar = ksbVar2;
-                    }
-                } else {
-                    ksbVar = new xja(viewGroup.getContext(), (to9) null);
-                }
+    public static int b(int i) {
+        if (i == 0) {
+            return 2;
+        }
+        if (i == 1) {
+            return 1;
+        }
+        if (i == 2) {
+            return 0;
+        }
+        if (i == 3) {
+            return 6;
+        }
+        return bna.F;
+    }
+
+    public static String f(int i) {
+        if (i == 5) {
+            return kh6.G(1, "Minutes", new Object[0]);
+        }
+        if (i == 3) {
+            return kh6.G(1, "Days", new Object[0]);
+        }
+        if (i == 6) {
+            return kh6.G(2, "Days", new Object[0]);
+        }
+        if (i == 0) {
+            return kh6.G(1, "Weeks", new Object[0]);
+        }
+        if (i == 1) {
+            return kh6.G(1, "Months", new Object[0]);
+        }
+        return kh6.M0(2131753836, null);
+    }
+
+    public final int c(int i) {
+        boolean z = this.b;
+        int[] iArr = this.c;
+        if (!z) {
+            this.b = true;
+            for (int i2 = 0; i2 < 4; i2++) {
+                iArr[i2] = bna.q().getInt(op9.k(i2, "keep_media_type_"), b(i2));
+            }
+        }
+        int i3 = iArr[i];
+        if (i3 == -1) {
+            return bna.F;
+        }
+        return i3;
+    }
+
+    public final ArrayList d(int i) {
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = new HashSet();
+        SharedPreferences j = njc.h(this.a).j();
+        String string = j.getString("keep_media_exceptions_" + i, "");
+        if (TextUtils.isEmpty(string)) {
+            return arrayList;
+        }
+        ByteBuffer wrap = ByteBuffer.wrap(Utilities.v(string));
+        int i2 = wrap.getInt();
+        for (int i3 = 0; i3 < i2; i3++) {
+            long j2 = wrap.getLong();
+            d71 d71Var = new d71(j2, wrap.getInt());
+            if (!hashSet.contains(Long.valueOf(j2))) {
+                hashSet.add(Long.valueOf(j2));
+                arrayList.add(d71Var);
+            }
+        }
+        wrap.clear();
+        return arrayList;
+    }
+
+    public final LongSparseArray e() {
+        LongSparseArray longSparseArray = new LongSparseArray();
+        for (int i = 0; i < 3; i++) {
+            ArrayList d = d(i);
+            for (int i2 = 0; i2 < d.size(); i2++) {
+                longSparseArray.put(((d71) d.get(i2)).a, (d71) d.get(i2));
+            }
+        }
+        return longSparseArray;
+    }
+
+    public final void g(ArrayList arrayList) {
+        int i;
+        int i2 = this.a;
+        tf4 tf4Var = hf4.H(i2).d;
+        tf4Var.getClass();
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        LongSparseArray longSparseArray = new LongSparseArray();
+        tf4Var.i(new np1(tf4Var, arrayList, longSparseArray, countDownLatch, (byte) 18));
+        try {
+            countDownLatch.await();
+        } catch (InterruptedException e) {
+            mf4.g(e, true);
+        }
+        LongSparseArray e2 = e();
+        for (int i3 = 0; i3 < longSparseArray.size(); i3++) {
+            long keyAt = longSparseArray.keyAt(i3);
+            ArrayList arrayList2 = (ArrayList) longSparseArray.valueAt(i3);
+            if (keyAt >= 0) {
+                i = 0;
             } else {
-                View ricVar = new ric(4, 0, null, viewGroup.getContext(), false, false);
-                qwb.h(svb.d6, null, ricVar);
-                view = ricVar;
+                long j = -keyAt;
+                TLRPC.Chat M0 = xi7.s1(i2).M0(Long.valueOf(j));
+                if (M0 == null) {
+                    M0 = ml7.a0(i2).Q(j);
+                }
+                if (M0 == null) {
+                    i = -1;
+                } else if (we2.T(M0)) {
+                    i = 2;
+                } else {
+                    i = 1;
+                }
             }
-            return ez6.h(view, view, -1, -2);
+            d71 d71Var = (d71) e2.get(keyAt);
+            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+                e71 e71Var = (e71) arrayList2.get(i4);
+                if (i >= 0) {
+                    e71Var.c = i;
+                }
+                if (d71Var != null) {
+                    e71Var.b = d71Var.b;
+                }
+            }
         }
-        ksb ksbVar3 = new ksb(viewGroup.getContext());
-        ksbVar3.o(2131232107, fg6.M0(2131747598, null), true);
-        ksbVar3.g(svb.v6, svb.u6);
-        qwb.h(svb.d6, null, ksbVar3);
-        ksbVar = ksbVar3;
-        view = ksbVar;
-        return ez6.h(view, view, -1, -2);
+    }
+
+    public final void h(int i, ArrayList arrayList) {
+        String k = op9.k(i, "keep_media_exceptions_");
+        boolean isEmpty = arrayList.isEmpty();
+        int i2 = this.a;
+        if (isEmpty) {
+            njc.h(i2).j().edit().remove(k).apply();
+            return;
+        }
+        int size = arrayList.size();
+        ByteBuffer allocate = ByteBuffer.allocate((size * 12) + 4);
+        allocate.putInt(size);
+        for (int i3 = 0; i3 < size; i3++) {
+            allocate.putLong(((d71) arrayList.get(i3)).a);
+            allocate.putInt(((d71) arrayList.get(i3)).b);
+        }
+        njc.h(i2).j().edit().putString(k, Utilities.f(allocate.array())).apply();
+        allocate.clear();
     }
 }

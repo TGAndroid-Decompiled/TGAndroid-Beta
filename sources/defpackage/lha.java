@@ -1,67 +1,89 @@
 package defpackage;
-
-import android.os.Bundle;
-import android.os.SystemClock;
 public final class lha {
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public final int a;
-    public final Bundle b;
-    public final long c;
-    public final yga d;
+    public static final kha Companion = new Object();
+    public final Boolean a;
+    public final Double b;
+    public final Integer c;
+    public final Integer d;
+    public final Long e;
 
-    static {
-        String str = dkc.a;
-        e = "0";
-        f = "1";
-        g = "2";
-        h = "3";
+    public lha(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        if (31 == (i & 31)) {
+            this.a = bool;
+            this.b = d;
+            this.c = num;
+            this.d = num2;
+            this.e = l;
+            return;
+        }
+        k5f.a(i, 31, jha.a.d());
+        throw null;
     }
 
-    public lha(int i, Bundle bundle, long j, yga ygaVar) {
-        boolean z = true;
-        if (ygaVar != null && i >= 0 && i != 1) {
-            z = false;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        u4f.f(z);
-        this.a = i;
-        this.b = new Bundle(bundle);
-        this.c = j;
-        if (ygaVar == null && i < 0) {
-            ygaVar = new yga(i);
+        if (!(obj instanceof lha)) {
+            return false;
         }
-        this.d = ygaVar;
+        lha lhaVar = (lha) obj;
+        if (hx5.a(this.a, lhaVar.a) && hx5.a(this.b, lhaVar.b) && hx5.a(this.c, lhaVar.c) && hx5.a(this.d, lhaVar.d) && hx5.a(this.e, lhaVar.e)) {
+            return true;
+        }
+        return false;
     }
 
-    public static lha a(Bundle bundle) {
-        yga ygaVar;
-        int i = bundle.getInt(e, -1);
-        Bundle o = dkc.o(bundle.getBundle(f));
-        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
-        Bundle bundle2 = bundle.getBundle(h);
-        if (bundle2 != null) {
-            int i2 = bundle2.getInt(yga.d, 1000);
-            String string = bundle2.getString(yga.e, "");
-            Bundle o2 = dkc.o(bundle2.getBundle(yga.f));
-            if (o2 == null) {
-                o2 = Bundle.EMPTY;
-            }
-            ygaVar = new yga(string, i2, o2);
-        } else if (i != 0) {
-            ygaVar = new yga(i);
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4;
+        int i = 0;
+        Boolean bool = this.a;
+        if (bool == null) {
+            hashCode = 0;
         } else {
-            ygaVar = null;
+            hashCode = bool.hashCode();
         }
-        yga ygaVar2 = ygaVar;
-        if (o == null) {
-            o = Bundle.EMPTY;
+        int i2 = hashCode * 31;
+        Double d = this.b;
+        if (d == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = d.hashCode();
         }
-        return new lha(i, o, j, ygaVar2);
+        int i3 = (i2 + hashCode2) * 31;
+        Integer num = this.c;
+        if (num == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = num.hashCode();
+        }
+        int i4 = (i3 + hashCode3) * 31;
+        Integer num2 = this.d;
+        if (num2 == null) {
+            hashCode4 = 0;
+        } else {
+            hashCode4 = num2.hashCode();
+        }
+        int i5 = (i4 + hashCode4) * 31;
+        Long l = this.e;
+        if (l != null) {
+            i = l.hashCode();
+        }
+        return i5 + i;
     }
 
-    public lha(int i) {
-        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
+    public final String toString() {
+        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
+    }
+
+    public lha(Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 }

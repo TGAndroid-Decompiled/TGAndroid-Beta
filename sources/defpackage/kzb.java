@@ -1,39 +1,24 @@
 package defpackage;
-public final class kzb implements c0a {
-    public final c0a a;
-    public final long b;
 
-    public kzb(c0a c0aVar, long j) {
-        this.a = c0aVar;
-        this.b = j;
-    }
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.Components.UndoView;
+public final class kzb implements View.OnTouchListener {
+    public final byte a;
 
     @Override
-    public final int a() {
-        return this.a.a();
-    }
-
-    @Override
-    public final void f() {
-        this.a.f();
-    }
-
-    @Override
-    public final boolean i() {
-        return this.a.i();
-    }
-
-    @Override
-    public final int m(long j) {
-        return this.a.m(j - this.b);
-    }
-
-    @Override
-    public final int q(xp4 xp4Var, wb3 wb3Var, int i) {
-        int q = this.a.q(xp4Var, wb3Var, i);
-        if (q == -4) {
-            wb3Var.e += this.b;
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                break;
+            case 4:
+            default:
+                int i = UndoView.j0;
+                break;
         }
-        return q;
+        return true;
     }
 }

@@ -1,17 +1,11 @@
 package defpackage;
-public final class cyd implements nx7 {
-    public static final cyd a = new Object();
+public abstract class cyd {
+    public static final ib4 a;
+    public static final ib4[] b;
 
     static {
-        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        ib4 ib4Var = new ib4("register", -1, 1L, true);
+        a = ib4Var;
+        b = new ib4[]{ib4Var, new ib4("unregister", -1, 1L, true)};
     }
 }

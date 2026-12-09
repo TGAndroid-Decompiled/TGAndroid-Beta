@@ -1,185 +1,97 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.view.View;
+import android.content.Context;
 import android.widget.FrameLayout;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class hb8 implements NativeLifecycleLock.NativePointerRunnable, td, vx4, gkc, mua, OnCompleteListener, wf3, lkc, ly4, Vector.TLDeserializer, lw9 {
-    public final byte a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class hb8 extends FrameLayout {
+    public long a;
+    public TL_stars.starGiftAttributeBackdrop b;
+    public TL_stars.starGiftAttributePattern c;
+    public final FrameLayout d;
+    public final r25 e;
+    public final lf0 f;
+    public final v25 h;
+    public TLRPC.Document n;
 
-    public hb8(byte b) {
-        this.a = b;
-    }
-
-    public static void i() {
-        throw new IllegalArgumentException();
-    }
-
-    public static void k(Object obj, Object obj2, String str) {
-        throw new RuntimeException(str + obj + obj2);
-    }
-
-    @Override
-    public final void a(int i) {
-        hw9 hw9Var;
-        switch (this.a) {
-            case 28:
-                if (i == 0) {
-                    hw9Var = hw9.P480;
-                } else {
-                    hw9Var = hw9.P360;
-                }
-                eqd.c.b(hw9Var);
-                return;
-            default:
-                eqd.d.b(dw9.values()[i]);
-                return;
-        }
-    }
-
-    @Override
-    public final void b(Object obj, tx4 tx4Var, int[] iArr) {
-        ArrayList arrayList;
-        le8 le8Var = (le8) obj;
-        wp wpVar = le8Var.e;
-        if (!wpVar.q(tx4Var, new he8(le8Var, (byte) 1)) && le8Var.d != null) {
+    public hb8(iwb iwbVar, Context context, boolean z) {
+        super(context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.d = frameLayout;
+        r25 r25Var = new r25(frameLayout, iwbVar, false);
+        this.e = r25Var;
+        frameLayout.setBackground(r25Var);
+        addView(frameLayout, k1f.e(-1, -1, 119));
+        w7f.b(frameLayout, 0.025f, 1.25f);
+        lf0 lf0Var = new lf0(context);
+        this.f = lf0Var;
+        frameLayout.addView(lf0Var, k1f.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
+        if (z) {
+            v25 v25Var = new v25(context);
+            this.h = v25Var;
+            addView(v25Var, k1f.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
             return;
         }
-        byte b = le8Var.E;
-        if (b != 1 && b != 2 && b != 10 && le8Var.F) {
-            arrayList = (ArrayList) wpVar.d;
+        this.h = null;
+    }
+
+    public final void a(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        int i2;
+        int i3;
+        this.a = tL_starGiftUnique.id;
+        boolean z = true;
+        if (i % 3 != 1) {
+            z = false;
+        }
+        if (z) {
+            i3 = bm.M(4.0f);
+            i2 = bm.M(4.0f);
         } else {
-            arrayList = (ArrayList) wpVar.e;
+            i2 = 0;
+            i3 = 0;
         }
-        le8Var.d = arrayList;
-        FrameLayout frameLayout = le8Var.w;
-        if (frameLayout != null) {
-            frameLayout.setVisibility(8);
+        setPadding(i3, 0, i2, 0);
+        c(tL_starGiftUnique.getDocument(), tL_starGiftUnique);
+        this.b = (TL_stars.starGiftAttributeBackdrop) s5b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        this.c = (TL_stars.starGiftAttributePattern) s5b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
+        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.b;
+        r25 r25Var = this.e;
+        r25Var.e(stargiftattributebackdrop);
+        r25Var.f(this.c);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        float f;
+        this.e.g(z, z2);
+        if (z) {
+            f = 0.9f;
+        } else {
+            f = 1.0f;
         }
-        ce9 ce9Var = le8Var.r;
-        if (ce9Var != null && ce9Var.getEmptyView() == null) {
-            le8Var.r.setEmptyView(le8Var.x);
-        }
-        v30 v30Var = le8Var.s;
-        if (v30Var != null) {
-            v30Var.f();
-        }
-        le8Var.h = false;
-    }
-
-    @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_iv.RichText.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final Object f(Integer num, Object obj) {
-        Integer num2 = (Integer) obj;
-        if (num.intValue() == 0) {
-            return c7b.b1(false, fg6.H(',', "Stars", num2.intValue()), 0.66f, null);
-        }
-        return fg6.E(num2.intValue(), ',');
-    }
-
-    @Override
-    public final void g(v39 v39Var) {
-        v39Var.get().getClass();
-        throw new ClassCastException();
-    }
-
-    @Override
-    public final Boolean h(yfc yfcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.FALSE;
-    }
-
-    @Override
-    public final void j(int i) {
-        fma.W0 = i;
-        fma.x();
-    }
-
-    @Override
-    public final Object l(Object obj) {
-        Integer num = (Integer) obj;
-        int i = ok9.b2;
-        return 0;
-    }
-
-    @Override
-    public final void onComplete(Task task) {
-        fma.i = SystemClock.elapsedRealtime();
-        if (!task.isSuccessful()) {
-            if (j21.a) {
-                if4.b("Failed to get regid");
-            }
-            fma.g = "__FIREBASE_FAILED__";
-            PushListenerController.sendRegistrationToServer(2, null);
+        lf0 lf0Var = this.f;
+        if (z2) {
+            lf0Var.animate().scaleX(f).scaleY(f).start();
             return;
         }
-        String str = (String) task.getResult();
-        if (!TextUtils.isEmpty(str)) {
-            PushListenerController.sendRegistrationToServer(2, str);
+        lf0Var.animate().cancel();
+        lf0Var.setScaleX(f);
+        lf0Var.setScaleY(f);
+    }
+
+    public final void c(TLRPC.Document document, TL_stars.StarGift starGift) {
+        lf0 lf0Var = this.f;
+        if (document == null) {
+            lf0Var.c();
+            this.n = null;
+        } else if (this.n == document) {
+        } else {
+            this.n = document;
+            TLRPC.PhotoSize x = hf4.x(document.thumbs, bm.M(100.0f), false, null, false);
+            lf0Var.k(ws5.b(document), "100_100", ws5.c(x, document), "100_100", vr3.f(document, nwb.a7, 0.3f, null), starGift);
         }
     }
 
-    @Override
-    public final void r(wd wdVar, int i) {
-        switch (this.a) {
-            case 1:
-                wdVar.dismiss();
-                return;
-            case 2:
-                wdVar.dismiss();
-                return;
-            case 3:
-            case 7:
-            case 8:
-            default:
-                wdVar.dismiss();
-                return;
-            case 4:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                return;
-            case 5:
-                wdVar.dismiss();
-                return;
-            case 6:
-                wdVar.dismiss();
-                return;
-            case 9:
-                RectF rectF = ProfileActivity.s7;
-                wdVar.dismiss();
-                return;
-            case 10:
-                wdVar.dismiss();
-                return;
-        }
-    }
-
-    @Override
-    public final void run(long j) {
-        PeerConnectionFactory.lambda$stopAecDump$11(j);
-    }
-
-    public hb8(Object obj, byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final void n() {
+    public long getGiftId() {
+        return this.a;
     }
 }

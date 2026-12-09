@@ -1,162 +1,111 @@
 package defpackage;
-public final class p7e implements nx7 {
-    public static final p7e a = new Object();
-    public static final yd4 b = new yd4("systemInfo", f10.n(pvb.o(nld.class, new gkd(1))));
-    public static final yd4 c = new yd4("eventName", f10.n(pvb.o(nld.class, new gkd(2))));
-    public static final yd4 d = new yd4("isThickClient", f10.n(pvb.o(nld.class, new gkd(37))));
-    public static final yd4 e = new yd4("clientType", f10.n(pvb.o(nld.class, new gkd(61))));
-    public static final yd4 f = new yd4("modelDownloadLogEvent", f10.n(pvb.o(nld.class, new gkd(3))));
-    public static final yd4 g = new yd4("customModelLoadLogEvent", f10.n(pvb.o(nld.class, new gkd(20))));
-    public static final yd4 h = new yd4("customModelInferenceLogEvent", f10.n(pvb.o(nld.class, new gkd(4))));
-    public static final yd4 i = new yd4("customModelCreateLogEvent", f10.n(pvb.o(nld.class, new gkd(29))));
-    public static final yd4 j = new yd4("onDeviceFaceDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(5))));
-    public static final yd4 k = new yd4("onDeviceFaceLoadLogEvent", f10.n(pvb.o(nld.class, new gkd(59))));
-    public static final yd4 l = new yd4("onDeviceTextDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(6))));
-    public static final yd4 m = new yd4("onDeviceTextDetectionLoadLogEvent", f10.n(pvb.o(nld.class, new gkd(79))));
-    public static final yd4 n = new yd4("onDeviceBarcodeDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(7))));
-    public static final yd4 o = new yd4("onDeviceBarcodeLoadLogEvent", f10.n(pvb.o(nld.class, new gkd(58))));
-    public static final yd4 p = new yd4("onDeviceImageLabelCreateLogEvent", f10.n(pvb.o(nld.class, new gkd(48))));
-    public static final yd4 q = new yd4("onDeviceImageLabelLoadLogEvent", f10.n(pvb.o(nld.class, new gkd(49))));
-    public static final yd4 r = new yd4("onDeviceImageLabelDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(18))));
-    public static final yd4 s = new yd4("onDeviceObjectCreateLogEvent", f10.n(pvb.o(nld.class, new gkd(26))));
-    public static final yd4 t = new yd4("onDeviceObjectLoadLogEvent", f10.n(pvb.o(nld.class, new gkd(27))));
-    public static final yd4 u = new yd4("onDeviceObjectInferenceLogEvent", f10.n(pvb.o(nld.class, new gkd(28))));
-    public static final yd4 v = new yd4("onDevicePoseDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(44))));
-    public static final yd4 w = new yd4("onDeviceSegmentationLogEvent", f10.n(pvb.o(nld.class, new gkd(45))));
-    public static final yd4 x = new yd4("onDeviceSmartReplyLogEvent", f10.n(pvb.o(nld.class, new gkd(19))));
-    public static final yd4 y = new yd4("onDeviceLanguageIdentificationLogEvent", f10.n(pvb.o(nld.class, new gkd(21))));
-    public static final yd4 z = new yd4("onDeviceTranslationLogEvent", f10.n(pvb.o(nld.class, new gkd(22))));
-    public static final yd4 A = new yd4("cloudFaceDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(8))));
-    public static final yd4 B = new yd4("cloudCropHintDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(9))));
-    public static final yd4 C = new yd4("cloudDocumentTextDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(10))));
-    public static final yd4 D = new yd4("cloudImagePropertiesDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(11))));
-    public static final yd4 E = new yd4("cloudImageLabelDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(12))));
-    public static final yd4 F = new yd4("cloudLandmarkDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(13))));
-    public static final yd4 G = new yd4("cloudLogoDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(14))));
-    public static final yd4 H = new yd4("cloudSafeSearchDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(15))));
-    public static final yd4 I = new yd4("cloudTextDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(16))));
-    public static final yd4 J = new yd4("cloudWebSearchDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(17))));
-    public static final yd4 K = new yd4("automlImageLabelingCreateLogEvent", f10.n(pvb.o(nld.class, new gkd(23))));
-    public static final yd4 L = new yd4("automlImageLabelingLoadLogEvent", f10.n(pvb.o(nld.class, new gkd(24))));
-    public static final yd4 M = new yd4("automlImageLabelingInferenceLogEvent", f10.n(pvb.o(nld.class, new gkd(25))));
-    public static final yd4 N = new yd4("isModelDownloadedLogEvent", f10.n(pvb.o(nld.class, new gkd(39))));
-    public static final yd4 O = new yd4("deleteModelLogEvent", f10.n(pvb.o(nld.class, new gkd(40))));
-    public static final yd4 P = new yd4("aggregatedAutomlImageLabelingInferenceLogEvent", f10.n(pvb.o(nld.class, new gkd(30))));
-    public static final yd4 Q = new yd4("aggregatedCustomModelInferenceLogEvent", f10.n(pvb.o(nld.class, new gkd(31))));
-    public static final yd4 R = new yd4("aggregatedOnDeviceFaceDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(32))));
-    public static final yd4 S = new yd4("aggregatedOnDeviceBarcodeDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(33))));
-    public static final yd4 T = new yd4("aggregatedOnDeviceImageLabelDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(34))));
-    public static final yd4 U = new yd4("aggregatedOnDeviceObjectInferenceLogEvent", f10.n(pvb.o(nld.class, new gkd(35))));
-    public static final yd4 V = new yd4("aggregatedOnDeviceTextDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(36))));
-    public static final yd4 W = new yd4("aggregatedOnDevicePoseDetectionLogEvent", f10.n(pvb.o(nld.class, new gkd(46))));
-    public static final yd4 X = new yd4("aggregatedOnDeviceSegmentationLogEvent", f10.n(pvb.o(nld.class, new gkd(47))));
-    public static final yd4 Y = new yd4("pipelineAccelerationInferenceEvents", f10.n(pvb.o(nld.class, new gkd(69))));
-    public static final yd4 Z = new yd4("remoteConfigLogEvent", f10.n(pvb.o(nld.class, new gkd(42))));
-    public static final yd4 a0 = new yd4("inputImageConstructionLogEvent", f10.n(pvb.o(nld.class, new gkd(50))));
-    public static final yd4 b0 = new yd4("leakedHandleEvent", f10.n(pvb.o(nld.class, new gkd(51))));
-    public static final yd4 c0 = new yd4("cameraSourceLogEvent", f10.n(pvb.o(nld.class, new gkd(52))));
-    public static final yd4 d0 = new yd4("imageLabelOptionalModuleLogEvent", f10.n(pvb.o(nld.class, new gkd(53))));
-    public static final yd4 e0 = new yd4("languageIdentificationOptionalModuleLogEvent", f10.n(pvb.o(nld.class, new gkd(54))));
-    public static final yd4 f0 = new yd4("faceDetectionOptionalModuleLogEvent", f10.n(pvb.o(nld.class, new gkd(60))));
-    public static final yd4 g0 = new yd4("nlClassifierOptionalModuleLogEvent", f10.n(pvb.o(nld.class, new gkd(55))));
-    public static final yd4 h0 = new yd4("nlClassifierClientLibraryLogEvent", f10.n(pvb.o(nld.class, new gkd(56))));
-    public static final yd4 i0 = new yd4("accelerationAllowlistLogEvent", f10.n(pvb.o(nld.class, new gkd(57))));
-    public static final yd4 j0 = new yd4("toxicityDetectionCreateEvent", f10.n(pvb.o(nld.class, new gkd(62))));
-    public static final yd4 k0 = new yd4("toxicityDetectionLoadEvent", f10.n(pvb.o(nld.class, new gkd(63))));
-    public static final yd4 l0 = new yd4("toxicityDetectionInferenceEvent", f10.n(pvb.o(nld.class, new gkd(64))));
-    public static final yd4 m0 = new yd4("barcodeDetectionOptionalModuleLogEvent", f10.n(pvb.o(nld.class, new gkd(65))));
-    public static final yd4 n0 = new yd4("customImageLabelOptionalModuleLogEvent", f10.n(pvb.o(nld.class, new gkd(66))));
-    public static final yd4 o0 = new yd4("codeScannerScanApiEvent", f10.n(pvb.o(nld.class, new gkd(67))));
-    public static final yd4 p0 = new yd4("codeScannerOptionalModuleEvent", f10.n(pvb.o(nld.class, new gkd(68))));
-    public static final yd4 q0 = new yd4("onDeviceExplicitContentCreateLogEvent", f10.n(pvb.o(nld.class, new gkd(70))));
-    public static final yd4 r0 = new yd4("onDeviceExplicitContentLoadLogEvent", f10.n(pvb.o(nld.class, new gkd(71))));
-    public static final yd4 s0 = new yd4("onDeviceExplicitContentInferenceLogEvent", f10.n(pvb.o(nld.class, new gkd(72))));
-    public static final yd4 t0 = new yd4("aggregatedOnDeviceExplicitContentLogEvent", f10.n(pvb.o(nld.class, new gkd(73))));
-    public static final yd4 u0 = new yd4("onDeviceSelfieFaceCreateLogEvent", f10.n(pvb.o(nld.class, new gkd(74))));
-    public static final yd4 v0 = new yd4("onDeviceSelfieFaceLoadLogEvent", f10.n(pvb.o(nld.class, new gkd(75))));
-    public static final yd4 w0 = new yd4("onDeviceSelfieFaceLogEvent", f10.n(pvb.o(nld.class, new gkd(76))));
-    public static final yd4 x0 = new yd4("aggregatedOnDeviceSelfieFaceLogEvent", f10.n(pvb.o(nld.class, new gkd(77))));
-    public static final yd4 y0 = new yd4("smartReplyOptionalModuleLogEvent", f10.n(pvb.o(nld.class, new gkd(78))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        jve jveVar = (jve) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, jveVar.a);
-        ox7Var.a(c, jveVar.b);
-        ox7Var.a(d, null);
-        ox7Var.a(e, jveVar.c);
-        ox7Var.a(f, null);
-        ox7Var.a(g, null);
-        ox7Var.a(h, null);
-        ox7Var.a(i, null);
-        ox7Var.a(j, null);
-        ox7Var.a(k, null);
-        ox7Var.a(l, null);
-        ox7Var.a(m, null);
-        ox7Var.a(n, null);
-        ox7Var.a(o, null);
-        ox7Var.a(p, null);
-        ox7Var.a(q, null);
-        ox7Var.a(r, null);
-        ox7Var.a(s, null);
-        ox7Var.a(t, null);
-        ox7Var.a(u, null);
-        ox7Var.a(v, null);
-        ox7Var.a(w, null);
-        ox7Var.a(x, null);
-        ox7Var.a(y, jveVar.d);
-        ox7Var.a(z, null);
-        ox7Var.a(A, null);
-        ox7Var.a(B, null);
-        ox7Var.a(C, null);
-        ox7Var.a(D, null);
-        ox7Var.a(E, null);
-        ox7Var.a(F, null);
-        ox7Var.a(G, null);
-        ox7Var.a(H, null);
-        ox7Var.a(I, null);
-        ox7Var.a(J, null);
-        ox7Var.a(K, null);
-        ox7Var.a(L, null);
-        ox7Var.a(M, null);
-        ox7Var.a(N, null);
-        ox7Var.a(O, null);
-        ox7Var.a(P, null);
-        ox7Var.a(Q, null);
-        ox7Var.a(R, null);
-        ox7Var.a(S, null);
-        ox7Var.a(T, null);
-        ox7Var.a(U, null);
-        ox7Var.a(V, null);
-        ox7Var.a(W, null);
-        ox7Var.a(X, null);
-        ox7Var.a(Y, null);
-        ox7Var.a(Z, null);
-        ox7Var.a(a0, null);
-        ox7Var.a(b0, null);
-        ox7Var.a(c0, null);
-        ox7Var.a(d0, null);
-        ox7Var.a(e0, null);
-        ox7Var.a(f0, null);
-        ox7Var.a(g0, null);
-        ox7Var.a(h0, null);
-        ox7Var.a(i0, null);
-        ox7Var.a(j0, null);
-        ox7Var.a(k0, null);
-        ox7Var.a(l0, null);
-        ox7Var.a(m0, null);
-        ox7Var.a(n0, null);
-        ox7Var.a(o0, null);
-        ox7Var.a(p0, null);
-        ox7Var.a(q0, null);
-        ox7Var.a(r0, null);
-        ox7Var.a(s0, null);
-        ox7Var.a(t0, null);
-        ox7Var.a(u0, null);
-        ox7Var.a(v0, null);
-        ox7Var.a(w0, null);
-        ox7Var.a(x0, null);
-        ox7Var.a(y0, null);
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.Charset;
+public final class p7e {
+    public static final p7e c = new p7e();
+    public final f2e a;
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+
+    public p7e() {
+        String[] strArr = {"com.google.protobuf.AndroidProto3SchemaFactory"};
+        f2e f2eVar = null;
+        for (int i = 0; i <= 0; i++) {
+            try {
+                f2eVar = (f2e) Class.forName(strArr[0]).getConstructor(null).newInstance(null);
+            } catch (Throwable unused) {
+                f2eVar = null;
+            }
+            if (f2eVar != null) {
+                break;
+            }
+        }
+        this.a = f2eVar == null ? new f2e() : f2eVar;
+    }
+
+    public final r8e a(Class cls) {
+        boolean z;
+        k6e k6eVar;
+        p0e p0eVar;
+        fce fceVar;
+        gtd gtdVar;
+        u3e u3eVar;
+        r8e n;
+        Class cls2;
+        Charset charset = bxd.a;
+        if (cls != null) {
+            ConcurrentHashMap concurrentHashMap = this.b;
+            r8e r8eVar = (r8e) concurrentHashMap.get(cls);
+            if (r8eVar == null) {
+                f2e f2eVar = this.a;
+                f2eVar.getClass();
+                Class cls3 = c9e.a;
+                if (!swd.class.isAssignableFrom(cls) && (cls2 = c9e.a) != null && !cls2.isAssignableFrom(cls)) {
+                    jh6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+                    return null;
+                }
+                b8e zzb = f2eVar.a.zzb(cls);
+                if ((zzb.b.d & 2) == 2) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    if (swd.class.isAssignableFrom(cls)) {
+                        n = new u5e(c9e.d, ptd.a, zzb.a);
+                    } else {
+                        fce fceVar2 = c9e.b;
+                        gtd gtdVar2 = ptd.b;
+                        if (gtdVar2 != null) {
+                            n = new u5e(fceVar2, gtdVar2, zzb.a);
+                        } else {
+                            bqb.d("Protobuf runtime is not correctly loaded.");
+                            return null;
+                        }
+                    }
+                } else {
+                    if (swd.class.isAssignableFrom(cls)) {
+                        int i = zzb.b.d & 1;
+                        k6eVar = r6e.b;
+                        if (i == 1) {
+                            p0eVar = p0e.b;
+                            fceVar = c9e.d;
+                            gtdVar = ptd.a;
+                        } else {
+                            p0eVar = p0e.b;
+                            fceVar = c9e.d;
+                            gtdVar = null;
+                        }
+                        u3eVar = a4e.b;
+                    } else {
+                        if ((zzb.b.d & 1) == 1) {
+                            k6eVar = r6e.a;
+                            p0eVar = p0e.a;
+                            fceVar = c9e.b;
+                            gtdVar = ptd.b;
+                            if (gtdVar == null) {
+                                bqb.d("Protobuf runtime is not correctly loaded.");
+                                return null;
+                            }
+                        } else {
+                            k6eVar = r6e.a;
+                            p0eVar = p0e.a;
+                            fceVar = c9e.c;
+                            gtdVar = null;
+                        }
+                        u3eVar = a4e.a;
+                    }
+                    n = i5e.n(zzb, k6eVar, p0eVar, fceVar, gtdVar, u3eVar);
+                }
+                r8e r8eVar2 = (r8e) concurrentHashMap.putIfAbsent(cls, n);
+                if (r8eVar2 != null) {
+                    return r8eVar2;
+                }
+                return n;
+            }
+            return r8eVar;
+        }
+        c9d.i("messageType");
+        return null;
     }
 }

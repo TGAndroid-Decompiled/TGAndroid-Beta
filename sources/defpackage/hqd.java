@@ -1,39 +1,23 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
+import android.content.pm.PackageInfo;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
 public abstract class hqd {
-    public static final int[] a;
+    public static final xsf a = new xsf((byte) 23);
 
-    static {
-        int[] iArr = new int[TimeUnit.values().length];
-        a = iArr;
+    public static void a(PackageInfo packageInfo, File file) {
         try {
-            iArr[TimeUnit.NANOSECONDS.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
+            dataOutputStream.writeLong(packageInfo.lastUpdateTime);
+            dataOutputStream.close();
+        } catch (IOException unused) {
         }
-        try {
-            a[TimeUnit.MICROSECONDS.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[TimeUnit.MILLISECONDS.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[TimeUnit.SECONDS.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[TimeUnit.MINUTES.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[TimeUnit.HOURS.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[TimeUnit.DAYS.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
+    }
+
+    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.w29 r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hqd.b(android.content.Context, java.util.concurrent.Executor, w29, boolean):void");
     }
 }

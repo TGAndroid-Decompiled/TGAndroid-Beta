@@ -4,34 +4,37 @@ import org.telegram.messenger.voip.VoIPService;
 public final class buc implements Runnable {
     public final byte a;
     public final VoIPService b;
+    public final int c;
 
-    public buc(VoIPService voIPService, byte b) {
+    public buc(VoIPService voIPService, int i, byte b) {
         this.a = b;
         this.b = voIPService;
+        this.c = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
+        int i = this.c;
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                VoIPService.z(voIPService);
+                VoIPService.Z0(voIPService, i);
                 return;
             case 1:
-                VoIPService.h(voIPService);
+                VoIPService.a0(voIPService, i);
                 return;
             case 2:
-                VoIPService.e1(voIPService);
+                VoIPService.V0(voIPService, i);
                 return;
             case 3:
-                VoIPService.r1(voIPService);
+                VoIPService.y(voIPService, i);
                 return;
             case 4:
-                VoIPService.H0(voIPService);
+                VoIPService.d(voIPService, i);
                 return;
             default:
-                VoIPService.m0(voIPService);
+                VoIPService.v1(voIPService, i);
                 return;
         }
     }

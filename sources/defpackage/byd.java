@@ -1,17 +1,15 @@
 package defpackage;
-public final class byd implements nx7 {
-    public static final byd a = new Object();
+public final class byd {
+    public static final byd a;
+    public static final byd[] b;
 
     static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)), 5)));
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new byd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static byd[] values() {
+        return (byd[]) b.clone();
     }
 }

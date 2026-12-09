@@ -1,74 +1,87 @@
 package defpackage;
-
-import java.util.List;
-public final class ba0 extends n13 {
-    public final String a;
+public final class ba0 extends e23 {
+    public final long a;
     public final String b;
-    public final List c;
-    public final n13 d;
-    public final int e;
+    public final da0 c;
+    public final na0 d;
+    public final oa0 e;
+    public final sa0 f;
 
-    public ba0(String str, String str2, List list, n13 n13Var, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = list;
-        this.d = n13Var;
-        this.e = i;
+    public ba0(long j, String str, da0 da0Var, na0 na0Var, oa0 oa0Var, sa0 sa0Var) {
+        this.a = j;
+        this.b = str;
+        this.c = da0Var;
+        this.d = na0Var;
+        this.e = oa0Var;
+        this.f = sa0Var;
+    }
+
+    public final aa0 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        obj.f = this.f;
+        obj.g = (byte) 1;
+        return obj;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof n13) {
-            ba0 ba0Var = (ba0) ((n13) obj);
-            if (this.a.equals(ba0Var.a)) {
-                String str = ba0Var.b;
-                String str2 = this.b;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    if (this.c.equals(ba0Var.c)) {
-                        n13 n13Var = ba0Var.d;
-                        n13 n13Var2 = this.d;
-                        if (n13Var2 != null ? n13Var2.equals(n13Var) : n13Var == null) {
-                            if (this.e == ba0Var.e) {
-                                return true;
-                            }
+        if (obj != this) {
+            if (obj instanceof e23) {
+                ba0 ba0Var = (ba0) ((e23) obj);
+                if (this.a == ba0Var.a && this.b.equals(ba0Var.b) && this.c.equals(ba0Var.c) && this.d.equals(ba0Var.d)) {
+                    oa0 oa0Var = ba0Var.e;
+                    oa0 oa0Var2 = this.e;
+                    if (oa0Var2 == null) {
+                        if (oa0Var != null) {
+                            return false;
                         }
+                    } else if (!oa0Var2.equals(oa0Var)) {
+                        return false;
+                    }
+                    sa0 sa0Var = ba0Var.f;
+                    sa0 sa0Var2 = this.f;
+                    if (sa0Var2 == null) {
+                        if (sa0Var == null) {
+                            return true;
+                        }
+                        return false;
+                    } else if (sa0Var2.equals(sa0Var)) {
+                        return true;
+                    } else {
+                        return false;
                     }
                 }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
         int hashCode;
-        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
+        long j = this.a;
+        int hashCode2 = (((((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003;
         int i = 0;
-        String str = this.b;
-        if (str == null) {
+        oa0 oa0Var = this.e;
+        if (oa0Var == null) {
             hashCode = 0;
         } else {
-            hashCode = str.hashCode();
+            hashCode = oa0Var.hashCode();
         }
-        int hashCode3 = (((hashCode2 ^ hashCode) * 1000003) ^ this.c.hashCode()) * 1000003;
-        n13 n13Var = this.d;
-        if (n13Var != null) {
-            i = n13Var.hashCode();
+        int i2 = (hashCode2 ^ hashCode) * 1000003;
+        sa0 sa0Var = this.f;
+        if (sa0Var != null) {
+            i = sa0Var.hashCode();
         }
-        return ((hashCode3 ^ i) * 1000003) ^ this.e;
+        return i2 ^ i;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Exception{type=");
-        sb.append(this.a);
-        sb.append(", reason=");
-        sb.append(this.b);
-        sb.append(", frames=");
-        sb.append(this.c);
-        sb.append(", causedBy=");
-        sb.append(this.d);
-        sb.append(", overflowCount=");
-        return to9.l(sb, this.e, "}");
+        return "Event{timestamp=" + this.a + ", type=" + this.b + ", app=" + this.c + ", device=" + this.d + ", log=" + this.e + ", rollouts=" + this.f + "}";
     }
 }

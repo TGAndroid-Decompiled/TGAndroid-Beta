@@ -1,27 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class qya extends hhc {
-    public final vya Q;
+import android.graphics.Paint;
+public final class qya extends ia6 {
+    public final Paint q;
+    public int r;
+    public final iwb s;
 
-    public qya(vya vyaVar, ce9 ce9Var, Context context, int i, hp8 hp8Var, nvb nvbVar) {
-        super(ce9Var, context, i, 0, true, hp8Var, nvbVar);
-        this.Q = vyaVar;
+    public qya(zl1 zl1Var, iwb iwbVar) {
+        super(zl1Var, false, null);
+        Paint paint = new Paint();
+        this.q = paint;
+        this.r = 0;
+        this.s = iwbVar;
+        this.c.setStrokeWidth(bm.O(1.0f));
+        Paint paint2 = this.c;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint.setStyle(style);
+        this.c.setAntiAlias(false);
     }
 
     @Override
-    public final void t(ef9 ef9Var, int i) {
-        super.t(ef9Var, i);
-        View view = ef9Var.a;
-        if (!(view instanceof tya)) {
-            return;
-        }
-        tya tyaVar = (tya) view;
-        rya ryaVar = tyaVar.w;
-        boolean V0 = this.Q.V0(ryaVar);
-        tyaVar.c.g(V0, false);
-        tyaVar.r.a(V0, false);
-        tyaVar.setOnClickListener(new x39(this, ryaVar, (byte) 18));
+    public final void a() {
+        super.a();
+        this.r = vo2.f(0.3f, nwb.w0(nwb.d6, this.s), this.m);
     }
 }

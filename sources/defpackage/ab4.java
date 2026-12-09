@@ -1,13 +1,6 @@
 package defpackage;
+public interface ab4 {
+    void D(float f, int i);
 
-import java.util.Random;
-public final class ab4 extends s3 {
-    public final za4 b = new za4((byte) 0);
-
-    @Override
-    public final Random a() {
-        Object obj = this.b.get();
-        obj.getClass();
-        return (Random) obj;
-    }
+    void t(int i, float f, float f2, bb4 bb4Var);
 }

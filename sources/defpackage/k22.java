@@ -1,317 +1,240 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.graphics.Bitmap;
 import android.view.View;
-public final class k22 extends kua {
-    public int T;
-    public boolean U;
-    public float V;
-    public final Paint W;
-    public final b32 a0;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ProfileActivity;
+public final class k22 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public k22(b32 b32Var, Context context) {
-        super(context, null);
-        this.a0 = b32Var;
-        this.W = new Paint();
+    public k22(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = obj2;
+        this.c = obj3;
+        this.d = obj4;
     }
 
     @Override
-    public final int J() {
-        bz bzVar = this.a0.T;
-        int i = bzVar.g - bzVar.e;
-        int i2 = 0;
-        int max = Math.max(0, i);
-        if (max >= ul.M(20.0f)) {
-            i2 = max;
-        }
-        this.f = i2;
-        return i2;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        b32 b32Var;
-        nvb nvbVar;
-        float f;
-        tw3 tw3Var;
-        w44 w44Var;
-        nvb nvbVar2;
-        int max;
-        w44 w44Var2;
-        int measuredHeight;
-        RectF rectF;
-        int i;
-        RectF rectF2;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        b32 b32Var2 = this.a0;
-        int i6 = b32Var2.w;
-        lm0 lm0Var = b32Var2.J1;
-        nvb nvbVar3 = b32Var2.a;
-        if (b32Var2.H1 != null) {
-            dz dzVar = b32Var2.f3;
-            if (dzVar.x) {
-                float M = ul.M(1.0f) + dzVar.u;
-                b32Var2.e(dzVar.h, -dzVar.c, dzVar.i, M, canvas);
-                if (dzVar.v > 0.0f) {
-                    int M2 = ul.M(24.0f);
-                    float f2 = M2;
-                    b32Var2.e(dzVar.h, M, i4 + M2, dzVar.u + f2, canvas);
-                    b32Var2.e(i5 - M2, M, dzVar.i, dzVar.u + f2, canvas);
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                View view = (View) this.c;
+                view.setTranslationY(0.0f);
+                if (view instanceof vd2) {
+                    ((vd2) view).getTransitionParams().i = false;
+                    return;
                 }
-                canvas2 = canvas;
-            } else {
-                b32Var2.e(dzVar.h, -dzVar.c, dzVar.i, ul.M(45.0f) + dzVar.e, canvas);
-                canvas2 = canvas;
-            }
-            b32Var = b32Var2;
-            float f3 = 1.0f - b32Var.g4;
-            ry ryVar = b32Var.b4;
-            dz dzVar2 = b32Var.f3;
-            int measuredWidth = getMeasuredWidth();
-            int w0 = svb.w0(svb.xj, nvbVar3);
-            if (b32Var.q4) {
-                rectF = b32Var.o4;
-            } else {
-                rectF = null;
-            }
-            RectF rectF3 = ryVar.e;
-            int i7 = ryVar.b;
-            f = 0.0f;
-            Paint paint = ryVar.d;
-            int round = Math.round(dzVar2.u);
-            if (rectF == null) {
-                ryVar.b(canvas2, dzVar2, measuredWidth, round);
-                i2 = w0;
-                i3 = round;
-                i = i7;
-                nvbVar = nvbVar3;
-                rectF2 = rectF3;
-            } else {
-                float f4 = round - i7;
-                float f5 = measuredWidth;
-                i = i7;
-                RectF rectF4 = rectF;
-                nvbVar = nvbVar3;
-                rectF2 = rectF3;
-                i2 = w0;
-                i3 = round;
-                ryVar.c(canvas2, dzVar2, measuredWidth, i3, 0.0f, f4, f5, rectF.top);
-                canvas2 = canvas;
-                ryVar.c(canvas2, dzVar2, measuredWidth, i3, 0.0f, rectF4.bottom, f5, to9.w(45.0f, dzVar2.e, i7));
-                ryVar.c(canvas2, dzVar2, measuredWidth, i3, 0.0f, rectF4.top, rectF4.left, rectF4.bottom);
-                ryVar.c(canvas2, dzVar2, measuredWidth, i3, rectF4.right, rectF4.top, f5, rectF4.bottom);
-            }
-            int alpha = (int) (Color.alpha(i2) * f3 * dzVar2.v);
-            if (alpha > 0) {
-                float M3 = ul.M(20.0f) + (i3 - i);
-                int M4 = ul.M(36.0f);
-                rectF2.set((measuredWidth - M4) / 2.0f, M3, (measuredWidth + M4) / 2.0f, ul.M(4.0f) + M3);
-                paint.setColor(i2);
-                paint.setAlpha(alpha);
-                canvas2.drawRoundRect(rectF2, ul.M(2.0f), ul.M(2.0f), paint);
-            }
-        } else {
-            canvas2 = canvas;
-            b32Var = b32Var2;
-            nvbVar = nvbVar3;
-            f = 0.0f;
-        }
-        super.dispatchDraw(canvas);
-        if (lm0Var != null && b32Var.H.w > 0) {
-            tw3 j0 = b32Var.j0();
-            if (j0 != null && j0.e) {
-                w44Var2 = j0.getEmojiView();
-            } else {
-                w44Var2 = null;
-            }
-            if (w44Var2 != null && ((!w44Var2.isLaidOut() || w44Var2.getHeight() <= 0) && (measuredHeight = (int) (getMeasuredHeight() - b32Var.a0)) < getMeasuredHeight())) {
-                canvas2.save();
-                lm0Var.setBounds(i6, measuredHeight, getMeasuredWidth() - i6, getMeasuredHeight());
-                canvas2.clipPath(lm0Var.m());
-                lm0Var.draw(canvas2);
-                canvas2.restore();
-            }
-        }
-        int i8 = b32Var.T.e;
-        if (lm0Var != null && i8 > 0 && ul.R0(i8) > f) {
-            int i9 = 0;
-            while (i9 < 2) {
-                if (i9 == 0) {
-                    tw3Var = b32Var.N1;
-                } else {
-                    tw3Var = b32Var.Y1;
-                }
-                if (tw3Var != null) {
-                    w44Var = tw3Var.getEmojiView();
-                } else {
-                    w44Var = null;
-                }
-                if (w44Var != null && w44Var.getVisibility() == 0 && (max = Math.max(getMeasuredHeight() - i8, (int) w44Var.getY())) < getMeasuredHeight()) {
-                    nvbVar2 = nvbVar;
-                    int r1 = svb.r1(ul.R0(i8), svb.w0(svb.zf, nvbVar2));
-                    Paint paint2 = this.W;
-                    paint2.setColor(r1);
-                    canvas2.save();
-                    lm0Var.setBounds(i6, (int) w44Var.getY(), getMeasuredWidth() - i6, getMeasuredHeight());
-                    canvas2.clipPath(lm0Var.m());
-                    canvas.drawRect(i6, max, getMeasuredWidth() - i6, getMeasuredHeight(), paint2);
-                    canvas.restore();
-                } else {
-                    nvbVar2 = nvbVar;
-                }
-                i9++;
-                canvas2 = canvas;
-                nvbVar = nvbVar2;
-            }
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        b32 b32Var = this.a0;
-        int i = b32Var.w;
-        ata ataVar = b32Var.h2;
-        dz dzVar = b32Var.f3;
-        lm0 lm0Var = b32Var.J1;
-        if (view instanceof p22) {
-            if (view.getAlpha() > 0.0f) {
-                if (dzVar.m) {
-                    canvas.save();
-                    b32Var.b4.a(canvas, dzVar);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        Object obj4 = this.e;
+        switch (b) {
+            case 0:
+                final jz jzVar = (jz) obj3;
+                f32 f32Var = (f32) obj4;
+                if (f32Var.z2 == animator) {
+                    l22 l22Var = f32Var.j1;
+                    t22 t22Var = f32Var.H1;
+                    Float valueOf = Float.valueOf(1.0f);
+                    l22Var.getClass();
+                    l22Var.a(t22Var, valueOf);
+                    f32Var.i2.b(0.0f);
+                    final float M = bm.M(78.0f);
+                    fya fyaVar = new fya(new fo4(M));
+                    gya gyaVar = new gya(0.0f);
+                    fyaVar.m = gyaVar;
+                    gyaVar.a(0.75f);
+                    fyaVar.m.b(500.0f);
+                    fyaVar.b(new cv3() {
+                        @Override
+                        public final void a(fya fyaVar2, float f, float f2) {
+                            jzVar.o = f / M;
+                            ((f32) k22.this.e).d.invalidate();
+                        }
+                    });
+                    final ds0 ds0Var = (ds0) obj2;
+                    final t22 t22Var2 = (t22) obj;
+                    fyaVar.a(new bv3() {
+                        @Override
+                        public final void a(fya fyaVar2, boolean z, float f, float f2) {
+                            f32 f32Var2 = (f32) k22.this.e;
+                            if (f32Var2.z2 != fyaVar2) {
+                                return;
+                            }
+                            jz jzVar2 = jzVar;
+                            jzVar2.m = false;
+                            jzVar2.o = 0.0f;
+                            f32Var2.I1.setTranslationY(0.0f);
+                            f32Var2.I1.u();
+                            f32Var2.d.invalidate();
+                            ds0Var.run();
+                            t22Var2.setTranslationY(0.0f);
+                            f32Var2.u1();
+                        }
+                    });
+                    f32Var.z2 = fyaVar;
+                    fyaVar.h();
+                    return;
                 }
-                return super.drawChild(canvas, view, j);
-            }
-            return false;
-        } else if (view != b32Var.g2 && view != ataVar) {
-            if ((view instanceof w44) && lm0Var != null) {
-                canvas.save();
-                lm0Var.setBounds(i, (int) view.getY(), getMeasuredWidth() - i, getMeasuredHeight());
-                canvas.clipPath(lm0Var.m());
-                lm0Var.draw(canvas);
-                boolean drawChild2 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild2;
-            }
-            return super.drawChild(canvas, view, j);
-        } else {
-            float alpha = view.getAlpha();
-            if (alpha <= 0.0f) {
-                return false;
-            }
-            if (alpha < 1.0f && view != ataVar) {
-                canvas.save();
-                canvas.clipRect(view.getX(), (dzVar.u - b32Var.s) + ul.M(20.0f), view.getX() + view.getWidth(), view.getY() + view.getHeight());
-                boolean drawChild3 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild3;
-            }
-            return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        b32 b32Var = this.a0;
-        if (!b32Var.H1.v(motionEvent)) {
-            if (motionEvent.getAction() == 0 && b32Var.f3.b[0] != 0) {
-                if (b32Var.n(getX() + motionEvent.getX(), getY() + motionEvent.getY())) {
-                    if (b32Var.H1.z()) {
-                        b32Var.dismiss();
+                return;
+            case 1:
+                ig9 ig9Var = (ig9) obj3;
+                zc2 zc2Var = (zc2) obj4;
+                View view = (View) obj2;
+                if (view instanceof vd2) {
+                    ((vd2) view).getTransitionParams().i = false;
+                }
+                ((ViewPropertyAnimator) obj).setListener(null);
+                if (zc2Var.y.remove(ig9Var)) {
+                    zc2Var.u(ig9Var);
+                    zc2Var.G();
+                    return;
+                }
+                return;
+            case 2:
+                ((ig9) obj2).a.setAlpha(1.0f);
+                ((AnimatorSet) obj).removeAllListeners();
+                ak3 ak3Var = (ak3) obj4;
+                fn3 fn3Var = (fn3) obj3;
+                ak3Var.d(fn3Var.a);
+                ArrayList arrayList = ak3Var.y;
+                arrayList.remove(fn3Var.a);
+                ak3Var.A();
+                ak3Var.d(fn3Var.b);
+                arrayList.remove(fn3Var.b);
+                ak3Var.A();
+                return;
+            case 3:
+                ((ViewPropertyAnimator) obj2).setListener(null);
+                View view2 = (View) obj;
+                view2.setAlpha(1.0f);
+                view2.setTranslationX(0.0f);
+                view2.setTranslationY(0.0f);
+                view2.setScaleX(1.0f);
+                view2.setScaleY(1.0f);
+                xk4 xk4Var = (xk4) obj4;
+                ig9 ig9Var2 = (ig9) obj3;
+                xk4Var.d(ig9Var2);
+                xk4Var.A.remove(ig9Var2);
+                xk4Var.G();
+                return;
+            case 4:
+                Runnable runnable = (Runnable) obj;
+                ProfileActivity profileActivity = (ProfileActivity) obj4;
+                a aVar = (a) obj3;
+                if (aVar != null) {
+                    aVar.setSkipDrawChild(false);
+                }
+                t7 t7Var = (t7) obj2;
+                if (t7Var != null) {
+                    t7Var.setAlpha(1.0f);
+                }
+                if (profileActivity.fragmentView == null) {
+                    runnable.run();
+                    return;
+                }
+                profileActivity.f0.setProgressToExpand(0.0f);
+                profileActivity.a.setLayerType(0, null);
+                runnable.run();
+                if (profileActivity.J1 == 2) {
+                    profileActivity.J1 = (byte) 1;
+                    profileActivity.f0.setForegroundAlpha(1.0f);
+                    profileActivity.Y.setVisibility(8);
+                    profileActivity.o0.setAlpha(1.0f);
+                    profileActivity.o0.L();
+                    profileActivity.o0.setVisibility(0);
+                }
+                profileActivity.a5 = null;
+                profileActivity.b5 = 0.0f;
+                profileActivity.Z.invalidate();
+                profileActivity.m5 = null;
+                profileActivity.l5 = null;
+                profileActivity.fragmentView.invalidate();
+                return;
+            case 5:
+                ((kra) obj4).L1 = false;
+                View view3 = (View) obj3;
+                if (view3.getParent() != null) {
+                    ((eqa) obj2).removeView(view3);
+                    ((Bitmap) obj).recycle();
+                    return;
+                }
+                return;
+            default:
+                vuc vucVar = (vuc) obj4;
+                TextView[] textViewArr = vucVar.a;
+                View view4 = (View) obj3;
+                view4.setVisibility(8);
+                view4.setAlpha(1.0f);
+                view4.setTranslationY(0.0f);
+                view4.setScaleY(1.0f);
+                view4.setScaleX(1.0f);
+                View view5 = (View) obj2;
+                view5.setAlpha(1.0f);
+                view5.setTranslationY(0.0f);
+                view5.setVisibility(0);
+                view5.setScaleY(1.0f);
+                view5.setScaleX(1.0f);
+                Runnable runnable2 = (Runnable) obj;
+                if (runnable2 != null) {
+                    runnable2.run();
+                }
+                vucVar.f = false;
+                CharSequence charSequence = vucVar.e;
+                if (charSequence != null) {
+                    if (charSequence.equals("timer")) {
+                        vucVar.e(true);
+                    } else {
+                        textViewArr[1].setText(vucVar.e);
+                        vucVar.a(textViewArr[0], textViewArr[1], new inc(this, (byte) 20));
                     }
+                    vucVar.e = null;
+                    return;
                 }
-            }
-            return super.onInterceptTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    @Override
-    public final void onLayout(boolean r17, int r18, int r19, int r20, int r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k22.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int r21, int r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k22.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        b32 b32Var = this.a0;
-        lm0 lm0Var = b32Var.J1;
-        if (lm0Var != null) {
-            bz bzVar = b32Var.T;
-            lm0Var.u(ul.M(29.0f), ul.M(29.0f), bzVar.i, bzVar.h, true);
+                return;
         }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        b32 b32Var = this.a0;
-        if (!b32Var.H1.v(motionEvent)) {
-            if (!b32Var.N && super.onTouchEvent(motionEvent)) {
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.U) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        b32 b32Var = this.a0;
-        v12 v12Var = b32Var.B2;
-        dz dzVar = b32Var.f3;
-        byte b = b32Var.E;
-        if (b == 0) {
-            this.V = f;
-        }
-        if (b == 1) {
-            dzVar.t = Math.max(0.0f, -f);
-        } else if (b32Var.U3 == null) {
-            dzVar.t = 0.0f;
-        }
-        if (b32Var.E == 1) {
-            int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-            p22 p22Var = b32Var.H1;
-            if (i < 0) {
-                p22Var.setTranslationY(f);
-                v12Var.setTranslationY(0.0f);
-                f = 0.0f;
-            } else {
-                p22Var.setTranslationY(0.0f);
-                v12Var.setTranslationY(((f / this.V) * v12Var.getMeasuredHeight()) + (-f));
-            }
-            b32Var.d.invalidate();
-        }
-        super.setTranslationY(f + b32Var.E1);
-        if (b32Var.E != 1) {
-            b32Var.H1.u();
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+            case 2:
+            case 3:
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
         }
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
+    private final void a(Animator animator) {
+    }
+
+    private final void b(Animator animator) {
+    }
+
+    private final void c(Animator animator) {
     }
 }

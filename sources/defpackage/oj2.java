@@ -1,78 +1,105 @@
 package defpackage;
 
-import java.math.RoundingMode;
+import android.os.Bundle;
+import java.util.ArrayList;
 public final class oj2 {
-    public final xd0 a;
-    public final p9c b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final boolean f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public long m;
-    public long[] n;
-    public int[] o;
+    public ArrayList a;
 
-    public oj2(int i, xd0 xd0Var, p9c p9cVar, boolean z) {
-        int i2;
-        int i3;
-        int i4 = xd0Var.d;
-        this.a = xd0Var;
-        this.f = z;
-        int a = xd0Var.a();
-        boolean z2 = true;
-        if (a != 1 && a != 2) {
-            z2 = false;
+    public oj2(byte b) {
+        switch (b) {
+            case 3:
+                this.a = new ArrayList();
+                return;
+            default:
+                this.a = new ArrayList();
+                return;
         }
-        u4f.f(z2);
-        if (a == 2) {
-            i2 = 1667497984;
-        } else {
-            i2 = 1651965952;
-        }
-        int i5 = (((i % 10) + 48) << 8) | ((i / 10) + 48);
-        this.c = i2 | i5;
-        long j = xd0Var.c;
-        String str = dkc.a;
-        this.e = dkc.b0(i4, xd0Var.b * 1000000, j, RoundingMode.DOWN);
-        this.b = p9cVar;
-        if (a == 2) {
-            i3 = i5 | 1650720768;
-        } else {
-            i3 = -1;
-        }
-        this.d = i3;
-        this.m = -1L;
-        this.n = new long[512];
-        this.o = new int[512];
-        this.g = i4;
     }
 
-    public final e6a a(int i) {
-        return new e6a((this.e / this.g) * this.o[i], this.n[i]);
+    public final void a(ArrayList arrayList) {
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                String str = (String) obj;
+                if (str != null) {
+                    ArrayList arrayList2 = this.a;
+                    if (arrayList2 == null) {
+                        arrayList2 = new ArrayList();
+                        this.a = arrayList2;
+                    }
+                    if (!arrayList2.contains(str)) {
+                        this.a.add(str);
+                    }
+                } else {
+                    jh6.j("category must not be null");
+                    return;
+                }
+            }
+        }
     }
 
-    public final b6a b(long j) {
-        if (this.l == 0) {
-            e6a e6aVar = new e6a(0L, this.m);
-            return new b6a(e6aVar, e6aVar);
+    public final v17 b() {
+        if (this.a == null) {
+            return v17.c;
         }
-        int i = (int) (j / (this.e / this.g));
-        int e = dkc.e(this.o, i, true, true);
-        if (this.o[e] == i) {
-            e6a a = a(e);
-            return new b6a(a, a);
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("controlCategories", this.a);
+        return new v17(bundle, this.a);
+    }
+
+    public final void c(StringBuilder sb) {
+        String str;
+        if (((Boolean) bh4.l(1, this.a)).booleanValue()) {
+            str = "</ol>";
+        } else {
+            str = "</ul>";
         }
-        e6a a2 = a(e);
-        int i2 = e + 1;
-        if (i2 < this.n.length) {
-            return new b6a(a2, a(i2));
+        sb.append(str);
+    }
+
+    public final void d(StringBuilder sb) {
+        while (!this.a.isEmpty()) {
+            c(sb);
         }
-        return new b6a(a2, a2);
+    }
+
+    public final nj2 e(int i) {
+        return (nj2) this.a.get(i);
+    }
+
+    public final ArrayList f(int i, int i2, int i3, boolean z) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = this.a;
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        int size = arrayList3.size();
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList3.get(i4);
+            i4++;
+            int[] iArr = (int[]) obj;
+            if (!z || iArr[2] != 0) {
+                if (i3 != 0) {
+                    if (iArr[2] <= i3) {
+                        arrayList.add(iArr);
+                        arrayList2.remove(iArr);
+                    }
+                } else if (iArr[0] == i) {
+                    if (i2 != 0 && iArr[1] != i2) {
+                    }
+                    arrayList.add(iArr);
+                    arrayList2.remove(iArr);
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public oj2(nj2 nj2Var) {
+        ArrayList arrayList = new ArrayList(1);
+        this.a = arrayList;
+        arrayList.add(nj2Var);
     }
 }

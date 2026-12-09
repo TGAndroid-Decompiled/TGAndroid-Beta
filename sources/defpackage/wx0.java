@@ -1,22 +1,59 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Point;
-import android.view.View;
-public final class wx0 extends cq0 {
-    public final ay0 s;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+public final class wx0 extends z32 {
+    public final byte d0;
+    public final Object e0;
 
-    public wx0(ay0 ay0Var, Context context, nvb nvbVar) {
-        super(context, nvbVar);
-        this.s = ay0Var;
+    public wx0(byte b, Context context, Object obj) {
+        super(context);
+        this.d0 = b;
+        this.e0 = obj;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (!this.s.f0 && ul.Q1() && !ul.E && !ul.P1()) {
-            Point point = ul.q;
-            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), 1073741824);
+    public final void onMeasure(int r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wx0.onMeasure(int, int):void");
+    }
+
+    @Override
+    public final void requestLayout() {
+        switch (this.d0) {
+            case 0:
+                if (!((fy0) this.e0).H) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                super.requestLayout();
+                return;
         }
-        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        switch (this.d0) {
+            case 0:
+                super.setTranslationY(f);
+                fy0 fy0Var = (fy0) this.e0;
+                gr0 gr0Var = fy0Var.o0;
+                if (gr0Var != null) {
+                    gr0Var.setTranslationY(bm.M(24.0f) + f);
+                }
+                FrameLayout frameLayout = fy0Var.r0;
+                if (frameLayout != null) {
+                    int currentActionBarHeight = a.getCurrentActionBarHeight() - bm.M(24.0f);
+                    int M = bm.M(70.0f) + fy0Var.n.top;
+                    frameLayout.setTranslationY(fy0Var.x.getTranslationY() + bm.X1(fy0Var.h0, currentActionBarHeight, M));
+                    return;
+                }
+                return;
+            default:
+                super.setTranslationY(f);
+                return;
+        }
     }
 }

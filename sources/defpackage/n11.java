@@ -1,42 +1,91 @@
 package defpackage;
 
-import android.content.DialogInterface;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-public final class n11 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final int b;
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.NativeInstance;
+public final class n11 {
+    public final NativeInstance a;
+    public volatile boolean f;
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final Set c = Collections.newSetFromMap(new ConcurrentHashMap());
+    public volatile Set d = Collections.EMPTY_SET;
+    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
+    public final HashMap g = new HashMap();
+    public final HashMap h = new HashMap();
+    public final HashMap i = new HashMap();
+    public final HashSet j = new HashSet();
 
-    public n11(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public n11(NativeInstance nativeInstance) {
+        this.a = nativeInstance;
     }
 
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.getInstance(uic.t0).cancelRequest(i, true);
-                return;
-            default:
-                fg6 D0 = fg6.D0();
-                if (i != 0) {
-                    Iterator it = D0.T.entrySet().iterator();
-                    while (it.hasNext()) {
-                        bg6 bg6Var = (bg6) ((Map.Entry) it.next()).getValue();
-                        if (bg6Var.c == i) {
-                            ConnectionsManager.getInstance(bg6Var.d).cancelRequest(i, true);
-                            it.remove();
-                            bg6Var.a();
-                            return;
-                        }
-                    }
-                    return;
+    public static java.lang.String c(java.lang.String r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n11.c(java.lang.String):java.lang.String");
+    }
+
+    public final boolean a(long r11, defpackage.f11 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n11.a(long, f11):boolean");
+    }
+
+    public final void b(String str, Throwable th) {
+        if (o21.a) {
+            mf4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
+        }
+        this.c.add(str);
+        HashSet hashSet = new HashSet(this.d);
+        hashSet.remove(str);
+        this.d = hashSet;
+        e(str);
+    }
+
+    public final void d(long j, int i, long j2) {
+        long[] jArr = {j, j2, i};
+        CopyOnWriteArrayList copyOnWriteArrayList = this.e;
+        copyOnWriteArrayList.add(jArr);
+        long nanoTime = System.nanoTime() / 1000000;
+        while (copyOnWriteArrayList.size() > 2 && ((long[]) copyOnWriteArrayList.get(1))[1] <= nanoTime) {
+            copyOnWriteArrayList.remove(0);
+        }
+        Iterator it = copyOnWriteArrayList.iterator();
+        long[] jArr2 = null;
+        while (it.hasNext()) {
+            long[] jArr3 = (long[]) it.next();
+            if (jArr3[1] > nanoTime) {
+                break;
+            }
+            jArr2 = jArr3;
+        }
+        if (jArr2 != null) {
+            HashSet hashSet = this.j;
+            ArrayList arrayList = new ArrayList(hashSet);
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                String str = (String) obj;
+                HashMap hashMap = this.h;
+                Long l = (Long) hashMap.get(str);
+                if (l == null || jArr2[0] > l.longValue()) {
+                    hashSet.remove(str);
+                    hashMap.remove(str);
+                    this.i.remove(str);
+                    e(str);
                 }
-                return;
+            }
+        }
+    }
+
+    public final void e(String str) {
+        m11 m11Var = (m11) this.b.remove(str);
+        if (m11Var != null) {
+            m11Var.c.post(new k11(m11Var, (byte) 0));
         }
     }
 }

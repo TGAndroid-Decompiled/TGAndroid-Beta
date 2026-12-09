@@ -1,50 +1,37 @@
 package defpackage;
-public final class gl1 extends il1 {
-    public static final gl1 c = new gl1("CharMatcher.any()", (byte) 0);
-    public static final gl1 d = new gl1("CharMatcher.ascii()", (byte) 1);
-    public static final gl1 e = new gl1("CharMatcher.javaIsoControl()", (byte) 2);
-    public static final gl1 f = new gl1("CharMatcher.none()", (byte) 3);
-    public final String a;
-    public final byte b;
 
-    public gl1(String str, byte b) {
-        this.b = b;
-        this.a = str;
+import java.util.Arrays;
+public final class gl1 extends kr5 {
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final String[] e;
+    public final kr5[] f;
+
+    public gl1(String str, boolean z, boolean z2, String[] strArr, kr5[] kr5VarArr) {
+        super("CTOC");
+        this.b = str;
+        this.c = z;
+        this.d = z2;
+        this.e = strArr;
+        this.f = kr5VarArr;
     }
 
-    @Override
-    public final boolean b(char c2) {
-        switch (this.b) {
-            case 0:
-                return true;
-            case 1:
-                if (c2 <= 127) {
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && gl1.class == obj.getClass()) {
+                gl1 gl1Var = (gl1) obj;
+                if (this.c == gl1Var.c && this.d == gl1Var.d && this.b.equals(gl1Var.b) && Arrays.equals(this.e, gl1Var.e) && Arrays.equals(this.f, gl1Var.f)) {
                     return true;
                 }
                 return false;
-            case 2:
-                if (c2 > 31 && (c2 < 127 || c2 > 159)) {
-                    return false;
-                }
-                return true;
-            default:
-                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    @Override
-    public final ml1 c() {
-        switch (this.b) {
-            case 0:
-                return f;
-            case 3:
-                return c;
-            default:
-                return super.c();
-        }
-    }
-
-    public final String toString() {
-        return this.a;
+    public final int hashCode() {
+        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
     }
 }

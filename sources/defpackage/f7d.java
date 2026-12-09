@@ -1,14 +1,12 @@
 package defpackage;
-public class f7d extends Exception {
+
+import java.util.HashMap;
+public final class f7d {
     public final int a;
+    public final HashMap b = new HashMap();
+    public final HashMap c = new HashMap();
 
-    public f7d(int i, String str) {
-        super(str);
-        this.a = i;
-    }
-
-    public f7d(int i, String str, Throwable th) {
-        super(str, th);
+    public f7d(int i) {
         this.a = i;
     }
 }

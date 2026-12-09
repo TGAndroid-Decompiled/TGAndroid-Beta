@@ -1,4 +1,3 @@
 package defpackage;
-public interface job {
-    Object f();
+public final class job extends IllegalArgumentException {
 }

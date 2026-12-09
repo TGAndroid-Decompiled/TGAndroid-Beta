@@ -1,21 +1,28 @@
 package defpackage;
+
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
 public abstract class uaf {
-    public static final Object a(l1a l1aVar, l1a l1aVar2, ov4 ov4Var) {
-        Object tr2Var;
-        Object C;
-        try {
-            nfc.a(2, ov4Var);
-            tr2Var = ov4Var.invoke(l1aVar2, l1aVar);
-        } catch (Throwable th) {
-            tr2Var = new tr2(th, false);
+    public static void a(View view, CharSequence charSequence) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            a6c.a(view, charSequence);
+            return;
         }
-        xz2 xz2Var = xz2.a;
-        if (tr2Var != xz2Var && (C = l1aVar.C(tr2Var)) != qnd.b) {
-            if (!(C instanceof tr2)) {
-                return qnd.a(C);
+        c6c c6cVar = c6c.w;
+        if (c6cVar != null && c6cVar.a == view) {
+            c6c.b(null);
+        }
+        if (TextUtils.isEmpty(charSequence)) {
+            c6c c6cVar2 = c6c.x;
+            if (c6cVar2 != null && c6cVar2.a == view) {
+                c6cVar2.a();
             }
-            throw ((tr2) C).a;
+            view.setOnLongClickListener(null);
+            view.setLongClickable(false);
+            view.setOnHoverListener(null);
+            return;
         }
-        return xz2Var;
+        new c6c(view, charSequence);
     }
 }

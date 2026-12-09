@@ -1,170 +1,44 @@
 package defpackage;
+public final class cb9 {
+    public final ly4 a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import androidx.recyclerview.widget.RecyclerView;
-public final class cb9 extends ue9 {
-    public boolean a;
-    public boolean b;
-    public ValueAnimator c;
-    public ValueAnimator d;
-    public final ib9 e;
-
-    public cb9(ib9 ib9Var) {
-        this.e = ib9Var;
-    }
-
-    public static ValueAnimator c(float f, float f2, pv2 pv2Var, Runnable runnable) {
-        ValueAnimator duration = ValueAnimator.ofFloat(f, f2).setDuration(Math.abs(f2 - f) * 150.0f);
-        duration.addUpdateListener(new n49(pv2Var, (byte) 7));
-        duration.addListener(new g59(runnable, (byte) 2));
-        duration.start();
-        return duration;
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        float f;
-        ib9 ib9Var = this.e;
-        jh2 jh2Var = ib9Var.a0;
-        boolean z2 = false;
-        if (jh2Var.K0() != 0) {
-            z = true;
-        } else {
-            z = false;
+    public cb9(ly4 ly4Var, String str, Object[] objArr) {
+        this.a = ly4Var;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
         }
-        float f2 = 0.0f;
-        if (z != this.a) {
-            ValueAnimator valueAnimator = this.c;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            float f3 = ib9Var.r;
-            if (z) {
-                f = 1.0f;
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 >= 55296) {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
             } else {
-                f = 0.0f;
+                this.d = i | (charAt2 << i2);
+                return;
             }
-            this.c = c(f3, f, new pv2(this) {
-                public final cb9 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void accept(Object obj) {
-                    byte b = r2;
-                    cb9 cb9Var = this.b;
-                    Float f4 = (Float) obj;
-                    switch (b) {
-                        case 0:
-                            ib9 ib9Var2 = cb9Var.e;
-                            Paint paint = ib9Var2.h;
-                            float floatValue = f4.floatValue();
-                            ib9Var2.r = floatValue;
-                            paint.setAlpha((int) (floatValue * 255.0f));
-                            ib9Var2.invalidate();
-                            return;
-                        default:
-                            ib9 ib9Var3 = cb9Var.e;
-                            Paint paint2 = ib9Var3.n;
-                            float floatValue2 = f4.floatValue();
-                            ib9Var3.s = floatValue2;
-                            paint2.setAlpha((int) (floatValue2 * 255.0f));
-                            ib9Var3.invalidate();
-                            return;
-                    }
-                }
-            }, new Runnable(this) {
-                public final cb9 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run() {
-                    byte b = r2;
-                    cb9 cb9Var = this.b;
-                    switch (b) {
-                        case 0:
-                            cb9Var.c = null;
-                            return;
-                        default:
-                            cb9Var.d = null;
-                            return;
-                    }
-                }
-            });
-            this.a = z;
         }
-        if (jh2Var.M0() != ib9Var.b0.b() - 1) {
-            z2 = true;
+    }
+
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
         }
-        if (z2 != this.b) {
-            ValueAnimator valueAnimator2 = this.d;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-            }
-            float f4 = ib9Var.s;
-            if (z2) {
-                f2 = 1.0f;
-            }
-            this.d = c(f4, f2, new pv2(this) {
-                public final cb9 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void accept(Object obj) {
-                    byte b = r2;
-                    cb9 cb9Var = this.b;
-                    Float f42 = (Float) obj;
-                    switch (b) {
-                        case 0:
-                            ib9 ib9Var2 = cb9Var.e;
-                            Paint paint = ib9Var2.h;
-                            float floatValue = f42.floatValue();
-                            ib9Var2.r = floatValue;
-                            paint.setAlpha((int) (floatValue * 255.0f));
-                            ib9Var2.invalidate();
-                            return;
-                        default:
-                            ib9 ib9Var3 = cb9Var.e;
-                            Paint paint2 = ib9Var3.n;
-                            float floatValue2 = f42.floatValue();
-                            ib9Var3.s = floatValue2;
-                            paint2.setAlpha((int) (floatValue2 * 255.0f));
-                            ib9Var3.invalidate();
-                            return;
-                    }
-                }
-            }, new Runnable(this) {
-                public final cb9 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run() {
-                    byte b = r2;
-                    cb9 cb9Var = this.b;
-                    switch (b) {
-                        case 0:
-                            cb9Var.c = null;
-                            return;
-                        default:
-                            cb9Var.d = null;
-                            return;
-                    }
-                }
-            });
-            this.b = z2;
+        if ((i & 4) == 4) {
+            return 3;
         }
+        return 2;
     }
 }

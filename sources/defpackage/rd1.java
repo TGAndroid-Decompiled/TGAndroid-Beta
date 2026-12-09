@@ -1,39 +1,198 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import j$.util.Objects;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-public abstract class rd1 {
-    public static final byte[] a = {-1, -40, -1, -32, 0, 16, 74, 70, 73, 70, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, -1, -37, 0, 67, 0, 40, 28, 30, 35, 30, 25, 40, 35, 33, 35, 45, 43, 40, 48, 60, 100, 65, 60, 55, 55, 60, 123, 88, 93, 73, 100, -111, Byte.MIN_VALUE, -103, -106, -113, Byte.MIN_VALUE, -116, -118, -96, -76, -26, -61, -96, -86, -38, -83, -118, -116, -56, -1, -53, -38, -18, -11, -1, -1, -1, -101, -63, -1, -1, -1, -6, -1, -26, -3, -1, -8, -1, -37, 0, 67, 1, 43, 45, 45, 60, 53, 60, 118, 65, 65, 118, -8, -91, -116, -91, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -1, -64, 0, 17, 8, 0, 30, 0, 40, 3, 1, 34, 0, 2, 17, 1, 3, 17, 1, -1, -60, 0, 31, 0, 0, 1, 5, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, -1, -60, 0, -75, 16, 0, 2, 1, 3, 3, 2, 4, 3, 5, 5, 4, 4, 0, 0, 1, 125, 1, 2, 3, 0, 4, 17, 5, 18, 33, 49, 65, 6, 19, 81, 97, 7, 34, 113, 20, 50, -127, -111, -95, 8, 35, 66, -79, -63, 21, 82, -47, -16, 36, 51, 98, 114, -126, 9, 10, 22, 23, 24, 25, 26, 37, 38, 39, 40, 41, 42, 52, 53, 54, 55, 56, 57, 58, 67, 68, 69, 70, 71, 72, 73, 74, 83, 84, 85, 86, 87, 88, 89, 90, 99, 100, 101, 102, 103, 104, 105, 106, 115, 116, 117, 118, 119, 120, 121, 122, -125, -124, -123, -122, -121, -120, -119, -118, -110, -109, -108, -107, -106, -105, -104, -103, -102, -94, -93, -92, -91, -90, -89, -88, -87, -86, -78, -77, -76, -75, -74, -73, -72, -71, -70, -62, -61, -60, -59, -58, -57, -56, -55, -54, -46, -45, -44, -43, -42, -41, -40, -39, -38, -31, -30, -29, -28, -27, -26, -25, -24, -23, -22, -15, -14, -13, -12, -11, -10, -9, -8, -7, -6, -1, -60, 0, 31, 1, 0, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, -1, -60, 0, -75, 17, 0, 2, 1, 2, 4, 4, 3, 4, 7, 5, 4, 4, 0, 1, 2, 119, 0, 1, 2, 3, 17, 4, 5, 33, 49, 6, 18, 65, 81, 7, 97, 113, 19, 34, 50, -127, 8, 20, 66, -111, -95, -79, -63, 9, 35, 51, 82, -16, 21, 98, 114, -47, 10, 22, 36, 52, -31, 37, -15, 23, 24, 25, 26, 38, 39, 40, 41, 42, 53, 54, 55, 56, 57, 58, 67, 68, 69, 70, 71, 72, 73, 74, 83, 84, 85, 86, 87, 88, 89, 90, 99, 100, 101, 102, 103, 104, 105, 106, 115, 116, 117, 118, 119, 120, 121, 122, -126, -125, -124, -123, -122, -121, -120, -119, -118, -110, -109, -108, -107, -106, -105, -104, -103, -102, -94, -93, -92, -91, -90, -89, -88, -87, -86, -78, -77, -76, -75, -74, -73, -72, -71, -70, -62, -61, -60, -59, -58, -57, -56, -55, -54, -46, -45, -44, -43, -42, -41, -40, -39, -38, -30, -29, -28, -27, -26, -25, -24, -23, -22, -14, -13, -12, -11, -10, -9, -8, -7, -6, -1, -38, 0, 12, 3, 1, 0, 2, 17, 3, 17, 0, 63, 0};
-    public static final byte[] b = {-1, -39};
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.util.Log;
+import android.widget.FrameLayout;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.e;
+public final class rd1 {
+    public final Object a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public Object h;
 
-    public static Bitmap a(int i, int i2) {
-        Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
-        createBitmap.eraseColor(0);
-        return createBitmap;
+    public rd1(Context context, rib ribVar) {
+        this.b = new AtomicReference();
+        this.c = new AtomicBoolean(false);
+        this.h = new v69(this, (byte) 0);
+        this.d = ribVar;
+        this.a = xi7.s1(njc.t0).P2;
+        Utilities.e.b(new rz8(this, context, (byte) 8));
     }
 
-    public static int b() {
-        ClassLoader classLoader = rd1.class.getClassLoader();
-        Objects.requireNonNull(classLoader);
-        InputStream resourceAsStream = classLoader.getResourceAsStream("car-app-api.level");
-        if (resourceAsStream != null) {
-            try {
-                String readLine = new BufferedReader(new InputStreamReader(resourceAsStream)).readLine();
-                int parseInt = Integer.parseInt(readLine);
-                if (parseInt >= 1 && parseInt <= 7) {
-                    return parseInt;
-                }
-                throw new IllegalStateException("Unrecognized Car API level: " + readLine);
-            } catch (IOException unused) {
-                fpb.c("Unable to read Car API level file");
-                return 0;
-            }
+    public static void f(String str, JSONObject jSONObject) {
+        String str2 = str + jSONObject.toString();
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", str2, null);
         }
-        fpb.c("Car API level file car-app-api.level not found");
-        return 0;
+    }
+
+    public final void a(ljb ljbVar) {
+        this.f = ljbVar;
+        if (((AtomicReference) this.b).get() != null && !((AtomicBoolean) this.c).get()) {
+            Utilities.e.a((v69) this.h);
+            Utilities.e.c((v69) this.h, d());
+        }
+    }
+
+    public final hja b(int i) {
+        hja hjaVar = null;
+        try {
+            if (!js8.c(2, i)) {
+                JSONObject S0 = ((a55) this.e).S0();
+                if (S0 != null) {
+                    hja b0 = ((sm9) this.d).b0(S0);
+                    f("Loaded cached settings: ", S0);
+                    long currentTimeMillis = System.currentTimeMillis();
+                    if (!js8.c(3, i) && b0.c < currentTimeMillis) {
+                        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                            Log.v("FirebaseCrashlytics", "Cached settings have expired.", null);
+                            return null;
+                        }
+                    } else {
+                        try {
+                            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                                Log.v("FirebaseCrashlytics", "Returning cached settings.", null);
+                            }
+                            return b0;
+                        } catch (Exception e) {
+                            hjaVar = b0;
+                            e = e;
+                            Log.e("FirebaseCrashlytics", "Failed to get cached settings", e);
+                            return hjaVar;
+                        }
+                    }
+                } else if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", "No cached settings data found.", null);
+                }
+            }
+            return null;
+        } catch (Exception e2) {
+            e = e2;
+        }
+    }
+
+    public final hja c() {
+        return (hja) ((AtomicReference) this.g).get();
+    }
+
+    public final long d() {
+        if (((w69) this.e) == null) {
+            return 750L;
+        }
+        int o = bna.o();
+        if (o != 1) {
+            if (o != 2) {
+                return 800L;
+            }
+            return 80L;
+        }
+        return 400L;
+    }
+
+    public final void e() {
+        this.g = null;
+        e41 e41Var = (e41) this.h;
+        if (e41Var != null) {
+            e41Var.b();
+            this.h = null;
+        }
+    }
+
+    public final void g(boolean z) {
+        if (((AtomicBoolean) this.c).getAndSet(z) != z) {
+            if (z) {
+                Utilities.e.a((v69) this.h);
+                if (((w69) this.e) != null) {
+                    this.e = null;
+                    bm.f3(new v69(this, (byte) 1));
+                    return;
+                }
+                return;
+            }
+            Utilities.e.a((v69) this.h);
+            Utilities.e.c((v69) this.h, d());
+        }
+    }
+
+    public final void h(long j, long j2, boolean z) {
+        boolean z2;
+        e41 f;
+        iwb iwbVar = (iwb) this.e;
+        Context context = (Context) this.b;
+        if (!z) {
+            e();
+            return;
+        }
+        if (((y31) this.g) == null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z2) {
+            y31 y31Var = new y31(context, iwbVar);
+            this.g = y31Var;
+            y31Var.a.setAutoRepeat(true);
+            ((y31) this.g).a.f(2131624005, 32, 32, null);
+            ((y31) this.g).a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            ((y31) this.g).b.setText(kh6.a0(null, null, 2131744298, (String) this.a));
+            c41 c41Var = new c41(iwbVar, context, true);
+            c41Var.b = new ct0(this, (byte) 25);
+            ((y31) this.g).setButton(c41Var);
+            e eVar = (e) this.d;
+            if (eVar != null) {
+                f = e41.g(eVar, (y31) this.g, -1);
+            } else {
+                f = e41.f((FrameLayout) this.c, (y31) this.g, -1);
+            }
+            this.h = f;
+        }
+        if (j2 > 0) {
+            ((y31) this.g).c.c(kh6.a0(null, null, 2131744297, bm.j0(Math.min(j, j2), false, false), bm.j0(j2, false, false)), !z2, true);
+        }
+        if (z2) {
+            ((e41) this.h).k(true);
+        }
+    }
+
+    public rd1(e eVar, String str, mta mtaVar) {
+        this.b = eVar.getContext();
+        this.c = null;
+        this.d = eVar;
+        this.e = eVar.getResourceProvider();
+        this.a = str;
+        this.f = mtaVar;
+    }
+
+    public rd1(Context context, FrameLayout frameLayout, iwb iwbVar, String str, Runnable runnable) {
+        this.b = context;
+        this.c = frameLayout;
+        this.d = null;
+        this.e = iwbVar;
+        this.a = str;
+        this.f = runnable;
+    }
+
+    public rd1(Context context, bka bkaVar, edf edfVar, sm9 sm9Var, a55 a55Var, cf3 cf3Var, y83 y83Var) {
+        AtomicReference atomicReference = new AtomicReference();
+        this.g = atomicReference;
+        this.h = new AtomicReference(new TaskCompletionSource());
+        this.b = context;
+        this.c = bkaVar;
+        this.d = sm9Var;
+        this.e = a55Var;
+        this.a = cf3Var;
+        this.f = y83Var;
+        atomicReference.set(kjf.t0(edfVar));
     }
 }

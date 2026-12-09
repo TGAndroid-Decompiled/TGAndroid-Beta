@@ -1,9 +1,61 @@
 package defpackage;
 
-import android.widget.TextView;
-public final class di extends TextView {
+import android.app.Activity;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+public final class di implements View.OnClickListener {
+    public final byte a = 0;
+    public final int b;
+    public final long c;
+    public final FrameLayout d;
+    public final Object e;
+
+    public di(int i, l61 l61Var, vy0 vy0Var, long j) {
+        this.b = i;
+        this.d = l61Var;
+        this.e = vy0Var;
+        this.c = j;
+    }
+
     @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.e;
+        FrameLayout frameLayout = this.d;
+        switch (b) {
+            case 0:
+                TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
+                createconferencecall.random_id = Utilities.b.nextInt();
+                int i = this.b;
+                ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new ah(i, (l61) frameLayout, (vy0) obj, this.c));
+                return;
+            default:
+                vk1 vk1Var = (vk1) frameLayout;
+                Activity activity = (Activity) obj;
+                if (view.isEnabled()) {
+                    l61 l61Var = vk1Var.J0;
+                    if (!l61Var.R) {
+                        l61Var.setLoading(true);
+                        TLRPC.TL_payments_getStarsRevenueAdsAccountUrl tL_payments_getStarsRevenueAdsAccountUrl = new TLRPC.TL_payments_getStarsRevenueAdsAccountUrl();
+                        int i2 = this.b;
+                        tL_payments_getStarsRevenueAdsAccountUrl.peer = xi7.s1(i2).j1(this.c);
+                        ConnectionsManager.getInstance(i2).sendRequest(tL_payments_getStarsRevenueAdsAccountUrl, new km(vk1Var, activity, (byte) 12));
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    public di(vk1 vk1Var, int i, long j, Activity activity) {
+        this.d = vk1Var;
+        this.b = i;
+        this.c = j;
+        this.e = activity;
     }
 }

@@ -1,58 +1,32 @@
 package defpackage;
+public enum zw8 {
+    d(2131231159, 2131232520, "MESSAGE"),
+    e(2131231160, 2131232521, "NOTIFICATION_MUTE"),
+    f(2131231166, 2131232526, "NOTIFICATION_UNMUTE"),
+    h(2131231159, 2131232520, "DISCUSS"),
+    n(2131231222, 2131231510, "GIFT"),
+    r(2131230863, 2131232373, "SHARE"),
+    s(2131231156, 2131232517, "CALL"),
+    w(2131231167, 2131232527, "VIDEO"),
+    x(2131231158, 2131232519, "JOIN"),
+    y(2131232701, 2131232343, "REPORT"),
+    E(2131231627, 2131231627, "LEAVE"),
+    F(2131231640, 2131231640, "VOICE_CHAT"),
+    G(2131231640, 2131231640, "STREAM"),
+    H(2131231165, 2131232525, "STORY"),
+    I(2131231164, 2131232524, "STOP"),
+    J(2131231161, 2131232522, "SET_PHOTO"),
+    EF16(2131231157, 2131232518, "EDIT_USERNAME"),
+    K(2131231157, 2131232518, "EDIT_INFO"),
+    L(2131231163, 2131232523, "SETTINGS");
+    
+    public final int a;
+    public final int b;
+    public final int c;
 
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
-public final class zw8 extends l96 {
-    public final ProfileActivity I;
-
-    public zw8(ProfileActivity profileActivity) {
-        this.I = profileActivity;
-    }
-
-    @Override
-    public final int n0(int i, ij2 ij2Var, bf9 bf9Var) {
-        ProfileActivity profileActivity = this.I;
-        View m = profileActivity.c.m(0);
-        if (m != null && !profileActivity.G0) {
-            int top = m.getTop() - profileActivity.n2();
-            boolean z = true;
-            if (!profileActivity.p2) {
-                if (top > i) {
-                    if (!profileActivity.o0.Y0.isEmpty() && profileActivity.f0.getImageReceiver().E() && !ul.C1() && ((!profileActivity.o2 && !ul.Q1()) || profileActivity.J0)) {
-                        if (profileActivity.K2 != null) {
-                            z = false;
-                        }
-                        profileActivity.p2 = z;
-                    }
-                    i = top;
-                }
-            } else if (i >= top) {
-                profileActivity.p2 = false;
-                i = top;
-            } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.q2) {
-                i /= 2;
-            }
-        }
-        if (profileActivity.O1 && !profileActivity.a.Q0) {
-            return 0;
-        }
-        return super.n0(i, ij2Var, bf9Var);
-    }
-
-    @Override
-    public final boolean x0() {
-        if (this.I.r0 != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void y0(bf9 bf9Var, int[] iArr) {
-        super.y0(bf9Var, iArr);
-        int i = iArr[0];
-        RectF rectF = ProfileActivity.s7;
-        iArr[0] = Math.max(i, this.I.l2());
+    zw8(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

@@ -1,111 +1,49 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.view.View;
 import java.util.ArrayList;
-public final class f29 extends kqc {
-    public boolean a;
-    public final pna b;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class f29 implements glc {
+    public final byte a;
+    public final k29 b;
+    public final TL_stars.SavedStarGift c;
 
-    public f29(pna pnaVar) {
-        this.b = pnaVar;
+    public f29(k29 k29Var, TL_stars.SavedStarGift savedStarGift, byte b) {
+        this.a = b;
+        this.b = k29Var;
+        this.c = savedStarGift;
     }
 
     @Override
-    public final void a(ArrayList arrayList) {
-        pna pnaVar = this.b;
-        sqc sqcVar = pnaVar.b;
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj;
-            int intValue = num.intValue();
-            if (intValue != -1 && intValue != -2 && intValue != 0) {
-                arrayList2.add(num);
-            }
+    public final void a(Object obj) {
+        byte b = this.a;
+        TL_stars.SavedStarGift savedStarGift = this.c;
+        k29 k29Var = this.b;
+        switch (b) {
+            case 0:
+                k29Var.a.e.b(new f29(k29Var, savedStarGift, (byte) 1), (String) obj);
+                return;
+            default:
+                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj;
+                goa goaVar = k29Var.a;
+                i5b i5bVar = goaVar.e;
+                int i = tL_starGiftCollection.collection_id;
+                i5bVar.getClass();
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(savedStarGift);
+                i5bVar.a(i, arrayList);
+                goaVar.f(true);
+                lrc lrcVar = goaVar.n;
+                int i2 = tL_starGiftCollection.collection_id;
+                lrcVar.e(i2, goaVar.e.f(i2) + 1);
+                e eVar = goaVar.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).u3(true);
+                }
+                goaVar.r();
+                m41.b0(eVar).R(savedStarGift.gift.getDocument(), bm.V2(kh6.a0(null, null, 2131750347, h3b.o1(savedStarGift.gift), tL_starGiftCollection.title))).j();
+                return;
         }
-        int f = f(sqcVar.getCurrentPosition());
-        pnaVar.c.e(arrayList2);
-        if (f >= 0) {
-            int i2 = i(f);
-            sqcVar.f(0.0f, i2, i2);
-        }
-    }
-
-    @Override
-    public final boolean c(int i) {
-        if (i == 0) {
-            return false;
-        }
-        if (this.a && i == e() - 1) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final View d(int i) {
-        if (i == -1) {
-            return null;
-        }
-        return new View(this.b.getContext());
-    }
-
-    @Override
-    public final int e() {
-        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
-    }
-
-    @Override
-    public final int f(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (this.a && i == e() - 1) {
-            return -1;
-        }
-        return ((pdb) this.b.c.h.get(i - 1)).a;
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        if (i == 0) {
-            return fg6.M0(2131744385, null);
-        }
-        if (this.a && i == e() - 1) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
-            spannableStringBuilder.append((CharSequence) fg6.M0(2131744406, null));
-            ro2 ro2Var = new ro2(2131232584, 0);
-            ro2Var.H = 0.8f;
-            spannableStringBuilder.setSpan(ro2Var, 0, 1, 33);
-            return spannableStringBuilder;
-        }
-        return ((pdb) this.b.c.h.get(i - 1)).b;
-    }
-
-    @Override
-    public final int h(int i) {
-        if (this.a && i == e() - 1) {
-            return -1;
-        }
-        return i;
-    }
-
-    public final int i(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        int c = this.b.c.c(i);
-        if (c == -1) {
-            return -1;
-        }
-        return c + 1;
-    }
-
-    @Override
-    public final void b(View view, int i, int i2) {
     }
 }

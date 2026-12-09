@@ -1,23 +1,27 @@
 package defpackage;
-public final class fq8 implements Runnable {
-    public final byte a;
-    public final iq8 b;
 
-    public fq8(iq8 iq8Var, byte b) {
+import android.view.View;
+public final class fq8 implements View.OnClickListener {
+    public final byte a;
+    public final wz5 b;
+
+    public fq8(wz5 wz5Var, byte b) {
         this.a = b;
-        this.b = iq8Var;
+        this.b = wz5Var;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        iq8 iq8Var = this.b;
+        wz5 wz5Var = this.b;
         switch (b) {
             case 0:
-                iq8Var.a(true);
+                e41.e();
+                wz5Var.s();
                 return;
             default:
-                iq8Var.d();
+                e41.e();
+                wz5Var.s();
                 return;
         }
     }

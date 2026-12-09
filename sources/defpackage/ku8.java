@@ -1,261 +1,166 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ImageSpan;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
-public final class ku8 extends be9 {
-    public final Context c;
-    public final PrivacyControlActivity d;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.messenger.Utilities;
+public final class ku8 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final StaticLayout c;
+    public final float d;
+    public final float e;
+    public final int f;
+    public final int h;
+    public final boolean n;
+    public final gn r;
+    public boolean s;
+    public float w;
+    public ValueAnimator x;
+    public final lu8 y;
 
-    public ku8(PrivacyControlActivity privacyControlActivity, Context context) {
-        this.d = privacyControlActivity;
-        this.c = context;
-    }
-
-    @Override
-    public final boolean D(ef9 ef9Var) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int b = ef9Var.b();
-        PrivacyControlActivity privacyControlActivity = this.d;
-        if (b == privacyControlActivity.d0) {
-            i7 = ((e) privacyControlActivity).currentAccount;
-            if (!nx2.r(i7).t(3)) {
-                return true;
-            }
-        }
-        i = privacyControlActivity.currentPhotoForRestRow;
-        if (b != i && b != privacyControlActivity.b0) {
-            i2 = privacyControlActivity.photoForRestRow;
-            if (b != i2) {
-                i3 = privacyControlActivity.readRow;
-                if (b != i3) {
-                    i4 = privacyControlActivity.showGiftIconRow;
-                    if (b != i4 && b != privacyControlActivity.g0 && b != privacyControlActivity.p0 && b != privacyControlActivity.q0 && b != privacyControlActivity.r0 && b != privacyControlActivity.o0 && b != privacyControlActivity.n0) {
-                        if (privacyControlActivity.E != 12 || !privacyControlActivity.y0()) {
-                            i5 = privacyControlActivity.nobodyRow;
-                            if (b != i5 && b != privacyControlActivity.Q && b != privacyControlActivity.i0) {
-                                i6 = privacyControlActivity.everybodyRow;
-                                if (b != i6 && b != privacyControlActivity.V && b != privacyControlActivity.U) {
-                                    return false;
-                                }
-                                return true;
-                            }
-                            return true;
-                        }
-                        return false;
-                    }
-                    return true;
-                }
-                return true;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public final int E(ArrayList arrayList) {
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            long longValue = ((Long) arrayList.get(i2)).longValue();
-            if (longValue > 0) {
-                i++;
+    public ku8(lu8 lu8Var, Context context, String str, boolean z) {
+        super(context);
+        CharSequence upperCase;
+        float f;
+        this.y = lu8Var;
+        TextPaint textPaint = new TextPaint(1);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.r = new gn(this, 0L, 220L, t63.h);
+        this.s = true;
+        this.n = z;
+        paint.setColor(-15098625);
+        paint2.setColor(1610612736);
+        textPaint.setTextSize(bm.M(13.0f));
+        textPaint.setColor(-1);
+        textPaint.setTypeface(bm.o());
+        if (z) {
+            SpannableString spannableString = new SpannableString(">");
+            Drawable mutate = getResources().getDrawable(2131230878).mutate();
+            mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            mutate.setBounds(0, 0, bm.M(12.0f), bm.M(12.0f));
+            spannableString.setSpan(new ImageSpan(mutate, 2), 0, spannableString.length(), 33);
+            if (kh6.a0) {
+                upperCase = new SpannableStringBuilder(spannableString).append((CharSequence) "\u2009").append((CharSequence) str.toUpperCase());
             } else {
-                TLRPC.Chat M0 = this.d.getMessagesController().M0(Long.valueOf(-longValue));
-                if (M0 != null) {
-                    i += M0.participants_count;
+                upperCase = new SpannableStringBuilder(str.toUpperCase()).append((CharSequence) "\u2009").append((CharSequence) spannableString);
+            }
+        } else {
+            upperCase = str.toUpperCase();
+        }
+        StaticLayout staticLayout = new StaticLayout(upperCase, textPaint, bm.M(180.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.c = staticLayout;
+        if (staticLayout.getLineCount() > 0) {
+            f = staticLayout.getLineLeft(0);
+        } else {
+            f = 0.0f;
+        }
+        this.d = f;
+        float lineWidth = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        this.e = lineWidth;
+        int M = bm.M(48.0f) + ((int) lineWidth);
+        this.f = M;
+        if (!z) {
+            this.f = Math.max(bm.M(80.0f), M);
+        }
+        this.h = bm.M(40.0f);
+        setOnClickListener(new zt8(this, (byte) 1));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2 = 0.0f;
+        if (isPressed()) {
+            float f3 = this.w;
+            if (f3 != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / bm.r) / 80.0f) + f3;
+                this.w = min;
+                this.w = Utilities.i(min, 1.0f, 0.0f);
+                invalidate();
+            }
+        }
+        if (this.s) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
+        }
+        float e = this.r.e(false, f);
+        int saveCount = canvas.getSaveCount();
+        if (e < 1.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (e * 255.0f), 31);
+        }
+        float f4 = ((1.0f - this.w) * 0.1f) + 0.9f;
+        canvas.save();
+        canvas.scale(f4, f4, getWidth() / 2.0f, getHeight() / 2.0f);
+        canvas.drawRect(bm.M(25.0f), bm.M(4.0f), getWidth() - bm.M(25.0f), getHeight() - bm.M(4.0f), this.b);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        RectF rectF = bm.P;
+        rectF.set(bm.M(10.0f), bm.M(4.0f), getWidth() - bm.M(10.0f), getHeight() - bm.M(4.0f));
+        canvas.drawRoundRect(rectF, bm.M(20.0f), bm.M(20.0f), this.a);
+        canvas.save();
+        float f5 = (this.f - this.e) / 2.0f;
+        if (this.n) {
+            f2 = 3.0f;
+        }
+        float M = (f5 + bm.M(f2)) - this.d;
+        int height = getHeight();
+        StaticLayout staticLayout = this.c;
+        canvas.translate(M, (height - staticLayout.getHeight()) / 2.0f);
+        staticLayout.draw(canvas);
+        canvas.restore();
+        canvas.restoreToCount(saveCount);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f, 1073741824), View.MeasureSpec.makeMeasureSpec(this.h, 1073741824));
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.x) != null) {
+                valueAnimator.removeAllListeners();
+                this.x.cancel();
+            }
+            if (!z) {
+                float f = this.w;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.x = ofFloat;
+                    ofFloat.addUpdateListener(new oe6(this, (byte) 25));
+                    this.x.addListener(new v48(this, (byte) 25));
+                    k10.o(1.5f, this.x);
+                    this.x.setDuration(350L);
+                    this.x.start();
                 }
             }
         }
-        return i;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.t0;
-    }
-
-    @Override
-    public final int d(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        PrivacyControlActivity privacyControlActivity = this.d;
-        if (i != privacyControlActivity.U && i != privacyControlActivity.V && i != privacyControlActivity.d0 && i != privacyControlActivity.g0) {
-            if (i != privacyControlActivity.W && i != privacyControlActivity.R && i != privacyControlActivity.S && i != privacyControlActivity.l0 && i != privacyControlActivity.e0 && i != privacyControlActivity.b0 && i != privacyControlActivity.f0 && i != privacyControlActivity.h0) {
-                i2 = privacyControlActivity.setBirthdayRow;
-                if (i != i2 && i != privacyControlActivity.m0 && i != privacyControlActivity.s0) {
-                    if (i != privacyControlActivity.P && i != privacyControlActivity.j0 && i != privacyControlActivity.T && i != privacyControlActivity.c0 && i != privacyControlActivity.X) {
-                        i3 = privacyControlActivity.giftTypesHeaderRow;
-                        if (i != i3) {
-                            i4 = privacyControlActivity.everybodyRow;
-                            if (i != i4 && i != privacyControlActivity.Q) {
-                                i5 = privacyControlActivity.nobodyRow;
-                                if (i != i5 && i != privacyControlActivity.i0 && i != privacyControlActivity.Y && i != privacyControlActivity.Z) {
-                                    if (i == privacyControlActivity.O) {
-                                        return 4;
-                                    }
-                                    if (i != privacyControlActivity.a0) {
-                                        i6 = privacyControlActivity.photoForRestRow;
-                                        if (i != i6) {
-                                            i7 = privacyControlActivity.currentPhotoForRestRow;
-                                            if (i != i7) {
-                                                i8 = privacyControlActivity.readRow;
-                                                if (i != i8) {
-                                                    i9 = privacyControlActivity.showGiftIconRow;
-                                                    if (i != i9 && i != privacyControlActivity.p0 && i != privacyControlActivity.q0 && i != privacyControlActivity.r0 && i != privacyControlActivity.n0 && i != privacyControlActivity.o0) {
-                                                        i10 = privacyControlActivity.priceRow;
-                                                        if (i == i10) {
-                                                            return 9;
-                                                        }
-                                                        if (i == privacyControlActivity.k0) {
-                                                            return 10;
-                                                        }
-                                                        return 0;
-                                                    }
-                                                    return 8;
-                                                }
-                                                return 8;
-                                            }
-                                            return 7;
-                                        }
-                                        return 6;
-                                    }
-                                    return 5;
-                                }
-                                return 3;
-                            }
-                            return 3;
-                        }
-                        return 2;
-                    }
-                    return 2;
-                }
-                return 1;
-            }
-            return 1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(defpackage.ef9 r17, int r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ku8.t(ef9, int):void");
-    }
-
-    @Override
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        int i2;
-        int i3;
-        nvb nvbVar;
-        nvb nvbVar2;
-        nvb nvbVar3;
-        View view;
-        Context context = this.c;
-        PrivacyControlActivity privacyControlActivity = this.d;
-        switch (i) {
-            case 0:
-                iub iubVar = new iub(context);
-                iubVar.setCanDisable(true);
-                view = iubVar;
-                break;
-            case 1:
-                view = new atb(context);
-                break;
-            case 2:
-                view = new vj5(context);
-                break;
-            case 3:
-                view = new k99(context, null);
-                break;
-            case 4:
-                view = privacyControlActivity.d;
-                break;
-            case 5:
-            default:
-                view = new xja(context, (to9) null);
-                break;
-            case 6:
-                ksb ksbVar = new ksb(privacyControlActivity.getParentActivity());
-                privacyControlActivity.w0 = ksbVar;
-                if (privacyControlActivity.z0 == null) {
-                    ksbVar.o(2131232055, fg6.a0(null, null, 2131745190, new Object[0]), false);
-                } else {
-                    ksbVar.o(2131232055, fg6.a0("UpdatePhotoForRest", null, 2131743414, new Object[0]), true);
-                }
-                privacyControlActivity.w0.setBackgroundDrawable(svb.M0(false));
-                privacyControlActivity.w0.g(svb.v6, svb.u6);
-                privacyControlActivity.v0 = new d99(2131623965, ul.M(50.0f), ul.M(50.0f), false, null);
-                privacyControlActivity.w0.e.setTranslationX(-ul.M(8.0f));
-                privacyControlActivity.w0.e.setAnimation(privacyControlActivity.v0);
-                view = privacyControlActivity.w0;
-                break;
-            case 7:
-                privacyControlActivity.x0 = new gf0(privacyControlActivity.getParentActivity());
-                privacyControlActivity.y0 = new bw2(this, privacyControlActivity.getParentActivity());
-                TLRPC.PhotoSize photoSize = privacyControlActivity.z0;
-                if (photoSize != null) {
-                    TLRPC.Photo photo = privacyControlActivity.A0;
-                    gf0 gf0Var = privacyControlActivity.x0;
-                    if (photo != null) {
-                        sr5 i4 = sr5.i(photoSize, photo);
-                        i3 = ((e) privacyControlActivity).currentAccount;
-                        gf0Var.n(i4, "50_50", null, uic.h(i3).f());
-                    } else {
-                        sr5 e = sr5.e(photoSize.location);
-                        i2 = ((e) privacyControlActivity).currentAccount;
-                        gf0Var.n(e, "50_50", null, uic.h(i2).f());
-                    }
-                }
-                privacyControlActivity.y0.addView(privacyControlActivity.x0, n0f.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
-                privacyControlActivity.y0.k(fg6.M0(2131745964, null), false);
-                privacyControlActivity.y0.getImageView().setVisibility(0);
-                privacyControlActivity.y0.setBackgroundDrawable(svb.M0(false));
-                bw2 bw2Var = privacyControlActivity.y0;
-                int i5 = svb.p7;
-                bw2Var.g(i5, i5);
-                view = privacyControlActivity.y0;
-                break;
-            case 8:
-                nvbVar = ((e) privacyControlActivity).resourceProvider;
-                view = new osb(context, nvbVar);
-                break;
-            case 9:
-                nvbVar2 = ((e) privacyControlActivity).resourceProvider;
-                view = new pua(context, nvbVar2);
-                break;
-            case 10:
-                FrameLayout frameLayout = new FrameLayout(context);
-                nvbVar3 = ((e) privacyControlActivity).resourceProvider;
-                g61 g61Var = new g61(nvbVar3, context, true);
-                g61Var.setRoundRadius(24);
-                ro2 ro2Var = new ro2(2131232251, 0);
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fg6.M0(2131746429, null));
-                spannableStringBuilder.append((CharSequence) " l");
-                spannableStringBuilder.setSpan(ro2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-                g61Var.i(spannableStringBuilder, false, true);
-                g61Var.setOnClickListener(new gu8(this, (byte) 0));
-                frameLayout.addView(g61Var, n0f.d(-1, 48.0f, 119, 18.0f, 0.0f, 18.0f, 16.0f));
-                view = frameLayout;
-                break;
-        }
-        return new ef9(view);
     }
 }

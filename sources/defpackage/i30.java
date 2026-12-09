@@ -1,33 +1,20 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class i30 implements Runnable {
-    public final byte a;
-    public final k30 b;
-    public final String c;
+import android.app.Activity;
+import android.view.MotionEvent;
+public final class i30 extends r6a {
+    public final q30 n0;
 
-    public i30(k30 k30Var, String str, byte b) {
-        this.a = b;
-        this.b = k30Var;
-        this.c = str;
+    public i30(q30 q30Var, Activity activity, iwb iwbVar) {
+        super(iwbVar, activity, false);
+        this.n0 = q30Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                k30 k30Var = this.b;
-                String str = this.c;
-                k30Var.f = null;
-                ul.e3(new i30(k30Var, str, (byte) 1));
-                return;
-            default:
-                k30 k30Var2 = this.b;
-                String str2 = this.c;
-                k30Var2.getClass();
-                Utilities.g.b(new j30(k30Var2, str2, new ArrayList(k30Var2.n.m2)));
-                return;
+    public final boolean d(MotionEvent motionEvent) {
+        if (this.n0.w2 != 0) {
+            return false;
         }
+        return super.d(motionEvent);
     }
 }

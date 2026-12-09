@@ -1,17 +1,20 @@
 package defpackage;
-public final class u1f implements nx7 {
-    public static final u1f a = new Object();
 
-    static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)));
+import android.content.Context;
+public abstract class u1f {
+    public static fs2 a(String str, String str2) {
+        ib0 ib0Var = new ib0(str, str2);
+        es2 b = fs2.b(ib0.class);
+        b.e = true;
+        b.f = new ds2(ib0Var, (byte) 1);
+        return b.b();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static fs2 b(String str, hu3 hu3Var) {
+        es2 b = fs2.b(ib0.class);
+        b.e = true;
+        b.a(ah3.b(Context.class));
+        b.f = new g64(str, hu3Var, (byte) 16);
+        return b.b();
     }
 }

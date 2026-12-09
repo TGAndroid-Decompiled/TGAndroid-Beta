@@ -1,62 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-public final class fn7 extends eaa {
-    public final byte L;
-    public boolean M;
-    public final rz0 N;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class fn7 extends cn7 implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
 
-    public fn7(rz0 rz0Var, Context context, nvb nvbVar, byte b) {
-        super(context, nvbVar);
-        this.L = b;
-        this.N = rz0Var;
+    public fn7(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.L;
-        rz0 rz0Var = this.N;
-        switch (b) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                in7 in7Var = (in7) rz0Var;
-                in7Var.c2 = ul.M(64.0f) + getMeasuredHeight();
-                in7Var.b2.G();
-                boolean z2 = this.M;
-                boolean z3 = in7Var.d;
-                if (z2 != z3) {
-                    this.M = z3;
-                    if (z3) {
-                        ce9 ce9Var = in7Var.j1;
-                        n96 n96Var = new n96(in7Var.getContext(), 2, 0.6f);
-                        n96Var.a = 1;
-                        n96Var.p = ul.M(36.0f);
-                        ce9Var.getLayoutManager().v0(n96Var);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                pjc pjcVar = (pjc) rz0Var;
-                pjcVar.g2 = ul.M(64.0f) + getMeasuredHeight();
-                pjcVar.f2.G();
-                boolean z4 = this.M;
-                boolean z5 = pjcVar.d;
-                if (z4 != z5) {
-                    this.M = z5;
-                    if (z5) {
-                        ce9 ce9Var2 = pjcVar.j1;
-                        n96 n96Var2 = new n96(pjcVar.getContext(), 2, 0.6f);
-                        n96Var2.a = 1;
-                        n96Var2.p = ul.M(36.0f);
-                        ce9Var2.getLayoutManager().v0(n96Var2);
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public final void close() {
+        a3.g(this);
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        uec uecVar = new uec(Executors.callable(runnable, null));
+        return new dn7(uecVar, this.b.schedule(uecVar, j, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        en7 en7Var = new en7(runnable);
+        return new dn7(en7Var, this.b.scheduleAtFixedRate(en7Var, j, j2, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        en7 en7Var = new en7(runnable);
+        return new dn7(en7Var, this.b.scheduleWithFixedDelay(en7Var, j, j2, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        uec uecVar = new uec(callable);
+        return new dn7(uecVar, this.b.schedule(uecVar, j, timeUnit));
     }
 }

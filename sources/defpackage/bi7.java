@@ -1,25 +1,45 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class bi7 implements Runnable {
-    public final gk7 a;
-    public final int b;
-    public final long c;
-    public final int d;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class bi7 {
+    public final int a;
+    public final long b;
+    public boolean c;
+    public boolean d;
     public final ArrayList e;
-    public final int f;
+    public int f;
+    public int g;
 
-    public bi7(gk7 gk7Var, int i, long j, int i2, ArrayList arrayList, int i3) {
-        this.a = gk7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
+    public bi7(int i, long j) {
+        long j2;
+        int i2;
+        ArrayList arrayList = new ArrayList();
         this.e = arrayList;
-        this.f = i3;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bi7.run():void");
+        this.f = -1;
+        this.a = i;
+        this.b = j;
+        if (!this.c && !this.d) {
+            boolean isEmpty = arrayList.isEmpty();
+            this.c = true;
+            TLRPC.TL_messages_getCommonChats tL_messages_getCommonChats = new TLRPC.TL_messages_getCommonChats();
+            tL_messages_getCommonChats.user_id = xi7.s1(i).o1(j);
+            if (arrayList.isEmpty()) {
+                j2 = 0;
+            } else {
+                j2 = ((TLRPC.Chat) k10.g(1, arrayList)).id;
+            }
+            tL_messages_getCommonChats.max_id = j2;
+            if (isEmpty) {
+                i2 = 15;
+            } else {
+                i2 = 30;
+            }
+            tL_messages_getCommonChats.limit = i2;
+            int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCommonChats, new ik1(this, r7, isEmpty, (byte) 10));
+            this.f = sendRequest;
+            int[] iArr = {sendRequest};
+        }
     }
 }

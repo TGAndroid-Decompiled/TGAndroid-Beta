@@ -1,18 +1,8 @@
 package defpackage;
 
-import java.io.RandomAccessFile;
-public final class h28 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-
-    public h28(RandomAccessFile randomAccessFile) {
-        randomAccessFile.readUnsignedShort();
-        this.a = randomAccessFile.readUnsignedShort();
-        randomAccessFile.readUnsignedShort();
-        this.b = randomAccessFile.readUnsignedShort();
-        this.c = randomAccessFile.readUnsignedShort();
-        this.d = randomAccessFile.readUnsignedShort();
+import android.content.pm.PackageManager;
+public abstract class h28 {
+    public static boolean a(PackageManager packageManager) {
+        return packageManager.hasSystemFeature("android.hardware.fingerprint");
     }
 }

@@ -1,12 +1,32 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class ckd extends hcd {
-    public ckd(IBinder iBinder) {
-        super(iBinder, "com.google.android.gms.cast.internal.ICastDeviceController", (byte) 3);
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.SuccessContinuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Arrays;
+public final class ckd implements SuccessContinuation, jve, OnFailureListener {
+    public static final ckd a = new Object();
+
+    @Override
+    public final byte[] a(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 
-    public final void Z() {
-        W(R(), 1);
+    @Override
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
+    }
+
+    @Override
+    public final Task then(Object obj) {
+        Bundle bundle = (Bundle) obj;
+        int i = sx9.h;
+        if (bundle != null && bundle.containsKey("google.messenger")) {
+            return Tasks.forResult(null);
+        }
+        return Tasks.forResult(bundle);
     }
 }

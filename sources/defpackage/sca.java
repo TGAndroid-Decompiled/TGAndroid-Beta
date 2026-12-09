@@ -1,52 +1,66 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-public final class sca implements Runnable {
-    public final TL_stories.StoryItem E;
-    public final gca F;
-    public final long G;
-    public final boolean H;
-    public final long I;
-    public final vca J;
-    public final gp8 a;
-    public final ArrayList b;
-    public final long c;
-    public final k5 d;
-    public final CharSequence e;
-    public final boolean f;
-    public final ArrayList h;
-    public final k97 n;
-    public final k97 r;
-    public final k97 s;
-    public final boolean w;
-    public final int x;
-    public final int y;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.LinearLayout;
+public final class sca extends hva {
+    public int T;
+    public final yca U;
 
-    public sca(gp8 gp8Var, ArrayList arrayList, long j, k5 k5Var, CharSequence charSequence, boolean z, ArrayList arrayList2, k97 k97Var, k97 k97Var2, k97 k97Var3, boolean z2, int i, int i2, TL_stories.StoryItem storyItem, gca gcaVar, long j2, boolean z3, long j3, vca vcaVar) {
-        this.a = gp8Var;
-        this.b = arrayList;
-        this.c = j;
-        this.d = k5Var;
-        this.e = charSequence;
-        this.f = z;
-        this.h = arrayList2;
-        this.n = k97Var;
-        this.r = k97Var2;
-        this.s = k97Var3;
-        this.w = z2;
-        this.x = i;
-        this.y = i2;
-        this.E = storyItem;
-        this.F = gcaVar;
-        this.G = j2;
-        this.H = z3;
-        this.I = j3;
-        this.J = vcaVar;
+    public sca(yca ycaVar, Context context) {
+        super(context, null);
+        this.U = ycaVar;
+        this.T = -1;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sca.run():void");
+    public final boolean H() {
+        return false;
+    }
+
+    @Override
+    public final boolean I() {
+        return false;
+    }
+
+    @Override
+    public final void L() {
+        this.U.j1.invalidate();
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.M) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        yca ycaVar = this.U;
+        LinearLayout linearLayout = ycaVar.Z1;
+        linearLayout.setTranslationY(((i4 - i2) - linearLayout.getMeasuredHeight()) / 2.0f);
+        pm1 pm1Var = ycaVar.b2;
+        pm1Var.i0(pm1Var.getY() + linearLayout.getY(), getBackgroundSizeY());
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        if (this.T != -1) {
+            super.onMeasure(i, i2);
+            int measuredHeight = getMeasuredHeight();
+            int i3 = this.T;
+            if (measuredHeight < i3) {
+                i2 = View.MeasureSpec.makeMeasureSpec(Math.max(i3, getMeasuredHeight()), Integer.MIN_VALUE);
+            }
+        }
+        super.onMeasure(i, i2);
+        int i4 = this.T;
+        if (i4 == -1) {
+            this.T = Math.max(i4, getMeasuredHeight());
+        }
     }
 }

@@ -1,39 +1,75 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
-public final class iz6 extends Animation {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final View d;
+import android.media.MediaMetadata;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class iz6 implements Parcelable {
+    public static final Parcelable.Creator<iz6> CREATOR;
+    public static final ot c;
+    public static final String[] d;
+    public final Bundle a;
+    public MediaMetadata b;
 
-    public iz6(int i, int i2, View view, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = view;
+    static {
+        ?? huaVar = new hua(0);
+        c = huaVar;
+        huaVar.put("android.media.metadata.TITLE", 1);
+        huaVar.put("android.media.metadata.ARTIST", 1);
+        huaVar.put("android.media.metadata.DURATION", 0);
+        huaVar.put("android.media.metadata.ALBUM", 1);
+        huaVar.put("android.media.metadata.AUTHOR", 1);
+        huaVar.put("android.media.metadata.WRITER", 1);
+        huaVar.put("android.media.metadata.COMPOSER", 1);
+        huaVar.put("android.media.metadata.COMPILATION", 1);
+        huaVar.put("android.media.metadata.DATE", 1);
+        huaVar.put("android.media.metadata.YEAR", 0);
+        huaVar.put("android.media.metadata.GENRE", 1);
+        huaVar.put("android.media.metadata.TRACK_NUMBER", 0);
+        huaVar.put("android.media.metadata.NUM_TRACKS", 0);
+        huaVar.put("android.media.metadata.DISC_NUMBER", 0);
+        huaVar.put("android.media.metadata.ALBUM_ARTIST", 1);
+        huaVar.put("android.media.metadata.ART", 2);
+        huaVar.put("android.media.metadata.ART_URI", 1);
+        huaVar.put("android.media.metadata.ALBUM_ART", 2);
+        huaVar.put("android.media.metadata.ALBUM_ART_URI", 1);
+        huaVar.put("android.media.metadata.USER_RATING", 3);
+        huaVar.put("android.media.metadata.RATING", 3);
+        huaVar.put("android.media.metadata.DISPLAY_TITLE", 1);
+        huaVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
+        huaVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
+        huaVar.put("android.media.metadata.DISPLAY_ICON", 2);
+        huaVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
+        huaVar.put("android.media.metadata.MEDIA_ID", 1);
+        huaVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
+        huaVar.put("android.media.metadata.MEDIA_URI", 1);
+        huaVar.put("android.media.metadata.ADVERTISEMENT", 0);
+        huaVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
+        d = new String[]{"android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.ALBUM", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.WRITER", "android.media.metadata.AUTHOR", "android.media.metadata.COMPOSER", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION"};
+        CREATOR = new p41((byte) 28);
+    }
+
+    public iz6(Bundle bundle) {
+        Bundle bundle2 = new Bundle(bundle);
+        this.a = bundle2;
+        ClassLoader classLoader = i37.class.getClassLoader();
+        classLoader.getClass();
+        bundle2.setClassLoader(classLoader);
     }
 
     @Override
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        View view = this.d;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                pz6.o(i2 - ((int) ((i2 - i) * f)), view);
-                return;
-            default:
-                int i3 = i + ((int) ((i2 - i) * f));
-                int i4 = k07.k0;
-                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-                layoutParams.height = i3;
-                view.setLayoutParams(layoutParams);
-                return;
-        }
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeBundle(this.a);
+    }
+
+    public iz6(Parcel parcel) {
+        Bundle readBundle = parcel.readBundle(i37.class.getClassLoader());
+        readBundle.getClass();
+        this.a = readBundle;
     }
 }

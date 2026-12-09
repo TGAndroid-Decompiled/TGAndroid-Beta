@@ -1,26 +1,57 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-public final class zhf extends c4 implements kl9 {
-    public static final Parcelable.Creator<zhf> CREATOR = new fdf((byte) 12);
-    public Status a;
-    public ArrayList b;
-    public String[] c;
-
-    @Override
-    public final Status a() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.k(parcel, 1, this.a, i);
-        u6f.p(parcel, 2, this.b);
-        u6f.m(parcel, 3, this.c);
-        u6f.s(parcel, r);
+public abstract class zhf {
+    public static String a(nwe nweVar) {
+        StringBuilder sb = new StringBuilder(nweVar.i());
+        for (int i = 0; i < nweVar.i(); i++) {
+            byte h = nweVar.h(i);
+            if (h != 34) {
+                if (h != 39) {
+                    if (h != 92) {
+                        switch (h) {
+                            case 7:
+                                sb.append("\\a");
+                                continue;
+                            case 8:
+                                sb.append("\\b");
+                                continue;
+                            case 9:
+                                sb.append("\\t");
+                                continue;
+                            case 10:
+                                sb.append("\\n");
+                                continue;
+                            case 11:
+                                sb.append("\\v");
+                                continue;
+                            case 12:
+                                sb.append("\\f");
+                                continue;
+                            case 13:
+                                sb.append("\\r");
+                                continue;
+                            default:
+                                if (h >= 32 && h <= 126) {
+                                    sb.append((char) h);
+                                    continue;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((h >>> 6) & 3) + 48));
+                                    sb.append((char) (((h >>> 3) & 7) + 48));
+                                    sb.append((char) ((h & 7) + 48));
+                                    break;
+                                }
+                                break;
+                        }
+                    } else {
+                        sb.append("\\\\");
+                    }
+                } else {
+                    sb.append("\\'");
+                }
+            } else {
+                sb.append("\\\"");
+            }
+        }
+        return sb.toString();
     }
 }

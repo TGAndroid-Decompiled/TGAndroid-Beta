@@ -1,33 +1,50 @@
 package defpackage;
-public final class me3 implements dnb {
-    public final byte a;
-    public final Object b;
+public final class me3 {
+    public final long a;
+    public final long b;
+    public long c = -9223372036854775807L;
+    public long d = -9223372036854775807L;
+    public long f = -9223372036854775807L;
+    public long g = -9223372036854775807L;
+    public float j = 0.97f;
+    public float i = 1.03f;
+    public float k = 1.0f;
+    public long l = -9223372036854775807L;
+    public long e = -9223372036854775807L;
+    public long h = -9223372036854775807L;
+    public long m = -9223372036854775807L;
+    public long n = -9223372036854775807L;
 
-    public me3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public me3(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final Object get() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    return (i47) ((Class) obj).getConstructor(null).newInstance(null);
-                } catch (Exception e) {
-                    dma.k(e);
-                    return null;
+    public final void a() {
+        long j;
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            j = this.d;
+            if (j == -9223372036854775807L) {
+                long j3 = this.f;
+                if (j3 != -9223372036854775807L && j2 < j3) {
+                    j2 = j3;
                 }
-            case 1:
-                return (je3) obj;
-            case 2:
-                return (rf3) obj;
-            case 3:
-                return (te3) obj;
-            default:
-                return (ry9) obj;
+                j = this.g;
+                if (j == -9223372036854775807L || j2 <= j) {
+                    j = j2;
+                }
+            }
+        } else {
+            j = -9223372036854775807L;
         }
+        if (this.e == j) {
+            return;
+        }
+        this.e = j;
+        this.h = j;
+        this.m = -9223372036854775807L;
+        this.n = -9223372036854775807L;
+        this.l = -9223372036854775807L;
     }
 }

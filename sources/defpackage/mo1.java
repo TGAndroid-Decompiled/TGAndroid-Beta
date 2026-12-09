@@ -1,19 +1,16 @@
 package defpackage;
-public final class mo1 implements mkc {
-    public final byte a;
-    public final long b;
-    public final long c;
-    public final Object d;
-
-    public mo1(Object obj, long j, long j2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
+public final class mo1 implements ykc {
+    public mo1(kw1 kw1Var) {
     }
 
     @Override
-    public final void a(java.lang.Object r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mo1.a(java.lang.Object):void");
+    public final Object run() {
+        boolean z;
+        if (vvb.c() && be6.e(65536)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        return Boolean.valueOf(z);
     }
 }

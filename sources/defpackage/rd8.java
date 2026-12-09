@@ -1,40 +1,64 @@
 package defpackage;
-public final class rd8 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
 
-    public rd8(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
-        this.a = f;
-        this.b = f4;
-        this.c = f7;
-        this.d = f2;
-        this.e = f5;
-        this.f = f8;
-        this.g = f3;
-        this.h = f6;
-        this.i = f9;
+import org.telegram.messenger.ImageReceiver;
+public final class rd8 implements Runnable {
+    public final byte a;
+    public final zkb b;
+
+    public rd8(zkb zkbVar, byte b) {
+        this.a = b;
+        this.b = zkbVar;
     }
 
-    public static rd8 a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-        float f9 = ((f - f3) + f5) - f7;
-        float f10 = ((f2 - f4) + f6) - f8;
-        if (f9 == 0.0f && f10 == 0.0f) {
-            return new rd8(f3 - f, f5 - f3, f, f4 - f2, f6 - f4, f2, 0.0f, 0.0f, 1.0f);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        zkb zkbVar = this.b;
+        switch (b) {
+            case 0:
+                zkbVar.U();
+                return;
+            case 1:
+                zkbVar.d0 = true;
+                zkbVar.k(true);
+                return;
+            case 2:
+                if (zkbVar.G != null) {
+                    okb okbVar = zkbVar.w;
+                    if (okbVar != null) {
+                        fo5.c = true;
+                        okbVar.setLayerType(2, null);
+                    }
+                    zkbVar.G.addListener(new ikb(zkbVar, (byte) 0));
+                    zkbVar.G.setDuration(320L);
+                    zkbVar.G.setInterpolator(t63.h);
+                    zkbVar.G.start();
+                    return;
+                }
+                return;
+            case 3:
+                zkbVar.w0 = null;
+                zkbVar.U();
+                return;
+            case 4:
+                zkbVar.P(true);
+                return;
+            case 5:
+                zkbVar.W();
+                wkb wkbVar = zkbVar.t0;
+                ImageReceiver imageReceiver = wkbVar.b;
+                if (imageReceiver != null) {
+                    imageReceiver.v0(false, true);
+                }
+                ImageReceiver imageReceiver2 = wkbVar.c;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.v0(false, true);
+                    return;
+                }
+                return;
+            default:
+                zkbVar.h();
+                return;
         }
-        float f11 = f3 - f5;
-        float f12 = f7 - f5;
-        float f13 = f4 - f6;
-        float f14 = f8 - f6;
-        float f15 = (f11 * f14) - (f12 * f13);
-        float c = f10.c(f12, f10, f14 * f9, f15);
-        float c2 = f10.c(f9, f13, f11 * f10, f15);
-        return new rd8((c * f3) + (f3 - f), (c2 * f7) + (f7 - f), f, (c * f4) + (f4 - f2), (c2 * f8) + (f8 - f2), f2, c, c2, 1.0f);
     }
 }

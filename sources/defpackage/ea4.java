@@ -1,35 +1,43 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.LaunchActivity;
-public final class ea4 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final int b;
-    public final int[] c;
+import java.util.Collections;
+import java.util.Map;
+public final class ea4 {
+    public static volatile ea4 a;
+    public static final ea4 b;
 
-    public ea4(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = i;
-        this.c = iArr;
+    static {
+        ?? obj = new Object();
+        Map map = Collections.EMPTY_MAP;
+        b = obj;
     }
 
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int[] iArr = this.c;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ExternalActionActivity.y;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                return;
-            default:
-                String str = LaunchActivity.C1;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                return;
+    public static ea4 a() {
+        ea4 ea4Var;
+        z49 z49Var = z49.c;
+        ea4 ea4Var2 = a;
+        if (ea4Var2 == null) {
+            synchronized (ea4.class) {
+                ea4Var = a;
+                if (ea4Var == null) {
+                    Class cls = da4.a;
+                    ea4 ea4Var3 = null;
+                    if (cls != null) {
+                        try {
+                            ea4Var3 = (ea4) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
+                        } catch (Exception unused) {
+                        }
+                    }
+                    if (ea4Var3 != null) {
+                        ea4Var = ea4Var3;
+                    } else {
+                        ea4Var = b;
+                    }
+                    a = ea4Var;
+                }
+            }
+            return ea4Var;
         }
+        return ea4Var2;
     }
 }

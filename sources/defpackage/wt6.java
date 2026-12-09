@@ -1,108 +1,92 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class wt6 implements RequestDelegate {
-    public final byte a;
-    public final yw6 b;
-    public final SharedPreferences c;
+import android.graphics.SurfaceTexture;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.PhotoViewer;
+public final class wt6 implements boc {
+    public final int a;
+    public final pa7 b;
+    public final int[] c;
+    public final boolean d;
+    public final MediaController e;
 
-    public wt6(yw6 yw6Var, SharedPreferences sharedPreferences, byte b) {
-        this.a = b;
-        this.b = yw6Var;
-        this.c = sharedPreferences;
+    public wt6(MediaController mediaController, int i, pa7 pa7Var, int[] iArr, boolean z) {
+        this.e = mediaController;
+        this.a = i;
+        this.b = pa7Var;
+        this.c = iArr;
+        this.d = z;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final SharedPreferences sharedPreferences = this.c;
-        final yw6 yw6Var = this.b;
-        switch (b) {
-            case 0:
-                ul.e3(new oa5(this.b, tL_error, tLObject, this.c, (byte) 25));
-                return;
-            case 1:
-                ul.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        SharedPreferences sharedPreferences2 = sharedPreferences;
-                        TLObject tLObject2 = tLObject;
-                        yw6 yw6Var2 = yw6Var;
-                        switch (b2) {
-                            case 0:
-                                yw6Var2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData);
-                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
-                                    yw6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
-                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
-                                    edit.apply();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData2);
-                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
-                                    yw6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
-                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
-                                    edit2.apply();
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                yw6Var.getClass();
-                ul.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        SharedPreferences sharedPreferences2 = sharedPreferences;
-                        TLObject tLObject2 = tLObject;
-                        yw6 yw6Var2 = yw6Var;
-                        switch (b2) {
-                            case 0:
-                                yw6Var2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData);
-                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
-                                    yw6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
-                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
-                                    edit.apply();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData2);
-                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
-                                    yw6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
-                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
-                                    edit2.apply();
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
+    public final void onError(doc docVar, Exception exc) {
+        mf4.g(exc, true);
+    }
+
+    @Override
+    public final void onRenderedFirstFrame() {
+        ConcurrentHashMap concurrentHashMap = MediaController.W1;
+        MediaController mediaController = this.e;
+        mediaController.E();
+        gy gyVar = mediaController.M0;
+        if (gyVar != null && !gyVar.d) {
+            mediaController.N0 = true;
+            gyVar.setDrawingReady(true);
+            mediaController.O0.setTag(1);
         }
+        if (mediaController.F0 != null && fp.w()) {
+            mediaController.F0.s0(true);
+        }
+    }
+
+    @Override
+    public final void onStateChanged(boolean z, int i) {
+        MediaController mediaController = this.e;
+        if (this.a != mediaController.n0) {
+            return;
+        }
+        mediaController.L0(this.b, this.c, this.d, z, i);
+    }
+
+    @Override
+    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
+        if (this.e.F0 == null || !PhotoViewer.C0() || PhotoViewer.r0().S2 == null) {
+            return false;
+        }
+        PhotoViewer.r0().T2 = surfaceTexture;
+        return true;
+    }
+
+    @Override
+    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+        float f2;
+        if (i2 == 0) {
+            f2 = 1.0f;
+        } else {
+            f2 = (i * f) / i2;
+        }
+        MediaController mediaController = this.e;
+        mediaController.P0 = f2;
+        gy gyVar = mediaController.M0;
+        if (gyVar != null) {
+            gyVar.a(f2, 0);
+        }
+    }
+
+    @Override
+    public final void onSeekFinished(ok okVar) {
+    }
+
+    @Override
+    public final void onSeekStarted(ok okVar) {
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    }
+
+    @Override
+    public final void onRenderedFirstFrame(ok okVar) {
     }
 }

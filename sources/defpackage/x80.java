@@ -1,17 +1,24 @@
 package defpackage;
-public final class x80 implements nx7 {
-    public static final x80 a = new Object();
-    public static final yd4 b = yd4.c("eventType");
-    public static final yd4 c = yd4.c("sessionData");
-    public static final yd4 d = yd4.c("applicationInfo");
+public final class x80 {
+    public short a;
+    public short b;
+    public float c;
+    public long d;
+    public long e;
+    public long f;
+    public float g;
+    public int h;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        zga zgaVar = (zga) obj;
-        ox7 ox7Var = (ox7) obj2;
-        zgaVar.getClass();
-        ox7Var.a(b, o74.SESSION_START);
-        ox7Var.a(c, zgaVar.a);
-        ox7Var.a(d, zgaVar.b);
+    public final float a(long j) {
+        long j2 = this.d;
+        if (j < j2) {
+            return 0.0f;
+        }
+        long j3 = this.f;
+        if (j3 >= 0 && j >= j3) {
+            float f = this.g;
+            return (pd6.b(((float) (j - j3)) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
+        }
+        return pd6.b(((float) (j - j2)) / this.a, 0.0f, 1.0f) * 0.5f;
     }
 }

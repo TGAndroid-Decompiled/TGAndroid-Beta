@@ -1,34 +1,146 @@
 package defpackage;
-public final class mbf implements v39 {
-    public final byte a;
-    public final ycc b;
 
-    public mbf(ycc yccVar, byte b) {
-        this.a = b;
-        this.b = yccVar;
+import android.content.Context;
+import android.content.res.Resources;
+import android.net.Uri;
+import android.os.ParcelFileDescriptor;
+import android.os.Process;
+import android.os.StrictMode;
+import android.util.Log;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.MappedByteBuffer;
+import java.nio.channels.FileChannel;
+public abstract class mbf {
+    public static boolean a(File file, Resources resources, int i) {
+        InputStream inputStream;
+        try {
+            inputStream = resources.openRawResource(i);
+        } catch (Throwable th) {
+            th = th;
+            inputStream = null;
+        }
+        try {
+            boolean b = b(file, inputStream);
+            if (inputStream != null) {
+                try {
+                    inputStream.close();
+                } catch (IOException unused) {
+                }
+            }
+            return b;
+        } catch (Throwable th2) {
+            th = th2;
+            if (inputStream != null) {
+                try {
+                    inputStream.close();
+                } catch (IOException unused2) {
+                }
+            }
+            throw th;
+        }
     }
 
-    @Override
-    public final Object get() {
-        byte b = this.a;
-        ycc yccVar = this.b;
-        switch (b) {
-            case 0:
-                return yccVar.a("FIREBASE_ML_SDK", new v54("json"), lcf.y);
-            case 1:
-                return yccVar.a("FIREBASE_ML_SDK", new v54("proto"), ol7.x);
-            case 2:
-                return yccVar.a("FIREBASE_ML_SDK", new v54("json"), grf.y);
-            case 3:
-                return yccVar.a("FIREBASE_ML_SDK", new v54("proto"), lff.E);
-            case 4:
-                return yccVar.a("FIREBASE_ML_SDK", new v54("json"), zj5.E);
-            case 5:
-                return yccVar.a("FIREBASE_ML_SDK", new v54("proto"), ll2.E);
-            case 6:
-                return yccVar.a("FIREBASE_ML_SDK", new v54("json"), fje.y);
-            default:
-                return yccVar.a("FIREBASE_ML_SDK", new v54("proto"), ol7.E);
+    public static boolean b(File file, InputStream inputStream) {
+        FileOutputStream fileOutputStream;
+        StrictMode.ThreadPolicy allowThreadDiskWrites = StrictMode.allowThreadDiskWrites();
+        FileOutputStream fileOutputStream2 = null;
+        try {
+            try {
+                fileOutputStream = new FileOutputStream(file, false);
+            } catch (IOException e) {
+                e = e;
+            }
+        } catch (Throwable th) {
+            th = th;
+        }
+        try {
+            byte[] bArr = new byte[1024];
+            while (true) {
+                int read = inputStream.read(bArr);
+                if (read != -1) {
+                    fileOutputStream.write(bArr, 0, read);
+                } else {
+                    try {
+                        break;
+                    } catch (IOException unused) {
+                    }
+                }
+            }
+            fileOutputStream.close();
+            StrictMode.setThreadPolicy(allowThreadDiskWrites);
+            return true;
+        } catch (IOException e2) {
+            e = e2;
+            fileOutputStream2 = fileOutputStream;
+            Log.e("TypefaceCompatUtil", "Error copying resource contents to temp file: " + e.getMessage());
+            if (fileOutputStream2 != null) {
+                try {
+                    fileOutputStream2.close();
+                } catch (IOException unused2) {
+                }
+            }
+            StrictMode.setThreadPolicy(allowThreadDiskWrites);
+            return false;
+        } catch (Throwable th2) {
+            th = th2;
+            fileOutputStream2 = fileOutputStream;
+            if (fileOutputStream2 != null) {
+                try {
+                    fileOutputStream2.close();
+                } catch (IOException unused3) {
+                }
+            }
+            StrictMode.setThreadPolicy(allowThreadDiskWrites);
+            throw th;
+        }
+    }
+
+    public static File c(Context context) {
+        File cacheDir = context.getCacheDir();
+        if (cacheDir == null) {
+            return null;
+        }
+        String str = ".font" + Process.myPid() + "-" + Process.myTid() + "-";
+        for (int i = 0; i < 100; i++) {
+            File file = new File(cacheDir, op9.k(i, str));
+            if (file.createNewFile()) {
+                return file;
+            }
+        }
+        return null;
+    }
+
+    public static MappedByteBuffer d(Context context, Uri uri) {
+        ParcelFileDescriptor openFileDescriptor;
+        try {
+            openFileDescriptor = context.getContentResolver().openFileDescriptor(uri, "r", null);
+        } catch (IOException unused) {
+        }
+        if (openFileDescriptor == null) {
+            if (openFileDescriptor != null) {
+                openFileDescriptor.close();
+                return null;
+            }
+            return null;
+        }
+        FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
+        try {
+            FileChannel channel = fileInputStream.getChannel();
+            MappedByteBuffer map = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
+            fileInputStream.close();
+            openFileDescriptor.close();
+            return map;
+        } catch (Throwable th) {
+            try {
+                fileInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
         }
     }
 }

@@ -1,34 +1,30 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.KeyEvent;
-import org.telegram.ui.ActionBar.e;
-public final class wh1 implements qd9 {
-    public final byte a = 0;
-    public final long b;
-    public final Context c;
-    public final KeyEvent.Callback d;
-    public final Object e;
-    public final Object f;
+import android.view.View;
+public final class wh1 extends rgc {
+    public static final int b = 0;
 
-    public wh1(ai1 ai1Var, Context context, long j, nvb nvbVar, l9b l9bVar) {
-        this.d = ai1Var;
-        this.c = context;
-        this.b = j;
-        this.e = nvbVar;
-        this.f = l9bVar;
+    static {
+        rgc.h(new rgc());
     }
 
     @Override
-    public final void d(int r21, android.view.View r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wh1.d(int, android.view.View):void");
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        xh1 xh1Var = (xh1) view;
+        CharSequence charSequence = sgcVar.m;
+        CharSequence charSequence2 = sgcVar.n;
+        xh1Var.setText(charSequence);
+        xh1Var.r.setText(charSequence2);
     }
 
-    public wh1(vx5 vx5Var, long j, e eVar, qm6 qm6Var, Context context) {
-        this.d = vx5Var;
-        this.b = j;
-        this.e = eVar;
-        this.f = qm6Var;
-        this.c = context;
+    @Override
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        return new xh1(context, iwbVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

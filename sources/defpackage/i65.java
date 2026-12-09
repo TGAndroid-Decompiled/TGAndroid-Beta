@@ -1,24 +1,18 @@
 package defpackage;
-public final class i65 implements fkc {
-    public final byte a;
-    public final fkc b;
 
-    public i65(fkc fkcVar, byte b) {
-        this.a = b;
-        this.b = fkcVar;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.common.api.Status;
+public final class i65 implements em9 {
+    public final Status a;
+    public final GoogleSignInAccount b;
+
+    public i65(GoogleSignInAccount googleSignInAccount, Status status) {
+        this.b = googleSignInAccount;
+        this.a = status;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        fkc fkcVar = this.b;
-        switch (b) {
-            case 0:
-                fkcVar.a((b75) obj, (String) obj2);
-                return;
-            default:
-                fkcVar.a((Long) obj, (Boolean) obj2);
-                return;
-        }
+    public final Status a() {
+        return this.a;
     }
 }

@@ -1,42 +1,98 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.WindowManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.a;
 import org.telegram.ui.o;
 public final class wt implements Runnable {
-    public final byte a = 0;
-    public final TLObject b;
-    public final int c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+    public final byte a;
+    public final o b;
 
-    public wt(p11 p11Var, wd[] wdVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
-        this.e = p11Var;
-        this.f = wdVarArr;
-        this.b = tLObject;
-        this.c = i;
-        this.h = uri;
-        this.n = context;
-        this.d = z;
+    public wt(o oVar, byte b) {
+        this.a = b;
+        this.b = oVar;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wt.run():void");
-    }
-
-    public wt(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, k97 k97Var, boolean z, String str) {
-        this.e = oVar;
-        this.b = tLObject;
-        this.c = i;
-        this.f = webPage;
-        this.h = k97Var;
-        this.d = z;
-        this.n = str;
+        float f;
+        byte b = this.a;
+        o oVar = this.b;
+        switch (b) {
+            case 0:
+                float currentProgress = 0.7f - oVar.i0.e0.getCurrentProgress();
+                if (currentProgress > 0.0f) {
+                    if (currentProgress < 0.25f) {
+                        f = 0.01f;
+                    } else {
+                        f = 0.02f;
+                    }
+                    ha6 ha6Var = oVar.i0.e0;
+                    ha6Var.a(true, ha6Var.getCurrentProgress() + f);
+                    bm.g3(oVar.k0, 100L);
+                    return;
+                }
+                return;
+            case 1:
+                bm.f3(new wt(oVar, (byte) 10));
+                return;
+            case 2:
+                oVar.L.a(true);
+                return;
+            case 3:
+                oVar.L.a(true);
+                return;
+            case 4:
+                bm.f3(new wt(oVar, (byte) 10));
+                return;
+            case 5:
+                oVar.a0();
+                return;
+            case 6:
+                a aVar = oVar.h0;
+                if (aVar != null) {
+                    aVar.setLayerType(0, null);
+                    oVar.a0 = (byte) 0;
+                    oVar.K();
+                    return;
+                }
+                return;
+            case 7:
+                oVar.f0();
+                return;
+            case 8:
+                e S = LaunchActivity.S();
+                if (S != 0) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    S.showAsSheet(new p6d(new tt(oVar, (byte) 3)), obj);
+                    return;
+                }
+                return;
+            case 9:
+                a aVar2 = oVar.h0;
+                if (aVar2 != null && oVar.g0 != null) {
+                    aVar2.setLayerType(0, null);
+                    oVar.a0 = (byte) 0;
+                    bm.w1(oVar.M.getCurrentFocus());
+                    return;
+                }
+                return;
+            case 10:
+                oVar.d0();
+                return;
+            default:
+                try {
+                    if (oVar.g0.getParent() != null) {
+                        ((WindowManager) oVar.M.getSystemService("window")).removeView(oVar.g0);
+                        return;
+                    }
+                    return;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                    return;
+                }
+        }
     }
 }

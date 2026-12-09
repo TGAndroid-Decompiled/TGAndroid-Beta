@@ -1,89 +1,63 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.RectF;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class jrc extends FrameLayout {
-    public int a;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class jrc extends View {
+    public irc a;
     public int b;
-    public int c;
-    public int d;
-    public boolean e;
+    public final RectF c;
+    public CharSequence d;
+    public dtb e;
+    public boolean f;
+    public tka h;
+    public final gn n;
+    public final lrc r;
 
-    public jrc(Context context) {
+    public jrc(lrc lrcVar, Context context) {
         super(context);
-        this.d = 68;
-        this.e = true;
+        this.r = lrcVar;
+        this.c = new RectF();
+        this.n = new gn(360L, this, t63.h);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (!isEnabled()) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public int getId() {
+        return this.a.a;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        if (this.e) {
-            int childCount = (int) (((getChildCount() - this.a) / 2.0f) * (this.b + (this.c << 1)));
-            for (int i6 = 0; i6 < getChildCount(); i6++) {
-                View childAt = getChildAt(i6);
-                if (childAt.getVisibility() != 8) {
-                    int i7 = this.c;
-                    childAt.layout(childCount + i7, 0, childAt.getMeasuredWidth() + i7 + childCount, childAt.getMeasuredHeight());
-                    childCount = childAt.getMeasuredWidth() + (this.c << 1) + childCount;
-                }
-            }
-            return;
-        }
-        if (this.a > 0) {
-            i5 = (getMeasuredWidth() - this.b) / (this.a - 1);
+    public final void onDraw(android.graphics.Canvas r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jrc.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        int i;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        irc ircVar = this.a;
+        if (ircVar != null && (i = this.r.H) != -1 && ircVar.a == i) {
+            z = true;
         } else {
-            i5 = 0;
+            z = false;
         }
-        int i8 = 0;
-        for (int i9 = 0; i9 < getChildCount(); i9++) {
-            View childAt2 = getChildAt(i9);
-            if (childAt2.getVisibility() != 8) {
-                int i10 = i8 * i5;
-                childAt2.layout(i10, 0, childAt2.getMeasuredWidth() + i10, childAt2.getMeasuredHeight());
-                i8++;
-            }
-        }
+        accessibilityNodeInfo.setSelected(z);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.a = 0;
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            if (getChildAt(i3).getVisibility() != 8) {
-                this.a++;
-            }
-        }
-        this.b = ul.M(this.d);
-        this.c = ((size / getChildCount()) - this.b) / 2;
-        int i4 = 0;
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            if (getChildAt(i5).getVisibility() != 8) {
-                getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(this.b, 1073741824), i2);
-                if (getChildAt(i5).getMeasuredHeight() > i4) {
-                    i4 = getChildAt(i5).getMeasuredHeight();
-                }
-            }
-        }
-        setMeasuredDimension(size, Math.max(i4, ul.M(80.0f)));
+        irc ircVar = this.a;
+        lrc lrcVar = this.r;
+        setMeasuredDimension(bm.M(lrcVar.r << 1) + ircVar.a(lrcVar.c) + lrcVar.J, View.MeasureSpec.getSize(i2));
     }
 
-    public void setChildSize(int i) {
-        this.d = i;
-    }
-
-    public void setUseStartPadding(boolean z) {
-        this.e = z;
+    public void setReordering(boolean z) {
+        if (this.f == z) {
+            return;
+        }
+        this.f = z;
+        invalidate();
     }
 }

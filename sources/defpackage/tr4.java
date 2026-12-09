@@ -1,51 +1,96 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class tr4 implements Runnable {
-    public final byte a;
-    public final l7c b;
+import java.util.List;
+public final class tr4 {
+    public int A;
+    public int B;
+    public int C;
+    public int D;
+    public float E;
+    public int F;
+    public boolean G;
+    public float H;
+    public byte[] I;
+    public int J;
+    public bo2 K;
+    public int L;
+    public int M;
+    public int N;
+    public int O;
+    public int P;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public int U;
+    public int V;
+    public int W;
+    public String a;
+    public String b;
+    public cu5 c;
+    public String d;
+    public int e;
+    public int f;
+    public float g;
+    public int h;
+    public int i;
+    public int j;
+    public String k;
+    public xl7 l;
+    public String m;
+    public boolean n;
+    public long o;
+    public String p;
+    public int q;
+    public String r;
+    public String s;
+    public int t;
+    public int u;
+    public List v;
+    public st3 w;
+    public long x;
+    public boolean y;
+    public int z;
 
-    public tr4(l7c l7cVar, byte b) {
-        this.a = b;
-        this.b = l7cVar;
+    public tr4() {
+        au5 au5Var = cu5.b;
+        this.c = mh9.e;
+        this.g = -1.0f;
+        this.i = -1;
+        this.j = -1;
+        this.t = -1;
+        this.u = -1;
+        this.x = Long.MAX_VALUE;
+        this.z = -1;
+        this.A = -1;
+        this.B = -1;
+        this.C = -1;
+        this.D = -1;
+        this.E = -1.0f;
+        this.H = 1.0f;
+        this.J = -1;
+        this.L = -1;
+        this.M = -1;
+        this.N = -1;
+        this.O = -1;
+        this.P = -1;
+        this.S = -1;
+        this.T = 1;
+        this.U = -1;
+        this.V = -1;
+        this.W = 0;
+        this.h = 0;
+        this.n = false;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        l7c l7cVar = this.b;
-        switch (b) {
-            case 0:
-                if (l7cVar.getParentLayout() != null) {
-                    l7cVar.I = true;
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", l7cVar.a);
-                    gw1 gw1Var = new gw1(bundle);
-                    gw1Var.Ia = true;
-                    l7cVar.presentFragment(gw1Var);
-                    return;
-                }
-                return;
-            case 1:
-                l7cVar.y0();
-                l7cVar.C0();
-                return;
-            case 2:
-                l7cVar.y0();
-                return;
-            case 3:
-                l7cVar.S0(true);
-                return;
-            case 4:
-                l7cVar.B0 = null;
-                l7cVar.Z0(true, false);
-                return;
-            case 5:
-                l7cVar.finishPreviewFragment();
-                return;
-            default:
-                l7cVar.O.postOnAnimation(new tr4(l7cVar, (byte) 2));
-                return;
+    public final void a(float f) {
+        boolean z;
+        if (f != -1.0f && f <= 0.0f) {
+            z = false;
+        } else {
+            z = true;
         }
+        p5f.f(z);
+        this.E = f;
     }
 }

@@ -1,17 +1,19 @@
 package defpackage;
 
 import android.content.Context;
-public final class t96 extends m59 {
-    public final w96 p1;
+public final class t96 extends ps8 {
+    public final fa6 S;
 
-    public t96(w96 w96Var, Context context, String str, String str2, String str3) {
-        super(context, str, str2, str3, false);
-        this.p1 = w96Var;
+    public t96(fa6 fa6Var, Context context, iwb iwbVar) {
+        super(iwbVar, context, true);
+        this.S = fa6Var;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.p1.F = null;
+    public final void invalidate() {
+        if (this.S.W1) {
+            return;
+        }
+        super.invalidate();
     }
 }

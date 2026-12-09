@@ -1,4 +1,3 @@
 package defpackage;
-public interface ccd {
-    void b(float f);
+public enum ccd extends gcd {
 }

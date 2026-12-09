@@ -1,54 +1,73 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class p6c extends l96 {
-    public boolean I;
-    public final l7c J;
+public abstract class p6c extends View {
+    public final q6c a;
+    public glc b;
+    public final iwb c;
+    public int d;
 
-    public p6c(l7c l7cVar) {
-        this.J = l7cVar;
+    public p6c(int i, iwb iwbVar, Context context) {
+        super(context);
+        this.c = iwbVar;
+        q6c q6cVar = new q6c(i, this, iwbVar, false);
+        this.a = q6cVar;
+        q6cVar.s = new psb(this, (byte) 14);
     }
 
     @Override
-    public final void a0(ij2 ij2Var, bf9 bf9Var) {
-        boolean z = j21.a;
-        try {
-            super.a0(ij2Var, bf9Var);
-        } catch (IndexOutOfBoundsException e) {
-            if4.g(e, true);
-            ul.e3(new wub(this, (byte) 9));
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        iwb iwbVar = this.c;
+        if (iwbVar != null) {
+            iwbVar.c(0.0f, 0.0f, getMeasuredWidth(), this.d);
+        } else {
+            nwb.q(0.0f, 0.0f, getMeasuredWidth(), this.d);
+        }
+        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(33.0f), 1073741824));
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.a.d(motionEvent, false) && !super.onTouchEvent(motionEvent)) {
+            return false;
+        }
+        return true;
+    }
+
+    public void set(pa7 pa7Var) {
+        q6c q6cVar = this.a;
+        q6cVar.e(pa7Var);
+        if (isAttachedToWindow()) {
+            q6cVar.a();
         }
     }
 
-    @Override
-    public final void a1(View view, View view2, int i, int i2) {
-        this.I = true;
-        super.a1(view, view2, i, i2);
-        this.I = false;
+    public void setBackgroundHeight(int i) {
+        this.d = i;
     }
 
-    @Override
-    public final void g1(int i, int i2) {
-        if (this.I) {
-            i2 -= this.J.O.getPaddingTop();
-        }
-        super.g1(i, i2);
-    }
-
-    @Override
-    public final int n0(int r17, defpackage.ij2 r18, defpackage.bf9 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p6c.n0(int, ij2, bf9):int");
-    }
-
-    @Override
-    public final void u0(RecyclerView recyclerView, bf9 bf9Var, int i) {
-        if (this.J.y > 0 && i == 1) {
-            super.u0(recyclerView, bf9Var, i);
-            return;
-        }
-        n96 n96Var = new n96(recyclerView.getContext(), 0);
-        n96Var.a = i;
-        v0(n96Var);
+    public void setOnTopicClickListener(glc glcVar) {
+        this.b = glcVar;
     }
 }

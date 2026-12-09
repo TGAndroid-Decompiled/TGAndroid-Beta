@@ -1,22 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class pv7 implements Runnable {
-    public final byte a;
-    public final xv7 b;
-    public final LongSparseIntArray c;
-    public final ArrayList d;
-
-    public pv7(xv7 xv7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = xv7Var;
-        this.c = longSparseIntArray;
-        this.d = arrayList;
+import android.media.AudioAttributes;
+public abstract class pv7 {
+    public static AudioAttributes a(AudioAttributes.Builder builder) {
+        return builder.build();
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pv7.run():void");
+    public static AudioAttributes.Builder b() {
+        return new AudioAttributes.Builder();
+    }
+
+    public static AudioAttributes.Builder c(AudioAttributes.Builder builder, int i) {
+        return builder.setContentType(i);
+    }
+
+    public static AudioAttributes.Builder d(AudioAttributes.Builder builder, int i) {
+        return builder.setLegacyStreamType(i);
+    }
+
+    public static AudioAttributes.Builder e(AudioAttributes.Builder builder, int i) {
+        return builder.setUsage(i);
     }
 }

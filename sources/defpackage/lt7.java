@@ -1,144 +1,39 @@
 package defpackage;
-public abstract class lt7 {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', ' ', '$', '%', '*', '+', '-', '.', '/', ':'};
 
-    public static void a(wk0 wk0Var, StringBuilder sb, int i, boolean z) {
-        while (i > 1) {
-            if (wk0Var.d() >= 11) {
-                int f = wk0Var.f(11);
-                sb.append(f(f / 45));
-                sb.append(f(f % 45));
-                i -= 2;
-            } else {
-                throw pr4.a();
-            }
-        }
-        if (i == 1) {
-            if (wk0Var.d() >= 6) {
-                sb.append(f(wk0Var.f(6)));
-            } else {
-                throw pr4.a();
-            }
-        }
-        if (z) {
-            for (int length = sb.length(); length < sb.length(); length++) {
-                if (sb.charAt(length) == '%') {
-                    if (length < sb.length() - 1) {
-                        int i2 = length + 1;
-                        if (sb.charAt(i2) == '%') {
-                            sb.deleteCharAt(i2);
-                        }
-                    }
-                    sb.setCharAt(length, (char) 29);
-                }
-            }
-        }
+import android.app.Activity;
+import org.telegram.ui.ProfileActivity;
+public final class lt7 implements Runnable {
+    public final byte a;
+    public final nt7 b;
+    public final long c;
+
+    public lt7(nt7 nt7Var, long j, byte b) {
+        this.a = b;
+        this.b = nt7Var;
+        this.c = j;
     }
 
-    public static void b(defpackage.wk0 r24, java.lang.StringBuilder r25, int r26, defpackage.ql1 r27, java.util.ArrayList r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lt7.b(wk0, java.lang.StringBuilder, int, ql1, java.util.ArrayList):void");
-    }
-
-    public static void c(wk0 wk0Var, StringBuilder sb, int i) {
-        int i2;
-        if (tkb.c != null) {
-            if (i * 13 <= wk0Var.d()) {
-                byte[] bArr = new byte[i << 1];
-                int i3 = 0;
-                while (i > 0) {
-                    int f = wk0Var.f(13);
-                    int i4 = ((f / 96) << 8) | (f % 96);
-                    if (i4 < 2560) {
-                        i2 = 41377;
-                    } else {
-                        i2 = 42657;
-                    }
-                    int i5 = i4 + i2;
-                    bArr[i3] = (byte) ((i5 >> 8) & 255);
-                    bArr[i3 + 1] = (byte) (i5 & 255);
-                    i3 += 2;
-                    i--;
-                }
-                sb.append(new String(bArr, tkb.c));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        nt7 nt7Var = this.b;
+        switch (b) {
+            case 0:
+                nt7Var.a.presentFragment(kw1.ga(j));
                 return;
-            }
-            throw pr4.a();
-        }
-        throw pr4.a();
-    }
-
-    public static void d(wk0 wk0Var, StringBuilder sb, int i) {
-        int i2;
-        if (tkb.b != null) {
-            if (i * 13 <= wk0Var.d()) {
-                byte[] bArr = new byte[i << 1];
-                int i3 = 0;
-                while (i > 0) {
-                    int f = wk0Var.f(13);
-                    int i4 = ((f / 192) << 8) | (f % 192);
-                    if (i4 < 7936) {
-                        i2 = 33088;
-                    } else {
-                        i2 = 49472;
-                    }
-                    int i5 = i4 + i2;
-                    bArr[i3] = (byte) (i5 >> 8);
-                    bArr[i3 + 1] = (byte) i5;
-                    i3 += 2;
-                    i--;
-                }
-                sb.append(new String(bArr, tkb.b));
+            case 1:
+                nt7Var.a.presentFragment(ProfileActivity.a3(j));
                 return;
-            }
-            throw pr4.a();
+            default:
+                zs7 zs7Var = nt7Var.a;
+                Activity parentActivity = zs7Var.getParentActivity();
+                int i = nwb.uj;
+                iwb iwbVar = nt7Var.b;
+                e41 v = m41.v(parentActivity, zs7Var, null, 1, this.c, 1, nwb.w0(i, iwbVar), nwb.w0(nwb.wj, iwbVar), 5000, true, null);
+                v.k = true;
+                v.k(true);
+                return;
         }
-        throw pr4.a();
-    }
-
-    public static void e(wk0 wk0Var, StringBuilder sb, int i) {
-        while (i >= 3) {
-            if (wk0Var.d() >= 10) {
-                int f = wk0Var.f(10);
-                if (f < 1000) {
-                    sb.append(f(f / 100));
-                    sb.append(f((f / 10) % 10));
-                    sb.append(f(f % 10));
-                    i -= 3;
-                } else {
-                    throw pr4.a();
-                }
-            } else {
-                throw pr4.a();
-            }
-        }
-        if (i == 2) {
-            if (wk0Var.d() >= 7) {
-                int f2 = wk0Var.f(7);
-                if (f2 < 100) {
-                    sb.append(f(f2 / 10));
-                    sb.append(f(f2 % 10));
-                    return;
-                }
-                throw pr4.a();
-            }
-            throw pr4.a();
-        } else if (i == 1) {
-            if (wk0Var.d() >= 4) {
-                int f3 = wk0Var.f(4);
-                if (f3 < 10) {
-                    sb.append(f(f3));
-                    return;
-                }
-                throw pr4.a();
-            }
-            throw pr4.a();
-        }
-    }
-
-    public static char f(int i) {
-        if (i < 45) {
-            return a[i];
-        }
-        throw pr4.a();
     }
 }

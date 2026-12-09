@@ -1,32 +1,10 @@
 package defpackage;
+public final class yt2 extends au2 {
+    public boolean d;
 
-import android.content.SharedPreferences;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class yt2 {
-    public final String a;
-    public String b;
-    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
-
-    public yt2(String str) {
-        this.a = str;
-    }
-
-    public final void a(Runnable runnable) {
-        this.c.addIfAbsent(runnable);
-    }
-
-    public abstract boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue);
-
-    public abstract boolean c(SharedPreferences.Editor editor);
-
-    public abstract void d(SharedPreferences sharedPreferences);
-
-    public final String e() {
-        String str = this.b;
-        if (str != null) {
-            return str;
-        }
-        return this.a;
+    public final zt2 u(ou2 ou2Var) {
+        zt2 zt2Var = new zt2(this.a, s(), this.d);
+        q(ou2Var, zt2Var);
+        return zt2Var;
     }
 }

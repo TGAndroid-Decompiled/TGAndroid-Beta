@@ -1,25 +1,19 @@
 package defpackage;
 
-import java.util.Map;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class o1f {
-    public static int a(int i) {
-        if (i < 3) {
-            z4e.b(i, "expectedSize");
-            return i + 1;
-        } else if (i < 1073741824) {
-            return (int) Math.ceil(i / 0.75d);
-        } else {
-            return Integer.MAX_VALUE;
+    public static Parcelable a(Parcelable parcelable, Parcelable.Creator creator) {
+        if (parcelable == null) {
+            return null;
         }
-    }
-
-    public static boolean b(Map map, Object obj) {
-        if (map == obj) {
-            return true;
+        Parcel obtain = Parcel.obtain();
+        try {
+            parcelable.writeToParcel(obtain, 0);
+            obtain.setDataPosition(0);
+            return (Parcelable) creator.createFromParcel(obtain);
+        } finally {
+            obtain.recycle();
         }
-        if (obj instanceof Map) {
-            return map.entrySet().equals(((Map) obj).entrySet());
-        }
-        return false;
     }
 }

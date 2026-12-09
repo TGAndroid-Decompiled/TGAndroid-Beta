@@ -1,16 +1,7 @@
 package defpackage;
-public enum j2c extends m4c {
-    public j2c() {
-        super("ScriptDataEscapeStartDash", 20);
-    }
-
+public final class j2c extends l2c {
     @Override
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        if (pl1Var.m('-')) {
-            w1cVar.f('-');
-            w1cVar.a(m4c.N);
-            return;
-        }
-        w1cVar.c = m4c.f;
+    public final String toString() {
+        return "</" + z() + ">";
     }
 }

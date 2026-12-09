@@ -1,12 +1,9 @@
 package defpackage;
-public interface nfa {
-    boolean e();
 
-    long g();
-
-    boolean r(nf6 nf6Var);
-
-    long s();
-
-    void t(long j);
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLRPC;
+public final class nfa {
+    public volatile TLRPC.TL_photo a;
+    public volatile String b;
+    public CountDownLatch c;
 }

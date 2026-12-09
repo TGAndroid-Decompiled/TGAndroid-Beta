@@ -1,33 +1,27 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class g6c implements RequestDelegate {
-    public final long a;
-    public final int b;
-    public final l6c c;
+import org.telegram.ui.ActionBar.e;
+public final class g6c implements Runnable {
+    public final byte a;
+    public final l6c b;
 
-    public g6c(l6c l6cVar, long j, int i) {
-        this.c = l6cVar;
-        this.a = j;
-        this.b = i;
+    public g6c(l6c l6cVar, byte b) {
+        this.a = b;
+        this.b = l6cVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tL_error == null) {
-            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
-            l6c l6cVar = this.c;
-            qh7 messagesController = l6cVar.getMessagesController();
-            int i = tL_messages_affectedHistory.pts;
-            int i2 = tL_messages_affectedHistory.pts_count;
-            long j = this.a;
-            messagesController.W3(i, i2, j);
-            int i3 = tL_messages_affectedHistory.offset;
-            if (i3 > 0) {
-                l6cVar.c(this.b, i3, j);
-            }
+    public final void run() {
+        byte b = this.a;
+        l6c l6cVar = this.b;
+        switch (b) {
+            case 0:
+                new ys8((e) l6cVar, 11, false).show();
+                return;
+            default:
+                l6cVar.e.requestFocus();
+                bm.H3(l6cVar.e);
+                return;
         }
     }
 }

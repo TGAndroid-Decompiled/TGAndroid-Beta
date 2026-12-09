@@ -1,4 +1,10 @@
 package defpackage;
-public interface bo6 {
-    boolean c(co6 co6Var, boolean z);
+
+import android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener;
+import android.media.MediaCodec;
+import android.os.Bundle;
+public final class bo6 implements LoudnessCodecController$OnLoudnessCodecUpdateListener {
+    public final Bundle onLoudnessCodecUpdate(MediaCodec mediaCodec, Bundle bundle) {
+        return bundle;
+    }
 }

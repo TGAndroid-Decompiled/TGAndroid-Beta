@@ -1,37 +1,16 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.TimeUnit;
-public final class jgd implements gd8 {
-    public final BasePendingResult a;
-    public final TaskCompletionSource b;
-    public final hd8 c;
+import com.google.android.gms.common.api.Scope;
+public abstract class jgd {
+    public static final ex5 a;
+    public static final zo b;
 
-    public jgd(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, hd8 hd8Var) {
-        this.a = basePendingResult;
-        this.b = taskCompletionSource;
-        this.c = hd8Var;
-    }
-
-    @Override
-    public final void a(Status status) {
-        if (status.b()) {
-            BasePendingResult basePendingResult = this.a;
-            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-            r4f.j("Result has already been consumed.", !basePendingResult.j);
-            try {
-                if (!basePendingResult.d.await(0L, timeUnit)) {
-                    basePendingResult.e(Status.n);
-                }
-            } catch (InterruptedException unused) {
-                basePendingResult.e(Status.f);
-            }
-            r4f.j("Result is not ready.", basePendingResult.g());
-            this.b.setResult(this.c.e0(basePendingResult.j()));
-            return;
-        }
-        this.b.setException(kzd.a(status));
+    static {
+        ?? obj = new Object();
+        ex5 ex5Var = new ex5((byte) 2);
+        a = ex5Var;
+        new Scope(1, "profile");
+        new Scope(1, "email");
+        b = new zo("SignIn.API", ex5Var, obj);
     }
 }

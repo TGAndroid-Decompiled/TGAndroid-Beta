@@ -1,17 +1,60 @@
 package defpackage;
-public final class v0e implements nx7 {
-    public static final v0e a = new Object();
 
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)));
+import java.util.Iterator;
+public final class v0e extends jwd {
+    public final transient Object s;
+
+    public v0e(Object obj) {
+        super((byte) 4);
+        this.s = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+    public final tvd A() {
+        Object[] objArr = {this.s};
+        for (int i = 0; i < 1; i++) {
+            ztd ztdVar = tvd.n;
+            if (objArr[i] == null) {
+                c9d.i(op9.k(i, "at index "));
+                return null;
+            }
         }
-        throw new ClassCastException();
+        return tvd.A(1, objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.s.hashCode();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new dyd(this.s);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
+    }
+
+    @Override
+    public final int size() {
+        return 1;
+    }
+
+    @Override
+    public final String toString() {
+        return bh4.y("[", this.s.toString(), "]");
+    }
+
+    @Override
+    public final lic u() {
+        return new dyd(this.s);
     }
 }

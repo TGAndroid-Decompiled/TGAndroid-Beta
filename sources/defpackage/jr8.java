@@ -1,70 +1,227 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.MotionEvent;
+import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class jr8 extends FrameLayout {
-    public final byte a = 1;
-    public final kr8 b;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class jr8 extends e {
+    public final long a;
+    public mva b;
+    public cb6 c;
+    public gic d;
+    public aua e;
+    public final boolean f;
+    public final long h;
+    public boolean n;
+    public long r;
+    public xa2 s;
+    public boolean w;
 
-    public jr8(Context context, nvb nvbVar) {
-        super(context);
-        LinearLayout linearLayout = new LinearLayout(context);
-        addView(linearLayout, n0f.e(-1, -2, 80));
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(context);
-        qwb.Y(textView, qwb.g(svb.G6, 100), nvbVar);
-        textView.setTextSize(1, 13.0f);
-        to9.q(textView, 17, null, 2131743453);
-        linearLayout.addView(textView, n0f.t(-1, -2, 0, 16, 17, 17, 16));
-        kr8 kr8Var = new kr8(nvbVar, context, false);
-        this.b = kr8Var;
-        String M0 = fg6.M0(2131743454, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "d ").setSpan(new ro2(0, context.getDrawable(2131232317)), 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) M0);
-        kr8Var.f.setText(spannableStringBuilder);
-        linearLayout.addView(kr8Var, n0f.t(-1, 48, 0, 16, 0, 16, 16));
+    public jr8(long j) {
+        super(null);
+        TLRPC.Chat chat = null;
+        boolean z = true;
+        this.w = true;
+        this.a = j;
+        TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(j));
+        if (M0 != null && M0.linked_monoforum_id != 0) {
+            chat = getMessagesController().M0(Long.valueOf(M0.linked_monoforum_id));
+        }
+        long j2 = chat != null ? chat.send_paid_messages_stars : 0L;
+        z = (M0 == null || !M0.broadcast_messages_allowed) ? false : false;
+        this.f = z;
+        long k = Utilities.k(z ? j2 : getMessagesController().n4.c.f(), getMessagesController().n4.S1.f(), 0L);
+        this.h = k;
+        this.n = z;
+        this.r = k;
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        CharSequence charSequence;
-        ir8 ir8Var;
-        ir8 ir8Var2;
-        switch (this.a) {
-            case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName("android.widget.Button");
-                kr8 kr8Var = this.b;
-                if (kr8Var.r && (ir8Var2 = kr8Var.h) != null) {
-                    charSequence = ir8Var2.getText();
+    public final void Z(boolean z) {
+        boolean b0;
+        if (this.e == null || this.w == (b0 = b0())) {
+            return;
+        }
+        this.w = b0;
+        this.e.a(b0, z);
+    }
+
+    public final String a0() {
+        int f = getMessagesController().n4.T1.f();
+        return kh6.a0(null, null, 2131746741, fc.J0(f), String.valueOf(((int) (((((float) this.r) * (f / 1000.0f)) / 1000.0d) * getMessagesController().n4.D3.i)) / 100.0d));
+    }
+
+    public final boolean b0() {
+        if (this.r == this.h && this.n == this.f) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void c0(TLRPC.TL_error tL_error, TLObject tLObject, TL_stars.updatePaidMessagesPrice updatepaidmessagesprice) {
+        long j;
+        if (tL_error != null) {
+            this.e.b(false);
+            m41.e0(tL_error);
+            return;
+        }
+        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+        getMessagesController().d4(updates.chats, false);
+        getMessagesController().Z3(updates, false);
+        if (!this.isFinished && !this.finishing) {
+            xa2 xa2Var = this.s;
+            if (xa2Var != null) {
+                if (updatepaidmessagesprice.suggestions_allowed) {
+                    j = updatepaidmessagesprice.send_paid_messages_stars;
                 } else {
-                    charSequence = null;
+                    j = -1;
                 }
-                if (charSequence == null && (ir8Var = kr8Var.f) != null) {
-                    charSequence = ir8Var.getText();
-                }
-                if (charSequence != null) {
-                    accessibilityNodeInfo.setText(charSequence);
-                    if (getContentDescription() == null) {
-                        accessibilityNodeInfo.setContentDescription(charSequence);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                return;
+                xa2Var.run(j);
+            }
+            finishFragment();
         }
     }
 
-    public jr8(kr8 kr8Var, Context context) {
-        super(context);
-        this.b = kr8Var;
+    @Override
+    public final View createView(Context context) {
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        this.simpleActionBar.setTitle(kh6.M0(2131746762, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new rx5(this, (byte) 25));
+        this.e = this.simpleActionBar.C(1, kh6.M0(2131745610, null), null, null);
+        Z(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        lxb.h(nwb.a7, null, frameLayout);
+        FrameLayout frameLayout2 = (FrameLayout) this.fragmentView;
+        mva mvaVar = new mva(context, this.resourceProvider);
+        this.b = mvaVar;
+        int i = nwb.d6;
+        lxb.h(i, getResourceProvider(), mvaVar);
+        cb6 cb6Var = new cb6(context, this, null, true, true);
+        this.c = cb6Var;
+        cb6Var.setPadding(bm.M(16.0f), bm.M(12.0f), bm.M(16.0f), 0);
+        lxb.h(i, getResourceProvider(), this.c);
+        this.c.b(true);
+        this.c.d(0, null, false);
+        gic gicVar = new gic(context, this.currentAccount, this.classGuid, false, new mq8(this, (byte) 2), new ir8(this, (byte) 2), null, this.resourceProvider);
+        this.d = gicVar;
+        gicVar.y1();
+        frameLayout2.addView(this.d, k1f.e(-1, -1, 51));
+        return this.fragmentView;
+    }
+
+    public final void d0() {
+        long j;
+        long j2;
+        if (!this.e.y.f) {
+            if (!b0()) {
+                finishFragment();
+                return;
+            }
+            this.e.b(true);
+            TL_stars.updatePaidMessagesPrice updatepaidmessagesprice = new TL_stars.updatePaidMessagesPrice();
+            xi7 messagesController = getMessagesController();
+            long j3 = this.a;
+            updatepaidmessagesprice.channel = messagesController.h1(j3);
+            boolean z = this.n;
+            if (z) {
+                j = this.r;
+            } else {
+                j = 0;
+            }
+            updatepaidmessagesprice.send_paid_messages_stars = j;
+            updatepaidmessagesprice.suggestions_allowed = z;
+            getConnectionsManager().sendRequest(updatepaidmessagesprice, new qr7(this, updatepaidmessagesprice, (byte) 9));
+            TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(j3));
+            if (M0 != null) {
+                boolean z2 = this.n;
+                int i = M0.flags2;
+                if (z2) {
+                    M0.flags2 = i | 65536;
+                    M0.broadcast_messages_allowed = true;
+                } else {
+                    M0.flags2 = i & (-65537);
+                    M0.broadcast_messages_allowed = false;
+                }
+                getMessagesController().b4(M0, true);
+                TLRPC.Chat M02 = getMessagesController().M0(Long.valueOf(M0.linked_monoforum_id));
+                if (M02 != null) {
+                    boolean z3 = this.n;
+                    int i2 = M02.flags2;
+                    if (z3) {
+                        M02.flags2 = i2 | 16384;
+                        M02.send_paid_messages_stars = this.r;
+                    } else {
+                        M02.flags2 = i2 & (-16385);
+                        M02.send_paid_messages_stars = 0L;
+                    }
+                    getMessagesController().b4(M02, true);
+                }
+            }
+            xa2 xa2Var = this.s;
+            if (xa2Var != null) {
+                if (this.n) {
+                    j2 = this.r;
+                } else {
+                    j2 = -1;
+                }
+                xa2Var.run(j2);
+            }
+        }
+    }
+
+    @Override
+    public final hf9 getListViewForSimpleGlass() {
+        return this.d;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return !b0();
+    }
+
+    @Override
+    public final boolean onBackPressed(boolean z) {
+        if (b0()) {
+            if (z) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+                String M0 = kh6.M0(2131743423, null);
+                de deVar = alertDialog$Builder.a;
+                deVar.S = M0;
+                deVar.U = kh6.M0(2131748205, null);
+                alertDialog$Builder.j(kh6.M0(2131754201, null), new ir8(this, (byte) 0));
+                alertDialog$Builder.g(kh6.M0(2131751364, null), new ir8(this, (byte) 1));
+                showDialog(deVar);
+            }
+            return false;
+        }
+        return super.onBackPressed(z);
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        bic bicVar;
+        super.onFragmentCreate();
+        gic gicVar = this.d;
+        if (gicVar != null && (bicVar = gicVar.h3) != null) {
+            bicVar.O(false);
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

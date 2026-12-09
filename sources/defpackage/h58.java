@@ -1,37 +1,27 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class h58 implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class h58 extends AnimatorListenerAdapter {
     public final byte a;
-    public final v58 b;
+    public final i58 b;
 
-    public h58(v58 v58Var, byte b) {
+    public h58(i58 i58Var, byte b) {
         this.a = b;
-        this.b = v58Var;
+        this.b = i58Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        v58 v58Var = this.b;
+        i58 i58Var = this.b;
         switch (b) {
             case 0:
-                EditTextBoldCursor editTextBoldCursor = v58Var.r;
-                if (!v58Var.Q && v58Var.isAttachedToWindow() && v58Var.y.getVisibility() != 0 && editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    ul.G3(editTextBoldCursor);
-                    return;
-                }
+                i58Var.K = null;
+                i58Var.f.f(new o28(this, (byte) 1));
                 return;
             default:
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(v58Var.b0, 0.0f);
-                v58Var.T = ofFloat;
-                ofFloat.addUpdateListener(new i58(v58Var, (byte) 0));
-                ofFloat.addListener(new xw4(v58Var, (byte) 29));
-                ofFloat.setDuration(420L);
-                ofFloat.setInterpolator(n63.h);
-                ofFloat.start();
+                i58Var.f.f(new o28(this, (byte) 2));
                 return;
         }
     }

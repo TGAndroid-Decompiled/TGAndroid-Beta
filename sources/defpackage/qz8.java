@@ -1,59 +1,37 @@
 package defpackage;
+public final class qz8 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
-public final class qz8 implements l35, u25 {
-    public final nm0 a;
+    public qz8(int i, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = obj2;
+    }
 
-    public qz8(nm0 nm0Var) {
-        this.a = nm0Var;
+    private final void a() {
+        bm.f3(new wka((ozb) this.c, (mg2) this.d, this.b, uob.c(bm.p, 2131623998, bm.M(120.0f), bm.M(140.0f), -16777216, 1), (byte) 13));
     }
 
     @Override
-    public final void B(float f, float f2, float f3, float f4, Canvas canvas) {
-        b().B(f, f2, f3, f4, canvas);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qz8.run():void");
     }
 
-    @Override
-    public final int a() {
-        return ((u25) b()).a();
+    public qz8(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
     }
 
-    public final l35 b() {
-        k35 f = t25.f();
-        boolean z = f.a;
-        nm0 nm0Var = this.a;
-        if (!z) {
-            return nm0Var.c;
-        }
-        if (f.b && Build.VERSION.SDK_INT >= 33) {
-            return nm0Var.a;
-        }
-        return nm0Var.b;
-    }
-
-    @Override
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        ((u25) b()).d(f, f2, i, canvas, rectF);
-    }
-
-    @Override
-    public final int e() {
-        return ((u25) b()).e();
-    }
-
-    @Override
-    public final int f() {
-        return ((u25) b()).f();
-    }
-
-    @Override
-    public final boolean g() {
-        l35 b = b();
-        if ((b instanceof u25) && ((u25) b).g()) {
-            return true;
-        }
-        return false;
+    public qz8(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

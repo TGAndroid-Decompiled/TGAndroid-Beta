@@ -1,118 +1,140 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.DialogInterface;
-import android.content.res.TypedArray;
-import android.util.TypedValue;
-import android.view.ContextThemeWrapper;
+import android.animation.Animator;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.os.Build;
 import android.view.View;
-import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.view.Window;
 import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-public final class ce extends wd {
-    public static final int[] D1 = {16842932, 16842933};
-    public boolean A1;
-    public short B1;
-    public final c1 C1;
-    public int t1;
-    public int u1;
-    public FrameLayout v1;
-    public ViewGroup w1;
-    public View x1;
-    public DialogInterface.OnShowListener y1;
-    public DialogInterface.OnDismissListener z1;
+import android.view.animation.DecelerateInterpolator;
+import java.util.ArrayList;
+public abstract class ce {
+    public AnimatorSet a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public final fd f;
+    public View g;
+    public nd h;
+    public boolean i;
+    public final de j;
 
-    public ce(int i, nvb nvbVar, Context context) {
-        super(i, nvbVar, context);
-        this.A1 = false;
-        this.B1 = (short) 0;
-        this.C1 = new c1(this, (byte) 9);
+    public ce(de deVar) {
+        this.j = deVar;
+        this.f = new fd(deVar, (byte) 2);
     }
 
-    public static Activity v(Context context) {
-        if (context instanceof Activity) {
-            return (Activity) context;
+    public static void a(ArrayList arrayList, View view, float f) {
+        DecelerateInterpolator decelerateInterpolator = new DecelerateInterpolator(2.5f);
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(view, View.SCALE_X, view.getScaleX(), f);
+        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(view, View.SCALE_Y, view.getScaleY(), f);
+        ofFloat.setDuration(220L).setInterpolator(decelerateInterpolator);
+        ofFloat2.setDuration(220L).setInterpolator(decelerateInterpolator);
+        arrayList.add(ofFloat);
+        arrayList.add(ofFloat2);
+    }
+
+    public final void b() {
+        if (this.h != null) {
+            ViewTreeObserver viewTreeObserver = this.g.getViewTreeObserver();
+            if (viewTreeObserver.isAlive()) {
+                viewTreeObserver.removeOnPreDrawListener(this.h);
+            }
+            this.h = null;
+            this.g = null;
         }
-        if (context instanceof ContextThemeWrapper) {
-            return v(((ContextThemeWrapper) context).getBaseContext());
+        AnimatorSet animatorSet = this.a;
+        if (animatorSet != null) {
+            this.a = null;
+            animatorSet.cancel();
         }
+        c();
+    }
+
+    public abstract void c();
+
+    public final AnimatorSet d(float f, float f2, Animator animator) {
+        ArrayList arrayList = new ArrayList();
+        if (m()) {
+            a(arrayList, this.j.Y0, f);
+        }
+        View j = j();
+        if (j != null) {
+            float f3 = 1.0f;
+            if (f != 1.0f) {
+                f3 = 0.8f;
+            }
+            a(arrayList, j, f3);
+        }
+        View i = i();
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(i, View.ALPHA, i.getAlpha(), f2);
+        ofFloat.setDuration(150L).setInterpolator(new DecelerateInterpolator(1.5f));
+        arrayList.add(ofFloat);
+        if (animator != null) {
+            arrayList.add(animator);
+        }
+        AnimatorSet animatorSet = new AnimatorSet();
+        animatorSet.playTogether(arrayList);
+        return animatorSet;
+    }
+
+    public abstract ValueAnimator e();
+
+    public abstract View f();
+
+    public final void g() {
+        View view;
+        if (this.b && this.c && this.d) {
+            de deVar = this.j;
+            Window window = deVar.getWindow();
+            if (window != null) {
+                view = window.peekDecorView();
+            } else {
+                view = null;
+            }
+            if (view != null && view.isAttachedToWindow()) {
+                ug2 ug2Var = new ug2(view, new be(this, this.e, (byte) 0), (byte) 23);
+                view.invalidate();
+                if (Build.VERSION.SDK_INT >= 29) {
+                    td.n(view, ug2Var);
+                    return;
+                } else {
+                    view.postOnAnimation(ug2Var);
+                    return;
+                }
+            }
+            int i = de.k1;
+            deVar.c();
+        }
+    }
+
+    public abstract float h();
+
+    public abstract View i();
+
+    public View j() {
         return null;
     }
 
-    @Override
-    public final void dismiss() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ce.dismiss():void");
+    public boolean m() {
+        return true;
     }
 
-    @Override
-    public final boolean isShowing() {
-        if (w().indexOfChild(this.v1) != -1 && !this.A1) {
-            return true;
-        }
-        return false;
+    public abstract void n(int i);
+
+    public abstract void o(View view);
+
+    public abstract void p(WindowManager.LayoutParams layoutParams, boolean z);
+
+    public abstract void q();
+
+    public void k(boolean z) {
     }
 
-    @Override
-    public final void setOnDismissListener(DialogInterface.OnDismissListener onDismissListener) {
-        this.z1 = onDismissListener;
-    }
-
-    @Override
-    public final void setOnShowListener(DialogInterface.OnShowListener onShowListener) {
-        this.y1 = onShowListener;
-    }
-
-    @Override
-    public final void show() {
-        TypedValue typedValue = new TypedValue();
-        getContext().getTheme().resolveAttribute(16842926, typedValue, true);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(typedValue.resourceId, D1);
-        this.t1 = obtainStyledAttributes.getResourceId(0, -1);
-        this.u1 = obtainStyledAttributes.getResourceId(1, -1);
-        obtainStyledAttributes.recycle();
-        this.k0 = true;
-        ViewGroup i = i(false);
-        this.w1 = i;
-        i.setClickable(true);
-        WindowManager.LayoutParams attributes = getWindow().getAttributes();
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        frameLayout.setOnClickListener(new k1(this, (byte) 7));
-        View view = new View(getContext());
-        this.x1 = view;
-        view.setBackgroundColor(svb.r1(attributes.dimAmount, -16777216));
-        frameLayout.addView(this.x1, new FrameLayout.LayoutParams(-1, -1));
-        FrameLayout frameLayout2 = new FrameLayout(getContext());
-        frameLayout2.addView(this.w1, new FrameLayout.LayoutParams(-1, -2, 17));
-        frameLayout.addView(frameLayout2, new FrameLayout.LayoutParams(attributes.width, -2, 17));
-        this.v1 = frameLayout;
-        w().addView(this.v1);
-        FrameLayout frameLayout3 = this.v1;
-        WeakHashMap weakHashMap = gpc.a;
-        woc.c(frameLayout3);
-        yoc.i(this.v1, new yd(frameLayout2, (byte) 0));
-        this.v1.setVisibility(4);
-        long j = this.B1;
-        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        c1 c1Var = this.C1;
-        if (i2 == 0) {
-            c1Var.run();
-        } else {
-            ul.f3(c1Var, j);
-        }
-    }
-
-    @Override
-    public final void t(long j) {
-        if (isShowing()) {
-            return;
-        }
-        this.B1 = (int) j;
-        show();
-    }
-
-    public final ViewGroup w() {
-        return (ViewGroup) v(getContext()).getWindow().getDecorView();
+    public void l(Window window, boolean z) {
     }
 }

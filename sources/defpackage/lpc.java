@@ -1,24 +1,31 @@
 package defpackage;
-public abstract class lpc {
-    public final mpc a = new mpc();
 
-    public final void a() {
-        mpc mpcVar = this.a;
-        if (!mpcVar.d) {
-            mpcVar.d = true;
-            synchronized (mpcVar.a) {
-                for (AutoCloseable autoCloseable : mpcVar.b.values()) {
-                    mpc.a(autoCloseable);
-                }
-                for (AutoCloseable autoCloseable2 : mpcVar.c) {
-                    mpc.a(autoCloseable2);
-                }
-                mpcVar.c.clear();
-            }
-        }
-        b();
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoTrack;
+public final class lpc implements NativeLifecycleLock.NativePointerRunnable {
+    public final byte a;
+    public final VideoTrack b;
+    public final VideoSink c;
+
+    public lpc(VideoTrack videoTrack, VideoSink videoSink, byte b) {
+        this.a = b;
+        this.b = videoTrack;
+        this.c = videoSink;
     }
 
-    public void b() {
+    @Override
+    public final void run(long j) {
+        byte b = this.a;
+        VideoSink videoSink = this.c;
+        VideoTrack videoTrack = this.b;
+        switch (b) {
+            case 0:
+                VideoTrack.f(videoTrack, videoSink, j);
+                return;
+            default:
+                VideoTrack.g(videoTrack, videoSink, j);
+                return;
+        }
     }
 }

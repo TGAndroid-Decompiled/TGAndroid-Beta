@@ -1,128 +1,120 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
+import android.graphics.Path;
+import android.util.StateSet;
 import android.view.MotionEvent;
-import org.telegram.messenger.video.OldVideoPlayerRewinder;
-import org.telegram.ui.PhotoViewer;
-public final class hd2 extends OldVideoPlayerRewinder {
-    public final byte a;
-    public final Object b;
+import android.view.ViewConfiguration;
+import android.widget.Toast;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class hd2 {
+    public final vd2 a;
+    private Path b = new Path();
+    public final HashMap c = new HashMap();
+    public final HashMap d = new HashMap();
+    public String e;
 
-    public hd2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public hd2(vd2 vd2Var) {
+        this.a = vd2Var;
     }
 
-    @Override
-    public final void onRewindCanceled() {
-        ap4 ap4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                qd2 qd2Var = (qd2) obj;
-                qd2Var.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
-                qd2Var.dc.d(false);
-                return;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.h1(obtain);
-                photoViewer.A1.d(false);
-                gl8 gl8Var = photoViewer.V8;
-                if (gl8Var != null && (ap4Var = gl8Var.e) != null) {
-                    ap4Var.I.d(false);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onRewindStart(boolean z) {
-        ap4 ap4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                qd2 qd2Var = (qd2) obj;
-                omc omcVar = qd2Var.dc;
-                omcVar.n = new in6(this);
-                omcVar.c(false);
-                qd2Var.dc.b(!z);
-                qd2Var.dc.d(true);
-                qd2Var.invalidate();
-                return;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                photoViewer.A1.c(false);
-                boolean z2 = !z;
-                photoViewer.A1.b(z2);
-                photoViewer.A1.d(true);
-                photoViewer.f0.invalidate();
-                gl8 gl8Var = photoViewer.V8;
-                if (gl8Var != null && (ap4Var = gl8Var.e) != null) {
-                    omc omcVar2 = ap4Var.I;
-                    omcVar2.c(false);
-                    omcVar2.b(z2);
-                    omcVar2.d(true);
-                    yo4 yo4Var = ap4Var.q;
-                    if (yo4Var != null) {
-                        yo4Var.invalidate();
+    public final boolean a(MotionEvent motionEvent) {
+        int i;
+        float f;
+        int M;
+        vd2 vd2Var = this.a;
+        ArrayList arrayList = vd2Var.K5;
+        if (!arrayList.isEmpty()) {
+            int x = (int) motionEvent.getX();
+            int O1 = (int) vd2Var.O1(motionEvent);
+            if (motionEvent.getAction() == 0) {
+                int widthForButtons = vd2Var.getWidthForButtons();
+                if (vd2Var.S5.P3()) {
+                    M = (vd2Var.getMeasuredWidth() - widthForButtons) - bm.M(10.0f);
+                } else if (vd2Var.t2()) {
+                    M = vd2Var.getCompactLeft();
+                } else {
+                    int i2 = vd2Var.P6;
+                    if (vd2Var.E6) {
+                        f = 1.0f;
+                    } else {
+                        f = 7.0f;
                     }
-                    so4 so4Var = ap4Var.o;
-                    if (so4Var != null) {
-                        so4Var.invalidate();
-                        return;
-                    }
-                    return;
+                    M = i2 + bm.M(f);
                 }
-                return;
-        }
-    }
-
-    @Override
-    public final void updateRewindProgressUi(long j, float f, boolean z) {
-        ap4 ap4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                qd2 qd2Var = (qd2) obj;
-                qd2Var.dc.e(Math.abs(j));
-                if (z) {
-                    qd2Var.S5.b0 = f;
-                    qd2Var.U3();
-                    return;
-                }
-                return;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                photoViewer.A1.e(Math.abs(j));
-                if (z) {
-                    photoViewer.q3.h(false, f);
-                    photoViewer.r3.invalidate();
-                }
-                gl8 gl8Var = photoViewer.V8;
-                if (gl8Var != null && (ap4Var = gl8Var.e) != null) {
-                    ap4Var.I.e(0L);
-                    if (z) {
-                        ap4Var.L = f;
-                        yo4 yo4Var = ap4Var.q;
-                        if (yo4Var != null) {
-                            yo4Var.invalidate();
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    eq0 eq0Var = (eq0) arrayList.get(i3);
+                    int M2 = (eq0Var.d + vd2Var.g7) - bm.M(2.0f);
+                    float f2 = x;
+                    float f3 = widthForButtons;
+                    float f4 = (eq0Var.c * f3) + M;
+                    if (f2 >= f4 && f2 <= (eq0Var.e * f3) + f4 && O1 >= M2 && O1 <= eq0Var.f + M2) {
+                        vd2Var.P5 = i3;
+                        vd2Var.q2();
+                        if (eq0Var.s == null) {
+                            pg0 Y = nwb.Y(nwb.w0(nwb.ed, vd2Var.fc), 6, 6);
+                            eq0Var.s = Y;
+                            Y.setCallback(vd2Var);
+                            pg0 pg0Var = eq0Var.s;
+                            int i4 = ((int) (eq0Var.c * f3)) + M;
+                            pg0Var.setBounds(i4, M2, ((int) (eq0Var.e * f3)) + i4, eq0Var.f + M2);
                         }
-                        so4 so4Var = ap4Var.o;
-                        if (so4Var != null) {
-                            so4Var.invalidate();
-                            return;
-                        }
-                        return;
+                        eq0Var.s.setHotspot(f2, O1);
+                        eq0Var.s.setState(vd2Var.M2);
+                        eq0Var.c(!eq0Var.m);
+                        vd2Var.postDelayed(new be(this, vd2Var.P5, (byte) 28), ViewConfiguration.getLongPressTimeout() - 1);
+                        return true;
                     }
-                    return;
                 }
-                return;
+            } else if (motionEvent.getAction() == 1) {
+                if (vd2Var.P5 != -1) {
+                    vd2Var.playSoundEffect(0);
+                    eq0 eq0Var2 = (eq0) arrayList.get(vd2Var.P5);
+                    pg0 pg0Var2 = eq0Var2.s;
+                    if (pg0Var2 != null) {
+                        pg0Var2.setState(StateSet.NOTHING);
+                    }
+                    eq0Var2.c(false);
+                    if (vd2Var.S5.r1) {
+                        Toast.makeText(vd2Var.getContext(), kh6.M0(2131748265, null), 1).show();
+                    } else {
+                        pd2 pd2Var = vd2Var.hb;
+                        if (pd2Var != null && !eq0Var2.m) {
+                            qr0 qr0Var = eq0Var2.j;
+                            if (qr0Var != null) {
+                                pd2Var.A1(vd2Var, qr0Var);
+                            } else {
+                                TL_keyboard.KeyboardInlineButton keyboardInlineButton = eq0Var2.i;
+                                if (keyboardInlineButton != null) {
+                                    pd2Var.J0(vd2Var, keyboardInlineButton);
+                                }
+                            }
+                        }
+                    }
+                    vd2Var.P5 = -1;
+                    vd2Var.q2();
+                    return false;
+                }
+            } else if (motionEvent.getAction() == 3 && (i = vd2Var.P5) != -1) {
+                eq0 eq0Var3 = (eq0) arrayList.get(i);
+                pg0 pg0Var3 = eq0Var3.s;
+                if (pg0Var3 != null) {
+                    pg0Var3.setState(StateSet.NOTHING);
+                }
+                eq0Var3.c(false);
+                vd2Var.P5 = -1;
+                vd2Var.q2();
+            }
         }
+        return false;
+    }
+
+    public final void b(android.graphics.Canvas r22, java.util.ArrayList r23, int r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hd2.b(android.graphics.Canvas, java.util.ArrayList, int):void");
+    }
+
+    public final void c(defpackage.pa7 r32, defpackage.qd r33, int r34, boolean r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hd2.c(pa7, qd, int, boolean):void");
     }
 }

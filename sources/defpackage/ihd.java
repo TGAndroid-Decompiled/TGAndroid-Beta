@@ -1,169 +1,80 @@
 package defpackage;
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class ihd extends ncd implements List, RandomAccess, j$.util.List {
-    public static final fhd n = new fhd(khd.w, 0);
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ihd extends c4 {
+    public static final Parcelable.Creator<ihd> CREATOR = new xed((byte) 15);
+    public final int a;
+    public final IBinder b;
+    public final bv2 c;
+    public final boolean d;
+    public final boolean e;
 
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public ihd(int i, IBinder iBinder, bv2 bv2Var, boolean z, boolean z2) {
+        this.a = i;
+        this.b = iBinder;
+        this.c = bv2Var;
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
+    public final boolean equals(Object obj) {
+        Object addVar;
+        if (obj != null) {
+            if (this != obj) {
+                if (obj instanceof ihd) {
+                    ihd ihdVar = (ihd) obj;
+                    if (this.c.equals(ihdVar.c)) {
+                        Object obj2 = null;
+                        IBinder iBinder = this.b;
+                        if (iBinder == null) {
+                            addVar = null;
+                        } else {
+                            int i = f5.b;
+                            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+                            if (queryLocalInterface instanceof jo5) {
+                                addVar = (jo5) queryLocalInterface;
+                            } else {
+                                addVar = new add(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                            }
+                        }
+                        IBinder iBinder2 = ihdVar.b;
+                        if (iBinder2 != null) {
+                            int i2 = f5.b;
+                            IInterface queryLocalInterface2 = iBinder2.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+                            if (queryLocalInterface2 instanceof jo5) {
+                                obj2 = (jo5) queryLocalInterface2;
+                            } else {
+                                obj2 = new add(iBinder2, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                            }
+                        }
+                        if (m4f.a(addVar, obj2)) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
+                }
+                return false;
+            }
             return true;
         }
         return false;
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            Object obj2 = get(i);
-                            Object obj3 = list.get(i);
-                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
-                            }
-                        }
-                        return true;
-                    }
-                    fhd listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public int l(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
-    }
-
-    @Override
-    public ihd subList(int i, int i2) {
-        jcf.b(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return khd.w;
-        }
-        return new hhd(this, i, i3);
-    }
-
-    @Override
-    public final fhd listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            if (isEmpty()) {
-                return n;
-            }
-            return new fhd(this, i);
-        }
-        du3.g(jcf.c(i, size, "index"));
-        return null;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        r7f.f(parcel, 2, this.b);
+        r7f.k(parcel, 3, this.c, i);
+        r7f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        r7f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        r7f.s(parcel, r);
     }
 }

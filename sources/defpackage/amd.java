@@ -1,28 +1,15 @@
 package defpackage;
-public final class amd extends kkd {
-    public static final amd n = new amd(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
+public final class amd {
+    public static final amd a;
+    public static final amd[] b;
 
-    public amd(Object obj, Object[] objArr, int i) {
-        super((byte) 0);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new amd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    public static defpackage.amd c(int r19, java.lang.Object[] r20, defpackage.cq r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.amd.c(int, java.lang.Object[], cq):amd");
-    }
-
-    @Override
-    public final java.lang.Object get(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.amd.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return this.h;
+    public static amd[] values() {
+        return (amd[]) b.clone();
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public interface xlb {
+public abstract class xlb extends wlb {
 }

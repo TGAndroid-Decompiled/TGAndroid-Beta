@@ -1,11 +1,9 @@
 package defpackage;
+public final class el4 extends t8b {
+    public final Throwable b;
 
-import android.graphics.drawable.AnimatedVectorDrawable;
-import android.graphics.drawable.Drawable;
-public abstract class el4 {
-    public static void a(Drawable drawable) {
-        if (drawable instanceof AnimatedVectorDrawable) {
-            ((AnimatedVectorDrawable) drawable).start();
-        }
+    public el4(Throwable th) {
+        super(Integer.MAX_VALUE);
+        this.b = th;
     }
 }

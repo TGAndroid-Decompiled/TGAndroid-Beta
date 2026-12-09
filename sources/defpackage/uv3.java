@@ -1,57 +1,38 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class uv3 implements TextWatcher {
-    public final int a;
-    public final fw3 b;
-    public final boolean c;
-    public final wv3 d;
-
-    public uv3(wv3 wv3Var, int i, fw3 fw3Var, boolean z) {
-        this.d = wv3Var;
-        this.a = i;
-        this.b = fw3Var;
-        this.c = z;
-    }
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class uv3 extends qf9 {
+    public final tv3[] a = new tv3[4];
+    public final ArrayList b = new ArrayList();
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        wv3 wv3Var = this.d;
-        boolean z = wv3Var.a;
-        int i = this.a;
-        if (!z) {
-            if (i > 0 && editable != null && editable.length() > i) {
-                wv3Var.a = true;
-                CharSequence subSequence = editable.subSequence(0, i);
-                fw3 fw3Var = this.b;
-                fw3Var.setText(subSequence);
-                fw3Var.setSelection(fw3Var.length());
-                wv3Var.a = false;
-            }
-            wv3Var.b(editable);
-        }
-        if (this.c) {
-            while (true) {
-                int indexOf = editable.toString().indexOf("\n");
-                if (indexOf < 0) {
-                    break;
+    public final EdgeEffect a(RecyclerView recyclerView, int i) {
+        tv3[] tv3VarArr = this.a;
+        tv3 tv3Var = tv3VarArr[i];
+        if (tv3Var != null) {
+            tv3Var.c.removeCallbacks(tv3Var.d);
+            if (tv3Var.e) {
+                tv3Var.e = false;
+                sv3 sv3Var = tv3Var.b;
+                if (sv3Var != null) {
+                    sv3Var.a(tv3Var.a, false);
                 }
-                editable.delete(indexOf, indexOf + 1);
             }
+            tv3Var.f = true;
         }
-        zn znVar = wv3Var.y;
-        if (znVar != null && i > 0) {
-            znVar.a();
-            wv3Var.c();
-        }
+        tv3 tv3Var2 = new tv3(recyclerView, i, new sv3(this, (byte) 0));
+        tv3VarArr[i] = tv3Var2;
+        return tv3Var2;
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final float b(int i) {
+        tv3 tv3Var = this.a[i];
+        if (Build.VERSION.SDK_INT >= 31 && tv3Var != null && !tv3Var.isFinished()) {
+            return tv3Var.getDistance();
+        }
+        return 0.0f;
     }
 }

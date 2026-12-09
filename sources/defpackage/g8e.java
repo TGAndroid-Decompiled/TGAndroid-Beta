@@ -1,17 +1,12 @@
 package defpackage;
-public final class g8e implements nx7 {
-    public static final g8e a = new Object();
 
-    static {
-        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+import android.content.res.Configuration;
+import android.os.Build;
+public abstract class g8e {
+    public static mh6 a(Configuration configuration) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new mh6(new ph6(ti0.j(configuration)));
         }
-        throw new ClassCastException();
+        return mh6.a(configuration.locale);
     }
 }

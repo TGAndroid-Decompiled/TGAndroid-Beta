@@ -1,46 +1,47 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-public final class oq1 implements c80 {
-    public final gw1 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.ImageView;
+import org.telegram.ui.Components.RadialProgressView;
+public final class oq1 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final kw1 d;
 
-    public oq1(gw1 gw1Var) {
-        this.a = gw1Var;
+    public oq1(kw1 kw1Var, boolean z, boolean z2, boolean z3) {
+        this.d = kw1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
     }
 
     @Override
-    public final void dismiss() {
-        o8 o8Var = this.a.i9;
-        if (o8Var != null) {
-            o8Var.dismiss();
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        int i2;
+        kw1 kw1Var = this.d;
+        kw1Var.b3 = null;
+        ImageView imageView = kw1Var.Y2;
+        int i3 = 4;
+        if (this.a) {
+            i = 0;
+        } else {
+            i = 4;
         }
-    }
-
-    @Override
-    public final void p(int i, int i2) {
-        int i3;
-        gw1 gw1Var = this.a;
-        gw1Var.getMessagesController().W4(i, gw1Var.l6);
-        if (gw1Var.t8 != null || gw1Var.s8 != null) {
-            gw1Var.i6();
-            UndoView undoView = gw1Var.N3;
-            if (undoView == null) {
-                return;
-            }
-            long j = gw1Var.l6;
-            TLRPC.User user = gw1Var.f;
-            TLRPC.UserFull userFull = gw1Var.t8;
-            if (userFull != null) {
-                i3 = userFull.ttl_period;
-            } else {
-                i3 = gw1Var.s8.ttl_period;
-            }
-            undoView.k(j, i2, user, Integer.valueOf(i3), null, null);
+        imageView.setVisibility(i);
+        ImageView imageView2 = kw1Var.a3;
+        if (this.b) {
+            i2 = 0;
+        } else {
+            i2 = 4;
         }
-    }
-
-    @Override
-    public final void x() {
+        imageView2.setVisibility(i2);
+        RadialProgressView radialProgressView = kw1Var.Z2;
+        if (this.c) {
+            i3 = 0;
+        }
+        radialProgressView.setVisibility(i3);
     }
 }

@@ -1,28 +1,20 @@
 package defpackage;
+
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 public final class b39 {
-    public final int a;
-    public final boolean b;
+    public Canvas a;
+    public Bitmap b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
 
-    public b39(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && b39.class == obj.getClass()) {
-                b39 b39Var = (b39) obj;
-                if (this.a == b39Var.a && this.b == b39Var.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void a() {
+        this.c = true;
+        if (!this.e) {
+            this.d = true;
+            this.b.recycle();
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + (this.b ? 1 : 0);
     }
 }

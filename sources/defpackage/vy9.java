@@ -1,47 +1,12 @@
 package defpackage;
 
-import android.view.Surface;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.webrtc.EglBase;
-import org.webrtc.SurfaceTextureHelper;
-public final class vy9 implements ty9 {
-    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
-    public SurfaceTextureHelper b;
-    public Surface c;
-
-    public vy9() {
-        EglBase.Context context;
-        EglBase eglBase = VideoCapturerDevice.getEglBase();
-        if (eglBase != null) {
-            context = eglBase.getEglBaseContext();
-        } else {
-            context = null;
-        }
-        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", context);
-        this.b = create;
-        if (create != null) {
-            this.c = new Surface(this.b.getSurfaceTexture());
-            this.b.startListening(new g11(this, (byte) 1));
-        }
-    }
-
+import android.view.View;
+public final class vy9 extends sm0 {
     @Override
-    public final void a(int i, int i2) {
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        if (surfaceTextureHelper != null) {
-            surfaceTextureHelper.setTextureSize(i, i2);
-            this.b.setFrameRotation(0);
-        }
-    }
-
-    @Override
-    public final boolean b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vy9.b():boolean");
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.c;
+    public final qm0 c(View view, im0 im0Var, boolean z) {
+        qm0 c = super.c(view, im0Var, z);
+        c.Q = new l45(bm.O(1.1f), (Math.round(68.85f) << 24) | 16777215, bm.O(1.05f), (Math.round(58.65f) << 24) | 16777215, bm.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
+        c.invalidateSelf();
+        return c;
     }
 }

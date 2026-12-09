@@ -1,131 +1,69 @@
 package defpackage;
 
-import android.graphics.Color;
-public class em0 implements dm0 {
-    public final nvb a;
-    public final int b;
-    public final float c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.messenger.Utilities;
+public final class em0 implements Runnable {
+    public boolean a;
+    public int b;
+    public int c;
+    public final fm0 d;
 
-    public em0(nvb nvbVar, int i, float f) {
-        this.n = -1;
-        this.r = qwb.b;
-        this.a = nvbVar;
-        this.b = i;
-        this.c = f;
-        d();
+    public em0(fm0 fm0Var) {
+        this.d = fm0Var;
     }
 
     @Override
-    public int D0() {
-        a();
-        if (b() && Color.alpha(svb.w0(this.n, this.a)) != 0) {
-            return 0;
+    public final void run() {
+        int i;
+        Bitmap bitmap;
+        fm0 fm0Var = this.d;
+        Paint paint = fm0Var.w;
+        if (fm0Var.f == null) {
+            fm0Var.f = new Bitmap[2];
+            fm0Var.i = new Canvas[2];
         }
-        return this.h;
-    }
-
-    @Override
-    public int D1() {
-        a();
-        if (b()) {
-            return svb.w0(svb.xa, this.a);
+        int i2 = (int) (this.b / 15.0f);
+        for (int i3 = 0; i3 < 2; i3++) {
+            if (i3 == 0) {
+                i = fm0Var.s;
+            } else {
+                i = this.c;
+            }
+            int i4 = (int) (i / 15.0f);
+            Bitmap bitmap2 = fm0Var.f[i3];
+            if (bitmap2 != null && ((bitmap2.getHeight() != i4 || fm0Var.f[i3].getWidth() != i2) && (bitmap = fm0Var.f[i3]) != null)) {
+                bitmap.recycle();
+                fm0Var.f[i3] = null;
+            }
+            System.currentTimeMillis();
+            Bitmap[] bitmapArr = fm0Var.f;
+            if (bitmapArr[i3] == null) {
+                try {
+                    bitmapArr[i3] = Bitmap.createBitmap(i2, i4, Bitmap.Config.ARGB_8888);
+                    fm0Var.i[i3] = new Canvas(fm0Var.f[i3]);
+                    fm0Var.i[i3].scale(i2 / fm0Var.e[i3].getWidth(), i4 / fm0Var.e[i3].getHeight());
+                } catch (Throwable th) {
+                    mf4.g(th, true);
+                }
+            }
+            Bitmap[] bitmapArr2 = fm0Var.f;
+            if (i3 == 1) {
+                bitmapArr2[i3].eraseColor(nwb.w0(nwb.d6, fm0Var.y));
+            } else {
+                bitmapArr2[i3].eraseColor(0);
+            }
+            paint.setAlpha(255);
+            Utilities.stackBlurBitmap(fm0Var.e[i3], 15);
+            Canvas canvas = fm0Var.i[i3];
+            if (canvas != null) {
+                canvas.drawBitmap(fm0Var.e[i3], 0.0f, 0.0f, paint);
+            }
+            if (this.a) {
+                return;
+            }
         }
-        return this.e;
-    }
-
-    @Override
-    public final float E0() {
-        if (b()) {
-            return ul.O(1.0f);
-        }
-        return -1.0f;
-    }
-
-    @Override
-    public final float G0() {
-        if (b()) {
-            return ul.O(2.25f);
-        }
-        return -1.0f;
-    }
-
-    @Override
-    public int U() {
-        a();
-        if (b() && Color.alpha(svb.w0(this.n, this.a)) != 0) {
-            return 0;
-        }
-        return this.f;
-    }
-
-    public final void a() {
-        if (this.r != qwb.b) {
-            d();
-        }
-    }
-
-    @Override
-    public int a2() {
-        a();
-        return this.d;
-    }
-
-    public final boolean b() {
-        if (this.n >= 0 && svb.i1(this.a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public boolean c() {
-        if (ul.B(svb.w0(this.b, this.a)) < 0.721f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d() {
-        this.r = qwb.b;
-        this.d = svb.r1(this.c, svb.w0(this.b, this.a));
-        if (c()) {
-            this.f = 687865855;
-            this.h = 352321535;
-            this.e = 0;
-            return;
-        }
-        this.f = -1;
-        this.h = -1;
-        this.e = 536870912;
-    }
-
-    @Override
-    public final float q1() {
-        return ul.O(0.6f);
-    }
-
-    @Override
-    public final int r1() {
-        if (b()) {
-            return svb.w0(svb.ya, this.a);
-        }
-        return 0;
-    }
-
-    @Override
-    public final int s0() {
-        if (b()) {
-            return svb.w0(this.n, this.a);
-        }
-        return 0;
-    }
-
-    public em0(int i, nvb nvbVar) {
-        this(nvbVar, i, wc6.e(262144) ? 0.85f : 0.76f);
+        bm.f3(new bz(this, (byte) 14));
     }
 }

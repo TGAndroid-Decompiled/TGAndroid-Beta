@@ -1,38 +1,20 @@
 package defpackage;
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
-public final class bf3 implements ThreadFactory {
-    public final byte a;
-    public final Object b;
+import java.util.concurrent.Executor;
+import java.util.logging.Logger;
+public final class bf3 {
+    public static final Logger f = Logger.getLogger(udc.class.getName());
+    public final xo3 a;
+    public final Executor b;
+    public final yl7 c;
+    public final a0a d;
+    public final a0a e;
 
-    public bf3() {
-        this.a = (byte) 0;
-        this.b = new AtomicInteger(0);
-    }
-
-    @Override
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Thread thread = new Thread(runnable);
-                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
-                return thread;
-            case 1:
-                Thread newThread = Executors.defaultThreadFactory().newThread(new w74(runnable, (byte) 0));
-                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
-                return newThread;
-            default:
-                return ((ThreadFactory) obj).newThread(new rz9(runnable, (byte) 4));
-        }
-    }
-
-    public bf3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public bf3(Executor executor, yl7 yl7Var, xo3 xo3Var, a0a a0aVar, a0a a0aVar2) {
+        this.b = executor;
+        this.c = yl7Var;
+        this.a = xo3Var;
+        this.d = a0aVar;
+        this.e = a0aVar2;
     }
 }

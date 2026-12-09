@@ -1,69 +1,53 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-public final class h59 extends Drawable {
-    private Path a = new Path();
-    public final Paint b = new Paint(1);
-    public float c;
+import java.util.Locale;
+public final class h59 implements xx7, zx7 {
+    public final byte a;
+    public final m59 b;
 
-    public h59() {
-        a();
-    }
-
-    public final void a() {
-        int M = ul.M(18.0f);
-        this.a.reset();
-        float f = M >> 1;
-        this.a.moveTo(f, ul.O(4.98f));
-        this.a.lineTo(ul.O(4.95f), ul.O(9.0f));
-        this.a.lineTo(M - ul.O(4.95f), ul.O(9.0f));
-        this.a.lineTo(f, ul.O(4.98f));
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        Paint paint = this.b;
-        paint.setStyle(style);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(ul.O(1.0f));
-        this.c = ul.p;
+    public h59(m59 m59Var, byte b) {
+        this.a = b;
+        this.b = m59Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.c != ul.p) {
-            a();
+    public final String d(int i) {
+        byte b = this.a;
+        m59 m59Var = this.b;
+        switch (b) {
+            case 0:
+                if (m59Var.P) {
+                    return kh6.a0("MilesShort", null, 2131748162, Integer.valueOf(i));
+                }
+                return kh6.a0("KMetersShort", null, 2131748799, Integer.valueOf(i));
+            default:
+                if (m59Var.P) {
+                    if (i == 1) {
+                        return kh6.a0("FootsShort", null, 2131750554, 250);
+                    }
+                    if (i > 1) {
+                        i--;
+                    }
+                    Locale locale = Locale.US;
+                    return op9.k(i, ".");
+                } else if (i == 1) {
+                    return kh6.a0("MetersShort", null, 2131748177, 50);
+                } else {
+                    if (i > 1) {
+                        i--;
+                    }
+                    return kh6.a0("MetersShort", null, 2131748177, Integer.valueOf(i * 100));
+                }
         }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        Path path = this.a;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.drawRect(ul.O(7.56f), ul.O(8.0f), ul.M(18.0f) - ul.O(7.56f), ul.O(11.1f), paint);
-        canvas.restore();
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return ul.M(18.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return ul.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void i(by7 by7Var, int i) {
+        m59 m59Var = this.b;
+        try {
+            m59Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
+        m59Var.c(true);
     }
 }

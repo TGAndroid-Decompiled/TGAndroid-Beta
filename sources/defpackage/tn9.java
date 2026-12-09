@@ -1,69 +1,37 @@
 package defpackage;
+public final class tn9 implements Runnable {
+    public final byte a;
+    public final yn9 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.HorizontalScrollView;
-public final class tn9 extends HorizontalScrollView {
-    public final uo3 a;
-    public final zm b;
-    public final zm c;
-    public final yn9 d;
-
-    public tn9(yn9 yn9Var, Context context) {
-        super(context);
-        this.d = yn9Var;
-        this.a = new uo3((byte) 8);
-        n63 n63Var = n63.h;
-        this.b = new zm(300L, this, n63Var);
-        this.c = new zm(300L, this, n63Var);
+    public tn9(yn9 yn9Var, byte b) {
+        this.a = b;
+        this.b = yn9Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(canScrollHorizontally(-1));
-        float d2 = this.c.d(canScrollHorizontally(1));
-        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
-        if (i <= 0 && d2 <= 0.0f) {
-            canvas2 = canvas;
-        } else {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), 255, 31);
+    public final void run() {
+        byte b = this.a;
+        yn9 yn9Var = this.b;
+        switch (b) {
+            case 0:
+                xq9 xq9Var = yn9Var.M2;
+                if (xq9Var != null && yn9Var.g2 != null) {
+                    yn9Var.N2 = true;
+                    xq9Var.b().a.n(false);
+                    try {
+                        yn9Var.performHapticFeedback(0);
+                    } catch (Exception unused) {
+                    }
+                    ((ip9) yn9Var.g2).a(yn9Var, yn9Var.M2, true);
+                    return;
+                }
+                return;
+            case 1:
+                yn9Var.L();
+                return;
+            default:
+                yn9Var.Q();
+                return;
         }
-        super.dispatchDraw(canvas2);
-        if (i <= 0 && d2 <= 0.0f) {
-            return;
-        }
-        canvas2.save();
-        uo3 uo3Var = this.a;
-        if (i > 0) {
-            RectF rectF = ul.P;
-            rectF.set(getScrollX(), 0.0f, ul.M(48.0f) + getScrollX(), getHeight());
-            uo3Var.r(canvas2, rectF, 0, d);
-        }
-        if (d2 > 0.0f) {
-            RectF rectF2 = ul.P;
-            rectF2.set((getWidth() + getScrollX()) - ul.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
-            uo3Var.r(canvas2, rectF2, 2, d2);
-        }
-        canvas2.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int mode = View.MeasureSpec.getMode(i);
-        if (mode == 1073741824) {
-            super.onMeasure(i, i2);
-            return;
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
-        int measuredWidth = getMeasuredWidth();
-        int i3 = this.d.l0;
-        if (mode == Integer.MIN_VALUE) {
-            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
-        }
-        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
     }
 }

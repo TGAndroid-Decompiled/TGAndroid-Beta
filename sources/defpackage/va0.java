@@ -1,49 +1,26 @@
 package defpackage;
-public final class va0 {
-    public static final va0 f = new va0(10485760, 200, 10000, 81920, 604800000);
-    public final long a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final int e;
+public final class va0 extends g23 {
+    public final String a;
 
-    public va0(long j, int i, int i2, int i3, long j2) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = j2;
-        this.e = i3;
+    public va0(String str) {
+        this.a = str;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof va0) {
-            va0 va0Var = (va0) obj;
-            if (this.a == va0Var.a && this.b == va0Var.b && this.c == va0Var.c && this.d == va0Var.d && this.e == va0Var.e) {
-                return true;
-            }
+        if (obj instanceof g23) {
+            return this.a.equals(((va0) ((g23) obj)).a);
         }
         return false;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        long j2 = this.d;
-        return ((((((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("EventStoreConfig{maxStorageSizeInBytes=");
-        sb.append(this.a);
-        sb.append(", loadBatchSize=");
-        sb.append(this.b);
-        sb.append(", criticalSectionEnterTimeoutMs=");
-        sb.append(this.c);
-        sb.append(", eventCleanUpAge=");
-        sb.append(this.d);
-        sb.append(", maxBlobByteSizePerRow=");
-        return to9.l(sb, this.e, "}");
+        return k10.k(new StringBuilder("User{identifier="), this.a, "}");
     }
 }

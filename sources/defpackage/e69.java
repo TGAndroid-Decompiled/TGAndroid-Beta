@@ -1,117 +1,90 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class e69 extends HorizontalScrollView {
-    public bf8 a;
-    public n69 b;
-    public final gwb c;
-    public final Paint d;
-    public int e;
-    public float f;
-    public final s69 h;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class e69 extends c4 {
+    public static final Parcelable.Creator<e69> CREATOR = new rid((byte) 24);
+    public final String a;
+    public final String b;
+    public final loe c;
+    public final j60 d;
+    public final i60 e;
+    public final k60 f;
+    public final g60 h;
+    public final String n;
 
-    public e69(s69 s69Var, Activity activity) {
-        super(activity);
-        this.h = s69Var;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.e = -1;
-        this.f = Float.NaN;
-        setHorizontalScrollBarEnabled(false);
-        setOverScrollMode(2);
-        setFillViewport(true);
-        setWillNotDraw(false);
-        gwb gwbVar = new gwb((byte) 12, activity, this);
-        this.c = gwbVar;
-        gwbVar.setOrientation(0);
-        gwbVar.setGravity(16);
-        gwbVar.setPadding(ul.M(3.0f), 0, ul.M(3.0f), 0);
-        addView(gwbVar, new FrameLayout.LayoutParams(-2, -1));
-        paint.setColor(1560281087);
+    public e69(String str, String str2, byte[] bArr, j60 j60Var, i60 i60Var, k60 k60Var, g60 g60Var, String str3) {
+        loe o;
+        boolean z;
+        if (bArr == null) {
+            o = null;
+        } else {
+            o = loe.o(bArr.length, bArr);
+        }
+        boolean z2 = false;
+        if ((j60Var != null && i60Var == null && k60Var == null) || ((j60Var == null && i60Var != null && k60Var == null) || (j60Var == null && i60Var == null && k60Var != null))) {
+            z = true;
+        } else {
+            z = false;
+        }
+        o5f.a("Must provide a response object.", z);
+        if (k60Var != null || (str != null && o != null)) {
+            z2 = true;
+        }
+        o5f.a("Must provide id and rawId if not an error response.", z2);
+        this.a = str;
+        this.b = str2;
+        this.c = o;
+        this.d = j60Var;
+        this.e = i60Var;
+        this.f = k60Var;
+        this.h = g60Var;
+        this.n = str3;
     }
 
-    public final void a(int i, boolean z) {
-        if (i != this.e && i >= 0) {
-            gwb gwbVar = this.c;
-            if (i < gwbVar.getChildCount()) {
-                this.e = i;
-                if (!z) {
-                    this.f = Float.NaN;
-                }
-                View childAt = gwbVar.getChildAt(i);
-                int left = childAt.getLeft() - ul.M(30.0f);
-                int M = ul.M(30.0f) + childAt.getRight();
-                if (left < getScrollX()) {
-                    if (z) {
-                        smoothScrollTo(left, 0);
-                    } else {
-                        scrollTo(left, 0);
-                    }
-                } else {
-                    if (M > getWidth() + getScrollX()) {
-                        if (z) {
-                            smoothScrollTo(M - getWidth(), 0);
-                        } else {
-                            scrollTo(M - getWidth(), 0);
-                        }
-                    }
-                }
-                gwbVar.invalidate();
+    public final boolean equals(Object obj) {
+        if (obj instanceof e69) {
+            e69 e69Var = (e69) obj;
+            if (m4f.a(this.a, e69Var.a) && m4f.a(this.b, e69Var.b) && m4f.a(this.c, e69Var.c) && m4f.a(this.d, e69Var.d) && m4f.a(this.e, e69Var.e) && m4f.a(this.f, e69Var.f) && m4f.a(this.h, e69Var.h) && m4f.a(this.n, e69Var.n)) {
+                return true;
             }
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.e, this.d, this.f, this.h, this.n});
+    }
+
+    public final String toString() {
+        byte[] p;
+        loe loeVar = this.c;
+        if (loeVar == null) {
+            p = null;
+        } else {
+            p = loeVar.p();
+        }
+        String b = x1e.b(p);
+        String valueOf = String.valueOf(this.d);
+        String valueOf2 = String.valueOf(this.e);
+        String valueOf3 = String.valueOf(this.f);
+        String valueOf4 = String.valueOf(this.h);
+        StringBuilder l = kwb.l("PublicKeyCredential{\n id='", this.a, "', \n type='", this.b, "', \n rawId=");
+        j07.u(l, b, ", \n registerResponse=", valueOf, ", \n signResponse=");
+        j07.u(l, valueOf2, ", \n errorResponse=", valueOf3, ", \n extensionsClientOutputs=");
+        l.append(valueOf4);
+        l.append(", \n authenticatorAttachment='");
+        l.append(this.n);
+        l.append("'}");
+        return l.toString();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        bf8 bf8Var = this.a;
-        if (bf8Var != null) {
-            canvas2 = canvas;
-            ((u69) bf8Var.b).k0(canvas2, (e69) bf8Var.c, getScrollX(), getWidth() + getScrollX(), getHeight());
-        } else {
-            canvas2 = canvas;
-        }
-        super.draw(canvas2);
-        n69 n69Var = this.b;
-        if (n69Var != null) {
-            float width = getWidth() + getScrollX();
-            u69 u69Var = n69Var.a;
-            RectF rectF = u69Var.q0;
-            float f = u69Var.b0;
-            rectF.set(getScrollX() + f, 0.0f + u69Var.c0, width - f, getHeight() - u69Var.d0);
-            u69Var.p0.a(rectF.height() / 2.0f, 1.0f, 0, canvas2, rectF);
-        }
-    }
-
-    public void setSections(ArrayList<c69> arrayList) {
-        TLRPC.Document document;
-        gwb gwbVar = this.c;
-        gwbVar.removeAllViews();
-        for (int i = 0; i < arrayList.size(); i++) {
-            c69 c69Var = arrayList.get(i);
-            Context context = getContext();
-            byte b = c69Var.a;
-            if (b == 2) {
-                document = (TLRPC.Document) c69Var.c.get(0);
-            } else {
-                document = null;
-            }
-            d69 d69Var = new d69(this.h, context, b, document);
-            d69Var.setOnClickListener(new w0(this, i, (byte) 22));
-            d69Var.setContentDescription(c69Var.b);
-            gwbVar.addView(d69Var, new LinearLayout.LayoutParams(ul.M(34.0f), ul.M(30.0f)));
-        }
-        this.e = -1;
-        this.f = Float.NaN;
+    public final void writeToParcel(Parcel parcel, int i) {
+        iwe iweVar = (iwe) tve.b.a.a;
+        iwe.a.b();
+        throw null;
     }
 }

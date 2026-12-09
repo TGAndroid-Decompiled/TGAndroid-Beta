@@ -1,145 +1,197 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.CheckBox;
+import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.SessionsActivity;
-import org.telegram.ui.ThemeActivity;
-public final class gj3 implements Runnable {
+public final class gj3 implements View.OnClickListener {
     public final byte a;
-    public final xl3 b;
+    public final bm3 b;
 
-    public gj3(xl3 xl3Var, byte b) {
+    public gj3(bm3 bm3Var, byte b) {
         this.a = b;
-        this.b = xl3Var;
+        this.b = bm3Var;
     }
 
     @Override
-    public final void run() {
-        l7c l7cVar;
-        byte b = this.a;
-        xl3 xl3Var = this.b;
-        switch (b) {
+    public final void onClick(View view) {
+        qk3 qk3Var;
+        qk3 qk3Var2;
+        ArrayList arrayList;
+        CharSequence charSequence;
+        int i = 0;
+        switch (this.a) {
             case 0:
-                xl3Var.fragmentView.dispatchTouchEvent(ul.S());
+                bm3 bm3Var = this.b;
+                bm3Var.k5(true, false, true, false);
+                bm3Var.Z.b(true);
+                bm.g3(new bj3(bm3Var, (byte) 24), 100L);
                 return;
             case 1:
-                xl3Var.presentFragment(new ThemeActivity(1));
-                return;
-            case 2:
-                xl3Var.getMessagesController().X4(xl3Var.w3(), false);
-                return;
-            case 3:
-                if (LaunchActivity.Q() != null) {
-                    xl3Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                bm3 bm3Var2 = this.b;
+                if (bm3Var2.H0 && (qk3Var = bm3Var2.F0) != null && !qk3Var.g()) {
+                    bm3Var2.R4(true, true);
+                    return;
+                } else {
+                    bm3Var2.l5();
                     return;
                 }
+            case 2:
+                bm3 bm3Var3 = this.b;
+                if (bm3Var3.H0 && (qk3Var2 = bm3Var3.F0) != null && !qk3Var2.g()) {
+                    bm3Var3.R4(true, true);
+                    return;
+                } else {
+                    bm3Var3.l5();
+                    return;
+                }
+            case 3:
+                bm3 bm3Var4 = this.b;
+                Bundle bundle = new Bundle();
+                bundle.putLong("community_id", bm3Var4.a3);
+                bm3Var4.presentFragment(new iq2(bundle));
                 return;
             case 4:
-                wl3[] wl3VarArr = xl3Var.f0;
-                if (wl3VarArr != null) {
-                    for (wl3 wl3Var : wl3VarArr) {
-                        wl3Var.a.requestLayout();
+                bm3 bm3Var5 = this.b;
+                ArrayList arrayList2 = bm3Var5.K2;
+                if (bm3Var5.E2 != null && !arrayList2.isEmpty()) {
+                    bm3Var5.O2 = false;
+                    ArrayList arrayList3 = new ArrayList();
+                    while (i < arrayList2.size()) {
+                        arrayList3.add(ll7.a(((Long) arrayList2.get(i)).longValue(), 0L));
+                        i++;
                     }
-                }
-                xl3Var.o5();
-                View view = xl3Var.fragmentView;
-                if (view != null) {
-                    view.invalidate();
+                    bm3Var5.E2.r(bm3Var5, arrayList3, bm3Var5.D1.getFieldText(), false, bm3Var5.L2, bm3Var5.M2, bm3Var5.N2, null);
                     return;
                 }
                 return;
             case 5:
-                el3 el3Var = xl3Var.D0;
-                if (el3Var != null && el3Var.B0) {
-                    el3Var.R(false);
-                    return;
-                }
-                xl3Var.Y.r.getText().clear();
-                ul.v1(xl3Var.Y.r);
-                xl3Var.Y.r.clearFocus();
-                xl3Var.Z.b(false);
+                this.b.z3(true);
                 return;
             case 6:
-                if (xl3Var.T0 != 10) {
-                    xl3Var.A3(false);
-                }
-                if (xl3Var.M && xl3Var.u3().H()) {
-                    xl3Var.F0.h();
-                    return;
-                } else {
-                    xl3Var.R4(true, true);
-                    return;
-                }
+                this.b.finishPreviewFragment();
+                return;
             case 7:
-                tb2 tb2Var = xl3Var.A1;
-                if (tb2Var != null) {
-                    tb2Var.d();
-                }
-                xl3Var.N2();
-                xl3Var.O2();
-                hk3 hk3Var = xl3Var.E1;
-                if (hk3Var != null) {
-                    hk3Var.setTranslationY(-xl3Var.w.d());
-                    return;
-                }
+                bm3 bm3Var6 = this.b;
+                bm3Var6.A0.setIsEditing(false);
+                bm3Var6.d5(false);
                 return;
             case 8:
-                xl3Var.w4();
+                bm3 bm3Var7 = this.b;
+                bm3Var7.showDialog(new ys8((e) bm3Var7, 2, true));
                 return;
             case 9:
-                xl3Var.U3();
+                bm3 bm3Var8 = this.b;
+                bm3Var8.getContactsController().B();
+                bm3Var8.f5();
                 return;
             case 10:
-                xl3Var.getNotificationCenter().k(24, new Object[0]);
+                this.b.E4(view);
                 return;
             case 11:
-                xl3Var.h3();
-                return;
-            case 12:
-                xl3Var.q5();
-                return;
-            case 13:
-                xl3Var.Q3();
-                return;
-            case 14:
-                xl3Var.L3();
-                return;
-            case 15:
-                xl3Var.getMessagesController().w4(0L, "SETUP_LOGIN_EMAIL");
-                return;
-            case 16:
-                uk5 uk5Var = xl3Var.r0;
-                if (uk5Var != null) {
-                    uk5Var.f(true);
-                }
-                xl3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
-                return;
-            case 17:
-                xl3Var.f0[0].a.requestLayout();
-                pk3 pk3Var = xl3Var.H3;
-                if (pk3Var != null && (pk3Var.getFragment() instanceof l7c)) {
-                    l7cVar = (l7c) xl3Var.H3.getFragment();
-                } else {
-                    l7cVar = null;
-                }
-                if (l7cVar != null) {
-                    l7cVar.C0();
-                }
-                xl3Var.b3(false);
-                xl3Var.o5();
-                el3 el3Var2 = xl3Var.D0;
-                if (el3Var2 != null) {
-                    el3Var2.invalidate();
+                bm3 bm3Var9 = this.b;
+                if (bm3Var9.y3() && (arrayList = bm3Var9.F2) != null && !arrayList.isEmpty() && bm3Var9.getParentActivity() != null) {
+                    hu6 hu6Var = (hu6) bm3Var9.F2.get(0);
+                    jk3 jk3Var = bm3Var9.D1;
+                    if (jk3Var != null) {
+                        charSequence = jk3Var.getFieldText();
+                    } else {
+                        charSequence = hu6Var.a;
+                    }
+                    ArrayList arrayList4 = bm3Var9.F2;
+                    int size = arrayList4.size();
+                    while (i < size) {
+                        Object obj = arrayList4.get(i);
+                        i++;
+                        ((hu6) obj).a = charSequence;
+                    }
+                    PhotoViewer.r0().T1(null, bm3Var9, bm3Var9.getResourceProvider());
+                    PhotoViewer.r0().w7 = true;
+                    PhotoViewer.r0().x7 = charSequence;
+                    ArrayList arrayList5 = new ArrayList(bm3Var9.F2);
+                    boolean[] zArr = new boolean[bm3Var9.F2.size()];
+                    Arrays.fill(zArr, true);
+                    PhotoViewer.r0().o1(arrayList5, 0, 0, false, new el3(bm3Var9, zArr), null);
+                    PhotoViewer r0 = PhotoViewer.r0();
+                    r0.f4 = true;
+                    CheckBox checkBox = r0.O0;
+                    if (checkBox != null) {
+                        checkBox.setVisibility(8);
+                    }
+                    PhotoViewer.CounterView counterView = r0.P0;
+                    if (counterView != null) {
+                        counterView.setVisibility(8);
+                        return;
+                    }
                     return;
                 }
                 return;
+            case 12:
+                this.b.h4();
+                return;
+            case 13:
+                this.b.m4();
+                return;
+            case 14:
+                this.b.o4();
+                return;
+            case 15:
+                bm3 bm3Var10 = this.b;
+                bm3Var10.showDialog((vy0) dk.l(bm3Var10.getParentActivity(), kh6.M0(2131751196, null), kh6.M0(2131751201, null), null, new cj3(bm3Var10, (byte) 1), new bj3(bm3Var10, (byte) 6), false, false, bm3Var10.getResourceProvider()).a);
+                return;
+            case 16:
+                this.b.r4();
+                return;
+            case 17:
+                this.b.s4();
+                return;
             case 18:
-                xl3Var.y5();
+                bm3 bm3Var11 = this.b;
+                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "dialogs_hint");
+                premiumPreviewFragment.k0 = true;
+                bm3Var11.presentFragment(premiumPreviewFragment);
+                bm.g3(new bj3(bm3Var11, (byte) 20), 250L);
+                return;
+            case 19:
+                this.b.G4();
+                return;
+            case 20:
+                this.b.i4();
+                return;
+            case 21:
+                bm3 bm3Var12 = this.b;
+                PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, "dialogs_hint");
+                premiumPreviewFragment2.k0 = true;
+                bm3Var12.presentFragment(premiumPreviewFragment2);
+                bm.g3(new bj3(bm3Var12, (byte) 3), 250L);
+                return;
+            case 22:
+                bm3 bm3Var13 = this.b;
+                bm3Var13.presentFragment(new i81());
+                bm.g3(new bj3(bm3Var13, (byte) 1), 250L);
+                return;
+            case 23:
+                this.b.F4();
+                return;
+            case 24:
+                this.b.v4();
+                return;
+            case 25:
+                this.b.j4();
+                return;
+            case 26:
+                bm3 bm3Var14 = this.b;
+                v11.u(bm3Var14.getParentActivity(), bm3Var14.getMessagesController().n4.z2.f);
+                return;
+            case 27:
+                this.b.k4();
                 return;
             default:
-                z31.e();
-                xl3Var.presentFragment(new SessionsActivity(0));
+                this.b.P3();
                 return;
         }
     }

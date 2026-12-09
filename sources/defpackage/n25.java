@@ -1,25 +1,17 @@
 package defpackage;
-public final class n25 implements Runnable {
-    public int a;
-    public int b;
-    public final q5a c;
-    public final t25 d;
 
-    public n25(t25 t25Var, q5a q5aVar) {
-        this.d = t25Var;
-        this.c = q5aVar;
+import android.content.Context;
+public final class n25 extends yca {
+    public final a35 q2;
+
+    public n25(a35 a35Var, Context context, int i, r15 r15Var, long j, g25 g25Var) {
+        super(context, i, null, r15Var, j, g25Var, false, false);
+        this.q2 = a35Var;
     }
 
     @Override
-    public final void run() {
-        q5a q5aVar = this.c;
-        int scrollX = q5aVar.getScrollX();
-        int scrollY = q5aVar.getScrollY();
-        t25 t25Var = this.d;
-        t25Var.k = (scrollX - this.a) + t25Var.k;
-        t25Var.l = (scrollY - this.b) + t25Var.l;
-        this.a = scrollX;
-        this.b = scrollY;
-        t25Var.g++;
+    public final m41 U0() {
+        a35 a35Var = this.q2;
+        return new m41(a35Var.c, a35Var.H0);
     }
 }

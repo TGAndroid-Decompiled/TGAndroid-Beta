@@ -1,103 +1,89 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class c02 extends qj8 {
-    public boolean a;
-    public final ct6 b;
-    public final File c;
-    public final d02 d;
+public final class c02 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final byte b;
+    public final FrameLayout c;
 
-    public c02(d02 d02Var, ct6 ct6Var, File file) {
-        this.d = d02Var;
-        this.b = ct6Var;
-        this.c = file;
+    public c02(FrameLayout frameLayout, int i, byte b) {
+        this.a = b;
+        this.c = frameLayout;
+        this.b = i;
     }
 
     @Override
-    public final void F() {
-        if (!this.a) {
-            try {
-                this.c.delete();
-            } catch (Throwable unused) {
-            }
-        }
-    }
-
-    @Override
-    public final void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2) {
-        String str;
-        k97 threadMessage;
-        gca gcaVar;
-        String str2;
-        gw1 gw1Var;
-        ChatActivityEnterView chatActivityEnterView = this.d.g2;
-        vv1 vv1Var = chatActivityEnterView.K3;
-        if (vv1Var != null && (gw1Var = chatActivityEnterView.E3) != null && vv1Var.f) {
-            gw1Var.vc();
-            return;
-        }
-        ArrayList arrayList = new ArrayList();
-        ?? obj = new Object();
-        ct6 ct6Var = this.b;
-        if (!ct6Var.b && (str2 = ct6Var.h) != null) {
-            obj.c = str2;
-        } else {
-            String str3 = ct6Var.I;
-            if (str3 != null) {
-                obj.c = str3;
-            }
-        }
-        obj.e = ct6Var.c;
-        obj.p = ct6Var.d();
-        obj.o = ct6Var.b;
-        obj.q = ct6Var.i();
-        obj.z = ct6Var.m;
-        obj.A = ct6Var.P;
-        CharSequence charSequence = ct6Var.a;
-        if (charSequence != null) {
-            str = charSequence.toString();
-        } else {
-            str = null;
-        }
-        obj.d = str;
-        obj.i = ct6Var.n;
-        obj.j = ct6Var.r;
-        obj.h = ct6Var.x;
-        obj.k = lmcVar;
-        obj.r = true;
-        arrayList.add(obj);
-        ct6Var.e();
-        this.a = true;
-        boolean h = vea.h(obj.d);
-        k5 k5Var = chatActivityEnterView.S;
-        wb7 wb7Var = null;
-        long j = chatActivityEnterView.F3;
-        k97 k97Var = chatActivityEnterView.I3;
-        threadMessage = chatActivityEnterView.getThreadMessage();
-        vv1 vv1Var2 = chatActivityEnterView.K3;
-        k97 k97Var2 = chatActivityEnterView.O2;
-        gw1 gw1Var2 = chatActivityEnterView.E3;
-        if (gw1Var2 != null) {
-            gcaVar = gw1Var2.X6();
-        } else {
-            gcaVar = null;
-        }
-        long sendMonoForumPeerId = chatActivityEnterView.getSendMonoForumPeerId();
-        gw1 gw1Var3 = chatActivityEnterView.E3;
-        if (gw1Var3 != null) {
-            wb7Var = gw1Var3.y5;
-        }
-        vea.W(k5Var, arrayList, j, k97Var, threadMessage, null, vv1Var2, false, false, k97Var2, null, z, i2, i3, h, null, gcaVar, 0L, false, 0L, sendMonoForumPeerId, wb7Var, null, false);
-        e02 e02Var = chatActivityEnterView.O3;
-        if (e02Var != null) {
-            e02Var.v(null, true, i2, i3, 0L);
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        int i2;
+        byte b = this.a;
+        int i3 = 0;
+        byte b2 = this.b;
+        FrameLayout frameLayout = this.c;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) frameLayout;
+                if (b2 == 0) {
+                    chatActivityEnterView.p3 = 0;
+                }
+                chatActivityEnterView.W0 = null;
+                chatActivityEnterView.w2.setTranslationY(0.0f);
+                chatActivityEnterView.w2.setVisibility(8);
+                chatActivityEnterView.z4.e();
+                i02 i02Var = chatActivityEnterView.O3;
+                if (i02Var != null) {
+                    i02Var.n(0.0f);
+                }
+                chatActivityEnterView.requestLayout();
+                return;
+            case 1:
+                s34 s34Var = (s34) frameLayout;
+                ps8 ps8Var = s34Var.r;
+                if (b2 == 1) {
+                    i = 0;
+                } else {
+                    i = 8;
+                }
+                ps8Var.setVisibility(i);
+                TextView textView = s34Var.h;
+                if (b2 == 2) {
+                    i2 = 0;
+                } else {
+                    i2 = 8;
+                }
+                textView.setVisibility(i2);
+                TextView textView2 = s34Var.n;
+                if (b2 != 3) {
+                    i3 = 8;
+                }
+                textView2.setVisibility(i3);
+                return;
+            default:
+                mh5 mh5Var = (mh5) frameLayout;
+                if (!mh5Var.c()) {
+                    mh5Var.b(b2);
+                }
+                mh5Var.e0 = null;
+                return;
         }
     }
 
     @Override
-    public final boolean h() {
-        return false;
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                s34 s34Var = (s34) this.c;
+                s34Var.r.setVisibility(0);
+                s34Var.h.setVisibility(0);
+                s34Var.n.setVisibility(0);
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 }

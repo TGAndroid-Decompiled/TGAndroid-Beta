@@ -1,151 +1,800 @@
 package defpackage;
 
+import android.net.Uri;
+import android.text.TextUtils;
+import java.io.IOException;
+import java.math.RoundingMode;
+import java.util.ArrayList;
 import java.util.List;
-public final class k83 extends uzb {
-    public final long e;
-    public final long f;
-    public final long g;
-    public final int h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final d83 l;
-    public final tx6 m;
-    public final nx6 n;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.xml.sax.helpers.DefaultHandler;
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlPullParserException;
+import org.xmlpull.v1.XmlPullParserFactory;
+public final class k83 extends DefaultHandler implements d68 {
+    public static final Pattern b = Pattern.compile("(\\d+)(?:/(\\d+))?");
+    public static final Pattern c = Pattern.compile("CC([1-4])=.*");
+    public static final Pattern d = Pattern.compile("([1-9]|[1-5][0-9]|6[0-3])=.*");
+    public static final int[] e = {2, 1, 2, 2, 2, 2, 1, 2, 2, 1, 1, 1, 1, 2, 1, 1, 2, 2, 2};
+    public static final int[] f = {-1, 1, 2, 3, 4, 5, 6, 8, 2, 3, 4, 7, 8, 24, 8, 12, 10, 12, 14, 12, 14};
+    public final XmlPullParserFactory a;
 
-    public k83(long j, long j2, long j3, int i, long j4, long j5, long j6, d83 d83Var, tx6 tx6Var, nx6 nx6Var) {
-        boolean z;
-        boolean z2 = d83Var.d;
-        if (nx6Var != null) {
-            z = true;
-        } else {
-            z = false;
+    public k83() {
+        try {
+            this.a = XmlPullParserFactory.newInstance();
+        } catch (XmlPullParserException e2) {
+            ffc.g("Couldn't create XmlPullParserFactory instance", e2);
+            throw null;
         }
-        u4f.p(z2 == z);
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = i;
-        this.i = j4;
-        this.j = j5;
-        this.k = j6;
-        this.l = d83Var;
-        this.m = tx6Var;
-        this.n = nx6Var;
     }
 
-    @Override
-    public final int b(Object obj) {
-        int intValue;
-        if (!(obj instanceof Integer) || (intValue = ((Integer) obj).intValue() - this.h) < 0 || intValue >= h()) {
+    public static long a(ArrayList arrayList, long j, long j2, int i, long j3) {
+        int i2;
+        if (i >= 0) {
+            i2 = i + 1;
+        } else {
+            String str = wkc.a;
+            i2 = (int) ((((j3 - j) + j2) - 1) / j2);
+        }
+        for (int i3 = 0; i3 < i2; i3++) {
+            arrayList.add(new i7a(j, j2));
+            j += j2;
+        }
+        return j;
+    }
+
+    public static void b(XmlPullParser xmlPullParser) {
+        if (xmlPullParser.getEventType() == 2) {
+            int i = 1;
+            while (i != 0) {
+                xmlPullParser.next();
+                if (xmlPullParser.getEventType() == 2) {
+                    i++;
+                } else if (xmlPullParser.getEventType() == 3) {
+                    i--;
+                }
+            }
+        }
+    }
+
+    public static int c(org.xmlpull.v1.XmlPullParser r12, java.lang.String r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k83.c(org.xmlpull.v1.XmlPullParser, java.lang.String):int");
+    }
+
+    public static long d(XmlPullParser xmlPullParser, long j) {
+        String attributeValue = xmlPullParser.getAttributeValue(null, "availabilityTimeOffset");
+        if (attributeValue == null) {
+            return j;
+        }
+        if ("INF".equals(attributeValue)) {
+            return Long.MAX_VALUE;
+        }
+        return Float.parseFloat(attributeValue) * 1000000.0f;
+    }
+
+    public static ArrayList e(XmlPullParser xmlPullParser, ArrayList arrayList, boolean z) {
+        int i;
+        int i2;
+        String str;
+        String attributeValue = xmlPullParser.getAttributeValue(null, "dvb:priority");
+        if (attributeValue != null) {
+            i = Integer.parseInt(attributeValue);
+        } else if (z) {
+            i = 1;
+        } else {
+            i = Integer.MIN_VALUE;
+        }
+        String attributeValue2 = xmlPullParser.getAttributeValue(null, "dvb:weight");
+        if (attributeValue2 != null) {
+            i2 = Integer.parseInt(attributeValue2);
+        } else {
+            i2 = 1;
+        }
+        String attributeValue3 = xmlPullParser.getAttributeValue(null, "serviceLocation");
+        String str2 = "";
+        do {
+            xmlPullParser.next();
+            if (xmlPullParser.getEventType() == 4) {
+                str2 = xmlPullParser.getText();
+            } else {
+                b(xmlPullParser);
+            }
+        } while (!xcf.b(xmlPullParser, "BaseURL"));
+        if (str2 != null && tbf.a(str2)[0] != -1) {
+            if (attributeValue3 == null) {
+                attributeValue3 = str2;
+            }
+            return z1f.a(new fi0(i, i2, str2, attributeValue3));
+        }
+        ArrayList arrayList2 = new ArrayList();
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            fi0 fi0Var = (fi0) arrayList.get(i3);
+            String c2 = tbf.c(fi0Var.a, str2);
+            if (attributeValue3 == null) {
+                str = c2;
+            } else {
+                str = attributeValue3;
+            }
+            if (z) {
+                i = fi0Var.c;
+                i2 = fi0Var.d;
+                str = fi0Var.b;
+            }
+            arrayList2.add(new fi0(i, i2, c2, str));
+        }
+        return arrayList2;
+    }
+
+    public static android.util.Pair f(org.xmlpull.v1.XmlPullParser r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k83.f(org.xmlpull.v1.XmlPullParser):android.util.Pair");
+    }
+
+    public static int g(XmlPullParser xmlPullParser) {
+        String attributeValue = xmlPullParser.getAttributeValue(null, "contentType");
+        if (!TextUtils.isEmpty(attributeValue)) {
+            if ("audio".equals(attributeValue)) {
+                return 1;
+            }
+            if ("video".equals(attributeValue)) {
+                return 2;
+            }
+            if ("text".equals(attributeValue)) {
+                return 3;
+            }
+            if ("image".equals(attributeValue)) {
+                return 4;
+            }
             return -1;
         }
-        return intValue;
+        return -1;
     }
 
-    @Override
-    public final rzb f(int i, rzb rzbVar, boolean z) {
-        String str;
-        Integer num;
-        u4f.j(i, h());
-        d83 d83Var = this.l;
-        if (z) {
-            str = d83Var.b(i).a;
-            num = Integer.valueOf(this.h + i);
-        } else {
-            str = null;
-            num = null;
+    public static dh3 h(XmlPullParser xmlPullParser, String str) {
+        String str2 = null;
+        String attributeValue = xmlPullParser.getAttributeValue(null, "schemeIdUri");
+        if (attributeValue == null) {
+            attributeValue = "";
         }
-        long d = d83Var.d(i);
-        long T = dkc.T(d83Var.b(i).b - d83Var.b(0).b) - this.i;
-        ga gaVar = ga.c;
-        rzbVar.h(str, num, 0, d, T, false);
-        return rzbVar;
+        String attributeValue2 = xmlPullParser.getAttributeValue(null, "value");
+        if (attributeValue2 == null) {
+            attributeValue2 = null;
+        }
+        String attributeValue3 = xmlPullParser.getAttributeValue(null, "id");
+        if (attributeValue3 != null) {
+            str2 = attributeValue3;
+        }
+        do {
+            xmlPullParser.next();
+        } while (!xcf.b(xmlPullParser, str));
+        return new dh3(attributeValue, attributeValue2, str2);
     }
 
-    @Override
-    public final int h() {
-        return this.l.l.size();
+    public static long i(XmlPullParser xmlPullParser, String str, long j) {
+        double d2;
+        double d3;
+        double d4;
+        double d5;
+        double d6;
+        String attributeValue = xmlPullParser.getAttributeValue(null, str);
+        if (attributeValue == null) {
+            return j;
+        }
+        Matcher matcher = wkc.e.matcher(attributeValue);
+        if (matcher.matches()) {
+            boolean isEmpty = TextUtils.isEmpty(matcher.group(1));
+            String group = matcher.group(3);
+            double d7 = 0.0d;
+            if (group != null) {
+                d2 = Double.parseDouble(group) * 3.1556908E7d;
+            } else {
+                d2 = 0.0d;
+            }
+            String group2 = matcher.group(5);
+            if (group2 != null) {
+                d3 = Double.parseDouble(group2) * 2629739.0d;
+            } else {
+                d3 = 0.0d;
+            }
+            double d8 = d2 + d3;
+            String group3 = matcher.group(7);
+            if (group3 != null) {
+                d4 = Double.parseDouble(group3) * 86400.0d;
+            } else {
+                d4 = 0.0d;
+            }
+            double d9 = d8 + d4;
+            String group4 = matcher.group(10);
+            if (group4 != null) {
+                d5 = Double.parseDouble(group4) * 3600.0d;
+            } else {
+                d5 = 0.0d;
+            }
+            double d10 = d9 + d5;
+            String group5 = matcher.group(12);
+            if (group5 != null) {
+                d6 = Double.parseDouble(group5) * 60.0d;
+            } else {
+                d6 = 0.0d;
+            }
+            double d11 = d10 + d6;
+            String group6 = matcher.group(14);
+            if (group6 != null) {
+                d7 = Double.parseDouble(group6);
+            }
+            long j2 = (long) ((d11 + d7) * 1000.0d);
+            if (!isEmpty) {
+                return -j2;
+            }
+            return j2;
+        }
+        return (long) (Double.parseDouble(attributeValue) * 3600.0d * 1000.0d);
     }
 
-    @Override
-    public final Object l(int i) {
-        u4f.j(i, h());
-        return Integer.valueOf(this.h + i);
-    }
-
-    @Override
-    public final tzb m(int i, tzb tzbVar, long j) {
-        boolean z;
-        long j2;
-        boolean z2;
-        boolean z3;
-        long j3;
-        n83 b;
-        u4f.j(i, 1);
-        d83 d83Var = this.l;
-        boolean z4 = d83Var.d;
-        long j4 = this.k;
-        if (z4 && d83Var.e != -9223372036854775807L && d83Var.b == -9223372036854775807L) {
-            long j5 = 0;
-            if (j > 0) {
-                j4 += j;
-                if (j4 > this.j) {
-                    z = true;
-                    z2 = false;
-                    j4 = -9223372036854775807L;
-                    j2 = -9223372036854775807L;
-                    Object obj = tzb.p;
-                    if (!d83Var.d && d83Var.e != j2 && d83Var.b == j2) {
-                        z3 = z;
-                    } else {
-                        z3 = z2;
-                    }
-                    tzbVar.b(obj, this.m, d83Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
-                    return tzbVar;
+    public static float j(XmlPullParser xmlPullParser, float f2) {
+        String attributeValue = xmlPullParser.getAttributeValue(null, "frameRate");
+        if (attributeValue != null) {
+            Matcher matcher = b.matcher(attributeValue);
+            if (matcher.matches()) {
+                int parseInt = Integer.parseInt(matcher.group(1));
+                String group = matcher.group(2);
+                if (!TextUtils.isEmpty(group)) {
+                    return parseInt / Integer.parseInt(group);
                 }
+                return parseInt;
             }
-            long j6 = this.i + j4;
-            long d = d83Var.d(0);
-            int i2 = 0;
-            while (i2 < d83Var.l.size() - 1 && j6 >= d) {
-                j6 -= d;
-                i2++;
-                d = d83Var.d(i2);
+        }
+        return f2;
+    }
+
+    public static defpackage.i83 k(org.xmlpull.v1.XmlPullParser r161, android.net.Uri r162) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k83.k(org.xmlpull.v1.XmlPullParser, android.net.Uri):i83");
+    }
+
+    public static ua9 l(XmlPullParser xmlPullParser, String str, String str2) {
+        long j;
+        long j2;
+        String attributeValue = xmlPullParser.getAttributeValue(null, str);
+        String attributeValue2 = xmlPullParser.getAttributeValue(null, str2);
+        if (attributeValue2 != null) {
+            String[] split = attributeValue2.split("-");
+            j = Long.parseLong(split[0]);
+            if (split.length == 2) {
+                j2 = (Long.parseLong(split[1]) - j) + 1;
+                return new ua9(j, j2, attributeValue);
             }
-            kd8 b2 = d83Var.b(i2);
-            List list = b2.c;
-            z = true;
-            int size = list.size();
-            j2 = -9223372036854775807L;
-            int i3 = 0;
-            while (true) {
-                if (i3 < size) {
-                    j3 = j5;
-                    if (((ha) list.get(i3)).b == 2) {
+        } else {
+            j = 0;
+        }
+        j2 = -1;
+        return new ua9(j, j2, attributeValue);
+    }
+
+    public static int m(String str) {
+        if (str != null) {
+            char c2 = 65535;
+            switch (str.hashCode()) {
+                case -2060497896:
+                    if (str.equals("subtitle")) {
+                        c2 = 0;
                         break;
                     }
-                    i3++;
-                    j5 = j3;
-                } else {
-                    j3 = j5;
-                    i3 = -1;
+                    break;
+                case -1724546052:
+                    if (str.equals("description")) {
+                        c2 = 1;
+                        break;
+                    }
+                    break;
+                case -1580883024:
+                    if (str.equals("enhanced-audio-intelligibility")) {
+                        c2 = 2;
+                        break;
+                    }
+                    break;
+                case -1574842690:
+                    if (str.equals("forced_subtitle")) {
+                        c2 = 3;
+                        break;
+                    }
+                    break;
+                case -1408024454:
+                    if (str.equals("alternate")) {
+                        c2 = 4;
+                        break;
+                    }
+                    break;
+                case -1396432756:
+                    if (str.equals("forced-subtitle")) {
+                        c2 = 5;
+                        break;
+                    }
+                    break;
+                case 99825:
+                    if (str.equals("dub")) {
+                        c2 = 6;
+                        break;
+                    }
+                    break;
+                case 3343801:
+                    if (str.equals("main")) {
+                        c2 = 7;
+                        break;
+                    }
+                    break;
+                case 3530173:
+                    if (str.equals("sign")) {
+                        c2 = '\b';
+                        break;
+                    }
+                    break;
+                case 552573414:
+                    if (str.equals("caption")) {
+                        c2 = '\t';
+                        break;
+                    }
+                    break;
+                case 899152809:
+                    if (str.equals("commentary")) {
+                        c2 = '\n';
+                        break;
+                    }
+                    break;
+                case 1629013393:
+                    if (str.equals("emergency")) {
+                        c2 = 11;
+                        break;
+                    }
+                    break;
+                case 1855372047:
+                    if (str.equals("supplementary")) {
+                        c2 = '\f';
+                        break;
+                    }
+                    break;
+            }
+            switch (c2) {
+                case 0:
+                case 3:
+                case 5:
+                    return 128;
+                case 1:
+                    return 512;
+                case 2:
+                    return 2048;
+                case 4:
+                    return 2;
+                case 6:
+                    return 16;
+                case 7:
+                    return 1;
+                case '\b':
+                    return 256;
+                case '\t':
+                    return 64;
+                case '\n':
+                    return 8;
+                case 11:
+                    return 32;
+                case '\f':
+                    return 4;
+            }
+        }
+        return 0;
+    }
+
+    public static int n(ArrayList arrayList) {
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (t0e.a("http://dashif.org/guidelines/trickmode", ((dh3) arrayList.get(i2)).a)) {
+                i = 16384;
+            }
+        }
+        return i;
+    }
+
+    public static j7a o(XmlPullParser xmlPullParser, j7a j7aVar) {
+        long j;
+        long j2;
+        long j3;
+        if (j7aVar != null) {
+            j = j7aVar.b;
+        } else {
+            j = 1;
+        }
+        ua9 ua9Var = null;
+        String attributeValue = xmlPullParser.getAttributeValue(null, "timescale");
+        if (attributeValue != null) {
+            j = Long.parseLong(attributeValue);
+        }
+        long j4 = j;
+        long j5 = 0;
+        if (j7aVar != null) {
+            j2 = j7aVar.c;
+        } else {
+            j2 = 0;
+        }
+        String attributeValue2 = xmlPullParser.getAttributeValue(null, "presentationTimeOffset");
+        if (attributeValue2 != null) {
+            j2 = Long.parseLong(attributeValue2);
+        }
+        long j6 = j2;
+        if (j7aVar != null) {
+            j3 = j7aVar.d;
+            j5 = j7aVar.e;
+        } else {
+            j3 = 0;
+        }
+        String attributeValue3 = xmlPullParser.getAttributeValue(null, "indexRange");
+        if (attributeValue3 != null) {
+            String[] split = attributeValue3.split("-");
+            j3 = Long.parseLong(split[0]);
+            j5 = (Long.parseLong(split[1]) - j3) + 1;
+        }
+        long j7 = j5;
+        long j8 = j3;
+        if (j7aVar != null) {
+            ua9Var = j7aVar.a;
+        }
+        while (true) {
+            xmlPullParser.next();
+            if (xcf.c(xmlPullParser, "Initialization")) {
+                ua9Var = l(xmlPullParser, "sourceURL", "range");
+            } else {
+                b(xmlPullParser);
+            }
+            ua9 ua9Var2 = ua9Var;
+            if (xcf.b(xmlPullParser, "SegmentBase")) {
+                return new j7a(ua9Var2, j4, j6, j8, j7);
+            }
+            ua9Var = ua9Var2;
+        }
+    }
+
+    public static g7a p(XmlPullParser xmlPullParser, g7a g7aVar, long j, long j2, long j3, long j4, long j5) {
+        long j6;
+        long j7;
+        long j8;
+        long j9;
+        long j10;
+        long j11 = 1;
+        if (g7aVar != null) {
+            j6 = g7aVar.b;
+        } else {
+            j6 = 1;
+        }
+        ArrayList arrayList = null;
+        String attributeValue = xmlPullParser.getAttributeValue(null, "timescale");
+        if (attributeValue != null) {
+            j6 = Long.parseLong(attributeValue);
+        }
+        long j12 = j6;
+        if (g7aVar != null) {
+            j7 = g7aVar.c;
+        } else {
+            j7 = 0;
+        }
+        String attributeValue2 = xmlPullParser.getAttributeValue(null, "presentationTimeOffset");
+        if (attributeValue2 != null) {
+            j7 = Long.parseLong(attributeValue2);
+        }
+        long j13 = j7;
+        if (g7aVar != null) {
+            j8 = g7aVar.e;
+        } else {
+            j8 = -9223372036854775807L;
+        }
+        String attributeValue3 = xmlPullParser.getAttributeValue(null, "duration");
+        if (attributeValue3 != null) {
+            j8 = Long.parseLong(attributeValue3);
+        }
+        long j14 = j8;
+        if (g7aVar != null) {
+            j11 = g7aVar.d;
+        }
+        String attributeValue4 = xmlPullParser.getAttributeValue(null, "startNumber");
+        if (attributeValue4 != null) {
+            j11 = Long.parseLong(attributeValue4);
+        }
+        long j15 = j11;
+        if (j4 == -9223372036854775807L) {
+            j9 = j3;
+        } else {
+            j9 = j4;
+        }
+        if (j9 == Long.MAX_VALUE) {
+            j10 = -9223372036854775807L;
+        } else {
+            j10 = j9;
+        }
+        ua9 ua9Var = null;
+        ArrayList arrayList2 = null;
+        do {
+            xmlPullParser.next();
+            if (xcf.c(xmlPullParser, "Initialization")) {
+                ua9Var = l(xmlPullParser, "sourceURL", "range");
+            } else if (xcf.c(xmlPullParser, "SegmentTimeline")) {
+                arrayList2 = r(xmlPullParser, j12, j2);
+            } else if (xcf.c(xmlPullParser, "SegmentURL")) {
+                if (arrayList == null) {
+                    arrayList = new ArrayList();
+                }
+                arrayList.add(l(xmlPullParser, "media", "mediaRange"));
+            } else {
+                b(xmlPullParser);
+            }
+        } while (!xcf.b(xmlPullParser, "SegmentList"));
+        if (g7aVar != null) {
+            if (ua9Var == null) {
+                ua9Var = g7aVar.a;
+            }
+            if (arrayList2 == null) {
+                arrayList2 = g7aVar.f;
+            }
+            if (arrayList == null) {
+                arrayList = g7aVar.j;
+            }
+        }
+        return new g7a(ua9Var, j12, j13, j15, j14, arrayList2, j10, arrayList, wkc.T(j5), wkc.T(j));
+    }
+
+    public static h7a q(XmlPullParser xmlPullParser, h7a h7aVar, List list, long j, long j2, long j3, long j4, long j5) {
+        long j6;
+        long j7;
+        long j8;
+        long j9;
+        long j10;
+        long j11;
+        kv9 kv9Var;
+        kv9 kv9Var2;
+        long j12 = 1;
+        if (h7aVar != null) {
+            j6 = h7aVar.b;
+        } else {
+            j6 = 1;
+        }
+        ua9 ua9Var = null;
+        String attributeValue = xmlPullParser.getAttributeValue(null, "timescale");
+        if (attributeValue != null) {
+            j6 = Long.parseLong(attributeValue);
+        }
+        long j13 = j6;
+        if (h7aVar != null) {
+            j7 = h7aVar.c;
+        } else {
+            j7 = 0;
+        }
+        String attributeValue2 = xmlPullParser.getAttributeValue(null, "presentationTimeOffset");
+        if (attributeValue2 != null) {
+            j7 = Long.parseLong(attributeValue2);
+        }
+        long j14 = j7;
+        if (h7aVar != null) {
+            j8 = h7aVar.e;
+        } else {
+            j8 = -9223372036854775807L;
+        }
+        String attributeValue3 = xmlPullParser.getAttributeValue(null, "duration");
+        if (attributeValue3 != null) {
+            j8 = Long.parseLong(attributeValue3);
+        }
+        long j15 = j8;
+        if (h7aVar != null) {
+            j12 = h7aVar.d;
+        }
+        String attributeValue4 = xmlPullParser.getAttributeValue(null, "startNumber");
+        if (attributeValue4 != null) {
+            j12 = Long.parseLong(attributeValue4);
+        }
+        long j16 = j12;
+        int i = 0;
+        while (true) {
+            if (i < list.size()) {
+                dh3 dh3Var = (dh3) list.get(i);
+                if (t0e.a("http://dashif.org/guidelines/last-segment-number", dh3Var.a)) {
+                    j9 = Long.parseLong(dh3Var.b);
                     break;
                 }
+                i++;
+            } else {
+                j9 = -1;
+                break;
             }
-            if (i3 != -1 && (b = ((wi9) ((ha) b2.c.get(i3)).c.get(0)).b()) != null && b.V(d) != j3) {
-                j4 = (b.e(b.D(j6, d)) + j4) - j6;
-            }
+        }
+        long j17 = j9;
+        if (j4 == -9223372036854775807L) {
+            j10 = j3;
         } else {
-            z = true;
-            j2 = -9223372036854775807L;
+            j10 = j4;
         }
-        z2 = false;
-        Object obj2 = tzb.p;
-        if (!d83Var.d) {
+        if (j10 == Long.MAX_VALUE) {
+            j11 = -9223372036854775807L;
+        } else {
+            j11 = j10;
         }
-        z3 = z2;
-        tzbVar.b(obj2, this.m, d83Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
-        return tzbVar;
+        if (h7aVar != null) {
+            kv9Var = h7aVar.k;
+        } else {
+            kv9Var = null;
+        }
+        kv9 s = s(xmlPullParser, "media", kv9Var);
+        if (h7aVar != null) {
+            kv9Var2 = h7aVar.j;
+        } else {
+            kv9Var2 = null;
+        }
+        kv9 s2 = s(xmlPullParser, "initialization", kv9Var2);
+        ArrayList arrayList = null;
+        do {
+            xmlPullParser.next();
+            if (xcf.c(xmlPullParser, "Initialization")) {
+                ua9Var = l(xmlPullParser, "sourceURL", "range");
+            } else if (xcf.c(xmlPullParser, "SegmentTimeline")) {
+                arrayList = r(xmlPullParser, j13, j2);
+            } else {
+                b(xmlPullParser);
+            }
+        } while (!xcf.b(xmlPullParser, "SegmentTemplate"));
+        if (h7aVar != null) {
+            if (ua9Var == null) {
+                ua9Var = h7aVar.a;
+            }
+            if (arrayList == null) {
+                arrayList = h7aVar.f;
+            }
+        }
+        return new h7a(ua9Var, j13, j14, j16, j17, j15, arrayList, j11, s2, s, wkc.T(j5), wkc.T(j));
+    }
+
+    public static ArrayList r(XmlPullParser xmlPullParser, long j, long j2) {
+        long parseLong;
+        long j3;
+        ArrayList arrayList = new ArrayList();
+        long j4 = 0;
+        long j5 = -9223372036854775807L;
+        boolean z = false;
+        int i = 0;
+        do {
+            xmlPullParser.next();
+            if (xcf.c(xmlPullParser, "S")) {
+                String attributeValue = xmlPullParser.getAttributeValue(null, "t");
+                if (attributeValue == null) {
+                    parseLong = -9223372036854775807L;
+                } else {
+                    parseLong = Long.parseLong(attributeValue);
+                }
+                if (z) {
+                    int i2 = i;
+                    j3 = parseLong;
+                    j4 = a(arrayList, j4, j5, i2, j3);
+                } else {
+                    j3 = parseLong;
+                }
+                if (j3 != -9223372036854775807L) {
+                    j4 = j3;
+                }
+                String attributeValue2 = xmlPullParser.getAttributeValue(null, "d");
+                if (attributeValue2 == null) {
+                    j5 = -9223372036854775807L;
+                } else {
+                    j5 = Long.parseLong(attributeValue2);
+                }
+                String attributeValue3 = xmlPullParser.getAttributeValue(null, "r");
+                if (attributeValue3 == null) {
+                    i = 0;
+                } else {
+                    i = Integer.parseInt(attributeValue3);
+                }
+                z = true;
+            } else {
+                b(xmlPullParser);
+            }
+        } while (!xcf.b(xmlPullParser, "SegmentTimeline"));
+        if (z) {
+            String str = wkc.a;
+            a(arrayList, j4, j5, i, wkc.b0(j2, j, 1000L, RoundingMode.DOWN));
+        }
+        return arrayList;
+    }
+
+    public static kv9 s(XmlPullParser xmlPullParser, String str, kv9 kv9Var) {
+        String str2;
+        String attributeValue = xmlPullParser.getAttributeValue(null, str);
+        if (attributeValue != null) {
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            ArrayList arrayList3 = new ArrayList();
+            arrayList.add("");
+            int i = 0;
+            while (i < attributeValue.length()) {
+                int indexOf = attributeValue.indexOf("$", i);
+                char c2 = 65535;
+                if (indexOf == -1) {
+                    arrayList.set(arrayList2.size(), ((String) arrayList.get(arrayList2.size())) + attributeValue.substring(i));
+                    i = attributeValue.length();
+                } else if (indexOf != i) {
+                    arrayList.set(arrayList2.size(), ((String) arrayList.get(arrayList2.size())) + attributeValue.substring(i, indexOf));
+                    i = indexOf;
+                } else if (attributeValue.startsWith("$$", i)) {
+                    arrayList.set(arrayList2.size(), ((String) arrayList.get(arrayList2.size())) + "$");
+                    i += 2;
+                } else {
+                    arrayList3.add("");
+                    int i2 = i + 1;
+                    int indexOf2 = attributeValue.indexOf("$", i2);
+                    String substring = attributeValue.substring(i2, indexOf2);
+                    if (substring.equals("RepresentationID")) {
+                        arrayList2.add(1);
+                    } else {
+                        int indexOf3 = substring.indexOf("%0");
+                        if (indexOf3 != -1) {
+                            str2 = substring.substring(indexOf3);
+                            if (!str2.endsWith("d") && !str2.endsWith("x") && !str2.endsWith("X")) {
+                                str2 = str2.concat("d");
+                            }
+                            substring = substring.substring(0, indexOf3);
+                        } else {
+                            str2 = "%01d";
+                        }
+                        switch (substring.hashCode()) {
+                            case -1950496919:
+                                if (substring.equals("Number")) {
+                                    c2 = 0;
+                                    break;
+                                }
+                                break;
+                            case 2606829:
+                                if (substring.equals("Time")) {
+                                    c2 = 1;
+                                    break;
+                                }
+                                break;
+                            case 38199441:
+                                if (substring.equals("Bandwidth")) {
+                                    c2 = 2;
+                                    break;
+                                }
+                                break;
+                        }
+                        switch (c2) {
+                            case 0:
+                                arrayList2.add(2);
+                                break;
+                            case 1:
+                                arrayList2.add(4);
+                                break;
+                            case 2:
+                                arrayList2.add(3);
+                                break;
+                            default:
+                                jh6.j("Invalid template: ".concat(attributeValue));
+                                return null;
+                        }
+                        arrayList3.set(arrayList2.size() - 1, str2);
+                    }
+                    arrayList.add("");
+                    i = indexOf2 + 1;
+                }
+            }
+            return new kv9(arrayList, arrayList2, arrayList3, (byte) 12);
+        }
+        return kv9Var;
+    }
+
+    @Override
+    public final Object w(Uri uri, u93 u93Var) {
+        try {
+            XmlPullParser newPullParser = this.a.newPullParser();
+            newPullParser.setInput(u93Var, null);
+            if (newPullParser.next() == 2 && "MPD".equals(newPullParser.getName())) {
+                return k(newPullParser, uri);
+            }
+            throw c68.b("inputStream does not contain a valid media presentation description", null);
+        } catch (XmlPullParserException e2) {
+            if (e2.getDetail() instanceof IOException) {
+                throw ((IOException) e2.getDetail());
+            }
+            throw c68.b(null, e2);
+        }
     }
 }

@@ -1,78 +1,118 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextUtils;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
-public final class nt implements mkc {
-    public final byte a;
-    public final o b;
+import java.util.Iterator;
+import java.util.Map;
+public final class nt implements Iterator, Map.Entry {
+    public int a;
+    public int b = -1;
+    public boolean c;
+    public final ot d;
 
-    public nt(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
+    public nt(ot otVar) {
+        this.d = otVar;
+        this.a = otVar.c - 1;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        o oVar = this.b;
-        switch (b) {
-            case 0:
-                b6 b6Var = oVar.r0;
-                float f = -((Integer) obj).intValue();
-                oVar.q0 = f;
-                b6Var.setTranslationY(((1.0f - oVar.a1) * ul.M(51.0f)) + f);
-                return;
-            case 1:
-                String str = (String) obj;
-                if (!TextUtils.isEmpty(str)) {
-                    oVar.i0.c0.setText(str);
-                    bu0 bu0Var = oVar.i0.c0;
-                    bu0Var.setSelection(bu0Var.getText().length());
-                    ul.G3(oVar.i0.c0);
-                    return;
+    public final boolean equals(Object obj) {
+        if (this.c) {
+            if (obj instanceof Map.Entry) {
+                Map.Entry entry = (Map.Entry) obj;
+                Object key = entry.getKey();
+                int i = this.b;
+                ot otVar = this.d;
+                if (hx5.a(key, otVar.f(i)) && hx5.a(entry.getValue(), otVar.i(this.b))) {
+                    return true;
                 }
-                return;
-            case 2:
-                String str2 = (String) obj;
-                if (oVar.M != null && str2 != null) {
-                    oVar.i0.k(false);
-                    if (q11.g(Uri.parse(str2), false, null)) {
-                        kx kxVar = oVar.L;
-                        if (kxVar != null) {
-                            kxVar.a(true);
-                        }
-                        q11.m(oVar.M, str2, false, false, null);
-                        return;
-                    } else if (!q11.n(oVar.M, str2, false)) {
-                        m mVar = oVar.v0[0];
-                        if (mVar != null && mVar.getWebView() != null) {
-                            oVar.v0[0].getWebView().loadUrl(str2);
-                            return;
-                        } else {
-                            q11.p(str2);
-                            return;
-                        }
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            default:
-                r11 r11Var = (r11) obj;
-                if (oVar.M != null && r11Var != null) {
-                    oVar.i0.k(false);
-                    m mVar2 = oVar.v0[0];
-                    if (mVar2 != null && mVar2.getWebView() != null) {
-                        oVar.v0[0].getWebView().d(r11Var.c, r11Var.d);
-                        return;
-                    } else {
-                        q11.p(r11Var.c);
-                        return;
-                    }
-                }
-                return;
+            }
+            return false;
         }
+        bqb.d("This container does not support retaining Map.Entry objects");
+        return false;
+    }
+
+    @Override
+    public final Object getKey() {
+        if (this.c) {
+            return this.d.f(this.b);
+        }
+        bqb.d("This container does not support retaining Map.Entry objects");
+        return null;
+    }
+
+    @Override
+    public final Object getValue() {
+        if (this.c) {
+            return this.d.i(this.b);
+        }
+        bqb.d("This container does not support retaining Map.Entry objects");
+        return null;
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.b < this.a) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        if (this.c) {
+            int i2 = this.b;
+            ot otVar = this.d;
+            Object f = otVar.f(i2);
+            Object i3 = otVar.i(this.b);
+            if (f == null) {
+                hashCode = 0;
+            } else {
+                hashCode = f.hashCode();
+            }
+            if (i3 != null) {
+                i = i3.hashCode();
+            }
+            return hashCode ^ i;
+        }
+        bqb.d("This container does not support retaining Map.Entry objects");
+        return 0;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            this.b++;
+            this.c = true;
+            return this;
+        }
+        pb5.o();
+        return null;
+    }
+
+    @Override
+    public final void remove() {
+        if (this.c) {
+            this.d.g(this.b);
+            this.b--;
+            this.a--;
+            this.c = false;
+            return;
+        }
+        bqb.b();
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        if (this.c) {
+            return this.d.h(this.b, obj);
+        }
+        bqb.d("This container does not support retaining Map.Entry objects");
+        return null;
+    }
+
+    public final String toString() {
+        return getKey() + "=" + getValue();
     }
 }

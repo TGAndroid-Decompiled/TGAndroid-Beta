@@ -1,91 +1,17 @@
 package defpackage;
-public abstract class u2f {
-    public static int a(ef1 ef1Var, int i, int i2, int i3) {
-        boolean z;
-        if (Math.max(Math.max(i, i2), i3) <= 31) {
-            z = true;
-        } else {
-            z = false;
-        }
-        u4f.f(z);
-        int i4 = (1 << i) - 1;
-        int i5 = (1 << i2) - 1;
-        kye.a(kye.a(i4, i5), 1 << i3);
-        if (ef1Var.b() >= i) {
-            int f = ef1Var.f(i);
-            if (f == i4) {
-                if (ef1Var.b() >= i2) {
-                    int f2 = ef1Var.f(i2);
-                    f += f2;
-                    if (f2 == i5) {
-                        if (ef1Var.b() < i3) {
-                            return -1;
-                        }
-                        return ef1Var.f(i3) + f;
-                    }
-                } else {
-                    return -1;
-                }
-            }
-            return f;
-        }
-        return -1;
+public final class u2f implements sy7 {
+    public static final u2f a = new Object();
+
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)));
     }
 
-    public static void b(ef1 ef1Var) {
-        ef1Var.n(3);
-        ef1Var.n(8);
-        boolean e = ef1Var.e();
-        boolean e2 = ef1Var.e();
-        if (e) {
-            ef1Var.n(5);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        if (e2) {
-            ef1Var.n(6);
-        }
-    }
-
-    public static void c(ef1 ef1Var) {
-        int i;
-        int f;
-        int f2 = ef1Var.f(2);
-        int i2 = 6;
-        if (f2 == 0) {
-            ef1Var.n(6);
-            return;
-        }
-        int i3 = 5;
-        int a = a(ef1Var, 5, 8, 16) + 1;
-        if (f2 == 1) {
-            ef1Var.n(a * 7);
-        } else if (f2 == 2) {
-            if (ef1Var.e()) {
-                i2 = 8;
-                i = 1;
-                i3 = 7;
-            } else {
-                i = 5;
-            }
-            int i4 = 0;
-            while (i4 < a) {
-                if (ef1Var.e()) {
-                    ef1Var.n(7);
-                    f = 0;
-                } else {
-                    if (ef1Var.f(2) == 3 && ef1Var.f(i3) * i != 0) {
-                        ef1Var.m();
-                    }
-                    f = ef1Var.f(i2) * i;
-                    if (f != 0 && f != 180) {
-                        ef1Var.m();
-                    }
-                    ef1Var.m();
-                }
-                if (f != 0 && f != 180 && ef1Var.e()) {
-                    i4++;
-                }
-                i4++;
-            }
-        }
+        throw new ClassCastException();
     }
 }

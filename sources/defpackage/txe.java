@@ -1,25 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
-public final class txe {
-    public static volatile txe a;
-    public static volatile txe b;
-    public static final txe c;
+public final class txe implements sy7 {
+    public static final txe a = new Object();
 
     static {
-        ?? obj = new Object();
-        Map map = Collections.EMPTY_MAP;
-        c = obj;
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)));
     }
 
-    public static void a() {
-        if (a == null) {
-            synchronized (txe.class) {
-                if (a == null) {
-                    a = c;
-                }
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

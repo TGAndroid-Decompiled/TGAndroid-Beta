@@ -11,7 +11,7 @@ import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
-public final class x8 implements lnb {
+public final class x8 implements hob {
     public CharSequence a;
     public CharSequence b;
     public Intent c;
@@ -30,12 +30,12 @@ public final class x8 implements lnb {
     public int p;
 
     @Override
-    public final lnb a(z67 z67Var) {
+    public final hob a(d87 d87Var) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final z67 b() {
+    public final d87 b() {
         return null;
     }
 
@@ -244,7 +244,7 @@ public final class x8 implements lnb {
     }
 
     @Override
-    public final lnb setContentDescription(CharSequence charSequence) {
+    public final hob setContentDescription(CharSequence charSequence) {
         this.j = charSequence;
         return this;
     }
@@ -325,7 +325,7 @@ public final class x8 implements lnb {
     }
 
     @Override
-    public final lnb setTooltipText(CharSequence charSequence) {
+    public final hob setTooltipText(CharSequence charSequence) {
         this.k = charSequence;
         return this;
     }

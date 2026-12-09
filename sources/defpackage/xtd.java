@@ -1,55 +1,48 @@
 package defpackage;
+public final class xtd implements dwd {
+    public final short a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class xtd extends c4 {
-    public static final Parcelable.Creator<xtd> CREATOR = new mtd((byte) 18);
-    public final boolean a;
-    public final long b;
-    public final long c;
-
-    public xtd(long j, long j2, boolean z) {
-        this.a = z;
-        this.b = j;
-        this.c = j2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof xtd) {
-            xtd xtdVar = (xtd) obj;
-            if (this.a == xtdVar.a && this.b == xtdVar.b && this.c == xtdVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("CollectForDebugParcelable[skipPersistentStorage: ");
-        sb.append(this.a);
-        sb.append(",collectForDebugStartTimeMillis: ");
-        sb.append(this.b);
-        sb.append(",collectForDebugExpiryTimeMillis: ");
-        return ez6.p(sb, this.c, "]");
+    public xtd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u6f.q(parcel, 2, 8);
-        parcel.writeLong(this.c);
-        u6f.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        u6f.s(parcel, r);
+    public final Class annotationType() {
+        return dwd.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof dwd) {
+                dwd dwdVar = (dwd) obj;
+                if (this.a == dwdVar.zza() && wvd.a.equals(dwdVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (wvd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + wvd.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final wvd zzb() {
+        return wvd.a;
     }
 }

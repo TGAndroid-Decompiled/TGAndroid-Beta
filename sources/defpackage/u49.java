@@ -1,44 +1,18 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.UUID;
-public final class u49 {
-    public final short a;
-    public final byte[] b;
-    public final Object c;
-    public final Object d;
+import java.util.HashMap;
+public abstract class u49 {
+    public static final c59 a;
 
-    public u49(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
-        List unmodifiableList;
-        this.c = str;
-        this.a = i2;
-        if (arrayList == null) {
-            unmodifiableList = Collections.EMPTY_LIST;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
-        }
-        this.d = unmodifiableList;
-        this.b = bArr;
-    }
-
-    public final int a() {
-        short s = this.a;
-        if (s != 2) {
-            if (s != 3) {
-                return 0;
-            }
-            return 512;
-        }
-        return 2048;
-    }
-
-    public u49(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
-        this.c = uuid;
-        this.a = i;
-        this.b = bArr;
-        this.d = uuidArr;
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(u49.class, r80.a);
+        hashMap2.remove(u49.class);
+        hashMap.put(rl7.class, q80.a);
+        hashMap2.remove(rl7.class);
+        hashMap.put(ql7.class, p80.a);
+        hashMap2.remove(ql7.class);
+        a = new c59(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

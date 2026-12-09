@@ -8,12 +8,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class d0 extends be9 {
+public final class d0 extends gf9 {
     public final Context c;
     public int d;
     public ArrayList e = new ArrayList();
     public ArrayList f = new ArrayList();
-    public j69 h;
+    public qz8 h;
     public String n;
     public final ThemeEditorView.EditorAlert r;
 
@@ -60,7 +60,7 @@ public final class d0 extends be9 {
     }
 
     @Override
-    public final boolean D(ef9 ef9Var) {
+    public final boolean D(ig9 ig9Var) {
         return true;
     }
 
@@ -81,39 +81,39 @@ public final class d0 extends be9 {
     }
 
     @Override
-    public final void t(ef9 ef9Var, int i) {
+    public final void t(ig9 ig9Var, int i) {
         int c;
-        if (ef9Var.f == 0) {
+        if (ig9Var.f == 0) {
             boolean z = true;
             int i2 = i - 1;
-            swb swbVar = (swb) ((ArrayList) this.e.get(i2)).get(0);
-            if (swbVar.e == svb.Ee) {
+            nxb nxbVar = (nxb) ((ArrayList) this.e.get(i2)).get(0);
+            if (nxbVar.e == nwb.Ee) {
                 c = 0;
             } else {
-                c = swbVar.c();
+                c = nxbVar.c();
             }
-            rsb rsbVar = (rsb) ef9Var.a;
-            rsbVar.a.setText((CharSequence) this.f.get(i2));
-            rsbVar.b = c;
+            ntb ntbVar = (ntb) ig9Var.a;
+            ntbVar.a.setText((CharSequence) this.f.get(i2));
+            ntbVar.b = c;
             if (c != 0) {
                 z = false;
             }
-            rsbVar.setWillNotDraw(z);
-            rsbVar.invalidate();
+            ntbVar.setWillNotDraw(z);
+            ntbVar.invalidate();
         }
     }
 
     @Override
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        View rsbVar;
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        View ntbVar;
         Context context = this.c;
         if (i != 0) {
-            rsbVar = new View(context);
-            rsbVar.setLayoutParams(new qe9(-1, ul.M(56.0f)));
+            ntbVar = new View(context);
+            ntbVar.setLayoutParams(new uf9(-1, bm.M(56.0f)));
         } else {
-            rsbVar = new rsb(context);
-            rsbVar.setLayoutParams(new qe9(-1, -2));
+            ntbVar = new ntb(context);
+            ntbVar.setLayoutParams(new uf9(-1, -2));
         }
-        return new ef9(rsbVar);
+        return new ig9(ntbVar);
     }
 }

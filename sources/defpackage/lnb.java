@@ -1,49 +1,25 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.view.MenuItem;
-public interface lnb extends MenuItem {
-    lnb a(z67 z67Var);
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public interface lnb {
+    boolean a();
 
-    z67 b();
+    void d(TextWatcher textWatcher);
 
-    @Override
-    int getAlphabeticModifiers();
+    EditTextBoldCursor getEditField();
 
-    @Override
-    CharSequence getContentDescription();
+    float getEditFieldBottomOffset();
 
-    @Override
-    ColorStateList getIconTintList();
+    Editable getEditText();
 
-    @Override
-    PorterDuff.Mode getIconTintMode();
+    CharSequence getFieldText();
 
-    @Override
-    int getNumericModifiers();
+    e getParentFragment();
 
-    @Override
-    CharSequence getTooltipText();
+    int getVisibility();
 
-    @Override
-    MenuItem setAlphabeticShortcut(char c, int i);
-
-    @Override
-    lnb setContentDescription(CharSequence charSequence);
-
-    @Override
-    MenuItem setIconTintList(ColorStateList colorStateList);
-
-    @Override
-    MenuItem setIconTintMode(PorterDuff.Mode mode);
-
-    @Override
-    MenuItem setNumericShortcut(char c, int i);
-
-    @Override
-    MenuItem setShortcut(char c, char c2, int i, int i2);
-
-    @Override
-    lnb setTooltipText(CharSequence charSequence);
+    void setFieldText(CharSequence charSequence);
 }

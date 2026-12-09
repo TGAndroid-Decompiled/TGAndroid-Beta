@@ -1,13 +1,24 @@
 package defpackage;
 public final class i94 {
-    public final l9c a;
-    public final int[] b;
+    public boolean a;
+    public on8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-    public i94(l9c l9cVar, int... iArr) {
-        if (iArr.length == 0) {
-            vnd.d("ETSDefinition", "Empty tracks are not allowed", new IllegalArgumentException());
+    public i94(on8 on8Var) {
+        this.b = on8Var;
+    }
+
+    public final void a(int i) {
+        boolean z;
+        boolean z2 = this.a;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        this.a = l9cVar;
-        this.b = iArr;
+        this.a = z2 | z;
+        this.c += i;
     }
 }

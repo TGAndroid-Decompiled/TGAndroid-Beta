@@ -1,33 +1,42 @@
 package defpackage;
-public final class nze extends ffe {
-    private static final nze zzb;
-    private int zzd;
-    private int zze;
 
-    static {
-        ?? ffeVar = new ffe();
-        zzb = ffeVar;
-        ffe.k(nze.class, ffeVar);
+import java.util.AbstractCollection;
+import java.util.Iterator;
+import java.util.List;
+public abstract class nze {
+    public static Object a(AbstractCollection abstractCollection, String str) {
+        Iterator it = abstractCollection.iterator();
+        if (it.hasNext()) {
+            return it.next();
+        }
+        return str;
     }
 
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new hde(zzb);
-                }
-                return new ffe();
+    public static Object b(Iterable iterable) {
+        Object next;
+        if (iterable instanceof List) {
+            List list = (List) iterable;
+            if (!list.isEmpty()) {
+                return nq1.o(1, list);
             }
-            return new xne(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", b4e.g});
+            pb5.o();
+            return null;
         }
-        return (byte) 1;
+        Iterator it = iterable.iterator();
+        do {
+            next = it.next();
+        } while (it.hasNext());
+        return next;
+    }
+
+    public static void c(List list, qr8 qr8Var, int i, int i2) {
+        for (int size = list.size() - 1; size > i2; size--) {
+            if (qr8Var.apply(list.get(size))) {
+                list.remove(size);
+            }
+        }
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            list.remove(i3);
+        }
     }
 }

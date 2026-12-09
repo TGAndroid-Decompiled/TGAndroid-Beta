@@ -1,168 +1,240 @@
 package defpackage;
-public final class eka extends hka {
-    public final byte f;
-    public final ika g;
 
-    public eka(ika ikaVar, byte b, boolean z) {
-        super(0);
-        this.f = b;
-        this.g = ikaVar;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class eka extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public boolean d;
+    public byte e;
+
+    public eka(Context context) {
+        super(context);
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        float f4;
+        int i5;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        lxb.X(textView, nwb.G6, null);
+        textView.setTextSize(1, 16.0f);
+        if (kh6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z = kh6.a0;
+        if (z) {
+            f = 16.0f;
+            i2 = 5;
+        } else {
+            i2 = 3;
+            f = 71.0f;
+        }
+        if (z) {
+            f2 = 71.0f;
+        } else {
+            f2 = 16.0f;
+        }
+        addView(textView, k1f.d(-2, -2.0f, i2, f, 10.0f, f2, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        lxb.X(textView2, nwb.z6, null);
+        js8.w(textView2, 1, 13.0f, 1, 1);
+        textView2.setSingleLine(true);
+        if (kh6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView2.setGravity(i3);
+        boolean z2 = kh6.a0;
+        if (z2) {
+            f3 = 16.0f;
+            i4 = 5;
+        } else {
+            i4 = 3;
+            f3 = 71.0f;
+        }
+        if (z2) {
+            f4 = 71.0f;
+        } else {
+            f4 = 16.0f;
+        }
+        addView(textView2, k1f.d(-2, -2.0f, i4, f3, 33.0f, f4, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        lxb.s(imageView, nwb.m6, null, PorterDuff.Mode.MULTIPLY);
+        if (kh6.a0) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        addView(imageView, k1f.d(48, 48.0f, i5, 10.0f, 8.0f, 10.0f, 0.0f));
     }
 
-    @Override
-    public final void a() {
-        byte b = this.f;
-        ika ikaVar = this.g;
-        switch (b) {
-            case 0:
-                zja zjaVar = ikaVar.h;
-                double atan2 = Math.atan2(zjaVar.c - zjaVar.j, zjaVar.b - zjaVar.i) + 3.141592653589793d;
-                zja zjaVar2 = ikaVar.h;
-                double d = zjaVar2.k / 5.5f;
-                this.d = zjaVar2.b + ((float) (Math.cos(atan2) * d));
-                this.e = ikaVar.h.c + ((float) (Math.sin(atan2) * d));
-                return;
-            case 1:
-                zja zjaVar3 = ikaVar.h;
-                float f = zjaVar3.c;
-                this.d = zjaVar3.b + zjaVar3.d;
-                this.e = f;
-                return;
-            case 2:
-                zja zjaVar4 = ikaVar.h;
-                float min = Math.min(zjaVar4.d, zjaVar4.e);
-                zja zjaVar5 = ikaVar.h;
-                this.d = (0.95105654f * min) + zjaVar5.b;
-                this.e = ((-0.309017f) * min) + zjaVar5.c;
-                return;
-            case 3:
-                zja zjaVar6 = ikaVar.h;
-                this.d = zjaVar6.b;
-                this.e = zjaVar6.c - Math.abs(zjaVar6.e);
-                return;
-            case 4:
-                zja zjaVar7 = ikaVar.h;
-                float f2 = zjaVar7.i;
-                float f3 = zjaVar7.j;
-                zjaVar7.i = f2;
-                zjaVar7.j = f3;
-                this.d = f2;
-                this.e = f3;
-                return;
-            default:
-                zja zjaVar8 = ikaVar.h;
-                this.d = zjaVar8.b;
-                this.e = zjaVar8.c;
-                return;
-        }
-    }
-
-    @Override
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        int i = 0;
-        ika ikaVar = this.g;
-        switch (b) {
-            case 0:
-                zja zjaVar = ikaVar.h;
-                double atan2 = Math.atan2(zjaVar.c - zjaVar.j, zjaVar.b - zjaVar.i) + 1.5707963267948966d;
-                zja zjaVar2 = ikaVar.h;
-                zja zjaVar3 = ikaVar.h;
-                float f3 = zjaVar3.b;
-                float f4 = zjaVar3.c;
-                ikaVar.getClass();
-                zjaVar3.k = Math.min((s1f.a(zjaVar2.b, zjaVar2.c, zjaVar2.i, zjaVar2.j) * 5.5f) / 2.0f, Math.max(100.0f, (-((float) ((Math.cos(atan2) * (f4 - f2)) - (Math.sin(atan2) * (f3 - f))))) * 5.5f));
-                a();
-                return;
-            case 1:
-                this.d = f;
-                this.e = f2;
-                zja zjaVar4 = ikaVar.h;
-                float a = s1f.a(zjaVar4.b, zjaVar4.c, f, f2);
-                zjaVar4.e = a;
-                zjaVar4.d = a;
-                return;
-            case 2:
-                zja zjaVar5 = ikaVar.h;
-                float a2 = s1f.a(zjaVar5.b, zjaVar5.c, f, f2);
-                zjaVar5.e = a2;
-                zjaVar5.d = a2;
-                zja zjaVar6 = ikaVar.h;
-                zjaVar6.h = (float) ((((float) Math.atan2(zjaVar6.c - f2, f - zjaVar6.b)) - 0.3141592653589793d) + zjaVar6.h);
-                a();
-                return;
-            case 3:
-                zja zjaVar7 = ikaVar.h;
-                zjaVar7.h = (float) ((((float) Math.atan2(zjaVar7.c - f2, f - zjaVar7.b)) - 1.5707963267948966d) + zjaVar7.h);
-                while (i < ikaVar.m.size()) {
-                    hka hkaVar = (hka) ikaVar.m.get(i);
-                    if (hkaVar instanceof gka) {
-                        hkaVar.a();
-                    }
-                    i++;
+    public final void a(CharSequence charSequence, String[] strArr, boolean z, boolean z2) {
+        TextView textView = this.a;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        TextView textView2 = this.b;
+        if (z) {
+            textView2.setText(charSequence);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            for (int i = 0; i < strArr.length; i++) {
+                if (i != 0) {
+                    spannableStringBuilder.append((CharSequence) " > ");
+                    Drawable mutate = getContext().getResources().getDrawable(2131232723).mutate();
+                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+                    lxb.x(this, mutate, nwb.G6, null, PorterDuff.Mode.MULTIPLY);
+                    spannableStringBuilder.setSpan(new dka(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
                 }
-                return;
-            case 4:
-                zja zjaVar8 = ikaVar.h;
-                zjaVar8.i = f;
-                zjaVar8.j = f2;
-                this.d = f;
-                this.e = f2;
-                float f5 = zjaVar8.c;
-                float f6 = zjaVar8.e;
-                float f7 = f5 - f6;
-                int i2 = (f2 > f7 ? 1 : (f2 == f7 ? 0 : -1));
-                if (i2 > 0 && f2 < f5 + f6) {
-                    float f8 = zjaVar8.b;
-                    if (f <= f8) {
-                        float f9 = f8 - zjaVar8.d;
-                        if (f > f9) {
-                            this.d = f9;
-                            f = f9;
-                        }
-                    }
-                    if (f > f5) {
-                        float f10 = f8 + zjaVar8.d;
-                        if (f < f10) {
-                            this.d = f10;
-                            f = f10;
-                        }
-                    }
-                }
-                float f11 = zjaVar8.b;
-                float f12 = zjaVar8.d;
-                if (f > f11 - f12 && f < f11 + f12) {
-                    if (f2 <= f5 && i2 > 0) {
-                        this.e = f7;
-                        f2 = f7;
-                    } else if (f2 > f5) {
-                        float f13 = f5 + f6;
-                        if (f2 < f13) {
-                            this.e = f13;
-                            f2 = f13;
-                        }
-                    }
-                }
-                zjaVar8.i = f;
-                zjaVar8.j = f2;
-                return;
-        }
-        while (i < ikaVar.m.size()) {
-            hka hkaVar2 = (hka) ikaVar.m.get(i);
-            if (hkaVar2 != this) {
-                hkaVar2.a();
+                spannableStringBuilder.append((CharSequence) strArr[i]);
             }
-            i++;
+            textView.setText(spannableStringBuilder);
+            textView2.setVisibility(0);
+            layoutParams.topMargin = bm.M(10.0f);
+        } else {
+            textView.setText(charSequence);
+            if (strArr != null) {
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+                for (int i2 = 0; i2 < strArr.length; i2++) {
+                    if (i2 != 0) {
+                        spannableStringBuilder2.append((CharSequence) " > ");
+                        Drawable mutate2 = getContext().getResources().getDrawable(2131232723).mutate();
+                        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
+                        lxb.x(this, mutate2, nwb.z6, null, PorterDuff.Mode.MULTIPLY);
+                        spannableStringBuilder2.setSpan(new dka(mutate2), spannableStringBuilder2.length() - 2, spannableStringBuilder2.length() - 1, 33);
+                    }
+                    spannableStringBuilder2.append((CharSequence) strArr[i2]);
+                }
+                textView2.setText(spannableStringBuilder2);
+                textView2.setVisibility(0);
+                layoutParams.topMargin = bm.M(10.0f);
+            } else {
+                layoutParams.topMargin = bm.M(21.0f);
+                textView2.setVisibility(8);
+            }
         }
-        zja zjaVar9 = ikaVar.h;
-        zjaVar9.b = f;
-        zjaVar9.c = f2;
-        this.d = f;
-        this.e = f2;
+        int M = bm.M(16.0f);
+        layoutParams.rightMargin = M;
+        layoutParams.leftMargin = M;
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        int M2 = bm.M(16.0f);
+        layoutParams2.rightMargin = M2;
+        layoutParams2.leftMargin = M2;
+        this.c.setVisibility(8);
+        this.d = z2;
+        setWillNotDraw(!z2);
+        this.e = (byte) 16;
     }
 
-    public eka(ika ikaVar, byte b) {
-        this.f = b;
-        this.g = ikaVar;
+    public final void b(CharSequence charSequence, String[] strArr, int i, boolean z) {
+        float f;
+        float f2;
+        float f3;
+        TextView textView = this.a;
+        textView.setText(charSequence);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        float f4 = 71.0f;
+        if (kh6.a0) {
+            f = 16.0f;
+        } else {
+            f = 71.0f;
+        }
+        layoutParams.leftMargin = bm.M(f);
+        if (kh6.a0) {
+            f2 = 71.0f;
+        } else {
+            f2 = 16.0f;
+        }
+        layoutParams.rightMargin = bm.M(f2);
+        TextView textView2 = this.b;
+        if (strArr != null) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            for (int i2 = 0; i2 < strArr.length; i2++) {
+                if (i2 != 0) {
+                    spannableStringBuilder.append((CharSequence) " > ");
+                    Drawable mutate = getContext().getResources().getDrawable(2131232723).mutate();
+                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+                    lxb.x(this, mutate, nwb.z6, null, PorterDuff.Mode.MULTIPLY);
+                    spannableStringBuilder.setSpan(new dka(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
+                }
+                spannableStringBuilder.append((CharSequence) strArr[i2]);
+            }
+            textView2.setText(spannableStringBuilder);
+            textView2.setVisibility(0);
+            layoutParams.topMargin = bm.M(10.0f);
+            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+            if (kh6.a0) {
+                f3 = 16.0f;
+            } else {
+                f3 = 71.0f;
+            }
+            layoutParams2.leftMargin = bm.M(f3);
+            if (!kh6.a0) {
+                f4 = 16.0f;
+            }
+            layoutParams2.rightMargin = bm.M(f4);
+        } else {
+            layoutParams.topMargin = bm.M(21.0f);
+            textView2.setVisibility(8);
+        }
+        ImageView imageView = this.c;
+        if (i != 0) {
+            imageView.setImageResource(i);
+            imageView.setVisibility(0);
+        } else {
+            imageView.setVisibility(8);
+        }
+        this.e = (byte) 69;
+        this.d = z;
+        setWillNotDraw(!z);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            if (kh6.a0) {
+                M = 0.0f;
+            } else {
+                M = bm.M(this.e);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (kh6.a0) {
+                i = bm.M(this.e);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, nwb.j0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(64.0f) + (this.d ? 1 : 0), 1073741824));
     }
 }

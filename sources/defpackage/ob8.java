@@ -1,32 +1,35 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ob8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final dd8 b;
+import androidx.recyclerview.widget.RecyclerView;
+public final class ob8 extends yf9 {
+    public final boolean a;
+    public final ub8 b;
 
-    public ob8(dd8 dd8Var, byte b) {
-        this.a = b;
-        this.b = dd8Var;
+    public ob8(ub8 ub8Var, int i) {
+        this.b = ub8Var;
+        this.a = i;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        dd8 dd8Var = this.b;
-        switch (b) {
-            case 0:
-                dd8Var.h2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dd8Var.invalidate();
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        j5b j5bVar;
+        ub8 ub8Var = this.b;
+        ub8Var.h();
+        if (ub8Var.L != null) {
+            if (ub8Var.K != null && ub8Var.b()) {
+                ub8Var.K.r(false);
                 return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dd8Var.T2 = floatValue;
-                dd8Var.R2.setTransitionProgress(floatValue);
-                return;
-            default:
-                dd8Var.x0(valueAnimator);
-                return;
+            }
+            return;
+        }
+        bc8 bc8Var = ub8Var.q0;
+        if (this.a) {
+            j5bVar = bc8Var.c;
+        } else {
+            j5bVar = bc8Var.b;
+        }
+        if (j5bVar != null && ub8Var.b()) {
+            j5bVar.a();
         }
     }
 }

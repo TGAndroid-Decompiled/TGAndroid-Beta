@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class twe {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+public final class twe implements sy7 {
+    public static final twe a = new Object();
+
+    static {
+        kwb.y(kwb.q(hyd.class, new zwd(1)));
     }
 
-    public static int b(Object obj) {
-        int hashCode;
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return a(hashCode);
+        throw new ClassCastException();
     }
 }

@@ -1,22 +1,23 @@
 package defpackage;
-public final class kl1 extends il1 {
-    public final char a;
-    public final char b;
+public final class kl1 extends rl1 {
+    public final rl1 a;
+    public final rl1 b;
 
-    public kl1(char c, char c2) {
-        this.a = c;
-        this.b = c2;
+    public kl1(rl1 rl1Var, rl1 rl1Var2) {
+        this.a = rl1Var;
+        rl1Var2.getClass();
+        this.b = rl1Var2;
     }
 
     @Override
     public final boolean b(char c) {
-        if (c != this.a && c != this.b) {
-            return false;
+        if (this.a.b(c) && this.b.b(c)) {
+            return true;
         }
-        return true;
+        return false;
     }
 
     public final String toString() {
-        return "CharMatcher.anyOf(\"" + ml1.d(this.a) + ml1.d(this.b) + "\")";
+        return "CharMatcher.and(" + this.a + ", " + this.b + ")";
     }
 }

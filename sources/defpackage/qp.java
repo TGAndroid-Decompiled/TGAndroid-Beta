@@ -1,120 +1,74 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.IntentFilter;
-import android.util.SparseIntArray;
-import android.view.MenuItem;
-public abstract class qp {
-    public Object a;
-    public Object b;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.PopupWindow;
+import java.util.WeakHashMap;
+public final class qp extends urc {
+    public final byte a;
+    public final Object b;
 
-    public qp() {
-        this.a = new SparseIntArray();
-        this.b = new SparseIntArray();
+    public qp(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void c() {
-        ok okVar = (ok) this.a;
-        if (okVar != null) {
-            try {
-                ((tp) this.b).e.unregisterReceiver(okVar);
-            } catch (IllegalArgumentException unused) {
-            }
-            this.a = null;
-        }
-    }
-
-    public abstract IntentFilter d();
-
-    public abstract int e();
-
-    public final MenuItem f(MenuItem menuItem) {
-        if (menuItem instanceof lnb) {
-            lnb lnbVar = (lnb) menuItem;
-            kta ktaVar = (kta) this.b;
-            if (ktaVar == null) {
-                ktaVar = new kta(0);
-                this.b = ktaVar;
-            }
-            MenuItem menuItem2 = (MenuItem) ktaVar.get(lnbVar);
-            if (menuItem2 == null) {
-                c77 c77Var = new c77((Context) this.a, lnbVar);
-                ((kta) this.b).put(lnbVar, c77Var);
-                return c77Var;
-            }
-            return menuItem2;
-        }
-        return menuItem;
-    }
-
-    public final int g(int i, int i2) {
-        int i3 = i(i);
-        int i4 = 0;
-        int i5 = 0;
-        for (int i6 = 0; i6 < i; i6++) {
-            int i7 = i(i6);
-            i4 += i7;
-            if (i4 == i2) {
-                i5++;
-                i4 = 0;
-            } else if (i4 > i2) {
-                i5++;
-                i4 = i7;
-            }
-        }
-        if (i4 + i3 > i2) {
-            return i5 + 1;
-        }
-        return i5;
-    }
-
-    public int h(int i, int i2) {
-        int i3 = i(i);
-        if (i3 != i2) {
-            int i4 = 0;
-            for (int i5 = 0; i5 < i; i5++) {
-                int i6 = i(i5);
-                i4 += i6;
-                if (i4 == i2) {
-                    i4 = 0;
-                } else if (i4 > i2) {
-                    i4 = i6;
+    @Override
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((pp) obj).b.E.setVisibility(0);
+                return;
+            case 1:
+                aq aqVar = (aq) obj;
+                aqVar.E.setVisibility(0);
+                if (aqVar.E.getParent() instanceof View) {
+                    WeakHashMap weakHashMap = aqc.a;
+                    qpc.c((View) aqVar.E.getParent());
+                    return;
                 }
-            }
-            if (i3 + i4 <= i2) {
-                return i4;
-            }
+                return;
+            default:
+                return;
         }
-        return 0;
     }
 
-    public abstract int i(int i);
-
-    public final void j() {
-        ((SparseIntArray) this.a).clear();
-    }
-
-    public abstract void k();
-
-    public final void l() {
-        c();
-        IntentFilter d = d();
-        if (d.countActions() == 0) {
-            return;
+    @Override
+    public final void c() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                aq aqVar = ((pp) obj).b;
+                aqVar.E.setAlpha(1.0f);
+                aqVar.H.d(null);
+                aqVar.H = null;
+                return;
+            case 1:
+                aq aqVar2 = (aq) obj;
+                aqVar2.E.setAlpha(1.0f);
+                aqVar2.H.d(null);
+                aqVar2.H = null;
+                return;
+            default:
+                aq aqVar3 = (aq) ((jj2) obj).c;
+                aqVar3.E.setVisibility(8);
+                PopupWindow popupWindow = aqVar3.F;
+                if (popupWindow != null) {
+                    popupWindow.dismiss();
+                } else if (aqVar3.E.getParent() instanceof View) {
+                    WeakHashMap weakHashMap = aqc.a;
+                    qpc.c((View) aqVar3.E.getParent());
+                }
+                aqVar3.E.e();
+                aqVar3.H.d(null);
+                aqVar3.H = null;
+                ViewGroup viewGroup = aqVar3.K;
+                WeakHashMap weakHashMap2 = aqc.a;
+                qpc.c(viewGroup);
+                return;
         }
-        ok okVar = (ok) this.a;
-        if (okVar == null) {
-            okVar = new ok(this, (byte) 1);
-            this.a = okVar;
-        }
-        ((tp) this.b).e.registerReceiver(okVar, d);
-    }
-
-    public qp(Context context) {
-        this.a = context;
-    }
-
-    public qp(tp tpVar) {
-        this.b = tpVar;
     }
 }

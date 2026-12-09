@@ -1,31 +1,31 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class t69 extends ViewOutlineProvider {
+import org.telegram.messenger.PushListenerController;
+public final class t69 implements Runnable {
     public final byte a;
-    public final u69 b;
+    public final String b;
+    public final String c;
+    public final long d;
 
-    public t69(u69 u69Var, byte b) {
+    public t69(String str, String str2, long j, byte b) {
         this.a = b;
-        this.b = u69Var;
+        this.b = str;
+        this.c = str2;
+        this.d = j;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
+    public final void run() {
         byte b = this.a;
-        u69 u69Var = this.b;
+        long j = this.d;
+        String str = this.c;
+        String str2 = this.b;
         switch (b) {
             case 0:
-                float translationY = view.getTranslationY() + view.getTop();
-                float translationX = view.getTranslationX() + view.getLeft();
-                outline.setRoundRect(Math.round(u69Var.n - translationX), Math.round(u69Var.r - translationY), Math.round(u69Var.s - translationX), Math.round(u69Var.w - translationY), u69Var.x);
+                PushListenerController.c(j, str2, str);
                 return;
             default:
-                int height = view.getHeight();
-                int i = u69Var.c0;
-                outline.setRoundRect(u69Var.b0, i, view.getWidth() - u69Var.b0, view.getHeight() - u69Var.d0, ((height - i) - u69Var.d0) / 2.0f);
+                PushListenerController.h(j, str2, str);
                 return;
         }
     }

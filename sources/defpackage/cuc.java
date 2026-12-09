@@ -1,26 +1,29 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class cuc extends AnimatorListenerAdapter {
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public final class cuc implements Runnable {
     public final byte a;
-    public final duc b;
+    public final VoIPService b;
+    public final TLRPC.GroupCallParticipant c;
 
-    public cuc(duc ducVar, byte b) {
+    public cuc(VoIPService voIPService, TLRPC.GroupCallParticipant groupCallParticipant, byte b) {
         this.a = b;
-        this.b = ducVar;
+        this.b = voIPService;
+        this.c = groupCallParticipant;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        duc ducVar = this.b;
+        TLRPC.GroupCallParticipant groupCallParticipant = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                ducVar.b.setVisibility(8);
+                voIPService.lambda$startGroupCall$29(groupCallParticipant);
                 return;
             default:
-                ducVar.c.setVisibility(8);
+                voIPService.lambda$startConferenceGroupCall$40(groupCallParticipant);
                 return;
         }
     }

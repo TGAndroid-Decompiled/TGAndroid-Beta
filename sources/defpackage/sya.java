@@ -1,87 +1,89 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_stars;
-public final class sya extends xfc {
-    static {
-        xfc.h(new xfc());
-    }
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class sya extends am1 {
+    public long[] l;
+    public long[][] m;
+    public int n;
 
-    public static yfc i(int i, rya ryaVar) {
-        yfc L = yfc.L(sya.class);
-        L.v = 1;
-        L.A = i;
-        L.H = ryaVar;
-        return L;
-    }
-
-    @Override
-    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
-        boolean z2;
-        String str;
-        tya tyaVar = (tya) view;
-        rya ryaVar = (rya) yfcVar.H;
-        int i = yfcVar.A;
-        Integer[] numArr = new Integer[1];
-        if (i == 0) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public sya(am1 am1Var, long j) {
+        this.d = new ArrayList();
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
+        this.g = 0.0f;
+        this.h = 0.0f;
+        this.i = 0;
+        this.j = 0;
+        int binarySearch = Arrays.binarySearch(am1Var.a, j);
+        int i = binarySearch - 4;
+        int i2 = binarySearch + 4;
+        if (i < 0) {
+            i2 += -i;
+            i = 0;
         }
-        tyaVar.s = z2;
-        gf0 gf0Var = tyaVar.d;
-        TextView textView = tyaVar.e;
-        n15 n15Var = tyaVar.c;
-        tyaVar.w = ryaVar;
-        if (i == 0) {
-            n15Var.e(null);
-            n15Var.f(null);
-            TL_stars.starGiftAttributeModel stargiftattributemodel = ryaVar.c;
-            textView.setText(stargiftattributemodel.name);
-            tyaVar.b(80, yfcVar.H, stargiftattributemodel.document, true);
-            gf0Var.setColorFilter(null);
-            n15Var.B = svb.Di;
-            str = m2b.u1(stargiftattributemodel.rarity, numArr);
-        } else if (i == 1) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = ryaVar.a;
-            TL_stars.starGiftAttributePattern stargiftattributepattern = ryaVar.b;
-            n15Var.e(stargiftattributebackdrop);
-            n15Var.f(stargiftattributepattern);
-            n15Var.B = svb.d6;
-            textView.setText(stargiftattributebackdrop.name);
-            tyaVar.b(48, yfcVar.H, stargiftattributepattern.document, false);
-            gf0Var.setColorFilter(new PorterDuffColorFilter(qo2.o(stargiftattributebackdrop.pattern_color, 64), PorterDuff.Mode.SRC_IN));
-            str = m2b.u1(stargiftattributebackdrop.rarity, numArr);
-        } else if (i == 2) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop2 = ryaVar.a;
-            TL_stars.starGiftAttributePattern stargiftattributepattern2 = ryaVar.b;
-            n15Var.e(stargiftattributebackdrop2);
-            n15Var.f(stargiftattributepattern2);
-            n15Var.B = svb.d6;
-            textView.setText(stargiftattributepattern2.name);
-            tyaVar.b(64, yfcVar.H, stargiftattributepattern2.document, false);
-            gf0Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            str = m2b.u1(stargiftattributepattern2.rarity, numArr);
-        } else {
-            str = "";
+        long[] jArr = am1Var.a;
+        if (i2 > jArr.length - 1) {
+            i -= i2 - jArr.length;
+            i2 = jArr.length - 1;
         }
-        if (i == 0) {
-            qwb.X(textView, svb.j5, tyaVar.a);
-        } else {
-            qwb.q(textView);
-            textView.setTextColor(-1);
+        i = i < 0 ? 0 : i;
+        int i3 = (i2 - i) + 1;
+        this.a = new long[i3];
+        this.b = new float[i3];
+        this.d = new ArrayList();
+        for (int i4 = 0; i4 < am1Var.d.size(); i4++) {
+            zl1 zl1Var = new zl1();
+            zl1Var.a = new long[i3];
+            zl1Var.c = ((zl1) am1Var.d.get(i4)).c;
+            zl1Var.d = ((zl1) am1Var.d.get(i4)).d;
+            zl1Var.g = ((zl1) am1Var.d.get(i4)).g;
+            zl1Var.h = ((zl1) am1Var.d.get(i4)).h;
+            zl1Var.i = ((zl1) am1Var.d.get(i4)).i;
+            this.d.add(zl1Var);
         }
-        tyaVar.f.setText(str);
-        tyaVar.h = numArr[0];
-        tyaVar.a();
+        int i5 = 0;
+        while (i <= i2) {
+            this.a[i5] = am1Var.a[i];
+            for (int i6 = 0; i6 < this.d.size(); i6++) {
+                ((zl1) this.d.get(i6)).a[i5] = ((zl1) am1Var.d.get(i6)).a[i];
+            }
+            i5++;
+            i++;
+        }
+        this.k = 86400000L;
+        e();
     }
 
     @Override
-    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
-        return new tya(context, nvbVar);
+    public final void e() {
+        super.e();
+        this.n = 0;
+        int length = this.b.length;
+        int size = this.d.size();
+        int max = Math.max(1, Math.round(length / 140.0f));
+        int i = length / max;
+        this.m = (long[][]) Array.newInstance(Long.TYPE, size, i);
+        long[] jArr = new long[size];
+        for (int i2 = 0; i2 < length; i2++) {
+            for (int i3 = 0; i3 < size; i3++) {
+                long j = ((zl1) this.d.get(i3)).a[i2];
+                if (j > jArr[i3]) {
+                    jArr[i3] = j;
+                }
+            }
+            if (i2 % max == 0) {
+                for (int i4 = 0; i4 < size; i4++) {
+                    this.m[i4][this.n] = jArr[i4];
+                    jArr[i4] = 0;
+                }
+                int i5 = this.n + 1;
+                this.n = i5;
+                if (i5 >= i) {
+                    return;
+                }
+            }
+        }
     }
 }

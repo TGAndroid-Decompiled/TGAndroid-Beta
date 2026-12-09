@@ -1,18 +1,22 @@
 package defpackage;
+public final class fxd {
+    public static final fxd c;
+    public static final fxd d;
+    public final boolean a;
+    public final RuntimeException b;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class fxd extends pp5 {
-    public final Boolean b;
-    public final TaskCompletionSource c;
-
-    public fxd(Boolean bool, TaskCompletionSource taskCompletionSource) {
-        this.b = bool;
-        this.c = taskCompletionSource;
+    static {
+        if (xxd.f) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new fxd(false, null);
+        c = new fxd(true, null);
     }
 
-    @Override
-    public final void T(Status status) {
-        n8f.a(status, this.b, this.c);
+    public fxd(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

@@ -1,24 +1,37 @@
 package defpackage;
-public final class iw0 implements mkc {
+public final class iw0 implements Runnable {
     public final byte a;
-    public final fw3 b;
+    public final jw0 b;
 
-    public iw0(fw3 fw3Var, byte b) {
+    public iw0(jw0 jw0Var, byte b) {
         this.a = b;
-        this.b = fw3Var;
+        this.b = jw0Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        fw3 fw3Var = this.b;
+        jw0 jw0Var = this.b;
         switch (b) {
             case 0:
-                ul.v1(fw3Var);
-                ul.f3((Runnable) obj, 80L);
+                vw0 vw0Var = jw0Var.e;
+                zw0 zw0Var = vw0Var.R;
+                if (zw0Var != null) {
+                    vw0Var.h = false;
+                    zw0Var.B(false, null);
+                    return;
+                }
+                return;
+            case 1:
+                vw0 vw0Var2 = jw0Var.e;
+                zw0 zw0Var2 = vw0Var2.R;
+                if (zw0Var2 != null) {
+                    zw0Var2.G(!vw0Var2.canGoBack(), !vw0Var2.canGoForward());
+                    return;
+                }
                 return;
             default:
-                fw3Var.I(((Integer) obj).intValue());
+                v11.u(jw0Var.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
                 return;
         }
     }

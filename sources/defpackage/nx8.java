@@ -1,152 +1,79 @@
 package defpackage;
 
-import android.view.TextureView;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class nx8 implements uk8, dm0 {
-    public final ProfileActivity a;
+public final class nx8 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public nx8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public nx8(String str, hlc hlcVar, e eVar, glc glcVar) {
+        this.a = (byte) 7;
+        this.d = str;
+        this.b = hlcVar;
+        this.c = eVar;
+        this.e = glcVar;
     }
 
-    @Override
-    public final int D0() {
-        ata ataVar;
-        ata ataVar2;
-        dm0 a = a();
-        if (a != null) {
-            ProfileActivity profileActivity = this.a;
-            ataVar = ((e) profileActivity).simpleActionBar;
-            if (ataVar != null) {
-                ataVar2 = ((e) profileActivity).simpleActionBar;
-                if (ataVar2.A0) {
-                    return a.D0();
-                }
-                return 0;
+    private final void a() {
+        h3b h3bVar = (h3b) this.b;
+        TLObject tLObject = (TLObject) this.c;
+        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) this.e;
+        String str = (String) this.d;
+        if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
+            TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+            if ((tL_payments_uniqueStarGift.gift instanceof TL_stars.TL_starGiftUnique) && !h3bVar.I && h3bVar.X2 == nftitem && TextUtils.equals(h3bVar.z2, str)) {
+                xi7.s1(h3bVar.a).k4(tL_payments_uniqueStarGift.users, false);
+                xi7.s1(h3bVar.a).d4(tL_payments_uniqueStarGift.chats, false);
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) tL_payments_uniqueStarGift.gift;
+                nftitem.gift = tL_starGiftUnique;
+                h3bVar.h2(str, tL_starGiftUnique, h3bVar.x2);
             }
-            return 0;
         }
-        return 0;
     }
 
-    @Override
-    public final int D1() {
-        dm0 a = a();
-        if (a != null) {
-            return a.D1();
+    private final void b() {
+        h3b h3bVar = (h3b) this.b;
+        ArrayList arrayList = (ArrayList) this.d;
+        TL_stars.StarGift starGift = (TL_stars.StarGift) this.e;
+        h3bVar.g3 = true;
+        h3bVar.g2((pa7) this.c, null);
+        h3bVar.v2(0, true, null);
+        bn4 bn4Var = h3bVar.R1;
+        if (bn4Var != null) {
+            bn4Var.c(true);
         }
-        return 0;
-    }
-
-    @Override
-    public final float E0() {
-        dm0 a = a();
-        if (a != null) {
-            return a.E0();
-        }
-        return -1.0f;
-    }
-
-    @Override
-    public final float G0() {
-        dm0 a = a();
-        if (a != null) {
-            return a.G0();
-        }
-        return -1.0f;
-    }
-
-    @Override
-    public final int U() {
-        ata ataVar;
-        ata ataVar2;
-        dm0 a = a();
-        if (a != null) {
-            ProfileActivity profileActivity = this.a;
-            ataVar = ((e) profileActivity).simpleActionBar;
-            if (ataVar != null) {
-                ataVar2 = ((e) profileActivity).simpleActionBar;
-                if (ataVar2.A0) {
-                    return a.U();
-                }
-                return 0;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    public final dm0 a() {
-        ata ataVar;
-        ata ataVar2;
-        ProfileActivity profileActivity = this.a;
-        ataVar = ((e) profileActivity).simpleActionBar;
-        if (ataVar != null) {
-            ataVar2 = ((e) profileActivity).simpleActionBar;
-            return ataVar2.getMenuGlassColorProvider();
-        }
-        return null;
-    }
-
-    @Override
-    public final int a2() {
-        dm0 a = a();
-        if (a != null) {
-            return a.a2();
-        }
-        return svb.w0(svb.G8, this.a.A0);
-    }
-
-    @Override
-    public final void b(k97 k97Var) {
-        ProfileActivity profileActivity = this.a;
-        profileActivity.a.N0(true);
-        vw8 vw8Var = profileActivity.O;
-        if (vw8Var != null && vw8Var.getCurrentListView() != null) {
-            profileActivity.O.getCurrentListView().N0(true);
-        }
-        profileActivity.d1.setBackgroundColor(qo2.f(0.1f, profileActivity.e2(profileActivity.Z4.f), svb.w0(svb.a7, profileActivity.A0)));
-    }
-
-    @Override
-    public final TextureView k() {
-        return null;
-    }
-
-    @Override
-    public final void m(k97 k97Var) {
-        yz8 yz8Var = this.a.n0;
-        if (yz8Var != null && yz8Var.a) {
-            yz8Var.L.e(true, 0.0f);
-            yz8Var.invalidate();
+        s5b.v(h3bVar.a, false).L();
+        j5b D = s5b.v(h3bVar.a, false).D(njc.h(h3bVar.a).e(), false);
+        if (D != null) {
+            D.m(arrayList, starGift);
         }
     }
 
     @Override
-    public final float q1() {
-        dm0 a = a();
-        if (a != null) {
-            return a.q1();
-        }
-        return 0.0f;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nx8.run():void");
     }
 
-    @Override
-    public final int r1() {
-        dm0 a = a();
-        if (a != null) {
-            return a.r1();
-        }
-        return 0;
+    public nx8(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
-    @Override
-    public final int s0() {
-        dm0 a = a();
-        if (a != null) {
-            return a.s0();
-        }
-        return 0;
+    public nx8(zu7 zu7Var, TLObject tLObject, Object obj, String str, byte b) {
+        this.a = b;
+        this.b = zu7Var;
+        this.c = tLObject;
+        this.e = obj;
+        this.d = str;
     }
 }

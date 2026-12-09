@@ -1,48 +1,76 @@
 package defpackage;
-public final class msd extends tpd {
-    public static final msd r = new msd(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public msd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
+import java.util.List;
+import java.util.Map;
+public abstract class msd {
+    public static final void a(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                a(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                a(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            int i2 = 0;
+            for (int i3 = 0; i3 < i; i3++) {
+                sb.append(' ');
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                brd brdVar = brd.c;
+                sb.append(sff.a(new brd(((String) obj).getBytes(bxd.a))));
+                sb.append('\"');
+            } else if (obj instanceof brd) {
+                sb.append(": \"");
+                sb.append(sff.a((brd) obj));
+                sb.append('\"');
+            } else {
+                if (obj instanceof swd) {
+                    sb.append(" {");
+                    b((swd) obj, sb, i + 2);
+                    sb.append("\n");
+                    while (i2 < i) {
+                        sb.append(' ');
+                        i2++;
+                    }
+                } else if (obj instanceof Map.Entry) {
+                    sb.append(" {");
+                    Map.Entry entry2 = (Map.Entry) obj;
+                    int i4 = i + 2;
+                    a(sb, i4, "key", entry2.getKey());
+                    a(sb, i4, "value", entry2.getValue());
+                    sb.append("\n");
+                    while (i2 < i) {
+                        sb.append(' ');
+                        i2++;
+                    }
+                } else {
+                    sb.append(": ");
+                    sb.append(obj.toString());
+                    return;
+                }
+                sb.append("}");
+            }
+        }
     }
 
-    @Override
-    public final Object get(int i) {
-        oif.b(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    public static void b(defpackage.swd r17, java.lang.StringBuilder r18, int r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.msd.b(swd, java.lang.StringBuilder, int):void");
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public static final String c(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
+        }
+        return sb.toString();
     }
 }

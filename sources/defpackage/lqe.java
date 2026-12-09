@@ -1,15 +1,17 @@
 package defpackage;
+public final class lqe implements sy7 {
+    public static final lqe a = new Object();
 
-import java.util.Calendar;
-import java.util.Locale;
-public abstract class lqe {
-    public static int a(int i) {
-        if (i < 100 && i >= 0) {
-            if (lcf.G == null) {
-                lcf.G = new lcf((byte) 15);
-            }
-            return Integer.parseInt(String.format(Locale.US, "%s%02d", gu2.m(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return i;
+        throw new ClassCastException();
     }
 }

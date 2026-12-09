@@ -1,17 +1,23 @@
 package defpackage;
-public final class vhe implements nx7 {
-    public static final vhe a = new Object();
+public enum vhe {
+    VOID(Void.class),
+    INT(Integer.class),
+    LONG(Long.class),
+    FLOAT(Float.class),
+    DOUBLE(Double.class),
+    BOOLEAN(Boolean.class),
+    STRING(String.class),
+    BYTE_STRING(v8e.class),
+    ENUM(Integer.class),
+    MESSAGE(Object.class);
+    
+    public final Class a;
 
     static {
-        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)));
+        v8e v8eVar = v8e.c;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    vhe(Class cls) {
+        this.a = cls;
     }
 }

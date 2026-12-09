@@ -1,38 +1,12 @@
 package defpackage;
+public interface vb1 {
+    void C(String str);
 
-import android.graphics.SurfaceTexture;
-import org.telegram.messenger.camera.CameraView;
-import org.webrtc.SurfaceTextureHelper;
-public final class vb1 implements SurfaceTexture.OnFrameAvailableListener {
-    public final byte a;
-    public final Object b;
+    boolean L(String str, ob1 ob1Var);
 
-    public vb1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
+    String c0();
 
-    @Override
-    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
-                return;
-            case 1:
-                ((zi4) obj).b(false, true, true);
-                return;
-            case 2:
-                pw9 pw9Var = (pw9) obj;
-                synchronized (pw9Var.b) {
-                    pw9Var.m = true;
-                    pw9Var.b.notifyAll();
-                }
-                return;
-            default:
-                ((SurfaceTextureHelper) obj).lambda$new$0(surfaceTexture);
-                return;
-        }
-    }
+    void onDismiss();
+
+    void w0(eo7 eo7Var);
 }

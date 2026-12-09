@@ -1,229 +1,201 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import org.telegram.ui.Components.RadialProgress2;
-public final class yc0 extends FrameLayout {
-    public final byte a = 0;
-    public int b;
-    public boolean c;
-    public Object d;
-    public final Object e;
-    public Object f;
-    public Object h;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public abstract class yc0 extends FrameLayout {
+    public final xc0 E;
+    public qm a;
+    public qm b;
+    public lf0 c;
+    public lf0 d;
+    public r65 e;
+    public r65 f;
+    public final TextView h;
+    public final TLRPC.TL_emojiList n;
+    public final int r;
+    public int s;
+    public int w;
+    public float x;
+    public boolean y;
 
-    public yc0(Context context, nvb nvbVar) {
+    public yc0(Context context) {
         super(context);
-        this.b = ul.M(64.0f);
-        gf0 gf0Var = new gf0(context);
-        this.d = gf0Var;
-        gf0Var.setAspectFit(true);
-        gf0Var.setRoundRadius(ul.M(12.0f));
-        addView(gf0Var, n0f.c(-1.0f, -1));
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, nvbVar);
-        this.e = radialProgress2;
-        radialProgress2.E = 0.0f;
-        radialProgress2.setIcon(10, false, false);
-        radialProgress2.setColors(1107296256, 1107296256, -1, -1);
+        int i = njc.t0;
+        this.r = i;
+        this.s = 0;
+        this.w = 0;
+        this.x = 1.0f;
+        this.E = new xc0((p72) this);
+        TLRPC.TL_emojiList a = a(i);
+        this.n = a;
+        this.c = new lf0(context);
+        this.d = new lf0(context);
+        addView(this.c, k1f.e(50, 50, 1));
+        addView(this.d, k1f.e(50, 50, 1));
+        if (!a.document_id.isEmpty()) {
+            qm qmVar = new qm(4, i, a.document_id.get(0).longValue());
+            this.a = qmVar;
+            this.c.setAnimatedEmojiDrawable(qmVar);
+            b();
+        }
+        int[] iArr = wc0.d0[this.s];
+        int i2 = iArr[0];
+        int i3 = iArr[1];
+        int i4 = iArr[2];
+        int i5 = iArr[3];
+        r65 r65Var = new r65();
+        this.e = r65Var;
+        r65Var.d(i2, i3, i4, i5);
+        TextView textView = new TextView(context);
+        this.h = textView;
+        textView.setTextSize(1, 12.0f);
+        lxb.X(textView, nwb.J7, null);
+        textView.setTypeface(bm.o());
+        textView.setGravity(17);
+        textView.setText(kh6.M0(2131743385, null));
+        addView(textView, k1f.d(-1, 28.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
+    }
+
+    public static TLRPC.TL_emojiList a(int i) {
+        TLRPC.TL_emojiList tL_emojiList = dy6.d0(i).N1;
+        if (tL_emojiList != null && !tL_emojiList.document_id.isEmpty()) {
+            return tL_emojiList;
+        }
+        ArrayList t0 = dy6.d0(i).t0(5);
+        TLRPC.TL_emojiList tL_emojiList2 = new TLRPC.TL_emojiList();
+        if (t0.isEmpty()) {
+            ArrayList arrayList = dy6.d0(i).t0[1];
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i2);
+                TLRPC.Document document = stickerSetCovered.cover;
+                if (document != null) {
+                    tL_emojiList2.document_id.add(Long.valueOf(document.id));
+                } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
+                    TLRPC.TL_stickerSetFullCovered tL_stickerSetFullCovered = (TLRPC.TL_stickerSetFullCovered) stickerSetCovered;
+                    if (!tL_stickerSetFullCovered.documents.isEmpty()) {
+                        tL_emojiList2.document_id.add(Long.valueOf(tL_stickerSetFullCovered.documents.get(0).id));
+                    }
+                }
+            }
+        } else {
+            for (int i3 = 0; i3 < t0.size(); i3++) {
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t0.get(i3);
+                if (!tL_messages_stickerSet.documents.isEmpty()) {
+                    tL_emojiList2.document_id.add(Long.valueOf(tL_messages_stickerSet.documents.get(Math.abs(((int) Utilities.c.nextLong()) % tL_messages_stickerSet.documents.size())).id));
+                }
+            }
+        }
+        return tL_emojiList2;
+    }
+
+    public final void b() {
+        if (this.y) {
+            return;
+        }
+        int i = this.w + 1;
+        TLRPC.TL_emojiList tL_emojiList = this.n;
+        if (i > tL_emojiList.document_id.size() - 1) {
+            this.y = true;
+            return;
+        }
+        qm qmVar = new qm(4, this.r, tL_emojiList.document_id.get(i).longValue());
+        this.b = qmVar;
+        qmVar.m = true;
+        qmVar.u();
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        oq6 oq6Var;
-        byte b = this.a;
-        float f = 1.0f;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                RadialProgress2 radialProgress2 = (RadialProgress2) obj;
-                super.dispatchDraw(canvas);
-                if (this.c) {
-                    Drawable t = ((gf0) this.d).getImageReceiver().t();
-                    if ((t instanceof ym) && ((ym) t).d[4] > 0) {
-                        ValueAnimator valueAnimator = (ValueAnimator) this.h;
-                        if (valueAnimator != null) {
-                            valueAnimator.cancel();
-                            if (radialProgress2.c) {
-                                oq6Var = radialProgress2.j;
-                            } else {
-                                oq6Var = radialProgress2.i;
-                            }
-                            if (oq6Var.w < 1.0f) {
-                                radialProgress2.o(true, 1.0f);
-                            }
-                            ValueAnimator ofFloat = ValueAnimator.ofFloat(((Float) ((ValueAnimator) this.h).getAnimatedValue()).floatValue(), 0.0f);
-                            this.f = ofFloat;
-                            ofFloat.addListener(new h0(this, (byte) 19));
-                            ((ValueAnimator) this.f).addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
-                                public final yc0 b;
-
-                                {
-                                    this.b = this;
-                                }
-
-                                @Override
-                                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                                    byte b2 = r2;
-                                    yc0 yc0Var = this.b;
-                                    switch (b2) {
-                                        case 0:
-                                            yc0Var.invalidate();
-                                            return;
-                                        default:
-                                            yc0Var.invalidate();
-                                            return;
-                                    }
-                                }
-                            });
-                            ((ValueAnimator) this.f).setDuration(250L);
-                            ((ValueAnimator) this.f).start();
-                        } else {
-                            this.c = false;
-                        }
-                    } else if (((ValueAnimator) this.h) == null) {
-                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        this.h = ofFloat2;
-                        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
-                            public final yc0 b;
-
-                            {
-                                this.b = this;
-                            }
-
-                            @Override
-                            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                                byte b2 = r2;
-                                yc0 yc0Var = this.b;
-                                switch (b2) {
-                                    case 0:
-                                        yc0Var.invalidate();
-                                        return;
-                                    default:
-                                        yc0Var.invalidate();
-                                        return;
-                                }
-                            }
-                        });
-                        ((ValueAnimator) this.h).setStartDelay(250L);
-                        ((ValueAnimator) this.h).setDuration(250L);
-                        ((ValueAnimator) this.h).start();
-                    }
-                    ValueAnimator valueAnimator2 = (ValueAnimator) this.f;
-                    if (valueAnimator2 != null) {
-                        radialProgress2.E = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                        radialProgress2.draw(canvas);
-                        return;
-                    }
-                    ValueAnimator valueAnimator3 = (ValueAnimator) this.h;
-                    if (valueAnimator3 != null) {
-                        radialProgress2.E = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
-                        radialProgress2.draw(canvas);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                Paint paint = (Paint) obj;
-                jyb jybVar = (jyb) this.h;
-                kxb kxbVar = jybVar.a;
-                if (this.c) {
-                    RectF rectF = ul.P;
-                    rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                    canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-                    svb.s(this, jybVar.z0, kxbVar);
-                    Paint e = kxbVar.e("paintChatActionBackground");
-                    ColorFilter colorFilter = e.getColorFilter();
-                    e.setColorFilter((ColorMatrixColorFilter) this.f);
-                    zxb zxbVar = jybVar.z0;
-                    if (zxbVar != null && (zxbVar.getBackground() instanceof em7) && jybVar.n1 < 0.0f) {
-                        f = 0.33f;
-                    }
-                    int alpha = e.getAlpha();
-                    e.setAlpha((int) (alpha * f));
-                    canvas.drawRect(rectF, e);
-                    e.setAlpha(alpha);
-                    e.setColorFilter(colorFilter);
-                    if (jybVar.O1) {
-                        float f2 = jybVar.p1;
-                        if (f2 > 0.0f) {
-                            canvas.drawColor(qo2.o(-16777216, (int) (f2 * 255.0f * jybVar.q1)));
-                        }
-                    }
-                    canvas.save();
-                    if (((LinearGradient) this.d) == null || this.b != getHeight()) {
-                        int height = getHeight();
-                        this.b = height;
-                        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, height, new int[]{-1, 0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                        this.d = linearGradient;
-                        paint.setShader(linearGradient);
-                    }
-                    canvas.drawRect(rectF, paint);
-                    canvas.restore();
-                    canvas.restore();
-                }
-                super.dispatchDraw(canvas);
-                return;
+        lf0 lf0Var;
+        r65 r65Var = this.e;
+        if (r65Var != null) {
+            r65Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
         }
+        r65 r65Var2 = this.f;
+        if (r65Var2 != null) {
+            r65Var2.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        }
+        float f = this.x;
+        if (f == 1.0f) {
+            this.e.c.setAlpha(255);
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.e.c);
+            this.c.setAlpha(1.0f);
+            this.c.setScaleX(1.0f);
+            this.c.setScaleY(1.0f);
+            this.d.setAlpha(0.0f);
+        } else {
+            float interpolation = t63.f.getInterpolation(f);
+            this.e.c.setAlpha(255);
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.e.c);
+            this.f.c.setAlpha((int) (255.0f * interpolation));
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.f.c);
+            this.x += 0.064f;
+            float f2 = 1.0f - interpolation;
+            this.c.setAlpha(f2);
+            this.c.setScaleX(f2);
+            this.c.setScaleY(f2);
+            this.c.setPivotY(0.0f);
+            this.d.setAlpha(interpolation);
+            this.d.setScaleX(interpolation);
+            this.d.setScaleY(interpolation);
+            this.d.setPivotY(lf0Var.getMeasuredHeight());
+            if (this.x > 1.0f) {
+                this.x = 1.0f;
+                this.e = this.f;
+                lf0 lf0Var2 = this.c;
+                this.c = this.d;
+                this.d = lf0Var2;
+            }
+            invalidate();
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    public qm getAnimatedEmoji() {
+        return this.a;
+    }
+
+    public rc0 getBackgroundGradient() {
+        ?? obj = new Object();
+        int[] iArr = wc0.d0[this.s];
+        obj.c = iArr[0];
+        obj.d = iArr[1];
+        obj.e = iArr[2];
+        obj.f = iArr[3];
+        return obj;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                int width = getWidth() / 2;
-                int height = getHeight() / 2;
-                int i5 = this.b;
-                ((RadialProgress2) this.e).p(width - i5, height - i5, width + i5, height + i5);
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        bm.g3(this.E, 1000L);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, i2);
-                for (int i3 = 0; i3 < getChildCount(); i3++) {
-                    View childAt = getChildAt(i3);
-                    if (childAt.getMeasuredWidth() > ul.M(420.0f)) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(ul.M(420.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getMeasuredHeight(), 1073741824));
-                    }
-                }
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        bm.r(this.E);
     }
 
-    public yc0(jyb jybVar, Context context, boolean z) {
-        super(context);
-        this.h = jybVar;
-        this.c = z;
-        Paint paint = new Paint(3);
-        this.e = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        ColorMatrix colorMatrix = new ColorMatrix();
-        ul.i(colorMatrix, 0.4f);
-        ul.n2(colorMatrix, 0.65f);
-        this.f = new ColorMatrixColorFilter(colorMatrix);
+    @Override
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int top = this.h.getTop();
+        int i3 = (int) (top * 0.7f);
+        int i4 = (int) ((top - i3) * 0.7f);
+        ViewGroup.LayoutParams layoutParams = this.c.getLayoutParams();
+        this.c.getLayoutParams().height = i3;
+        layoutParams.width = i3;
+        ViewGroup.LayoutParams layoutParams2 = this.d.getLayoutParams();
+        this.d.getLayoutParams().height = i3;
+        layoutParams2.width = i3;
+        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).topMargin = i4;
+        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).topMargin = i4;
     }
 }

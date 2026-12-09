@@ -1,75 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-public abstract class jhc extends e {
-    public ya a;
-    public fa4 b;
-    public int c;
-    public int d;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class jhc implements Runnable {
+    public final byte a;
+    public final khc b;
+    public final TLObject c;
+    public final r71 d;
+    public final TLRPC.TL_error e;
 
-    public jhc() {
-        super(null);
-        this.c = -1;
-    }
-
-    public void Z(java.util.ArrayList r9, defpackage.hhc r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jhc.Z(java.util.ArrayList, hhc):void");
-    }
-
-    public CharSequence a0() {
-        return fg6.M0(2131752699, null);
-    }
-
-    public void b0(yfc yfcVar, View view) {
-        if (yfcVar.d == 1) {
-            v51 d = v51.d(this.currentAccount);
-            TL_account.createBusinessChatLink createbusinesschatlink = new TL_account.createBusinessChatLink();
-            TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
-            createbusinesschatlink.link = tL_inputBusinessChatLink;
-            tL_inputBusinessChatLink.message = "";
-            ConnectionsManager.getInstance(d.a).sendRequest(createbusinesschatlink, new t51(d, (byte) 1));
-        } else if (yfcVar.a == 29) {
-            Object obj = yfcVar.H;
-            if (obj instanceof q51) {
-                Bundle j = ez6.j(6, "chatMode");
-                j.putString("business_link", ((q51) obj).a.link);
-                presentFragment(new gw1(j));
-            }
-        }
-    }
-
-    public boolean c0(yfc yfcVar, View view) {
-        return false;
+    public jhc(khc khcVar, TLObject tLObject, r71 r71Var, TLRPC.TL_error tL_error) {
+        this.a = (byte) 1;
+        this.b = khcVar;
+        this.c = tLObject;
+        this.d = r71Var;
+        this.e = tL_error;
     }
 
     @Override
-    public View createView(Context context) {
-        qu8 qu8Var = new qu8(this, (byte) 24);
-        ata ataVar = this.simpleActionBar;
-        if (ataVar != null) {
-            ataVar.setBackButtonDrawable(new je0(false));
-            this.simpleActionBar.setTitle(a0());
-            this.simpleActionBar.setActionBarMenuOnItemClick(qu8Var);
-        } else {
-            this.actionBar.setBackButtonDrawable(new je0(false));
-            this.actionBar.setAllowOverlayTitle(true);
-            this.actionBar.setTitle(a0());
-            this.actionBar.setActionBarMenuOnItemClick(qu8Var);
+    public final void run() {
+        byte b = this.a;
+        boolean z = true;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.c;
+        r71 r71Var = this.d;
+        khc khcVar = this.b;
+        switch (b) {
+            case 0:
+                lhc lhcVar = khcVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    lhcVar.getClass();
+                    z = false;
+                }
+                r71Var.a(Boolean.valueOf(z));
+                lhcVar.getClass();
+                return;
+            case 1:
+                lhc lhcVar2 = khcVar.i;
+                boolean z2 = tLObject instanceof TLRPC.Updates;
+                if (z2) {
+                    xi7.s1(lhcVar2.a).Z3((TLRPC.Updates) tLObject, false);
+                }
+                h51.a(lhcVar2.a).b();
+                if (!z2 || tL_error != null) {
+                    z = false;
+                }
+                r71Var.a(Boolean.valueOf(z));
+                return;
+            default:
+                lhc lhcVar3 = khcVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    lhcVar3.getClass();
+                    z = false;
+                }
+                r71Var.a(Boolean.valueOf(z));
+                lhcVar3.getClass();
+                return;
         }
-        this.b = new fa4(context, null, (byte) 3);
-        if (!useSimpleActionBar()) {
-            qwb.h(svb.a7, null, this.b);
-        }
-        ya yaVar = new ya(this, this, new x6b(this, (byte) 11), new ihc(this), new ihc(this));
-        this.a = yaVar;
-        this.b.addView(yaVar, n0f.c(-1.0f, -1));
-        fa4 fa4Var = this.b;
-        this.fragmentView = fa4Var;
-        return fa4Var;
+    }
+
+    public jhc(khc khcVar, r71 r71Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = khcVar;
+        this.d = r71Var;
+        this.c = tLObject;
+        this.e = tL_error;
     }
 }

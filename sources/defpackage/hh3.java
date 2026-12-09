@@ -1,208 +1,193 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Paint;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.e;
-public final class hh3 extends rz0 {
-    public final gh3 O1;
-    public final x71 P1;
-    public final e27 Q1;
-    public s71 R1;
-    public final r75[] S1;
-    public final ni2[] T1;
-    public final LinearLayout U1;
-    public final p71 V1;
-    public final long W1;
-    public final h81 X1;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.content.res.AssetManager;
+import android.os.Build;
+import android.os.Handler;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.concurrent.Executor;
+public final class hh3 {
+    public boolean a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public final Serializable f;
+    public final Object g;
+    public Object h;
 
-    public hh3(d81 d81Var, x71 x71Var, h81 h81Var, e27 e27Var) {
-        super((e) d81Var, false, !h81Var.h(), (nvb) null);
-        String M0;
-        int i;
-        long j;
-        String str;
-        ?? r6 = 1;
-        String str2 = null;
-        int i2 = 8;
-        this.S1 = new r75[8];
-        this.T1 = new ni2[8];
-        this.Q1 = e27Var;
-        this.P1 = x71Var;
-        this.X1 = h81Var;
-        this.W1 = x71Var.a;
-        this.p0 = false;
-        R0();
-        this.p0 = true;
-        this.q1 = 0.2f;
-        Activity parentActivity = d81Var.getParentActivity();
-        F();
-        this.u0 = false;
-        LinearLayout linearLayout = new LinearLayout(parentActivity);
-        this.U1 = linearLayout;
-        linearLayout.setOrientation(1);
-        gh3 gh3Var = new gh3(getContext(), x71Var.a, e27Var);
-        this.O1 = gh3Var;
-        linearLayout.addView(gh3Var, n0f.t(-2, -2, 1, 0, 16, 0, 16));
-        int i3 = 0;
-        ni2 ni2Var = null;
-        while (i3 < i2) {
-            if (i3 == 0) {
-                M0 = fg6.M0(2131748507, str2);
-                i = svb.ak;
-            } else if (i3 == r6) {
-                M0 = fg6.M0(2131748503, str2);
-                i = svb.Wj;
-            } else if (i3 == 2) {
-                M0 = fg6.M0(2131748512, str2);
-                i = svb.Xj;
-            } else if (i3 == 3) {
-                M0 = fg6.M0(2131748509, str2);
-                i = svb.Yj;
-            } else if (i3 == 4) {
-                M0 = fg6.M0(2131748519, str2);
-                i = svb.bk;
-            } else if (i3 == 5) {
-                M0 = fg6.M0(2131748505, str2);
-                i = svb.ck;
-            } else if (i3 == 7) {
-                M0 = fg6.M0(2131748504, str2);
-                i = svb.dk;
-            } else {
-                M0 = fg6.M0(2131748510, str2);
-                i = svb.ek;
-            }
-            String str3 = M0;
-            int i4 = i;
-            y71 y71Var = (y71) x71Var.d.get(i3);
-            Activity activity = parentActivity;
-            if (y71Var != null) {
-                j = y71Var.a;
-            } else {
-                j = 0;
-            }
-            int i5 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-            r75[] r75VarArr = this.S1;
-            if (i5 > 0) {
-                ?? obj = new Object();
-                Paint paint = new Paint((int) r6);
-                obj.e = paint;
-                obj.b = r6;
-                obj.c = false;
-                paint.setStyle(Paint.Style.STROKE);
-                paint.setStrokeWidth(ul.M(5.0f));
-                paint.setStrokeCap(Paint.Cap.ROUND);
-                paint.setStrokeJoin(Paint.Join.ROUND);
-                r75VarArr[i3] = obj;
-                r75 r75Var = this.S1[i3];
-                r75Var.d = j;
-                r75Var.a = i4;
-                parentActivity = activity;
-                ni2 ni2Var2 = new ni2(parentActivity, 4, 21, false, null);
-                ni2Var2.setTag(Integer.valueOf(i3));
-                ni2Var2.setBackgroundDrawable(svb.M0(false));
-                this.U1.addView(ni2Var2, n0f.o(-1, 50));
-                ni2Var2.e(str3, ul.j0(j, false, false), true, true, false);
-                if (ni2Var2.getTextView() != null) {
-                    qwb.X(ni2Var2.getTextView(), svb.j5, null);
-                } else {
-                    ni2Var2.setTextColor(svb.x0(null, svb.j5, false));
-                }
-                int i6 = svb.k7;
-                ii2 ii2Var = ni2Var2.r;
-                if (ii2Var != null) {
-                    ii2Var.b(i4, i4, i6);
-                }
-                ni2Var2.setOnClickListener(new og3(this, h81Var, (byte) 1));
-                this.T1[i3] = ni2Var2;
-                ni2Var = ni2Var2;
-                str = null;
-            } else {
-                str = str2;
-                parentActivity = activity;
-                r75VarArr[i3] = str;
-                this.T1[i3] = str;
-            }
-            i3++;
-            str2 = str;
-            i2 = 8;
-            r6 = 1;
-        }
-        if (ni2Var != null) {
-            ni2Var.setNeedDivider(false);
-        }
-        gh3 gh3Var2 = this.O1;
-        r75[] r75VarArr2 = this.S1;
-        gh3Var2.b = r75VarArr2;
-        gh3Var2.G = h81Var;
-        gh3Var2.invalidate();
-        gh3Var2.c = new float[r75VarArr2.length];
-        gh3Var2.d = new float[r75VarArr2.length];
-        gh3Var2.e = new float[r75VarArr2.length];
-        gh3Var2.c(false);
-        if (gh3Var2.E > 1) {
-            gh3Var2.f = 0.0f;
-        } else {
-            gh3Var2.f = 1.0f;
-        }
-        p71 p71Var = new p71(this, getContext(), d81Var);
-        this.V1 = p71Var;
-        int M = ul.M(80.0f);
-        if (p71Var.x == null) {
-            p71Var.w = M;
-            int i7 = 0;
-            while (true) {
-                tqc tqcVar = p71Var.n;
-                if (i7 >= tqcVar.getViewPages().length) {
+    public hh3(AssetManager assetManager, Executor executor, w29 w29Var, String str, File file) {
+        this.a = false;
+        this.b = executor;
+        this.c = w29Var;
+        this.g = str;
+        this.f = file;
+        int i = Build.VERSION.SDK_INT;
+        byte[] bArr = null;
+        if (i >= 24 && i <= 34) {
+            switch (i) {
+                case 24:
+                case 25:
+                    bArr = kqd.e;
                     break;
-                }
-                ce9 a = p71Var.a(tqcVar.getViewPages()[i7]);
-                if (a != null) {
-                    a.setPadding(a.getPaddingLeft(), 0, a.getPaddingRight(), M);
-                }
-                i7++;
+                case 26:
+                    bArr = kqd.d;
+                    break;
+                case 27:
+                    bArr = kqd.c;
+                    break;
+                case 28:
+                case 29:
+                case 30:
+                    bArr = kqd.b;
+                    break;
+                case 31:
+                case 32:
+                case 33:
+                case 34:
+                    bArr = kqd.a;
+                    break;
             }
         }
-        this.V1.setCacheModel(h81Var);
-        this.V1.setDelegate(new e27(this, h81Var, (byte) 21));
-        lz0 lz0Var = this.p1;
-        if (lz0Var != null) {
-            lz0Var.setChildLayout(this.V1);
-        } else {
-            T0();
-            this.U1.addView(this.R1, n0f.r(-1, 72, 80));
-        }
-        if (this.R1 != null) {
-            this.R1.a(this.O1.a(), true);
-        }
+        this.d = bArr;
     }
 
-    @Override
-    public final be9 B0(ce9 ce9Var) {
-        return new ry0(this, (byte) 1);
-    }
-
-    @Override
-    public final CharSequence E0() {
-        return this.n1.getMessagesController().c1(this.W1);
-    }
-
-    @Override
-    public final void K0(kua kuaVar) {
-        this.j1.j(new lq2(this, (byte) 5));
-        if (this.p1 != null) {
-            T0();
-            kuaVar.addView(this.R1, n0f.e(-1, 72, 80));
+    public final FileInputStream a(AssetManager assetManager, String str) {
+        try {
+            return assetManager.openFd(str).createInputStream();
+        } catch (FileNotFoundException e) {
+            String message = e.getMessage();
+            if (message != null && message.contains("compressed")) {
+                ((w29) this.c).C();
+                return null;
+            }
+            return null;
         }
     }
 
-    public final void T0() {
-        s71 s71Var = new s71(getContext());
-        this.R1 = s71Var;
-        s71Var.a.setOnClickListener(new x91(this, (byte) 29));
-        gh3 gh3Var = this.O1;
-        if (gh3Var != null) {
-            this.R1.a(gh3Var.a(), true);
+    public final void b(int i, Serializable serializable) {
+        ((Executor) this.b).execute(new cf4(this, i, serializable, (byte) 1));
+    }
+
+    public final void c() {
+        boolean f;
+        int i;
+        e55 e55Var = (e55) this.c;
+        PackageManager packageManager = (PackageManager) this.e;
+        ArrayList arrayList = (ArrayList) this.f;
+        if (this.a) {
+            ArrayList arrayList2 = new ArrayList();
+            if (Build.VERSION.SDK_INT >= 30) {
+                Intent intent = new Intent("android.media.MediaRoute2ProviderService");
+                ArrayList arrayList3 = new ArrayList();
+                for (ResolveInfo resolveInfo : packageManager.queryIntentServices(intent, 0)) {
+                    arrayList3.add(resolveInfo.serviceInfo);
+                }
+                arrayList2 = arrayList3;
+            }
+            int i2 = 0;
+            for (ResolveInfo resolveInfo2 : packageManager.queryIntentServices(new Intent("android.media.MediaRouteProviderService"), 0)) {
+                ServiceInfo serviceInfo = resolveInfo2.serviceInfo;
+                if (serviceInfo != null) {
+                    if (d27.c == null) {
+                        f = false;
+                    } else {
+                        f = d27.c().f();
+                    }
+                    if (f && !arrayList2.isEmpty()) {
+                        int size = arrayList2.size();
+                        int i3 = 0;
+                        while (i3 < size) {
+                            Object obj = arrayList2.get(i3);
+                            i3++;
+                            ServiceInfo serviceInfo2 = (ServiceInfo) obj;
+                            if (!serviceInfo.packageName.equals(serviceInfo2.packageName) || !serviceInfo.name.equals(serviceInfo2.name)) {
+                            }
+                        }
+                    }
+                    String str = serviceInfo.packageName;
+                    String str2 = serviceInfo.name;
+                    int size2 = arrayList.size();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < size2) {
+                            ComponentName componentName = ((ih9) arrayList.get(i4)).r;
+                            if (componentName.getPackageName().equals(str) && componentName.getClassName().equals(str2)) {
+                                break;
+                            }
+                            i4++;
+                        } else {
+                            i4 = -1;
+                            break;
+                        }
+                    }
+                    if (i4 < 0) {
+                        ih9 ih9Var = new ih9((Context) this.b, new ComponentName(serviceInfo.packageName, serviceInfo.name));
+                        ih9Var.G = new p68(this, ih9Var);
+                        if (!ih9Var.x) {
+                            ih9Var.x = true;
+                            ih9Var.r();
+                        }
+                        i = i2 + 1;
+                        arrayList.add(i2, ih9Var);
+                        e55Var.a(ih9Var, false);
+                    } else if (i4 >= i2) {
+                        ih9 ih9Var2 = (ih9) arrayList.get(i4);
+                        if (!ih9Var2.x) {
+                            ih9Var2.x = true;
+                            ih9Var2.r();
+                        }
+                        if (ih9Var2.E == null && ih9Var2.x && (((z07) ih9Var2.h) != null || !ih9Var2.w.isEmpty())) {
+                            ih9Var2.q();
+                            ih9Var2.n();
+                        }
+                        i = i2 + 1;
+                        Collections.swap(arrayList, i4, i2);
+                    }
+                    i2 = i;
+                }
+            }
+            if (i2 < arrayList.size()) {
+                for (int size3 = arrayList.size() - 1; size3 >= i2; size3--) {
+                    ih9 ih9Var3 = (ih9) arrayList.get(size3);
+                    a27 d = e55Var.d(ih9Var3);
+                    if (d != null) {
+                        ih9Var3.getClass();
+                        d27.b();
+                        ih9Var3.f = null;
+                        ih9Var3.h(null);
+                        e55Var.m(d, null);
+                        e55Var.a.b(514, d);
+                        e55Var.l.remove(d);
+                    }
+                    arrayList.remove(ih9Var3);
+                    ih9Var3.G = null;
+                    if (ih9Var3.x) {
+                        ih9Var3.x = false;
+                        ih9Var3.r();
+                    }
+                }
+            }
         }
+    }
+
+    public hh3(Context context, e55 e55Var) {
+        this.f = new ArrayList();
+        this.g = new uk(this, (byte) 11);
+        this.h = new va7(this, (byte) 17);
+        this.b = context;
+        this.c = e55Var;
+        this.d = new Handler();
+        this.e = context.getPackageManager();
     }
 }

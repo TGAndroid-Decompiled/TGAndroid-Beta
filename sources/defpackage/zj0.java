@@ -1,9 +1,56 @@
 package defpackage;
 
-import android.app.KeyguardManager;
-import android.content.Intent;
-public abstract class zj0 {
-    public static Intent a(KeyguardManager keyguardManager, CharSequence charSequence, CharSequence charSequence2) {
-        return keyguardManager.createConfirmDeviceCredentialIntent(charSequence, charSequence2);
+import java.util.Arrays;
+public final class zj0 {
+    public final int a;
+    public final CharSequence b;
+
+    public zj0(int i, CharSequence charSequence) {
+        this.a = i;
+        this.b = charSequence;
+    }
+
+    public final boolean equals(Object obj) {
+        String str;
+        if (obj instanceof zj0) {
+            zj0 zj0Var = (zj0) obj;
+            if (this.a == zj0Var.a) {
+                CharSequence charSequence = zj0Var.b;
+                String str2 = null;
+                CharSequence charSequence2 = this.b;
+                if (charSequence2 != null) {
+                    str = charSequence2.toString();
+                } else {
+                    str = null;
+                }
+                if (charSequence != null) {
+                    str2 = charSequence.toString();
+                }
+                if (str == null) {
+                    if (str2 == null) {
+                        return true;
+                    }
+                    return false;
+                } else if (str.equals(str2)) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        String str;
+        Integer valueOf = Integer.valueOf(this.a);
+        CharSequence charSequence = this.b;
+        if (charSequence != null) {
+            str = charSequence.toString();
+        } else {
+            str = null;
+        }
+        return Arrays.hashCode(new Object[]{valueOf, str});
     }
 }

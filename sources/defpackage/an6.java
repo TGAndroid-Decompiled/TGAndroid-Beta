@@ -1,67 +1,63 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public class an6 {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.ViewGroup;
+import org.telegram.messenger.Utilities;
+public final class an6 extends AnimatorListenerAdapter {
     public final byte a;
-    public final xu4 b;
-    public final ol7 c;
-    public int d;
-    public int e;
-    public int f;
+    public final bn6 b;
 
-    public an6(int i) {
-        this.a = i;
-        if (i > 0) {
-            this.b = new xu4((byte) 10);
-            this.c = new ol7((byte) 21);
-            return;
-        }
-        eg6.i("maxSize <= 0");
-        throw null;
+    public an6(bn6 bn6Var, byte b) {
+        this.a = b;
+        this.b = bn6Var;
     }
 
-    public final Object a(Object obj) {
-        synchronized (this.c) {
-            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
-            if (obj2 != null) {
-                this.e++;
-                return obj2;
-            }
-            this.f++;
-            return null;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        bn6 bn6Var = this.b;
+        switch (b) {
+            case 0:
+                if (bm.D1()) {
+                    bn6Var.h.requestFocus();
+                    return;
+                }
+                return;
+            default:
+                if (bn6Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) bn6Var.getParent()).removeView(bn6Var);
+                }
+                bn6Var.c.setVisibility(0);
+                return;
         }
     }
 
-    public final Object b(Object obj, Object obj2) {
-        Object put;
-        synchronized (this.c) {
-            this.d++;
-            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
-            if (put != null) {
-                this.d--;
-            }
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                bn6 bn6Var = this.b;
+                bn6Var.c.setVisibility(8);
+                int measuredWidth = (int) (bn6Var.b.getMeasuredWidth() / 10.0f);
+                int measuredHeight = (int) (bn6Var.b.getMeasuredHeight() / 10.0f);
+                Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                canvas.scale(0.1f, 0.1f);
+                canvas.drawColor(nwb.x0(null, nwb.d6, false));
+                bn6Var.b.draw(canvas);
+                Utilities.stackBlurBitmap(createBitmap, Math.max(8, Math.max(measuredWidth, measuredHeight) / 150));
+                bn6Var.d.setBackground(new BitmapDrawable(bn6Var.getContext().getResources(), createBitmap));
+                bn6Var.d.setAlpha(0.0f);
+                bn6Var.d.setVisibility(0);
+                bn6Var.b.addView(bn6Var);
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
         }
-        c(this.a);
-        return put;
-    }
-
-    public final void c(int r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.an6.c(int):void");
-    }
-
-    public final String toString() {
-        int i;
-        String str;
-        synchronized (this.c) {
-            int i2 = this.e;
-            int i3 = this.f + i2;
-            if (i3 != 0) {
-                i = (i2 * 100) / i3;
-            } else {
-                i = 0;
-            }
-            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + i + "%]";
-        }
-        return str;
     }
 }

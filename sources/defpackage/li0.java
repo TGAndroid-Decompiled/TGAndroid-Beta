@@ -1,61 +1,135 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class li0 extends c4 {
-    public static final Parcelable.Creator<li0> CREATOR = new eed((byte) 17);
-    public final ki0 a;
-    public final hi0 b;
-    public final String c;
-    public final boolean d;
-    public final int e;
-    public final ji0 f;
-    public final ii0 h;
-    public final boolean n;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+public final class li0 extends Drawable {
+    public TextPaint a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final float e;
+    public float f;
+    public float g;
+    public final RectF h;
+    public ValueAnimator i;
 
-    public li0(ki0 ki0Var, hi0 hi0Var, String str, boolean z, int i, ji0 ji0Var, ii0 ii0Var, boolean z2) {
-        r4f.h(ki0Var);
-        this.a = ki0Var;
-        r4f.h(hi0Var);
-        this.b = hi0Var;
-        this.c = str;
-        this.d = z;
-        this.e = i;
-        this.f = ji0Var == null ? new ji0(false, null, null) : ji0Var;
-        this.h = ii0Var == null ? new ii0(null, false) : ii0Var;
-        this.n = z2;
+    public li0() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = 1.0f;
+        this.f = 0.0f;
+        this.g = 1.0f;
+        this.h = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof li0)) {
-            return false;
+    public final void a(boolean z, float f) {
+        float max = Math.max(Math.min(f, 1.0f), 0.0f);
+        ValueAnimator valueAnimator = this.i;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.i = null;
         }
-        li0 li0Var = (li0) obj;
-        if (!o3f.a(this.a, li0Var.a) || !o3f.a(this.b, li0Var.b) || !o3f.a(this.f, li0Var.f) || !o3f.a(this.h, li0Var.h) || !o3f.a(this.c, li0Var.c) || this.d != li0Var.d || this.e != li0Var.e || this.n != li0Var.n) {
-            return false;
+        if (!z) {
+            this.g = max;
+            invalidateSelf();
+            return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.f, this.h, this.c, Boolean.valueOf(this.d), Integer.valueOf(this.e), Boolean.valueOf(this.n)});
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.g, max);
+        this.i = ofFloat;
+        ofFloat.addUpdateListener(new g0(this, (byte) 15));
+        this.i.addListener(new v7(this, max, (byte) 1));
+        this.i.setInterpolator(t63.h);
+        this.i.setDuration(200L);
+        this.i.start();
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.k(parcel, 1, this.a, i);
-        u6f.k(parcel, 2, this.b, i);
-        u6f.l(parcel, 3, this.c);
-        u6f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        u6f.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        u6f.k(parcel, 6, this.f, i);
-        u6f.k(parcel, 7, this.h, i);
-        u6f.q(parcel, 8, 4);
-        parcel.writeInt(this.n ? 1 : 0);
-        u6f.s(parcel, r);
+    public final void draw(Canvas canvas) {
+        if (getBounds() != null) {
+            int i = getBounds().left;
+            int i2 = getBounds().top + ((int) this.f);
+            int width = getBounds().width();
+            int height = getBounds().height();
+            int centerX = getBounds().centerX();
+            int centerY = getBounds().centerY() + ((int) this.f);
+            TextPaint textPaint = this.a;
+            Paint paint = this.d;
+            Paint paint2 = this.c;
+            Paint paint3 = this.b;
+            if (textPaint != null) {
+                int color = textPaint.getColor();
+                paint3.setColor(color);
+                paint2.setColor(color);
+                paint.setColor(color);
+            }
+            float f = this.e;
+            if (f != 1.0f) {
+                canvas.save();
+                canvas.scale(f, f, centerX, centerY);
+            }
+            paint3.setStrokeWidth(bm.O(1.1f));
+            float f2 = i;
+            float f3 = width;
+            float f4 = i2;
+            float f5 = height;
+            RectF rectF = this.h;
+            rectF.set((((f3 - bm.O(16.33f)) / 2.0f) + f2) - bm.O(1.33f), ((f5 - bm.O(10.33f)) / 2.0f) + f4, (((bm.O(16.33f) + f3) / 2.0f) + f2) - bm.O(1.33f), ((bm.O(10.33f) + f5) / 2.0f) + f4);
+            canvas.drawRoundRect(rectF, bm.O(2.33f), bm.O(2.33f), paint3);
+            rectF.set((((f3 - bm.O(13.0f)) / 2.0f) + f2) - bm.O(1.66f), ((f5 - bm.O(7.33f)) / 2.0f) + f4, Math.max(bm.O(1.1f), bm.O(13.0f) * this.g) + ((((f3 - bm.O(13.0f)) / 2.0f) + f2) - bm.O(1.66f)), ((bm.O(7.33f) + f5) / 2.0f) + f4);
+            canvas.drawRoundRect(rectF, bm.O(0.83f), bm.O(0.83f), paint);
+            float f6 = centerY;
+            rectF.set((((bm.O(17.5f) + f3) - bm.O(4.66f)) / 2.0f) + f2, f6 - bm.O(2.65f), ((bm.O(4.66f) + (bm.O(17.5f) + f3)) / 2.0f) + f2, bm.O(2.65f) + f6);
+            canvas.drawArc(rectF, -90.0f, 180.0f, false, paint2);
+            if (f != 1.0f) {
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(this.e * 24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(this.e * 24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.c.setAlpha(i);
+        this.d.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+    }
+
+    public li0(float f, int i) {
+        this();
+        a(false, f);
+        this.b.setColor(-1);
+        this.c.setColor(-1);
+        this.d.setColor(i);
+        this.e = 1.3f;
+        invalidateSelf();
     }
 }

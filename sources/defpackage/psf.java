@@ -1,30 +1,45 @@
 package defpackage;
+public abstract class psf implements Cloneable {
+    public final qsf a;
+    public qsf b;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class psf extends hcd implements rsf {
-    public final nsf Z(px7 px7Var, xsf xsfVar) {
-        nsf hcdVar;
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = aud.a;
-        obtain.writeStrongBinder(px7Var);
-        obtain.writeInt(1);
-        xsfVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            hcdVar = 0;
+    public psf(qsf qsfVar) {
+        this.a = qsfVar;
+        if (!qsfVar.g()) {
+            this.b = (qsf) qsfVar.h(4, null);
         } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter");
-            if (queryLocalInterface instanceof nsf) {
-                hcdVar = (nsf) queryLocalInterface;
-            } else {
-                hcdVar = new hcd(readStrongBinder, "com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter", (byte) 8);
-            }
+            jh6.j("Default instance must be immutable.");
+            throw null;
         }
-        T.recycle();
-        return hcdVar;
+    }
+
+    public final defpackage.qsf a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.psf.a():qsf");
+    }
+
+    public final qsf b() {
+        boolean g = this.b.g();
+        qsf qsfVar = this.b;
+        if (!g) {
+            return qsfVar;
+        }
+        qsfVar.getClass();
+        luf.c.a(qsfVar.getClass()).a(qsfVar);
+        qsfVar.d();
+        return this.b;
+    }
+
+    public final void c() {
+        if (!this.b.g()) {
+            qsf qsfVar = (qsf) this.a.h(4, null);
+            luf.c.a(qsfVar.getClass()).d(qsfVar, this.b);
+            this.b = qsfVar;
+        }
+    }
+
+    public final Object clone() {
+        psf psfVar = (psf) this.a.h(5, null);
+        psfVar.b = b();
+        return psfVar;
     }
 }

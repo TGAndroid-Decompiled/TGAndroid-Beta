@@ -1,33 +1,38 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.WindowManager;
-public final class atc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final dtc b;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.LinearLayout;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoIPServiceState;
+public final class atc extends LinearLayout {
+    public final etc a;
 
-    public atc(dtc dtcVar, byte b) {
-        this.a = b;
-        this.b = dtcVar;
+    public atc(etc etcVar, Activity activity) {
+        super(activity);
+        this.a = etcVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        dtc dtcVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams = dtcVar.d;
-                layoutParams.x = (int) floatValue;
-                ul.P3(dtcVar.c, dtcVar.a, layoutParams);
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams2 = dtcVar.d;
-                layoutParams2.y = (int) floatValue2;
-                ul.P3(dtcVar.c, dtcVar.a, layoutParams2);
-                return;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        VoIPServiceState sharedState = VoIPService.getSharedState();
+        CharSequence text = this.a.F.getText();
+        if (sharedState != null && !TextUtils.isEmpty(text)) {
+            StringBuilder sb = new StringBuilder(text);
+            sb.append(", ");
+            if (sharedState.getPrivateCall() != null && sharedState.getPrivateCall().video) {
+                sb.append(kh6.M0(2131742882, null));
+            } else {
+                sb.append(kh6.M0(2131742885, null));
+            }
+            long callDuration = sharedState.getCallDuration();
+            if (callDuration > 0) {
+                sb.append(", ");
+                sb.append(kh6.z((int) (callDuration / 1000)));
+            }
+            accessibilityNodeInfo.setText(sb);
         }
     }
 }

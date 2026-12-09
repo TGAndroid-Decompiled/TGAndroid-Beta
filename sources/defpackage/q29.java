@@ -2,122 +2,284 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.RectF;
+import android.os.Build;
+import android.view.VelocityTracker;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class q29 extends FrameLayout {
-    public final s29 a;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class q29 extends View implements zu7 {
+    public static final boolean p0;
+    public static final double q0;
+    public static final float[] r0;
+    public static final float[] s0;
+    public float E;
+    public float F;
+    public final gn G;
+    public float H;
+    public j5b I;
+    public final ArrayList J;
+    public final ArrayList K;
+    public final HashSet L;
+    public int M;
+    public final DecelerateInterpolator N;
+    public final LinearInterpolator O;
+    public final ArrayList P;
+    public float Q;
+    public float R;
+    public float S;
+    public boolean T;
+    public double U;
+    public long V;
+    public float W;
+    public boolean a;
+    public float a0;
+    public final int b;
+    public float b0;
+    public final long c;
+    public float c0;
+    public final i46 d;
+    public float d0;
+    public boolean e;
+    public float e0;
+    public uy8 f;
+    public boolean f0;
+    public boolean g0;
+    public float h;
+    public float h0;
+    public float i0;
+    public float j0;
+    public long k0;
+    public float l0;
+    public float m0;
+    public float n;
+    public VelocityTracker n0;
+    public p29 o0;
+    public boolean r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    public q29(s29 s29Var, Context context) {
-        super(context);
-        this.a = s29Var;
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 33) {
+            z = true;
+        } else {
+            z = false;
+        }
+        p0 = z;
+        q0 = 0.3839724354387525d;
+        r0 = new float[]{-24.0f, 16.0f, -8.0f, 28.0f, -16.0f, 6.0f};
+        s0 = new float[]{1.0f, 0.9f, 1.06f, 0.95f, 1.03f, 0.88f};
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        s29 s29Var = this.a;
-        uo3 uo3Var = s29Var.M;
-        RectF rectF = s29Var.N;
-        RectF rectF2 = s29Var.O;
-        jzc jzcVar = s29Var.r;
-        if (view == jzcVar && s29Var.K > 0.0f) {
-            rectF2.set(0.0f, 0.0f, jzcVar.getWidth(), jzcVar.getHeight());
-            jzcVar.getMatrix().mapRect(rectF2);
-            rectF2.offset(jzcVar.getLeft(), jzcVar.getTop());
-            rectF2.inset(-ul.M(4.0f), -ul.M(4.0f));
-            float M = ul.M(28.0f);
-            if (rectF2.top < s29Var.K + M && rectF2.intersect(0.0f, 0.0f, getWidth(), getHeight())) {
-                int saveLayer = canvas.saveLayer(rectF2, null);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                rectF.set(rectF2.left, rectF2.top, rectF2.right, Math.min(rectF2.bottom, s29Var.K));
-                if (rectF.height() > 0.0f) {
-                    canvas.drawRect(rectF, uo3Var.w(1.0f, 1));
+    public q29(Context context, int i, long j, i46 i46Var) {
+        super(context);
+        this.a = p0;
+        this.e = true;
+        this.G = new gn(this, 0L, 350L, t63.h);
+        this.H = 1.0f;
+        this.J = new ArrayList();
+        this.K = new ArrayList();
+        this.L = new HashSet();
+        this.N = new DecelerateInterpolator();
+        this.O = new LinearInterpolator();
+        this.P = new ArrayList();
+        this.a0 = 1.0f;
+        this.m0 = 1.0f;
+        this.b = i;
+        this.c = j;
+        this.d = i46Var;
+    }
+
+    public final void a(Canvas canvas, boolean z) {
+        boolean z2;
+        if (this.T) {
+            canvas.save();
+            canvas.clipRect(0.0f, 0.0f, getWidth(), this.E);
+            int i = 0;
+            while (true) {
+                ArrayList arrayList = this.P;
+                if (i >= arrayList.size()) {
+                    break;
                 }
-                float f = rectF2.left;
-                float f2 = s29Var.K;
-                rectF.set(f, f2, rectF2.right, M + f2);
-                uo3Var.r(canvas, rectF, 1, 1.0f);
-                canvas.restoreToCount(saveLayer);
-                return drawChild;
+                p29 p29Var = (p29) arrayList.get(i);
+                if (p29Var.s >= 0.0f) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                if (z2 == z && p29Var.t > 0.0f) {
+                    float a = p29Var.o.a(0.1f) * p29Var.r;
+                    float M = bm.M(21.0f) * a;
+                    RectF rectF = p29Var.n;
+                    float f = p29Var.p;
+                    float f2 = p29Var.q;
+                    rectF.set(f - M, f2 - M, f + M, f2 + M);
+                    canvas.save();
+                    canvas.translate(p29Var.p, p29Var.q);
+                    canvas.scale(a, a);
+                    if (p29Var.k != null && canvas.isHardwareAccelerated()) {
+                        p29Var.k.setAlpha((int) (p29Var.t * 255.0f));
+                        canvas.drawCircle(0.0f, 0.0f, bm.M(10.0f) + bm.M(21.0f), p29Var.k);
+                    } else {
+                        Paint paint = p29Var.j;
+                        if (paint != null) {
+                            paint.setAlpha((int) (p29Var.t * 255.0f));
+                            canvas.drawCircle(0.0f, 0.0f, bm.M(10.0f) + bm.M(21.0f), p29Var.j);
+                        }
+                    }
+                    p29Var.g.d();
+                    p29Var.g.b(canvas, nwb.r1(0.9f, -1), p29Var.t);
+                    if (p29Var.l != null) {
+                        int M2 = bm.M(26.0f);
+                        int i2 = (-M2) / 2;
+                        int i3 = M2 / 2;
+                        p29Var.l.setBounds(i2, i2, i3, i3);
+                        p29Var.l.setAlpha((int) (p29Var.t * 255.0f));
+                        p29Var.l.draw(canvas);
+                    }
+                    canvas.restore();
+                }
+                i++;
+            }
+            canvas.restore();
+            if (!z) {
+                if (be6.e(131072) || this.W != 0.0f || this.g0) {
+                    postInvalidateOnAnimation();
+                }
             }
         }
-        return super.drawChild(canvas, view, j);
+    }
+
+    public final boolean b(float f, float f2) {
+        if (this.a && this.e && this.T && getVisibility() == 0 && getAlpha() >= 1.0f && this.h <= 0.0f && this.n >= 1.0f && f2 <= this.E && Math.abs(f - this.b0) <= this.d0 && Math.abs(f2 - this.c0) <= this.e0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q29.c():void");
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        s29 s29Var = this.a;
-        TextView textView = s29Var.x;
-        gy8 gy8Var = s29Var.w;
-        jzc jzcVar = s29Var.r;
-        getLocationOnScreen(s29Var.W);
-        int i7 = s29Var.I.a;
-        int width = getWidth();
-        uu5 uu5Var = s29Var.I;
-        int g = er8.g(width - uu5Var.a, uu5Var.c, 2, i7);
-        int height = (getHeight() - s29Var.I.d) - ul.M(16.0f);
-        if (s29Var.c()) {
-            i5 = gy8Var.getMeasuredHeight();
-        } else {
-            i5 = 0;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == dv7.J3 && ((Long) objArr[0]).longValue() == this.c) {
+            c();
         }
-        int i8 = height - i5;
-        gy8Var.layout(g - (gy8Var.getMeasuredWidth() / 2), i8, ((gy8Var.getMeasuredWidth() + 1) / 2) + g, gy8Var.getMeasuredHeight() + i8);
-        int M = ul.M(36.0f) + Math.max(s29Var.I.b, ul.m);
-        textView.layout(g - (textView.getMeasuredWidth() / 2), M, ((textView.getMeasuredWidth() + 1) / 2) + g, textView.getMeasuredHeight() + M);
-        s29Var.d();
-        int M2 = ul.M(24.0f) + Math.max(s29Var.I.b, ul.m);
-        if (textView.getVisibility() == 0) {
-            i6 = textView.getMeasuredHeight() + ul.M(12.0f);
-        } else {
-            i6 = 0;
-        }
-        int i9 = i6 + M2;
-        int max = Math.max(i9, Math.min(Math.max(i9, (i8 - ul.M(24.0f)) - jzcVar.getMeasuredHeight()), (getHeight() - jzcVar.getMeasuredHeight()) / 2));
-        int measuredWidth = g - (jzcVar.getMeasuredWidth() / 2);
-        jzcVar.layout(measuredWidth, max, jzcVar.getMeasuredWidth() + measuredWidth, jzcVar.getMeasuredHeight() + max);
-        s29Var.s.layout(0, 0, getWidth(), getHeight());
-        s29Var.n.layout(0, 0, getWidth(), getHeight());
-        yl0.d(s29Var.F, this);
-        s29Var.e();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        s29 s29Var = this.a;
-        jzc jzcVar = s29Var.r;
-        uu5 uu5Var = s29Var.I;
-        int max = Math.max(1, (size - uu5Var.a) - uu5Var.c);
-        s29Var.w.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, max - ul.M(24.0f)), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ul.M(60.0f), 1073741824));
-        TextView textView = s29Var.x;
-        float f = 48.0f;
-        textView.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, max - ul.M(48.0f)), Integer.MIN_VALUE), 0);
-        int min = Math.min(ul.M(420.0f), Math.max(1, max - ul.M(24.0f)));
-        int max2 = (size2 - Math.max(s29Var.I.b, ul.m)) - s29Var.I.d;
-        if (s29Var.c()) {
-            f = 120.0f;
+    public final void dispatchDraw(android.graphics.Canvas r48) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q29.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    public View getFrontLayer() {
+        if (!this.a) {
+            return null;
         }
-        int M = max2 - ul.M(f);
-        if (textView.getVisibility() == 0) {
-            i3 = textView.getMeasuredHeight() + ul.M(12.0f);
+        uy8 uy8Var = this.f;
+        if (uy8Var == null) {
+            uy8 uy8Var2 = new uy8((byte) 1, getContext(), this);
+            this.f = uy8Var2;
+            return uy8Var2;
+        }
+        return uy8Var;
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        uy8 uy8Var = this.f;
+        if (uy8Var != null) {
+            uy8Var.invalidate();
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        dv7.f(this.b).b(this, dv7.J3);
+        ArrayList arrayList = this.K;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((p29) obj).l.b(this);
+        }
+        c();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        dv7.f(this.b).n(this, dv7.J3);
+        ArrayList arrayList = this.K;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((p29) obj).l.o(this);
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q29.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public void setActionBarActionMode(float f) {
+        this.s = f;
+        invalidate();
+    }
+
+    public void setActive(boolean z) {
+        this.e = z;
+    }
+
+    @Override
+    public void setAlpha(float f) {
+        super.setAlpha(f);
+        uy8 uy8Var = this.f;
+        if (uy8Var != null) {
+            uy8Var.invalidate();
+        }
+    }
+
+    public void setBubbles(boolean z) {
+        boolean z2;
+        if (p0 && z) {
+            z2 = true;
         } else {
-            i3 = 0;
+            z2 = false;
         }
-        int max3 = Math.max(1, M - i3);
-        jzcVar.measure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), 0);
-        if (jzcVar.getMeasuredHeight() > max3) {
-            int paddingRight = jzcVar.getPaddingRight() + jzcVar.getPaddingLeft();
-            int paddingBottom = jzcVar.getPaddingBottom() + jzcVar.getPaddingTop();
-            jzcVar.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round((Math.max(0, max3 - paddingBottom) * (min - paddingRight)) / Math.max(1, jzcVar.getMeasuredHeight() - paddingBottom)) + paddingRight), 1073741824), 0);
+        this.a = z2;
+    }
+
+    public void setExpandCoords(float f) {
+        this.E = f;
+        invalidate();
+    }
+
+    public void setExpandProgress(float f) {
+        if (this.h != f) {
+            this.h = f;
+            invalidate();
         }
-        s29Var.s.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-        s29Var.n.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+    }
+
+    public void setProgressToStoriesInsets(float f) {
+        if (this.H == f) {
+            return;
+        }
+        this.H = f;
+        invalidate();
     }
 }

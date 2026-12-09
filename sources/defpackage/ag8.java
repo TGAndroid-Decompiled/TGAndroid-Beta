@@ -1,69 +1,85 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextUtils;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.drawable.BitmapDrawable;
+import android.net.Uri;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class ag8 extends FrameLayout {
-    public final gf0 a;
-    public final TextView b;
-    public final TextView c;
-    public final View d;
-    public final cg8 e;
+import org.telegram.ui.ActionBar.e;
+public final class ag8 extends e {
+    public Bitmap a;
+    public BitmapDrawable b;
+    public mt5 c;
+    public zf8 d;
+    public boolean e;
+    public boolean f;
 
-    public ag8(cg8 cg8Var, Context context) {
-        super(context);
-        this.e = cg8Var;
-        gf0 gf0Var = new gf0(context);
-        this.a = gf0Var;
-        addView(gf0Var, n0f.c(-1.0f, -1));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setBackgroundResource(2131230870);
-        addView(linearLayout, n0f.e(-1, 60, 83));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 13.0f);
-        textView.setTextColor(-1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setMaxLines(1);
-        textView.setGravity(80);
-        TextView m = er8.m(linearLayout, textView, n0f.m(1.0f, 0, -1, 8, 0, 5), context);
-        this.c = m;
-        m.setTextSize(1, 13.0f);
-        m.setTextColor(-1);
-        m.setSingleLine(true);
-        m.setEllipsize(truncateAt);
-        m.setMaxLines(1);
-        m.setGravity(80);
-        linearLayout.addView(m, n0f.k(4.0f, 0.0f, 7.0f, 5.0f, -2, -1));
-        View view = new View(context);
-        this.d = view;
-        view.setBackgroundDrawable(svb.M0(false));
-        addView(view, n0f.c(-1.0f, -1));
+    @Override
+    public final View createView(Context context) {
+        this.actionBar.setBackgroundColor(-13421773);
+        this.actionBar.K(-12763843, false);
+        this.actionBar.setTitleColor(-1);
+        this.actionBar.L(-1, false);
+        this.actionBar.setBackButtonImage(2131231246);
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setTitle(kh6.M0(2131751656, null));
+        this.actionBar.setActionBarMenuOnItemClick(new rx5(this, (byte) 19));
+        this.actionBar.x().h(1, 2131231248, bm.M(56.0f), kh6.M0(2131751312, null));
+        zf8 zf8Var = new zf8(this, context);
+        this.d = zf8Var;
+        this.fragmentView = zf8Var;
+        zf8Var.H = getArguments().getBoolean("freeform", false);
+        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
+        return this.fragmentView;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.e.e;
-        gf0 gf0Var = this.a;
-        if (gf0Var.getImageReceiver().E() && gf0Var.getImageReceiver().i1 == 1.0f) {
-            return;
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        int max;
+        if (this.a == null) {
+            String string = getArguments().getString("photoPath");
+            Uri uri = (Uri) getArguments().getParcelable("photoUri");
+            if (string == null) {
+                if (uri == null) {
+                    return false;
+                }
+            } else if (!nq1.u(string)) {
+                return false;
+            }
+            if (bm.R1()) {
+                max = bm.M(520.0f);
+            } else {
+                Point point = bm.q;
+                max = Math.max(point.x, point.y);
+            }
+            float f = max;
+            Bitmap H = vs5.H(string, uri, f, f, true);
+            this.a = H;
+            if (H == null) {
+                return false;
+            }
         }
-        paint.setColor(svb.x0(null, svb.X9, false));
-        canvas.drawRect(0.0f, 0.0f, gf0Var.getMeasuredWidth(), gf0Var.getMeasuredHeight(), paint);
+        this.b = new BitmapDrawable(this.a);
+        super.onFragmentCreate();
+        return true;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.d.drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
-        return super.onTouchEvent(motionEvent);
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        Bitmap bitmap = this.a;
+        if (bitmap != null && !this.e) {
+            bitmap.recycle();
+            this.a = null;
+        }
+        this.b = null;
     }
 }

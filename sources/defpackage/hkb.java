@@ -1,78 +1,71 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
-public final class hkb extends ekb {
-    public final gkb a;
-    public final TL_stories.TL_mediaAreaWeather b;
-    public View c;
-    public final ikb d;
+import android.animation.ValueAnimator;
+import org.telegram.messenger.Utilities;
+public final class hkb implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final zkb b;
 
-    public hkb(ikb ikbVar, TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather) {
-        this.d = ikbVar;
-        this.b = tL_mediaAreaWeather;
-        ?? tLObject = new TLObject();
-        tLObject.c = tL_mediaAreaWeather.emoji;
-        tLObject.d = (float) tL_mediaAreaWeather.temperature_c;
-        gkb gkbVar = new gkb(this, a.b, ul.p);
-        this.a = gkbVar;
-        gkbVar.setMaxWidth(ul.q.x);
-        gkbVar.setIsVideo(false);
-        gkbVar.d(uic.t0, tLObject.c);
-        gkbVar.setText(tLObject.a());
-        gkbVar.e(3, tL_mediaAreaWeather.color);
-        gkbVar.f();
+    public hkb(zkb zkbVar, byte b) {
+        this.a = b;
+        this.b = zkbVar;
     }
 
     @Override
-    public final void a(Canvas canvas, float f) {
-        int widthInternal;
-        int heightInternal;
-        ikb ikbVar = this.d;
-        double d = ikbVar.d;
-        TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather = this.b;
-        TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaWeather.coordinates;
-        double d2 = (mediaAreaCoordinates.x * d) / 100.0d;
-        double d3 = ikbVar.e;
-        double d4 = (mediaAreaCoordinates.y * d3) / 100.0d;
-        float f2 = (float) ((d * mediaAreaCoordinates.w) / 100.0d);
-        canvas.save();
-        canvas.translate((float) (d2 + ikbVar.b), (float) (d4 + ikbVar.c));
-        gkb gkbVar = this.a;
-        float min = Math.min(f2 / ((gkbVar.getWidthInternal() - gkbVar.getPaddingLeft()) - gkbVar.getPaddingRight()), ((float) ((d3 * mediaAreaCoordinates.h) / 100.0d)) / ((gkbVar.getHeightInternal() - gkbVar.getPaddingTop()) - gkbVar.getPaddingBottom()));
-        canvas.scale(min, min);
-        double d5 = tL_mediaAreaWeather.coordinates.rotation;
-        if (d5 != 0.0d) {
-            canvas.rotate((float) d5);
-        }
-        canvas.translate(((-widthInternal) / 2.0f) - gkbVar.getPaddingLeft(), ((-heightInternal) / 2.0f) - gkbVar.getPaddingTop());
-        gkbVar.a(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void b(boolean z) {
-        gkb gkbVar = this.a;
-        if (z) {
-            gkbVar.L = true;
-            if (gkbVar.M) {
-                gkbVar.s.I();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        ie8 currentPeerView;
+        byte b = this.a;
+        zkb zkbVar = this.b;
+        switch (b) {
+            case 0:
+                zkbVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zkbVar.l();
+                nkb nkbVar = zkbVar.s;
+                if (nkbVar != null) {
+                    nkbVar.invalidate();
+                }
+                sf6 sf6Var = zkbVar.B0;
+                if (sf6Var != null) {
+                    sf6Var.F((1.0f - zkbVar.W) * zkbVar.V);
+                    return;
+                }
                 return;
-            } else {
-                gkbVar.r.I();
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zkbVar.V = floatValue;
+                okb okbVar = zkbVar.w;
+                if (okbVar != null && floatValue > 0.6f && fo5.c && okbVar.a) {
+                    okbVar.a(false);
+                }
+                sf6 sf6Var2 = zkbVar.B0;
+                if (sf6Var2 != null) {
+                    sf6Var2.F((1.0f - zkbVar.W) * zkbVar.V);
+                }
+                zkbVar.l();
+                nkb nkbVar2 = zkbVar.s;
+                if (nkbVar2 != null) {
+                    nkbVar2.invalidate();
+                    return;
+                }
                 return;
-            }
+            case 2:
+                zkbVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zkbVar.e0 = Utilities.i(zkbVar.a0 / bm.M(200.0f), 1.0f, 0.0f);
+                pkb pkbVar = zkbVar.o0;
+                if (pkbVar == null) {
+                    currentPeerView = null;
+                } else {
+                    currentPeerView = pkbVar.getCurrentPeerView();
+                }
+                if (currentPeerView != null) {
+                    currentPeerView.invalidate();
+                    return;
+                }
+                return;
+            default:
+                zkbVar.f0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zkbVar.w.invalidate();
+                return;
         }
-        gkbVar.L = false;
-        gkbVar.r.K();
-        gkbVar.s.K();
-    }
-
-    @Override
-    public final void c(View view) {
-        this.c = view;
     }
 }

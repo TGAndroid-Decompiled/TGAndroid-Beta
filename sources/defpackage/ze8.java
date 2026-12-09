@@ -1,307 +1,565 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.ContextThemeWrapper;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.BubbleActivity;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
-public final class ze8 extends FrameLayout {
-    public final nvb E;
-    public final we8 F;
-    public final we8 G;
-    public ye8 a;
-    public final e63 b;
-    public final w53 c;
-    public final boolean d;
-    public final ImageReceiver e;
-    public boolean f;
-    public boolean h;
-    public float n;
-    public float r;
-    public AnimatorSet s;
-    public AnimatorSet w;
-    public float x;
-    public final Paint y;
+import android.net.Uri;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.Serializable;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.messenger.a;
+public final class ze8 {
+    public static volatile ze8 j;
+    public final boolean a;
+    public final HashMap b;
+    public final HashMap c;
+    public final HashMap d;
+    public final Object e;
+    public Object f;
+    public Serializable g;
+    public Serializable h;
+    public Serializable i;
 
-    public ze8(ContextThemeWrapper contextThemeWrapper, nvb nvbVar) {
-        super(contextThemeWrapper);
-        this.h = true;
-        this.r = 1.0f;
-        this.x = 0.0f;
-        this.y = new Paint(1);
-        this.F = new we8(this, (byte) 0);
-        this.G = new we8(this, (byte) 1);
-        this.E = nvbVar;
-        this.d = contextThemeWrapper instanceof BubbleActivity;
-        e63 e63Var = new e63(contextThemeWrapper);
-        this.b = e63Var;
-        e63Var.setListener(new kt4(this, (byte) 22));
-        e63Var.setBottomPadding(ul.M(64.0f));
-        addView(e63Var);
-        this.e = new ImageReceiver(this);
-        w53 w53Var = new w53(contextThemeWrapper);
-        this.c = w53Var;
-        w53Var.setListener(new m53(this, (byte) 2));
-        addView(w53Var, n0f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
-    }
-
-    public final void a() {
-        e63 e63Var = this.b;
-        e63Var.b.setVisibility(4);
-        CropAreaView cropAreaView = e63Var.a;
-        cropAreaView.setDimVisibility(false);
-        cropAreaView.f(false, false);
-        cropAreaView.invalidate();
-    }
-
-    public final void b(Bitmap bitmap, int i, boolean z, boolean z2, x53 x53Var, hmc hmcVar, us6 us6Var) {
-        boolean z3;
-        us6 us6Var2;
-        requestLayout();
-        int i2 = 0;
-        this.f = false;
-        Bitmap bitmap2 = null;
-        this.e.g0(null);
-        e63 e63Var = this.b;
-        ImageView imageView = e63Var.b;
-        e63Var.y = z;
-        e63Var.d = hmcVar;
-        e63Var.e = x53Var;
-        e63Var.L = i;
-        e63Var.x = bitmap;
-        CropAreaView cropAreaView = e63Var.a;
-        boolean z4 = true;
-        if (hmcVar != null) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        cropAreaView.setIsVideo(z3);
-        if (bitmap == null && hmcVar == null) {
-            e63Var.M = null;
-            imageView.setImageDrawable(null);
-            us6Var2 = us6Var;
-        } else {
-            int currentWidth = e63Var.getCurrentWidth();
-            int currentHeight = e63Var.getCurrentHeight();
-            c63 c63Var = e63Var.M;
-            if (c63Var != null && z2) {
-                float f = currentWidth;
-                c63Var.e *= c63Var.a / f;
-                c63Var.a = f;
-                c63Var.b = currentHeight;
-                c63Var.h();
-                Matrix matrix = c63Var.k;
-                e63 e63Var2 = c63Var.l;
-                matrix.getValues(e63Var2.I);
-                matrix.reset();
-                float f2 = c63Var.e;
-                matrix.postScale(f2, f2);
-                float[] fArr = e63Var2.I;
-                matrix.postTranslate(fArr[2], fArr[5]);
-                e63Var2.r(false);
-                us6Var2 = us6Var;
-            } else {
-                e63Var.M = new c63(e63Var, currentWidth, currentHeight);
-                us6Var2 = us6Var;
-                cropAreaView.getViewTreeObserver().addOnPreDrawListener(new a63(e63Var, us6Var2, currentHeight, currentWidth, (byte) 1));
-            }
-            if (hmcVar == null) {
-                bitmap2 = e63Var.x;
-            }
-            imageView.setImageBitmap(bitmap2);
-        }
-        w53 w53Var = this.c;
-        w53Var.setFreeform(z);
-        w53Var.b(0.0f);
-        w53Var.setMirrored(false);
-        w53Var.setRotated(false);
-        if (us6Var2 != null) {
-            w53Var.b(us6Var2.d);
-            if (us6Var2.k == 0) {
-                z4 = false;
-            }
-            w53Var.setRotated(z4);
-            w53Var.setMirrored(us6Var2.l);
-        } else {
-            w53Var.setRotated(false);
-            w53Var.setMirrored(false);
-        }
-        if (!z) {
-            i2 = 4;
-        }
-        w53Var.setVisibility(i2);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        e63 e63Var;
-        boolean drawChild = super.drawChild(canvas, view, j);
-        if (this.f && view == (e63Var = this.b)) {
-            RectF actualRect = e63Var.getActualRect();
-            int M = ul.M(32.0f);
-            kh8 kh8Var = (kh8) this.a;
-            kh8Var.getClass();
-            PhotoViewer photoViewer = kh8Var.a;
-            float measuredWidth = (photoViewer.Y7.getMeasuredWidth() - ul.M(32.0f)) * photoViewer.C8;
-            int i = M / 2;
-            int M2 = ul.M(2.0f) + (((int) (measuredWidth + ul.M(16.0f))) - i);
-            int measuredHeight = getMeasuredHeight() - ul.M(156.0f);
-            float f = actualRect.left;
-            float f2 = this.r;
-            float f3 = ((M2 - f) * f2) + f;
-            float f4 = actualRect.top;
-            float A = xg4.A(measuredHeight, f4, f2, f4);
-            float width = ((M - actualRect.width()) * this.r) + actualRect.width();
-            ImageReceiver imageReceiver = this.e;
-            imageReceiver.q0((int) (width / 2.0f));
-            imageReceiver.i0(f3, A, width, width);
-            imageReceiver.setAlpha(this.n);
-            imageReceiver.h(canvas, null);
-            int i2 = (this.x > 0.0f ? 1 : (this.x == 0.0f ? 0 : -1));
-            Paint paint = this.y;
-            if (i2 > 0) {
-                paint.setColor(-1);
-                paint.setAlpha((int) (this.x * 255.0f));
-                canvas.drawCircle(actualRect.centerX(), actualRect.centerY(), actualRect.width() / 2.0f, paint);
-            }
-            paint.setColor(svb.w0(svb.og, this.E));
-            paint.setAlpha(Math.min(255, (int) (this.r * 255.0f * this.n)));
-            canvas.drawCircle(M2 + i, ul.M(8.0f) + measuredHeight + M, ul.M(3.0f), paint);
-        }
-        return drawChild;
-    }
-
-    public float getRectSizeX() {
-        return this.b.getCropWidth();
-    }
-
-    public float getRectSizeY() {
-        return this.b.getCropHeight();
-    }
-
-    public float getRectX() {
-        return this.b.getCropLeft() - ul.M(14.0f);
-    }
-
-    public float getRectY() {
-        int i;
-        float cropTop = this.b.getCropTop() - ul.M(14.0f);
-        if (!this.d) {
-            i = ul.m;
-        } else {
-            i = 0;
-        }
-        return cropTop - i;
-    }
-
-    public Bitmap getVideoThumb() {
-        if (this.f && this.h) {
-            return this.e.n();
-        }
-        return null;
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.b.invalidate();
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.h && this.f) {
-            if (this.e.H(motionEvent.getX(), motionEvent.getY())) {
-                if (motionEvent.getAction() == 1) {
-                    ((kh8) this.a).c();
+    public ze8() {
+        InputStream inputStream;
+        ByteArrayOutputStream byteArrayOutputStream;
+        this.a = false;
+        ByteArrayOutputStream byteArrayOutputStream2 = null;
+        try {
+            inputStream = a.b.getAssets().open("PhoneFormats.dat");
+            try {
+                try {
+                    byteArrayOutputStream = new ByteArrayOutputStream();
+                } catch (Exception e) {
+                    e = e;
                 }
-                return true;
+            } catch (Throwable th) {
+                th = th;
             }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        c63 c63Var;
-        super.onLayout(z, i, i2, i3, i4);
-        e63 e63Var = this.b;
-        CropAreaView cropAreaView = e63Var.a;
-        float cropWidth = cropAreaView.getCropWidth();
-        if (cropWidth != 0.0f && (c63Var = e63Var.M) != null) {
-            cropAreaView.a(e63Var.h, c63Var.a / c63Var.b);
-            cropAreaView.setActualRect(cropAreaView.getAspectRatio());
-            cropAreaView.d(e63Var.f);
-            e63Var.M.f(cropAreaView.getCropWidth() / cropWidth, 0.0f, 0.0f);
-            e63Var.r(false);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.h && this.f) {
-            if (this.e.H(motionEvent.getX(), motionEvent.getY())) {
-                if (motionEvent.getAction() == 1) {
-                    ((kh8) this.a).c();
+            try {
+                byte[] bArr = new byte[1024];
+                while (true) {
+                    int read = inputStream.read(bArr, 0, 1024);
+                    if (read == -1) {
+                        break;
+                    }
+                    byteArrayOutputStream.write(bArr, 0, read);
                 }
-                return true;
+                byte[] byteArray = byteArrayOutputStream.toByteArray();
+                this.e = byteArray;
+                ByteBuffer wrap = ByteBuffer.wrap(byteArray);
+                this.f = wrap;
+                wrap.order(ByteOrder.LITTLE_ENDIAN);
+                try {
+                    byteArrayOutputStream.close();
+                } catch (Exception e2) {
+                    mf4.g(e2, true);
+                }
+                try {
+                    inputStream.close();
+                } catch (Exception e3) {
+                    mf4.g(e3, true);
+                }
+                this.g = Locale.getDefault().getCountry().toLowerCase();
+                this.b = new HashMap(255);
+                this.c = new HashMap(255);
+                this.d = new HashMap(10);
+                this.i = new HashMap(255);
+                int l = l(0);
+                int i = 4;
+                int i2 = (l * 12) + 4;
+                for (int i3 = 0; i3 < l; i3++) {
+                    String m = m(i);
+                    String m2 = m(i + 4);
+                    int l2 = l(i + 8) + i2;
+                    i += 12;
+                    if (m2.equals((String) this.g)) {
+                        this.h = m;
+                    }
+                    ((HashMap) this.i).put(m2, m);
+                    this.b.put(m, Integer.valueOf(l2));
+                    ArrayList arrayList = (ArrayList) this.c.get(m);
+                    if (arrayList == null) {
+                        arrayList = new ArrayList();
+                        this.c.put(m, arrayList);
+                    }
+                    arrayList.add(m2);
+                }
+                String str = (String) this.h;
+                if (str != null) {
+                    a(str);
+                }
+                this.a = true;
+            } catch (Exception e4) {
+                e = e4;
+                byteArrayOutputStream2 = byteArrayOutputStream;
+                e.printStackTrace();
+                if (byteArrayOutputStream2 != null) {
+                    try {
+                        byteArrayOutputStream2.close();
+                    } catch (Exception e5) {
+                        mf4.g(e5, true);
+                    }
+                }
+                if (inputStream != null) {
+                    try {
+                        inputStream.close();
+                    } catch (Exception e6) {
+                        mf4.g(e6, true);
+                    }
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                byteArrayOutputStream2 = byteArrayOutputStream;
+                if (byteArrayOutputStream2 != null) {
+                    try {
+                        byteArrayOutputStream2.close();
+                    } catch (Exception e7) {
+                        mf4.g(e7, true);
+                    }
+                }
+                if (inputStream != null) {
+                    try {
+                        inputStream.close();
+                    } catch (Exception e8) {
+                        mf4.g(e8, true);
+                    }
+                }
+                throw th;
             }
+        } catch (Exception e9) {
+            e = e9;
+            inputStream = null;
+        } catch (Throwable th3) {
+            th = th3;
+            inputStream = null;
         }
-        return super.onTouchEvent(motionEvent);
     }
 
-    public void setAspectRatio(float f) {
-        this.b.setAspectRatio(f);
-    }
-
-    public void setDelegate(ye8 ye8Var) {
-        this.a = ye8Var;
-    }
-
-    public void setFreeform(boolean z) {
-        this.b.setFreeform(z);
-    }
-
-    public void setSubtitle(String str) {
-        this.b.setSubtitle(str);
-    }
-
-    public void setVideoThumbFlashAlpha(float f) {
-        this.x = f;
-        invalidate();
-    }
-
-    public void setVideoThumbVisible(boolean z) {
-        float f;
-        if (this.h == z) {
-            return;
+    public static ze8 g() {
+        ze8 ze8Var;
+        ze8 ze8Var2 = j;
+        if (ze8Var2 == null) {
+            synchronized (ze8.class) {
+                ze8Var = j;
+                if (ze8Var == null) {
+                    ze8Var = new ze8();
+                    j = ze8Var;
+                }
+            }
+            return ze8Var;
         }
-        this.h = z;
-        AnimatorSet animatorSet = this.w;
-        if (animatorSet != null) {
-            animatorSet.cancel();
+        return ze8Var2;
+    }
+
+    public static String i(String str, boolean z) {
+        String str2;
+        if (str == null) {
+            return null;
         }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.w = animatorSet2;
+        StringBuilder sb = new StringBuilder(str);
         if (z) {
-            f = 1.0f;
+            str2 = "0123456789+";
         } else {
-            f = 0.0f;
+            str2 = "0123456789";
         }
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, this.G, f));
-        this.w.setDuration(180L);
-        this.w.addListener(new xe8(this, (byte) 1));
-        this.w.start();
+        for (int length = sb.length() - 1; length >= 0; length--) {
+            if (!str2.contains(sb.substring(length, length + 1))) {
+                sb.deleteCharAt(length);
+            }
+        }
+        return sb.toString();
+    }
+
+    public static void j(String str, String str2, HashMap hashMap) {
+        if (hashMap.containsKey(str) && !str2.equals(hashMap.get(str))) {
+            throw c68.b("The group ID " + str + " is associated with more than one pathway from variants", null);
+        }
+        hashMap.put(str, str2);
+    }
+
+    public final hb1 a(String str) {
+        Integer num;
+        ze8 ze8Var = this;
+        HashMap hashMap = ze8Var.d;
+        hb1 hb1Var = (hb1) hashMap.get(str);
+        if (hb1Var == null && (num = (Integer) ze8Var.b.get(str)) != null) {
+            byte[] bArr = (byte[]) ze8Var.e;
+            int intValue = num.intValue();
+            ?? obj = new Object();
+            obj.a = new ArrayList();
+            obj.b = "";
+            obj.c = new ArrayList();
+            obj.d = new ArrayList();
+            obj.e = new ArrayList();
+            obj.b = str;
+            obj.a = (ArrayList) ze8Var.c.get(str);
+            hashMap.put(str, obj);
+            short k = ze8Var.k(intValue);
+            short k2 = ze8Var.k(intValue + 4);
+            short k3 = ze8Var.k(intValue + 8);
+            int i = intValue + 12;
+            ArrayList arrayList = new ArrayList(5);
+            while (true) {
+                String m = ze8Var.m(i);
+                if (m.length() == 0) {
+                    break;
+                }
+                arrayList.add(m);
+                i += m.length() + 1;
+            }
+            obj.c = arrayList;
+            int i2 = i + 1;
+            ArrayList arrayList2 = new ArrayList(5);
+            while (true) {
+                String m2 = ze8Var.m(i2);
+                if (m2.length() == 0) {
+                    break;
+                }
+                arrayList2.add(m2);
+                i2 += m2.length() + 1;
+            }
+            obj.d = arrayList2;
+            ArrayList arrayList3 = new ArrayList(k3);
+            int i3 = intValue + k;
+            int i4 = i3;
+            int i5 = 0;
+            while (i5 < k3) {
+                ?? obj2 = new Object();
+                obj2.b = new ArrayList();
+                obj2.a = ze8Var.k(i4);
+                short k4 = ze8Var.k(i4 + 2);
+                i4 += 4;
+                ArrayList arrayList4 = new ArrayList(k4);
+                int i6 = 0;
+                while (i6 < k4) {
+                    ?? obj3 = new Object();
+                    obj3.a = ze8Var.l(i4);
+                    obj3.b = ze8Var.l(i4 + 4);
+                    byte b = bArr[i4 + 8];
+                    obj3.c = bArr[i4 + 9];
+                    byte b2 = bArr[i4 + 10];
+                    byte b3 = bArr[i4 + 11];
+                    obj3.d = bArr[i4 + 12];
+                    byte b4 = bArr[i4 + 13];
+                    short k5 = ze8Var.k(i4 + 14);
+                    i4 += 16;
+                    String m3 = ze8Var.m(i3 + k2 + k5);
+                    obj3.e = m3;
+                    int indexOf = m3.indexOf("[[");
+                    if (indexOf != -1) {
+                        obj3.e = obj3.e.substring(0, indexOf).concat(obj3.e.substring(obj3.e.indexOf("]]") + 2));
+                    }
+                    arrayList4.add(obj3);
+                    i6++;
+                    ze8Var = this;
+                }
+                obj2.b = arrayList4;
+                arrayList3.add(obj2);
+                i5++;
+                ze8Var = this;
+            }
+            obj.e = arrayList3;
+            return obj;
+        }
+        return hb1Var;
+    }
+
+    public final cu5 b(List list, HashMap hashMap) {
+        boolean z;
+        ze8 ze8Var;
+        ArrayList arrayList = new ArrayList();
+        HashMap hashMap2 = new HashMap();
+        HashMap hashMap3 = new HashMap();
+        int i = 0;
+        while (true) {
+            int size = list.size();
+            z = this.a;
+            String str = null;
+            if (i >= size) {
+                break;
+            }
+            um5 um5Var = (um5) list.get(i);
+            Uri uri = um5Var.a;
+            cn5 cn5Var = new cn5(um5Var.b, um5Var.e, um5Var.d);
+            if (z && (str = (String) hashMap.get(um5Var.c)) == null) {
+                ze8Var = this;
+            } else {
+                Uri uri2 = um5Var.a;
+                ze8Var = this;
+                ze8Var.h(uri2, str, i, arrayList, cn5Var, hashMap2, hashMap3);
+            }
+            i++;
+            this = ze8Var;
+        }
+        ze8 ze8Var2 = this;
+        if (z) {
+            dn5 dn5Var = (dn5) ((cu5) ze8Var2.f).get(0);
+            dn5Var.getClass();
+            ou5 a = dn5Var.a();
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                if (!((dn5) arrayList.get(i2)).a().equals(a)) {
+                    throw c68.b("The set of available pathway IDs of a rendition redundant group is inconsistent with variant redundant groups", null);
+                }
+            }
+        }
+        return cu5.q(arrayList);
+    }
+
+    public final cu5 c(int i) {
+        wm5 wm5Var = (wm5) this.e;
+        d();
+        if (i != 1) {
+            if (i != 2) {
+                if (i == 3) {
+                    cu5 cu5Var = (cu5) this.i;
+                    if (cu5Var == null) {
+                        cu5 b = b(wm5Var.h, this.d);
+                        this.i = b;
+                        return b;
+                    }
+                    return cu5Var;
+                }
+                jh6.j("Invalid type for creating rendition redundant group list");
+                return null;
+            }
+            cu5 cu5Var2 = (cu5) this.h;
+            if (cu5Var2 == null) {
+                cu5 b2 = b(wm5Var.g, this.c);
+                this.h = b2;
+                return b2;
+            }
+            return cu5Var2;
+        }
+        cu5 cu5Var3 = (cu5) this.g;
+        if (cu5Var3 == null) {
+            cu5 b3 = b(wm5Var.f, this.b);
+            this.g = b3;
+            return b3;
+        }
+        return cu5Var3;
+    }
+
+    public final void d() {
+        boolean z;
+        wm5 wm5Var = (wm5) this.e;
+        if (((cu5) this.f) == null) {
+            ArrayList arrayList = new ArrayList();
+            HashMap hashMap = new HashMap();
+            HashMap hashMap2 = new HashMap();
+            int i = 0;
+            while (true) {
+                int size = wm5Var.e.size();
+                z = this.a;
+                if (i >= size) {
+                    break;
+                }
+                vm5 vm5Var = (vm5) wm5Var.e.get(i);
+                ze8 ze8Var = this;
+                String h = ze8Var.h(vm5Var.a, vm5Var.g, i, arrayList, new cn5(vm5Var.b, vm5Var.h, null), hashMap, hashMap2);
+                if (z) {
+                    String str = vm5Var.c;
+                    if (str != null) {
+                        j(str, h, ze8Var.b);
+                    }
+                    String str2 = vm5Var.d;
+                    if (str2 != null) {
+                        j(str2, h, ze8Var.c);
+                    }
+                    String str3 = vm5Var.e;
+                    if (str3 != null) {
+                        j(str3, h, ze8Var.d);
+                    }
+                }
+                i++;
+                this = ze8Var;
+            }
+            ze8 ze8Var2 = this;
+            cu5 q = cu5.q(arrayList);
+            ze8Var2.f = q;
+            if (z) {
+                dn5 dn5Var = (dn5) q.get(0);
+                dn5Var.getClass();
+                ou5 a = dn5Var.a();
+                for (int i2 = 1; i2 < ((cu5) ze8Var2.f).size(); i2++) {
+                    if (!((dn5) ((cu5) ze8Var2.f).get(i2)).a().equals(a)) {
+                        throw c68.b("The set of available pathway IDs is inconsistent among variant redundant groups", null);
+                    }
+                }
+            }
+        }
+    }
+
+    public final hb1 e(String str) {
+        hb1 hb1Var = null;
+        int i = 0;
+        while (i < 3 && i < str.length()) {
+            i++;
+            hb1Var = a(str.substring(0, i));
+            if (hb1Var != null) {
+                break;
+            }
+        }
+        return hb1Var;
+    }
+
+    public final String f(String str) {
+        String str2;
+        if (this.a) {
+            try {
+                StringBuilder sb = new StringBuilder(str);
+                for (int length = sb.length() - 1; length >= 0; length--) {
+                    if (!"0123456789+*#".contains(sb.substring(length, length + 1))) {
+                        sb.deleteCharAt(length);
+                    }
+                }
+                String sb2 = sb.toString();
+                if (sb2.startsWith("+")) {
+                    String substring = sb2.substring(1);
+                    hb1 e = e(substring);
+                    if (e != null) {
+                        return "+" + e.a(substring);
+                    }
+                } else {
+                    hb1 a = a((String) this.h);
+                    if (a != null) {
+                        ArrayList arrayList = a.d;
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (true) {
+                            if (i < size) {
+                                Object obj = arrayList.get(i);
+                                i++;
+                                str2 = (String) obj;
+                                if (sb2.startsWith(str2)) {
+                                    break;
+                                }
+                            } else {
+                                str2 = null;
+                                break;
+                            }
+                        }
+                        if (str2 != null) {
+                            String substring2 = sb2.substring(str2.length());
+                            hb1 e2 = e(substring2);
+                            if (e2 != null) {
+                                substring2 = e2.a(substring2);
+                            }
+                            if (substring2.length() == 0) {
+                                return str2;
+                            }
+                            return str2 + " " + substring2;
+                        }
+                        return a.a(sb2);
+                    }
+                }
+            } catch (Exception e3) {
+                mf4.g(e3, true);
+                return str;
+            }
+        }
+        return str;
+    }
+
+    public final String h(Uri uri, String str, int i, ArrayList arrayList, cn5 cn5Var, HashMap hashMap, HashMap hashMap2) {
+        int i2;
+        String str2;
+        Integer num = (Integer) hashMap.get(cn5Var);
+        boolean z = false;
+        int i3 = 1;
+        if (num == null) {
+            if (str == null) {
+                hashMap2.put(cn5Var, 1);
+                str = ".";
+            } else {
+                hashMap2.put(cn5Var, 0);
+            }
+            dn5 dn5Var = new dn5(cn5Var, str, uri, i);
+            hashMap.put(cn5Var, Integer.valueOf(arrayList.size()));
+            arrayList.add(dn5Var);
+            return str;
+        }
+        if (str == null) {
+            Integer num2 = (Integer) hashMap2.get(cn5Var);
+            num2.getClass();
+            int intValue = num2.intValue();
+            if (this.a && intValue >= 1) {
+                throw c68.b("At most one playlist URL within an HlsRedundantGroup can have an undefined pathway when Content Steering is enabled", null);
+            }
+            int i4 = intValue + 1;
+            if (i4 <= 1) {
+                if (i4 >= 0) {
+                    z = true;
+                }
+                p5f.c(i4, "invalid count: %s", z);
+                if (i4 != 0) {
+                    str2 = ".";
+                } else {
+                    str2 = "";
+                }
+            } else {
+                long j2 = i4;
+                int i5 = (int) j2;
+                if (i5 == j2) {
+                    char[] cArr = new char[i5];
+                    ".".getChars(0, 1, cArr, 0);
+                    while (true) {
+                        i2 = i5 - i3;
+                        if (i3 >= i2) {
+                            break;
+                        }
+                        System.arraycopy(cArr, 0, cArr, i3, i3);
+                        i3 <<= 1;
+                    }
+                    System.arraycopy(cArr, 0, cArr, i3, i2);
+                    str2 = new String(cArr);
+                } else {
+                    throw new ArrayIndexOutOfBoundsException(j07.n(j2, "Required array size too large: "));
+                }
+            }
+            hashMap2.put(cn5Var, Integer.valueOf(i4));
+            str = str2;
+        }
+        dn5 dn5Var2 = (dn5) arrayList.get(num.intValue());
+        Uri uri2 = (Uri) dn5Var2.b.get(str);
+        if (uri2 != null && !uri.equals(uri2)) {
+            throw c68.b("Different playlist URLs are found for pathway ID " + str + " within the HlsRedundantGroup", null);
+        }
+        dn5Var2.b.put(str, uri);
+        if (i != -1) {
+            dn5Var2.c.add(Integer.valueOf(i));
+        }
+        return str;
+    }
+
+    public final short k(int i) {
+        if (i + 2 <= ((byte[]) this.e).length) {
+            ((ByteBuffer) this.f).position(i);
+            return ((ByteBuffer) this.f).getShort();
+        }
+        return (short) 0;
+    }
+
+    public final int l(int i) {
+        if (i + 4 <= ((byte[]) this.e).length) {
+            ((ByteBuffer) this.f).position(i);
+            return ((ByteBuffer) this.f).getInt();
+        }
+        return 0;
+    }
+
+    public final java.lang.String m(int r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ze8.m(int):java.lang.String");
+    }
+
+    public ze8(wm5 wm5Var) {
+        this.e = wm5Var;
+        this.a = wm5Var.n != null;
+        this.b = new HashMap();
+        this.c = new HashMap();
+        this.d = new HashMap();
     }
 }

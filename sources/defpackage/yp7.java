@@ -1,76 +1,61 @@
 package defpackage;
 
-import android.util.SparseArray;
-public enum yp7 {
-    UNKNOWN_MOBILE_SUBTYPE(0),
-    GPRS(1),
-    EDGE(2),
-    UMTS(3),
-    CDMA(4),
-    EVDO_0(5),
-    EVDO_A(6),
-    RTT(7),
-    HSDPA(8),
-    HSUPA(9),
-    HSPA(10),
-    IDEN(11),
-    EVDO_B(12),
-    LTE_CA(13),
-    TD_SCDMA(14),
-    IWLAN(15),
-    LTE_CA(16),
-    TD_SCDMA(17),
-    IWLAN(18),
-    LTE_CA(19),
-    COMBINED(100);
-    
-    public static final SparseArray a;
+import java.util.Arrays;
+public final class yp7 {
+    public final short a;
+    public boolean b;
+    public boolean c;
+    public byte[] d;
+    public int e;
 
-    static {
-        yp7 yp7Var;
-        yp7 yp7Var2;
-        yp7 yp7Var3;
-        yp7 yp7Var4;
-        yp7 yp7Var5;
-        yp7 yp7Var6;
-        yp7 yp7Var7;
-        yp7 yp7Var8;
-        yp7 yp7Var9;
-        yp7 yp7Var10;
-        yp7 yp7Var11;
-        yp7 yp7Var12;
-        yp7 yp7Var13;
-        yp7 yp7Var14;
-        yp7 yp7Var15;
-        yp7 yp7Var16;
-        yp7 yp7Var17;
-        yp7 yp7Var18;
-        yp7 yp7Var19;
-        yp7 yp7Var20;
-        SparseArray sparseArray = new SparseArray();
-        a = sparseArray;
-        sparseArray.put(0, yp7Var);
-        sparseArray.put(1, yp7Var2);
-        sparseArray.put(2, yp7Var3);
-        sparseArray.put(3, yp7Var4);
-        sparseArray.put(4, yp7Var5);
-        sparseArray.put(5, yp7Var6);
-        sparseArray.put(6, yp7Var7);
-        sparseArray.put(7, yp7Var8);
-        sparseArray.put(8, yp7Var9);
-        sparseArray.put(9, yp7Var10);
-        sparseArray.put(10, yp7Var11);
-        sparseArray.put(11, yp7Var12);
-        sparseArray.put(12, yp7Var13);
-        sparseArray.put(13, yp7Var14);
-        sparseArray.put(14, yp7Var15);
-        sparseArray.put(15, yp7Var16);
-        sparseArray.put(16, yp7Var17);
-        sparseArray.put(17, yp7Var18);
-        sparseArray.put(18, yp7Var19);
-        sparseArray.put(19, yp7Var20);
+    public yp7(int i) {
+        this.a = i;
+        byte[] bArr = new byte[131];
+        this.d = bArr;
+        bArr[2] = 1;
     }
 
-    yp7(int i) {
+    public final void a(int i, int i2, byte[] bArr) {
+        if (!this.b) {
+            return;
+        }
+        int i3 = i2 - i;
+        byte[] bArr2 = this.d;
+        int length = bArr2.length;
+        int i4 = this.e + i3;
+        if (length < i4) {
+            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+            this.d = bArr2;
+        }
+        System.arraycopy(bArr, i, bArr2, this.e, i3);
+        this.e += i3;
+    }
+
+    public final boolean b(int i) {
+        if (!this.b) {
+            return false;
+        }
+        this.e -= i;
+        this.b = false;
+        this.c = true;
+        return true;
+    }
+
+    public final void c() {
+        this.b = false;
+        this.c = false;
+    }
+
+    public final void d(int i) {
+        boolean z = true;
+        p5f.p(!this.b);
+        if (i != this.a) {
+            z = false;
+        }
+        this.b = z;
+        if (z) {
+            this.e = 3;
+            this.c = false;
+        }
     }
 }

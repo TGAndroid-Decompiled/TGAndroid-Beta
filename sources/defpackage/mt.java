@@ -1,31 +1,151 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-import org.telegram.ui.o;
-public final class mt implements View.OnApplyWindowInsetsListener {
-    public final byte a;
+import java.lang.reflect.Array;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public final class mt implements Set {
+    public final ot a;
 
-    public mt(g7a g7aVar) {
-        this.a = (byte) 3;
+    public mt(ot otVar) {
+        this.a = otVar;
     }
 
     @Override
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        switch (this.a) {
-            case 0:
-                return o.J(windowInsets);
-            case 1:
-                return wy0.c(view, windowInsets);
-            case 2:
-                view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
-                return windowInsets;
-            default:
-                return n8a.e(view, windowInsets);
-        }
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public mt(byte b) {
-        this.a = b;
+    @Override
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.a.containsKey(obj);
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        return this.a.j(collection);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        ot otVar = this.a;
+        if (this != obj) {
+            if (obj instanceof Set) {
+                Set set = (Set) obj;
+                try {
+                    if (otVar.c == set.size()) {
+                        if (otVar.j(set)) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
+                } catch (ClassCastException | NullPointerException unused) {
+                    return false;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        int hashCode;
+        ot otVar = this.a;
+        int i = 0;
+        for (int i2 = otVar.c - 1; i2 >= 0; i2--) {
+            Object f = otVar.f(i2);
+            if (f == null) {
+                hashCode = 0;
+            } else {
+                hashCode = f.hashCode();
+            }
+            i += hashCode;
+        }
+        return i;
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new lt(this.a, (byte) 0);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        ot otVar = this.a;
+        int d = otVar.d(obj);
+        if (d >= 0) {
+            otVar.g(d);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        return this.a.k(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        ot otVar = this.a;
+        int i = otVar.c;
+        for (int i2 = i - 1; i2 >= 0; i2--) {
+            if (!collection.contains(otVar.f(i2))) {
+                otVar.g(i2);
+            }
+        }
+        if (i != otVar.c) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int size() {
+        return this.a.c;
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        ot otVar = this.a;
+        int i = otVar.c;
+        if (objArr.length < i) {
+            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
+        }
+        for (int i2 = 0; i2 < i; i2++) {
+            objArr[i2] = otVar.f(i2);
+        }
+        if (objArr.length > i) {
+            objArr[i] = null;
+        }
+        return objArr;
+    }
+
+    @Override
+    public final Object[] toArray() {
+        ot otVar = this.a;
+        int i = otVar.c;
+        Object[] objArr = new Object[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            objArr[i2] = otVar.f(i2);
+        }
+        return objArr;
     }
 }

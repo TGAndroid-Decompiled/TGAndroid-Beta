@@ -1,95 +1,48 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class zj2 implements aqc {
-    public final byte a;
-    public int b;
-    public final View c;
+import android.animation.Animator;
+public final class zj2 implements Animator.AnimatorListener {
+    public final ak2 a;
+    public final ck2 b;
 
-    public zj2(View view, byte b) {
-        this.a = b;
-        this.c = view;
+    public zj2(ck2 ck2Var, ak2 ak2Var) {
+        this.b = ck2Var;
+        this.a = ak2Var;
     }
 
     @Override
-    public final void a(int i) {
-        boolean z;
-        switch (this.a) {
-            case 0:
+    public final void onAnimationRepeat(Animator animator) {
+        ck2 ck2Var = this.b;
+        ak2 ak2Var = this.a;
+        ck2Var.a(1.0f, ak2Var, true);
+        ak2Var.k = ak2Var.e;
+        ak2Var.l = ak2Var.f;
+        ak2Var.m = ak2Var.g;
+        ak2Var.a((ak2Var.j + 1) % ak2Var.i.length);
+        if (ck2Var.f) {
+            ck2Var.f = false;
+            animator.cancel();
+            animator.setDuration(1332L);
+            animator.start();
+            if (ak2Var.n) {
+                ak2Var.n = false;
                 return;
-            default:
-                xy8 xy8Var = (xy8) this.c;
-                ProfileActivity profileActivity = xy8Var.n;
-                int k = profileActivity.o0.E0.k(i);
-                if (this.b != k) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                xy8Var.a(z);
-                this.b = k;
-                if (profileActivity.r0 != null) {
-                    if (profileActivity.T0.y()) {
-                        ul.f3(new dk8(xy8Var, (byte) 19), 500L);
-                        return;
-                    } else {
-                        xy8Var.c();
-                        return;
-                    }
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void b(float f, int i, int i2) {
-        t25 t25Var;
-        byte b = this.a;
-        View view = this.c;
-        switch (b) {
-            case 0:
-                if (i == ((g09) view).getCurrentItem() && f == 0.0f && this.b == 1) {
-                    d();
-                    return;
-                }
-                return;
-            default:
-                t25Var = ((e) ((xy8) view).n).glassEngine;
-                t25Var.g();
-                return;
-        }
-    }
-
-    @Override
-    public final void c(int i) {
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    d();
-                }
-                this.b = i;
-                return;
-            default:
-                return;
-        }
-    }
-
-    public final void d() {
-        g09 g09Var = (g09) this.c;
-        if (g09Var.x0 != null) {
-            int currentItem = g09Var.getCurrentItem();
-            int k = g09Var.x0.k(currentItem) + g09Var.x0.j();
-            if (currentItem != k) {
-                g09Var.x(k, false);
             }
+            return;
         }
+        ck2Var.e += 1.0f;
     }
 
-    private final void e(int i) {
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        this.b.e = 0.0f;
     }
 
-    private final void f(int i) {
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
     }
 }

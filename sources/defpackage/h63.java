@@ -1,75 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class h63 extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public float c;
-    public float d = 255.0f;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class h63 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final k63 e;
 
-    public h63(Drawable drawable, Drawable drawable2) {
-        this.a = drawable;
-        this.b = drawable2;
-        if (drawable != null) {
-            drawable.setCallback(new g63(this, (byte) 0));
+    public h63(k63 k63Var, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.e = k63Var;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        k63 k63Var = this.e;
+        k63Var.G = false;
+        if (!this.a) {
+            k63Var.d(this.b, this.c, this.d, true);
         }
-        if (drawable2 != null) {
-            drawable2.setCallback(new g63(this, (byte) 1));
-        }
-    }
-
-    public final void a(float f) {
-        this.c = f;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        int i = (int) ((1.0f - this.c) * this.d);
-        Drawable drawable = this.a;
-        drawable.setAlpha(i);
-        int i2 = (int) (this.d * this.c);
-        Drawable drawable2 = this.b;
-        drawable2.setAlpha(i2);
-        if (i > 0) {
-            drawable.draw(canvas);
-        }
-        if (i2 > 0) {
-            drawable2.draw(canvas);
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-        this.b.setBounds(rect);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
     }
 }

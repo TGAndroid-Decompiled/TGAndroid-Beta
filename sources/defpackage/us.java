@@ -1,159 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-public final class us extends e implements ut7 {
-    public ce9 a;
-    public ts b;
-    public boolean c;
-    public TLRPC.GlobalPrivacySettings d;
-    public int e;
-    public final ArrayList f;
-    public final ArrayList h;
+import java.util.Arrays;
+public final class us extends c4 {
+    public static final Parcelable.Creator<us> CREATOR = new eud((byte) 27);
+    public final String a;
+    public final String b;
+    public final ArrayList c;
+    public final String d;
+    public final Uri e;
+    public final String f;
+    public final String h;
+    public final Boolean n;
+    public final Boolean r;
 
-    public us() {
-        super(null);
-        this.c = false;
-        this.e = -3;
-        this.f = new ArrayList();
-        this.h = new ArrayList();
+    public us(String str, String str2, ArrayList arrayList, String str3, Uri uri, String str4, String str5, Boolean bool, Boolean bool2) {
+        this.a = str;
+        this.b = str2;
+        this.c = arrayList;
+        this.d = str3;
+        this.e = uri;
+        this.f = str4;
+        this.h = str5;
+        this.n = bool;
+        this.r = bool2;
     }
 
-    public final void Z(boolean z) {
-        ArrayList arrayList = this.f;
-        arrayList.clear();
-        ArrayList arrayList2 = this.h;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        arrayList2.add(new ss(0, 0, fg6.N0("ArchiveSettingUnmutedFolders")));
-        arrayList2.add(new ss(1, 1, fg6.N0("ArchiveSettingUnmutedFoldersCheck")));
-        arrayList2.add(new ss(2, 2, fg6.N0("ArchiveSettingUnmutedFoldersInfo")));
-        if (getMessagesController().T0().size() > 1) {
-            arrayList2.add(new ss(0, 3, fg6.N0("ArchiveSettingUnmutedChats")));
-            arrayList2.add(new ss(1, 4, fg6.N0("ArchiveSettingUnmutedChatsCheck")));
-            arrayList2.add(new ss(2, 5, fg6.N0("ArchiveSettingUnmutedChatsInfo")));
-        }
-        arrayList2.add(new ss(0, 6, fg6.N0("NewChatsFromNonContacts")));
-        arrayList2.add(new ss(1, 7, fg6.N0("NewChatsFromNonContactsCheck")));
-        arrayList2.add(new ss(2, 8, fg6.N0("ArchiveAndMuteInfo")));
-        ts tsVar = this.b;
-        if (tsVar == null) {
-            return;
-        }
-        if (z) {
-            tsVar.E(arrayList, arrayList2);
-        } else {
-            tsVar.f();
-        }
-    }
-
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(fg6.M0(2131754128, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new t8(this, (byte) 1));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        ce9 ce9Var = new ce9(context, null);
-        this.a = ce9Var;
-        ce9Var.y1();
-        this.a.setLayoutManager(new rs((byte) 0, 1, false));
-        this.a.setVerticalScrollBarEnabled(false);
-        this.a.setSectionsDrawBackground(true);
-        this.a.setLayoutAnimation(null);
-        ce9 ce9Var2 = this.a;
-        ts tsVar = new ts(this);
-        this.b = tsVar;
-        ce9Var2.setAdapter(tsVar);
-        ee3 ee3Var = new ee3();
-        ee3Var.n(350L);
-        ee3Var.o(n63.h);
-        ee3Var.C = false;
-        ee3Var.m = false;
-        this.a.setItemAnimator(ee3Var);
-        frameLayout.addView(this.a, n0f.c(-1.0f, -1));
-        this.a.setOnItemClickListener(new u(this, (byte) 3));
-        getContactsController().B();
-        TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().Y;
-        this.d = globalPrivacySettings;
-        if (globalPrivacySettings == null) {
-            this.d = new TLRPC.TL_globalPrivacySettings();
-        }
-        Z(false);
-        return this.fragmentView;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yt7.m0) {
-            TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().Y;
-            this.d = globalPrivacySettings;
-            if (globalPrivacySettings == null) {
-                this.d = new TLRPC.TL_globalPrivacySettings();
-            }
-            if (this.a != null) {
-                for (int i3 = 0; i3 < this.a.getChildCount(); i3++) {
-                    View childAt = this.a.getChildAt(i3);
-                    this.a.getClass();
-                    int S = RecyclerView.S(childAt);
-                    if (S >= 0) {
-                        ArrayList arrayList = this.h;
-                        if (S < arrayList.size()) {
-                            byte b = ((ss) arrayList.get(S)).d;
-                            if (b == 1) {
-                                ((osb) childAt).setChecked(this.d.keep_archived_unmuted);
-                            } else if (b == 4) {
-                                ((osb) childAt).setChecked(this.d.keep_archived_folders);
-                            } else if (b == 7) {
-                                ((osb) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
-                            }
-                        }
-                    }
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof us) {
+                us usVar = (us) obj;
+                if (bf1.d(this.a, usVar.a) && bf1.d(this.b, usVar.b) && bf1.d(this.c, usVar.c) && bf1.d(this.d, usVar.d) && bf1.d(this.e, usVar.e) && bf1.d(this.f, usVar.f) && bf1.d(this.h, usVar.h)) {
+                    return true;
                 }
+                return false;
             }
-            this.c = false;
-        } else if (i == yt7.P2) {
-            Z(true);
+            return false;
         }
-    }
-
-    @Override
-    public final ce9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
         return true;
     }
 
-    @Override
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, yt7.m0);
-        return super.onFragmentCreate();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f});
     }
 
-    @Override
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, yt7.m0);
-        super.onFragmentDestroy();
-        if (this.c) {
-            TL_account.setGlobalPrivacySettings setglobalprivacysettings = new TL_account.setGlobalPrivacySettings();
-            setglobalprivacysettings.settings = this.d;
-            getConnectionsManager().sendRequest(setglobalprivacysettings, new sg2((byte) 0));
-            this.c = false;
+    public final String toString() {
+        int size;
+        ArrayList arrayList = this.c;
+        if (arrayList == null) {
+            size = 0;
+        } else {
+            size = arrayList.size();
         }
+        String valueOf = String.valueOf(this.e);
+        StringBuilder l = kwb.l("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
+        l.append(size);
+        l.append(", senderAppIdentifier: ");
+        l.append(this.d);
+        l.append(", senderAppLaunchUrl: ");
+        j07.u(l, valueOf, ", iconUrl: ", this.f, ", type: ");
+        l.append(this.h);
+        return l.toString();
     }
 
     @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.l(parcel, 2, this.a);
+        r7f.l(parcel, 3, this.b);
+        r7f.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
+        r7f.l(parcel, 6, this.d);
+        r7f.k(parcel, 7, this.e, i);
+        r7f.l(parcel, 8, this.f);
+        r7f.l(parcel, 9, this.h);
+        r7f.a(parcel, 10, this.n);
+        r7f.a(parcel, 11, this.r);
+        r7f.s(parcel, r);
     }
 }

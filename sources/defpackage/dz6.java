@@ -1,76 +1,86 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.content.Context;
-import android.content.res.Configuration;
-import android.os.Bundle;
-public class dz6 extends xh3 {
-    public boolean B0 = false;
-    public vp C0;
-    public r07 D0;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.Arrays;
+import org.json.JSONObject;
+public final class dz6 extends c4 {
+    public final MediaInfo a;
+    public final wz6 b;
+    public final Boolean c;
+    public final long d;
+    public final double e;
+    public final long[] f;
+    public String h;
+    public final JSONObject n;
+    public final String r;
+    public final String s;
+    public final String w;
+    public final String x;
+    public final long y;
+    public static final ek6 E = new ek6("MediaLoadRequestData", null);
+    public static final Parcelable.Creator<dz6> CREATOR = new eud((byte) 9);
 
-    public dz6() {
-        this.r0 = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
+    public dz6(MediaInfo mediaInfo, wz6 wz6Var, Boolean bool, long j, double d, long[] jArr, JSONObject jSONObject, String str, String str2, String str3, String str4, long j2) {
+        this.a = mediaInfo;
+        this.b = wz6Var;
+        this.c = bool;
+        this.d = j;
+        this.e = d;
+        this.f = jArr;
+        this.n = jSONObject;
+        this.r = str;
+        this.s = str2;
+        this.w = str3;
+        this.x = str4;
+        this.y = j2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof dz6)) {
+            return false;
+        }
+        dz6 dz6Var = (dz6) obj;
+        if (q26.a(this.n, dz6Var.n) && m4f.a(this.a, dz6Var.a) && m4f.a(this.b, dz6Var.b) && m4f.a(this.c, dz6Var.c) && this.d == dz6Var.d && this.e == dz6Var.e && Arrays.equals(this.f, dz6Var.f) && m4f.a(this.r, dz6Var.r) && m4f.a(this.s, dz6Var.s) && m4f.a(this.w, dz6Var.w) && m4f.a(this.x, dz6Var.x) && this.y == dz6Var.y) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Long.valueOf(this.d), Double.valueOf(this.e), this.f, String.valueOf(this.n), this.r, this.s, this.w, this.x, Long.valueOf(this.y)});
     }
 
     @Override
-    public final Dialog P() {
-        if (this.B0) {
-            zz6 zz6Var = new zz6(n());
-            this.C0 = zz6Var;
-            Q();
-            zz6Var.f(this.D0);
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.n;
+        if (jSONObject2 == null) {
+            jSONObject = null;
         } else {
-            cz6 cz6Var = new cz6(n());
-            this.C0 = cz6Var;
-            Q();
-            cz6Var.h(this.D0);
+            jSONObject = jSONObject2.toString();
         }
-        return this.C0;
-    }
-
-    public final void Q() {
-        r07 r07Var = this.D0;
-        if (r07Var == null) {
-            Bundle bundle = this.f;
-            if (bundle != null) {
-                r07Var = r07.b(bundle.getBundle("selector"));
-                this.D0 = r07Var;
-            }
-            if (r07Var == null) {
-                this.D0 = r07.c;
-            }
-        }
-    }
-
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        int a;
-        this.V = true;
-        vp vpVar = this.C0;
-        if (vpVar == null) {
-            return;
-        }
-        int i = -2;
-        if (this.B0) {
-            zz6 zz6Var = (zz6) vpVar;
-            Context context = zz6Var.n;
-            if (!context.getResources().getBoolean(2131034115)) {
-                a = -1;
-            } else {
-                a = c2f.a(context);
-            }
-            if (!context.getResources().getBoolean(2131034115)) {
-                i = -1;
-            }
-            zz6Var.getWindow().setLayout(a, i);
-            return;
-        }
-        cz6 cz6Var = (cz6) vpVar;
-        cz6Var.getWindow().setLayout(c2f.a(cz6Var.getContext()), -2);
+        this.h = jSONObject;
+        int r = r7f.r(parcel, 20293);
+        r7f.k(parcel, 2, this.a, i);
+        r7f.k(parcel, 3, this.b, i);
+        r7f.a(parcel, 4, this.c);
+        r7f.q(parcel, 5, 8);
+        parcel.writeLong(this.d);
+        r7f.q(parcel, 6, 8);
+        parcel.writeDouble(this.e);
+        r7f.j(parcel, 7, this.f);
+        r7f.l(parcel, 8, this.h);
+        r7f.l(parcel, 9, this.r);
+        r7f.l(parcel, 10, this.s);
+        r7f.l(parcel, 11, this.w);
+        r7f.l(parcel, 12, this.x);
+        r7f.q(parcel, 13, 8);
+        parcel.writeLong(this.y);
+        r7f.s(parcel, r);
     }
 }

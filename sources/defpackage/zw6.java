@@ -1,71 +1,35 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.media.MediaDescription;
-import android.net.Uri;
-import android.os.Bundle;
-public abstract class zw6 {
-    public static MediaDescription a(MediaDescription.Builder builder) {
-        return builder.build();
+import java.util.ArrayList;
+public final class zw6 implements Runnable {
+    public final byte a;
+    public final ay6 b;
+    public final ArrayList c;
+    public final String d;
+
+    public zw6(ay6 ay6Var, ArrayList arrayList, String str, byte b) {
+        this.a = b;
+        this.b = ay6Var;
+        this.c = arrayList;
+        this.d = str;
     }
 
-    public static MediaDescription.Builder b() {
-        return new MediaDescription.Builder();
-    }
-
-    public static CharSequence c(MediaDescription mediaDescription) {
-        return mediaDescription.getDescription();
-    }
-
-    public static Bundle d(MediaDescription mediaDescription) {
-        return mediaDescription.getExtras();
-    }
-
-    public static Bitmap e(MediaDescription mediaDescription) {
-        return mediaDescription.getIconBitmap();
-    }
-
-    public static Uri f(MediaDescription mediaDescription) {
-        return mediaDescription.getIconUri();
-    }
-
-    public static String g(MediaDescription mediaDescription) {
-        return mediaDescription.getMediaId();
-    }
-
-    public static CharSequence h(MediaDescription mediaDescription) {
-        return mediaDescription.getSubtitle();
-    }
-
-    public static CharSequence i(MediaDescription mediaDescription) {
-        return mediaDescription.getTitle();
-    }
-
-    public static void j(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setDescription(charSequence);
-    }
-
-    public static void k(MediaDescription.Builder builder, Bundle bundle) {
-        builder.setExtras(bundle);
-    }
-
-    public static void l(MediaDescription.Builder builder, Bitmap bitmap) {
-        builder.setIconBitmap(bitmap);
-    }
-
-    public static void m(MediaDescription.Builder builder, Uri uri) {
-        builder.setIconUri(uri);
-    }
-
-    public static void n(MediaDescription.Builder builder, String str) {
-        builder.setMediaId(str);
-    }
-
-    public static void o(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setSubtitle(charSequence);
-    }
-
-    public static void p(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setTitle(charSequence);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        ArrayList arrayList = this.c;
+        ay6 ay6Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new zw6(ay6Var, arrayList, str, (byte) 2));
+                return;
+            case 1:
+                ay6Var.h(str, arrayList);
+                return;
+            default:
+                ay6Var.h(str, arrayList);
+                return;
+        }
     }
 }

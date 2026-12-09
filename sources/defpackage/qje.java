@@ -1,36 +1,58 @@
 package defpackage;
 
 import java.util.Iterator;
-public final class qje extends the {
-    public final transient cke s;
-    public final transient wje w;
+import java.util.Map;
+public final class qje extends mie {
+    public final transient dld s;
+    public final transient Object[] w;
+    public final transient int x;
 
-    public qje(cke ckeVar, wje wjeVar) {
+    public qje(dld dldVar, Object[] objArr, int i) {
         super((byte) 5);
-        this.s = ckeVar;
-        this.w = wjeVar;
+        this.s = dldVar;
+        this.w = objArr;
+        this.x = i;
+    }
+
+    public final qhe A() {
+        return new kje(this);
     }
 
     @Override
     public final boolean contains(Object obj) {
-        if (this.s.get(obj) != null) {
-            return true;
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.s.get(key))) {
+                return true;
+            }
         }
         return false;
     }
 
     @Override
     public final Iterator iterator() {
-        return this.w.listIterator(0);
+        qhe qheVar = this.n;
+        if (qheVar == null) {
+            qheVar = A();
+            this.n = qheVar;
+        }
+        return qheVar.listIterator(0);
     }
 
     @Override
     public final int p(Object[] objArr) {
-        return this.w.p(objArr);
+        qhe qheVar = this.n;
+        if (qheVar == null) {
+            qheVar = A();
+            this.n = qheVar;
+        }
+        return qheVar.p(objArr);
     }
 
     @Override
     public final int size() {
-        return this.s.h;
+        return this.x;
     }
 }

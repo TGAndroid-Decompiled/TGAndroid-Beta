@@ -1,18 +1,22 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-public final class slb {
-    public final Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-
-    public slb(Bitmap bitmap, int i, int i2, int i3, int i4) {
-        this.a = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+public abstract class slb {
+    public static void a(StringBuilder sb, Object obj, fv4 fv4Var) {
+        boolean z;
+        if (fv4Var != null) {
+            sb.append((CharSequence) fv4Var.invoke(obj));
+            return;
+        }
+        if (obj == null) {
+            z = true;
+        } else {
+            z = obj instanceof CharSequence;
+        }
+        if (z) {
+            sb.append((CharSequence) obj);
+        } else if (obj instanceof Character) {
+            sb.append(((Character) obj).charValue());
+        } else {
+            sb.append((CharSequence) obj.toString());
+        }
     }
 }

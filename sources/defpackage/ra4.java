@@ -1,63 +1,108 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class ra4 implements TextView.OnEditorActionListener {
-    public final qa4 a;
-    public final int b;
-    public final k97 c;
-    public final boolean d;
-    public final wd[] e;
-    public final View f;
-    public final ua4 g;
+import android.content.Context;
+import android.util.Log;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+public final class ra4 {
+    public static ra4 e;
+    public boolean a = false;
+    public boolean b = true;
+    public boolean c = false;
+    public Object d;
 
-    public ra4(ua4 ua4Var, qa4 qa4Var, int i, k97 k97Var, boolean z, wd[] wdVarArr, View view) {
-        this.g = ua4Var;
-        this.a = qa4Var;
-        this.b = i;
-        this.c = k97Var;
-        this.d = z;
-        this.e = wdVarArr;
-        this.f = view;
+    public ra4(Context context) {
+        this.d = context;
     }
 
-    @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        String charSequence;
-        if (i != 6) {
-            return false;
+    public static ra4 c() {
+        ra4 ra4Var = e;
+        if (ra4Var == null) {
+            ?? obj = new Object();
+            e = obj;
+            return obj;
         }
-        qa4 qa4Var = this.a;
-        if (qa4Var.getText().toString().length() > this.b) {
-            ul.B3(qa4Var);
-            return true;
-        }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {qa4Var.getText()};
-        ua4 ua4Var = this.g;
-        tL_textWithEntities.entities = yw6.d0(ua4Var.a).Y(charSequenceArr, true, true);
-        CharSequence charSequence2 = charSequenceArr[0];
-        if (charSequence2 == null) {
-            charSequence = "";
+        return ra4Var;
+    }
+
+    public final sa4 a() {
+        boolean z;
+        ?? obj = new Object();
+        boolean z2 = this.c;
+        obj.a = z2 ? 1 : 0;
+        boolean z3 = this.a;
+        obj.b = z3 ? 1 : 0;
+        boolean z4 = false;
+        obj.c = 0;
+        obj.d = false;
+        obj.e = this.b;
+        obj.f = -1.0f;
+        if (!z2 && z3) {
+            Log.e("FaceDetector", "Contour is not supported for non-SELFIE mode.");
+            z = false;
         } else {
-            charSequence = charSequence2.toString();
+            z = true;
         }
-        tL_textWithEntities.text = charSequence;
-        ua4Var.a(this.c, tL_textWithEntities, this.d);
-        wd[] wdVarArr = this.e;
-        wd wdVar = wdVarArr[0];
-        if (wdVar != null) {
-            wdVar.dismiss();
+        if (obj.b == 2 && obj.c == 1) {
+            Log.e("FaceDetector", "Classification is not supported with contour.");
+        } else {
+            z4 = z;
         }
-        if (wdVarArr[0] == ua4.i) {
-            ua4.i = null;
+        if (z4) {
+            return new sa4(new ipd((Context) this.d, (oce) obj));
         }
-        View view = this.f;
-        if (view != null) {
-            view.requestFocus();
+        jh6.j("Invalid build options");
+        return null;
+    }
+
+    public final e7d b(String str) {
+        d();
+        e7d e7dVar = (e7d) ((HashMap) this.d).get(str);
+        if (e7dVar == null) {
+            return null;
         }
-        return true;
+        e7dVar.a = Math.max(e7dVar.a, System.currentTimeMillis());
+        e();
+        return e7dVar;
+    }
+
+    public final void d() {
+        if (!this.a && !this.b) {
+            this.b = true;
+            if (((HashMap) this.d) == null) {
+                this.d = new HashMap();
+            }
+            Utilities.e.b(new b7d(this, (byte) 1));
+        }
+    }
+
+    public final void e() {
+        bm.r(new b7d(this, (byte) 0));
+        if (this.c) {
+            return;
+        }
+        b7d b7dVar = new b7d(this, (byte) 0);
+        boolean z = o21.a;
+        bm.g3(b7dVar, 1000L);
+    }
+
+    public final void f(int i) {
+        if (i != 0 && i != 1 && i != 2) {
+            StringBuilder sb = new StringBuilder(34);
+            sb.append("Invalid landmark type: ");
+            sb.append(i);
+            throw new IllegalArgumentException(sb.toString());
+        }
+        this.a = i;
+    }
+
+    public final void g(int i) {
+        if (i != 0 && i != 1 && i != 2) {
+            StringBuilder sb = new StringBuilder(25);
+            sb.append("Invalid mode: ");
+            sb.append(i);
+            throw new IllegalArgumentException(sb.toString());
+        }
+        this.c = i;
     }
 }

@@ -1,140 +1,71 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.SystemClock;
-import java.util.HashMap;
-import java.util.Iterator;
-public final class qd3 {
-    public final zl5 a;
-    public final HashMap b;
-    public final boolean c;
-    public final rd3 d;
+import android.util.Base64OutputStream;
+import java.io.ByteArrayOutputStream;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.concurrent.Callable;
+import java.util.zip.GZIPOutputStream;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public final class qd3 implements Callable {
+    public final byte a;
+    public final rd3 b;
 
-    public qd3(rd3 rd3Var, zl5 zl5Var, boolean z) {
-        this.d = rd3Var;
-        this.a = zl5Var;
-        HashMap hashMap = new HashMap();
-        rhc n = zl5Var.a().n();
-        while (n.hasNext()) {
-            String str = (String) n.next();
-            Uri uri = (Uri) zl5Var.b.get(str);
-            uri.getClass();
-            hashMap.put(uri, new pd3(this.d, uri, str));
-        }
-        this.b = hashMap;
-        this.c = z;
+    public qd3(rd3 rd3Var, byte b) {
+        this.a = b;
+        this.b = rd3Var;
     }
 
-    public final boolean a(long j, Uri uri, String str) {
-        Uri uri2;
-        HashMap hashMap = this.b;
-        u4f.p(hashMap.containsKey(uri));
-        pd3 pd3Var = (pd3) hashMap.get(uri);
-        pd3Var.getClass();
-        pd3Var.r = SystemClock.elapsedRealtime() + j;
-        rd3 rd3Var = this.d;
-        dl5 dl5Var = rd3Var.y;
-        if (((dl5Var == null || !dl5Var.k || str != null) && f(str, false)) || ((uri2 = rd3Var.I) != null && !uri.equals(uri2))) {
-            return true;
-        }
-        ys5 ys5Var = rd3Var.E;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        for (int i = 0; i < ys5Var.size(); i++) {
-            Uri b = ((zl5) ys5Var.get(i)).b();
-            qd3 qd3Var = (qd3) rd3Var.d.get(b);
-            qd3Var.getClass();
-            if (!qd3Var.c(elapsedRealtime, b)) {
-                rd3Var.I = b;
-                qd3Var.d(b, rd3Var.d(b));
-                return true;
+    private final Object a() {
+        String byteArrayOutputStream;
+        rd3 rd3Var = this.b;
+        synchronized (rd3Var) {
+            hl5 hl5Var = (hl5) rd3Var.a.get();
+            ArrayList b = hl5Var.b();
+            hl5Var.a();
+            JSONArray jSONArray = new JSONArray();
+            for (int i = 0; i < b.size(); i++) {
+                eb0 eb0Var = (eb0) b.get(i);
+                JSONObject jSONObject = new JSONObject();
+                jSONObject.put("agent", eb0Var.a);
+                jSONObject.put("dates", new JSONArray((Collection) eb0Var.b));
+                jSONArray.put(jSONObject);
             }
-        }
-        return false;
-    }
-
-    public final ol5 b(Uri uri) {
-        HashMap hashMap = this.b;
-        u4f.p(hashMap.containsKey(uri));
-        pd3 pd3Var = (pd3) hashMap.get(uri);
-        pd3Var.getClass();
-        return pd3Var.e;
-    }
-
-    public final boolean c(long j, Uri uri) {
-        HashMap hashMap = this.b;
-        u4f.p(hashMap.containsKey(uri));
-        pd3 pd3Var = (pd3) hashMap.get(uri);
-        pd3Var.getClass();
-        if (j <= pd3Var.r) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d(Uri uri, Uri uri2) {
-        HashMap hashMap = this.b;
-        u4f.p(hashMap.containsKey(uri));
-        pd3 pd3Var = (pd3) hashMap.get(uri);
-        pd3Var.getClass();
-        pd3Var.c(uri2);
-    }
-
-    public final void e(Uri uri, boolean z) {
-        Uri uri2;
-        HashMap hashMap = this.b;
-        u4f.p(hashMap.containsKey(uri));
-        pd3 pd3Var = (pd3) hashMap.get(uri);
-        pd3Var.getClass();
-        if (z) {
-            uri2 = pd3Var.a();
-        } else {
-            uri2 = pd3Var.a;
-        }
-        pd3Var.c(uri2);
-    }
-
-    public final boolean f(String str, boolean z) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        zl5 zl5Var = this.a;
-        HashMap hashMap = this.b;
-        if (str != null) {
-            for (pd3 pd3Var : hashMap.values()) {
-                if (pd3Var.b.contains(str)) {
-                    pd3Var.r = 0L;
+            JSONObject jSONObject2 = new JSONObject();
+            jSONObject2.put("heartbeats", jSONArray);
+            jSONObject2.put("version", "2");
+            ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
+            Base64OutputStream base64OutputStream = new Base64OutputStream(byteArrayOutputStream2, 11);
+            GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(base64OutputStream);
+            try {
+                gZIPOutputStream.write(jSONObject2.toString().getBytes("UTF-8"));
+                gZIPOutputStream.close();
+                base64OutputStream.close();
+                byteArrayOutputStream = byteArrayOutputStream2.toString("UTF-8");
+            } catch (Throwable th) {
+                try {
+                    gZIPOutputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
                 }
+                throw th;
             }
-        } else {
-            Iterator it = hashMap.values().iterator();
-            while (true) {
-                if (it.hasNext()) {
-                    pd3 pd3Var2 = (pd3) it.next();
-                    if (!pd3Var2.b.contains(zl5Var.d) && elapsedRealtime > pd3Var2.r) {
-                        str = (String) pd3Var2.b.iterator().next();
-                        break;
-                    }
-                } else {
-                    str = null;
-                    break;
+        }
+        return byteArrayOutputStream;
+    }
+
+    @Override
+    public final Object call() {
+        switch (this.a) {
+            case 0:
+                return a();
+            default:
+                rd3 rd3Var = this.b;
+                synchronized (rd3Var) {
+                    ((hl5) rd3Var.a.get()).i(System.currentTimeMillis(), ((wf3) rd3Var.c.get()).a());
                 }
-            }
+                return null;
         }
-        if (str == null) {
-            return false;
-        }
-        Uri b = zl5Var.b();
-        u4f.p(zl5Var.b.containsKey(str));
-        zl5Var.d = str;
-        Uri b2 = zl5Var.b();
-        rd3 rd3Var = this.d;
-        if (b.equals(rd3Var.I)) {
-            rd3Var.h(b2, z);
-        }
-        pd3 pd3Var3 = (pd3) hashMap.get(b);
-        pd3Var3.getClass();
-        pd3 pd3Var4 = (pd3) hashMap.get(b2);
-        pd3Var4.getClass();
-        pd3Var4.x = pd3Var3.x;
-        pd3Var3.x = false;
-        return true;
     }
 }

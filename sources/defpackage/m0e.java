@@ -1,15 +1,17 @@
 package defpackage;
+public final class m0e implements sy7 {
+    public static final m0e a = new Object();
 
-import java.lang.ref.PhantomReference;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
-public final class m0e extends PhantomReference {
-    public final Set a;
-    public final kw b;
+    static {
+        kwb.y(kwb.n(eld.class, new bkd(1)));
+    }
 
-    public m0e(jk2 jk2Var, ReferenceQueue referenceQueue, Set set, kw kwVar) {
-        super(jk2Var, referenceQueue);
-        this.a = set;
-        this.b = kwVar;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

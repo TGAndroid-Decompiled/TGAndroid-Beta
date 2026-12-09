@@ -1,44 +1,37 @@
 package defpackage;
-public final class tu8 extends pwa {
-    public final byte a;
-    public final long b;
-    public final long c;
 
-    public tu8(long j, long j2, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = j;
-                this.c = j2;
-                return;
-            default:
-                this.b = j2;
-                this.c = j;
-                return;
+import android.util.SparseArray;
+import java.util.HashMap;
+public abstract class tu8 {
+    public static final SparseArray a = new SparseArray();
+    public static final HashMap b;
+
+    static {
+        HashMap hashMap = new HashMap();
+        b = hashMap;
+        hashMap.put(su8.a, 0);
+        hashMap.put(su8.b, 1);
+        hashMap.put(su8.c, 2);
+        for (su8 su8Var : hashMap.keySet()) {
+            a.append(((Integer) b.get(su8Var)).intValue(), su8Var);
         }
     }
 
-    public static long d(long j, r48 r48Var) {
-        long A = r48Var.A();
-        if ((128 & A) != 0) {
-            return ((((A & 1) << 32) | r48Var.C()) + j) & 8589934591L;
+    public static int a(su8 su8Var) {
+        Integer num = (Integer) b.get(su8Var);
+        if (num != null) {
+            return num.intValue();
         }
-        return -9223372036854775807L;
+        ul4.i(su8Var, "PriorityMapping is missing known Priority value ");
+        return 0;
     }
 
-    @Override
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder("SCTE-35 PrivateCommand { ptsAdjustment=");
-                sb.append(this.b);
-                sb.append(", identifier= ");
-                return ez6.p(sb, this.c, " }");
-            default:
-                StringBuilder sb2 = new StringBuilder("SCTE-35 TimeSignalCommand { ptsTime=");
-                sb2.append(this.b);
-                sb2.append(", playbackPositionUs= ");
-                return ez6.p(sb2, this.c, " }");
+    public static su8 b(int i) {
+        su8 su8Var = (su8) a.get(i);
+        if (su8Var != null) {
+            return su8Var;
         }
+        jh6.j(op9.k(i, "Unknown Priority for value "));
+        return null;
     }
 }

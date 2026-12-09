@@ -1,53 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.ViewConfiguration;
-import android.widget.FrameLayout;
-public final class ctc extends FrameLayout {
-    public static final int h = 0;
-    public final float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public final dtc f;
+import android.content.Intent;
+import org.telegram.messenger.voip.VoIPService;
+public final class ctc implements n4 {
+    public final etc a;
 
-    public ctc(dtc dtcVar, Context context) {
-        super(context);
-        this.f = dtcVar;
-        this.a = ViewConfiguration.get(context).getScaledTouchSlop();
-        setOutlineProvider(new mj((byte) 22));
-        setClipToOutline(true);
+    public ctc(etc etcVar) {
+        this.a = etcVar;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        dtc dtcVar = this.f;
-        guc gucVar = dtcVar.r;
-        guc gucVar2 = dtcVar.s;
-        gucVar.setPivotX(gucVar2.getMeasuredWidth());
-        gucVar.setPivotY(gucVar2.getMeasuredHeight());
-        gucVar.setTranslationX((1.0f / getScaleX()) * (-ul.M(4.0f)) * dtcVar.w);
-        gucVar.setTranslationY((1.0f / getScaleY()) * (-ul.M(4.0f)) * dtcVar.w);
-        gucVar.setRoundCorners((1.0f / getScaleY()) * ul.M(8.0f) * dtcVar.w);
-        gucVar.setScaleX(((1.0f - dtcVar.w) * 0.6f) + 0.4f);
-        gucVar.setScaleY(((1.0f - dtcVar.w) * 0.6f) + 0.4f);
-        gucVar.setAlpha(Math.min(1.0f, 1.0f - dtcVar.w));
-        super.dispatchDraw(canvas);
+    public final void a() {
+        etc etcVar = this.a;
+        if (etcVar.p0 == 17) {
+            Intent intent = new Intent(etcVar.b, VoIPService.class);
+            intent.putExtra("user_id", etcVar.d.id);
+            intent.putExtra("is_outgoing", true);
+            intent.putExtra("start_incall_activity", false);
+            intent.putExtra("video_call", etcVar.U0);
+            intent.putExtra("can_video_call", etcVar.U0);
+            intent.putExtra("account", etcVar.a);
+            try {
+                etcVar.b.startService(intent);
+            } catch (Throwable th) {
+                mf4.g(th, true);
+            }
+        } else if (etcVar.b.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
+            etcVar.b.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 101);
+        } else if (VoIPService.getSharedState() != null) {
+            etcVar.i(new inc(this, (byte) 13));
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.b = ul.M(16.0f);
-        this.c = ul.M(16.0f);
-        this.d = ul.M(60.0f);
-        this.e = ul.M(16.0f);
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ctc.onTouchEvent(android.view.MotionEvent):boolean");
+    public final void b() {
+        etc etcVar = this.a;
+        if (etcVar.p0 == 17) {
+            etcVar.u0.b();
+        } else if (VoIPService.getSharedState() != null) {
+            VoIPService.getSharedState().declineIncomingCall();
+        } else {
+            etcVar.u0.b();
+        }
     }
 }

@@ -1,15 +1,11 @@
 package defpackage;
 public final class ixd {
-    public static final ixd a;
-    public static final ixd[] b;
+    public static final ixd b = new ixd(new hxd("Failure occurred while trying to finish a future.", (byte) 0));
+    public static final ixd c = new ixd(new hxd("Failure.exception is unexpectedly null.", (byte) 1));
+    public final Throwable a;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new ixd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
-    }
-
-    public static ixd[] values() {
-        return (ixd[]) b.clone();
+    public ixd(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 }

@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class a1f {
-    public static final void a(int i) {
-        if (i >= 1) {
-            return;
+public final class a1f implements sy7 {
+    public static final a1f a = new Object();
+
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        dma.i(to9.k(i, "Expected positive parallelism level, but got "));
+        throw new ClassCastException();
     }
 }

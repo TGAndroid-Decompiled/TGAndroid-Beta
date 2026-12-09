@@ -1,59 +1,64 @@
 package defpackage;
-public final class p24 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public boolean e;
-    public final byte g;
-    public final ut7 h;
-    public boolean d = false;
-    public long f = -1;
 
-    public p24(ut7 ut7Var, int i, long j, long j2, byte b) {
-        this.g = b;
-        this.h = ut7Var;
-        this.a = i;
-        this.b = j;
-        this.c = j2;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+public final class p24 extends wqc {
+    public final a54 x0;
+
+    public p24(a54 a54Var, Context context) {
+        super(context);
+        this.x0 = a54Var;
     }
 
-    public final void a() {
-        boolean z;
-        byte b = this.g;
-        ut7 ut7Var = this.h;
-        switch (b) {
-            case 0:
-                w44 w44Var = (w44) ut7Var;
-                if (w44Var.u1 != null && w44Var.getVisibility() == 0 && w44Var.L0) {
-                    z = true;
-                    break;
-                } else {
-                    z = false;
-                    break;
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.x0.f) {
+            return false;
+        }
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+        }
+        try {
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (IllegalArgumentException unused) {
+            return false;
+        }
+    }
+
+    @Override
+    public final void x(int i, boolean z) {
+        boolean z2;
+        a54 a54Var = this.x0;
+        f34 f34Var = a54Var.J;
+        if (i == 1) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        a54Var.R(z2);
+        if (i == getCurrentItem()) {
+            if (i == 0) {
+                a54Var.R0[1] = 0;
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(f34Var, ViewGroup.TRANSLATION_Y, 0.0f);
+                ofFloat.setDuration(150L);
+                ofFloat.setInterpolator(t63.h);
+                ofFloat.start();
+                a54Var.F(1, 0);
+                if (f34Var != null) {
+                    f34Var.j(0, true);
+                    return;
                 }
-                break;
-            default:
-                z = ((g67) ut7Var).N();
-                break;
-        }
-        this.d = z;
-        if (!z) {
-            if (this.e) {
-                qh7.s1(this.a).Q4(2, 0, this.b, this.c, null);
-            }
-            this.f = -1L;
-        }
-    }
-
-    public final void b() {
-        if (this.d) {
-            if (this.f == -1) {
-                this.f = System.currentTimeMillis();
-            } else if (System.currentTimeMillis() - this.f > 2000) {
-                this.e = true;
-                this.f = System.currentTimeMillis();
-                qh7.s1(this.a).Q4(10, 0, this.b, this.c, null);
+                return;
+            } else if (i == 1) {
+                a54Var.i0.C0(0);
+                return;
+            } else {
+                a54Var.E0.C0(1);
+                return;
             }
         }
+        super.x(i, z);
     }
 }

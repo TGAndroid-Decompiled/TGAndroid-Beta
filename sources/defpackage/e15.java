@@ -1,38 +1,59 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class e15 implements mkc {
-    public final byte a;
-    public final e b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class e15 extends hva {
+    public final j15 T;
 
-    public e15(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    public e15(j15 j15Var, Context context) {
+        super(context, null);
+        this.T = j15Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                ?? obj2 = new Object();
-                obj2.a = true;
-                eVar.showAsSheet((e) obj, obj2);
-                return;
-            default:
-                Long l = (Long) obj;
-                if (!eVar.isFinished) {
-                    if (l != null && l.longValue() != Long.MAX_VALUE) {
-                        eVar.presentFragment(ProfileActivity.a3(l.longValue()), true);
-                        return;
-                    } else {
-                        ul.e3(new hl6((byte) 17));
-                        return;
-                    }
-                }
-                return;
+    public final boolean H() {
+        return false;
+    }
+
+    @Override
+    public final boolean I() {
+        return false;
+    }
+
+    @Override
+    public final void N(Drawable drawable) {
+        j15 j15Var = this.T;
+        j15Var.j1.a = j15Var.i1.c(drawable);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.M) {
+            j15 j15Var = this.T;
+            q45 q45Var = j15Var.j1.a;
+            if (q45Var instanceof r45) {
+                ((r45) q45Var).c(getWidth(), getHeight());
+            }
+            j15Var.j1.J(0.0f, 0.0f, getWidth(), getHeight(), canvas);
+            return false;
         }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final Drawable getNewDrawable() {
+        Drawable drawable = this.T.t1;
+        if (drawable != null) {
+            return drawable;
+        }
+        return super.getNewDrawable();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.T.y0();
     }
 }

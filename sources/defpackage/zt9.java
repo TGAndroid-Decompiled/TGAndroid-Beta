@@ -1,46 +1,19 @@
 package defpackage;
+public final class zt9 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-import java.io.File;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class zt9 implements ut7 {
-    public final int a;
-    public final String b;
-    public boolean c;
-
-    public zt9(String str, int i) {
-        this.a = i;
-        this.b = str;
-        yt7.f(i).a(this, yt7.W1);
-        yt7.f(i).a(this, yt7.X1);
-        df4.H(i).j0(false, 50331648, str, true);
-    }
-
-    public final void a() {
-        int i = this.a;
-        yt7.f(i).n(this, yt7.W1);
-        yt7.f(i).n(this, yt7.X1);
+    public zt9(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yt7.W1) {
-            String str = (String) objArr[0];
-            if (!this.c && str.equals(this.b)) {
-                TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
-                TL_account.uploadRingtone uploadringtone = new TL_account.uploadRingtone();
-                uploadringtone.file = inputFile;
-                uploadringtone.file_name = inputFile.name;
-                String E = df4.E(new File(inputFile.name));
-                uploadringtone.mime_type = E;
-                if ("ogg".equals(E)) {
-                    uploadringtone.mime_type = "audio/ogg";
-                } else {
-                    uploadringtone.mime_type = "audio/mpeg";
-                }
-                ConnectionsManager.getInstance(this.a).sendRequest(uploadringtone, new yt9(this, (byte) 0));
-            }
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zt9.run():void");
     }
 }

@@ -1,225 +1,65 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.TextPaint;
-public final class p89 {
-    public final jw3 a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final t89 e;
-    public final TextPaint f;
-    public RectF g;
+public final class p89 extends Drawable {
+    private static Path c;
+    public final Paint a = new Paint(3);
+    public Bitmap b;
 
-    public p89(jw3 jw3Var, Layout layout, Spanned spanned, t89 t89Var) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        this.a = jw3Var;
-        this.e = t89Var;
-        this.f = layout.getPaint();
-        t89Var.c = spanned.getSpanStart(t89Var);
-        boolean z4 = t89Var.a;
-        int spanEnd = spanned.getSpanEnd(t89Var);
-        t89Var.d = spanEnd;
-        if (spanEnd - 1 >= 0 && spanEnd < spanned.length() && spanned.charAt(t89Var.d) != '\n' && spanned.charAt(t89Var.d - 1) == '\n') {
-            t89Var.d--;
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        if (bounds.isEmpty()) {
+            return;
         }
-        int lineForOffset = layout.getLineForOffset(t89Var.c);
-        int lineForOffset2 = layout.getLineForOffset(t89Var.d);
-        if (lineForOffset2 - lineForOffset < 1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        t89Var.f = z;
-        if (lineForOffset <= 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        t89Var.h = z2;
-        if (lineForOffset2 + 1 >= layout.getLineCount()) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        t89Var.n = z3;
-        if (z4) {
-            int lineTop = layout.getLineTop(lineForOffset);
-            if (t89Var.f) {
-                i4 = 0;
-            } else {
-                if (t89Var.h) {
-                    i3 = 2;
-                } else {
-                    i3 = 0;
-                }
-                i4 = i3 + 3;
+        Bitmap bitmap = this.b;
+        if (bitmap == null || bitmap.getWidth() != bounds.width() || this.b.getHeight() != bounds.height()) {
+            this.b = Bitmap.createBitmap(bounds.width(), bounds.height(), Bitmap.Config.ARGB_8888);
+            Path path = new Path();
+            Matrix matrix = new Matrix();
+            matrix.setScale(bounds.width() / 52.0f, bounds.height() / 52.0f);
+            Path path2 = c;
+            if (path2 == null) {
+                path2 = x4f.d("M25.0339 38.8535L16.4947 44.2223C15.6075 44.7802 14.4361 44.5131 13.8782 43.6258C13.6038 43.1893 13.5188 42.6601 13.6426 42.1598L15.0264 36.5704C15.4811 34.7334 16.7041 33.1809 18.3835 32.3088L26.359 28.1671C26.7894 27.9436 26.9572 27.4137 26.7337 26.9833C26.5595 26.6481 26.1903 26.4617 25.8172 26.5208L16.9312 27.9261C14.8088 28.2617 12.6463 27.6475 11.0173 26.2465L7.5978 23.3054C6.8032 22.622 6.71306 21.4239 7.39646 20.6293C7.7225 20.2503 8.18486 20.0153 8.68322 19.9753L18.8056 19.1622C19.5221 19.1046 20.1443 18.6473 20.4134 17.9809L24.2843 8.39097C24.6766 7.41912 25.7823 6.94929 26.7542 7.34157C27.232 7.53443 27.6108 7.91321 27.8037 8.39097L31.6745 17.9809C31.9435 18.6473 32.5659 19.1046 33.2822 19.1622L43.4582 19.9795C44.5029 20.0634 45.2817 20.9784 45.1978 22.023C45.1582 22.5159 44.9279 22.9737 44.5559 23.2992L36.7229 30.1527C36.1947 30.6149 35.9647 31.3308 36.125 32.0141L38.5201 42.2261C38.7594 43.2465 38.1263 44.2677 37.106 44.507C36.6119 44.6228 36.0921 44.536 35.6626 44.2659L27.054 38.8535C26.4366 38.4654 25.6513 38.4654 25.0339 38.8535Z");
+                c = path2;
             }
-            this.b = ul.M(3 - i4) + lineTop;
-            int lineBottom = layout.getLineBottom(lineForOffset2);
-            if (t89Var.f) {
-                i6 = 0;
-            } else {
-                if (t89Var.n) {
-                    i5 = 2;
-                } else {
-                    i5 = 0;
-                }
-                i6 = i5 + 3;
-            }
-            this.c = lineBottom - ul.M(2 - i6);
-        } else {
-            int lineTop2 = layout.getLineTop(lineForOffset);
-            if (t89Var.f) {
-                i = 1;
-            } else {
-                i = 2;
-            }
-            this.b = ul.M(3 - i) + lineTop2;
-            int lineBottom2 = layout.getLineBottom(lineForOffset2);
-            if (t89Var.f) {
-                i2 = 1;
-            } else {
-                i2 = 2;
-            }
-            this.c = lineBottom2 - ul.M(2 - i2);
+            path2.transform(matrix, path);
+            Paint paint = new Paint(1);
+            paint.setColor(-1);
+            new Canvas(this.b).drawPath(path, paint);
         }
-        t89Var.r = false;
-        float f = 0.0f;
-        while (lineForOffset <= lineForOffset2) {
-            f = Math.max(f, layout.getLineRight(lineForOffset));
-            if (layout.getLineLeft(lineForOffset) > 0.0f) {
-                t89Var.r = true;
-            }
-            lineForOffset++;
-        }
-        this.d = (int) Math.ceil(f);
-        if (z4 && jw3Var != null && t89Var.K == null) {
-            t89Var.K = new ff4(jw3Var);
-        }
+        canvas.drawBitmap(this.b, bounds.left, bounds.top, this.a);
     }
 
-    public final void a(Canvas canvas, int i, int i2) {
-        int M;
-        int i3;
-        Path path;
-        Path path2;
-        Path path3;
-        int i4;
-        float f;
-        Path path4;
-        Path path5;
-        Path path6;
-        t89 t89Var = this.e;
-        int i5 = t89Var.J;
-        float[] fArr = t89Var.E;
-        boolean z = t89Var.a;
-        Paint paint = t89Var.y;
-        Paint paint2 = t89Var.G;
-        float[] fArr2 = t89Var.H;
-        Drawable drawable = t89Var.x;
-        if (i5 != i2) {
-            t89Var.J = i2;
-            drawable.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
-            paint2.setColor(i2);
-            paint.setColor(qo2.o(i2, 30));
-        }
-        if (z) {
-            M = i;
-        } else {
-            M = ul.M(32.0f) + this.d;
-        }
-        if (M >= i * 0.95d) {
-            i3 = i;
-        } else {
-            i3 = M;
-        }
-        canvas.save();
-        canvas.translate(0.0f, 0.0f);
-        RectF rectF = ul.P;
-        int i6 = this.b;
-        float f2 = i6;
-        float f3 = i3;
-        int i7 = i3;
-        int i8 = this.c;
-        float f4 = i8;
-        rectF.set(0.0f, f2, f3, f4);
-        fArr[7] = 0.0f;
-        fArr[6] = 0.0f;
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-        float M2 = ul.M(4.0f);
-        fArr[5] = M2;
-        fArr[4] = M2;
-        fArr[3] = M2;
-        fArr[2] = M2;
-        path = t89Var.F;
-        path.rewind();
-        path2 = t89Var.F;
-        Path.Direction direction = Path.Direction.CW;
-        path2.addRoundRect(rectF, fArr, direction);
-        path3 = t89Var.F;
-        canvas.drawPath(path3, paint);
-        if (z && this.a != null && t89Var.K != null) {
-            if (this.g == null) {
-                this.g = new RectF();
-            }
-            int M3 = ul.M(3.333f);
-            i4 = i8;
-            f = f2;
-            t89Var.K.c(canvas, this.g, i7 - M3, i8 - M3, i2, t89Var.e, b());
-        } else {
-            i4 = i8;
-            f = f2;
-        }
-        rectF.set(-ul.M(3.0f), f, 0.0f, f4);
-        float M4 = ul.M(4.0f);
-        fArr2[7] = M4;
-        fArr2[6] = M4;
-        fArr2[1] = M4;
-        fArr2[0] = M4;
-        fArr2[5] = 0.0f;
-        fArr2[4] = 0.0f;
-        fArr2[3] = 0.0f;
-        fArr2[2] = 0.0f;
-        path4 = t89Var.I;
-        path4.rewind();
-        path5 = t89Var.I;
-        path5.addRoundRect(rectF, fArr2, direction);
-        path6 = t89Var.I;
-        canvas.drawPath(path6, paint2);
-        if (!t89Var.r) {
-            int intrinsicHeight = (int) (((i6 + i4) - drawable.getIntrinsicHeight()) / 2.0f);
-            if (intrinsicHeight > ul.M(8.0f) + i6) {
-                intrinsicHeight = ul.M(4.0f) + i6;
-            }
-            drawable.setBounds((i7 - drawable.getIntrinsicWidth()) - ul.M(4.0f), intrinsicHeight, i7 - ul.M(4.0f), drawable.getIntrinsicHeight() + intrinsicHeight);
-            drawable.setAlpha(255);
-            drawable.draw(canvas);
-        }
-        canvas.restore();
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(18.0f);
     }
 
-    public final boolean b() {
-        if (this.e.a && this.c - this.b > this.f.getTextSize() * 1.3f * 3.0f) {
-            return true;
-        }
-        return false;
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

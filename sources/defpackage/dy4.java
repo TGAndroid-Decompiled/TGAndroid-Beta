@@ -1,3 +1,10 @@
 package defpackage;
-public interface dy4 {
+
+import androidx.recyclerview.widget.RecyclerView;
+public final class dy4 {
+    public boolean a;
+    public int b;
+    public int c;
+    public RecyclerView d;
+    public int e;
 }

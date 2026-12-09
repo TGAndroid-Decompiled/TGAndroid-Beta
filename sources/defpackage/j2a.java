@@ -1,83 +1,164 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Intent;
-import android.content.ServiceConnection;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.util.Log;
-public final class j2a implements ServiceConnection {
-    public op5 a;
-    public final k2a b;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+public final class j2a extends Dialog {
+    public static final int P = 0;
+    public ViewGroup E;
+    public Drawable F;
+    public qm0 G;
+    public float H;
+    public float I;
+    public float J;
+    public float K;
+    public float L;
+    public boolean M;
+    public boolean N;
+    public ValueAnimator O;
+    public final Context a;
+    public final iwb b;
+    public Bitmap c;
+    public BitmapShader d;
+    public Paint e;
+    public Matrix f;
+    public final r45 h;
+    public final sm0 n;
+    public float r;
+    public final i46 s;
+    public final hva w;
+    public wz5 x;
+    public FrameLayout y;
 
-    public j2a(k2a k2aVar) {
-        this.b = k2aVar;
+    public j2a(Context context, iwb iwbVar) {
+        super(context, 2131755352);
+        this.K = 1.0f;
+        this.L = 1.0f;
+        this.N = false;
+        this.a = context;
+        this.b = iwbVar;
+        i46 i46Var = new i46((byte) 19, context, this);
+        this.s = i46Var;
+        i46Var.setOnClickListener(new zt8(this, (byte) 15));
+        hva hvaVar = new hva(context, null);
+        this.w = hvaVar;
+        hvaVar.setClipToPadding(false);
+        i46Var.addView(hvaVar, k1f.e(-1, -1, 119));
+        r45 r45Var = new r45();
+        this.h = r45Var;
+        sm0 sm0Var = new sm0(r45Var, r45Var, r45Var);
+        this.n = sm0Var;
+        sm0Var.h = new prc(i46Var);
+        sm0Var.i = i46Var;
+        sm9 sm9Var = new sm9(this, (byte) 5);
+        WeakHashMap weakHashMap = aqc.a;
+        spc.i(i46Var, sm9Var);
     }
 
-    public final boolean a() {
-        if (this.a != null) {
-            return true;
-        }
-        return false;
+    public static void d(zkc zkcVar) {
+        bm.m2(new xx9(zkcVar, (byte) 1), 15.0f);
     }
 
-    public final boolean b(Intent intent, Bundle bundle) {
-        boolean z;
-        op5 op5Var = this.a;
-        if (op5Var != null) {
-            mp5 mp5Var = (mp5) op5Var;
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.search.verification.api.ISearchActionVerificationService");
-            int i = nm2.a;
-            if (intent == null) {
-                obtain.writeInt(0);
-            } else {
-                obtain.writeInt(1);
-                intent.writeToParcel(obtain, 0);
-            }
-            obtain.writeInt(1);
-            bundle.writeToParcel(obtain, 0);
-            Parcel a = mp5Var.a(obtain, 1);
-            if (a.readInt() != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            a.recycle();
-            if (z) {
-                return true;
-            }
+    public final void a(Runnable runnable, boolean z) {
+        float f;
+        ValueAnimator valueAnimator = this.O;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        return false;
-    }
-
-    @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        op5 mp5Var;
-        if (this.b.a) {
-            Log.d("SAVerificationClientS", "onServiceConnected");
-        }
-        int i = np5.a;
-        if (iBinder == null) {
-            mp5Var = null;
+        float f2 = this.r;
+        if (z) {
+            f = 1.0f;
         } else {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.search.verification.api.ISearchActionVerificationService");
-            if (queryLocalInterface instanceof op5) {
-                mp5Var = (op5) queryLocalInterface;
-            } else {
-                mp5Var = new mp5(iBinder);
-            }
+            f = 0.0f;
         }
-        this.a = mp5Var;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.O = ofFloat;
+        ofFloat.addUpdateListener(new f09(this, (byte) 20));
+        this.O.addListener(new nx(this, z, runnable, (byte) 11));
+        this.O.setInterpolator(t63.h);
+        this.O.setDuration(350L);
+        this.O.start();
+    }
+
+    public final void b() {
+        super.dismiss();
+    }
+
+    public final void c() {
+        super.dismiss();
     }
 
     @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.a = null;
-        if (this.b.a) {
-            Log.d("SAVerificationClientS", "onServiceDisconnected");
+    public final void dismiss() {
+        if (this.N) {
+            return;
         }
+        this.N = true;
+        a(new pn1(this, (byte) 3), false);
+        this.s.invalidate();
+    }
+
+    public final void e(wz5 wz5Var) {
+        int i = nwb.E8;
+        iwb iwbVar = this.b;
+        wz5Var.W(nwb.r1(0.06f, nwb.w0(i, iwbVar)));
+        wz5Var.T(this.n, v2e.k(iwbVar), false);
+        this.x = wz5Var;
+        this.E = wz5Var.H;
+        FrameLayout frameLayout = new FrameLayout(this.a);
+        this.y = frameLayout;
+        frameLayout.addView(this.E, k1f.c(-2.0f, -2));
+        this.w.addView(this.y, k1f.c(-2.0f, -2));
+    }
+
+    public final void f(defpackage.vd2 r29, android.text.style.CharacterStyle r30, android.text.SpannableString r31, boolean r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j2a.f(vd2, android.text.style.CharacterStyle, android.text.SpannableString, boolean):void");
+    }
+
+    @Override
+    public final boolean isShowing() {
+        return !this.N;
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        i46 i46Var = this.s;
+        setContentView(i46Var, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        attributes.softInputMode = 16;
+        attributes.flags = (attributes.flags & (-3)) | (-1945959040);
+        bm.m(attributes);
+        window.setAttributes(attributes);
+        i46Var.setSystemUiVisibility(256);
+        bm.m3(i46Var, !nwb.I.o());
+    }
+
+    @Override
+    public final void show() {
+        if (!bm.N1(getContext())) {
+            return;
+        }
+        super.show();
+        d(new mq8(this, (byte) 16));
+        a(null, true);
     }
 }

@@ -1,3 +1,8 @@
 package defpackage;
-public final class vl7 extends Exception {
+public interface vl7 {
+    ur4 a();
+
+    void b(ez6 ez6Var);
+
+    byte[] c();
 }

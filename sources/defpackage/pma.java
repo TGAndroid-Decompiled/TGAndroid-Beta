@@ -1,130 +1,112 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
-public final class pma implements at4, ek7, rl3 {
-    public final oqa a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class pma extends Drawable {
+    public final Paint a;
+    public final ia9 b;
+    public final Drawable c;
+    public final iwb d;
+    public int e;
+    public int f;
+    public int g;
 
-    public pma(oqa oqaVar) {
-        this.a = oqaVar;
+    public pma(Context context, View view, boolean z, int i, iwb iwbVar) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.g = 255;
+        this.d = iwbVar;
+        this.e = nwb.w0(nwb.Wk, iwbVar);
+        this.f = nwb.w0(nwb.Xk, iwbVar);
+        paint.setShader(new LinearGradient(0.0f, 0.0f, bm.M(56.0f), bm.M(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+        if (z) {
+            ia9 ia9Var = new ia9(2131624235, bm.M(42.0f), bm.M(42.0f), true, null);
+            this.b = ia9Var;
+            ia9Var.N(view);
+            bm.g3(new lm1(ia9Var, (byte) 8), 450L);
+            this.c = null;
+            return;
+        }
+        this.b = null;
+        Drawable e = k10.e(context, i);
+        this.c = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
     }
 
     @Override
-    public final boolean F() {
-        return false;
-    }
-
-    @Override
-    public final void a(String str) {
-        this.a.A0(str);
-    }
-
-    public final void b(boolean z) {
-        oqa oqaVar = this.a;
-        if (!z) {
-            oqaVar.requestLayout();
-        }
-        oqaVar.setVisibleHeight(oqaVar.S1);
-    }
-
-    @Override
-    public final boolean s(xl3 xl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, l7c l7cVar) {
-        UndoView undoView;
-        oqa oqaVar = this.a;
-        SparseArray[] sparseArrayArr = oqaVar.c1;
-        e eVar = oqaVar.y1;
-        ArrayList arrayList2 = new ArrayList();
-        boolean z3 = true;
-        int i3 = 1;
-        while (true) {
-            int i4 = 0;
-            if (i3 < 0) {
-                break;
+    public final void draw(Canvas canvas) {
+        float f;
+        Paint paint = this.a;
+        iwb iwbVar = this.d;
+        try {
+            int w0 = nwb.w0(nwb.Wk, iwbVar);
+            int w02 = nwb.w0(nwb.Xk, iwbVar);
+            if (w0 != this.e || w02 != this.f) {
+                this.e = w0;
+                this.f = w02;
+                paint.setShader(new LinearGradient(0.0f, 0.0f, bm.M(56.0f), bm.M(56.0f), new int[]{w0, w02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
             }
-            ArrayList arrayList3 = new ArrayList();
-            for (int i5 = 0; i5 < sparseArrayArr[i3].size(); i5++) {
-                arrayList3.add(Integer.valueOf(sparseArrayArr[i3].keyAt(i5)));
-            }
-            Collections.sort(arrayList3);
-            int size = arrayList3.size();
-            while (i4 < size) {
-                Object obj = arrayList3.get(i4);
-                i4++;
-                Integer num = (Integer) obj;
-                if (num.intValue() > 0) {
-                    arrayList2.add((k97) sparseArrayArr[i3].get(num.intValue()));
-                }
-            }
-            sparseArrayArr[i3].clear();
-            i3--;
+        } catch (Exception e) {
+            mf4.g(e, true);
         }
-        oqaVar.d1 = 0;
-        oqaVar.p1(false);
-        zpa zpaVar = oqaVar.U;
-        if (zpaVar != null) {
-            zpaVar.x.clear();
-        }
-        UndoView undoView2 = null;
-        if (arrayList.size() <= 1 && ((fk7) arrayList.get(0)).a != eVar.getUserConfig().e() && charSequence == null) {
-            long j = ((fk7) arrayList.get(0)).a;
-            Bundle k = gu2.k("scrollToTopOnResume", true);
-            if (ai3.B(j)) {
-                k.putInt("enc_id", (int) (j & 4294967295L));
-            } else {
-                if (ai3.D(j)) {
-                    k.putLong("user_id", j);
-                } else {
-                    k.putLong("chat_id", -j);
-                }
-                if (!eVar.getMessagesController().C(k, xl3Var, null, null)) {
-                    return true;
-                }
-            }
-            eVar.getNotificationCenter().k(yt7.s, new Object[0]);
-            gw1 gw1Var = new gw1(k);
-            vr4.a(gw1Var, (fk7) arrayList.get(0));
-            xl3Var.presentFragment(gw1Var, true);
-            gw1Var.dc(arrayList2);
-            return true;
-        }
-        oqaVar.O1(true);
-        int i6 = 0;
-        while (i6 < arrayList.size()) {
-            long j2 = ((fk7) arrayList.get(i6)).a;
-            if (charSequence != null) {
-                eVar.getSendMessagesHelper().q0(tea.b(charSequence.toString(), j2, null, null, null, true, null, null, null, true, 0, 0, null, false));
-            }
-            eVar.getSendMessagesHelper().p0(arrayList2, j2, false, false, true, 0, 0, null, -1, 0L, 0L, null);
-            i6++;
-            z3 = z3;
-            undoView2 = undoView2;
-        }
-        boolean z4 = z3;
-        UndoView undoView3 = undoView2;
-        xl3Var.finishFragment();
-        if (eVar instanceof ProfileActivity) {
-            undoView = ((ProfileActivity) eVar).M;
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
+        paint.setAlpha(this.g);
+        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
+        canvas.drawRoundRect(rectF, min, min, paint);
+        canvas.restore();
+        Drawable drawable = this.b;
+        if (drawable != null) {
+            f = 20.0f;
         } else {
-            undoView = undoView3;
+            f = 15.0f;
         }
-        if (undoView != null) {
-            if (arrayList.size() == z4) {
-                undoView.m(((fk7) arrayList.get(0)).a, Integer.valueOf(arrayList2.size()), 53);
-                return z4;
-            }
-            undoView.k(0L, 53, Integer.valueOf(arrayList2.size()), Integer.valueOf(arrayList.size()), null, null);
-            return z4;
+        int M = bm.M(f);
+        Rect rect = bm.Q;
+        rect.set(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+        if (drawable == null) {
+            drawable = this.c;
         }
-        return z4;
+        if (drawable != null) {
+            drawable.setBounds(rect);
+            drawable.setAlpha(this.g);
+            drawable.draw(canvas);
+        }
     }
 
     @Override
-    public final boolean u(xl3 xl3Var) {
-        return false;
+    public final int getIntrinsicHeight() {
+        return bm.M(56.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(56.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

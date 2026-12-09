@@ -1,112 +1,44 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import android.widget.FrameLayout;
-public final class uka extends FrameLayout {
-    public final byte a;
-    public final qla b;
+import android.graphics.RectF;
+public final class uka {
+    public final d21 a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public boolean l;
 
-    public uka(qla qlaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = qlaVar;
+    public uka(d21 d21Var) {
+        this.a = d21Var;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                qla qlaVar = this.b;
-                lm0 lm0Var = qlaVar.N2;
-                lm0Var.setBounds(0, (int) qlaVar.l2, getMeasuredWidth(), getMeasuredHeight());
-                lm0Var.draw(canvas);
-                canvas.save();
-                canvas.clipRect(0.0f, qlaVar.l2, getMeasuredWidth(), getMeasuredHeight());
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+    public final void a(RectF rectF) {
+        d21 d21Var = this.a;
+        if (d21Var.n() == 4) {
+            float f = this.b;
+            float f2 = this.k;
+            float f3 = this.c;
+            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
+            rectF.union(this.d, this.e);
+            rectF.union(this.i, this.j);
+        } else {
+            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
+            float f4 = this.b;
+            float f5 = max * 1.42f;
+            float f6 = this.c;
+            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
+            if (d21Var.n() == 3) {
+                rectF.union(this.i, this.j);
+            }
         }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                qla qlaVar = this.b;
-                uka ukaVar = qlaVar.i1;
-                float f = qlaVar.m2;
-                if (f != 0.0f && f != ukaVar.getTop() + qlaVar.m2) {
-                    ValueAnimator valueAnimator = qlaVar.n2;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    float top = qlaVar.m2 - (ukaVar.getTop() + qlaVar.l2);
-                    qlaVar.l2 = top;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
-                    qlaVar.n2 = ofFloat;
-                    ofFloat.addUpdateListener(new dba(this, (byte) 3));
-                    qlaVar.n2.setInterpolator(n63.f);
-                    qlaVar.n2.setDuration(200L);
-                    qlaVar.n2.start();
-                    qlaVar.m2 = 0.0f;
-                }
-                qlaVar.J1[1].setTranslationY((-(ukaVar.getMeasuredHeight() - ul.M(48.0f))) + qlaVar.l2 + qlaVar.k2 + ((1.0f - getAlpha()) * (ukaVar.getMeasuredHeight() - ul.M(48.0f))));
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(fg6.G(this.b.L1.m(), "AccDescrShareInChats", new Object[0]));
-                accessibilityNodeInfo.setClassName(Button.class.getName());
-                accessibilityNodeInfo.setLongClickable(true);
-                accessibilityNodeInfo.setClickable(true);
-                return;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                return;
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 0:
-                super.setAlpha(f);
-                invalidate();
-                return;
-            default:
-                super.setAlpha(f);
-                return;
-        }
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                if (i != 0) {
-                    this.b.J1[1].setTranslationY(0.0f);
-                    return;
-                }
-                return;
-            default:
-                super.setVisibility(i);
-                return;
-        }
+        float f7 = (-this.f) - 3.0f;
+        rectF.inset(f7, f7);
     }
 }

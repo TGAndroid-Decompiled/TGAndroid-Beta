@@ -1,189 +1,191 @@
 package defpackage;
 
-import java.lang.reflect.Array;
-public final class en5 extends f27 {
-    public vk0 F;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Iterator;
+public final class en5 implements x0a {
+    public final int a;
+    public final in5 b;
+    public int c = -1;
+
+    public en5(in5 in5Var, int i) {
+        this.b = in5Var;
+        this.a = i;
+    }
 
     @Override
-    public final vk0 J() {
-        int min;
-        int min2;
-        byte[] bArr;
-        vk0 vk0Var = this.F;
-        if (vk0Var != null) {
-            return vk0Var;
+    public final int a() {
+        return 0;
+    }
+
+    public final void b() {
+        boolean z;
+        if (this.c == -1) {
+            z = true;
+        } else {
+            z = false;
         }
-        bn6 bn6Var = (bn6) this.b;
-        int i = bn6Var.a;
-        int i2 = bn6Var.b;
-        if (i >= 40 && i2 >= 40) {
-            byte[] a = bn6Var.a();
-            int i3 = i >> 3;
-            if ((i & 7) != 0) {
-                i3++;
+        p5f.f(z);
+        in5 in5Var = this.b;
+        in5Var.f();
+        in5Var.b0.getClass();
+        int[] iArr = in5Var.b0;
+        int i = this.a;
+        int i2 = iArr[i];
+        if (i2 == -1) {
+            if (in5Var.a0.contains(in5Var.Z.a(i))) {
+                i2 = -3;
             }
-            int i4 = i2 >> 3;
-            if ((i2 & 7) != 0) {
-                i4++;
+            i2 = -2;
+        } else {
+            boolean[] zArr = in5Var.e0;
+            if (!zArr[i2]) {
+                zArr[i2] = true;
             }
-            int i5 = i2 - 8;
-            int i6 = i - 8;
-            boolean z = true;
-            int i7 = 0;
-            int[][] iArr = (int[][]) Array.newInstance(Integer.TYPE, i4, i3);
-            int i8 = 0;
-            while (true) {
-                int i9 = 8;
-                if (i8 >= i4) {
-                    break;
-                }
-                int i10 = i8 << 3;
-                if (i10 > i5) {
-                    i10 = i5;
-                }
-                boolean z2 = z;
-                int i11 = i7;
-                while (i11 < i3) {
-                    int i12 = i11 << 3;
-                    if (i12 > i6) {
-                        i12 = i6;
-                    }
-                    int i13 = (i10 * i) + i12;
-                    int i14 = 255;
-                    int i15 = 0;
-                    int i16 = 0;
-                    int i17 = 0;
-                    while (true) {
-                        bArr = a;
-                        if (i15 >= i9) {
-                            break;
-                        }
-                        int i18 = i17;
-                        int i19 = 0;
-                        while (i19 < i9) {
-                            int i20 = i19;
-                            int i21 = bArr[i13 + i19] & 255;
-                            i16 += i21;
-                            if (i21 < i14) {
-                                i14 = i21;
-                            }
-                            if (i21 > i18) {
-                                i18 = i21;
-                            }
-                            i19 = i20 + 1;
-                            i9 = 8;
-                        }
-                        if (i18 - i14 <= 24) {
-                            i15++;
-                            i13 += i;
-                            i14 = i14;
-                            a = bArr;
-                            i9 = 8;
-                            i17 = i18;
-                        }
-                        while (true) {
-                            i15++;
-                            i13 += i;
-                            if (i15 < 8) {
-                                int i22 = 0;
-                                for (int i23 = 8; i22 < i23; i23 = 8) {
-                                    i16 += bArr[i13 + i22] & 255;
-                                    i22++;
-                                    i14 = i14;
-                                }
-                            }
-                        }
-                        i15++;
-                        i13 += i;
-                        i14 = i14;
-                        a = bArr;
-                        i9 = 8;
-                        i17 = i18;
-                    }
-                    int i24 = i16 >> 6;
-                    if (i17 - i14 <= 24) {
-                        i24 = i14 / 2;
-                        if (i8 > 0 && i11 > 0) {
-                            int[] iArr2 = iArr[i8 - 1];
-                            int i25 = i11 - 1;
-                            int i26 = ((iArr2[i11] + (iArr[i8][i25] << 1)) + iArr2[i25]) / 4;
-                            if (i14 < i26) {
-                                i24 = i26;
-                            }
-                        }
-                    }
-                    iArr[i8][i11] = i24;
-                    i11++;
-                    a = bArr;
-                    i9 = 8;
-                }
-                i8++;
-                z = z2;
-                i7 = 0;
+            i2 = -2;
+        }
+        this.c = i2;
+    }
+
+    public final boolean c() {
+        int i = this.c;
+        if (i != -1 && i != -3 && i != -2) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void f() {
+        int i = this.c;
+        in5 in5Var = this.b;
+        if (i != -2) {
+            if (i == -1) {
+                in5Var.C();
+                return;
+            } else if (i != -3) {
+                in5Var.C();
+                in5Var.M[i].C();
+                return;
+            } else {
+                return;
             }
-            byte[] bArr2 = a;
-            vk0 vk0Var2 = new vk0(i, i2);
-            int i27 = 0;
-            while (i27 < i4) {
-                int i28 = i27 << 3;
-                if (i28 > i5) {
-                    i28 = i5;
+        }
+        in5Var.f();
+        throw new IOException(bh4.y("Unable to bind a sample queue to TrackGroup with MIME type ", in5Var.Z.a(this.a).d[0].t, "."));
+    }
+
+    @Override
+    public final boolean j() {
+        if (this.c != -3) {
+            if (c()) {
+                int i = this.c;
+                in5 in5Var = this.b;
+                if (in5Var.z() || !in5Var.M[i].A(in5Var.k0)) {
+                    return false;
                 }
-                int i29 = i4 - 3;
-                if (i27 < 2) {
-                    min = 2;
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int n(long j) {
+        Object next;
+        Object obj;
+        if (c()) {
+            int i = this.c;
+            in5 in5Var = this.b;
+            if (!in5Var.z()) {
+                hn5 hn5Var = in5Var.M[i];
+                int x = hn5Var.x(j, in5Var.k0);
+                ArrayList arrayList = in5Var.E;
+                if (arrayList != null) {
+                    if (!arrayList.isEmpty()) {
+                        obj = k10.g(1, arrayList);
+                    }
+                    obj = null;
                 } else {
-                    min = Math.min(i27, i29);
+                    Iterator it = arrayList.iterator();
+                    if (it.hasNext()) {
+                        do {
+                            next = it.next();
+                        } while (it.hasNext());
+                        obj = next;
+                    }
+                    obj = null;
                 }
-                int i30 = 0;
-                while (i30 < i3) {
-                    int i31 = i30 << 3;
-                    if (i31 > i6) {
-                        i31 = i6;
-                    }
-                    int i32 = i3 - 3;
-                    if (i30 < 2) {
-                        min2 = 2;
-                    } else {
-                        min2 = Math.min(i30, i32);
-                    }
-                    int i33 = -2;
-                    int i34 = 0;
-                    for (int i35 = 2; i33 <= i35; i35 = 2) {
-                        int[] iArr3 = iArr[min + i33];
-                        i34 = iArr3[min2 - 2] + iArr3[min2 - 1] + iArr3[min2] + iArr3[min2 + 1] + iArr3[min2 + 2] + i34;
-                        i33++;
-                    }
-                    int i36 = i34 / 25;
-                    int i37 = (i28 * i) + i31;
-                    int i38 = i;
-                    int i39 = 0;
-                    while (true) {
-                        if (i39 < 8) {
-                            int i40 = i27;
-                            int i41 = 0;
-                            for (int i42 = 8; i41 < i42; i42 = 8) {
-                                int i43 = i41;
-                                if ((bArr2[i37 + i41] & 255) <= i36) {
-                                    vk0Var2.c(i31 + i43, i28 + i39);
-                                }
-                                i41 = i43 + 1;
-                            }
-                            i39++;
-                            i37 += i38;
-                            i27 = i40;
-                        }
-                    }
-                    i30++;
-                    i = i38;
+                im5 im5Var = (im5) obj;
+                if (im5Var != null && !im5Var.h()) {
+                    x = Math.min(x, im5Var.g(i) - hn5Var.v());
                 }
-                i27++;
+                hn5Var.L(x);
+                return x;
             }
-            this.F = vk0Var2;
-            return vk0Var2;
+            return 0;
         }
-        vk0 J = super.J();
-        this.F = J;
-        return J;
+        return 0;
+    }
+
+    @Override
+    public final int o(dq4 dq4Var, bc3 bc3Var, int i) {
+        ur4 ur4Var;
+        if (this.c == -3) {
+            bc3Var.addFlag(4);
+            return -4;
+        }
+        if (c()) {
+            int i2 = this.c;
+            in5 in5Var = this.b;
+            ArrayList arrayList = in5Var.E;
+            if (!in5Var.z()) {
+                int i3 = 0;
+                if (!arrayList.isEmpty()) {
+                    int i4 = 0;
+                    loop0: while (i4 < arrayList.size() - 1) {
+                        int i5 = ((im5) arrayList.get(i4)).w;
+                        int length = in5Var.M.length;
+                        for (int i6 = 0; i6 < length; i6++) {
+                            if (in5Var.e0[i6] && in5Var.M[i6].E() == i5) {
+                                break loop0;
+                            }
+                        }
+                        i4++;
+                    }
+                    wkc.Y(0, i4, arrayList);
+                    im5 im5Var = (im5) arrayList.get(0);
+                    ur4 ur4Var2 = im5Var.d;
+                    if (!ur4Var2.equals(in5Var.X)) {
+                        in5Var.w.i(in5Var.b, ur4Var2, im5Var.e, im5Var.f, im5Var.h);
+                    }
+                    in5Var.X = ur4Var2;
+                }
+                if (arrayList.isEmpty() || ((im5) arrayList.get(0)).h()) {
+                    int F = in5Var.M[i2].F(dq4Var, bc3Var, i, in5Var.k0);
+                    if (F == -5) {
+                        ur4 ur4Var3 = (ur4) dq4Var.c;
+                        ur4Var3.getClass();
+                        if (i2 == in5Var.S) {
+                            int b = jze.b(in5Var.M[i2].E());
+                            while (i3 < arrayList.size() && ((im5) arrayList.get(i3)).w != b) {
+                                i3++;
+                            }
+                            if (i3 < arrayList.size()) {
+                                ur4Var = ((im5) arrayList.get(i3)).d;
+                            } else {
+                                ur4Var = in5Var.W;
+                                ur4Var.getClass();
+                            }
+                            ur4Var3 = ur4Var3.d(ur4Var);
+                        }
+                        dq4Var.c = ur4Var3;
+                    }
+                    return F;
+                }
+            }
+        }
+        return -3;
     }
 }

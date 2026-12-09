@@ -1,24 +1,56 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-import java.util.Arrays;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 public abstract class l3e {
-    public static byte[] a(ArrayDeque arrayDeque, int i) {
-        if (arrayDeque.isEmpty()) {
-            return new byte[0];
+    public static boolean a;
+    public static boolean b;
+    public static ArrayList c;
+    public static LongSparseArray d;
+    public static ArrayList e;
+
+    public static ArrayList a(glc glcVar) {
+        boolean z;
+        if (glcVar != null && !b) {
+            ArrayList arrayList = e;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                e = arrayList;
+            }
+            arrayList.add(glcVar);
+            z = true;
+        } else {
+            z = false;
         }
-        byte[] bArr = (byte[]) arrayDeque.remove();
-        if (bArr.length == i) {
-            return bArr;
+        b();
+        if (z) {
+            return null;
         }
-        int length = i - bArr.length;
-        byte[] copyOf = Arrays.copyOf(bArr, i);
-        while (length > 0) {
-            byte[] bArr2 = (byte[]) arrayDeque.remove();
-            int min = Math.min(length, bArr2.length);
-            System.arraycopy(bArr2, 0, copyOf, i - length, min);
-            length -= min;
+        return c;
+    }
+
+    public static void b() {
+        if (!a && !b) {
+            a = true;
+            c = new ArrayList();
+            d = new LongSparseArray();
+            Utilities.e.b(new vc((byte) 12));
         }
-        return copyOf;
+    }
+
+    public static void c(w11 w11Var) {
+        if (w11Var != null && w11Var.d != null) {
+            b();
+            w11 w11Var2 = (w11) d.get(w11Var.a);
+            if (w11Var2 != null) {
+                w11Var2.d = w11Var.d;
+            } else {
+                c.add(w11Var);
+                d.put(w11Var.a, w11Var);
+            }
+            bm.r(new vc((byte) 11));
+            bm.g3(new vc((byte) 11), 1000L);
+        }
     }
 }

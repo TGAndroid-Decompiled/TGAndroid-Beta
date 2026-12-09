@@ -1,20 +1,63 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ql2 extends c4 {
-    public static final Parcelable.Creator<ql2> CREATOR = new yhd((byte) 1);
-    public final Intent a;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public abstract class ql2 extends Drawable {
+    public final Paint a;
+    public long b;
+    public final RectF c;
+    public float d;
+    public boolean e;
+    public int f;
+    public int g;
 
-    public ql2(Intent intent) {
-        this.a = intent;
+    public ql2(float f) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = new RectF();
+        this.g = 255;
+        paint.setColor(-1);
+        paint.setStrokeWidth(bm.M(f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStyle(Paint.Style.STROKE);
+        this.f = bm.M(8.0f);
+    }
+
+    public int a() {
+        return nwb.x0(null, nwb.fg, false);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.k(parcel, 1, this.a, i);
-        u6f.s(parcel, r);
+    public final void draw(android.graphics.Canvas r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ql2.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public ql2() {
+        this(2.0f);
     }
 }

@@ -1,61 +1,25 @@
 package defpackage;
 
-import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Set;
 public final class ro7 {
-    public final short a;
-    public boolean b;
-    public boolean c;
-    public byte[] d;
-    public int e;
+    public final HashMap a = new HashMap();
 
-    public ro7(int i) {
-        this.a = i;
-        byte[] bArr = new byte[131];
-        this.d = bArr;
-        bArr[2] = 1;
-    }
-
-    public final void a(int i, int i2, byte[] bArr) {
-        if (!this.b) {
-            return;
-        }
-        int i3 = i2 - i;
-        byte[] bArr2 = this.d;
-        int length = bArr2.length;
-        int i4 = this.e + i3;
-        if (length < i4) {
-            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-            this.d = bArr2;
-        }
-        System.arraycopy(bArr, i, bArr2, this.e, i3);
-        this.e += i3;
-    }
-
-    public final boolean b(int i) {
-        if (!this.b) {
-            return false;
-        }
-        this.e -= i;
-        this.b = false;
-        this.c = true;
-        return true;
-    }
-
-    public final void c() {
-        this.b = false;
-        this.c = false;
-    }
-
-    public final void d(int i) {
-        boolean z = true;
-        u4f.p(!this.b);
-        if (i != this.a) {
-            z = false;
-        }
-        this.b = z;
-        if (z) {
-            this.e = 3;
-            this.c = false;
+    public ro7(Set set) {
+        HashMap hashMap = new HashMap();
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            qo7 qo7Var = (qo7) it.next();
+            qo7Var.getClass();
+            if (this.a.containsKey(yr5.class)) {
+                Integer num = (Integer) hashMap.get(yr5.class);
+                o5f.h(num);
+                if (num.intValue() <= 0) {
+                }
+            }
+            this.a.put(yr5.class, qo7Var.a);
+            hashMap.put(yr5.class, 0);
         }
     }
 }

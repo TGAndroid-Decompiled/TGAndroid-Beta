@@ -1,7 +1,14 @@
 package defpackage;
-public final class cye extends hde {
-    public final void c() {
-        b();
-        nye.s((nye) this.b);
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class cye {
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+            return;
+        }
+        parcel.writeInt(0);
     }
 }

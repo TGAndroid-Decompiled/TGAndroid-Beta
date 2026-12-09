@@ -1,226 +1,301 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.SpannableString;
+import android.text.StaticLayout;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.messenger.Intro;
-public final class dw implements aqc {
-    public final byte a;
-    public final Object b;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.o;
+public final class dw extends FrameLayout implements oub, ax {
+    public final ko5 a;
+    public final ay b;
+    public yw c;
+    public final bw d;
+    public final cw e;
+    public TL_iv.pageBlockPreformatted f;
+    public CharSequence h;
+    public boolean n;
+    public int r;
+    public final Paint s;
 
-    public dw(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public dw(Activity activity, ko5 ko5Var, ay ayVar) {
+        super(activity);
+        this.s = new Paint();
+        this.a = ko5Var;
+        this.b = ayVar;
+        bw bwVar = new bw(this, activity, ko5Var);
+        this.d = bwVar;
+        bwVar.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
+        addView(bwVar, k1f.c(-2.0f, -1));
+        cw cwVar = new cw(this, activity, ko5Var, ayVar);
+        this.e = cwVar;
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -1);
+        int M = bm.M(16.0f);
+        layoutParams.rightMargin = M;
+        layoutParams.leftMargin = M;
+        int M2 = bm.M(12.0f);
+        layoutParams.bottomMargin = M2;
+        layoutParams.topMargin = M2;
+        dv7.i(cwVar);
+        bwVar.addView(cwVar, layoutParams);
+        bwVar.setOnScrollChangeListener(new aw(ko5Var, (byte) 0));
+        setWillNotDraw(false);
     }
 
-    @Override
-    public final void a(int i) {
-        boolean z;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                hw hwVar = (hw) obj;
-                hwVar.x = i;
-                hwVar.d.invalidate();
-                return;
-            case 1:
-                ((hw5) obj).I = i;
-                return;
-            case 2:
-                k18 k18Var = (k18) obj;
-                LinearLayout linearLayout = k18Var.d;
-                aqc aqcVar = k18Var.c;
-                if (aqcVar != null) {
-                    aqcVar.a(i);
-                }
-                for (int i2 = 0; i2 < linearLayout.getChildCount(); i2++) {
-                    View childAt = linearLayout.getChildAt(i2);
-                    if (i2 == i) {
-                        z = true;
-                    } else {
-                        z = false;
+    private static void setDiffMarkerSpans(SpannableString spannableString) {
+        int i = 0;
+        while (i <= spannableString.length()) {
+            int indexOf = TextUtils.indexOf((CharSequence) spannableString, '\n', i);
+            if (indexOf < 0) {
+                indexOf = spannableString.length();
+            }
+            int e = zq6.e(i, spannableString);
+            if (e != 1) {
+                if (e != 2) {
+                    if (e == 3 && indexOf > i) {
+                        spannableString.setSpan(new em2(6), i, indexOf, 33);
                     }
-                    childAt.setSelected(z);
-                }
-                return;
-            case 3:
-            case 4:
-                return;
-            default:
-                ((jyb) obj).c0.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void b(float f, int i, int i2) {
-        LinearLayout linearLayout;
-        int i3;
-        int i4;
-        float f2;
-        int i5;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                hw hwVar = (hw) obj;
-                float measuredWidth = hwVar.b.getMeasuredWidth();
-                if (measuredWidth != 0.0f) {
-                    hwVar.w = f10.c(hwVar.x, measuredWidth, (i * measuredWidth) + i2, measuredWidth);
-                    hwVar.d.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                hw5 hw5Var = (hw5) obj;
-                cy0 cy0Var = hw5Var.e;
-                cy0Var.b = f;
-                cy0Var.c = i;
-                cy0Var.invalidate();
-                float measuredWidth2 = hw5Var.d.getMeasuredWidth();
-                if (measuredWidth2 != 0.0f) {
-                    Intro.setScrollOffset((((i * measuredWidth2) + i2) - (hw5Var.I * measuredWidth2)) / measuredWidth2);
-                    return;
-                }
-                return;
-            case 2:
-                k18 k18Var = (k18) obj;
-                k18Var.h = i;
-                k18Var.n = f;
-                if (k18Var.d.getChildAt(i) != null) {
-                    k18Var.d(i, (int) (linearLayout.getChildAt(i).getWidth() * f));
-                    k18Var.invalidate();
-                    aqc aqcVar = k18Var.c;
-                    if (aqcVar != null) {
-                        aqcVar.b(f, i, i2);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 3:
-                yz8 yz8Var = (yz8) obj;
-                if (!yz8Var.a && Math.abs(i - yz8Var.x) == 1) {
-                    int i6 = yz8Var.x;
-                    if (i > i6) {
-                        yz8Var.i(0, 1, 1);
-                    } else if (i < i6) {
-                        yz8Var.i(1, 0, 0);
-                        yz8Var.i(2, 0, -1);
-                    }
-                }
-                int i7 = yz8Var.x;
-                int i8 = yz8Var.y;
-                yz8Var.x = i;
-                yz8Var.y = i2;
-                if (i7 != i || i8 != i2) {
-                    yz8Var.I = true;
-                    yz8Var.postInvalidateOnAnimation();
-                    return;
-                }
-                return;
-            case 4:
-                kba kbaVar = (kba) obj;
-                if (kbaVar.x) {
-                    eba ebaVar = kbaVar.h;
-                    ebaVar.d.abortAnimation();
-                    if (Math.abs(f) <= 1.0f) {
-                        ValueAnimator valueAnimator = ebaVar.N;
-                        if (valueAnimator != null) {
-                            valueAnimator.cancel();
-                            ebaVar.N = null;
-                        }
-                        float f3 = (ebaVar.s / 2.0f) + ((-ebaVar.getMeasuredWidth()) / 2.0f) + ((i3 + ebaVar.n) * i);
-                        if (f > 0.0f) {
-                            f2 = (ebaVar.s / 2.0f) + ((-ebaVar.getMeasuredWidth()) / 2.0f) + ((i + 1) * (i5 + ebaVar.n));
-                        } else {
-                            f2 = (ebaVar.s / 2.0f) + ((-ebaVar.getMeasuredWidth()) / 2.0f) + ((i - 1) * (i4 + ebaVar.n));
-                            f = -f;
-                        }
-                        if (f == 0.0f) {
-                            ebaVar.e = f3;
-                        } else {
-                            ebaVar.e = ul.T1(f3, f2, f);
-                        }
-                        ebaVar.M = false;
-                        ebaVar.invalidate();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void c(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return;
-            case 1:
-                hw5 hw5Var = (hw5) obj;
-                if (i == 1) {
-                    hw5Var.L = true;
-                    hw5Var.d.getCurrentItem();
-                    hw5Var.d.getMeasuredWidth();
-                    return;
-                } else if (i == 0 || i == 2) {
-                    if (hw5Var.L) {
-                        hw5Var.L = false;
-                    }
-                    if (hw5Var.x != hw5Var.d.getCurrentItem()) {
-                        hw5Var.x = hw5Var.d.getCurrentItem();
-                        return;
-                    }
-                    return;
                 } else {
-                    return;
+                    spannableString.setSpan(new em2(20), i, i + 1, 33);
                 }
-            case 2:
-                k18 k18Var = (k18) obj;
-                if (i == 0) {
-                    k18Var.d(k18Var.e.getCurrentItem(), 0);
-                }
-                aqc aqcVar = k18Var.c;
-                if (aqcVar != null) {
-                    aqcVar.c(i);
-                    return;
-                }
-                return;
-            case 3:
-                return;
-            case 4:
-                kba kbaVar = (kba) obj;
-                if (i == 1) {
-                    kbaVar.x = true;
-                    return;
-                }
-                return;
-            default:
-                return;
+            } else {
+                spannableString.setSpan(new em2(19), i, i + 1, 33);
+            }
+            i = indexOf + 1;
         }
     }
 
-    private final void d(int i) {
+    public final SpannableString a(CharSequence charSequence, String str) {
+        char c;
+        SpannableString spannableString = new SpannableString(charSequence);
+        setDiffMarkerSpans(spannableString);
+        Pattern pattern = zq6.a;
+        char[] cArr = new char[spannableString.length()];
+        int i = 0;
+        for (int i2 = 0; i2 <= spannableString.length(); i2++) {
+            if (i2 >= spannableString.length() || spannableString.charAt(i2) == '\n') {
+                int e = zq6.e(i, spannableString);
+                for (int i3 = i; i3 < i2; i3++) {
+                    if (e != 3 && i3 != i) {
+                        c = spannableString.charAt(i3);
+                    } else {
+                        c = ' ';
+                    }
+                    cArr[i3] = c;
+                }
+                if (i2 < spannableString.length()) {
+                    cArr[i2] = '\n';
+                }
+                i = i2 + 1;
+            }
+        }
+        String str2 = new String(cArr);
+        ug2 ug2Var = new ug2(this, spannableString, (byte) 28);
+        zu8 zu8Var = lm2.a;
+        if (str2.length() == spannableString.length()) {
+            String b = zu8.b(str);
+            if (!b.isEmpty() && !str2.isEmpty()) {
+                lm2.a.d(str2, b, new n92(spannableString, ug2Var, (byte) 7));
+            }
+        }
+        return spannableString;
     }
 
-    private final void e(int i) {
+    public final void b(SpannableString spannableString) {
+        setDiffMarkerSpans(spannableString);
+        if (this.h == spannableString) {
+            this.e.requestLayout();
+            invalidate();
+        }
     }
 
-    private final void f(int i) {
+    @Override
+    public int getBoundLeft() {
+        if (this.c == null) {
+            return -1;
+        }
+        int M = bm.M(16.0f);
+        return js8.h(this.a, 18.0f, this.c.m() + M);
     }
 
-    private final void h(int i) {
+    @Override
+    public int getBoundRight() {
+        if (this.c == null) {
+            return -1;
+        }
+        int M = bm.M(16.0f);
+        return js8.C(this.a, 18.0f, this.c.n() + M);
     }
 
-    private final void i(int i) {
+    @Override
+    public int getLastLineBoundRight() {
+        if (this.c == null) {
+            return -1;
+        }
+        int M = bm.M(16.0f);
+        return js8.C(this.a, 18.0f, this.c.o() + M);
     }
 
-    private final void g(float f, int i, int i2) {
+    public int getMinWidth() {
+        return js8.a(this);
+    }
+
+    @Override
+    public final void invalidate() {
+        this.e.invalidate();
+        super.invalidate();
+    }
+
+    @Override
+    public final void j(ArrayList arrayList) {
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            arrayList.add(ywVar);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            ywVar.k(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            ywVar.h(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        StaticLayout staticLayout;
+        int i;
+        TL_iv.pageBlockPreformatted pageblockpreformatted = this.f;
+        if (pageblockpreformatted != null) {
+            int i2 = 0;
+            if (pageblockpreformatted.diff) {
+                yw ywVar = this.c;
+                if (ywVar != null && (staticLayout = ywVar.d) != null) {
+                    CharSequence text = staticLayout.getText();
+                    int top = this.e.getTop() + this.d.getTop();
+                    int lineCount = staticLayout.getLineCount();
+                    for (int i3 = 0; i3 < lineCount; i3++) {
+                        int e = zq6.e(staticLayout.getLineStart(i3), text);
+                        Paint paint = this.s;
+                        if (e == 1) {
+                            paint.setColor(640993113);
+                        } else if (e == 2) {
+                            paint.setColor(654261040);
+                        }
+                        float lineTop = staticLayout.getLineTop(i3) + top;
+                        float measuredWidth = getMeasuredWidth();
+                        int lineBottom = staticLayout.getLineBottom(i3) + top;
+                        if (i3 == lineCount - 1) {
+                            i = this.r;
+                        } else {
+                            i = 0;
+                        }
+                        canvas.drawRect(0.0f, lineTop, measuredWidth, lineBottom + i, paint);
+                    }
+                    return;
+                }
+                return;
+            }
+            if (pageblockpreformatted.continuesPrev) {
+                M = 0.0f;
+            } else {
+                M = bm.M(8.0f);
+            }
+            float f = M;
+            float measuredWidth2 = getMeasuredWidth();
+            int measuredHeight = getMeasuredHeight();
+            if (!this.f.continuesNext) {
+                i2 = bm.M(8.0f);
+            }
+            canvas.drawRect(0.0f, f, measuredWidth2, measuredHeight - i2, o.r1);
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setEnabled(true);
+        accessibilityNodeInfo.setClickable(false);
+        accessibilityNodeInfo.setLongClickable(false);
+        yw ywVar = this.c;
+        if (ywVar == null) {
+            return;
+        }
+        accessibilityNodeInfo.setText(o.f(2131754866, o.g(this.a, this.b, ywVar)));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+        bw bwVar = this.d;
+        bwVar.measure(makeMeasureSpec, 0);
+        setMeasuredDimension(size, bwVar.getMeasuredHeight());
+    }
+
+    public void setBlock(TL_iv.pageBlockPreformatted pageblockpreformatted) {
+        int i;
+        int M;
+        int M2;
+        int M3;
+        ay ayVar;
+        this.h = null;
+        this.f = pageblockpreformatted;
+        this.n = true;
+        int i2 = 0;
+        if (pageblockpreformatted.diff && (ayVar = this.b) != null) {
+            i = ayVar.I;
+        } else {
+            i = 0;
+        }
+        bw bwVar = this.d;
+        bwVar.setScrollX(i);
+        this.n = false;
+        bwVar.setHorizontalScrollBarEnabled(!pageblockpreformatted.diff);
+        if (pageblockpreformatted.continuesPrev) {
+            M = 0;
+        } else {
+            M = bm.M(8.0f);
+        }
+        if (pageblockpreformatted.continuesNext) {
+            M2 = 0;
+        } else {
+            M2 = bm.M(8.0f);
+        }
+        bwVar.setPadding(0, M, 0, M2);
+        cw cwVar = this.e;
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) cwVar.getLayoutParams();
+        if (pageblockpreformatted.continuesPrev) {
+            M3 = 0;
+        } else {
+            M3 = bm.M(12.0f);
+        }
+        marginLayoutParams.topMargin = M3;
+        if (!pageblockpreformatted.continuesNext) {
+            i2 = bm.M(12.0f);
+        }
+        marginLayoutParams.bottomMargin = i2;
+        cwVar.requestLayout();
     }
 }

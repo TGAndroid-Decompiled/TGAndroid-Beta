@@ -1,209 +1,247 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
+import android.view.ActionMode;
 import android.view.KeyEvent;
-import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.MotionEvent;
+import android.view.SearchEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import androidx.appcompat.widget.ActionBarOverlayLayout;
-import androidx.appcompat.widget.Toolbar;
-public abstract class vp extends ms2 {
-    public tp d;
-    public final up e;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.accessibility.AccessibilityEvent;
+import java.util.ArrayList;
+import java.util.List;
+public final class vp implements Window.Callback {
+    public final Window.Callback a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public final aq e;
 
-    public vp(android.view.ContextThemeWrapper r5, int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vp.<init>(android.view.ContextThemeWrapper, int):void");
+    public vp(aq aqVar, Window.Callback callback) {
+        this.e = aqVar;
+        if (callback != null) {
+            this.a = callback;
+        } else {
+            jh6.j("Window callback may not be null");
+            throw null;
+        }
+    }
+
+    public final void a(Window.Callback callback) {
+        try {
+            this.b = true;
+            callback.onContentChanged();
+        } finally {
+            this.b = false;
+        }
+    }
+
+    public final boolean b(int i, Menu menu) {
+        return this.a.onMenuOpened(i, menu);
+    }
+
+    public final void c(int i, Menu menu) {
+        this.a.onPanelClosed(i, menu);
+    }
+
+    public final void d(List list, Menu menu, int i) {
+        sad.a(this.a, list, menu, i);
     }
 
     @Override
-    public final void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
-        tp tpVar = (tp) c();
-        tpVar.k();
-        ((ViewGroup) tpVar.K.findViewById(16908290)).addView(view, layoutParams);
-        tpVar.h.a(tpVar.f.getCallback());
-    }
-
-    public final hp c() {
-        tp tpVar = this.d;
-        if (tpVar == null) {
-            int i = hp.a;
-            tp tpVar2 = new tp(this, this);
-            this.d = tpVar2;
-            return tpVar2;
-        }
-        return tpVar;
-    }
-
-    public final boolean d(KeyEvent keyEvent) {
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override
-    public void dismiss() {
-        super.dismiss();
-        tp tpVar = (tp) c();
-        vp vpVar = tpVar.d;
-        if (tpVar.i0) {
-            tpVar.f.getDecorView().removeCallbacks(tpVar.k0);
-        }
-        tpVar.a0 = true;
-        if (tpVar.c0 != -100) {
-            vp vpVar2 = tpVar.d;
-        }
-        tp.r0.remove(tpVar.d.getClass().getName());
-        pp ppVar = tpVar.g0;
-        if (ppVar != null) {
-            ppVar.c();
-        }
-        pp ppVar2 = tpVar.h0;
-        if (ppVar2 != null) {
-            ppVar2.c();
-        }
+    public final boolean dispatchGenericMotionEvent(MotionEvent motionEvent) {
+        return this.a.dispatchGenericMotionEvent(motionEvent);
     }
 
     @Override
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        return lze.a(this.e, getWindow().getDecorView(), this, keyEvent);
+        boolean z = this.c;
+        Window.Callback callback = this.a;
+        if (z) {
+            return callback.dispatchKeyEvent(keyEvent);
+        }
+        if (!this.e.i(keyEvent) && !callback.dispatchKeyEvent(keyEvent)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final View findViewById(int i) {
-        tp tpVar = (tp) c();
-        tpVar.k();
-        return tpVar.f.findViewById(i);
+    public final boolean dispatchKeyShortcutEvent(android.view.KeyEvent r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vp.dispatchKeyShortcutEvent(android.view.KeyEvent):boolean");
     }
 
     @Override
-    public final void invalidateOptionsMenu() {
-        tp tpVar = (tp) c();
-        if (tpVar.n != null) {
-            tpVar.p().getClass();
-            tpVar.q(0);
+    public final boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+        return this.a.dispatchPopulateAccessibilityEvent(accessibilityEvent);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return this.a.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean dispatchTrackballEvent(MotionEvent motionEvent) {
+        return this.a.dispatchTrackballEvent(motionEvent);
+    }
+
+    @Override
+    public final void onActionModeFinished(ActionMode actionMode) {
+        this.a.onActionModeFinished(actionMode);
+    }
+
+    @Override
+    public final void onActionModeStarted(ActionMode actionMode) {
+        this.a.onActionModeStarted(actionMode);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        this.a.onAttachedToWindow();
+    }
+
+    @Override
+    public final void onContentChanged() {
+        if (this.b) {
+            this.a.onContentChanged();
         }
     }
 
     @Override
-    public void onCreate(Bundle bundle) {
-        tp tpVar = (tp) c();
-        LayoutInflater from = LayoutInflater.from(tpVar.e);
-        if (from.getFactory() == null) {
-            from.setFactory2(tpVar);
-        } else if (!(from.getFactory2() instanceof tp)) {
-            Log.i("AppCompatDelegate", "The Activity's LayoutInflater already has a Factory installed so we can not install AppCompat's");
+    public final boolean onCreatePanelMenu(int i, Menu menu) {
+        if (i == 0 && !(menu instanceof y77)) {
+            return false;
         }
-        super.onCreate(bundle);
-        c().a();
+        return this.a.onCreatePanelMenu(i, menu);
     }
 
     @Override
-    public final void onStop() {
-        zqc zqcVar;
-        super.onStop();
-        dad p = ((tp) c()).p();
-        if (p != null && (zqcVar = p.s) != null) {
-            zqcVar.a();
+    public final View onCreatePanelView(int i) {
+        return this.a.onCreatePanelView(i);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.a.onDetachedFromWindow();
+    }
+
+    @Override
+    public final boolean onMenuItemSelected(int i, MenuItem menuItem) {
+        return this.a.onMenuItemSelected(i, menuItem);
+    }
+
+    @Override
+    public final boolean onMenuOpened(int i, Menu menu) {
+        wad p;
+        b(i, menu);
+        if (i == 108 && (p = this.e.p()) != null) {
+            ArrayList arrayList = p.m;
+            if (true != p.l) {
+                p.l = true;
+                if (arrayList.size() > 0) {
+                    arrayList.get(0).getClass();
+                    ffc.d();
+                    return false;
+                }
+            }
         }
+        return true;
     }
 
     @Override
-    public final void setContentView(int i) {
-        tp tpVar = (tp) c();
-        tpVar.k();
-        ViewGroup viewGroup = (ViewGroup) tpVar.K.findViewById(16908290);
-        viewGroup.removeAllViews();
-        LayoutInflater.from(tpVar.e).inflate(i, viewGroup);
-        tpVar.h.a(tpVar.f.getCallback());
-    }
-
-    @Override
-    public void setTitle(int i) {
-        super.setTitle(i);
-        hp c = c();
-        String string = getContext().getString(i);
-        tp tpVar = (tp) c;
-        tpVar.r = string;
-        ActionBarOverlayLayout actionBarOverlayLayout = tpVar.s;
-        if (actionBarOverlayLayout != null) {
-            actionBarOverlayLayout.setWindowTitle(string);
+    public final void onPanelClosed(int i, Menu menu) {
+        if (this.d) {
+            this.a.onPanelClosed(i, menu);
             return;
         }
-        dad dadVar = tpVar.n;
-        if (dadVar != null) {
-            e5c e5cVar = (e5c) dadVar.e;
-            if (!e5cVar.g) {
-                Toolbar toolbar = e5cVar.a;
-                e5cVar.h = string;
-                if ((e5cVar.b & 8) != 0) {
-                    toolbar.setTitle(string);
-                    if (e5cVar.g) {
-                        gpc.m(toolbar.getRootView(), string);
-                        return;
+        c(i, menu);
+        aq aqVar = this.e;
+        if (i == 108) {
+            wad p = aqVar.p();
+            if (p != null) {
+                ArrayList arrayList = p.m;
+                if (p.l) {
+                    p.l = false;
+                    if (arrayList.size() > 0) {
+                        arrayList.get(0).getClass();
+                        ffc.d();
                     }
-                    return;
                 }
-                return;
             }
-            return;
-        }
-        TextView textView = tpVar.L;
-        if (textView != null) {
-            textView.setText(string);
+        } else if (i == 0) {
+            zp o = aqVar.o(i);
+            if (o.m) {
+                aqVar.h(o, false);
+            }
         }
     }
 
     @Override
-    public final void setContentView(View view) {
-        tp tpVar = (tp) c();
-        tpVar.k();
-        ViewGroup viewGroup = (ViewGroup) tpVar.K.findViewById(16908290);
-        viewGroup.removeAllViews();
-        viewGroup.addView(view);
-        tpVar.h.a(tpVar.f.getCallback());
+    public final void onPointerCaptureChanged(boolean z) {
+        tad.a(this.a, z);
     }
 
     @Override
-    public final void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
-        tp tpVar = (tp) c();
-        tpVar.k();
-        ViewGroup viewGroup = (ViewGroup) tpVar.K.findViewById(16908290);
-        viewGroup.removeAllViews();
-        viewGroup.addView(view, layoutParams);
-        tpVar.h.a(tpVar.f.getCallback());
+    public final boolean onPreparePanel(int i, View view, Menu menu) {
+        y77 y77Var;
+        if (menu instanceof y77) {
+            y77Var = (y77) menu;
+        } else {
+            y77Var = null;
+        }
+        if (i == 0 && y77Var == null) {
+            return false;
+        }
+        if (y77Var != null) {
+            y77Var.x = true;
+        }
+        boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
+        if (y77Var != null) {
+            y77Var.x = false;
+        }
+        return onPreparePanel;
     }
 
     @Override
-    public void setTitle(CharSequence charSequence) {
-        super.setTitle(charSequence);
-        tp tpVar = (tp) c();
-        tpVar.r = charSequence;
-        ActionBarOverlayLayout actionBarOverlayLayout = tpVar.s;
-        if (actionBarOverlayLayout != null) {
-            actionBarOverlayLayout.setWindowTitle(charSequence);
-            return;
+    public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
+        y77 y77Var = this.e.o(0).h;
+        if (y77Var != null) {
+            d(list, y77Var, i);
+        } else {
+            d(list, menu, i);
         }
-        dad dadVar = tpVar.n;
-        if (dadVar != null) {
-            e5c e5cVar = (e5c) dadVar.e;
-            if (e5cVar.g) {
-                return;
-            }
-            Toolbar toolbar = e5cVar.a;
-            e5cVar.h = charSequence;
-            if ((e5cVar.b & 8) != 0) {
-                toolbar.setTitle(charSequence);
-                if (e5cVar.g) {
-                    gpc.m(toolbar.getRootView(), charSequence);
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        TextView textView = tpVar.L;
-        if (textView != null) {
-            textView.setText(charSequence);
-        }
+    }
+
+    @Override
+    public final boolean onSearchRequested(SearchEvent searchEvent) {
+        return rad.a(this.a, searchEvent);
+    }
+
+    @Override
+    public final void onWindowAttributesChanged(WindowManager.LayoutParams layoutParams) {
+        this.a.onWindowAttributesChanged(layoutParams);
+    }
+
+    @Override
+    public final void onWindowFocusChanged(boolean z) {
+        this.a.onWindowFocusChanged(z);
+    }
+
+    @Override
+    public final android.view.ActionMode onWindowStartingActionMode(android.view.ActionMode.Callback r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vp.onWindowStartingActionMode(android.view.ActionMode$Callback, int):android.view.ActionMode");
+    }
+
+    @Override
+    public final boolean onSearchRequested() {
+        return this.a.onSearchRequested();
+    }
+
+    @Override
+    public final ActionMode onWindowStartingActionMode(ActionMode.Callback callback) {
+        return null;
     }
 }

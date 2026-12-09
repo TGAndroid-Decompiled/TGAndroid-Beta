@@ -1,12 +1,6 @@
 package defpackage;
+public interface zt3 {
+    public static final mc3 t = new mc3((byte) 26);
 
-import android.widget.AbsListView;
-public abstract class zt3 {
-    public static boolean a(AbsListView absListView) {
-        return absListView.isSelectedChildViewEnabled();
-    }
-
-    public static void b(AbsListView absListView, boolean z) {
-        absListView.setSelectedChildViewEnabled(z);
-    }
+    void release();
 }

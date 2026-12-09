@@ -1,45 +1,36 @@
 package defpackage;
-
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-public final class ya8 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
+public final class ya8 implements glc {
     public final byte a;
-    public final PeerConnection b;
-    public final MediaStream c;
+    public final bc8 b;
 
-    public ya8(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
+    public ya8(bc8 bc8Var, byte b) {
         this.a = b;
-        this.b = peerConnection;
-        this.c = mediaStream;
+        this.b = bc8Var;
     }
 
     @Override
-    public final Object call() {
-        Boolean lambda$addStream$17;
-        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
-        return lambda$addStream$17;
-    }
-
-    @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        MediaStream mediaStream = this.c;
-        PeerConnection peerConnection = this.b;
+        bc8 bc8Var = this.b;
         switch (b) {
             case 0:
-                peerConnection.lambda$removeStream$19(mediaStream);
+                Integer num = (Integer) obj;
+                ts1 ts1Var = bc8Var.J;
+                if (ts1Var != null) {
+                    ts1Var.E(num.intValue());
+                    return;
+                }
                 return;
             default:
-                peerConnection.lambda$dispose$47(mediaStream);
+                bc8Var.r = false;
+                bc8Var.R.setLoading(false);
+                if (((Boolean) obj).booleanValue()) {
+                    bc8Var.A0();
+                    bc8Var.finishFragment();
+                    bc8Var.I0();
+                    return;
+                }
                 return;
         }
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$addStream$16;
-        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
-        return lambda$addStream$16;
     }
 }

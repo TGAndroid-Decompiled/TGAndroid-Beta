@@ -1,48 +1,50 @@
 package defpackage;
 
-import android.animation.Animator;
-public final class vj2 implements Animator.AnimatorListener {
-    public final wj2 a;
-    public final yj2 b;
+import android.os.Parcel;
+import android.os.RemoteException;
+public final class vj2 {
+    public final eaf a;
 
-    public vj2(yj2 yj2Var, wj2 wj2Var) {
-        this.b = yj2Var;
-        this.a = wj2Var;
+    public vj2(eaf eafVar) {
+        o5f.h(eafVar);
+        this.a = eafVar;
     }
 
-    @Override
-    public final void onAnimationRepeat(Animator animator) {
-        yj2 yj2Var = this.b;
-        wj2 wj2Var = this.a;
-        yj2Var.a(1.0f, wj2Var, true);
-        wj2Var.k = wj2Var.e;
-        wj2Var.l = wj2Var.f;
-        wj2Var.m = wj2Var.g;
-        wj2Var.a((wj2Var.j + 1) % wj2Var.i.length);
-        if (yj2Var.f) {
-            yj2Var.f = false;
-            animator.cancel();
-            animator.setDuration(1332L);
-            animator.start();
-            if (wj2Var.n) {
-                wj2Var.n = false;
-                return;
-            }
-            return;
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (!(obj instanceof vj2)) {
+            return false;
         }
-        yj2Var.e += 1.0f;
+        try {
+            eaf eafVar = this.a;
+            eaf eafVar2 = ((vj2) obj).a;
+            k0f k0fVar = (k0f) eafVar;
+            Parcel R = k0fVar.R();
+            oud.c(R, eafVar2);
+            Parcel Q = k0fVar.Q(R, 17);
+            if (Q.readInt() != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            Q.recycle();
+            return z;
+        } catch (RemoteException e) {
+            c9d.j(e);
+            return false;
+        }
     }
 
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        this.b.e = 0.0f;
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final int hashCode() {
+        try {
+            k0f k0fVar = (k0f) this.a;
+            Parcel Q = k0fVar.Q(k0fVar.R(), 18);
+            int readInt = Q.readInt();
+            Q.recycle();
+            return readInt;
+        } catch (RemoteException e) {
+            c9d.j(e);
+            return 0;
+        }
     }
 }

@@ -1,18 +1,15 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-import java.util.Locale;
-public abstract class cr {
-    public static Drawable[] a(TextView textView) {
-        return textView.getCompoundDrawablesRelative();
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.view.View;
+public final class cr extends View.BaseSavedState {
+    public static final Parcelable.Creator<cr> CREATOR = new p41((byte) 3);
+    public boolean a;
 
-    public static void b(TextView textView, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        textView.setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
-    }
-
-    public static void c(TextView textView, Locale locale) {
-        textView.setTextLocale(locale);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeByte(this.a ? (byte) 1 : (byte) 0);
     }
 }

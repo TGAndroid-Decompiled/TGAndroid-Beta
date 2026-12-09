@@ -1,8 +1,12 @@
 package defpackage;
 
-import android.widget.PopupWindow;
-public abstract class j77 {
-    public static void a(PopupWindow popupWindow, boolean z) {
-        popupWindow.setTouchModal(z);
+import org.telegram.tgnet.TLRPC;
+public final class j77 {
+    public final TLRPC.Document a;
+    public final Object b;
+
+    public j77(Object obj, TLRPC.Document document) {
+        this.a = document;
+        this.b = obj;
     }
 }

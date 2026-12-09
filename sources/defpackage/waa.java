@@ -1,33 +1,38 @@
 package defpackage;
 
-import android.content.Context;
+import android.view.KeyEvent;
 import android.view.View;
-public final class waa extends View {
-    public final byte a;
-    public final yaa b;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class waa implements View.OnKeyListener {
+    public boolean a;
+    public final HashSet b;
+    public final Runnable c;
+    public final zaa d;
 
-    public waa(yaa yaaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = yaaVar;
+    public waa(zaa zaaVar, HashSet hashSet, Runnable runnable) {
+        this.d = zaaVar;
+        this.b = hashSet;
+        this.c = runnable;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        yaa yaaVar = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(yaaVar.d.e), 1073741824));
-                return;
-            default:
-                cba cbaVar = yaaVar.d;
-                int i3 = cbaVar.y.J;
-                if (i3 >= cbaVar.r.getPaddingTop() && !cbaVar.S) {
-                    i3 = 0;
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        zaa zaaVar = this.d;
+        ArrayList arrayList = zaaVar.e;
+        if (i == 67) {
+            boolean z = true;
+            if (keyEvent.getAction() == 0) {
+                if (zaaVar.b.length() != 0) {
+                    z = false;
                 }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
-                return;
+                this.a = z;
+                return false;
+            } else if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
+                zaaVar.a((mi5) k10.g(1, arrayList), this.b, this.c);
+                return true;
+            }
         }
+        return false;
     }
 }

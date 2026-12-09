@@ -1,19 +1,46 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class tq1 extends t04 {
-    public final gw1 M1;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
+public final class tq1 implements h80 {
+    public final kw1 a;
 
-    public tq1(gw1 gw1Var, e eVar, Activity activity, nvb nvbVar, ArrayList arrayList) {
-        super(eVar, activity, nvbVar, arrayList);
-        this.M1 = gw1Var;
+    public tq1(kw1 kw1Var) {
+        this.a = kw1Var;
     }
 
     @Override
     public final void dismiss() {
-        super.dismiss();
-        this.M1.y6(false, true, 0.0f);
+        o8 o8Var = this.a.i9;
+        if (o8Var != null) {
+            o8Var.dismiss();
+        }
+    }
+
+    @Override
+    public final void l(int i, int i2) {
+        int i3;
+        kw1 kw1Var = this.a;
+        kw1Var.getMessagesController().W4(i, kw1Var.l6);
+        if (kw1Var.t8 != null || kw1Var.s8 != null) {
+            kw1Var.i6();
+            UndoView undoView = kw1Var.N3;
+            if (undoView == null) {
+                return;
+            }
+            long j = kw1Var.l6;
+            TLRPC.User user = kw1Var.f;
+            TLRPC.UserFull userFull = kw1Var.t8;
+            if (userFull != null) {
+                i3 = userFull.ttl_period;
+            } else {
+                i3 = kw1Var.s8.ttl_period;
+            }
+            undoView.k(j, i2, user, Integer.valueOf(i3), null, null);
+        }
+    }
+
+    @Override
+    public final void B() {
     }
 }

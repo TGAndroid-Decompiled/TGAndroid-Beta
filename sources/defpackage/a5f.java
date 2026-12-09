@@ -1,4 +1,12 @@
 package defpackage;
-public abstract class a5f extends gcd implements k9f {
-    public static final int b = 0;
+
+import java.util.List;
+public interface a5f extends List {
+    Object d(int i);
+
+    void e(nwe nweVar);
+
+    List zzd();
+
+    a5f zze();
 }

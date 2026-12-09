@@ -1,30 +1,19 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class oab extends AnimatorListenerAdapter {
-    public final byte a;
-    public final pab b;
-
-    public oab(pab pabVar, byte b) {
-        this.a = b;
-        this.b = pabVar;
+import android.graphics.drawable.Drawable;
+public abstract class oab extends Drawable {
+    public final void a() {
+        hj2 d = hj2.d();
+        hj2.c();
+        d.d.add(this);
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        pab pabVar = this.b;
-        switch (b) {
-            case 0:
-                pabVar.s.setVisibility(8);
-                return;
-            case 1:
-                pabVar.s.setVisibility(8);
-                return;
-            default:
-                pabVar.s.setVisibility(8);
-                return;
-        }
+    public abstract void c(boolean z);
+
+    public abstract void d();
+
+    public abstract void e();
+
+    public void b(int i) {
     }
 }

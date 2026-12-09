@@ -1,25 +1,18 @@
 package defpackage;
-public final class tmf extends xrf {
+public final class tmf extends qsf {
     private static final tmf zzb;
     private int zzd;
-    private fsf zze;
-    private fsf zzf;
-    private inf zzg;
+    private int zze;
+    private String zzf = "";
 
     static {
         tmf tmfVar = new tmf();
         zzb = tmfVar;
-        xrf.e(tmf.class, tmfVar);
-    }
-
-    public tmf() {
-        ttf ttfVar = ttf.d;
-        this.zze = ttfVar;
-        this.zzf = ttfVar;
+        qsf.e(tmf.class, tmfVar);
     }
 
     @Override
-    public final Object h(int i, xrf xrfVar) {
+    public final Object h(int i, qsf qsfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -30,11 +23,11 @@ public final class tmf extends xrf {
                         }
                         return zzb;
                     }
-                    return new wrf(zzb);
+                    return new psf(zzb);
                 }
                 return new tmf();
             }
-            return new utf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001\u001b\u0002\u001b\u0003ဉ\u0000", new Object[]{"zzd", "zze", rnf.class, "zzf", fjf.class, "zzg"});
+            return new nuf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
         return (byte) 1;
     }

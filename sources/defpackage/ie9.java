@@ -1,142 +1,165 @@
 package defpackage;
 
-import android.content.Context;
-import android.database.Observable;
-import android.os.Trace;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.List;
-public abstract class ie9 {
-    public final je9 a = new Observable();
-    public boolean b = false;
+import android.animation.ValueAnimator;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class ie9 implements View.OnLayoutChangeListener {
+    public final mf9 a;
+    public final ArrayList b;
+    public final boolean c;
+    public final je9 d;
+    public final z17 e;
 
-    public void B(ke9 ke9Var) {
-        this.a.registerObserver(ke9Var);
+    public ie9(z17 z17Var, mf9 mf9Var, ArrayList arrayList, boolean z, je9 je9Var) {
+        this.e = z17Var;
+        this.a = mf9Var;
+        this.b = arrayList;
+        this.c = z;
+        this.d = je9Var;
     }
 
-    public final void C(boolean z) {
-        if (!this.a.a()) {
-            this.b = z;
-        } else {
-            fpb.c("Cannot change whether this adapter has stable IDs while the adapter has registered observers.");
-        }
-    }
-
-    public final ef9 a(ViewGroup viewGroup, int i) {
-        try {
-            int i2 = f9c.a;
-            Trace.beginSection("RV CreateView");
-            ef9 x = x(viewGroup, i);
-            if (x.a.getParent() == null) {
-                x.f = i;
-                Trace.endSection();
-                return x;
+    @Override
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        ArrayList arrayList;
+        int i9;
+        int height;
+        int i10;
+        long min;
+        View view2;
+        z17 z17Var = this.e;
+        HashMap hashMap = (HashMap) z17Var.w;
+        hf9 hf9Var = (hf9) z17Var.e;
+        hf9Var.removeOnLayoutChangeListener(this);
+        ArrayList arrayList2 = new ArrayList();
+        hf9Var.G0();
+        int childCount = hf9Var.getChildCount();
+        int i11 = 0;
+        int i12 = 0;
+        int i13 = 0;
+        int i14 = 0;
+        boolean z = false;
+        while (true) {
+            arrayList = this.b;
+            if (i11 >= childCount) {
+                break;
             }
-            throw new IllegalStateException("ViewHolder views must not be attached when created. Ensure that you are not passing 'true' to the attachToRoot parameter of LayoutInflater.inflate(..., boolean attachToRoot)");
-        } catch (Throwable th) {
-            int i3 = f9c.a;
-            Trace.endSection();
-            throw th;
+            View childAt = hf9Var.getChildAt(i11);
+            arrayList2.add(childAt);
+            if (childAt.getTop() < i12) {
+                i12 = childAt.getTop();
+            }
+            if (childAt.getBottom() > i13) {
+                i13 = childAt.getBottom();
+            }
+            if (childAt instanceof cq5) {
+                ((cq5) childAt).b(true, false);
+            }
+            mf9 mf9Var = this.a;
+            if (mf9Var != null && (mf9Var.b || z17Var.c)) {
+                hf9Var.getClass();
+                long c = mf9Var.c(RecyclerView.S(childAt));
+                if (hashMap.containsKey(Long.valueOf(c)) && (view2 = (View) hashMap.get(Long.valueOf(c))) != null) {
+                    if (view2 instanceof cq5) {
+                        ((cq5) view2).b(false, false);
+                    }
+                    arrayList.remove(view2);
+                    t6f t6fVar = (t6f) z17Var.r;
+                    if (t6fVar != null) {
+                        t6fVar.d(view2);
+                    }
+                    int top = childAt.getTop() - view2.getTop();
+                    if (top != 0) {
+                        i14 = top;
+                    }
+                    z = true;
+                }
+            }
+            i11++;
         }
-    }
-
-    public int b() {
-        return 14;
-    }
-
-    public long c(int i) {
-        return -1L;
-    }
-
-    public int d(int i) {
-        return 0;
-    }
-
-    public int e() {
-        return b();
-    }
-
-    public void f() {
-        this.a.b();
-    }
-
-    public void g(int i) {
-        this.a.d(i, 1, null);
-    }
-
-    public final void h(int i, Object obj) {
-        this.a.d(i, 1, obj);
-    }
-
-    public void i(int i) {
-        this.a.e(i, 1);
-    }
-
-    public void j(int i, int i2) {
-        this.a.c(i, i2);
-    }
-
-    public void m(int i, int i2) {
-        this.a.d(i, i2, null);
-    }
-
-    public void n(int i, int i2, Object obj) {
-        this.a.d(i, i2, obj);
-    }
-
-    public void p(int i, int i2) {
-        this.a.e(i, i2);
-    }
-
-    public void q(int i, int i2) {
-        this.a.f(i, i2);
-    }
-
-    public void r(int i) {
-        this.a.f(i, 1);
-    }
-
-    public void u(ef9 ef9Var, int i, List list) {
-        t(ef9Var, i);
-    }
-
-    public ef9 x(ViewGroup viewGroup, int i) {
-        Context context = viewGroup.getContext();
-        ?? linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setPadding(ul.M(16.0f), ul.M(8.0f), ul.M(16.0f), ul.M(8.0f));
-        zb zbVar = new zb(context, (byte) 13);
-        linearLayout.b = zbVar;
-        yt7.i(zbVar);
-        zbVar.setTextSize(1, 16.0f);
-        int i2 = svb.G6;
-        qwb.X(zbVar, i2, null);
-        zbVar.setTag(Integer.valueOf(i2));
-        zbVar.setMaxLines(2);
-        zbVar.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(zbVar, n0f.q(-1, -2, 1.0f, 16, 0, 0, ul.M(8.0f), 0));
-        TextView textView = new TextView(context);
-        linearLayout.a = textView;
-        textView.setTextSize(1, 14.0f);
-        int i3 = svb.y6;
-        qwb.X(textView, i3, null);
-        textView.setTag(Integer.valueOf(i3));
-        linearLayout.addView(textView, n0f.p(-2, -2, 0.0f, 16));
-        linearLayout.setLayoutParams(new qe9(-1, -2));
-        return new ef9(linearLayout);
-    }
-
-    public void A(ef9 ef9Var) {
-    }
-
-    public void y(ef9 ef9Var) {
-    }
-
-    public void z(ef9 ef9Var) {
-    }
-
-    public void t(ef9 ef9Var, int i) {
+        hashMap.clear();
+        int size = arrayList.size();
+        int i15 = 0;
+        int i16 = 0;
+        int i17 = Integer.MAX_VALUE;
+        while (i16 < size) {
+            Object obj = arrayList.get(i16);
+            i16++;
+            View view3 = (View) obj;
+            int bottom = view3.getBottom();
+            int top2 = view3.getTop();
+            if (bottom > i15) {
+                i15 = bottom;
+            }
+            if (top2 < i17) {
+                i17 = top2;
+            }
+            if (view3.getParent() == null) {
+                hf9Var.addView(view3);
+                ((ra6) z17Var.f).L(view3);
+            }
+            if (view3 instanceof cq5) {
+                ((cq5) view3).b(true, true);
+            }
+        }
+        if (i17 == Integer.MAX_VALUE) {
+            i9 = 0;
+        } else {
+            i9 = i17;
+        }
+        t6f t6fVar2 = (t6f) z17Var.r;
+        if (t6fVar2 != null) {
+            t6fVar2.b();
+        }
+        if (arrayList.isEmpty()) {
+            i10 = Math.abs(i14);
+        } else {
+            if (this.c) {
+                height = -i12;
+            } else {
+                i15 = hf9Var.getHeight() - i9;
+                height = i13 - hf9Var.getHeight();
+            }
+            i10 = height + i15;
+        }
+        int paddingBottom = hf9Var.getPaddingBottom();
+        ValueAnimator valueAnimator = (ValueAnimator) z17Var.h;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            ((ValueAnimator) z17Var.h).cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        z17Var.h = ofFloat;
+        int i18 = i10;
+        ofFloat.addUpdateListener(new t12(this, arrayList, this.c, i18, paddingBottom, arrayList2));
+        ((ValueAnimator) z17Var.h).addListener(new qj8(this, arrayList2, (byte) 7));
+        long j = 300;
+        if (z17Var.d) {
+            if (z) {
+                ((ValueAnimator) z17Var.h).setDuration(150L);
+                ((ValueAnimator) z17Var.h).setInterpolator(t63.g);
+            } else {
+                long measuredHeight = ((i18 / hf9Var.getMeasuredHeight()) + 1.0f) * 200.0f;
+                if (measuredHeight >= 300) {
+                    j = measuredHeight;
+                }
+                ((ValueAnimator) z17Var.h).setDuration(Math.min(j, 1300L));
+                ((ValueAnimator) z17Var.h).setInterpolator(t63.h);
+            }
+        } else {
+            if (z) {
+                min = 600;
+            } else {
+                long measuredHeight2 = ((i18 / hf9Var.getMeasuredHeight()) + 1.0f) * 200.0f;
+                if (measuredHeight2 >= 300) {
+                    j = measuredHeight2;
+                }
+                min = Math.min(j, 1300L);
+            }
+            ((ValueAnimator) z17Var.h).setDuration(min);
+            ((ValueAnimator) z17Var.h).setInterpolator(t63.h);
+        }
+        ((ValueAnimator) z17Var.h).start();
     }
 }

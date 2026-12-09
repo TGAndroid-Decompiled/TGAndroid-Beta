@@ -1,54 +1,32 @@
 package defpackage;
 
-import android.os.IInterface;
+import android.accounts.Account;
 import android.os.Parcel;
+import android.os.Parcelable;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
-public final class ghd extends gcd implements IInterface {
-    public final byte b;
-    public final jhd c;
+public final class ghd extends c4 {
+    public static final Parcelable.Creator<ghd> CREATOR = new xed((byte) 14);
+    public final int a;
+    public final Account b;
+    public final int c;
+    public final GoogleSignInAccount d;
 
-    public ghd(jhd jhdVar, byte b) {
-        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
-        this.b = b;
-        this.c = jhdVar;
+    public ghd(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
+        this.a = i;
+        this.b = account;
+        this.c = i2;
+        this.d = googleSignInAccount;
     }
 
     @Override
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
-        jhd jhdVar = this.c;
-        byte b = this.b;
-        switch (i) {
-            case 101:
-                GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) ahd.a(parcel, GoogleSignInAccount.CREATOR);
-                Status status = (Status) ahd.a(parcel, Status.CREATOR);
-                ahd.b(parcel);
-                i8d.b();
-                return false;
-            case 102:
-                Status status2 = (Status) ahd.a(parcel, Status.CREATOR);
-                ahd.b(parcel);
-                switch (b) {
-                    case 0:
-                        jhdVar.a(status2);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            case 103:
-                Status status3 = (Status) ahd.a(parcel, Status.CREATOR);
-                ahd.b(parcel);
-                switch (b) {
-                    case 1:
-                        jhdVar.a(status3);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            default:
-                return false;
-        }
-        parcel2.writeNoException();
-        return true;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        r7f.k(parcel, 2, this.b, i);
+        r7f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        r7f.k(parcel, 4, this.d, i);
+        r7f.s(parcel, r);
     }
 }

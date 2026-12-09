@@ -1,49 +1,38 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.PopupNotificationActivity;
-public final class i12 implements View.OnTouchListener {
+import android.animation.ValueAnimator;
+public final class i12 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
+    public final f32 b;
+
+    public i12(f32 f32Var, byte b) {
+        this.a = b;
+        this.b = f32Var;
+    }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        switch (this.a) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        f32 f32Var = this.b;
+        switch (b) {
             case 0:
+                f32Var.M1.invalidate();
+                return;
             case 1:
+                ((Float) valueAnimator.getAnimatedValue()).getClass();
+                f32Var.H();
+                f32Var.b.invalidate();
+                return;
             case 2:
+                f32Var.z3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                f32Var.G(f32Var.o3.a);
+                return;
             case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-                break;
-            case 22:
-            case 23:
-            case 24:
-            case 25:
-            case 26:
-            case 27:
-            case 28:
+                f32Var.w1();
+                return;
             default:
-                return true;
-            case 21:
-                int i = PopupNotificationActivity.c0;
-                break;
+                f32Var.w1();
+                return;
         }
-        return true;
     }
 }

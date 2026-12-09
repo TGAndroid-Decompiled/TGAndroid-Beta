@@ -1,146 +1,75 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class nb2 extends ce9 {
-    public final mb2 g3;
-    public boolean h3;
-    public final Paint i3;
-    public final ob2 j3;
+public final class nb2 extends wtb {
+    public final tb2 E;
+    public ValueAnimator x;
+    public int y;
 
-    public nb2(ob2 ob2Var, Context context) {
-        super(context, null);
-        this.j3 = ob2Var;
-        this.h3 = false;
-        this.i3 = new Paint(1);
-        mb2 mb2Var = new mb2(this);
-        this.g3 = mb2Var;
-        setAdapter(mb2Var);
-        setLayoutManager(new l96());
-        setOnItemClickListener(new lb2(this));
-        new yy5(new v20(this, (byte) 4)).h(this);
+    public nb2(tb2 tb2Var, Context context, iwb iwbVar) {
+        super(12, iwbVar, context);
+        this.E = tb2Var;
+        this.y = -1;
     }
 
-    public final void G1(TLRPC.TL_username tL_username, boolean z, boolean z2) {
-        TLRPC.TL_username tL_username2;
-        int min;
-        ob2 ob2Var = this.j3;
-        ArrayList arrayList = ob2Var.O;
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (arrayList.get(i2) == tL_username) {
-                int i3 = i2 + 1;
-                if (i2 >= 0 && i2 < arrayList.size() && (tL_username2 = (TLRPC.TL_username) arrayList.get(i2)) != null) {
-                    int i4 = -1;
-                    if (tL_username2.active != z) {
-                        tL_username2.active = z;
-                        if (z) {
-                            int i5 = 0;
-                            while (true) {
-                                if (i5 < arrayList.size()) {
-                                    if (!((TLRPC.TL_username) arrayList.get(i5)).active) {
-                                        break;
-                                    }
-                                    i5++;
-                                } else {
-                                    i5 = -1;
-                                    break;
-                                }
-                            }
-                            if (i5 >= 0) {
-                                min = Math.max(0, i5 - 1);
-                                i4 = min + 1;
-                            }
-                        } else {
-                            int i6 = -1;
-                            for (int i7 = 0; i7 < arrayList.size(); i7++) {
-                                if (((TLRPC.TL_username) arrayList.get(i7)).active) {
-                                    i6 = i7;
-                                }
-                            }
-                            if (i6 >= 0) {
-                                min = Math.min(arrayList.size() - 1, i6 + 1);
-                                i4 = min + 1;
-                            }
-                        }
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.y != -1) {
+            tb2 tb2Var = this.E;
+            if (tb2Var.n != null) {
+                ArrayList arrayList = new ArrayList();
+                boolean z2 = false;
+                for (int i5 = 0; i5 < tb2Var.n.getChildCount(); i5++) {
+                    View childAt = tb2Var.n.getChildAt(i5);
+                    if (z2) {
+                        arrayList.add(childAt);
+                    } else if (childAt == this) {
+                        z2 = true;
                     }
-                    int i8 = 0;
-                    while (true) {
-                        if (i8 >= getChildCount()) {
-                            break;
-                        }
-                        View childAt = getChildAt(i8);
-                        if (RecyclerView.S(childAt) == i3) {
-                            if (z2) {
-                                ul.B3(childAt);
-                            }
-                            if (childAt instanceof yf1) {
-                                yf1 yf1Var = (yf1) childAt;
-                                yf1Var.setLoading(ob2Var.Q.contains(tL_username2.username));
-                                TLRPC.TL_username tL_username3 = yf1Var.w;
-                                if (tL_username3 != null) {
-                                    yf1Var.a(tL_username3, yf1Var.x, true, yf1Var.y);
-                                }
-                            }
-                        } else {
-                            i8++;
-                        }
-                    }
-                    if (i4 >= 0 && i3 != i4) {
-                        int i9 = i4 - 1;
-                        mb2 mb2Var = this.g3;
-                        ArrayList arrayList2 = mb2Var.c.j3.O;
-                        if (i2 < arrayList2.size() && i9 < arrayList2.size()) {
-                            arrayList2.add(i9, (TLRPC.TL_username) arrayList2.remove(i2));
-                            mb2Var.j(i3, i4);
-                            while (i < arrayList2.size()) {
-                                i++;
-                                mb2Var.g(i);
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
                 }
-                return;
+                float height = this.y - getHeight();
+                ValueAnimator valueAnimator = this.x;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.x = ofFloat;
+                ofFloat.addUpdateListener(new co1(arrayList, height, (byte) 4));
+                this.x.setInterpolator(t63.h);
+                this.x.setDuration(350L);
+                this.x.start();
             }
         }
+        this.y = getHeight();
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        int S;
-        int size = this.j3.O.size();
-        int i = Integer.MAX_VALUE;
-        int i2 = Integer.MIN_VALUE;
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt != null && (S = RecyclerView.S(childAt)) >= 1 && S <= size) {
-                i = Math.min(childAt.getTop(), i);
-                i2 = Math.max(childAt.getBottom(), i2);
+    public final void setText(CharSequence charSequence) {
+        String str;
+        if (charSequence != 0) {
+            charSequence = bm.V2(charSequence.toString());
+            int indexOf = charSequence.toString().indexOf(10);
+            tb2 tb2Var = this.E;
+            if (indexOf >= 0) {
+                charSequence.replace(indexOf, indexOf + 1, " ");
+                charSequence.setSpan(new rr4(nwb.p7, tb2.Z(tb2Var)), 0, indexOf, 33);
+            }
+            pgc[] pgcVarArr = (pgc[]) charSequence.getSpans(0, charSequence.length(), pgc.class);
+            n7 n7Var = tb2Var.b;
+            if (n7Var != null && n7Var.getText() != null) {
+                str = tb2Var.b.getText().toString();
+            } else {
+                str = "";
+            }
+            for (int i = 0; i < pgcVarArr.length; i++) {
+                charSequence.setSpan(new r1((Object) this, str, (byte) 4), charSequence.getSpanStart(pgcVarArr[i]), charSequence.getSpanEnd(pgcVarArr[i]), 33);
+                charSequence.removeSpan(pgcVarArr[i]);
             }
         }
-        if (i < i2) {
-            int w0 = svb.w0(svb.d6, this.o2);
-            Paint paint = this.i3;
-            paint.setColor(w0);
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, i, getWidth(), i2, paint);
-        } else {
-            canvas2 = canvas;
-        }
-        super.dispatchDraw(canvas2);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, -2137483649);
+        super.setText(charSequence);
     }
 }

@@ -1,34 +1,53 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class zwb implements mkc {
-    public final byte a;
-    public final jyb b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+public final class zwb extends View {
+    public static final int c = 0;
+    public final Paint a;
+    public int[] b;
 
-    public zwb(jyb jybVar, byte b) {
-        this.a = b;
-        this.b = jybVar;
+    public zwb(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new int[7];
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        jyb jybVar = this.b;
-        switch (b) {
-            case 0:
-                jybVar.p1 = ((Float) obj).floatValue();
-                jybVar.z0.invalidate();
-                jybVar.X0();
-                return;
-            case 1:
-                jybVar.X1 = (TL_stories.TL_premium_boostsStatus) obj;
-                jybVar.W1 = true;
-                jybVar.m1(true);
-                jybVar.V1 = false;
-                return;
-            default:
-                jybVar.Y0((di1) obj);
-                return;
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() * 0.5f;
+        float measuredHeight = getMeasuredHeight() * 0.5f;
+        float M = bm.M(5.0f);
+        float M2 = bm.M(20.0f) - M;
+        Paint.Style style = Paint.Style.FILL;
+        Paint paint = this.a;
+        paint.setStyle(style);
+        int i = 0;
+        paint.setColor(this.b[0]);
+        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
+        double d = 0.0d;
+        while (i < 6) {
+            i++;
+            paint.setColor(this.b[i]);
+            canvas.drawCircle((((float) Math.sin(d)) * M2) + measuredWidth, measuredHeight - (((float) Math.cos(d)) * M2), M, paint);
+            d += 1.0471975511965976d;
         }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setText(kh6.M0(2131751973, "ColorPickerMainColor"));
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        accessibilityNodeInfo.setEnabled(true);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(62.0f), 1073741824));
     }
 }

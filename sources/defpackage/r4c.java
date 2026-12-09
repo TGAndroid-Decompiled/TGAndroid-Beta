@@ -1,31 +1,35 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class r4c extends AnimatorListenerAdapter {
-    public final byte a;
-    public final v4c b;
-
-    public r4c(v4c v4cVar, byte b) {
-        this.a = b;
-        this.b = v4cVar;
+public enum r4c extends g5c {
+    public r4c() {
+        super("DoctypePublicIdentifier_singleQuoted", 57);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        v4c v4cVar = this.b;
-        switch (b) {
-            case 0:
-                v4cVar.w = 0;
-                v4cVar.n.setVisibility(8);
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        h2c h2cVar = q2cVar.m;
+        char d = ul1Var.d();
+        if (d != 0) {
+            if (d != '\'') {
+                b3c b3cVar = g5c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        h2cVar.f.append(d);
+                        return;
+                    }
+                    q2cVar.l(this);
+                    q2cVar.j();
+                    q2cVar.c = b3cVar;
+                    return;
+                }
+                q2cVar.m(this);
+                q2cVar.j();
+                q2cVar.c = b3cVar;
                 return;
-            case 1:
-                v4cVar.w = 0;
-                return;
-            default:
-                v4cVar.G.setVisibility(8);
-                return;
+            }
+            q2cVar.c = g5c.w0;
+            return;
         }
+        q2cVar.m(this);
+        h2cVar.f.append((char) 65533);
     }
 }

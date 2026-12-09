@@ -1,4 +1,5 @@
 package defpackage;
-public abstract class hpd {
-    public static final tfa[] a = new tfa[0];
+public final class hpd {
+    public final Object a = new Object();
+    public long b = Long.MIN_VALUE;
 }

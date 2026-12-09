@@ -1,33 +1,35 @@
 package defpackage;
+public final class q06 extends lob implements tv4 {
+    public Object a;
+    public final as8 b;
+    public final Long c;
 
-import org.telegram.tgnet.TLRPC;
-public final class q06 implements Runnable {
-    public final byte a;
-    public final v06 b;
-    public final TLRPC.TL_chatInviteJoinResultWebView c;
-    public final long d;
-
-    public q06(v06 v06Var, TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView, long j, byte b) {
-        this.a = b;
-        this.b = v06Var;
-        this.c = tL_chatInviteJoinResultWebView;
-        this.d = j;
+    public q06(as8 as8Var, Long l, gz2 gz2Var) {
+        super(2, gz2Var);
+        this.b = as8Var;
+        this.c = l;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView = this.c;
-        v06 v06Var = this.b;
-        switch (b) {
-            case 0:
-                qh7.s1(v06Var.a).k4(tL_chatInviteJoinResultWebView.users, false);
-                er0.b(v06Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
-                return;
-            default:
-                qh7.s1(v06Var.a).k4(tL_chatInviteJoinResultWebView.users, false);
-                er0.b(v06Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
-                return;
-        }
+    public final gz2 create(Object obj, gz2 gz2Var) {
+        q06 q06Var = new q06(this.b, this.c, gz2Var);
+        q06Var.a = obj;
+        return q06Var;
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        whc whcVar = whc.a;
+        ((q06) create((rp7) obj, (gz2) obj2)).invokeSuspend(whcVar);
+        return whcVar;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        f7f.b(obj);
+        rp7 rp7Var = (rp7) this.a;
+        rp7Var.getClass();
+        rp7Var.d(this.b, this.c);
+        return whc.a;
     }
 }

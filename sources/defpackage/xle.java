@@ -1,3 +1,8 @@
 package defpackage;
-public final class xle extends wrf {
+public abstract class xle {
+    public static final int a = 0;
+
+    static {
+        eoe eoeVar = eoe.c;
+    }
 }

@@ -1,55 +1,44 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class ajd extends c4 {
-    public static final Parcelable.Creator<ajd> CREATOR = new yhd((byte) 12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+import java.util.Iterator;
+import java.util.Map;
+public final class ajd extends fvf {
+    public final transient dld h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public ajd(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
+    public ajd(dld dldVar, Object[] objArr) {
+        super((byte) 3);
+        this.h = dldVar;
+        this.n = objArr;
+        this.r = true;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ajd) {
-            ajd ajdVar = (ajd) obj;
-            if (this.a == ajdVar.a && this.b == ajdVar.b && this.c == ajdVar.c && this.d == ajdVar.d) {
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
                 return true;
             }
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        StringBuilder o = gu2.o("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        o.append(this.d);
-        o.append(" system time ms: ");
-        o.append(this.c);
-        return o.toString();
+    @Override
+    public final int h(Object[] objArr) {
+        return l().h(objArr);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        u6f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        u6f.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        u6f.s(parcel, r);
+    public final Iterator iterator() {
+        return l().listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

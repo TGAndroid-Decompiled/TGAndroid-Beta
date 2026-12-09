@@ -1,68 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.TextView;
-public final class yj9 extends TextView {
-    public final ro2 a;
-    public final int b;
-    public final boolean c;
+import java.util.ArrayList;
+public final class yj9 extends ak9 implements s83 {
+    public final f7a f;
 
-    public yj9(nvb nvbVar, Context context, boolean z) {
-        super(context);
-        this.c = z;
-        if (z) {
-            qwb.X(this, svb.G6, nvbVar);
-            setPadding(ul.M(14.0f), 0, ul.M(14.0f), 0);
-            setTextSize(1, 15.0f);
-            this.b = ul.M(40.0f);
-        } else {
-            int i = svb.y8;
-            int w0 = svb.w0(i, nvbVar);
-            qwb.X(this, i, nvbVar);
-            kg0 Z = svb.Z(svb.r1(0.08f, w0), svb.r1(0.15f, w0), ul.M(13.0f), ul.M(13.0f));
-            mwb K = qwb.K(0.08f, i);
-            mwb K2 = qwb.K(0.15f, i);
-            setBackground(Z);
-            qwb.j(this, Z, K, K2, nvbVar);
-            setPadding(ul.M(11.0f), 0, ul.M(11.0f), 0);
-            this.b = ul.M(26.0f);
-        }
-        setGravity(17);
-        setTypeface(ul.o());
-        if (!z) {
-            b7f.a(this);
-        }
-        ro2 ro2Var = new ro2(2131230876, 0);
-        this.a = ro2Var;
-        ro2Var.H = 0.8f;
-        ro2Var.r = 0.0f;
-        ro2Var.s = ul.M(1.0f);
+    public yj9(ur4 ur4Var, cu5 cu5Var, f7a f7aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(ur4Var, cu5Var, f7aVar, arrayList, arrayList2, arrayList3);
+        this.f = f7aVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b, 1073741824));
+    public final long I(long j, long j2) {
+        return this.f.g(j, j2);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.c && super.onTouchEvent(motionEvent)) {
-            return true;
+    public final boolean R() {
+        return this.f.j();
+    }
+
+    @Override
+    public final long U() {
+        return this.f.d;
+    }
+
+    @Override
+    public final long X(long j) {
+        return this.f.e(j);
+    }
+
+    @Override
+    public final long Z(long j, long j2) {
+        return this.f.c(j, j2);
+    }
+
+    @Override
+    public final long e(long j) {
+        return this.f.h(j);
+    }
+
+    @Override
+    public final long j(long j, long j2) {
+        return this.f.f(j, j2);
+    }
+
+    @Override
+    public final long r(long j, long j2) {
+        return this.f.d(j, j2);
+    }
+
+    @Override
+    public final long u(long j, long j2) {
+        f7a f7aVar = this.f;
+        if (f7aVar.f != null) {
+            return -9223372036854775807L;
         }
-        return false;
+        long c = f7aVar.c(j, j2) + f7aVar.d(j, j2);
+        return (f7aVar.f(c, j) + f7aVar.h(c)) - f7aVar.i;
     }
 
-    public void setSorting(defpackage.fk9 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yj9.setSorting(fk9):void");
+    @Override
+    public final ua9 v(long j) {
+        return this.f.i(this, j);
     }
 
-    public void setValue(CharSequence charSequence) {
-        SpannableStringBuilder append = new SpannableStringBuilder(charSequence).append((CharSequence) " v");
-        int length = append.length();
-        append.setSpan(this.a, append.length() - 1, length, 33);
-        setText(append);
+    @Override
+    public final s83 b() {
+        return this;
     }
 }

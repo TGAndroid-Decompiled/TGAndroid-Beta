@@ -1,33 +1,48 @@
 package defpackage;
 public final class c53 implements Runnable {
     public final byte a;
-    public final j43 b;
-    public final wy4 c;
+    public final d53 b;
+    public final d33 c;
 
-    public c53(j43 j43Var, wy4 wy4Var, byte b) {
+    public c53(d53 d53Var, d33 d33Var, byte b) {
         this.a = b;
-        this.b = j43Var;
-        this.c = wy4Var;
+        this.b = d53Var;
+        this.c = d33Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        Object obj = this.c;
-        j43 j43Var = this.b;
+        d33 d33Var = this.c;
+        d53 d53Var = this.b;
         switch (b) {
             case 0:
-                j43Var.F(obj);
-                return;
-            case 1:
-                if (obj == null) {
-                    obj = new vy4("No provider data returned", (byte) 2);
+                p43 p43Var = d53Var.f;
+                if (p43Var != null) {
+                    p43Var.F(d33Var);
+                    return;
+                } else {
+                    hx5.e("callback");
+                    throw null;
                 }
-                j43Var.F(obj);
-                return;
+            case 1:
+                p43 p43Var2 = d53Var.f;
+                if (p43Var2 != null) {
+                    p43Var2.F(d33Var);
+                    return;
+                } else {
+                    hx5.e("callback");
+                    throw null;
+                }
             default:
-                j43Var.F(obj);
-                return;
+                p43 p43Var3 = d53Var.f;
+                if (p43Var3 != null) {
+                    p43Var3.F(d33Var);
+                    return;
+                } else {
+                    hx5.e("callback");
+                    throw null;
+                }
         }
     }
 }

@@ -1,8 +1,17 @@
 package defpackage;
+public final class i5f implements sy7 {
+    public static final i5f a = new Object();
 
-import android.os.IInterface;
-public interface i5f extends IInterface {
-    void t(zie zieVar);
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)));
+    }
 
-    void zze();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

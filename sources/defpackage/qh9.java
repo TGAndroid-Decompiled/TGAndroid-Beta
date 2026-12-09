@@ -1,29 +1,32 @@
 package defpackage;
-public final class qh9 {
-    public static final qh9 c = new qh9(0, false);
-    public final byte a;
-    public final boolean b;
 
-    public qh9(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+import j$.util.Objects;
+public final class qh9 extends cu5 {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
+
+    public qh9(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && qh9.class == obj.getClass()) {
-                qh9 qh9Var = (qh9) obj;
-                if (this.a == qh9Var.a && this.b == qh9Var.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
+    @Override
+    public final Object get(int i) {
+        p5f.j(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final boolean m() {
         return true;
     }
 
-    public final int hashCode() {
-        return (this.a << 1) + (this.b ? 1 : 0);
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

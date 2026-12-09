@@ -1,26 +1,41 @@
 package defpackage;
 
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import org.telegram.ui.ActionBar.e;
-public final class rs0 {
-    public final us0 a;
+public final class rs0 extends wz0 {
+    public final int O1;
+    public final String P1;
+    public bic Q1;
 
-    public rs0(us0 us0Var) {
-        this.a = us0Var;
+    public rs0(e eVar, String str, sg2 sg2Var) {
+        super(eVar, true, false, eVar.getResourceProvider());
+        new FrameLayout(getContext());
+        new ImageView(getContext());
+        this.O1 = eVar.getCurrentAccount();
+        this.P1 = str;
+        R0();
+        this.q1 = 0.6f;
+        this.t1 = true;
+        this.u1 = true;
+        G();
+        O0();
+        hf9 hf9Var = this.j1;
+        int i = this.s0;
+        hf9Var.setPadding(i, 0, i, 0);
+        this.j1.setOnItemClickListener(new l0(this, sg2Var, (byte) 3));
     }
 
-    public final void a() {
-        t25 t25Var;
-        us0 us0Var = this.a;
-        os0 os0Var = us0Var.n;
-        t25Var = ((e) us0Var).glassEngine;
-        t25Var.g();
-        ku kuVar = us0Var.c;
-        if (kuVar != null) {
-            kuVar.invalidate();
-        }
-        if (us0Var.s == null) {
-            ul.r(os0Var);
-            ul.f3(os0Var, 300L);
-        }
+    @Override
+    public final gf9 B0(hf9 hf9Var) {
+        bic bicVar = new bic(hf9Var, getContext(), this.O1, 0, false, new xq0(this, (byte) 1), this.H0);
+        this.Q1 = bicVar;
+        bicVar.r = false;
+        return bicVar;
+    }
+
+    @Override
+    public final CharSequence E0() {
+        return this.P1;
     }
 }

@@ -1,34 +1,27 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.messenger.Utilities;
-public final class f73 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final h73 b;
+import android.database.Cursor;
+import android.widget.Filter;
+public final class f73 extends Filter {
+    public e73 a;
 
-    public f73(h73 h73Var, byte b) {
-        this.a = b;
-        this.b = h73Var;
+    @Override
+    public final CharSequence convertResultToString(Object obj) {
+        return this.a.c((Cursor) obj);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        h73 h73Var = this.b;
-        switch (b) {
-            case 0:
-                h73Var.f();
-                return;
-            default:
-                h73Var.a(false);
-                h73Var.j = 0.0f;
-                ib9 ib9Var = h73Var.n;
-                ib9Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
-                ib9Var.setSkipDraw(false);
-                h73Var.c.setVisibility(8);
-                h73Var.f();
-                return;
+    public final android.widget.Filter.FilterResults performFiltering(java.lang.CharSequence r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f73.performFiltering(java.lang.CharSequence):android.widget.Filter$FilterResults");
+    }
+
+    @Override
+    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
+        e73 e73Var = this.a;
+        Cursor cursor = e73Var.c;
+        Object obj = filterResults.values;
+        if (obj != null && obj != cursor) {
+            e73Var.b((Cursor) obj);
         }
     }
 }

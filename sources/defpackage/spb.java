@@ -1,129 +1,81 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class spb extends y1 {
-    public final ArrayList c;
-    public final ArrayList d;
-    public final rpb a = new pn6();
-    public final ArrayList b = new ArrayList();
-    public boolean e = true;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_communities;
+public final class spb implements Vector.TLDeserializer {
+    public final byte a;
 
-    public spb(ArrayList arrayList, ArrayList arrayList2) {
-        this.c = arrayList;
-        this.d = arrayList2;
-    }
-
-    public static ArrayList i(CharSequence charSequence) {
-        String trim = charSequence.toString().trim();
-        if (trim.startsWith("|")) {
-            trim = trim.substring(1);
-        }
-        ArrayList arrayList = new ArrayList();
-        StringBuilder sb = new StringBuilder();
-        int i = 0;
-        while (i < trim.length()) {
-            char charAt = trim.charAt(i);
-            if (charAt != '\\') {
-                if (charAt != '|') {
-                    sb.append(charAt);
-                } else {
-                    arrayList.add(sb.toString());
-                    sb.setLength(0);
-                }
-            } else {
-                int i2 = i + 1;
-                if (i2 < trim.length() && trim.charAt(i2) == '|') {
-                    sb.append('|');
-                    i = i2;
-                } else {
-                    sb.append('\\');
-                }
-            }
-            i++;
-        }
-        if (sb.length() > 0) {
-            arrayList.add(sb.toString());
-        }
-        return arrayList;
+    public spb(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void a(CharSequence charSequence) {
-        if (this.e) {
-            this.e = false;
-        } else {
-            this.b.add(charSequence);
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TL_bots.BotInfo.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TLRPC.TL_messageRange.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TLRPC.TL_channelAdminLogEvent.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TLRPC.Chat.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TLRPC.TL_sendAsPeer.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TLRPC.TL_sponsoredMessageReportOption.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TLRPC.ChatParticipant.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.Reaction.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TLRPC.ThemeSettings.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TL_communities.CommunityPeer.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TLRPC.TL_dcOption.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TLRPC.TL_peerBlocked.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TLRPC.TL_contact.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TLRPC.TL_contactStatus.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TLRPC.TL_importedContact.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TLRPC.TL_popularContact.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TLRPC.TL_sponsoredPeer.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TLRPC.TL_topPeerCategoryPeers.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TLRPC.DocumentAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TLRPC.InputPeer.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TLRPC.PhotoSize.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TLRPC.EmojiKeyword.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TLRPC.TL_factCheck.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TLRPC.TL_groupCallParticipantVideoSourceGroup.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TLRPC.TL_help_country.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TLRPC.TL_help_countryCode.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TLRPC.TL_help_peerColorOption.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TLRPC.TL_premiumSubscriptionOption.TLdeserialize(inputSerializedData, i, z);
         }
-    }
-
-    @Override
-    public final ll0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final void g(cu5 cu5Var) {
-        ArrayList arrayList;
-        String str;
-        ArrayList arrayList2 = this.d;
-        int size = arrayList2.size();
-        ?? pn6Var = new pn6();
-        ?? r3 = this.a;
-        r3.b(pn6Var);
-        ?? pn6Var2 = new pn6();
-        pn6Var.b(pn6Var2);
-        int i = 0;
-        while (true) {
-            arrayList = this.c;
-            if (i >= size) {
-                break;
-            }
-            String str2 = (String) arrayList2.get(i);
-            ?? pn6Var3 = new pn6();
-            if (i < arrayList.size()) {
-                pn6Var3.h = (ypb) arrayList.get(i);
-            }
-            cu5Var.a(str2.trim(), pn6Var3);
-            pn6Var3.g = true;
-            pn6Var2.b(pn6Var3);
-            i++;
-        }
-        ArrayList arrayList3 = this.b;
-        int size2 = arrayList3.size();
-        ?? r4 = 0;
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj = arrayList3.get(i2);
-            i2++;
-            ArrayList i3 = i((CharSequence) obj);
-            ?? pn6Var4 = new pn6();
-            for (int i4 = 0; i4 < size; i4++) {
-                if (i4 < i3.size()) {
-                    str = (String) i3.get(i4);
-                } else {
-                    str = "";
-                }
-                ?? pn6Var5 = new pn6();
-                if (i4 < arrayList.size()) {
-                    pn6Var5.h = (ypb) arrayList.get(i4);
-                }
-                cu5Var.a(str.trim(), pn6Var5);
-                pn6Var4.b(pn6Var5);
-            }
-            if (r4 == 0) {
-                r4 = new pn6();
-                r3.b(r4);
-            }
-            r4.b(pn6Var4);
-            r4 = r4;
-        }
-    }
-
-    @Override
-    public final lm2 h(tr3 tr3Var) {
-        if (tr3Var.a.toString().contains("|")) {
-            return lm2.a(tr3Var.b);
-        }
-        return null;
     }
 }

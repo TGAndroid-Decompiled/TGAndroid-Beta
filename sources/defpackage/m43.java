@@ -1,16 +1,70 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import java.util.concurrent.Executor;
-public interface m43 {
-    boolean isAvailableOnDevice();
+import android.os.Bundle;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+public abstract class m43 {
+    public Object a;
 
-    void onCreateCredential(Context context, d33 d33Var, CancellationSignal cancellationSignal, Executor executor, j43 j43Var);
+    public m43(byte b) {
+        switch (b) {
+            case 2:
+                this.a = new Object();
+                return;
+            case 3:
+            default:
+                this.a = new LinkedHashMap();
+                return;
+            case 4:
+                this.a = new HashMap();
+                return;
+        }
+    }
 
-    void onGetCredential(Context context, ct8 ct8Var, CancellationSignal cancellationSignal, Executor executor, j43 j43Var);
+    public abstract Object a(Object obj);
 
-    void onGetCredential(Context context, yy4 yy4Var, CancellationSignal cancellationSignal, Executor executor, j43 j43Var);
+    public Object b(l43 l43Var) {
+        return null;
+    }
 
-    void onPrepareCredential(yy4 yy4Var, CancellationSignal cancellationSignal, Executor executor, j43 j43Var);
+    public final Object c(Object obj) {
+        synchronized (((HashMap) this.a)) {
+            if (((HashMap) this.a).containsKey(obj)) {
+                return ((HashMap) this.a).get(obj);
+            }
+            Object a = a(obj);
+            ((HashMap) this.a).put(obj, a);
+            return a;
+        }
+    }
+
+    public void d() {
+        synchronized (this.a) {
+        }
+    }
+
+    public final void e() {
+        synchronized (this) {
+        }
+    }
+
+    public final void f() {
+        synchronized (this) {
+        }
+        e();
+    }
+
+    public final void g() {
+        synchronized (this) {
+        }
+    }
+
+    public m43(String str, Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
+    }
+
+    public m43(y7d y7dVar, String str, dl5 dl5Var) {
+        this.a = y7dVar;
+    }
 }

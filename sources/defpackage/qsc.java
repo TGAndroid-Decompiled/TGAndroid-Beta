@@ -1,93 +1,93 @@
 package defpackage;
 
-import android.app.Activity;
+import android.view.View;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class qsc implements l06, td {
-    public final TLRPC.User a;
-    public final TLRPC.Chat b;
-    public final String c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-    public final Activity h;
-    public final e n;
-    public final k5 r;
+public final class qsc implements View.OnClickListener {
+    public final byte a;
+    public final etc b;
 
-    public qsc(TLRPC.User user, TLRPC.Chat chat, String str, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var) {
-        this.a = user;
-        this.b = chat;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
-        this.h = activity;
-        this.n = eVar;
-        this.r = k5Var;
+    public qsc(etc etcVar, byte b) {
+        this.a = b;
+        this.b = etcVar;
     }
 
     @Override
-    public final void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3) {
-        boolean z4 = this.d;
-        Activity activity = this.h;
-        k5 k5Var = this.r;
-        TLRPC.Chat chat = this.b;
-        String str = this.c;
-        if (z4 && z2) {
-            td5.N0((LaunchActivity) activity, k5Var, chat, inputPeer, z, str);
-            return;
-        }
-        TLRPC.User user = this.a;
-        boolean z5 = this.e;
-        boolean z6 = this.f;
-        e eVar = this.n;
-        if (!z && str != null) {
-            wsc wscVar = new wsc(activity, chat, user, chat, str, inputPeer, z5, z6, z4, activity, eVar, k5Var, z3);
-            if (eVar != null) {
-                eVar.showDialog(wscVar);
-                return;
-            }
-            return;
-        }
-        xsc.b(user, chat, str, inputPeer, z, z5, z6, z4, activity, eVar, k5Var, false, true, z3);
-    }
-
-    @Override
-    public final void r(wd wdVar, int i) {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        final TLRPC.User user = this.a;
-        final TLRPC.Chat chat = this.b;
-        final String str = this.c;
-        final boolean z = this.d;
-        final boolean z2 = this.e;
-        final boolean z3 = this.f;
-        final Activity activity = this.h;
-        final e eVar = this.n;
-        final k5 k5Var = this.r;
-        if (sharedInstance != null) {
-            VoIPService.getSharedInstance().hangUp(new Runnable() {
-                @Override
-                public final void run() {
-                    xsc.a = 0L;
-                    xsc.b(TLRPC.User.this, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
+    public final void onClick(View view) {
+        VoIPService sharedInstance;
+        byte b = this.a;
+        int i = 1;
+        etc etcVar = this.b;
+        switch (b) {
+            case 0:
+                if (VoIPService.getSharedInstance() != null) {
+                    bm.r(etcVar.S0);
+                    etcVar.R0 = false;
+                    VoIPService.getSharedInstance().hangUp();
+                    return;
                 }
-            });
-        } else {
-            xsc.b(user, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
+                return;
+            case 1:
+                if (etcVar.n0 && etcVar.m0 && System.currentTimeMillis() - etcVar.K0 > 500) {
+                    bm.r(etcVar.S0);
+                    etcVar.R0 = false;
+                    etcVar.K0 = System.currentTimeMillis();
+                    etcVar.a0.setRelativePosition(etcVar.Z);
+                    etcVar.b0 = true;
+                    etcVar.H0 = true;
+                    etcVar.q0 = etcVar.p0;
+                    etcVar.y();
+                    return;
+                }
+                return;
+            case 2:
+                if (etcVar.H0 && System.currentTimeMillis() - etcVar.K0 > 500) {
+                    bm.r(etcVar.S0);
+                    etcVar.R0 = false;
+                    etcVar.K0 = System.currentTimeMillis();
+                    etcVar.Z.setRelativePosition(etcVar.a0);
+                    etcVar.b0 = false;
+                    etcVar.H0 = false;
+                    etcVar.q0 = etcVar.p0;
+                    etcVar.y();
+                    return;
+                }
+                return;
+            case 3:
+                if (System.currentTimeMillis() - etcVar.K0 >= 500) {
+                    etcVar.K0 = System.currentTimeMillis();
+                    boolean z = etcVar.C0;
+                    if (!z && etcVar.B0) {
+                        etcVar.c(!z);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 4:
+                if (System.currentTimeMillis() - etcVar.K0 >= 500) {
+                    etcVar.K0 = System.currentTimeMillis();
+                    if (etcVar.B0) {
+                        etcVar.c(!etcVar.C0);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 5:
+                if (etcVar.L.getTag() != null && (sharedInstance = VoIPService.getSharedInstance()) != null) {
+                    etcVar.s();
+                    if (sharedInstance.isBluetoothOn()) {
+                        i = 2;
+                    } else if (sharedInstance.isSpeakerphoneOn()) {
+                        i = 0;
+                    }
+                    sharedInstance.toggleSpeakerphoneOrShowRouteSheet(etcVar.b, false, Integer.valueOf(i));
+                    return;
+                }
+                return;
+            default:
+                etcVar.g();
+                return;
         }
-    }
-
-    public qsc(boolean z, Activity activity, k5 k5Var, TLRPC.Chat chat, String str, TLRPC.User user, boolean z2, boolean z3, e eVar) {
-        this.d = z;
-        this.h = activity;
-        this.r = k5Var;
-        this.b = chat;
-        this.c = str;
-        this.a = user;
-        this.e = z2;
-        this.f = z3;
-        this.n = eVar;
     }
 }

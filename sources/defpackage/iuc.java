@@ -1,28 +1,38 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class iuc implements ValueAnimator.AnimatorUpdateListener {
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+public final class iuc implements Runnable {
     public final byte a;
-    public final juc b;
+    public final VoIPService b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final String f;
 
-    public iuc(juc jucVar, byte b) {
+    public iuc(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
         this.a = b;
-        this.b = jucVar;
+        this.b = voIPService;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = arrayList3;
+        this.f = str;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        juc jucVar = this.b;
+        String str = this.f;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        ArrayList arrayList3 = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                jucVar.getClass();
-                jucVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jucVar.a(jucVar.S, jucVar.T);
+                voIPService.lambda$startConferenceGroupCall$50(arrayList3, arrayList2, arrayList, str);
                 return;
             default:
-                jucVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jucVar.invalidate();
+                voIPService.lambda$startConferenceGroupCall$42(arrayList3, arrayList2, arrayList, str);
                 return;
         }
     }

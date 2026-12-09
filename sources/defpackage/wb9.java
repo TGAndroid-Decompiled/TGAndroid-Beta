@@ -1,147 +1,128 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.view.View;
 import j$.util.Objects;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 public final class wb9 {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public String f;
-    public long g;
-    public long h;
+    public final ImageReceiver a;
+    public qm b;
+    public bd9 e;
+    public View f;
+    public boolean g;
+    public boolean i;
+    public int j;
+    public PorterDuffColorFilter k;
+    public final Rect c = new Rect();
+    public final int d = njc.t0;
+    public float h = 1.0f;
 
-    public static wb9 b(String str) {
-        if (str == null) {
-            str = "";
+    public wb9(View view) {
+        this.f = view;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.A1 = true;
+    }
+
+    public final void a(Canvas canvas) {
+        qm qmVar = this.b;
+        Rect rect = this.c;
+        if (qmVar != null) {
+            hm hmVar = qmVar.k;
+            if (hmVar != null) {
+                hmVar.q0((int) (rect.width() * 0.1f));
+            }
+            this.b.setColorFilter(this.k);
+            this.b.setBounds(rect);
+            this.b.setAlpha((int) (this.h * 255.0f));
+            this.b.draw(canvas);
+            return;
         }
-        ?? obj = new Object();
-        if (str.startsWith("animated_")) {
-            try {
-                long parseLong = Long.parseLong(str.substring(9));
-                obj.g = parseLong;
-                obj.h = parseLong;
-                return obj;
-            } catch (Exception unused) {
-                obj.f = str;
-                obj.h = str.hashCode();
-                return obj;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(rect.left, rect.top, rect.width(), rect.height());
+        imageReceiver.setAlpha(this.h);
+        imageReceiver.h(canvas, null);
+    }
+
+    public final void b(boolean z) {
+        this.g = z;
+        ImageReceiver imageReceiver = this.a;
+        if (z) {
+            imageReceiver.I();
+            qm qmVar = this.b;
+            if (qmVar != null) {
+                qmVar.b(this.f);
+                return;
+            }
+            return;
+        }
+        imageReceiver.K();
+        qm qmVar2 = this.b;
+        if (qmVar2 != null) {
+            qmVar2.o(this.f);
+        }
+    }
+
+    public final void c(Rect rect) {
+        this.c.set(rect);
+    }
+
+    public final void d(int i) {
+        if (this.j != i) {
+            this.j = i;
+            this.k = new PorterDuffColorFilter(this.j, PorterDuff.Mode.SRC_ATOP);
+            View view = this.f;
+            if (view != null) {
+                view.invalidate();
             }
         }
-        obj.f = str;
-        obj.h = str.hashCode();
-        return obj;
     }
 
-    public static wb9 c(TLRPC.TL_availableReaction tL_availableReaction) {
-        ?? obj = new Object();
-        String str = tL_availableReaction.reaction;
-        obj.f = str;
-        obj.h = str.hashCode();
-        return obj;
-    }
-
-    public static wb9 d(TLRPC.Reaction reaction) {
-        ?? obj = new Object();
-        if (reaction instanceof TLRPC.TL_reactionPaid) {
-            obj.a = true;
-            return obj;
-        } else if (reaction instanceof TLRPC.TL_reactionEmoji) {
-            String str = ((TLRPC.TL_reactionEmoji) reaction).emoticon;
-            obj.f = str;
-            obj.h = str.hashCode();
-            return obj;
-        } else {
-            if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
-                long j = ((TLRPC.TL_reactionCustomEmoji) reaction).document_id;
-                obj.g = j;
-                obj.h = j;
+    public final void e(bd9 bd9Var) {
+        String str;
+        int i;
+        if (!Objects.equals(this.e, bd9Var)) {
+            ImageReceiver imageReceiver = this.a;
+            imageReceiver.f();
+            qm qmVar = this.b;
+            if (qmVar != null) {
+                qmVar.o(this.f);
+                this.b = null;
             }
-            return obj;
-        }
-    }
-
-    public static wb9 e(TLRPC.TL_availableEffect tL_availableEffect) {
-        ?? obj = new Object();
-        boolean z = true;
-        obj.b = true;
-        long j = tL_availableEffect.id;
-        obj.c = j;
-        if (tL_availableEffect.effect_animation_id != 0) {
-            z = false;
-        }
-        obj.e = z;
-        obj.g = tL_availableEffect.effect_sticker_id;
-        obj.h = j;
-        obj.d = tL_availableEffect.premium_required;
-        obj.f = tL_availableEffect.emoticon;
-        return obj;
-    }
-
-    public final wb9 a() {
-        String V;
-        long j = this.g;
-        if (j != 0 && (V = k97.V(jm.e(uic.t0, j), null, null)) != null) {
-            return b(V);
-        }
-        return this;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && wb9.class == obj.getClass()) {
-            wb9 wb9Var = (wb9) obj;
-            if (this.g == wb9Var.g && Objects.equals(this.f, wb9Var.f)) {
-                return true;
+            this.e = bd9Var;
+            boolean z = this.i;
+            if (z) {
+                str = "60_60_firstframe";
+            } else {
+                str = "60_60";
             }
+            if (bd9Var.f != null) {
+                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) dy6.d0(this.d).r.get(bd9Var.f);
+                if (tL_availableReaction != null) {
+                    imageReceiver.Z(ws5.b(tL_availableReaction.select_animation), str, null, null, vr3.f(tL_availableReaction.select_animation, nwb.m6, 0.2f, null), 0L, "tgs", bd9Var, 0);
+                    return;
+                }
+                return;
+            }
+            if (z) {
+                i = 13;
+            } else {
+                i = 1;
+            }
+            qm qmVar2 = new qm(i, njc.t0, bd9Var.g);
+            this.b = qmVar2;
+            if (this.g) {
+                qmVar2.b(this.f);
+            }
+            qm qmVar3 = this.b;
+            this.j = -16777216;
+            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP);
+            this.k = porterDuffColorFilter;
+            qmVar3.setColorFilter(porterDuffColorFilter);
         }
-        return false;
-    }
-
-    public final boolean f(TLRPC.Reaction reaction) {
-        if (reaction instanceof TLRPC.TL_reactionEmoji) {
-            return TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, this.f);
-        }
-        if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji) || ((TLRPC.TL_reactionCustomEmoji) reaction).document_id != this.g) {
-            return false;
-        }
-        return true;
-    }
-
-    public final TLRPC.Reaction g() {
-        if (this.a) {
-            return new TLRPC.TL_reactionPaid();
-        }
-        if (this.f != null) {
-            TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
-            tL_reactionEmoji.emoticon = this.f;
-            return tL_reactionEmoji;
-        }
-        TLRPC.TL_reactionCustomEmoji tL_reactionCustomEmoji = new TLRPC.TL_reactionCustomEmoji();
-        tL_reactionCustomEmoji.document_id = this.g;
-        return tL_reactionCustomEmoji;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.f, Long.valueOf(this.g));
-    }
-
-    public final String toString() {
-        TLRPC.Document e;
-        if (!TextUtils.isEmpty(this.f)) {
-            return this.f;
-        }
-        long j = this.g;
-        if (j != 0 && (e = jm.e(uic.t0, j)) != null) {
-            return k97.V(e, null, null);
-        }
-        StringBuilder sb = new StringBuilder("VisibleReaction{");
-        sb.append(this.g);
-        sb.append(", ");
-        return f10.k(sb, this.f, "}");
     }
 }

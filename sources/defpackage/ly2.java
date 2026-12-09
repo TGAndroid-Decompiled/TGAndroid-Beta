@@ -1,65 +1,55 @@
 package defpackage;
 
+import android.app.Activity;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 public final class ly2 implements View.OnClickListener {
-    public final ArrayList a;
-    public final boolean b;
-    public final py2 c;
+    public final byte a;
+    public final yy2 b;
 
-    public ly2(py2 py2Var, ArrayList arrayList, boolean z) {
-        this.c = py2Var;
-        this.a = arrayList;
-        this.b = z;
+    public ly2(yy2 yy2Var, byte b) {
+        this.a = b;
+        this.b = yy2Var;
     }
 
     @Override
     public final void onClick(View view) {
-        ty2 ty2Var = this.c.a;
-        if (ty2Var.w != null) {
-            int intValue = ((Integer) view.getTag()).intValue();
-            ArrayList arrayList = this.a;
-            if (((Integer) arrayList.get(intValue)).intValue() != 0 && ((Integer) arrayList.get(intValue)).intValue() != 6) {
-                if (((Integer) arrayList.get(intValue)).intValue() == 1) {
-                    ry2 ry2Var = ty2Var.l;
-                    if (ry2Var != null) {
-                        ry2Var.Q(ty2Var.a0, ty2Var.i);
+        byte b = this.a;
+        yy2 yy2Var = this.b;
+        switch (b) {
+            case 0:
+                yy2Var.K = false;
+                yy2Var.z.invalidate();
+                yy2Var.b();
+                return;
+            case 1:
+                Activity activity = yy2Var.w;
+                if (activity instanceof LaunchActivity) {
+                    LaunchActivity launchActivity = (LaunchActivity) activity;
+                    if (launchActivity.N() != null && launchActivity.N().getLastFragment() != null) {
+                        launchActivity.N().getLastFragment().dismissCurrentDialog();
                     }
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
-                    yw6.d0(ty2Var.r).d(2, ty2Var.b0, ty2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
-                    TLRPC.Document document = ty2Var.W;
-                    Object obj = ty2Var.b0;
-                    String str = ty2Var.Y;
-                    ry2 ry2Var2 = ty2Var.l;
-                    if (ry2Var2 == null) {
-                        return;
-                    }
-                    xj.J(ty2Var.w, ry2Var2.a(), new gu((Object) ry2Var2, (Object) document, obj, str, (byte) 8));
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
-                    yw6.d0(ty2Var.r).d(0, ty2Var.b0, ty2Var.W, (int) (System.currentTimeMillis() / 1000), true);
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
-                    ty2Var.l.J(ty2Var.X);
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {
-                    ty2Var.l.m(ty2Var.W);
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 8) {
-                    ty2Var.l.B(ty2Var.W);
+                    launchActivity.t0(new PremiumPreviewFragment(0, PremiumPreviewFragment.p0(5)));
                 }
-            } else {
-                ry2 ry2Var3 = ty2Var.l;
-                if (ry2Var3 != null) {
-                    TLRPC.Document document2 = ty2Var.W;
-                    String str2 = ty2Var.Y;
-                    boolean z = true;
-                    Object obj2 = ty2Var.b0;
-                    if (((Integer) arrayList.get(intValue)).intValue() != 0) {
-                        z = false;
-                    }
-                    ry2Var3.k(document2, str2, obj2, z, 0, 0);
+                yy2Var.K = false;
+                yy2Var.z.invalidate();
+                yy2Var.b();
+                return;
+            case 2:
+                wy2 wy2Var = yy2Var.l;
+                if (wy2Var != null) {
+                    wy2Var.N();
                 }
-            }
-            ty2Var.d();
+                yy2Var.d();
+                return;
+            default:
+                wy2 wy2Var2 = yy2Var.l;
+                if (wy2Var2 != null) {
+                    wy2Var2.p();
+                }
+                yy2Var.d();
+                return;
         }
     }
 }

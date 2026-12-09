@@ -1,6 +1,4 @@
 package defpackage;
 public interface mua {
-    void j(int i);
-
-    void n();
+    void b(Object obj, float f);
 }

@@ -1,54 +1,27 @@
 package defpackage;
+public final class jia {
+    public final String a;
 
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.SortedSet;
-public final class jia extends iia implements SortedSet {
-    @Override
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
+    public jia(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override
-    public final Object first() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        lq8 lq8Var = this.b;
-        lq8Var.getClass();
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (lq8Var.apply(next)) {
-                return next;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        ka5.n();
-        return null;
-    }
-
-    @Override
-    public final SortedSet headSet(Object obj) {
-        return new iia(((SortedSet) this.a).headSet(obj), this.b);
-    }
-
-    @Override
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
-            }
-            sortedSet = sortedSet.headSet(last);
+        if ((obj instanceof jia) && hx5.a(this.a, ((jia) obj).a)) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new iia(((SortedSet) this.a).subSet(obj, obj2), this.b);
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override
-    public final SortedSet tailSet(Object obj) {
-        return new iia(((SortedSet) this.a).tailSet(obj), this.b);
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ')';
     }
 }

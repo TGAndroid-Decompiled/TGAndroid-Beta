@@ -1,183 +1,159 @@
 package defpackage;
 
 import android.content.Context;
-import android.util.SparseArray;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class cqa extends xd9 {
-    public final Context r;
-    public final oqa s;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class cqa extends gf9 {
+    public final Context c;
+    public final p3a e;
+    public bqa f;
+    public final TLRPC.Chat n;
+    public final kra s;
+    public ArrayList d = new ArrayList();
+    public int h = 0;
+    public int r = 0;
 
-    public cqa(oqa oqaVar, Context context) {
-        this.s = oqaVar;
-        this.r = context;
+    public cqa(kra kraVar, Context context) {
+        this.s = kraVar;
+        this.c = context;
+        p3a p3aVar = new p3a(true);
+        this.e = p3aVar;
+        p3aVar.a = new aqa(this);
+        this.n = kraVar.G1.f();
     }
 
     @Override
-    public final String F(int i) {
+    public final void A(ig9 ig9Var) {
+        View view = ig9Var.a;
+        if (view instanceof jp6) {
+            ((jp6) view).a();
+        }
+    }
+
+    @Override
+    public final boolean D(ig9 ig9Var) {
+        return true;
+    }
+
+    public final TLObject E(int i) {
+        p3a p3aVar = this.e;
+        int size = p3aVar.g.size();
+        if (i >= 0 && i < size) {
+            return (TLObject) p3aVar.g.get(i);
+        }
         return null;
     }
 
-    @Override
-    public final void G(ce9 ce9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    @Override
-    public final int M(int i) {
-        dqa[] dqaVarArr = this.s.w1;
-        int i2 = 1;
-        if ((dqaVarArr[3].c.size() == 0 && !dqaVarArr[3].g) || i >= dqaVarArr[3].c.size()) {
-            return 1;
+    public final void F(String str, boolean z) {
+        long j;
+        if (this.f != null) {
+            Utilities.g.a(this.f);
+            this.f = null;
         }
-        dqa dqaVar = dqaVarArr[3];
-        int size = ((ArrayList) dqaVar.d.get(dqaVar.c.get(i))).size();
-        if (i == 0) {
-            i2 = 0;
+        this.d.clear();
+        this.e.f(null, null);
+        p3a p3aVar = this.e;
+        if (we2.T(this.n)) {
+            j = this.n.id;
+        } else {
+            j = 0;
         }
-        return size + i2;
-    }
-
-    @Override
-    public final Object O(int i, int i2) {
-        return null;
-    }
-
-    @Override
-    public final int P(int i, int i2) {
-        dqa[] dqaVarArr = this.s.w1;
-        if (dqaVarArr[3].c.size() == 0 && !dqaVarArr[3].g) {
-            return 5;
-        }
-        if (i < dqaVarArr[3].c.size()) {
-            if (i != 0 && i2 == 0) {
-                return 3;
+        p3aVar.g(null, true, false, true, false, j, false, 2, 0);
+        f();
+        int i = 0;
+        while (true) {
+            eqa[] eqaVarArr = this.s.n0;
+            if (i >= eqaVarArr.length) {
+                break;
             }
-            return 4;
-        }
-        return 6;
-    }
-
-    @Override
-    public final int R() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cqa.R():int");
-    }
-
-    @Override
-    public final View T(int i, View view) {
-        oqa oqaVar = this.s;
-        dqa[] dqaVarArr = oqaVar.w1;
-        if (view == null) {
-            view = new w95(28, oqaVar.I1, this.r);
-        }
-        if (i == 0) {
-            view.setAlpha(0.0f);
-            return view;
-        }
-        if (i < dqaVarArr[3].c.size()) {
-            view.setAlpha(1.0f);
-            ((w95) view).setText(fg6.e0(((k97) ((ArrayList) dqaVarArr[3].d.get((String) dqaVarArr[3].c.get(i))).get(0)).k.date, false));
-        }
-        return view;
-    }
-
-    @Override
-    public final boolean V(int i, int i2, ef9 ef9Var) {
-        dqa[] dqaVarArr = this.s.w1;
-        if (dqaVarArr[3].c.size() != 0 || dqaVarArr[3].g) {
-            if (i != 0 && i2 == 0) {
-                return false;
+            if (eqaVarArr[i].F == 7 && !TextUtils.isEmpty(str)) {
+                this.s.n0[i].w.e(true, z);
             }
-            return true;
+            i++;
         }
-        return false;
+        if (!TextUtils.isEmpty(str)) {
+            dr3 dr3Var = Utilities.g;
+            bqa bqaVar = new bqa(this, str, (byte) 0);
+            this.f = bqaVar;
+            dr3Var.c(bqaVar, 300L);
+        }
     }
 
     @Override
-    public final void W(int i, int i2, ef9 ef9Var) {
-        boolean z;
-        char c;
-        oqa oqaVar = this.s;
-        dqa[] dqaVarArr = oqaVar.w1;
-        int i3 = ef9Var.f;
-        View view = ef9Var.a;
-        if (i3 != 6 && i3 != 5) {
-            ArrayList arrayList = (ArrayList) dqaVarArr[3].d.get((String) dqaVarArr[3].c.get(i));
-            int i4 = ef9Var.f;
-            boolean z2 = false;
-            if (i4 != 3) {
-                if (i4 == 4) {
-                    if (i != 0) {
-                        i2--;
-                    }
-                    if ((view instanceof kma) && i2 >= 0 && i2 < arrayList.size()) {
-                        kma kmaVar = (kma) view;
-                        k97 k97Var = (k97) arrayList.get(i2);
-                        if (i2 == arrayList.size() - 1 && (i != dqaVarArr[3].c.size() - 1 || !dqaVarArr[3].g)) {
-                            z = false;
-                        } else {
-                            z = true;
-                        }
-                        kmaVar.E = z;
-                        kmaVar.e();
-                        kmaVar.c0 = k97Var;
-                        kmaVar.requestLayout();
-                        if (oqaVar.F1) {
-                            SparseArray[] sparseArrayArr = oqaVar.c1;
-                            if (k97.B0(k97Var.k) == oqaVar.m1) {
-                                c = 0;
-                            } else {
-                                c = 1;
-                            }
-                            if (sparseArrayArr[c].indexOfKey(k97Var.f1()) >= 0) {
-                                z2 = true;
-                            }
-                            kmaVar.f(z2, !oqaVar.e1);
-                            return;
-                        }
-                        kmaVar.f(false, !oqaVar.e1);
-                        return;
-                    }
-                    return;
+    public final int b() {
+        return this.h;
+    }
+
+    @Override
+    public final int d(int i) {
+        return 22;
+    }
+
+    @Override
+    public final void f() {
+        int size = this.e.g.size();
+        this.h = size;
+        if (size > 0) {
+            kra kraVar = this.s;
+            if (kraVar.Y0) {
+                eqa eqaVar = kraVar.n0[0];
+                if (eqaVar.F == 7 && eqaVar.h.getAdapter() != this) {
+                    kraVar.E1(false);
                 }
-                return;
-            }
-            k97 k97Var2 = (k97) arrayList.get(0);
-            if (view instanceof w95) {
-                ((w95) view).setText(fg6.e0(k97Var2.k.date, false));
             }
         }
+        super.f();
     }
 
     @Override
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        w95 w95Var;
-        oqa oqaVar = this.s;
-        nvb nvbVar = oqaVar.I1;
-        Context context = this.r;
-        if (i != 3) {
-            if (i != 4) {
-                if (i != 5) {
-                    wn4 wn4Var = new wn4(context, nvbVar);
-                    wn4Var.setIsSingleCell(true);
-                    wn4Var.x = false;
-                    wn4Var.setViewType(5);
-                    w95Var = wn4Var;
-                } else {
-                    qi H = oqa.H(3, oqaVar.m1, nvbVar, context);
-                    H.setLayoutParams(new qe9(-1, -1));
-                    return new ef9(H);
-                }
-            } else {
-                kma kmaVar = new kma(0, nvbVar, context);
-                kmaVar.setDelegate(oqaVar.Y1);
-                w95Var = kmaVar;
+    public final void t(ig9 ig9Var, int i) {
+        TLRPC.User X1;
+        SpannableStringBuilder spannableStringBuilder;
+        kra kraVar = this.s;
+        e eVar = kraVar.y1;
+        TLObject E = E(i);
+        if (E instanceof TLRPC.ChannelParticipant) {
+            X1 = eVar.getMessagesController().X1(Long.valueOf(pa7.C1(((TLRPC.ChannelParticipant) E).peer)));
+        } else if (E instanceof TLRPC.ChatParticipant) {
+            X1 = eVar.getMessagesController().X1(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
+        } else {
+            return;
+        }
+        bkc.p(X1);
+        p3a p3aVar = this.e;
+        p3aVar.g.size();
+        String str = p3aVar.n;
+        if (str != null) {
+            String r = bkc.r(X1);
+            spannableStringBuilder = new SpannableStringBuilder(r);
+            int B1 = bm.B1(r, str);
+            if (B1 != -1) {
+                spannableStringBuilder.setSpan(new rr4(nwb.q6, kraVar.I1), B1, str.length() + B1, 33);
             }
         } else {
-            w95Var = new w95(28, nvbVar, context);
+            spannableStringBuilder = null;
         }
-        return ez6.h(w95Var, w95Var, -1, -2);
+        View view = ig9Var.a;
+        if (view instanceof jp6) {
+            jp6 jp6Var = (jp6) view;
+            jp6Var.setTag(Integer.valueOf(i));
+            jp6Var.c(X1, spannableStringBuilder, null, false);
+        }
+    }
+
+    @Override
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        kra kraVar = this.s;
+        jp6 jp6Var = new jp6(this.c, 9, 5, true, kraVar.I1);
+        lxb.h(nwb.d6, kraVar.I1, jp6Var);
+        jp6Var.setDelegate(new aqa(this));
+        return new ig9(jp6Var);
     }
 }

@@ -1,50 +1,69 @@
 package defpackage;
-public final class s0f implements f7f {
-    public static final s0f b = new s0f((byte) 0);
-    public final byte a;
 
-    public s0f(byte b2) {
-        this.a = b2;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+import java.io.UnsupportedEncodingException;
+import java.util.Arrays;
+public abstract class s0f extends zcd implements IInterface {
+    public final int b;
+
+    public s0f(byte[] bArr) {
+        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
+        boolean z;
+        if (bArr.length == 25) {
+            z = true;
+        } else {
+            z = false;
+        }
+        o5f.b(z);
+        this.b = Arrays.hashCode(bArr);
     }
 
+    public static byte[] U(String str) {
+        try {
+            return str.getBytes("ISO-8859-1");
+        } catch (UnsupportedEncodingException e) {
+            w47.b(e);
+            return null;
+        }
+    }
+
+    public abstract byte[] T();
+
     @Override
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return p0f.class.isAssignableFrom(cls);
-            default:
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i != 1) {
+            if (i != 2) {
                 return false;
+            }
+            parcel2.writeNoException();
+            parcel2.writeInt(this.b);
+            return true;
         }
+        uy7 uy7Var = new uy7(T());
+        parcel2.writeNoException();
+        iud.b(parcel2, uy7Var);
+        return true;
     }
 
-    @Override
-    public final u9f zzb(Class cls) {
-        String str;
-        String str2;
-        switch (this.a) {
-            case 0:
-                if (!p0f.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    if (name.length() != 0) {
-                        str2 = "Unsupported message type: ".concat(name);
-                    } else {
-                        str2 = new String("Unsupported message type: ");
-                    }
-                    throw new IllegalArgumentException(str2);
+    public final boolean equals(Object obj) {
+        if (obj instanceof s0f) {
+            try {
+                s0f s0fVar = (s0f) obj;
+                if (s0fVar.b == this.b) {
+                    return Arrays.equals(T(), (byte[]) uy7.U(new uy7(s0fVar.T())));
                 }
-                try {
-                    return (u9f) p0f.f(cls.asSubclass(p0f.class)).d(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    if (name2.length() != 0) {
-                        str = "Unable to get message info for ".concat(name2);
-                    } else {
-                        str = new String("Unable to get message info for ");
-                    }
-                    throw new RuntimeException(str, e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
+            } catch (RemoteException e) {
+                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
+                return false;
+            }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b;
     }
 }

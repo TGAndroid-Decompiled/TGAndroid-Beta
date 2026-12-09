@@ -1,68 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class xja extends View {
-    public int a;
-    public final int b;
-    public boolean c;
-    public boolean d;
+import java.util.concurrent.atomic.AtomicReference;
+public final class xja {
+    public final g0c a;
+    public final x93 b;
+    public final AtomicReference c;
 
-    public xja(Context context, to9 to9Var) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.a = 12;
-        int i = this.b;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
-        }
+    public xja(tz2 tz2Var, g0c g0cVar, x93 x93Var) {
+        tz2Var.getClass();
+        g0cVar.getClass();
+        x93Var.getClass();
+        this.a = g0cVar;
+        this.b = x93Var;
+        this.c = new AtomicReference();
+        x3e.b(vne.a(tz2Var), new vja(this, null, (byte) 0));
     }
 
-    private int getBackgroundResId() {
-        boolean z = this.c;
-        boolean z2 = this.d;
-        if (z) {
-            if (z2) {
-                return 2131231235;
+    public final lha a() {
+        AtomicReference atomicReference = this.c;
+        if (atomicReference.get() == null) {
+            Object a = s3e.a(new vja(this, null, (byte) 1));
+            while (!atomicReference.compareAndSet(null, a) && atomicReference.get() == null) {
             }
-            return 2131231236;
-        } else if (z2) {
-            return 2131231237;
-        } else {
-            return 2131232820;
         }
+        Object obj = atomicReference.get();
+        obj.getClass();
+        return (lha) obj;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(this.a), 1073741824));
-    }
-
-    public void setSize(int i) {
-        this.a = i;
-    }
-
-    public xja(Context context, Object obj) {
-        this(context, (to9) null);
-    }
-
-    public xja(Context context) {
-        this(context, (to9) null);
-    }
-
-    public xja(Context context, int i, int i2) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.b = i;
-        this.a = 12;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
+    public final boolean b() {
+        Long l = a().e;
+        Integer num = a().d;
+        if (l != null && num != null) {
+            this.a.getClass();
+            if (g0c.a().c - l.longValue() < num.intValue()) {
+                return false;
+            }
+            return true;
         }
+        return true;
+    }
+
+    public final java.lang.Object c(defpackage.lha r5, defpackage.hz2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xja.c(lha, hz2):java.lang.Object");
     }
 }

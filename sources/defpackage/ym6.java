@@ -1,33 +1,29 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ym6 extends c4 {
-    public static final Parcelable.Creator<ym6> CREATOR = new tue((byte) 3);
-    public int a;
-    public String b;
-    public double c;
-    public String d;
-    public long e;
-    public int f;
+import android.view.View;
+public final class ym6 implements View.OnClickListener {
+    public final byte a = 0;
+    public final bn6 b;
+
+    public ym6(bn6 bn6Var) {
+        this.b = bn6Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        int i2 = this.a;
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        u6f.l(parcel, 3, this.b);
-        double d = this.c;
-        u6f.q(parcel, 4, 8);
-        parcel.writeDouble(d);
-        u6f.l(parcel, 5, this.d);
-        long j = this.e;
-        u6f.q(parcel, 6, 8);
-        parcel.writeLong(j);
-        int i3 = this.f;
-        u6f.q(parcel, 7, 4);
-        parcel.writeInt(i3);
-        u6f.s(parcel, r);
+    public final void onClick(View view) {
+        byte b = this.a;
+        bn6 bn6Var = this.b;
+        switch (b) {
+            case 0:
+                bn6Var.a();
+                return;
+            default:
+                bn6Var.a();
+                return;
+        }
+    }
+
+    public ym6(bn6 bn6Var, tm4 tm4Var) {
+        this.b = bn6Var;
     }
 }

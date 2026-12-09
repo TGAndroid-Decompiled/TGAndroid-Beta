@@ -1,74 +1,59 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-public final class g1d implements mkc {
-    public final byte a;
-    public final j1d b;
-    public final p11 c;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class g1d extends rgc {
+    public static final int b = 0;
 
-    public g1d(j1d j1dVar, p11 p11Var, byte b) {
-        this.a = b;
-        this.b = j1dVar;
-        this.c = p11Var;
+    static {
+        rgc.h(new rgc());
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        p11 p11Var = this.c;
-        j1d j1dVar = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                p11Var.c(false);
-                if (str != null) {
-                    h41.b0(j1dVar).f0(str, false);
-                    return;
-                }
-                fp5 parentLayout = j1dVar.getParentLayout();
-                if (parentLayout == null) {
-                    j1dVar.finishFragment();
-                    return;
-                }
-                ArrayList arrayList = new ArrayList(parentLayout.getFragmentStack());
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj2 = arrayList.get(i);
-                    i++;
-                    e eVar = (e) obj2;
-                    if ((eVar instanceof m2d) || (eVar instanceof q1d) || (eVar instanceof b3d) || (eVar instanceof j1d)) {
-                        ((ActionBarLayout) parentLayout).c0(eVar, false);
-                    }
-                }
-                j1dVar.finishFragment();
-                return;
-            default:
-                p11Var.c(false);
-                fp5 parentLayout2 = j1dVar.getParentLayout();
-                if (parentLayout2 != null) {
-                    ArrayList arrayList2 = new ArrayList(parentLayout2.getFragmentStack());
-                    int size2 = arrayList2.size();
-                    int i2 = 0;
-                    while (i2 < size2) {
-                        Object obj3 = arrayList2.get(i2);
-                        i2++;
-                        e eVar2 = (e) obj3;
-                        if ((eVar2 instanceof m2d) || (eVar2 instanceof q1d) || (eVar2 instanceof b3d)) {
-                            ((ActionBarLayout) parentLayout2).c0(eVar2, false);
-                        }
-                    }
-                }
-                if (str != null) {
-                    h41.b0(j1dVar).f0(str, false);
-                    return;
-                }
-                z31 I = h41.b0(j1dVar).I(2131623990, fg6.M0(2131742784, null), fg6.M0(2131742782, null));
-                I.j = 5000;
-                I.j();
-                return;
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        h1d h1dVar = (h1d) view;
+        t1d t1dVar = h1dVar.z0;
+        if (t1dVar != null) {
+            t1dVar.h.remove(h1dVar);
         }
+        ValueAnimator valueAnimator = h1dVar.C0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        h1dVar.A0 = 1.0f;
+        h1dVar.E.setAlpha(1.0f);
+        h1dVar.y0 = (TL_wallet.nftItem) sgcVar.H;
+        h1dVar.z0 = (t1d) sgcVar.I;
+        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
+        savedStarGift.gift = h1dVar.y0.gift;
+        h1dVar.k(false, true, 0.0f);
+        h1dVar.i(savedStarGift, true, false);
+        t1d t1dVar2 = h1dVar.z0;
+        if (t1dVar2 != null) {
+            t1dVar2.i(h1dVar);
+        }
+    }
+
+    @Override
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        ?? u25Var = new u25(i, iwbVar, context);
+        u25Var.A0 = 1.0f;
+        u25Var.setStateListAnimator(null);
+        u25Var.setWillNotDraw(false);
+        return u25Var;
+    }
+
+    @Override
+    public final boolean e(sgc sgcVar, sgc sgcVar2) {
+        return TextUtils.equals(((TL_wallet.nftItem) sgcVar.H).address, ((TL_wallet.nftItem) sgcVar2.H).address);
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
     }
 }

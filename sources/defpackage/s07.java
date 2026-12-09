@@ -1,39 +1,33 @@
 package defpackage;
-public abstract class s07 {
-    public abstract void e(x07 x07Var);
 
-    public void h(z07 z07Var, x07 x07Var, int i) {
-        g(x07Var);
+import android.widget.SeekBar;
+public final class s07 implements SeekBar.OnSeekBarChangeListener {
+    public final qw3 a = new qw3(this, (byte) 29);
+    public final u07 b;
+
+    public s07(u07 u07Var) {
+        this.b = u07Var;
     }
 
-    public void j(z07 z07Var, x07 x07Var, int i) {
-        i();
+    @Override
+    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
+        if (z) {
+            short s = u07.G0;
+            ((b27) seekBar.getTag()).j(i);
+        }
     }
 
-    public void a() {
+    @Override
+    public final void onStartTrackingTouch(SeekBar seekBar) {
+        u07 u07Var = this.b;
+        if (u07Var.d0 != null) {
+            u07Var.b0.removeCallbacks(this.a);
+        }
+        u07Var.d0 = (b27) seekBar.getTag();
     }
 
-    public void b() {
-    }
-
-    public void c() {
-    }
-
-    public void i() {
-    }
-
-    public void d(x07 x07Var) {
-    }
-
-    public void f(x07 x07Var) {
-    }
-
-    public void g(x07 x07Var) {
-    }
-
-    public void k(x07 x07Var) {
-    }
-
-    public void l(b17 b17Var) {
+    @Override
+    public final void onStopTrackingTouch(SeekBar seekBar) {
+        this.b.b0.postDelayed(this.a, 500L);
     }
 }

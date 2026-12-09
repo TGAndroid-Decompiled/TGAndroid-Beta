@@ -1,70 +1,51 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-public final class ot4 implements mt4 {
-    public final pt4 a;
+import java.lang.reflect.InvocationTargetException;
+public final class ot4 {
+    public static final hua b = new hua(0);
+    public final ut4 a;
 
-    public ot4(pt4 pt4Var) {
-        this.a = pt4Var;
+    public ot4(ut4 ut4Var) {
+        this.a = ut4Var;
     }
 
-    @Override
-    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
-        boolean U;
-        pt4 pt4Var = this.a;
-        ArrayList arrayList3 = pt4Var.n;
-        if (pt4.K(2)) {
-            Log.v("FragmentManager", "FragmentManager has the following pending actions inside of prepareBackStackState: " + pt4Var.a);
+    public static Class b(ClassLoader classLoader, String str) {
+        hua huaVar = b;
+        hua huaVar2 = (hua) huaVar.get(classLoader);
+        if (huaVar2 == null) {
+            huaVar2 = new hua(0);
+            huaVar.put(classLoader, huaVar2);
         }
-        if (pt4Var.d.isEmpty()) {
-            Log.i("FragmentManager", "Ignoring call to start back stack pop because the back stack is empty.");
-            U = false;
-        } else {
-            ne0 ne0Var = (ne0) f10.g(1, pt4Var.d);
-            pt4Var.h = ne0Var;
-            ArrayList arrayList4 = ne0Var.a;
-            int size = arrayList4.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList4.get(i);
-                i++;
-                ks4 ks4Var = ((fu4) obj).b;
-                if (ks4Var != null) {
-                    ks4Var.y = true;
-                }
-            }
-            U = pt4Var.U(arrayList, arrayList2, -1, 0);
+        Class cls = (Class) huaVar2.get(str);
+        if (cls == null) {
+            Class<?> cls2 = Class.forName(str, false, classLoader);
+            huaVar2.put(str, cls2);
+            return cls2;
         }
-        if (!arrayList3.isEmpty() && arrayList.size() > 0) {
-            ((Boolean) arrayList2.get(arrayList.size() - 1)).getClass();
-            LinkedHashSet linkedHashSet = new LinkedHashSet();
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                linkedHashSet.addAll(pt4.F((ne0) obj2));
-            }
-            int size3 = arrayList3.size();
-            int i3 = 0;
-            while (i3 < size3) {
-                Object obj3 = arrayList3.get(i3);
-                i3++;
-                if (obj3 == null) {
-                    Iterator it = linkedHashSet.iterator();
-                    if (it.hasNext()) {
-                        ks4 ks4Var2 = (ks4) it.next();
-                        throw null;
-                    }
-                } else {
-                    lec.d();
-                    return false;
-                }
-            }
+        return cls;
+    }
+
+    public static Class c(ClassLoader classLoader, String str) {
+        try {
+            return b(classLoader, str);
+        } catch (ClassCastException e) {
+            throw new RuntimeException(bh4.y("Unable to instantiate fragment ", str, ": make sure class is a valid subclass of Fragment"), e);
+        } catch (ClassNotFoundException e2) {
+            throw new RuntimeException(bh4.y("Unable to instantiate fragment ", str, ": make sure class name exists"), e2);
         }
-        return U;
+    }
+
+    public final qs4 a(String str) {
+        try {
+            return (qs4) c(this.a.w.b.getClassLoader(), str).getConstructor(null).newInstance(null);
+        } catch (IllegalAccessException e) {
+            throw new RuntimeException(bh4.y("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e);
+        } catch (InstantiationException e2) {
+            throw new RuntimeException(bh4.y("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e2);
+        } catch (NoSuchMethodException e3) {
+            throw new RuntimeException(bh4.y("Unable to instantiate fragment ", str, ": could not find Fragment constructor"), e3);
+        } catch (InvocationTargetException e4) {
+            throw new RuntimeException(bh4.y("Unable to instantiate fragment ", str, ": calling Fragment constructor caused an exception"), e4);
+        }
     }
 }

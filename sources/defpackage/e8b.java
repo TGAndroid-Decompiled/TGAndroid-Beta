@@ -1,28 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class e8b implements RequestDelegate {
-    public final byte a;
-    public final l9b b;
+import android.content.Context;
+public final class e8b extends m8b {
+    public final boolean n0;
+    public final int o0;
+    public final p8b p0;
 
-    public e8b(l9b l9bVar, byte b) {
-        this.a = b;
-        this.b = l9bVar;
+    public e8b(p8b p8bVar, Context context, iwb iwbVar, boolean z, int i) {
+        super(context, iwbVar);
+        this.p0 = p8bVar;
+        this.n0 = z;
+        this.o0 = i;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        l9b l9bVar = this.b;
-        switch (b) {
-            case 0:
-                l9bVar.i0(tLObject);
-                return;
-            default:
-                l9bVar.j0(tLObject);
-                return;
+    public final void e(int i) {
+        long j = i;
+        p8b p8bVar = this.p0;
+        p8bVar.D0(j);
+        l61 l61Var = p8bVar.s1;
+        if (l61Var != null) {
+            l61Var.i(y7b.Z0(false, kh6.a0(null, null, 2131744637, kh6.E(j, ',')), p8bVar.I1), true, true);
+        }
+        if (this.n0) {
+            if6 if6Var = p8bVar.w1;
+            if6Var.g = j;
+            p8bVar.x1.set(if6Var);
+            int i2 = this.o0;
+            f(rl5.b(i2, i, 3), rl5.b(i2, i, 4), true);
+        }
+    }
+
+    @Override
+    public final void setValue(int i) {
+        super.setValue(i);
+        if (this.n0) {
+            int i2 = this.o0;
+            f(rl5.b(i2, i, 3), rl5.b(i2, i, 4), true);
         }
     }
 }

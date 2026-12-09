@@ -1,46 +1,34 @@
 package defpackage;
+public final class h90 extends fl2 {
+    public final e90 a;
 
-import java.util.List;
-public final class h90 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public long g;
-    public String h;
-    public List i;
-    public byte j;
+    public h90(e90 e90Var) {
+        this.a = e90Var;
+    }
 
-    public final i90 a() {
-        String str;
-        if (this.j == 63 && (str = this.b) != null) {
-            return new i90(this.a, str, this.c, this.d, this.e, this.f, this.g, this.h, this.i);
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof fl2) {
+                fl2 fl2Var = (fl2) obj;
+                Object obj2 = el2.a;
+                if (obj2.equals(obj2)) {
+                    if (this.a.equals(((h90) fl2Var).a)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.j & 1) == 0) {
-            sb.append(" pid");
-        }
-        if (this.b == null) {
-            sb.append(" processName");
-        }
-        if ((this.j & 2) == 0) {
-            sb.append(" reasonCode");
-        }
-        if ((this.j & 4) == 0) {
-            sb.append(" importance");
-        }
-        if ((this.j & 8) == 0) {
-            sb.append(" pss");
-        }
-        if ((this.j & 16) == 0) {
-            sb.append(" rss");
-        }
-        if ((this.j & 32) == 0) {
-            sb.append(" timestamp");
-        }
-        fpb.c(gu2.n("Missing required properties:", sb));
-        return null;
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((el2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ClientInfo{clientType=" + el2.a + ", androidClientInfo=" + this.a + "}";
     }
 }

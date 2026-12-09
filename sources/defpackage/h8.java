@@ -32,7 +32,7 @@ public final class h8 implements View.OnTouchListener {
         int i4;
         int i5;
         int i6;
-        yy5 yy5Var;
+        c06 c06Var;
         byte b = this.a;
         boolean z2 = false;
         Object obj = this.c;
@@ -43,7 +43,7 @@ public final class h8 implements View.OnTouchListener {
                 ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj;
                 if (motionEvent.getAction() == 0) {
                     Drawable backgroundDrawable = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundDrawable();
-                    RectF rectF = ul.P;
+                    RectF rectF = bm.P;
                     rectF.set(backgroundDrawable.getBounds());
                     rectF.offset(actionBarPopupWindow$ActionBarPopupWindowLayout.getX(), actionBarPopupWindow$ActionBarPopupWindowLayout.getY());
                     if (!rectF.contains(motionEvent.getX(), motionEvent.getY())) {
@@ -53,44 +53,44 @@ public final class h8 implements View.OnTouchListener {
                 }
                 return false;
             case 1:
-                k30 k30Var = (k30) obj2;
-                m30 m30Var = (m30) obj;
+                p30 p30Var = (p30) obj2;
+                r30 r30Var = (r30) obj;
                 if (motionEvent.getAction() == 0) {
-                    l30 l30Var = k30Var.n;
-                    l30Var.w1.s(l30Var.n1.U(m30Var));
+                    q30 q30Var = p30Var.n;
+                    q30Var.w1.s(q30Var.n1.U(r30Var));
                 }
                 return false;
             case 2:
-                yw3 yw3Var = (yw3) obj2;
-                jh5 jh5Var = (jh5) obj;
+                cx3 cx3Var = (cx3) obj2;
+                ni5 ni5Var = (ni5) obj;
                 if (motionEvent.getAction() == 0) {
-                    bx3 bx3Var = yw3Var.f;
-                    bx3Var.c.s(bx3Var.b.U(jh5Var));
+                    fx3 fx3Var = cx3Var.f;
+                    fx3Var.c.s(fx3Var.b.U(ni5Var));
                 }
                 return false;
             case 3:
-                ry3 ry3Var = (ry3) obj2;
-                ty2 e = ty2.e();
-                xu xuVar = ry3Var.b;
-                oy3 oy3Var = ry3Var.f;
-                iz3 iz3Var = ry3Var.r;
-                int i7 = iz3.y1;
-                return e.i(motionEvent, xuVar, (u) obj, oy3Var, iz3Var.H0);
+                vy3 vy3Var = (vy3) obj2;
+                yy2 e = yy2.e();
+                cv cvVar = vy3Var.b;
+                sy3 sy3Var = vy3Var.f;
+                mz3 mz3Var = vy3Var.r;
+                int i7 = mz3.y1;
+                return e.i(motionEvent, cvVar, (u) obj, sy3Var, mz3Var.H0);
             case 4:
-                t04 t04Var = (t04) obj2;
-                return ty2.e().i(motionEvent, t04Var.m1, (a82) obj, t04Var.D1, t04Var.H0);
+                y04 y04Var = (y04) obj2;
+                return yy2.e().i(motionEvent, y04Var.m1, (e82) obj, y04Var.D1, y04Var.H0);
             case 5:
-                pk4 pk4Var = (pk4) obj2;
-                lk4 lk4Var = (lk4) obj;
+                uk4 uk4Var = (uk4) obj2;
+                qk4 qk4Var = (qk4) obj;
                 if (motionEvent.getAction() == 0) {
-                    FiltersSetupActivity filtersSetupActivity = pk4Var.e;
-                    filtersSetupActivity.c.s(filtersSetupActivity.a.U(lk4Var));
+                    FiltersSetupActivity filtersSetupActivity = uk4Var.e;
+                    filtersSetupActivity.c.s(filtersSetupActivity.a.U(qk4Var));
                 }
                 return false;
             case 6:
-                r78 r78Var = (r78) obj2;
+                w88 w88Var = (w88) obj2;
                 Context context = (Context) obj;
-                if (r78Var.getParentActivity() == null) {
+                if (w88Var.getParentActivity() == null) {
                     return false;
                 }
                 if (motionEvent.getAction() != 1) {
@@ -106,19 +106,19 @@ public final class h8 implements View.OnTouchListener {
                     if (intValue == 8) {
                         try {
                             i2 = 0;
-                            M0 = fg6.M0(2131747142, null);
+                            M0 = kh6.M0(2131747133, null);
                             i3 = 20;
                             i = 0;
                         } catch (Exception e2) {
                             e = e2;
                             z = true;
-                            if4.g(e, z);
+                            mf4.g(e, z);
                             return z;
                         }
                     } else {
                         i = -120;
                         i2 = -18;
-                        M0 = fg6.M0(2131747143, null);
+                        M0 = kh6.M0(2131747134, null);
                         i3 = 0;
                     }
                     String[] split = editTextBoldCursor.getText().toString().split("\\.");
@@ -134,25 +134,25 @@ public final class h8 implements View.OnTouchListener {
                     if (intValue == 8) {
                         z2 = true;
                     }
-                    AlertDialog$Builder w = xj.w(context, i, i3, i2, i4, i6, i5, M0, z2, new qf(r78Var, intValue, editTextBoldCursor, (byte) 13));
+                    AlertDialog$Builder w = dk.w(context, i, i3, i2, i4, i6, i5, M0, z2, new wf(w88Var, intValue, editTextBoldCursor, (byte) 13));
                     if (intValue == 8) {
-                        w.g(fg6.M0(2131747140, null), new ir6(r78Var, editTextBoldCursor, (byte) 13));
+                        w.g(kh6.M0(2131747131, null), new ns6(w88Var, editTextBoldCursor, (byte) 13));
                     }
-                    r78Var.showDialog(w.a);
+                    w88Var.showDialog(w.a);
                     return true;
                 } catch (Exception e3) {
                     e = e3;
                     z = true;
                 }
             case 7:
-                mhc mhcVar = (mhc) obj2;
-                gbb gbbVar = (gbb) obj;
-                if (motionEvent.getAction() == 0 && (yy5Var = mhcVar.i3) != null) {
-                    yy5Var.s(mhcVar.U(gbbVar));
+                gic gicVar = (gic) obj2;
+                bcb bcbVar = (bcb) obj;
+                if (motionEvent.getAction() == 0 && (c06Var = gicVar.i3) != null) {
+                    c06Var.s(gicVar.U(bcbVar));
                 }
                 return false;
             default:
-                return ((rmb) obj2).g((ua9) obj, motionEvent);
+                return ((nnb) obj2).g((lb9) obj, motionEvent);
         }
     }
 }

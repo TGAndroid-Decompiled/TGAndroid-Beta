@@ -1,410 +1,235 @@
 package defpackage;
 
-import android.text.Editable;
+import android.app.Activity;
+import android.graphics.Canvas;
 import android.text.TextUtils;
-import android.text.TextWatcher;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.p;
-public final class u88 implements TextWatcher {
-    public boolean a;
-    public String b;
-    public boolean c;
-    public int d;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+public final class u88 extends FrameLayout implements us3 {
+    public final TextView a;
+    public final TextView b;
+    public final lf0 c;
+    public final na9 d;
     public int e;
-    public boolean f;
-    public final char[] h = {',', '.', 1643, 12289, 11841, 65040, 65041, 65104, 65105, 65292, 65380, 699};
-    public final p n;
+    public l6a f;
+    public final int h;
+    public final w88 n;
 
-    public u88(p pVar) {
-        this.n = pVar;
-    }
-
-    public final int a(String str) {
-        int i = 0;
-        while (true) {
-            char[] cArr = this.h;
-            if (i < cArr.length) {
-                int indexOf = str.indexOf(cArr[i]);
-                if (indexOf >= 0) {
-                    return indexOf;
-                }
-                i++;
-            } else {
-                return -1;
-            }
+    public u88(w88 w88Var, Activity activity) {
+        super(activity);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        this.n = w88Var;
+        i = ((e) w88Var).currentAccount;
+        this.h = ws3.q(i).k();
+        this.d = new na9(this);
+        lf0 lf0Var = new lf0(activity);
+        this.c = lf0Var;
+        if (kh6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
         }
+        addView(lf0Var, k1f.d(48, 48.0f, i2 | 48, 21.0f, 8.0f, 21.0f, 0.0f));
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        lxb.X(textView, nwb.G6, null);
+        js8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        if (kh6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView.setGravity(i3 | 16);
+        boolean z = kh6.a0;
+        if (z) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i9 = i4 | 48;
+        if (z) {
+            i5 = 21;
+        } else {
+            i5 = 81;
+        }
+        float f = i5;
+        if (z) {
+            i6 = 81;
+        } else {
+            i6 = 21;
+        }
+        addView(textView, k1f.d(-2, -2.0f, i9, f, 10.0f, i6, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        lxb.X(textView2, nwb.z6, null);
+        textView2.setTextSize(1, 13.0f);
+        if (kh6.a0) {
+            i7 = 5;
+        } else {
+            i7 = 3;
+        }
+        textView2.setGravity(i7);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setPadding(0, 0, 0, 0);
+        boolean z2 = kh6.a0;
+        int i10 = (z2 ? 5 : 3) | 48;
+        if (z2) {
+            i8 = 21;
+        } else {
+            i8 = 81;
+        }
+        addView(textView2, k1f.d(-2, -2.0f, i10, i8, 35.0f, z2 ? 81 : 21, 0.0f));
+        setWillNotDraw(false);
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        long j;
-        boolean z;
-        String str;
-        String str2;
-        String substring;
-        p pVar = this.n;
-        if (pVar.n0) {
+    public final void C(boolean z) {
+        a(false);
+    }
+
+    @Override
+    public final void O(String str) {
+        this.d.e(true, 1.0f);
+        a(true);
+    }
+
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        String s = hf4.s(null, this.f);
+        hf4.H(njc.t0);
+        boolean exists = hf4.K(this.f).exists();
+        boolean isEmpty = TextUtils.isEmpty(s);
+        na9 na9Var = this.d;
+        if (isEmpty) {
+            na9Var.d(null, false, false);
             return;
         }
-        Long l = pVar.I0;
-        if (l != null) {
-            j = l.longValue();
+        l6a l6aVar = this.f;
+        String str = l6aVar.c;
+        float f = 0.0f;
+        w88 w88Var = this.n;
+        if (str != null) {
+            if (l6aVar.d != null) {
+                i4 = ((e) w88Var).currentAccount;
+                ws3.q(i4).v(this);
+                na9Var.d(null, false, z);
+                this.e = -1;
+                return;
+            }
+            i3 = ((e) w88Var).currentAccount;
+            ws3.q(i3).a(this.f.c, null, this);
+            this.e = 1;
+            Float s2 = vs5.z().s(this.f.c);
+            na9Var.d(getResources().getDrawable(2131231010), true, z);
+            if (s2 != null) {
+                f = s2.floatValue();
+            }
+            na9Var.e(false, f);
+            invalidate();
+        } else if (exists) {
+            i2 = ((e) w88Var).currentAccount;
+            ws3.q(i2).v(this);
+            this.e = -1;
+            na9Var.d(null, false, z);
+            invalidate();
         } else {
-            j = 0;
-        }
-        String str3 = this.b;
-        if (str3 == null) {
-            str3 = fg6.n(editable.toString());
-        }
-        int a = a(str3);
-        if (a >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        String str4 = pVar.D0.invoice.currency;
-        str4.getClass();
-        int i = 10;
-        char c = 65535;
-        switch (str4.hashCode()) {
-            case 65726:
-                if (str4.equals("BHD")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case 65759:
-                if (str4.equals("BIF")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 66267:
-                if (str4.equals("BYR")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 66813:
-                if (str4.equals("CLF")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 66823:
-                if (str4.equals("CLP")) {
-                    c = 4;
-                    break;
-                }
-                break;
-            case 67122:
-                if (str4.equals("CVE")) {
-                    c = 5;
-                    break;
-                }
-                break;
-            case 67712:
-                if (str4.equals("DJF")) {
-                    c = 6;
-                    break;
-                }
-                break;
-            case 70719:
-                if (str4.equals("GNF")) {
-                    c = 7;
-                    break;
-                }
-                break;
-            case 72732:
-                if (str4.equals("IQD")) {
-                    c = '\b';
-                    break;
-                }
-                break;
-            case 72801:
-                if (str4.equals("ISK")) {
-                    c = '\t';
-                    break;
-                }
-                break;
-            case 73631:
-                if (str4.equals("JOD")) {
-                    c = '\n';
-                    break;
-                }
-                break;
-            case 73683:
-                if (str4.equals("JPY")) {
-                    c = 11;
-                    break;
-                }
-                break;
-            case 74532:
-                if (str4.equals("KMF")) {
-                    c = '\f';
-                    break;
-                }
-                break;
-            case 74704:
-                if (str4.equals("KRW")) {
-                    c = '\r';
-                    break;
-                }
-                break;
-            case 74840:
-                if (str4.equals("KWD")) {
-                    c = 14;
-                    break;
-                }
-                break;
-            case 75863:
-                if (str4.equals("LYD")) {
-                    c = 15;
-                    break;
-                }
-                break;
-            case 76263:
-                if (str4.equals("MGA")) {
-                    c = 16;
-                    break;
-                }
-                break;
-            case 76618:
-                if (str4.equals("MRO")) {
-                    c = 17;
-                    break;
-                }
-                break;
-            case 78388:
-                if (str4.equals("OMR")) {
-                    c = 18;
-                    break;
-                }
-                break;
-            case 79710:
-                if (str4.equals("PYG")) {
-                    c = 19;
-                    break;
-                }
-                break;
-            case 81569:
-                if (str4.equals("RWF")) {
-                    c = 20;
-                    break;
-                }
-                break;
-            case 83210:
-                if (str4.equals("TND")) {
-                    c = 21;
-                    break;
-                }
-                break;
-            case 83974:
-                if (str4.equals("UGX")) {
-                    c = 22;
-                    break;
-                }
-                break;
-            case 84517:
-                if (str4.equals("UYI")) {
-                    c = 23;
-                    break;
-                }
-                break;
-            case 85132:
-                if (str4.equals("VND")) {
-                    c = 24;
-                    break;
-                }
-                break;
-            case 85367:
-                if (str4.equals("VUV")) {
-                    c = 25;
-                    break;
-                }
-                break;
-            case 86653:
-                if (str4.equals("XAF")) {
-                    c = 26;
-                    break;
-                }
-                break;
-            case 87087:
-                if (str4.equals("XOF")) {
-                    c = 27;
-                    break;
-                }
-                break;
-            case 87118:
-                if (str4.equals("XPF")) {
-                    c = 28;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-            case '\b':
-            case '\n':
-            case 14:
-            case 15:
-            case 18:
-            case 21:
-                i = 1000;
-                break;
-            case 1:
-            case 2:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case '\t':
-            case 11:
-            case '\f':
-            case '\r':
-            case 16:
-            case 19:
-            case 20:
-            case 22:
-            case 23:
-            case 24:
-            case 25:
-            case 26:
-            case 27:
-            case 28:
-                i = 1;
-                break;
-            case 3:
-                i = 10000;
-                break;
-            case 17:
-                break;
-            default:
-                i = 100;
-                break;
-        }
-        String str5 = "";
-        if (a >= 0) {
-            str = str3.substring(0, a);
-            str2 = str3.substring(a + 1);
-        } else {
-            str = str3;
-            str2 = "";
-        }
-        long longValue = Utilities.A(ud8.i(str, false)).longValue() * i;
-        long longValue2 = Utilities.A(ud8.i(str2, false)).longValue();
-        String valueOf = String.valueOf(longValue2);
-        String valueOf2 = String.valueOf(i - 1);
-        if (a > 0 && valueOf.length() > valueOf2.length()) {
-            if (this.e - a < valueOf.length()) {
-                substring = valueOf.substring(0, valueOf2.length());
-            } else {
-                substring = valueOf.substring(valueOf.length() - valueOf2.length());
+            i = ((e) w88Var).currentAccount;
+            ws3.q(i).a(s, null, this);
+            this.e = 1;
+            Float s3 = vs5.z().s(s);
+            na9Var.d(getResources().getDrawable(2131231010), true, z);
+            if (s3 != null) {
+                f = s3.floatValue();
             }
-            longValue2 = Utilities.A(substring).longValue();
-        }
-        Long valueOf3 = Long.valueOf(longValue + longValue2);
-        pVar.I0 = valueOf3;
-        if (pVar.D0.invoice.max_tip_amount != 0) {
-            long longValue3 = valueOf3.longValue();
-            long j2 = pVar.D0.invoice.max_tip_amount;
-            if (longValue3 > j2) {
-                pVar.I0 = Long.valueOf(j2);
-            }
-        }
-        int selectionStart = pVar.f[0].getSelectionStart();
-        pVar.n0 = true;
-        int i2 = (pVar.I0.longValue() > 0L ? 1 : (pVar.I0.longValue() == 0L ? 0 : -1));
-        EditTextBoldCursor[] editTextBoldCursorArr = pVar.f;
-        if (i2 == 0) {
-            editTextBoldCursorArr[0].setText("");
-        } else {
-            EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[0];
-            str5 = fg6.D0().q(pVar.I0.longValue(), false, z, true, pVar.D0.invoice.currency);
-            editTextBoldCursor.setText(str5);
-        }
-        if (j < pVar.I0.longValue() && j != 0 && this.a && selectionStart >= 0) {
-            EditTextBoldCursor editTextBoldCursor2 = pVar.f[0];
-            editTextBoldCursor2.setSelection(Math.min(selectionStart, editTextBoldCursor2.length()));
-        } else if (this.c && this.d != pVar.f[0].length()) {
-            EditTextBoldCursor editTextBoldCursor3 = pVar.f[0];
-            editTextBoldCursor3.setSelection(Math.max(0, Math.min(selectionStart, editTextBoldCursor3.length())));
-        } else if (!this.f && z && a >= 0) {
-            int a2 = a(str5);
-            EditTextBoldCursor[] editTextBoldCursorArr2 = pVar.f;
-            if (a2 > 0) {
-                editTextBoldCursorArr2[0].setSelection(a2 + 1);
-            } else {
-                EditTextBoldCursor editTextBoldCursor4 = editTextBoldCursorArr2[0];
-                editTextBoldCursor4.setSelection(editTextBoldCursor4.length());
-            }
-        } else {
-            EditTextBoldCursor editTextBoldCursor5 = pVar.f[0];
-            editTextBoldCursor5.setSelection(editTextBoldCursor5.length());
-        }
-        this.f = z;
-        pVar.R0();
-        this.b = null;
-        pVar.n0 = false;
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        int length;
-        boolean z;
-        String str;
-        if (!this.n.n0) {
-            this.a = !TextUtils.isEmpty(charSequence);
-            this.b = null;
-            if (charSequence == null) {
-                length = 0;
-            } else {
-                length = charSequence.length();
-            }
-            this.d = length;
-            this.e = i;
-            if (i2 == 1 && i3 == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.c = z;
-            if (z) {
-                String n = fg6.n(charSequence);
-                char charAt = n.charAt(i);
-                int a = a(n);
-                if (a >= 0) {
-                    str = n.substring(a + 1);
-                } else {
-                    str = "";
-                }
-                long longValue = Utilities.A(ud8.i(str, false)).longValue();
-                if ((charAt >= '0' && charAt <= '9') || (str.length() != 0 && longValue == 0)) {
-                    if (a > 0 && i > a && longValue == 0) {
-                        this.b = n.substring(0, a - 1);
-                        return;
-                    }
-                    return;
-                }
-                while (true) {
-                    int i4 = i - 1;
-                    if (i4 >= 0) {
-                        char charAt2 = n.charAt(i4);
-                        if (charAt2 >= '0' && charAt2 <= '9') {
-                            this.b = n.substring(0, i4).concat(n.substring(i));
-                            return;
-                        }
-                        i = i4;
-                    } else {
-                        return;
-                    }
-                }
-            }
+            na9Var.e(z, f);
+            invalidate();
         }
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (view == this.c) {
+            this.d.a(canvas);
+        }
+        return drawChild;
+    }
+
+    @Override
+    public int getObserverTag() {
+        return this.h;
+    }
+
+    @Override
+    public final void h(long j, long j2) {
+        this.d.e(true, Math.min(1.0f, ((float) j) / ((float) j2)));
+        if (this.e != 1) {
+            a(false);
+        }
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override
+    public final void m(long j, long j2) {
+        this.d.e(true, Math.min(1.0f, ((float) j) / ((float) j2)));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (kh6.a0) {
+            M = 0.0f;
+        } else {
+            M = bm.M(20.0f);
+        }
+        float f = M;
+        float measuredHeight = getMeasuredHeight() - 1;
+        int measuredWidth = getMeasuredWidth();
+        if (kh6.a0) {
+            i = bm.M(20.0f);
+        } else {
+            i = 0;
+        }
+        canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, nwb.j0);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        lf0 lf0Var = this.c;
+        int measuredWidth = ((lf0Var.getMeasuredWidth() - bm.M(24.0f)) / 2) + lf0Var.getLeft();
+        int measuredHeight = ((lf0Var.getMeasuredHeight() - bm.M(24.0f)) / 2) + lf0Var.getTop();
+        this.d.f(measuredWidth, measuredHeight, bm.M(24.0f) + measuredWidth, bm.M(24.0f) + measuredHeight);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), js8.B(64.0f, 1, 1073741824));
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

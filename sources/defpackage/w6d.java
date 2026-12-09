@@ -1,57 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 public final class w6d implements Runnable {
     public final byte a;
-    public final z6d b;
-    public final y6d c;
+    public final Object b;
+    public final Object c;
 
-    public w6d(z6d z6dVar, y6d y6dVar, byte b) {
-        this.a = b;
-        this.b = z6dVar;
-        this.c = y6dVar;
+    public w6d(TLObject tLObject, r9d r9dVar) {
+        this.a = (byte) 11;
+        this.c = tLObject;
+        this.b = r9dVar;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w6d.a():void");
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        y6d y6dVar = this.c;
-        z6d z6dVar = this.b;
-        switch (b) {
-            case 0:
-                if (((y6d) z6dVar.c) == y6dVar) {
-                    z6dVar.d = null;
-                    z6dVar.m(y6dVar);
-                    return;
-                }
-                return;
-            case 1:
-                if (((y6d) z6dVar.c) == y6dVar) {
-                    w6d w6dVar = (w6d) z6dVar.d;
-                    if (w6dVar != null) {
-                        ul.r(w6dVar);
-                        z6dVar.d = null;
-                    }
-                    int i = y6dVar.d;
-                    if (i == 0) {
-                        z6dVar.m(y6dVar);
-                        return;
-                    }
-                    w6d w6dVar2 = new w6d(z6dVar, y6dVar, (byte) 2);
-                    z6dVar.e = w6dVar2;
-                    ul.f3(w6dVar2, 20000L);
-                    gf1 gf1Var = y6dVar.a;
-                    ((ConnectionsManager) gf1Var.b).checkWebProxyInternal(y6dVar.b, i, new x6d(z6dVar, y6dVar));
-                    return;
-                }
-                return;
-            default:
-                if (((y6d) z6dVar.c) == y6dVar) {
-                    z6dVar.e = null;
-                    z6dVar.m(y6dVar);
-                    return;
-                }
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w6d.run():void");
+    }
+
+    public w6d(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

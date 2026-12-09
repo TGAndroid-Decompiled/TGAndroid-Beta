@@ -1,29 +1,17 @@
 package defpackage;
+public final class j6e implements sy7 {
+    public static final j6e a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class j6e extends hcd implements bje {
-    public final f0e Z(px7 px7Var, sze szeVar) {
-        f0e hcdVar;
-        Parcel R = R();
-        int i = ztd.a;
-        R.writeStrongBinder(px7Var);
-        R.writeInt(1);
-        szeVar.writeToParcel(R, 0);
-        Parcel T = T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            hcdVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
-            if (queryLocalInterface instanceof f0e) {
-                hcdVar = (f0e) queryLocalInterface;
-            } else {
-                hcdVar = new hcd(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
-            }
+    static {
+        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        T.recycle();
-        return hcdVar;
+        throw new ClassCastException();
     }
 }

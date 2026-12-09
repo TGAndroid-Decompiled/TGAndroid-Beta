@@ -1,22 +1,22 @@
 package defpackage;
-public interface jk {
-    void a(xx6 xx6Var);
+public final class jk {
+    public static final jk a;
+    public static final jk b;
+    public static final jk[] c;
 
-    void j(tb3 tb3Var);
+    static {
+        ?? r0 = new Enum("STARS", 0);
+        a = r0;
+        ?? r1 = new Enum("TON", 1);
+        b = r1;
+        c = new jk[]{r0, r1};
+    }
 
-    void k(x84 x84Var, e27 e27Var);
+    public static jk valueOf(String str) {
+        return (jk) Enum.valueOf(jk.class, str);
+    }
 
-    void n(ik ikVar, int i, long j);
-
-    void onRenderedFirstFrame(ik ikVar);
-
-    void onSeekStarted(ik ikVar);
-
-    void s(foc focVar);
-
-    void u(j84 j84Var);
-
-    void w(ik ikVar, xx6 xx6Var);
-
-    void y(ik ikVar, int i);
+    public static jk[] values() {
+        return (jk[]) c.clone();
+    }
 }

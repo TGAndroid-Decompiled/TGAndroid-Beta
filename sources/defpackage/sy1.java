@@ -1,22 +1,22 @@
 package defpackage;
-public final class sy1 implements yu3 {
-    public boolean a = false;
-    public final float b;
-    public final lta c;
 
-    public sy1(float f, lta ltaVar) {
-        this.b = f;
-        this.c = ltaVar;
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class sy1 implements xe9 {
+    public final ChatActivityEnterView a;
+
+    public sy1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
     @Override
-    public final void a(jxa jxaVar, float f, float f2) {
-        if (!this.a && f >= this.b) {
-            this.a = true;
-            try {
-                this.c.performHapticFeedback(3, 2);
-            } catch (Exception unused) {
-            }
+    public final boolean d(int i, View view) {
+        if (view instanceof kq0) {
+            ChatActivityEnterView chatActivityEnterView = this.a;
+            chatActivityEnterView.setFieldText(((kq0) view).getCommand() + " ");
+            chatActivityEnterView.n0.c();
+            return true;
         }
+        return false;
     }
 }

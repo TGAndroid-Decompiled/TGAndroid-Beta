@@ -1,48 +1,63 @@
 package defpackage;
 
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.EditText;
-public final class wa7 implements Runnable {
-    public final byte a;
-    public final kb7 b;
-    public final EditText c;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+public final class wa7 extends mrc {
+    public final rb7 W;
 
-    public wa7(kb7 kb7Var, EditText editText, byte b) {
-        this.a = b;
-        this.b = kb7Var;
-        this.c = editText;
+    public wa7(rb7 rb7Var, Context context, nb7 nb7Var) {
+        super(context, nb7Var);
+        this.W = rb7Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        EditText editText = this.c;
-        kb7 kb7Var = this.b;
-        switch (b) {
-            case 0:
-                if (!kb7Var.t0) {
-                    try {
-                        Window window = kb7Var.getWindow();
-                        WindowManager.LayoutParams attributes = window.getAttributes();
-                        attributes.flags &= -131073;
-                        window.setAttributes(attributes);
-                        kb7Var.t0 = true;
-                    } catch (Exception e) {
-                        if4.g(e, true);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int i = 0;
+        while (true) {
+            View[] viewArr = this.W.f.e;
+            if (i < viewArr.length) {
+                View view = viewArr[i];
+                if (view != null) {
+                    lb7 lb7Var = (lb7) view;
+                    if (lb7Var.a == 0) {
+                        z = lb7Var.e.i;
+                        break;
                     }
                 }
-                ul.f3(new wa7(kb7Var, editText, (byte) 1), 100L);
-                return;
-            default:
-                ul.G3(editText);
-                if (kb7Var.W != null) {
-                    kb7Var.b(kb7Var.r0);
-                    kb7Var.X.setScaleX(kb7Var.W.getScaleX());
-                    kb7Var.X.setScaleY(kb7Var.W.getScaleY());
-                    return;
-                }
-                return;
+                i++;
+            } else {
+                z = false;
+                break;
+            }
+        }
+        if (z) {
+            return false;
+        }
+        return B(motionEvent);
+    }
+
+    @Override
+    public final void t() {
+        View view = this.e[0];
+        if (view instanceof lb7) {
+            ((lb7) view).e.U();
+        }
+    }
+
+    @Override
+    public final void v(boolean z) {
+        rb7 rb7Var = this.W;
+        rb7Var.e.setSelectedTab(rb7Var.f.getPositionAnimated());
+        View[] viewArr = this.e;
+        View view = viewArr[0];
+        if (view instanceof lb7) {
+            ((lb7) view).e.F();
+        }
+        View view2 = viewArr[1];
+        if (view2 instanceof lb7) {
+            ((lb7) view2).e.F();
         }
     }
 }

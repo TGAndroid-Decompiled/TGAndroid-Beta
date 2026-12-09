@@ -1,90 +1,41 @@
 package defpackage;
 public final class vb0 {
-    public final String a;
+    public final long a;
     public final long b;
-    public final int c;
+    public final long c;
 
-    public vb0(String str, long j, int i) {
-        this.a = str;
-        this.b = j;
-        this.c = i;
+    public vb0(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof vb0) {
-                vb0 vb0Var = (vb0) obj;
-                String str = vb0Var.a;
-                String str2 = this.a;
-                if (str2 == null) {
-                    if (str != null) {
-                        return false;
-                    }
-                } else if (!str2.equals(str)) {
-                    return false;
-                }
-                if (this.b == vb0Var.b) {
-                    int i = vb0Var.c;
-                    int i2 = this.c;
-                    if (i2 == 0) {
-                        if (i == 0) {
-                            return true;
-                        }
-                        return false;
-                    } else if (er8.c(i2, i)) {
-                        return true;
-                    } else {
-                        return false;
-                    }
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof vb0) {
+            vb0 vb0Var = (vb0) obj;
+            if (this.a == vb0Var.a && this.b == vb0Var.b && this.c == vb0Var.c) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        String str = this.a;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        long j = this.b;
-        int i2 = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        int i3 = this.c;
-        if (i3 != 0) {
-            i = er8.F(i3);
-        }
-        return i2 ^ i;
+        long j = this.a;
+        long j2 = this.b;
+        long j3 = this.c;
+        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ ((int) ((j3 >>> 32) ^ j3));
     }
 
     public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("TokenResult{token=");
+        StringBuilder sb = new StringBuilder("StartupTime{epochMillis=");
         sb.append(this.a);
-        sb.append(", tokenExpirationTimestamp=");
+        sb.append(", elapsedRealtime=");
         sb.append(this.b);
-        sb.append(", responseCode=");
-        int i = this.c;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    str = "null";
-                } else {
-                    str = "AUTH_ERROR";
-                }
-            } else {
-                str = "BAD_CONFIG";
-            }
-        } else {
-            str = "OK";
-        }
-        sb.append(str);
-        sb.append("}");
-        return sb.toString();
+        sb.append(", uptimeMillis=");
+        return j07.p(sb, this.c, "}");
     }
 }

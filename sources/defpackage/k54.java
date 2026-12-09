@@ -1,327 +1,145 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.os.Environment;
-import android.text.TextUtils;
-import android.util.SparseArray;
-import android.view.Window;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class k54 implements cw4 {
-    public static HashMap E;
-    public static final String[] e = {"/dev/socket/genyd", "/dev/socket/baseband_genyd"};
-    public static final String[] f = {"goldfish"};
-    public static final String[] h = {"/dev/socket/qemud", "/dev/qemu_pipe"};
-    public static final String[] n = {"ueventd.android_x86.rc", "x86.prop", "ueventd.ttVM_x86.rc", "init.ttVM_x86.rc", "fstab.ttVM_x86", "fstab.vbox86", "init.vbox86.rc", "ueventd.vbox86.rc"};
-    public static final String[] r = {"fstab.andy", "ueventd.andy.rc"};
-    public static final String[] s = {"fstab.nox", "init.nox.rc", "ueventd.nox.rc", "/BigNoxGameHD", "/YSLauncher"};
-    public static final String[] w = {"/Android/data/com.bluestacks.home", "/Android/data/com.bluestacks.settings"};
-    public static final j5[] x = {new j5("init.svc.qemud", null, (byte) 2), new j5("init.svc.qemu-props", null, (byte) 2), new j5("qemu.hw.mainkeys", null, (byte) 2), new j5("qemu.sf.fake_camera", null, (byte) 2), new j5("qemu.sf.lcd_density", null, (byte) 2), new j5("ro.bootloader", "unknown", (byte) 2), new j5("ro.bootmode", "unknown", (byte) 2), new j5("ro.hardware", "goldfish", (byte) 2), new j5("ro.kernel.android.qemud", null, (byte) 2), new j5("ro.kernel.qemu.gles", null, (byte) 2), new j5("ro.kernel.qemu", "1", (byte) 2), new j5("ro.product.device", "generic", (byte) 2), new j5("ro.product.model", "sdk", (byte) 2), new j5("ro.product.name", "sdk", (byte) 2), new j5("ro.serialno", null, (byte) 2)};
-    public static k54 y;
-    public boolean a;
-    public boolean b;
-    public Object c;
-    public Object d;
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public final class k54 implements Map, Serializable, j$.util.Map {
+    public static final k54 a = new Object();
 
-    public k54(Window window, nn4 nn4Var) {
-        this.a = false;
-        this.b = false;
-        this.c = window;
-        this.d = nn4Var;
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public static boolean d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k54.d():boolean");
+    @Override
+    public final Object compute(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$compute(this, obj, biFunction);
     }
 
-    public static k54 l(Context context) {
-        if (context != null) {
-            k54 k54Var = y;
-            if (k54Var == null) {
-                Context applicationContext = context.getApplicationContext();
-                ?? obj = new Object();
-                ArrayList arrayList = new ArrayList();
-                obj.d = arrayList;
-                obj.c = applicationContext;
-                arrayList.add("com.google.android.launcher.layouts.genymotion");
-                arrayList.add("com.bluestacks");
-                arrayList.add("com.bignox.app");
-                arrayList.add("com.vphone.launcher");
-                y = obj;
-                return obj;
-            }
-            return k54Var;
+    @Override
+    public final Object computeIfAbsent(Object obj, Function function) {
+        return Map.CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override
+    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        return false;
+    }
+
+    @Override
+    public final boolean containsValue(Object obj) {
+        return false;
+    }
+
+    @Override
+    public final Set entrySet() {
+        return m54.a;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if ((obj instanceof java.util.Map) && ((java.util.Map) obj).isEmpty()) {
+            return true;
         }
-        eg6.i("Context must not be null.");
+        return false;
+    }
+
+    @Override
+    public final void forEach(BiConsumer biConsumer) {
+        Map.CC.$default$forEach(this, biConsumer);
+    }
+
+    @Override
+    public final Object get(Object obj) {
         return null;
     }
 
-    public final void a() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        i();
-    }
-
-    public final boolean b(int i) {
-        SparseArray sparseArray = (SparseArray) this.c;
-        boolean z = this.b;
-        gw1 gw1Var = (gw1) this.d;
-        ArrayList arrayList = gw1Var.M6;
-        int i2 = i - gw1Var.D0.K;
-        if (i2 >= 0 && i2 < arrayList.size()) {
-            k97 k97Var = (k97) arrayList.get(i2);
-            if (k97Var.U == 0) {
-                if (!z) {
-                    if (sparseArray.get(k97Var.f1(), null) == null) {
-                        return true;
-                    }
-                    return false;
-                } else if (sparseArray.get(k97Var.f1(), null) != null) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean c() {
-        String str;
-        String[] split;
-        Context context = (Context) this.c;
-        js.b(context, "android.permission.READ_PHONE_STATE");
-        if (e(1, e) || e(2, r) || e(3, s) || e(4, w)) {
-            return true;
-        }
-        File[] fileArr = {new File("/proc/tty/drivers"), new File("/proc/cpuinfo")};
-        for (int i = 0; i < 2; i++) {
-            File file = fileArr[i];
-            if (file.exists() && file.canRead()) {
-                byte[] bArr = new byte[1024];
-                try {
-                    FileInputStream fileInputStream = new FileInputStream(file);
-                    fileInputStream.read(bArr);
-                    fileInputStream.close();
-                } catch (Exception e2) {
-                    e2.printStackTrace();
-                }
-                if (new String(bArr).contains(f[0])) {
-                    return true;
-                }
-            }
-        }
-        if (e(5, h)) {
-            return true;
-        }
-        if (js.b(context, "android.permission.INTERNET") == 0) {
-            String[] strArr = {"/system/bin/netcfg"};
-            StringBuilder sb = new StringBuilder();
-            try {
-                ProcessBuilder processBuilder = new ProcessBuilder(strArr);
-                processBuilder.directory(new File("/system/bin/"));
-                processBuilder.redirectErrorStream(true);
-                InputStream inputStream = processBuilder.start().getInputStream();
-                byte[] bArr2 = new byte[1024];
-                while (inputStream.read(bArr2) != -1) {
-                    sb.append(new String(bArr2));
-                }
-                inputStream.close();
-            } catch (Exception unused) {
-            }
-            String sb2 = sb.toString();
-            if (!TextUtils.isEmpty(sb2)) {
-                for (String str2 : sb2.split("\n")) {
-                    if ((str2.contains("wlan0") || str2.contains("tunl0") || str2.contains("eth0")) && str2.contains("10.0.2.15")) {
-                        return true;
-                    }
-                }
-            }
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < 15; i3++) {
-            j5 j5Var = x[i3];
-            String str3 = j5Var.b;
-            try {
-                Class<?> loadClass = context.getClassLoader().loadClass("android.os.SystemProperties");
-                str = (String) loadClass.getMethod("get", String.class).invoke(loadClass, str3);
-            } catch (Exception unused2) {
-                str = null;
-            }
-            String str4 = j5Var.c;
-            if (str4 == null && str != null) {
-                i2++;
-            }
-            if (str4 != null && str.contains(str4)) {
-                i2++;
-            }
-        }
-        if (i2 >= 5 && e(6, n)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean e(int i, String[] strArr) {
-        File file;
-        for (String str : strArr) {
-            if (js.b((Context) this.c, "android.permission.READ_EXTERNAL_STORAGE") == 0) {
-                if ((str.contains("/") && i == 3) || i == 4) {
-                    file = new File(Environment.getExternalStorageDirectory() + str);
-                } else {
-                    file = new File(str);
-                }
-            } else {
-                file = new File(str);
-            }
-            if (file.exists()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void f() {
-        if (!this.a) {
-            this.a = true;
-            sk4 sk4Var = (sk4) this.c;
-            if (sk4Var != null) {
-                sk4Var.run();
-            }
-            f65 f65Var = (f65) this.d;
-            if (f65Var != null && !this.b) {
-                f65Var.run();
-            }
-        }
-    }
-
-    public final void g() {
-        if (!this.a) {
-            return;
-        }
-        this.a = false;
-        i();
-    }
-
-    public final boolean h() {
-        if (this.a) {
-            return this.b;
-        }
-        boolean z = true;
-        try {
-            this.a = true;
-            boolean z2 = this.b;
-            if (!z2) {
-                z2 = d();
-                this.b = z2;
-            }
-            if (!z2) {
-                z2 = c();
-                this.b = z2;
-            }
-            if (!z2) {
-                ArrayList arrayList = (ArrayList) this.d;
-                if (!arrayList.isEmpty()) {
-                    PackageManager packageManager = ((Context) this.c).getPackageManager();
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        Intent launchIntentForPackage = packageManager.getLaunchIntentForPackage((String) obj);
-                        if (launchIntentForPackage != null && !packageManager.queryIntentActivities(launchIntentForPackage, 65536).isEmpty()) {
-                            break;
-                        }
-                    }
-                }
-                z = false;
-                this.b = z;
-                z2 = z;
-            }
-            if (!z2) {
-                boolean a = yld.a();
-                this.b = a;
-                return a;
-            }
-            return z2;
-        } catch (Exception unused) {
-            return false;
-        }
-    }
-
-    public final void i() {
-        boolean z;
-        int intValue;
-        int i = 1;
-        if (this.a && ((nn4) this.d).run()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z != this.b) {
-            this.b = z;
-            if (!z) {
-                i = -1;
-            }
-            Window window = (Window) this.c;
-            HashMap hashMap = E;
-            if (hashMap == null) {
-                hashMap = new HashMap();
-                E = hashMap;
-            }
-            Integer num = (Integer) hashMap.get(window);
-            if (num == null) {
-                intValue = 0;
-            } else {
-                intValue = num.intValue();
-            }
-            int max = Math.max(0, intValue + i);
-            HashMap hashMap2 = E;
-            if (max <= 0) {
-                hashMap2.remove(window);
-            } else {
-                hashMap2.put(window, Integer.valueOf(max));
-            }
-            if (window != null) {
-                HashMap hashMap3 = E;
-                if (hashMap3 != null && hashMap3.get(window) != null) {
-                    window.addFlags(8192);
-                    ul.h2();
-                    return;
-                }
-                window.clearFlags(8192);
-                ul.h2();
-            }
-        }
-    }
-
-    public final void j(float r8, float r9, int r10, boolean r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k54.j(float, float, int, boolean):void");
+    @Override
+    public final Object getOrDefault(Object obj, Object obj2) {
+        return Map.CC.$default$getOrDefault(this, obj, obj2);
     }
 
     @Override
-    public final void onSuccess(Object obj) {
-        m17 m17Var = (m17) obj;
-        m27 m27Var = ((e37) this.d).j;
-        a37 a37Var = new a37(this, m17Var, this.a, this.b, (l17) this.c, (byte) 0);
-        m27Var.getClass();
-        a37Var.run();
-    }
-
-    public k54(sk4 sk4Var, f65 f65Var) {
-        this.c = sk4Var;
-        this.d = f65Var;
+    public final int hashCode() {
+        return 0;
     }
 
     @Override
-    public final void k(Throwable th) {
+    public final boolean isEmpty() {
+        return true;
+    }
+
+    @Override
+    public final Set keySet() {
+        return m54.a;
+    }
+
+    @Override
+    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        return Map.CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final Object replace(Object obj, Object obj2) {
+        return Map.CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override
+    public final void replaceAll(BiFunction biFunction) {
+        Map.CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override
+    public final int size() {
+        return 0;
+    }
+
+    public final String toString() {
+        return "{}";
+    }
+
+    @Override
+    public final Collection values() {
+        return j54.a;
+    }
+
+    @Override
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override
+    public final boolean remove(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

@@ -1,372 +1,174 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.os.Build;
-import android.text.TextPaint;
+import android.os.SystemClock;
 import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class w53 extends FrameLayout {
-    public final Paint a;
-    public final Paint b;
-    public final ImageView c;
-    public final ImageView d;
-    public final ImageView e;
-    public String f;
-    public final TextPaint h;
-    public float n;
-    public final RectF r;
-    public float s;
-    public v53 w;
+import android.view.ScaleGestureDetector;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+public final class w53 {
+    public final ScaleGestureDetector a;
+    public k63 b;
+    public float c;
+    public float d;
+    public final float f;
+    public VelocityTracker g;
+    public boolean h;
+    public long k;
+    public boolean l;
+    public final float e = bm.M(1.0f);
+    public int i = -1;
+    public int j = 0;
 
     public w53(Context context) {
-        super(context);
-        this.r = new RectF(0.0f, 0.0f, 0.0f, 0.0f);
-        Paint paint = new Paint();
-        this.a = paint;
-        Paint.Style style = Paint.Style.FILL;
-        paint.setStyle(style);
-        paint.setColor(-1);
-        paint.setAlpha(255);
-        paint.setAntiAlias(true);
-        Paint paint2 = new Paint();
-        this.b = paint2;
-        paint2.setStyle(style);
-        paint2.setColor(-11420173);
-        paint2.setAlpha(255);
-        paint2.setAntiAlias(true);
-        ImageView imageView = new ImageView(context);
-        this.e = imageView;
-        imageView.setImageResource(2131232289);
-        imageView.setBackgroundDrawable(svb.f0(1090519039, 1, -1));
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setOnClickListener(new View.OnClickListener(this) {
-            public final w53 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                w53 w53Var = this.b;
-                switch (b) {
-                    case 0:
-                        v53 v53Var = w53Var.w;
-                        if (v53Var != null) {
-                            w53Var.setMirrored(v53Var.a());
-                            return;
-                        }
-                        return;
-                    case 1:
-                        v53 v53Var2 = w53Var.w;
-                        if (v53Var2 != null) {
-                            v53Var2.b();
-                            return;
-                        }
-                        return;
-                    default:
-                        v53 v53Var3 = w53Var.w;
-                        if (v53Var3 != null) {
-                            w53Var.setRotated(v53Var3.d());
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        imageView.setOnLongClickListener(new rt(this, (byte) 3));
-        imageView.setContentDescription(fg6.M0(2131754835, null));
-        addView(imageView, n0f.e(70, 64, 19));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setImageResource(2131232287);
-        imageView2.setBackgroundDrawable(svb.f0(1090519039, 1, -1));
-        imageView2.setScaleType(scaleType);
-        imageView2.setOnClickListener(new View.OnClickListener(this) {
-            public final w53 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                w53 w53Var = this.b;
-                switch (b) {
-                    case 0:
-                        v53 v53Var = w53Var.w;
-                        if (v53Var != null) {
-                            w53Var.setMirrored(v53Var.a());
-                            return;
-                        }
-                        return;
-                    case 1:
-                        v53 v53Var2 = w53Var.w;
-                        if (v53Var2 != null) {
-                            v53Var2.b();
-                            return;
-                        }
-                        return;
-                    default:
-                        v53 v53Var3 = w53Var.w;
-                        if (v53Var3 != null) {
-                            w53Var.setRotated(v53Var3.d());
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        imageView2.setVisibility(8);
-        imageView2.setContentDescription(fg6.M0(2131754918, null));
-        addView(imageView2, n0f.e(70, 64, 19));
-        ImageView imageView3 = new ImageView(context);
-        this.d = imageView3;
-        imageView3.setImageResource(2131232290);
-        imageView3.setBackgroundDrawable(svb.f0(1090519039, 1, -1));
-        imageView3.setScaleType(scaleType);
-        imageView3.setOnClickListener(new View.OnClickListener(this) {
-            public final w53 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                w53 w53Var = this.b;
-                switch (b) {
-                    case 0:
-                        v53 v53Var = w53Var.w;
-                        if (v53Var != null) {
-                            w53Var.setMirrored(v53Var.a());
-                            return;
-                        }
-                        return;
-                    case 1:
-                        v53 v53Var2 = w53Var.w;
-                        if (v53Var2 != null) {
-                            v53Var2.b();
-                            return;
-                        }
-                        return;
-                    default:
-                        v53 v53Var3 = w53Var.w;
-                        if (v53Var3 != null) {
-                            w53Var.setRotated(v53Var3.d());
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        imageView3.setContentDescription(fg6.M0(2131754778, null));
-        addView(imageView3, n0f.e(70, 64, 21));
-        TextPaint textPaint = new TextPaint(1);
-        this.h = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(ul.M(14.0f));
-        setWillNotDraw(false);
-        b(0.0f);
+        this.f = ViewConfiguration.get(context).getScaledMinimumFlingVelocity();
+        this.a = new ScaleGestureDetector(context, new v53(this, (byte) 0));
     }
 
-    public final void a(Canvas canvas, int i, float f, int i2, int i3, boolean z, Paint paint) {
-        int cos;
-        int M;
-        int i4;
-        int M2 = (int) ((i2 / 2.0f) - ul.M(70.0f));
-        int cos2 = (i2 / 2) + ((int) (Math.cos(Math.toRadians(90.0f - ((i * 5) + f))) * M2));
-        float abs = Math.abs(cos) / M2;
-        int min = Math.min(255, Math.max(0, (int) ((1.0f - (abs * abs)) * 255.0f)));
-        if (z) {
-            paint = this.b;
-        }
-        Paint paint2 = paint;
-        paint2.setAlpha(min);
-        if (z) {
-            M = ul.M(16.0f);
-            i4 = 4;
-        } else {
-            M = ul.M(12.0f);
-            i4 = 2;
-        }
-        int i5 = i4 / 2;
-        canvas.drawRect(cos2 - i5, (i3 - M) / 2, cos2 + i5, (i3 + M) / 2, paint2);
-    }
-
-    public final void b(float f) {
-        this.n = f;
-        if (Math.abs(f) < 0.099d) {
-            f = Math.abs(f);
-        }
-        this.f = String.format("%.1fº", Float.valueOf(f));
-        invalidate();
-    }
-
-    @Override
-    public float getRotation() {
-        return this.n;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Paint paint;
-        boolean z;
-        Paint paint2;
-        boolean z2;
-        super.onDraw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        float f2 = ((-this.n) * 2.0f) % 5.0f;
-        int floor = (int) Math.floor(f / 5.0f);
-        int i = 0;
-        while (true) {
-            Paint paint3 = this.b;
-            if (i < 16) {
-                Paint paint4 = this.a;
-                if (i >= floor && (i != 0 || f2 >= 0.0f)) {
-                    paint = paint4;
-                } else {
-                    paint = paint3;
-                }
-                if (i != floor && (i != 0 || floor != -1)) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                w53 w53Var = this;
-                Canvas canvas2 = canvas;
-                w53Var.a(canvas2, i, f2, width, height, z, paint);
-                int i2 = i;
-                if (i2 != 0) {
-                    int i3 = -i2;
-                    if (i3 > floor) {
-                        paint2 = paint3;
-                    } else {
-                        paint2 = paint4;
+    public final void a(MotionEvent motionEvent) {
+        float x;
+        float y;
+        float x2;
+        float y2;
+        float x3;
+        float y3;
+        j63 j63Var;
+        int i;
+        this.a.onTouchEvent(motionEvent);
+        int action = motionEvent.getAction() & 255;
+        boolean z = true;
+        if (action != 0) {
+            if (action != 1 && action != 3) {
+                if (action == 6) {
+                    int action2 = (motionEvent.getAction() & 65280) >> 8;
+                    if (motionEvent.getPointerId(action2) == this.i) {
+                        if (action2 == 0) {
+                            i = 1;
+                        } else {
+                            i = 0;
+                        }
+                        this.i = motionEvent.getPointerId(i);
+                        this.c = motionEvent.getX(i);
+                        this.d = motionEvent.getY(i);
                     }
-                    if (i3 == floor + 1) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    w53Var.a(canvas2, i3, f2, width, height, z2, paint2);
                 }
-                i = i2 + 1;
-                this = w53Var;
-                canvas = canvas2;
             } else {
-                w53 w53Var2 = this;
-                Canvas canvas3 = canvas;
-                paint3.setAlpha(255);
-                RectF rectF = w53Var2.r;
-                rectF.left = (width - ul.M(2.5f)) / 2;
-                rectF.top = er8.E(22.0f, height, 2);
-                rectF.right = (ul.M(2.5f) + width) / 2;
-                rectF.bottom = (ul.M(22.0f) + height) / 2;
-                canvas3.drawRoundRect(rectF, ul.M(2.0f), ul.M(2.0f), paint3);
-                String str = w53Var2.f;
-                TextPaint textPaint = w53Var2.h;
-                canvas3.drawText(w53Var2.f, (width - textPaint.measureText(str)) / 2.0f, ul.M(14.0f), textPaint);
+                if (!this.h && SystemClock.elapsedRealtime() - this.k < 800 && (j63Var = this.b.N) != null) {
+                    j63Var.F0();
+                }
+                this.i = -1;
+            }
+        } else {
+            this.i = motionEvent.getPointerId(0);
+            this.k = SystemClock.elapsedRealtime();
+        }
+        int i2 = this.i;
+        if (i2 == -1) {
+            i2 = 0;
+        }
+        this.j = motionEvent.findPointerIndex(i2);
+        int action3 = motionEvent.getAction();
+        if (action3 != 0) {
+            if (action3 != 1) {
+                if (action3 != 2) {
+                    if (action3 == 3) {
+                        VelocityTracker velocityTracker = this.g;
+                        if (velocityTracker != null) {
+                            velocityTracker.recycle();
+                            this.g = null;
+                        }
+                        this.l = false;
+                        this.h = false;
+                        return;
+                    }
+                    return;
+                }
+            } else {
+                if (this.h) {
+                    if (this.g != null) {
+                        try {
+                            x3 = motionEvent.getX(this.j);
+                        } catch (Exception unused) {
+                            x3 = motionEvent.getX();
+                        }
+                        this.c = x3;
+                        try {
+                            y3 = motionEvent.getY(this.j);
+                        } catch (Exception unused2) {
+                            y3 = motionEvent.getY();
+                        }
+                        this.d = y3;
+                        this.g.addMovement(motionEvent);
+                        this.g.computeCurrentVelocity(1000);
+                        if (Math.max(Math.abs(this.g.getXVelocity()), Math.abs(this.g.getYVelocity())) >= this.f) {
+                            this.b.getClass();
+                        }
+                    }
+                    this.h = false;
+                }
+                VelocityTracker velocityTracker2 = this.g;
+                if (velocityTracker2 != null) {
+                    velocityTracker2.recycle();
+                    this.g = null;
+                }
+                this.l = false;
                 return;
             }
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), ul.M(400.0f)), 1073741824), i2);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        float x = motionEvent.getX();
-        if (actionMasked == 0) {
-            this.s = x;
-            v53 v53Var = this.w;
-            if (v53Var != null) {
-                v53Var.e();
-                return true;
+        if (!this.l) {
+            VelocityTracker obtain = VelocityTracker.obtain();
+            this.g = obtain;
+            if (obtain != null) {
+                obtain.addMovement(motionEvent);
             }
-        } else if (actionMasked != 1 && actionMasked != 3) {
-            if (actionMasked == 2) {
-                float f = pvb.f(this.n, (float) ((((this.s - x) / ul.p) / 3.141592653589793d) / 1.649999976158142d), 45.0f, -45.0f);
-                if (Build.VERSION.SDK_INT >= 27) {
-                    try {
-                        if ((Math.abs(f - 45.0f) < 0.001f && Math.abs(this.n - 45.0f) >= 0.001f) || (Math.abs(f - (-45.0f)) < 0.001f && Math.abs(this.n - (-45.0f)) >= 0.001f)) {
-                            performHapticFeedback(3, 1);
-                        } else if (Math.floor(this.n / 2.5f) != Math.floor(f / 2.5f)) {
-                            ul.Y3(this);
-                        }
-                    } catch (Exception unused) {
-                    }
-                }
-                if (Math.abs(f - this.n) > 0.001d) {
-                    if (Math.abs(f) < 0.05d) {
-                        f = 0.0f;
-                    }
-                    b(f);
-                    v53 v53Var2 = this.w;
-                    if (v53Var2 != null) {
-                        v53Var2.f(this.n);
-                    }
-                    this.s = x;
-                }
+            try {
+                x2 = motionEvent.getX(this.j);
+            } catch (Exception unused3) {
+                x2 = motionEvent.getX();
             }
-        } else {
-            v53 v53Var3 = this.w;
-            if (v53Var3 != null) {
-                v53Var3.c();
+            this.c = x2;
+            try {
+                y2 = motionEvent.getY(this.j);
+            } catch (Exception unused4) {
+                y2 = motionEvent.getY();
             }
-            ul.i2(String.format("%.1f°", Float.valueOf(this.n)));
-            return true;
+            this.d = y2;
+            this.h = false;
+            this.l = true;
+            return;
         }
-        return true;
-    }
-
-    public void setAspectLock(boolean z) {
-        PorterDuffColorFilter porterDuffColorFilter;
-        if (z) {
-            porterDuffColorFilter = new PorterDuffColorFilter(-11420173, PorterDuff.Mode.MULTIPLY);
-        } else {
-            porterDuffColorFilter = null;
+        try {
+            x = motionEvent.getX(this.j);
+        } catch (Exception unused5) {
+            x = motionEvent.getX();
         }
-        this.c.setColorFilter(porterDuffColorFilter);
-    }
-
-    public void setListener(v53 v53Var) {
-        this.w = v53Var;
-    }
-
-    public void setMirrored(boolean z) {
-        PorterDuffColorFilter porterDuffColorFilter = null;
-        if (z) {
-            porterDuffColorFilter = new PorterDuffColorFilter(svb.x0(null, svb.og, false), PorterDuff.Mode.MULTIPLY);
+        try {
+            y = motionEvent.getY(this.j);
+        } catch (Exception unused6) {
+            y = motionEvent.getY();
         }
-        this.e.setColorFilter(porterDuffColorFilter);
-    }
-
-    public void setRotated(boolean z) {
-        PorterDuffColorFilter porterDuffColorFilter = null;
-        if (z) {
-            porterDuffColorFilter = new PorterDuffColorFilter(svb.x0(null, svb.og, false), PorterDuff.Mode.MULTIPLY);
+        float f = x - this.c;
+        float f2 = y - this.d;
+        boolean z2 = this.h;
+        if (!z2) {
+            if (((float) Math.sqrt((f2 * f2) + (f * f))) < this.e) {
+                z = false;
+            }
+            this.h = z;
+            z2 = z;
         }
-        this.d.setColorFilter(porterDuffColorFilter);
-    }
-
-    public void setFreeform(boolean z) {
+        if (z2) {
+            k63 k63Var = this.b;
+            if (!k63Var.G) {
+                k63Var.M.g(f, f2);
+                k63Var.r(false);
+            }
+            this.c = x;
+            this.d = y;
+            VelocityTracker velocityTracker3 = this.g;
+            if (velocityTracker3 != null) {
+                velocityTracker3.addMovement(motionEvent);
+            }
+        }
     }
 }

@@ -1,16 +1,23 @@
 package defpackage;
 
+import android.os.RemoteException;
 import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class tgd extends pp5 {
-    public final TaskCompletionSource b;
+public abstract class tgd {
+    public final byte a;
 
-    public tgd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
+    public tgd(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final void T(Status status) {
-        n8f.a(status, null, this.b);
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
     }
+
+    public abstract void a(Status status);
+
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(vec vecVar, boolean z);
+
+    public abstract void d(qfd qfdVar);
 }

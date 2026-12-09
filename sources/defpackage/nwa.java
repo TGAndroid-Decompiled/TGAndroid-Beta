@@ -1,39 +1,40 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
-public final class nwa {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public long e;
-    public float f;
-    public final owa g;
+import java.nio.ByteBuffer;
+public interface nwa {
+    void a(int i, ByteBuffer byteBuffer);
 
-    public nwa(owa owaVar) {
-        this.g = owaVar;
-    }
+    void b(int i, ByteBuffer byteBuffer);
 
-    public final void a(long j, boolean z) {
-        RectF rectF;
-        owa owaVar = this.g;
-        RectF rectF2 = owaVar.a;
-        bcd bcdVar = Utilities.c;
-        this.e = j + 2000 + bcdVar.nextInt(1000);
-        if (z) {
-            rectF = owaVar.b;
-        } else {
-            rectF = rectF2;
-        }
-        float abs = Math.abs(((int) bcdVar.nextLong()) % rectF.width()) + rectF.left;
-        float f = rectF.top;
-        this.a = abs;
-        this.b = Math.abs(((int) bcdVar.nextLong()) % rectF.height()) + f;
-        double atan2 = Math.atan2(abs - rectF2.centerX(), this.b - rectF2.centerY());
-        this.c = (float) Math.sin(atan2);
-        this.d = (float) Math.cos(atan2);
-        bcdVar.nextInt(50);
-        this.f = 0.0f;
-    }
+    void c(int i, int i2);
+
+    void d(int i, int i2);
+
+    int e(int i, int i2, int i3);
+
+    void f();
+
+    void flush();
+
+    Object g();
+
+    Object h();
+
+    void i(int i);
+
+    boolean j();
+
+    void k(long j, int i, long j2);
+
+    Object l();
+
+    void m(int i, int i2, int i3, int i4, int i5);
+
+    void n(int i);
+
+    int o();
+
+    void p(int i);
+
+    int q(int i, int i2);
 }

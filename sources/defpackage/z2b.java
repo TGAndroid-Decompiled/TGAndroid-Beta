@@ -1,40 +1,39 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class z2b implements Runnable {
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class z2b implements View.OnClickListener {
     public final byte a;
-    public final a3b b;
+    public final d3b b;
 
-    public z2b(a3b a3bVar, byte b) {
+    public z2b(d3b d3bVar, byte b) {
         this.a = b;
-        this.b = a3bVar;
+        this.b = d3bVar;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
+        View.OnClickListener onClickListener;
         byte b = this.a;
-        int i = 0;
-        a3b a3bVar = this.b;
+        d3b d3bVar = this.b;
         switch (b) {
             case 0:
-                a3bVar.r = false;
-                a3bVar.invalidate();
-                a3bVar.a();
-                a3bVar.c();
-                return;
-            case 1:
-                a3bVar.invalidate();
+                CharSequence text = d3bVar.w.getText();
+                if (text instanceof Spanned) {
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
+                    if (clickableSpanArr.length > 0) {
+                        clickableSpanArr[0].onClick(view);
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                a3bVar.setMessageCell(null);
-                ArrayList arrayList = a3bVar.K;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((d99) obj).y(true);
+                if (d3bVar.Q.getVisibility() == 0 && (onClickListener = d3bVar.b0) != null) {
+                    onClickListener.onClick(view);
+                    return;
                 }
-                arrayList.clear();
                 return;
         }
     }

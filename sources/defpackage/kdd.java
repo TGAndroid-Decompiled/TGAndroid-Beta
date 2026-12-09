@@ -1,17 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-public final class kdd implements em4 {
-    public static final pi0 b = new pi0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
-    public final fcd a;
+import j$.util.Objects;
+public final class kdd extends jdd {
+    public static final kdd s = new kdd(new Object[0]);
+    public final transient Object[] r;
 
-    public kdd(Context context, fcd fcdVar, ik0 ik0Var, ddd dddVar, String str, String str2) {
-        context.getClass();
-        str.getClass();
-        str2.getClass();
-        this.a = fcdVar;
-        tz5 tz5Var = new tz5();
-        ve3 ve3Var = ir3.a;
-        eme.c(tz5Var, qn6.a);
+    public kdd(Object[] objArr) {
+        super((byte) 0);
+        this.r = objArr;
+    }
+
+    @Override
+    public final Object get(int i) {
+        ycf.a(i, 0);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r;
+    }
+
+    @Override
+    public final int size() {
+        return 0;
     }
 }

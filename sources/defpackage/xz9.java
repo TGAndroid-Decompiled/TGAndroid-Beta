@@ -1,33 +1,24 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class xz9 extends b2 {
-    public xz9() {
-        super("stsd");
-    }
+import java.security.SecureRandom;
+import java.util.List;
+public abstract class xz9 {
+    public static final int a = 0;
 
-    @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(d());
-        ByteBuffer allocate = ByteBuffer.allocate(8);
-        rye.f(0, allocate);
-        rye.e(0, allocate);
-        allocate.putInt(this.b.size());
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        c(writableByteChannel);
-    }
-
-    @Override
-    public final long getSize() {
-        int i;
-        long b = b();
-        long j = 8 + b;
-        if (b + 16 >= 4294967296L) {
-            i = 16;
-        } else {
-            i = 8;
+    static {
+        try {
+            Class<?>[] clsArr = {String.class};
+            SecureRandom secureRandom = km7.a;
+            try {
+                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
+            } catch (Exception unused) {
+            }
+            try {
+                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
+            } catch (Exception unused2) {
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-        return j + i;
     }
 }

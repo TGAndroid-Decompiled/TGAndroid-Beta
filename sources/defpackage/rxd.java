@@ -1,19 +1,10 @@
 package defpackage;
+public final class rxd {
+    public static final rxd c = new Object();
+    public volatile Thread a;
+    public volatile rxd b;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class rxd extends c0f {
-    public final TaskCompletionSource b;
-
-    public rxd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
-    }
-
-    @Override
-    public final void t(zie zieVar) {
-        n8f.a(zieVar.a, Boolean.TRUE, this.b);
-    }
-
-    @Override
-    public final void zze() {
+    public rxd() {
+        xxd.h.d(this, Thread.currentThread());
     }
 }

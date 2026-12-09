@@ -1,108 +1,91 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class of6 extends ReplacementSpan {
-    public final int a;
-    public View b;
-    public final lf6 c;
-    public final int d;
-    public float e;
-    public float f;
-    public float h;
-    public boolean n;
-    public boolean r;
+public final class of6 extends View {
+    public final Drawable a;
+    public final Paint b;
+    public final Paint c;
+    public final gn d;
+    public boolean e;
 
-    public of6(View view, int i, int i2, nvb nvbVar) {
-        this.e = 1.0f;
-        this.f = -1.0f;
-        this.h = 1.0f;
-        this.n = false;
-        this.b = view;
-        this.a = i;
-        this.d = i2;
-        lf6 lf6Var = new lf6(nvbVar);
-        this.c = lf6Var;
-        lf6Var.j(4.0f);
+    public of6(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.d = new gn(this, 0L, 320L, t63.h);
+        w7f.a(this);
+        this.a = context.getResources().getDrawable(2131231755).mutate();
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint2.setColor(-65536);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint.setStyle(style);
+        paint.setColor(-1);
     }
 
-    public final void a(int i, int i2) {
-        this.r = false;
-        Integer valueOf = Integer.valueOf(i);
-        lf6 lf6Var = this.c;
-        lf6Var.o = valueOf;
-        lf6Var.p = Integer.valueOf(i2);
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int alpha;
-        View view;
-        boolean z = this.n;
-        int i6 = this.a;
-        if (z && (view = this.b) != null && view.getMeasuredWidth() > 0) {
-            i6 = ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i6;
+    public final void a(boolean z, boolean z2) {
+        if (this.e == z) {
+            return;
         }
-        float f2 = this.f;
-        int i7 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
-        lf6 lf6Var = this.c;
-        if (i7 > 0) {
-            float f3 = (i3 + i5) / 2.0f;
-            int i8 = (int) f;
-            float f4 = f2 / 2.0f;
-            lf6Var.setBounds(i8, (int) (f3 - f4), i6 + i8, (int) (f4 + f3));
-        } else {
-            int i9 = (int) f;
-            float A = xg4.A(1.0f, this.e, ez6.x(2.0f, i5, i3) / 2.0f, i3);
-            float f5 = this.d;
-            lf6Var.setBounds(i9, (int) (A + f5), i6 + i9, (int) (((i5 - ul.M(2.0f)) - ((1.0f - this.e) * (ez6.x(2.0f, i5, i3) / 2.0f))) + f5));
+        this.e = z;
+        if (!z2) {
+            this.d.a(z);
         }
-        if (this.r && paint != null) {
-            int color = paint.getColor();
-            lf6Var.f(svb.r1(0.1f, color), svb.r1(0.25f, color));
-        }
-        if (paint == null) {
-            alpha = 255;
-        } else {
-            alpha = paint.getAlpha();
-        }
-        lf6Var.setAlpha((int) (alpha * this.h));
-        lf6Var.draw(canvas);
-        View view2 = this.b;
-        if (view2 != null) {
-            view2.invalidate();
-        }
+        invalidate();
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        View view;
-        Paint.FontMetrics fontMetrics = paint.getFontMetrics();
-        if (fontMetricsInt != null) {
-            fontMetricsInt.ascent = (int) fontMetrics.ascent;
-            fontMetricsInt.bottom = (int) fontMetrics.bottom;
-            fontMetricsInt.descent = (int) fontMetrics.descent;
-            fontMetricsInt.leading = (int) fontMetrics.leading;
-            fontMetricsInt.top = (int) fontMetrics.top;
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.d.d(!this.e);
+        int width = getWidth();
+        Drawable drawable = this.a;
+        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + getWidth()) / 2, (drawable.getIntrinsicHeight() + getHeight()) / 2);
+        Rect bounds = drawable.getBounds();
+        float width2 = (bounds.width() * 0.325f) + bounds.left;
+        float height = (bounds.height() * 0.152f) + bounds.top;
+        float height2 = bounds.bottom - (bounds.height() * 0.152f);
+        float width3 = bounds.right - (bounds.width() * 0.101f);
+        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        if (i > 0) {
+            Paint paint = this.c;
+            paint.setStrokeWidth(bm.M(4.0f));
+            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
+            drawable.draw(canvas);
+            if (this.e) {
+                canvas.drawLine(width3 - bm.M(4.0f), height2 - bm.M(4.0f), bm.U1(width3 - bm.M(4.0f), bm.M(4.0f) + width2, d), bm.U1(height2 - bm.M(4.0f), bm.M(4.0f) + height, d), paint);
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                canvas2.drawLine(width2 + bm.M(4.0f), height + bm.M(4.0f), bm.U1(bm.M(4.0f) + width2, width3 - bm.M(4.0f), d), bm.U1(bm.M(4.0f) + height, height2 - bm.M(4.0f), d), paint);
+            }
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
+            drawable.draw(canvas2);
         }
-        boolean z = this.r;
-        lf6 lf6Var = this.c;
-        if (z || (lf6Var.o == null && lf6Var.p == null)) {
-            this.r = true;
-            int color = paint.getColor();
-            lf6Var.f(svb.r1(0.1f, color), svb.r1(0.25f, color));
+        if (i > 0) {
+            Paint paint2 = this.b;
+            paint2.setStrokeWidth(bm.M(2.0f));
+            if (this.e) {
+                canvas2.drawLine(width3, height2, bm.U1(width3, width2, d), bm.U1(height2, height, d), paint2);
+                return;
+            }
+            canvas.drawLine(width2, height, bm.U1(width2, width3, d), bm.U1(height, height2, d), paint2);
         }
-        boolean z2 = this.n;
-        int i3 = this.a;
-        if (z2 && (view = this.b) != null && view.getMeasuredWidth() > 0) {
-            return ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i3;
-        }
-        return i3;
     }
 
-    public of6(int i, View view) {
-        this(view, i, ul.M(2.0f), null);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(45.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(45.0f), 1073741824));
     }
 }

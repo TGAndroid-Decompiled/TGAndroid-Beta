@@ -1,47 +1,38 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
+import android.view.KeyEvent;
+import android.view.View;
 import org.telegram.ui.o;
-public final class vt implements Runnable {
-    public final byte a;
-    public final float b;
-    public final ut7 c;
-    public final Object d;
+public final class vt implements cm8, xe9, m8 {
+    public final o a;
 
-    public vt(ut7 ut7Var, Object obj, float f, byte b) {
-        this.a = b;
-        this.c = ut7Var;
-        this.d = obj;
-        this.b = f;
+    public vt(o oVar) {
+        this.a = oVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        float f = this.b;
-        Object obj = this.d;
-        ut7 ut7Var = this.c;
-        switch (b) {
-            case 0:
-                o oVar = (o) ut7Var;
-                sy5 sy5Var = (sy5) obj;
-                oVar.i0.N.c(true, 0.0f);
-                sy5Var.p = new au(oVar, f, (byte) 0);
-                sy5Var.c0();
-                return;
-            default:
-                MediaController mediaController = (MediaController) ut7Var;
-                k97 k97Var = (k97) obj;
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                if (mediaController.j0 != null && mediaController.v0 != null && !mediaController.h0) {
-                    if (mediaController.K(k97Var)) {
-                        mediaController.k0(mediaController.v0, f);
-                    }
-                    mediaController.j0.g0();
-                    return;
-                }
-                return;
+    public final void b(float[] fArr) {
+        o oVar = this.a;
+        fArr[0] = oVar.K0;
+        fArr[1] = oVar.v0[0].b.getMeasuredHeight();
+    }
+
+    @Override
+    public final boolean d(int i, View view) {
+        if (view instanceof fw) {
+            wx wxVar = ((fw) view).n;
+            this.a.X(wxVar.a.articles.get(wxVar.b).url);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void h(KeyEvent keyEvent) {
+        o oVar;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (oVar = this.a).I) != null && o8Var.isShowing()) {
+            oVar.I.d(true);
         }
     }
 }

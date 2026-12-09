@@ -1,47 +1,64 @@
 package defpackage;
 
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
-public final class ws2 extends us2 {
-    public int d;
-    public boolean e;
-    public final byte f;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Bundle;
+public final class ws2 implements g59 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public ws2(byte b) {
-        super((byte) 0);
-        this.f = b;
+    public ws2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void B(Canvas canvas, q3d q3dVar) {
-        switch (this.f) {
+    public final Object get() {
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
             case 0:
-                h(canvas, q3dVar, q3dVar.b(), -16777216);
-                return;
+                fs2 fs2Var = (fs2) obj;
+                return fs2Var.f.e0(new ao2(fs2Var, (xs2) obj2));
+            case 1:
+                return new hl5((Context) obj2, (String) obj);
             default:
-                h(canvas, q3dVar, q3dVar.e(), q3dVar.j);
-                return;
+                sl4 sl4Var = (sl4) obj2;
+                Context context = (Context) obj;
+                String d = sl4Var.d();
+                n69 n69Var = (n69) sl4Var.d.a(n69.class);
+                ?? obj3 = new Object();
+                int i = Build.VERSION.SDK_INT;
+                if (i >= 24) {
+                    if (i >= 24) {
+                        context = ti0.d(context);
+                    } else {
+                        context = null;
+                    }
+                }
+                SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.common.prefs:".concat(d), 0);
+                boolean z = true;
+                if (sharedPreferences.contains("firebase_data_collection_default_enabled")) {
+                    z = sharedPreferences.getBoolean("firebase_data_collection_default_enabled", true);
+                } else {
+                    try {
+                        PackageManager packageManager = context.getPackageManager();
+                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_data_collection_default_enabled")) {
+                            z = applicationInfo.metaData.getBoolean("firebase_data_collection_default_enabled");
+                        }
+                    } catch (PackageManager.NameNotFoundException unused) {
+                    }
+                }
+                obj3.a = z;
+                return obj3;
         }
-    }
-
-    public final void h(Canvas canvas, q3d q3dVar, int i, int i2) {
-        f(q3dVar.k, q3dVar);
-        Paint paint = (Paint) this.a;
-        Shader shader = paint.getShader();
-        BitmapShader bitmapShader = ((vja) this.b).d;
-        if (shader != bitmapShader) {
-            paint.setShader(bitmapShader);
-        }
-        if (!this.e || this.d != i2) {
-            this.e = true;
-            this.d = i2;
-            paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.DST_OVER));
-        }
-        paint.setColor(i);
-        c(canvas, q3dVar);
     }
 }

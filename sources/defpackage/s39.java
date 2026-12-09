@@ -1,99 +1,31 @@
 package defpackage;
-public final class s39 implements wkc {
+
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class s39 implements Runnable {
     public final byte a;
-    public boolean b = false;
-    public boolean c = false;
-    public yd4 d;
-    public final ox7 e;
+    public final py8 b;
 
-    public s39(ox7 ox7Var, byte b) {
+    public s39(py8 py8Var, byte b) {
         this.a = b;
-        this.e = ox7Var;
+        this.b = py8Var;
     }
 
     @Override
-    public final wkc b(String str) {
+    public final void run() {
         byte b = this.a;
-        ox7 ox7Var = this.e;
+        py8 py8Var = this.b;
         switch (b) {
             case 0:
-                if (!this.b) {
-                    this.b = true;
-                    ((q39) ox7Var).i(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 1:
-                if (!this.b) {
-                    this.b = true;
-                    ((dld) ox7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 2:
-                if (!this.b) {
-                    this.b = true;
-                    ((tld) ox7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 3:
-                if (!this.b) {
-                    this.b = true;
-                    ((tvd) ox7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+                int i = ProfileStoriesView.t0;
+                ProfileActivity profileActivity = py8Var.v0;
+                RectF rectF = ProfileActivity.s7;
+                profileActivity.k3(false);
+                return;
             default:
-                if (!this.b) {
-                    this.b = true;
-                    ((xxd) ox7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-        }
-    }
-
-    @Override
-    public final wkc c(boolean z) {
-        byte b = this.a;
-        ox7 ox7Var = this.e;
-        switch (b) {
-            case 0:
-                if (!this.b) {
-                    this.b = true;
-                    ((q39) ox7Var).c(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 1:
-                if (!this.b) {
-                    this.b = true;
-                    ((dld) ox7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 2:
-                if (!this.b) {
-                    this.b = true;
-                    ((tld) ox7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 3:
-                if (!this.b) {
-                    this.b = true;
-                    ((tvd) ox7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            default:
-                if (!this.b) {
-                    this.b = true;
-                    ((xxd) ox7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+                py8Var.invalidate();
+                return;
         }
     }
 }

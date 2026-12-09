@@ -1,62 +1,65 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
-public final class bh8 implements Runnable {
-    public final byte a;
-    public final PhotoViewer b;
-    public final Bitmap c;
+import org.telegram.tgnet.TLRPC;
+public final class bh8 implements wf8 {
+    public final a40 a;
 
-    public bh8(PhotoViewer photoViewer, Bitmap bitmap, byte b) {
-        this.a = b;
-        this.b = photoViewer;
-        this.c = bitmap;
+    public bh8(a40 a40Var) {
+        this.a = a40Var;
+    }
+
+    public final void a() {
+        kw1 kw1Var;
+        TLRPC.Chat chat;
+        eh8 eh8Var = (eh8) this.a.e;
+        if (eh8Var.J && (kw1Var = eh8Var.V) != null && (chat = kw1Var.e) != null && !we2.N(chat) && chat.slowmode_enabled && eh8Var.X != 2) {
+            dk.r0(eh8Var, kh6.M0(2131744974, null), kh6.M0(2131744967, null), null);
+            if (eh8Var.X == 1) {
+                eh8Var.X = (byte) 2;
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Bitmap bitmap = this.c;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.f(bitmap);
-                ul.e3(new bh8(photoViewer, bitmap, (byte) 5));
+    public final void c(xf8 xf8Var) {
+        boolean z;
+        int intValue = ((Integer) xf8Var.getTag()).intValue();
+        eh8 eh8Var = (eh8) this.a.e;
+        xt6 xt6Var = eh8Var.K;
+        int i = -1;
+        int i2 = 1;
+        if (xt6Var != null) {
+            hu6 hu6Var = (hu6) xt6Var.e.get(intValue);
+            boolean containsKey = eh8Var.b.containsKey(Integer.valueOf(hu6Var.C));
+            z = !containsKey;
+            if (!containsKey && eh8Var.I > 0 && eh8Var.b.size() >= eh8Var.I) {
+                a();
                 return;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.e9;
-                photoViewer.f(bitmap);
-                ul.e3(new bh8(photoViewer, bitmap, (byte) 4));
+            }
+            if (eh8Var.e && !containsKey) {
+                i = eh8Var.c.size();
+            }
+            xf8Var.c(i, z, true);
+            eh8Var.b0(intValue, hu6Var);
+        } else {
+            bm.w1(eh8Var.getParentActivity().getCurrentFocus());
+            lu6 lu6Var = (lu6) eh8Var.f.get(intValue);
+            boolean containsKey2 = eh8Var.b.containsKey(lu6Var.B);
+            z = !containsKey2;
+            if (!containsKey2 && eh8Var.I > 0 && eh8Var.b.size() >= eh8Var.I) {
+                a();
                 return;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.e9;
-                photoViewer.f(bitmap);
-                ul.e3(new bh8(photoViewer, bitmap, (byte) 6));
-                return;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.e9;
-                photoViewer.f(bitmap);
-                return;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.e9;
-                photoViewer.B4.f0(bitmap);
-                photoViewer.s5.setUndoCutState(true);
-                photoViewer.k2(true, true);
-                return;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.e9;
-                photoViewer.B4.f0(bitmap);
-                photoViewer.s5.setUndoCutState(true);
-                photoViewer.k2(true, true);
-                return;
-            default:
-                Drawable[] drawableArr7 = PhotoViewer.e9;
-                photoViewer.B4.f0(bitmap);
-                photoViewer.s5.setUndoCutState(true);
-                photoViewer.k2(true, true);
-                return;
+            }
+            if (eh8Var.e && !containsKey2) {
+                i = eh8Var.c.size();
+            }
+            xf8Var.c(i, z, true);
+            eh8Var.b0(intValue, lu6Var);
         }
+        if (!z) {
+            i2 = 2;
+        }
+        eh8Var.n0(i2);
+        eh8Var.t0.g();
     }
 }

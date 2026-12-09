@@ -1,24 +1,12 @@
 package defpackage;
-public final class eq7 implements Runnable {
-    public final byte a;
-    public final kq7 b;
+public final class eq7 {
+    public final int a;
+    public final byte b;
+    public final int c;
 
-    public eq7(kq7 kq7Var, byte b) {
-        this.a = b;
-        this.b = kq7Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        kq7 kq7Var = this.b;
-        switch (b) {
-            case 0:
-                ul.v1(kq7Var.h1);
-                return;
-            default:
-                ul.G3(kq7Var.i1.getEditText());
-                return;
-        }
+    public eq7(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

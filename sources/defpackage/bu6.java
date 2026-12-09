@@ -1,88 +1,53 @@
 package defpackage;
-
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
 public final class bu6 implements Runnable {
     public final byte a;
-    public final yw6 b;
-    public final TLRPC.TL_messages_stickerSet c;
+    public final du6 b;
+    public final int c;
 
-    public bu6(yw6 yw6Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
+    public bu6(du6 du6Var, int i, byte b) {
         this.a = b;
-        this.b = yw6Var;
-        this.c = tL_messages_stickerSet;
+        this.b = du6Var;
+        this.c = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        String str = "";
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.c;
-        yw6 yw6Var = this.b;
+        int i = this.c;
+        du6 du6Var = this.b;
         switch (b) {
             case 0:
-                yw6Var.N.k(tL_messages_stickerSet.set.id, tL_messages_stickerSet);
-                yw6Var.getNotificationCenter().k(67, Long.valueOf(tL_messages_stickerSet.set.id), tL_messages_stickerSet);
-                return;
-            case 1:
-                qm6 qm6Var = yw6Var.I[4];
-                for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
-                    TLRPC.Document document = tL_messages_stickerSet.documents.get(i);
-                    qm6Var.k(document.id, document);
-                }
-                return;
-            case 2:
                 try {
-                    SQLitePreparedStatement executeFast = yw6Var.getMessagesStorage().b.executeFast("REPLACE INTO web_recent_v3 VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-                    executeFast.requery();
-                    executeFast.bindString(1, "s_" + tL_messages_stickerSet.set.id);
-                    executeFast.bindInteger(2, 6);
-                    executeFast.bindString(3, "");
-                    executeFast.bindString(4, "");
-                    executeFast.bindString(5, "");
-                    executeFast.bindInteger(6, 0);
-                    executeFast.bindInteger(7, 0);
-                    executeFast.bindInteger(8, 0);
-                    executeFast.bindInteger(9, 0);
-                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_messages_stickerSet.getObjectSize());
-                    tL_messages_stickerSet.serializeToStream(nativeByteBuffer);
-                    executeFast.bindByteBuffer(10, nativeByteBuffer);
-                    executeFast.step();
-                    nativeByteBuffer.reuse();
-                    executeFast.dispose();
+                    du6Var.b.o(i);
                     return;
                 } catch (Exception e) {
-                    if4.g(e, true);
+                    mf4.g(e, true);
                     return;
                 }
-            case 3:
+            case 1:
                 try {
-                    SQLitePreparedStatement executeFast2 = yw6Var.getMessagesStorage().b.executeFast("REPLACE INTO stickersets2 VALUES(?, ?, ?, ?, ?)");
-                    executeFast2.requery();
-                    NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(tL_messages_stickerSet.getObjectSize());
-                    tL_messages_stickerSet.serializeToStream(nativeByteBuffer2);
-                    executeFast2.bindLong(1, tL_messages_stickerSet.set.id);
-                    executeFast2.bindByteBuffer(2, nativeByteBuffer2);
-                    executeFast2.bindInteger(3, tL_messages_stickerSet.set.hash);
-                    executeFast2.bindLong(4, System.currentTimeMillis());
-                    String str2 = tL_messages_stickerSet.set.short_name;
-                    if (str2 != null) {
-                        str = str2.toLowerCase();
-                    }
-                    executeFast2.bindString(5, str);
-                    executeFast2.step();
-                    nativeByteBuffer2.reuse();
-                    executeFast2.dispose();
+                    du6Var.b.o(i);
                     return;
                 } catch (Exception e2) {
-                    if4.g(e2, true);
+                    mf4.g(e2, true);
+                    return;
+                }
+            case 2:
+                try {
+                    du6Var.b.o(i);
+                    return;
+                } catch (Exception e3) {
+                    mf4.g(e3, true);
                     return;
                 }
             default:
-                yw6Var.N.k(tL_messages_stickerSet.set.id, tL_messages_stickerSet);
-                yw6Var.getNotificationCenter().k(67, Long.valueOf(tL_messages_stickerSet.set.id), tL_messages_stickerSet);
-                return;
+                try {
+                    du6Var.b.o(i);
+                    return;
+                } catch (Exception e4) {
+                    mf4.g(e4, true);
+                    return;
+                }
         }
     }
 }

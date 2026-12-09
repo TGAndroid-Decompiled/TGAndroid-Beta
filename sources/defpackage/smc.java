@@ -1,65 +1,46 @@
 package defpackage;
 
-import android.util.Range;
-public final class smc {
-    public long a;
-    public long b;
-    public double c;
-    public Range d;
+import android.graphics.Point;
+import android.view.View;
+public final class smc implements View.OnLayoutChangeListener {
+    public Boolean a;
+    public boolean b;
+    public final kv9 c;
 
-    public smc() {
-        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
-        this.d = range;
-        this.c = ((Double) range.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+    public smc(kv9 kv9Var, View view) {
+        this.c = kv9Var;
+        fya fyaVar = new fya((Object) view, (do4) fya.p, 0.0f);
+        kv9Var.c = fyaVar;
+        fyaVar.m.a(1.0f);
+        ((fya) kv9Var.c).m.b(350.0f);
     }
 
-    public final void a(long j, long j2) {
+    @Override
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         boolean z;
-        double doubleValue;
-        long j3;
-        boolean z2 = false;
-        if (j != -9223372036854775807L) {
+        Point point = bm.q;
+        if (point.x > point.y) {
             z = true;
         } else {
             z = false;
         }
-        u4f.f(z);
-        if (j2 != -9223372036854775807L) {
-            z2 = true;
+        Boolean bool = this.a;
+        if (bool == null || bool.booleanValue() != z) {
+            this.a = Boolean.valueOf(z);
+            this.b = true;
         }
-        u4f.f(z2);
-        long j4 = this.a;
-        if (j4 != -9223372036854775807L) {
-            if (this.b != -9223372036854775807L && j != j4) {
-                doubleValue = (j2 - j3) / (j - j4);
-                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-                this.a = j;
-                this.b = j2;
+        if (i6 != 0 && i6 != i2 && !this.b) {
+            kv9 kv9Var = this.c;
+            ((fya) kv9Var.c).d();
+            if (view.getVisibility() != 0) {
+                view.setTranslationY(0.0f);
+                return;
             }
+            ((fya) kv9Var.c).m.i = 0.0d;
+            view.setTranslationY((i6 - i2) + 0.0f);
+            ((fya) kv9Var.c).h();
+            return;
         }
-        doubleValue = ((Double) this.d.getUpper()).doubleValue();
-        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final void b() {
-        this.c = ((Double) this.d.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
-    }
-
-    public final void c(float f) {
-        boolean z;
-        if (f > 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        u4f.f(z);
-        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
-        b();
+        this.b = false;
     }
 }

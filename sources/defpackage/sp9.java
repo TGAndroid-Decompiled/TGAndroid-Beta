@@ -1,57 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-public final class sp9 extends HorizontalScrollView {
-    public final byte a;
-    public final FrameLayout b;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+public final class sp9 {
+    public final jq9 a;
 
-    public sp9(FrameLayout frameLayout, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = frameLayout;
+    public sp9(jq9 jq9Var) {
+        this.a = jq9Var;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int mode = View.MeasureSpec.getMode(i);
-                if (mode == 1073741824) {
-                    super.onMeasure(i, i2);
-                    return;
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
-                int measuredWidth = getMeasuredWidth();
-                int i3 = ((tp9) this.b).L;
-                if (mode == Integer.MIN_VALUE) {
-                    i3 = Math.min(i3, View.MeasureSpec.getSize(i));
-                }
-                setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        ttb textSelectionHelper;
-        switch (this.a) {
-            case 1:
-                super.onScrollChanged(i, i2, i3, i4);
-                wo9 wo9Var = ((ws9) this.b).F;
-                if (wo9Var != null && (textSelectionHelper = wo9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
-                    textSelectionHelper.v();
-                }
-                invalidate();
-                return;
-            default:
-                super.onScrollChanged(i, i2, i3, i4);
-                return;
+    public final void a(vl0 vl0Var) {
+        vl0 vl0Var2;
+        jq9 jq9Var = this.a;
+        ArrayList arrayList = jq9Var.u3;
+        int indexOf = arrayList.indexOf(vl0Var);
+        if (indexOf >= 0 && jq9.A3(vl0Var)) {
+            int T3 = jq9Var.T3(indexOf);
+            if (T3 >= arrayList.size()) {
+                T3 = arrayList.size() - 1;
+            }
+            wo9 wo9Var = jq9Var.S3;
+            if (wo9Var != null) {
+                wo9Var.d();
+            }
+            while (T3 >= indexOf) {
+                arrayList.remove(T3);
+                T3--;
+            }
+            vl0 vl0Var3 = null;
+            if (indexOf > 0) {
+                vl0Var2 = (vl0) arrayList.get(indexOf - 1);
+            } else {
+                vl0Var2 = null;
+            }
+            if (vl0Var2 != null && !vl0Var2.i && !jq9.A3(vl0Var2) && !jq9.H3(vl0Var2.b)) {
+                vl0Var3 = vl0Var2;
+            }
+            if (arrayList.isEmpty()) {
+                vl0Var3 = new vl0(new TL_iv.pageBlockParagraph(), 0, 0);
+                arrayList.add(vl0Var3);
+            }
+            jq9Var.h3.O(false);
+            wo9 wo9Var2 = jq9Var.S3;
+            if (wo9Var2 != null) {
+                wo9Var2.h();
+            }
+            if (vl0Var3 != null) {
+                jq9Var.post(new dp9(jq9Var, vl0Var3, (byte) 23));
+            }
         }
     }
 }

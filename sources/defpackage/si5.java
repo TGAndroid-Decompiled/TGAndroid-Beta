@@ -1,117 +1,156 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-public final class si5 extends h2 {
-    public static final xu4 E;
-    public static final xu4 F;
-    public static final xu4 G;
-    public static final xu4 x;
-    public static final xu4 y;
-    public String e;
-    public String f;
-    public long h;
-    public long n;
-    public long r;
-    public boolean s;
-    public long w;
+import android.graphics.Path;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
+public final class si5 implements us3 {
+    public final boolean E;
+    public boolean F;
+    public TLRPC.MessageExtendedMedia G;
+    public String H;
+    public final RadialProgress2 I;
+    public int J;
+    public final int K;
+    public final int L;
+    public int M;
+    public dtb N;
+    public boolean O;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public final vd2 e;
+    public final ImageReceiver f;
+    public boolean h;
+    public final int n;
+    public final int r;
+    public final float[] s = new float[8];
+    public final Path w = new Path();
+    public String x;
+    public final boolean y;
 
-    static {
-        ya4 ya4Var = new ya4(si5.class, "HandlerBox.java");
-        x = ya4Var.e(ya4Var.d("getHandlerType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        y = ya4Var.e(ya4Var.d("setName", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "name", "void"));
-        E = ya4Var.e(ya4Var.d("setHandlerType", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "handlerType", "void"));
-        F = ya4Var.e(ya4Var.d("getName", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        ya4Var.e(ya4Var.d("getHumanReadableTrackType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        G = ya4Var.e(ya4Var.d("toString", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        HashMap hashMap = new HashMap();
-        hashMap.put("odsm", "ObjectDescriptorStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("crsm", "ClockReferenceStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("sdsm", "SceneDescriptionStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("m7sm", "MPEG7Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("ocsm", "ObjectContentInfoStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("ipsm", "IPMP Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("mjsm", "MPEG-J Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("mdir", "Apple Meta Data iTunes Reader");
-        hashMap.put("mp7b", "MPEG-7 binary XML");
-        hashMap.put("mp7t", "MPEG-7 XML");
-        hashMap.put("vide", "Video Track");
-        hashMap.put("soun", "Sound Track");
-        hashMap.put("hint", "Hint Track");
-        hashMap.put("appl", "Apple specific");
-        hashMap.put("meta", "Timed Metadata track - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        DesugarCollections.unmodifiableMap(hashMap);
-    }
-
-    @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.w = pye.g(byteBuffer);
-        this.e = pye.b(byteBuffer);
-        this.h = pye.g(byteBuffer);
-        this.n = pye.g(byteBuffer);
-        this.r = pye.g(byteBuffer);
-        if (byteBuffer.remaining() > 0) {
-            byte[] bArr = new byte[byteBuffer.remaining()];
-            byteBuffer.get(bArr);
-            try {
-                String str = new String(bArr, "UTF-8");
-                this.f = str;
-                if (str.endsWith("\u0000")) {
-                    this.f = gu2.m(1, 0, this.f);
-                    this.s = true;
-                    return;
-                }
-                this.s = false;
-                return;
-            } catch (UnsupportedEncodingException e) {
-                throw new Error(e);
+    public si5(vd2 vd2Var, pa7 pa7Var, TLRPC.MessageExtendedMedia messageExtendedMedia, boolean z, int i, int i2) {
+        int i3;
+        boolean z2;
+        this.J = 4;
+        this.L = 0;
+        this.M = 0;
+        this.e = vd2Var;
+        this.y = z;
+        this.E = false;
+        if (messageExtendedMedia instanceof TLRPC.TL_messageExtendedMedia) {
+            TLRPC.MessageMedia messageMedia = ((TLRPC.TL_messageExtendedMedia) messageExtendedMedia).media;
+            if ((messageMedia instanceof TLRPC.TL_messageMediaDocument) && pa7.K4(messageMedia.document)) {
+                z2 = true;
+            } else {
+                z2 = false;
             }
-        }
-        this.s = false;
-    }
-
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt((int) this.w);
-        byteBuffer.put(ay5.d(this.e));
-        byteBuffer.putInt((int) this.h);
-        byteBuffer.putInt((int) this.n);
-        byteBuffer.putInt((int) this.r);
-        String str = this.f;
-        if (str != null) {
-            byteBuffer.put(dbf.a(str));
-        }
-        if (this.s) {
-            byteBuffer.put((byte) 0);
-        }
-    }
-
-    @Override
-    public final long getContentSize() {
-        int b;
-        boolean z = this.s;
-        String str = this.f;
-        if (z) {
-            b = dbf.b(str) + 25;
+            this.E = z2;
+            i3 = (int) Math.max(1L, Math.round(pa7.H0(messageMedia.document)));
+            this.L = i3;
+        } else if (messageExtendedMedia instanceof TLRPC.TL_messageExtendedMediaPreview) {
+            TLRPC.TL_messageExtendedMediaPreview tL_messageExtendedMediaPreview = (TLRPC.TL_messageExtendedMediaPreview) messageExtendedMedia;
+            if ((tL_messageExtendedMediaPreview.flags & 4) != 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            this.E = z2;
+            i3 = tL_messageExtendedMediaPreview.video_duration;
+            this.L = i3;
         } else {
-            b = dbf.b(str) + 24;
+            i3 = 0;
+            z2 = false;
         }
-        return b;
+        if (z2) {
+            this.M = i3;
+            this.N = new dtb(bm.h0(i3, true, false), 12.0f, null);
+        }
+        ImageReceiver imageReceiver = new ImageReceiver(vd2Var);
+        this.f = imageReceiver;
+        imageReceiver.p1 = null;
+        this.n = i;
+        this.r = i2;
+        this.K = ws3.q(vd2Var.c6).k();
+        c(messageExtendedMedia, pa7Var);
+        RadialProgress2 radialProgress2 = new RadialProgress2(vd2Var, vd2Var.getResourcesProvider());
+        this.I = radialProgress2;
+        int a = a();
+        this.J = a;
+        radialProgress2.setIcon(a, false, false);
     }
 
-    public final String toString() {
-        z6d b = ya4.b(G, this, this);
-        bj9.a().getClass();
-        bj9.b(b);
-        StringBuilder sb = new StringBuilder("HandlerBox[handlerType=");
-        iq1.s(ya4.b(x, this, this));
-        sb.append(this.e);
-        sb.append(";name=");
-        iq1.s(ya4.b(F, this, this));
-        return f10.k(sb, this.f, "]");
+    public final int a() {
+        if (this.E && !this.F) {
+            return 0;
+        }
+        return 4;
+    }
+
+    public final void b(int i) {
+        if (i != this.J) {
+            this.J = i;
+            this.I.setIcon(i, true, true);
+        }
+    }
+
+    public final void c(org.telegram.tgnet.TLRPC.MessageExtendedMedia r14, defpackage.pa7 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.si5.c(org.telegram.tgnet.TLRPC$MessageExtendedMedia, pa7):void");
+    }
+
+    @Override
+    public final int getObserverTag() {
+        return this.K;
+    }
+
+    @Override
+    public final void h(long j, long j2) {
+        float min;
+        int a;
+        if (j2 == 0) {
+            min = 0.0f;
+        } else {
+            min = Math.min(1.0f, ((float) j) / ((float) j2));
+        }
+        this.G.downloadProgress = min;
+        this.I.o(true, min);
+        if (min < 1.0f) {
+            a = 3;
+        } else {
+            a = a();
+        }
+        b(a);
+        this.e.invalidate();
+    }
+
+    @Override
+    public final void m(long j, long j2) {
+        float min;
+        int a;
+        if (j2 == 0) {
+            min = 0.0f;
+        } else {
+            min = Math.min(1.0f, ((float) j) / ((float) j2));
+        }
+        this.G.uploadProgress = min;
+        this.I.o(true, min);
+        if (min < 1.0f) {
+            a = 3;
+        } else if (this.y) {
+            a = 6;
+        } else {
+            a = a();
+        }
+        b(a);
+        this.e.invalidate();
+    }
+
+    @Override
+    public final void C(boolean z) {
+    }
+
+    @Override
+    public final void O(String str) {
     }
 }

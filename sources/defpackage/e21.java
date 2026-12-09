@@ -1,14 +1,60 @@
 package defpackage;
-public final class e21 extends aw4 implements ov4 {
-    public static final e21 a = new aw4(2, f21.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
 
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        long longValue = ((Number) obj).longValue();
-        xk1 xk1Var = (xk1) obj2;
-        xk1 xk1Var2 = f21.a;
-        d21 d21Var = xk1Var.g;
-        d21Var.getClass();
-        return new xk1(longValue, xk1Var, d21Var, 0);
+import java.util.Arrays;
+import java.util.List;
+public abstract class e21 {
+    public static final List a = Arrays.asList(new Object(), new Object(), new Object(), new Object(), new Object(), new Object());
+
+    public float a() {
+        return 0.85f;
+    }
+
+    public int b() {
+        return -16777216;
+    }
+
+    public float c() {
+        return 0.25f;
+    }
+
+    public int d() {
+        return 2131624129;
+    }
+
+    public float e() {
+        return 1.0f;
+    }
+
+    public float f() {
+        return 0.4f;
+    }
+
+    public float g() {
+        return 1.0f;
+    }
+
+    public String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return "brush";
+            }
+            return "compositeWithMask";
+        }
+        return "blitWithMask";
+    }
+
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.15f;
+    }
+
+    public int k() {
+        return 2131232537;
     }
 }

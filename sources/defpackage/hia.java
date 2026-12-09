@@ -1,82 +1,51 @@
 package defpackage;
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
-public final class hia extends AbstractSet {
-    public final kt5 a;
-    public final kt5 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONObject;
+public final class hia extends c4 {
+    public static final Parcelable.Creator<hia> CREATOR = new n3e((byte) 4);
+    public final dz6 a;
+    public String b;
+    public final JSONObject c;
 
-    public hia(kt5 kt5Var, kt5 kt5Var2) {
-        this.a = kt5Var;
-        this.b = kt5Var2;
+    public hia(dz6 dz6Var, JSONObject jSONObject) {
+        this.a = dz6Var;
+        this.c = jSONObject;
     }
 
-    @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.a.contains(obj) && this.b.contains(obj)) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        if (this.a.containsAll(collection) && this.b.containsAll(collection)) {
-            return true;
+        if (!(obj instanceof hia)) {
+            return false;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return Collections.disjoint(this.b, this.a);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new zy5(this);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int size() {
-        int i = 0;
-        for (Object obj : this.a) {
-            if (this.b.contains(obj)) {
-                i++;
-            }
+        hia hiaVar = (hia) obj;
+        if (!q26.a(this.c, hiaVar.c)) {
+            return false;
         }
-        return i;
+        return m4f.a(this.a, hiaVar.a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.c;
+        if (jSONObject2 == null) {
+            jSONObject = null;
+        } else {
+            jSONObject = jSONObject2.toString();
+        }
+        this.b = jSONObject;
+        int r = r7f.r(parcel, 20293);
+        r7f.k(parcel, 2, this.a, i);
+        r7f.l(parcel, 3, this.b);
+        r7f.s(parcel, r);
     }
 }

@@ -1,37 +1,18 @@
 package defpackage;
+public final class ur9 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-import android.text.Layout;
-import android.view.View;
-public final class ur9 implements ln7 {
-    public final vr9 a;
-    public final kqb b;
-
-    public ur9(vr9 vr9Var, kqb kqbVar) {
-        this.a = vr9Var;
-        this.b = kqbVar;
-    }
-
-    @Override
-    public final Layout a() {
-        jqb jqbVar = this.b.b;
-        if (jqbVar == null) {
-            return null;
-        }
-        return jqbVar.a();
-    }
-
-    @Override
-    public final boolean e() {
-        return this.a.N;
-    }
-
-    @Override
-    public final View f() {
-        return null;
-    }
-
-    @Override
-    public final String g() {
-        return this.a.M;
+    public ur9(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 }

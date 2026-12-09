@@ -1,42 +1,54 @@
 package defpackage;
 
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class jk1 extends FrameLayout {
-    public final mhc a;
-    public final nvb b;
-    public final int c;
-    public final int d;
-    public final ne e;
-    public final lk1 f;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class jk1 implements TextWatcher {
+    public final vk1 a;
 
-    public jk1(lk1 lk1Var, Activity activity, int i, int i2, int i3, ne neVar, nvb nvbVar) {
-        super(activity);
-        this.f = lk1Var;
-        this.d = i;
-        this.c = i2;
-        this.b = nvbVar;
-        this.e = neVar;
-        mhc mhcVar = new mhc(activity, i2, i3, true, new c(this, (byte) 25), new gf1(this, (byte) 2), null, nvbVar);
-        this.a = mhcVar;
-        setClipChildren(false);
-        setClipToPadding(false);
-        mhcVar.setClipToPadding(false);
-        mhcVar.z1(ul.M(12.0f), ul.M(16.0f), false);
-        mhcVar.h3.r = false;
-        mhcVar.setCaptureSectionsDecoratorAllowed(true);
-        mhcVar.setOverScrollMode(0);
-        addView(mhcVar, n0f.c(-1.0f, -1));
-        mhcVar.setOnScrollListener(new ik1(this, neVar, (byte) 0));
-        t25 t25Var = lk1Var.x.d1;
-        if (t25Var != null) {
-            t25Var.b(mhcVar);
-        }
+    public jk1(vk1 vk1Var) {
+        this.a = vk1Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.h3.O(false);
+    public final void afterTextChanged(Editable editable) {
+        long parseLong;
+        vk1 vk1Var = this.a;
+        ak1 ak1Var = vk1Var.f1;
+        gu0 gu0Var = vk1Var.O0;
+        if (vk1Var.L0) {
+            return;
+        }
+        if (TextUtils.isEmpty(editable)) {
+            parseLong = 0;
+        } else {
+            parseLong = Long.parseLong(editable.toString());
+        }
+        vk1Var.N0 = parseLong;
+        long j = vk1Var.D0.amount;
+        int i = (parseLong > j ? 1 : (parseLong == j ? 0 : -1));
+        boolean z = true;
+        if (i > 0) {
+            vk1Var.N0 = j;
+            vk1Var.L0 = true;
+            gu0Var.setText(Long.toString(j));
+            gu0Var.setSelection(gu0Var.getText().length());
+            vk1Var.L0 = false;
+        }
+        if (vk1Var.N0 != vk1Var.D0.amount) {
+            z = false;
+        }
+        vk1Var.M0 = z;
+        bm.r(ak1Var);
+        ak1Var.run();
+        vk1Var.M0 = false;
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,79 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class et0 implements Runnable {
-    public final byte a = 2;
-    public final Object b;
-    public final long c;
-    public final int d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import org.json.JSONObject;
+public final class et0 implements SensorEventListener {
+    public long a;
+    public float[] b;
+    public float[] c;
+    public float[] d;
+    public final ft0 e;
 
-    public et0(int i, TLRPC.TL_error tL_error, ut0 ut0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, a00 a00Var, e eVar, long j) {
-        this.d = i;
-        this.b = tL_error;
-        this.e = ut0Var;
-        this.f = tL_inputCheckPasswordSRP;
-        this.h = twoStepVerificationActivity;
-        this.n = a00Var;
-        this.r = eVar;
-        this.c = j;
+    public et0(ft0 ft0Var) {
+        this.e = ft0Var;
+    }
+
+    public final void a() {
+        if (this.b != null) {
+            ft0 ft0Var = this.e;
+            if (ft0Var.k != null) {
+                this.a = System.currentTimeMillis();
+                float[] fArr = this.c;
+                if (fArr == null) {
+                    fArr = new float[9];
+                    this.c = fArr;
+                }
+                float[] fArr2 = this.d;
+                if (fArr2 == null) {
+                    fArr2 = new float[4];
+                    this.d = fArr2;
+                }
+                float[] fArr3 = this.b;
+                if (fArr3.length > 4) {
+                    System.arraycopy(fArr3, 0, fArr2, 0, 4);
+                    SensorManager.getRotationMatrixFromVector(this.c, this.d);
+                } else {
+                    SensorManager.getRotationMatrixFromVector(fArr, fArr3);
+                }
+                float[] fArr4 = new float[3];
+                SensorManager.getOrientation(this.c, fArr4);
+                try {
+                    JSONObject jSONObject = new JSONObject();
+                    jSONObject.put("absolute", false);
+                    jSONObject.put("alpha", -fArr4[0]);
+                    jSONObject.put("beta", -fArr4[1]);
+                    jSONObject.put("gamma", fArr4[2]);
+                    vw0 vw0Var = ft0Var.k;
+                    vw0Var.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
+                } catch (Exception unused) {
+                }
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.et0.run():void");
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        ft0 ft0Var = this.e;
+        ct0 ct0Var = ft0Var.s;
+        if (ct0Var != null) {
+            bm.r(ct0Var);
+            ft0Var.s = null;
+        }
+        if (!ft0Var.l && ft0Var.k != null) {
+            long currentTimeMillis = System.currentTimeMillis() - this.a;
+            long j = ft0Var.j;
+            if (currentTimeMillis < j) {
+                ct0 ct0Var2 = new ct0(this, (byte) 2);
+                ft0Var.s = ct0Var2;
+                bm.g3(ct0Var2, j - currentTimeMillis);
+                return;
+            }
+            if (sensorEvent.sensor.getType() == 15) {
+                this.b = sensorEvent.values;
+            }
+            a();
+        }
     }
 
-    public et0(br5 br5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
-        this.b = br5Var;
-        this.d = i;
-        this.e = str;
-        this.f = inputFile;
-        this.h = inputEncryptedFile;
-        this.n = bArr;
-        this.r = bArr2;
-        this.c = j;
-    }
-
-    public et0(TLObject tLObject, int i, wd wdVar, Context context, long j, nvb nvbVar, fv0 fv0Var, p pVar) {
-        this.b = tLObject;
-        this.d = i;
-        this.e = wdVar;
-        this.f = context;
-        this.c = j;
-        this.h = nvbVar;
-        this.n = fv0Var;
-        this.r = pVar;
-    }
-
-    public et0(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, ut0 ut0Var, a00 a00Var, int i) {
-        this.e = tL_error;
-        this.b = tLObject;
-        this.f = twoStepVerificationActivity;
-        this.h = eVar;
-        this.c = j;
-        this.n = ut0Var;
-        this.r = a00Var;
-        this.d = i;
-    }
-
-    public et0(LaunchActivity launchActivity, TLObject tLObject, int i, String str, String str2, TLRPC.User user, String str3, long j) {
-        this.e = launchActivity;
-        this.b = tLObject;
-        this.d = i;
-        this.f = str;
-        this.h = str2;
-        this.n = user;
-        this.r = str3;
-        this.c = j;
+    @Override
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

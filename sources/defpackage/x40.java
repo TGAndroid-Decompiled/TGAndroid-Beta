@@ -1,26 +1,9 @@
 package defpackage;
+
+import java.nio.ShortBuffer;
 public interface x40 {
-    void D0();
+    public static final kjf m = new kjf((byte) 18);
+    public static final edf o = new edf((byte) 28);
 
-    void E();
-
-    void H();
-
-    void J0(long j, int i, long j2);
-
-    void R(zj5 zj5Var);
-
-    void d(int i);
-
-    void f0();
-
-    void h(boolean z);
-
-    void m(long j);
-
-    void n0(Exception exc);
-
-    void r0();
-
-    void w(zj5 zj5Var);
+    void r(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3);
 }

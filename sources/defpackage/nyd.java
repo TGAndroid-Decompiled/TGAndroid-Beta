@@ -1,17 +1,74 @@
 package defpackage;
-public final class nyd implements nx7 {
-    public static final nyd a = new Object();
 
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)), 5)));
+import java.util.List;
+import java.util.Map;
+public abstract class nyd {
+    public static final String a(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
+        }
+        return sb.toString();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+    public static final void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                b(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                b(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            int i2 = 0;
+            for (int i3 = 0; i3 < i; i3++) {
+                sb.append(' ');
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                nwe nweVar = nwe.c;
+                sb.append(zhf.a(new nwe(((String) obj).getBytes(c2f.a))));
+                sb.append('\"');
+            } else if (obj instanceof nwe) {
+                sb.append(": \"");
+                sb.append(zhf.a((nwe) obj));
+                sb.append('\"');
+            } else if (obj instanceof j1f) {
+                sb.append(" {");
+                c((j1f) obj, sb, i + 2);
+                sb.append("\n");
+                while (i2 < i) {
+                    sb.append(' ');
+                    i2++;
+                }
+                sb.append("}");
+            } else if (obj instanceof Map.Entry) {
+                sb.append(" {");
+                Map.Entry entry2 = (Map.Entry) obj;
+                int i4 = i + 2;
+                b(sb, i4, "key", entry2.getKey());
+                b(sb, i4, "value", entry2.getValue());
+                sb.append("\n");
+                while (i2 < i) {
+                    sb.append(' ');
+                    i2++;
+                }
+                sb.append("}");
+            } else {
+                sb.append(": ");
+                sb.append(obj.toString());
+            }
         }
-        throw new ClassCastException();
+    }
+
+    public static void c(defpackage.j1f r13, java.lang.StringBuilder r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nyd.c(j1f, java.lang.StringBuilder, int):void");
     }
 }

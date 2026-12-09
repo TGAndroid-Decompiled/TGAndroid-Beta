@@ -1,59 +1,59 @@
 package defpackage;
-public final class ulc {
-    public static final int[] e = {31892, 34236, 39577, 42195, 48118, 51042, 55367, 58893, 63784, 68472, 70749, 76311, 79154, 84390, 87683, 92361, 96236, 102084, 102881, 110507, 110734, 117786, 119615, 126325, 127568, 133589, 136944, 141498, 145311, 150283, 152622, 158308, 161089, 167017};
-    public static final ulc[] f = a();
-    public final byte a;
-    public final int[] b;
-    public final ij0[] c;
-    public final int d;
 
-    public ulc(int i, int[] iArr, ij0... ij0VarArr) {
-        tlc[] tlcVarArr;
-        this.a = i;
-        this.b = iArr;
-        this.c = ij0VarArr;
-        ij0 ij0Var = ij0VarArr[0];
-        byte b = ij0Var.a;
-        int i2 = 0;
-        for (tlc tlcVar : (tlc[]) ij0Var.b) {
-            i2 += (tlcVar.b + b) * tlcVar.a;
-        }
-        this.d = i2;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class ulc extends c4 {
+    public static final Parcelable.Creator<ulc> CREATOR = new n3e((byte) 7);
+    public final String a;
+    public final String b;
+
+    public ulc(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    public static ulc[] a() {
-        return new ulc[]{new ulc(1, new int[0], new ij0(7, new tlc[]{new tlc(1, 19)}), new ij0(10, new tlc[]{new tlc(1, 16)}), new ij0(13, new tlc[]{new tlc(1, 13)}), new ij0(17, new tlc[]{new tlc(1, 9)})), new ulc(2, new int[]{6, 18}, new ij0(10, new tlc[]{new tlc(1, 34)}), new ij0(16, new tlc[]{new tlc(1, 28)}), new ij0(22, new tlc[]{new tlc(1, 22)}), new ij0(28, new tlc[]{new tlc(1, 16)})), new ulc(3, new int[]{6, 22}, new ij0(15, new tlc[]{new tlc(1, 55)}), new ij0(26, new tlc[]{new tlc(1, 44)}), new ij0(18, new tlc[]{new tlc(2, 17)}), new ij0(22, new tlc[]{new tlc(2, 13)})), new ulc(4, new int[]{6, 26}, new ij0(20, new tlc[]{new tlc(1, 80)}), new ij0(18, new tlc[]{new tlc(2, 32)}), new ij0(26, new tlc[]{new tlc(2, 24)}), new ij0(16, new tlc[]{new tlc(4, 9)})), new ulc(5, new int[]{6, 30}, new ij0(26, new tlc[]{new tlc(1, 108)}), new ij0(24, new tlc[]{new tlc(2, 43)}), new ij0(18, new tlc[]{new tlc(2, 15), new tlc(2, 16)}), new ij0(22, new tlc[]{new tlc(2, 11), new tlc(2, 12)})), new ulc(6, new int[]{6, 34}, new ij0(18, new tlc[]{new tlc(2, 68)}), new ij0(16, new tlc[]{new tlc(4, 27)}), new ij0(24, new tlc[]{new tlc(4, 19)}), new ij0(28, new tlc[]{new tlc(4, 15)})), new ulc(7, new int[]{6, 22, 38}, new ij0(20, new tlc[]{new tlc(2, 78)}), new ij0(18, new tlc[]{new tlc(4, 31)}), new ij0(18, new tlc[]{new tlc(2, 14), new tlc(4, 15)}), new ij0(26, new tlc[]{new tlc(4, 13), new tlc(1, 14)})), new ulc(8, new int[]{6, 24, 42}, new ij0(24, new tlc[]{new tlc(2, 97)}), new ij0(22, new tlc[]{new tlc(2, 38), new tlc(2, 39)}), new ij0(22, new tlc[]{new tlc(4, 18), new tlc(2, 19)}), new ij0(26, new tlc[]{new tlc(4, 14), new tlc(2, 15)})), new ulc(9, new int[]{6, 26, 46}, new ij0(30, new tlc[]{new tlc(2, 116)}), new ij0(22, new tlc[]{new tlc(3, 36), new tlc(2, 37)}), new ij0(20, new tlc[]{new tlc(4, 16), new tlc(4, 17)}), new ij0(24, new tlc[]{new tlc(4, 12), new tlc(4, 13)})), new ulc(10, new int[]{6, 28, 50}, new ij0(18, new tlc[]{new tlc(2, 68), new tlc(2, 69)}), new ij0(26, new tlc[]{new tlc(4, 43), new tlc(1, 44)}), new ij0(24, new tlc[]{new tlc(6, 19), new tlc(2, 20)}), new ij0(28, new tlc[]{new tlc(6, 15), new tlc(2, 16)})), new ulc(11, new int[]{6, 30, 54}, new ij0(20, new tlc[]{new tlc(4, 81)}), new ij0(30, new tlc[]{new tlc(1, 50), new tlc(4, 51)}), new ij0(28, new tlc[]{new tlc(4, 22), new tlc(4, 23)}), new ij0(24, new tlc[]{new tlc(3, 12), new tlc(8, 13)})), new ulc(12, new int[]{6, 32, 58}, new ij0(24, new tlc[]{new tlc(2, 92), new tlc(2, 93)}), new ij0(22, new tlc[]{new tlc(6, 36), new tlc(2, 37)}), new ij0(26, new tlc[]{new tlc(4, 20), new tlc(6, 21)}), new ij0(28, new tlc[]{new tlc(7, 14), new tlc(4, 15)})), new ulc(13, new int[]{6, 34, 62}, new ij0(26, new tlc[]{new tlc(4, 107)}), new ij0(22, new tlc[]{new tlc(8, 37), new tlc(1, 38)}), new ij0(24, new tlc[]{new tlc(8, 20), new tlc(4, 21)}), new ij0(22, new tlc[]{new tlc(12, 11), new tlc(4, 12)})), new ulc(14, new int[]{6, 26, 46, 66}, new ij0(30, new tlc[]{new tlc(3, 115), new tlc(1, 116)}), new ij0(24, new tlc[]{new tlc(4, 40), new tlc(5, 41)}), new ij0(20, new tlc[]{new tlc(11, 16), new tlc(5, 17)}), new ij0(24, new tlc[]{new tlc(11, 12), new tlc(5, 13)})), new ulc(15, new int[]{6, 26, 48, 70}, new ij0(22, new tlc[]{new tlc(5, 87), new tlc(1, 88)}), new ij0(24, new tlc[]{new tlc(5, 41), new tlc(5, 42)}), new ij0(30, new tlc[]{new tlc(5, 24), new tlc(7, 25)}), new ij0(24, new tlc[]{new tlc(11, 12), new tlc(7, 13)})), new ulc(16, new int[]{6, 26, 50, 74}, new ij0(24, new tlc[]{new tlc(5, 98), new tlc(1, 99)}), new ij0(28, new tlc[]{new tlc(7, 45), new tlc(3, 46)}), new ij0(24, new tlc[]{new tlc(15, 19), new tlc(2, 20)}), new ij0(30, new tlc[]{new tlc(3, 15), new tlc(13, 16)})), new ulc(17, new int[]{6, 30, 54, 78}, new ij0(28, new tlc[]{new tlc(1, 107), new tlc(5, 108)}), new ij0(28, new tlc[]{new tlc(10, 46), new tlc(1, 47)}), new ij0(28, new tlc[]{new tlc(1, 22), new tlc(15, 23)}), new ij0(28, new tlc[]{new tlc(2, 14), new tlc(17, 15)})), new ulc(18, new int[]{6, 30, 56, 82}, new ij0(30, new tlc[]{new tlc(5, 120), new tlc(1, 121)}), new ij0(26, new tlc[]{new tlc(9, 43), new tlc(4, 44)}), new ij0(28, new tlc[]{new tlc(17, 22), new tlc(1, 23)}), new ij0(28, new tlc[]{new tlc(2, 14), new tlc(19, 15)})), new ulc(19, new int[]{6, 30, 58, 86}, new ij0(28, new tlc[]{new tlc(3, 113), new tlc(4, 114)}), new ij0(26, new tlc[]{new tlc(3, 44), new tlc(11, 45)}), new ij0(26, new tlc[]{new tlc(17, 21), new tlc(4, 22)}), new ij0(26, new tlc[]{new tlc(9, 13), new tlc(16, 14)})), new ulc(20, new int[]{6, 34, 62, 90}, new ij0(28, new tlc[]{new tlc(3, 107), new tlc(5, 108)}), new ij0(26, new tlc[]{new tlc(3, 41), new tlc(13, 42)}), new ij0(30, new tlc[]{new tlc(15, 24), new tlc(5, 25)}), new ij0(28, new tlc[]{new tlc(15, 15), new tlc(10, 16)})), new ulc(21, new int[]{6, 28, 50, 72, 94}, new ij0(28, new tlc[]{new tlc(4, 116), new tlc(4, 117)}), new ij0(26, new tlc[]{new tlc(17, 42)}), new ij0(28, new tlc[]{new tlc(17, 22), new tlc(6, 23)}), new ij0(30, new tlc[]{new tlc(19, 16), new tlc(6, 17)})), new ulc(22, new int[]{6, 26, 50, 74, 98}, new ij0(28, new tlc[]{new tlc(2, 111), new tlc(7, 112)}), new ij0(28, new tlc[]{new tlc(17, 46)}), new ij0(30, new tlc[]{new tlc(7, 24), new tlc(16, 25)}), new ij0(24, new tlc[]{new tlc(34, 13)})), new ulc(23, new int[]{6, 30, 54, 78, 102}, new ij0(30, new tlc[]{new tlc(4, 121), new tlc(5, 122)}), new ij0(28, new tlc[]{new tlc(4, 47), new tlc(14, 48)}), new ij0(30, new tlc[]{new tlc(11, 24), new tlc(14, 25)}), new ij0(30, new tlc[]{new tlc(16, 15), new tlc(14, 16)})), new ulc(24, new int[]{6, 28, 54, 80, 106}, new ij0(30, new tlc[]{new tlc(6, 117), new tlc(4, 118)}), new ij0(28, new tlc[]{new tlc(6, 45), new tlc(14, 46)}), new ij0(30, new tlc[]{new tlc(11, 24), new tlc(16, 25)}), new ij0(30, new tlc[]{new tlc(30, 16), new tlc(2, 17)})), new ulc(25, new int[]{6, 32, 58, 84, 110}, new ij0(26, new tlc[]{new tlc(8, 106), new tlc(4, 107)}), new ij0(28, new tlc[]{new tlc(8, 47), new tlc(13, 48)}), new ij0(30, new tlc[]{new tlc(7, 24), new tlc(22, 25)}), new ij0(30, new tlc[]{new tlc(22, 15), new tlc(13, 16)})), new ulc(26, new int[]{6, 30, 58, 86, 114}, new ij0(28, new tlc[]{new tlc(10, 114), new tlc(2, 115)}), new ij0(28, new tlc[]{new tlc(19, 46), new tlc(4, 47)}), new ij0(28, new tlc[]{new tlc(28, 22), new tlc(6, 23)}), new ij0(30, new tlc[]{new tlc(33, 16), new tlc(4, 17)})), new ulc(27, new int[]{6, 34, 62, 90, 118}, new ij0(30, new tlc[]{new tlc(8, 122), new tlc(4, 123)}), new ij0(28, new tlc[]{new tlc(22, 45), new tlc(3, 46)}), new ij0(30, new tlc[]{new tlc(8, 23), new tlc(26, 24)}), new ij0(30, new tlc[]{new tlc(12, 15), new tlc(28, 16)})), new ulc(28, new int[]{6, 26, 50, 74, 98, 122}, new ij0(30, new tlc[]{new tlc(3, 117), new tlc(10, 118)}), new ij0(28, new tlc[]{new tlc(3, 45), new tlc(23, 46)}), new ij0(30, new tlc[]{new tlc(4, 24), new tlc(31, 25)}), new ij0(30, new tlc[]{new tlc(11, 15), new tlc(31, 16)})), new ulc(29, new int[]{6, 30, 54, 78, 102, 126}, new ij0(30, new tlc[]{new tlc(7, 116), new tlc(7, 117)}), new ij0(28, new tlc[]{new tlc(21, 45), new tlc(7, 46)}), new ij0(30, new tlc[]{new tlc(1, 23), new tlc(37, 24)}), new ij0(30, new tlc[]{new tlc(19, 15), new tlc(26, 16)})), new ulc(30, new int[]{6, 26, 52, 78, 104, 130}, new ij0(30, new tlc[]{new tlc(5, 115), new tlc(10, 116)}), new ij0(28, new tlc[]{new tlc(19, 47), new tlc(10, 48)}), new ij0(30, new tlc[]{new tlc(15, 24), new tlc(25, 25)}), new ij0(30, new tlc[]{new tlc(23, 15), new tlc(25, 16)})), new ulc(31, new int[]{6, 30, 56, 82, 108, 134}, new ij0(30, new tlc[]{new tlc(13, 115), new tlc(3, 116)}), new ij0(28, new tlc[]{new tlc(2, 46), new tlc(29, 47)}), new ij0(30, new tlc[]{new tlc(42, 24), new tlc(1, 25)}), new ij0(30, new tlc[]{new tlc(23, 15), new tlc(28, 16)})), new ulc(32, new int[]{6, 34, 60, 86, 112, 138}, new ij0(30, new tlc[]{new tlc(17, 115)}), new ij0(28, new tlc[]{new tlc(10, 46), new tlc(23, 47)}), new ij0(30, new tlc[]{new tlc(10, 24), new tlc(35, 25)}), new ij0(30, new tlc[]{new tlc(19, 15), new tlc(35, 16)})), new ulc(33, new int[]{6, 30, 58, 86, 114, 142}, new ij0(30, new tlc[]{new tlc(17, 115), new tlc(1, 116)}), new ij0(28, new tlc[]{new tlc(14, 46), new tlc(21, 47)}), new ij0(30, new tlc[]{new tlc(29, 24), new tlc(19, 25)}), new ij0(30, new tlc[]{new tlc(11, 15), new tlc(46, 16)})), new ulc(34, new int[]{6, 34, 62, 90, 118, 146}, new ij0(30, new tlc[]{new tlc(13, 115), new tlc(6, 116)}), new ij0(28, new tlc[]{new tlc(14, 46), new tlc(23, 47)}), new ij0(30, new tlc[]{new tlc(44, 24), new tlc(7, 25)}), new ij0(30, new tlc[]{new tlc(59, 16), new tlc(1, 17)})), new ulc(35, new int[]{6, 30, 54, 78, 102, 126, 150}, new ij0(30, new tlc[]{new tlc(12, 121), new tlc(7, 122)}), new ij0(28, new tlc[]{new tlc(12, 47), new tlc(26, 48)}), new ij0(30, new tlc[]{new tlc(39, 24), new tlc(14, 25)}), new ij0(30, new tlc[]{new tlc(22, 15), new tlc(41, 16)})), new ulc(36, new int[]{6, 24, 50, 76, 102, 128, 154}, new ij0(30, new tlc[]{new tlc(6, 121), new tlc(14, 122)}), new ij0(28, new tlc[]{new tlc(6, 47), new tlc(34, 48)}), new ij0(30, new tlc[]{new tlc(46, 24), new tlc(10, 25)}), new ij0(30, new tlc[]{new tlc(2, 15), new tlc(64, 16)})), new ulc(37, new int[]{6, 28, 54, 80, 106, 132, 158}, new ij0(30, new tlc[]{new tlc(17, 122), new tlc(4, 123)}), new ij0(28, new tlc[]{new tlc(29, 46), new tlc(14, 47)}), new ij0(30, new tlc[]{new tlc(49, 24), new tlc(10, 25)}), new ij0(30, new tlc[]{new tlc(24, 15), new tlc(46, 16)})), new ulc(38, new int[]{6, 32, 58, 84, 110, 136, 162}, new ij0(30, new tlc[]{new tlc(4, 122), new tlc(18, 123)}), new ij0(28, new tlc[]{new tlc(13, 46), new tlc(32, 47)}), new ij0(30, new tlc[]{new tlc(48, 24), new tlc(14, 25)}), new ij0(30, new tlc[]{new tlc(42, 15), new tlc(32, 16)})), new ulc(39, new int[]{6, 26, 54, 82, 110, 138, 166}, new ij0(30, new tlc[]{new tlc(20, 117), new tlc(4, 118)}), new ij0(28, new tlc[]{new tlc(40, 47), new tlc(7, 48)}), new ij0(30, new tlc[]{new tlc(43, 24), new tlc(22, 25)}), new ij0(30, new tlc[]{new tlc(10, 15), new tlc(67, 16)})), new ulc(40, new int[]{6, 30, 58, 86, 114, 142, 170}, new ij0(30, new tlc[]{new tlc(19, 118), new tlc(6, 119)}), new ij0(28, new tlc[]{new tlc(18, 47), new tlc(31, 48)}), new ij0(30, new tlc[]{new tlc(34, 24), new tlc(34, 25)}), new ij0(30, new tlc[]{new tlc(20, 15), new tlc(61, 16)}))};
-    }
-
-    public static ulc b(int i) {
-        int i2 = Integer.MAX_VALUE;
-        int i3 = 0;
-        for (int i4 = 0; i4 < 34; i4++) {
-            int i5 = e[i4];
-            if (i5 == i) {
-                return c(i4 + 7);
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            String str = this.a;
+            if (str != null) {
+                jSONObject.put("adTagUrl", str);
             }
-            int bitCount = Integer.bitCount(i5 ^ i);
-            if (bitCount < i2) {
-                i3 = i4 + 7;
-                i2 = bitCount;
+            String str2 = this.b;
+            if (str2 != null) {
+                jSONObject.put("adsResponse", str2);
             }
+        } catch (JSONException unused) {
         }
-        if (i2 <= 3) {
-            return c(i3);
-        }
-        return null;
+        return jSONObject;
     }
 
-    public static ulc c(int i) {
-        if (i >= 1 && i <= 40) {
-            return f[i - 1];
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        hb8.i();
-        return null;
+        if (!(obj instanceof ulc)) {
+            return false;
+        }
+        ulc ulcVar = (ulc) obj;
+        if (bf1.d(this.a, ulcVar.a) && bf1.d(this.b, ulcVar.b)) {
+            return true;
+        }
+        return false;
     }
 
-    public final String toString() {
-        return String.valueOf((int) this.a);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.l(parcel, 2, this.a);
+        r7f.l(parcel, 3, this.b);
+        r7f.s(parcel, r);
     }
 }

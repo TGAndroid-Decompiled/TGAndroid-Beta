@@ -1,26 +1,45 @@
 package defpackage;
+public abstract class emc extends dmc {
+    public l98[] a;
+    public String b;
+    public int c;
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
-public final class emc implements Runnable {
-    public final byte a;
-    public final VideoCapturerDevice b;
-
-    public emc(VideoCapturerDevice videoCapturerDevice, byte b) {
-        this.a = b;
-        this.b = videoCapturerDevice;
+    public emc(emc emcVar) {
+        this.a = null;
+        this.c = 0;
+        this.b = emcVar.b;
+        this.a = x4f.e(emcVar.a);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                videoCapturerDevice.lambda$onDestroy$8();
-                return;
-            default:
-                videoCapturerDevice.lambda$onDestroy$9();
-                return;
+    public l98[] getPathData() {
+        return this.a;
+    }
+
+    public String getPathName() {
+        return this.b;
+    }
+
+    public void setPathData(l98[] l98VarArr) {
+        if (!x4f.a(this.a, l98VarArr)) {
+            this.a = x4f.e(l98VarArr);
+            return;
         }
+        l98[] l98VarArr2 = this.a;
+        for (int i = 0; i < l98VarArr.length; i++) {
+            l98VarArr2[i].a = l98VarArr[i].a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = l98VarArr[i].b;
+                if (i2 < fArr.length) {
+                    l98VarArr2[i].b[i2] = fArr[i2];
+                    i2++;
+                }
+            }
+        }
+    }
+
+    public emc() {
+        this.a = null;
+        this.c = 0;
     }
 }

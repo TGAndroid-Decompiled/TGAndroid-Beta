@@ -1,34 +1,68 @@
 package defpackage;
-public final class ska extends qp {
-    public final byte c;
-    public final qla d;
 
-    public ska(qla qlaVar, byte b) {
-        this.c = b;
-        this.d = qlaVar;
+import android.content.Context;
+import android.view.View;
+public final class ska extends View {
+    public int a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+
+    public ska(Context context, op9 op9Var) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.a = 12;
+        int i = this.b;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
+        }
+    }
+
+    private int getBackgroundResId() {
+        boolean z = this.c;
+        boolean z2 = this.d;
+        if (z) {
+            if (z2) {
+                return 2131231235;
+            }
+            return 2131231236;
+        } else if (z2) {
+            return 2131231237;
+        } else {
+            return 2131232823;
+        }
     }
 
     @Override
-    public final int i(int i) {
-        byte b = this.c;
-        qla qlaVar = this.d;
-        switch (b) {
-            case 0:
-                if (i != 0) {
-                    return 1;
-                }
-                return qlaVar.y1.J;
-            case 1:
-                nla nlaVar = qlaVar.D1;
-                if (i != nlaVar.x && i != nlaVar.y && i != nlaVar.E && i != nlaVar.G && nlaVar.d(i) != 0) {
-                    return 1;
-                }
-                return 4;
-            default:
-                if (i != 0) {
-                    return 1;
-                }
-                return qlaVar.z1.J;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(this.a), 1073741824));
+    }
+
+    public void setSize(int i) {
+        this.a = i;
+    }
+
+    public ska(Context context, Object obj) {
+        this(context, (op9) null);
+    }
+
+    public ska(Context context) {
+        this(context, (op9) null);
+    }
+
+    public ska(Context context, int i, int i2) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.b = i;
+        this.a = 12;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
         }
     }
 }

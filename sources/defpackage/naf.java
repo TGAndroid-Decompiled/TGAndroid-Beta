@@ -1,24 +1,17 @@
 package defpackage;
+public final class naf implements sy7 {
+    public static final naf a = new Object();
 
-import java.util.Arrays;
-public final class naf {
-    public final Float a;
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof naf)) {
-            return false;
-        }
-        naf nafVar = (naf) obj;
-        if (o3f.a(null, null) && o3f.a(this.a, nafVar.a) && o3f.a(null, null)) {
-            return true;
-        }
-        return false;
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

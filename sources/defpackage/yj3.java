@@ -1,87 +1,79 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class yj3 extends l96 {
-    public boolean I;
-    public boolean J;
-    public ValueAnimator K;
-    public final wl3 L;
-    public final xl3 M;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+public final class yj3 implements RequestDelegate {
+    public final byte a = 0;
+    public final long b;
+    public final zu7 c;
+    public final Object d;
+    public final Object e;
+    public final TLObject f;
+    public final Object g;
 
-    public yj3(xl3 xl3Var, wl3 wl3Var) {
-        this.M = xl3Var;
-        this.L = wl3Var;
+    public yj3(bm3 bm3Var, de deVar, TLRPC.User user, TLRPC.Chat chat, long j, TLRPC.TL_messages_checkHistoryImportPeer tL_messages_checkHistoryImportPeer) {
+        this.c = bm3Var;
+        this.d = deVar;
+        this.e = user;
+        this.f = chat;
+        this.b = j;
+        this.g = tL_messages_checkHistoryImportPeer;
     }
 
     @Override
-    public final int Q0() {
-        wl3 wl3Var = this.L;
-        if (wl3Var.s == 0 && this.M.x3() && wl3Var.w == 2) {
-            return 1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void a0(ij2 ij2Var, bf9 bf9Var) {
-        boolean z = j21.a;
-        try {
-            super.a0(ij2Var, bf9Var);
-        } catch (IndexOutOfBoundsException e) {
-            if4.g(e, true);
-            ul.e3(new xj3(this.L, (byte) 0));
-        }
-    }
-
-    @Override
-    public final void a1(View view, View view2, int i, int i2) {
-        this.I = true;
-        super.a1(view, view2, i, i2);
-        this.I = false;
-    }
-
-    @Override
-    public final void e0() {
-        ValueAnimator valueAnimator = this.K;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.K.cancel();
-        }
-        wl3 wl3Var = this.L;
-        if (wl3Var.a.getScrollState() != 1) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.M.U, 0.0f);
-            this.K = ofFloat;
-            ofFloat.addUpdateListener(new zk(this, wl3Var, (byte) 14));
-            this.K.addListener(new ji2(this, (byte) 9));
-            this.K.setDuration(200L);
-            this.K.setInterpolator(n63.f);
-            this.K.start();
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.g;
+        TLObject tLObject2 = this.f;
+        Object obj2 = this.d;
+        Object obj3 = this.e;
+        zu7 zu7Var = this.c;
+        switch (b) {
+            case 0:
+                bm.f3(new nj3((bm3) zu7Var, (de) obj2, tLObject, (TLRPC.User) obj3, (TLRPC.Chat) tLObject2, this.b, tL_error, (TLRPC.TL_messages_checkHistoryImportPeer) obj));
+                return;
+            case 1:
+                xi7 xi7Var = (xi7) zu7Var;
+                Runnable runnable = (Runnable) obj2;
+                e eVar = (e) obj3;
+                TLRPC.TL_messages_editChatAdmin tL_messages_editChatAdmin = (TLRPC.TL_messages_editChatAdmin) tLObject2;
+                ji7 ji7Var = (ji7) obj;
+                if (tL_error == null) {
+                    bm.g3(new pg7(xi7Var, this.b, runnable, (byte) 0), 1000L);
+                    return;
+                }
+                bm.f3(new nf7(xi7Var, tL_error, eVar, tL_messages_editChatAdmin, (byte) 3));
+                if (ji7Var != null) {
+                    bm.f3(new qg7(ji7Var, tL_error, (byte) 0));
+                    return;
+                }
+                return;
+            default:
+                h3b h3bVar = (h3b) zu7Var;
+                h3bVar.getClass();
+                bm.f3(new nj3(h3bVar, (u11) obj3, (de) obj2, tLObject, (TL_stars.TL_starGiftUnique) tLObject2, tL_error, this.b, (CharSequence) obj));
+                return;
         }
     }
 
-    @Override
-    public final void g1(int i, int i2) {
-        if (this.I) {
-            i2 -= this.L.a.getPaddingTop();
-        }
-        super.g1(i, i2);
+    public yj3(xi7 xi7Var, long j, Runnable runnable, e eVar, TLRPC.TL_messages_editChatAdmin tL_messages_editChatAdmin, ji7 ji7Var) {
+        this.c = xi7Var;
+        this.b = j;
+        this.d = runnable;
+        this.e = eVar;
+        this.f = tL_messages_editChatAdmin;
+        this.g = ji7Var;
     }
 
-    @Override
-    public final int n0(int r23, defpackage.ij2 r24, defpackage.bf9 r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yj3.n0(int, ij2, bf9):int");
-    }
-
-    @Override
-    public final void u0(RecyclerView recyclerView, bf9 bf9Var, int i) {
-        if (this.M.x3() && i == 1) {
-            super.u0(recyclerView, bf9Var, i);
-            return;
-        }
-        n96 n96Var = new n96(recyclerView.getContext(), 0);
-        n96Var.a = i;
-        v0(n96Var);
+    public yj3(h3b h3bVar, u11 u11Var, de deVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, CharSequence charSequence) {
+        this.c = h3bVar;
+        this.e = u11Var;
+        this.d = deVar;
+        this.f = tL_starGiftUnique;
+        this.b = j;
+        this.g = charSequence;
     }
 }

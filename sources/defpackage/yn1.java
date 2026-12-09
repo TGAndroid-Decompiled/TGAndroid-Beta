@@ -1,51 +1,45 @@
 package defpackage;
-
-import android.content.Context;
-import android.text.style.CharacterStyle;
 public final class yn1 implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final byte c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+    public final byte a;
+    public final kw1 b;
+    public final j2a c;
+    public final String d;
 
-    public yn1(gw1 gw1Var, int i, int i2, CharacterStyle characterStyle, qd2 qd2Var) {
-        this.d = gw1Var;
-        this.b = i;
-        this.c = i2;
-        this.e = characterStyle;
-        this.f = qd2Var;
+    public yn1(kw1 kw1Var, j2a j2aVar, String str, byte b) {
+        this.a = b;
+        this.b = kw1Var;
+        this.c = j2aVar;
+        this.d = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        Object obj = this.f;
-        byte b2 = this.c;
-        int i = this.b;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        String str = this.d;
+        j2a j2aVar = this.c;
+        kw1 kw1Var = this.b;
         switch (b) {
             case 0:
-                gw1 gw1Var = (gw1) obj3;
-                gw1Var.uc = i;
-                gw1Var.vc = b2;
-                gw1Var.wc = (CharacterStyle) obj2;
-                ((qd2) obj).invalidate();
+                j2aVar.dismiss();
+                bm.g(str);
+                m41.b0(kw1Var).i(kh6.M0(2131746001, null)).j();
+                return;
+            case 1:
+                kw1Var.getClass();
+                j2aVar.dismiss();
+                bm.g(str);
+                m41.b0(kw1Var).i(kh6.M0(2131742785, null)).j();
+                return;
+            case 2:
+                j2aVar.dismiss();
+                bm.g("@".concat(str));
+                m41.b0(kw1Var).i(kh6.M0(2131743253, null)).j();
                 return;
             default:
-                zyc zycVar = (zyc) obj;
-                ul.e3(new azc((dzc) obj3, new yyc(((Context) obj2).getApplicationContext(), i, b2, zycVar), zycVar, (byte) 0));
+                j2aVar.dismiss();
+                bm.g(str);
+                m41.b0(kw1Var).i(kh6.M0(2131752527, null)).j();
                 return;
         }
-    }
-
-    public yn1(dzc dzcVar, Context context, int i, int i2, zyc zycVar) {
-        this.d = dzcVar;
-        this.e = context;
-        this.b = i;
-        this.c = i2;
-        this.f = zycVar;
     }
 }

@@ -1,5 +1,12 @@
 package defpackage;
 
-import android.support.v4.media.session.a;
-public final class ot6 extends a {
+import java.io.File;
+public final class ot6 extends File {
+    @Override
+    public final boolean delete() {
+        if (o21.a) {
+            mf4.d("delete voice file");
+        }
+        return super.delete();
+    }
 }

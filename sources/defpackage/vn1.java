@@ -1,58 +1,75 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class vn1 implements Runnable {
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class vn1 implements ub9, vd {
     public final byte a;
-    public final boolean[] b;
+    public final kw1 b;
+    public final pa7 c;
 
-    public vn1(boolean[] zArr, byte b) {
+    public vn1(kw1 kw1Var, pa7 pa7Var, byte b) {
         this.a = b;
-        this.b = zArr;
+        this.b = kw1Var;
+        this.c = pa7Var;
     }
 
     @Override
-    public final void run() {
+    public final void i(long j, TLRPC.MessagePeerReaction messagePeerReaction) {
         byte b = this.a;
-        boolean[] zArr = this.b;
+        pa7 pa7Var = this.c;
+        kw1 kw1Var = this.b;
         switch (b) {
             case 0:
-                zArr[0] = true;
-                return;
-            case 1:
-                so3[] so3VarArr = DictationAsr.a;
-                zArr[0] = true;
-                return;
-            case 2:
-                so3[] so3VarArr2 = DictationAsr.a;
-                zArr[0] = true;
-                return;
-            case 3:
-                zArr[0] = true;
-                return;
-            case 4:
-                zArr[0] = true;
-                return;
-            case 5:
-                zArr[0] = true;
-                return;
-            case 6:
-                zArr[0] = true;
-                return;
-            case 7:
-                zArr[0] = true;
-                return;
-            case 8:
-                if (!zArr[0]) {
-                    SharedPreferences e1 = qh7.e1();
-                    e1.edit().putInt("showchattagsinfo", e1.getInt("showchattagsinfo", 3) - 1).apply();
-                    zArr[0] = true;
-                    return;
+                kw1Var.getClass();
+                Bundle bundle = new Bundle();
+                if (j > 0) {
+                    bundle.putLong("user_id", j);
+                } else {
+                    bundle.putLong("chat_id", -j);
                 }
+                if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
+                    bundle.putInt("report_reaction_message_id", pa7Var.f1());
+                    bundle.putLong("report_reaction_from_dialog_id", kw1Var.l6);
+                }
+                kw1Var.presentFragment(new ProfileActivity(bundle, null));
+                kw1Var.M5(true);
                 return;
             default:
-                zArr[0] = true;
+                Bundle bundle2 = new Bundle();
+                if (j > 0) {
+                    bundle2.putLong("user_id", j);
+                } else {
+                    bundle2.putLong("chat_id", -j);
+                }
+                if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
+                    bundle2.putInt("report_reaction_message_id", pa7Var.f1());
+                    bundle2.putLong("report_reaction_from_dialog_id", kw1Var.l6);
+                }
+                kw1Var.presentFragment(new ProfileActivity(bundle2, null));
+                kw1Var.M5(true);
                 return;
         }
+    }
+
+    @Override
+    public final void m(de deVar, int i) {
+        kw1 kw1Var = this.b;
+        de[] deVarArr = {new de(3, kw1Var.Da, kw1Var.getParentActivity())};
+        TLRPC.TL_messages_editMessage tL_messages_editMessage = new TLRPC.TL_messages_editMessage();
+        pa7 pa7Var = this.c;
+        TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
+        TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
+        tL_inputMediaPoll.poll = tL_poll;
+        TLRPC.Poll poll = ((TLRPC.TL_messageMediaPoll) pa7Var.k.media).poll;
+        tL_poll.id = poll.id;
+        tL_poll.question = poll.question;
+        tL_poll.answers = poll.answers;
+        tL_poll.closed = true;
+        tL_messages_editMessage.media = tL_inputMediaPoll;
+        tL_messages_editMessage.peer = kw1Var.getMessagesController().j1(kw1Var.l6);
+        tL_messages_editMessage.id = pa7Var.f1();
+        tL_messages_editMessage.flags |= 16384;
+        bm.g3(new ko1(kw1Var, deVarArr, kw1Var.getConnectionsManager().sendRequest(tL_messages_editMessage, new no0(kw1Var, deVarArr, tL_messages_editMessage, (byte) 16)), (byte) 2), 500L);
     }
 }

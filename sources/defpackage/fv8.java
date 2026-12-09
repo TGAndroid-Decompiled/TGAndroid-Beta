@@ -1,44 +1,35 @@
 package defpackage;
-public final class fv8 {
-    public static final ev8 Companion = new Object();
-    public final int a;
-    public final String b;
 
-    public fv8(int i, int i2, String str) {
-        if (3 == (i & 3)) {
-            this.a = i2;
-            this.b = str;
-            return;
-        }
-        p4f.a(i, 3, dv8.a.d());
-        throw null;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
+public final class fv8 implements Runnable {
+    public final byte a;
+    public final PrivacyControlActivity b;
+
+    public fv8(PrivacyControlActivity privacyControlActivity, byte b) {
+        this.a = b;
+        this.b = privacyControlActivity;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        PrivacyControlActivity privacyControlActivity = this.b;
+        switch (b) {
+            case 0:
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                return;
+            case 1:
+                privacyControlActivity.G0();
+                return;
+            case 2:
+                privacyControlActivity.getClass();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                return;
+            default:
+                privacyControlActivity.getClass();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                return;
         }
-        if (!(obj instanceof fv8)) {
-            return false;
-        }
-        fv8 fv8Var = (fv8) obj;
-        if (this.a == fv8Var.a && dw5.a(this.b, fv8Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a * 31);
-    }
-
-    public final String toString() {
-        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
-    }
-
-    public fv8(int i, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
     }
 }

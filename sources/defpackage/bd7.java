@@ -1,25 +1,37 @@
 package defpackage;
-public final class bd7 implements Runnable {
-    public final byte a;
-    public final qh7 b;
-    public final long c;
-    public final int d;
-    public final boolean e;
-    public final int f;
-    public final int h;
 
-    public bd7(qh7 qh7Var, long j, int i, boolean z, int i2, int i3, byte b) {
-        this.a = b;
-        this.b = qh7Var;
-        this.c = j;
-        this.d = i;
-        this.e = z;
-        this.f = i2;
-        this.h = i3;
+import org.telegram.tgnet.TLRPC;
+public final class bd7 {
+    public final ik a;
+    public final long b;
+
+    public bd7(ik ikVar, long j) {
+        this.a = ikVar;
+        this.b = j;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bd7.run():void");
+    public static bd7 a() {
+        return new bd7(ik.h(0L, jk.a), 0L);
+    }
+
+    public static bd7 b(TLRPC.SuggestedPost suggestedPost) {
+        if (suggestedPost == null) {
+            return a();
+        }
+        return new bd7(ik.m(suggestedPost.price), suggestedPost.schedule_date);
+    }
+
+    public final TLRPC.SuggestedPost c() {
+        TLRPC.SuggestedPost suggestedPost = new TLRPC.SuggestedPost();
+        ik ikVar = this.a;
+        if (ikVar != null && !ikVar.l()) {
+            suggestedPost.price = ikVar.q();
+        }
+        long j = this.b;
+        if (j > 0) {
+            suggestedPost.schedule_date = (int) j;
+            suggestedPost.flags |= 1;
+        }
+        return suggestedPost;
     }
 }

@@ -1,160 +1,207 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
-public final class ou extends r5d {
-    public final o C0;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.c;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class ou implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final int d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public ou(o oVar, Activity activity) {
-        super(activity);
-        this.C0 = oVar;
+    public ou(de deVar, u11 u11Var, TLObject tLObject, int i, Activity activity, TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug, TLRPC.TL_error tL_error) {
+        this.a = (byte) 8;
+        this.e = deVar;
+        this.f = u11Var;
+        this.c = tLObject;
+        this.d = i;
+        this.b = activity;
+        this.h = tL_inputGroupCallSlug;
+        this.n = tL_error;
     }
 
     @Override
-    public final d6d getInstantViewLoader() {
-        m mVar = this.C0.v0[0];
-        if (!mVar.e()) {
-            d6d d6dVar = mVar.F;
-            if (d6dVar != null) {
-                d6dVar.a();
-                d6d d6dVar2 = mVar.F;
-                TLRPC.TL_webPage tL_webPage = d6dVar2.j;
-                if (tL_webPage != null) {
-                    f6d.o(tL_webPage);
-                    d6dVar2.j = null;
-                }
-                mVar.F = null;
-                return null;
-            }
-        } else {
-            qw0 webView = mVar.getWebView();
-            d6d d6dVar3 = mVar.F;
-            if (webView == null) {
-                if (d6dVar3 != null) {
-                    d6dVar3.a();
-                    d6d d6dVar4 = mVar.F;
-                    TLRPC.TL_webPage tL_webPage2 = d6dVar4.j;
-                    if (tL_webPage2 != null) {
-                        f6d.o(tL_webPage2);
-                        d6dVar4.j = null;
-                    }
-                    mVar.F = null;
-                }
-            } else if (d6dVar3 != null && (d6dVar3.f != mVar.getWebView().b || mVar.F.e != mVar.getWebView().getProgress())) {
-                mVar.F.d(mVar.getWebView());
-                return mVar.F;
-            } else if (mVar.F != null && TextUtils.equals(mVar.getWebView().getUrl(), mVar.F.d)) {
-                return mVar.F;
-            } else {
-                d6d d6dVar5 = mVar.F;
-                if (d6dVar5 != null) {
-                    d6dVar5.a();
-                    d6d d6dVar6 = mVar.F;
-                    TLRPC.TL_webPage tL_webPage3 = d6dVar6.j;
-                    if (tL_webPage3 != null) {
-                        f6d.o(tL_webPage3);
-                        d6dVar6.j = null;
-                    }
-                    mVar.F = null;
-                }
-                d6d d6dVar7 = new d6d(mVar.M.Y);
-                mVar.F = d6dVar7;
-                qw0 webView2 = mVar.getWebView();
-                if (!d6dVar7.b) {
-                    d6dVar7.b = true;
-                    d6dVar7.d = webView2.getUrl();
-                    d6dVar7.e = webView2.getProgress();
-                    d6dVar7.f = webView2.b;
-                    d6dVar7.l = f6d.e(webView2, new c6d(d6dVar7, (byte) 0));
-                    TLRPC.TL_messages_getWebPage tL_messages_getWebPage = new TLRPC.TL_messages_getWebPage();
-                    tL_messages_getWebPage.url = d6dVar7.d;
-                    tL_messages_getWebPage.hash = 0;
-                    d6dVar7.k = ConnectionsManager.getInstance(d6dVar7.a).sendRequest(tL_messages_getWebPage, new yt9(d6dVar7, (byte) 28));
-                }
-                return mVar.F;
-            }
-        }
-        return null;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ou.run():void");
     }
 
-    public final void j(float f) {
-        int f2 = qo2.f(this.b0, this.x, this.E);
-        je0 je0Var = this.N;
-        je0Var.a(f2);
-        je0Var.b(qo2.f(this.b0, this.x, this.E));
-        this.M.invalidate();
-        o oVar = this.C0;
-        hb hbVar = oVar.j0;
-        if (hbVar != null) {
-            hbVar.setOpenProgress(f);
-        }
-        kx kxVar = oVar.L;
-        if (kxVar != null) {
-            kxVar.s();
-        }
+    public ou(de deVar, TLObject tLObject, int i, TLRPC.Document document, TLRPC.TL_error tL_error, Object obj, TLRPC.TL_stickers_addStickerToSet tL_stickers_addStickerToSet) {
+        this.a = (byte) 18;
+        this.e = deVar;
+        this.c = tLObject;
+        this.d = i;
+        this.f = document;
+        this.b = tL_error;
+        this.h = obj;
+        this.n = tL_stickers_addStickerToSet;
     }
 
-    public final void k(boolean z) {
-        float f;
-        long j;
-        if (this.a0 != z) {
-            ValueAnimator valueAnimator = this.x0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.a0 = z;
-            bu0 bu0Var = this.c0;
-            if (z) {
-                int i = this.d0;
-                int i2 = fma.l0;
-                if (i != i2) {
-                    this.d0 = i2;
-                    bu0Var.setHint(fg6.a0(null, null, 2131754344, d3a.a().a));
-                }
-            }
-            bu0Var.setVisibility(0);
-            float f2 = 0.0f;
-            if (!this.v0 && !z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            this.N.c(true, f);
-            float f3 = this.b0;
-            if (z) {
-                f2 = 1.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f2);
-            this.x0 = ofFloat;
-            ofFloat.addUpdateListener(new dxb(this, (byte) 29));
-            this.x0.addListener(new m8a((byte) 18, this, z));
-            this.x0.setInterpolator(n63.h);
-            this.x0.setDuration(360L);
-            this.x0.start();
-            ul.r(new j5d(this, (byte) 0));
-            j5d j5dVar = new j5d(this, (byte) 0);
-            if (this.a0) {
-                j = 100;
-            } else {
-                j = 0;
-            }
-            ul.f3(j5dVar, j);
-        }
-        hb hbVar = this.C0.j0;
-        if (hbVar != null) {
-            hbVar.setOpened(z);
-        }
+    public ou(zw0 zw0Var, String str, TLObject tLObject, TLRPC.TL_error tL_error, int i, vw0 vw0Var, xw0 xw0Var) {
+        this.a = (byte) 1;
+        this.e = zw0Var;
+        this.b = str;
+        this.c = tLObject;
+        this.f = tL_error;
+        this.d = i;
+        this.h = vw0Var;
+        this.n = xw0Var;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ((ViewGroup.MarginLayoutParams) this.C0.j0.getLayoutParams()).topMargin = getMeasuredHeight();
+    public ou(wm6 wm6Var, String str, pj0 pj0Var, List list, String str2, String str3, int i) {
+        this.a = (byte) 13;
+        this.e = wm6Var;
+        this.b = str;
+        this.f = pj0Var;
+        this.c = list;
+        this.h = str2;
+        this.n = str3;
+        this.d = i;
+    }
+
+    public ou(g77 g77Var, int i, ArrayList arrayList, wn6 wn6Var, TLRPC.TL_error tL_error, TLObject tLObject, xi7 xi7Var) {
+        this.a = (byte) 14;
+        this.e = g77Var;
+        this.d = i;
+        this.f = arrayList;
+        this.b = wn6Var;
+        this.h = tL_error;
+        this.c = tLObject;
+        this.n = xi7Var;
+    }
+
+    public ou(zu7 zu7Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
+        this.a = b;
+        this.e = zu7Var;
+        this.c = tLObject;
+        this.f = obj;
+        this.h = tLObject2;
+        this.n = obj2;
+        this.d = i;
+        this.b = str;
+    }
+
+    public ou(goa goaVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, iwb iwbVar, e eVar) {
+        this.a = (byte) 16;
+        this.e = goaVar;
+        this.d = i;
+        this.b = str;
+        this.f = tL_starGiftCollection;
+        this.c = context;
+        this.h = iwbVar;
+        this.n = eVar;
+    }
+
+    public ou(Object obj, int i, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.d = i;
+        this.f = obj2;
+        this.c = obj3;
+        this.b = obj4;
+        this.h = obj5;
+        this.n = obj6;
+    }
+
+    public ou(Object obj, Object obj2, int i, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.f = obj2;
+        this.d = i;
+        this.c = obj3;
+        this.b = obj4;
+        this.h = obj5;
+        this.n = obj6;
+    }
+
+    public ou(TLObject tLObject, de deVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, iwb iwbVar, th5 th5Var) {
+        this.a = (byte) 2;
+        this.c = tLObject;
+        this.e = deVar;
+        this.f = context;
+        this.d = i;
+        this.b = exportgroupcallinvite;
+        this.h = iwbVar;
+        this.n = th5Var;
+    }
+
+    public ou(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, yo1 yo1Var) {
+        this.a = (byte) 5;
+        this.e = tL_error;
+        this.c = tLObject;
+        this.f = arrayList;
+        this.d = i;
+        this.b = atomicInteger;
+        this.h = arrayList2;
+        this.n = yo1Var;
+    }
+
+    public ou(c cVar, nwc nwcVar, xu9 xu9Var, ArrayList arrayList, ArrayList arrayList2, int i, hwc hwcVar) {
+        this.a = (byte) 4;
+        this.e = cVar;
+        this.f = nwcVar;
+        this.c = xu9Var;
+        this.b = arrayList;
+        this.h = arrayList2;
+        this.d = i;
+        this.n = hwcVar;
+    }
+
+    public ou(LaunchActivity launchActivity, TLObject tLObject, int i, bm3 bm3Var, e eVar, TLRPC.User user, String str) {
+        this.a = (byte) 10;
+        this.e = launchActivity;
+        this.c = tLObject;
+        this.d = i;
+        this.f = bm3Var;
+        this.h = eVar;
+        this.n = user;
+        this.b = str;
+    }
+
+    public ou(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, de deVar, g76 g76Var, String str) {
+        this.a = (byte) 12;
+        this.e = launchActivity;
+        this.f = tL_error;
+        this.c = tLObject;
+        this.d = i;
+        this.h = deVar;
+        this.n = g76Var;
+        this.b = str;
+    }
+
+    public ou(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, g76 g76Var, int i, String str) {
+        this.a = (byte) 11;
+        this.e = launchActivity;
+        this.f = tL_error;
+        this.c = tLObject;
+        this.h = tL_inputInvoiceSlug;
+        this.n = g76Var;
+        this.d = i;
+        this.b = str;
+    }
+
+    public ou(ProfileActivity profileActivity, View view, String str, int i, boolean[] zArr, String[] strArr, String str2) {
+        this.a = (byte) 15;
+        this.e = profileActivity;
+        this.f = view;
+        this.b = str;
+        this.d = i;
+        this.c = zArr;
+        this.h = strArr;
+        this.n = str2;
     }
 }

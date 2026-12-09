@@ -1,35 +1,42 @@
 package defpackage;
-public final class ajf extends xrf {
-    private static final ajf zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private long zzg;
 
-    static {
-        ajf ajfVar = new ajf();
-        zzb = ajfVar;
-        xrf.e(ajf.class, ajfVar);
+import android.os.IBinder;
+import android.os.IInterface;
+public final class ajf extends h55 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastService");
+        if (queryLocalInterface instanceof lld) {
+            return (lld) queryLocalInterface;
+        }
+        return new add(iBinder, "com.google.android.gms.cast.internal.ICastService", (byte) 3);
     }
 
     @Override
-    public final Object h(int i, xrf xrfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new wrf(zzb);
-                }
-                return new ajf();
-            }
-            return new utf(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
-        }
-        return (byte) 1;
+    public final ib4[] f() {
+        return isd.e;
+    }
+
+    @Override
+    public final int i() {
+        return 12451000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.cast.internal.ICastService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

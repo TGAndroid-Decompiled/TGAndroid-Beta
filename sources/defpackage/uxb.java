@@ -1,28 +1,34 @@
 package defpackage;
-public final class uxb implements byb {
-    public boolean a;
-    public final gw1 b;
 
-    public uxb(gw1 gw1Var, boolean z) {
-        this.b = gw1Var;
-        this.a = z;
+import org.telegram.tgnet.tl.TL_stories;
+public final class uxb implements glc {
+    public final byte a;
+    public final dzb b;
+
+    public uxb(dzb dzbVar, byte b) {
+        this.a = b;
+        this.b = dzbVar;
     }
 
     @Override
-    public final boolean b() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean h() {
-        return true;
-    }
-
-    @Override
-    public final void j(boolean z) {
-        boolean z2 = !this.a;
-        this.a = z2;
-        ew1 ew1Var = this.b.Da;
-        ew1Var.r(ew1Var.f, ew1Var.g, z, Boolean.valueOf(z2), false);
+    public final void a(Object obj) {
+        byte b = this.a;
+        dzb dzbVar = this.b;
+        switch (b) {
+            case 0:
+                dzbVar.p1 = ((Float) obj).floatValue();
+                dzbVar.z0.invalidate();
+                dzbVar.X0();
+                return;
+            case 1:
+                dzbVar.X1 = (TL_stories.TL_premium_boostsStatus) obj;
+                dzbVar.W1 = true;
+                dzbVar.m1(true);
+                dzbVar.V1 = false;
+                return;
+            default:
+                dzbVar.Y0((hi1) obj);
+                return;
+        }
     }
 }

@@ -1,10 +1,6 @@
 package defpackage;
-public interface yq6 {
-    void c(im8 im8Var);
 
-    im8 j();
-
-    long k();
-
-    boolean l();
+import org.telegram.tgnet.tl.TL_iv;
+public final class yq6 extends TL_iv.RichText {
+    public int a;
 }

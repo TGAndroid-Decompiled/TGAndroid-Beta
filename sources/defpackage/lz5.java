@@ -1,104 +1,69 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class lz5 extends pnb implements ov4 {
+import android.view.View;
+public final class lz5 implements View.OnClickListener {
     public final byte a;
-    public boolean b;
-    public final nz5 c;
-    public final vq8 d;
-    public final Long e;
+    public final wz5 b;
+    public final Runnable c;
 
-    public lz5(nz5 nz5Var, vq8 vq8Var, Long l, bz2 bz2Var, byte b) {
-        super(2, bz2Var);
+    public lz5(wz5 wz5Var, Runnable runnable, byte b) {
         this.a = b;
-        this.c = nz5Var;
-        this.d = vq8Var;
-        this.e = l;
+        this.b = wz5Var;
+        this.c = runnable;
     }
 
     @Override
-    public final bz2 create(Object obj, bz2 bz2Var) {
-        switch (this.a) {
-            case 0:
-                return new lz5(this.c, this.d, this.e, bz2Var, (byte) 0);
-            default:
-                return new lz5(this.c, this.d, this.e, bz2Var, (byte) 1);
-        }
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
+    public final void onClick(View view) {
         byte b = this.a;
-        chc chcVar = chc.a;
-        wz2 wz2Var = (wz2) obj;
-        bz2 bz2Var = (bz2) obj2;
+        Runnable runnable = this.c;
+        wz5 wz5Var = this.b;
         switch (b) {
             case 0:
-                return ((lz5) create(wz2Var, bz2Var)).invokeSuspend(chcVar);
+                runnable.run();
+                if (wz5Var.Q) {
+                    wz5Var.v();
+                    return;
+                }
+                return;
+            case 1:
+                wz5Var.v();
+                runnable.run();
+                return;
+            case 2:
+                if (runnable != null) {
+                    int i = -wz5Var.R;
+                    wz5Var.R = i;
+                    bm.D3(i, view, null);
+                    gy0.APP_ERROR.a();
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 3:
+                runnable.run();
+                if (wz5Var.Q) {
+                    wz5Var.v();
+                    return;
+                }
+                return;
+            case 4:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (wz5Var.Q) {
+                    wz5Var.v();
+                    return;
+                }
+                return;
             default:
-                return ((lz5) create(wz2Var, bz2Var)).invokeSuspend(chcVar);
-        }
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Long l = this.e;
-        vq8 vq8Var = this.d;
-        nz5 nz5Var = this.c;
-        xz2 xz2Var = xz2.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (z) {
-                    if (z) {
-                        i6f.b(obj);
-                    } else {
-                        fpb.c("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                } else {
-                    i6f.b(obj);
-                    qp4 data = nz5Var.c.a.getData();
-                    this.b = true;
-                    obj = lve.b(data, this);
-                    if (obj == xz2Var) {
-                        return xz2Var;
-                    }
+                if (runnable != null) {
+                    runnable.run();
                 }
-                ko7 ko7Var = (ko7) obj;
-                if (ko7Var != null) {
-                    vq8Var.getClass();
-                    Object obj2 = ko7Var.a.get(vq8Var);
-                    if (obj2 instanceof byte[]) {
-                        byte[] bArr = (byte[]) obj2;
-                        obj2 = Arrays.copyOf(bArr, bArr.length);
-                    }
-                    if (obj2 != null) {
-                        return obj2;
-                    }
-                    return l;
+                if (wz5Var.Q) {
+                    wz5Var.v();
+                    return;
                 }
-                return l;
-            default:
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        i6f.b(obj);
-                        return obj;
-                    }
-                    fpb.c("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                i6f.b(obj);
-                tq8 tq8Var = nz5Var.c;
-                mz5 mz5Var = new mz5(vq8Var, l, null);
-                this.b = true;
-                Object a = tq8Var.a(new sq8(mz5Var, null, (byte) 1), this);
-                if (a == xz2Var) {
-                    return xz2Var;
-                }
-                return a;
+                return;
         }
     }
 }

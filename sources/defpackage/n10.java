@@ -1,26 +1,21 @@
 package defpackage;
-public final class n10 {
-    public boolean a;
-    public boolean b;
-    public boolean c;
 
-    public n10() {
-        this.a = false;
-        this.b = false;
-        this.c = false;
+import android.media.AudioManager;
+import android.os.Handler;
+import android.os.Looper;
+public final class n10 implements AudioManager.OnAudioFocusChangeListener {
+    public final Handler a;
+    public final AudioManager.OnAudioFocusChangeListener b;
+
+    public n10(AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler) {
+        this.b = onAudioFocusChangeListener;
+        Looper looper = handler.getLooper();
+        String str = wkc.a;
+        this.a = new Handler(looper, null);
     }
 
-    public final o10 a() {
-        if (!this.a && (this.b || this.c)) {
-            fpb.c("Secondary offload attribute fields are true but primary isFormatSupported is false");
-            return null;
-        }
-        return new o10(this);
-    }
-
-    public n10(boolean z, boolean z2, boolean z3) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    @Override
+    public final void onAudioFocusChange(int i) {
+        wkc.X(this.a, new be(this, i, (byte) 4));
     }
 }

@@ -1,26 +1,45 @@
 package defpackage;
+public final class kt7 implements Runnable {
+    public final byte a;
+    public final nt7 b;
+    public final j2a c;
+    public final String d;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class kt7 extends c4 {
-    public static final Parcelable.Creator<kt7> CREATOR = new zsf((byte) 9);
-    public final String a;
-    public final int b;
-    public final String c;
-
-    public kt7(String str, int i, String str2) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
+    public kt7(nt7 nt7Var, j2a j2aVar, String str, byte b) {
+        this.a = b;
+        this.b = nt7Var;
+        this.c = j2aVar;
+        this.d = str;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.l(parcel, 2, this.a);
-        u6f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        u6f.l(parcel, 4, this.c);
-        u6f.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        j2a j2aVar = this.c;
+        nt7 nt7Var = this.b;
+        switch (b) {
+            case 0:
+                j2aVar.dismiss();
+                bm.g(str);
+                m41.b0(nt7Var.a).i(kh6.M0(2131742785, null)).j();
+                return;
+            case 1:
+                nt7Var.getClass();
+                j2aVar.dismiss();
+                bm.g("@".concat(str));
+                m41.b0(nt7Var.a).i(kh6.M0(2131743253, null)).j();
+                return;
+            case 2:
+                j2aVar.dismiss();
+                bm.g(str);
+                m41.b0(nt7Var.a).i(kh6.M0(2131752527, null)).j();
+                return;
+            default:
+                j2aVar.dismiss();
+                bm.g(str);
+                m41.b0(nt7Var.a).i(kh6.M0(2131746001, null)).j();
+                return;
+        }
     }
 }

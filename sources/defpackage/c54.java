@@ -1,37 +1,31 @@
 package defpackage;
+public final class c54 implements uu5 {
+    public final boolean a;
 
-import java.io.Serializable;
-public final class c54 implements oz2, Serializable {
-    public static final c54 a = new Object();
+    public c54(boolean z) {
+        this.a = z;
+    }
 
     @Override
-    public final mz2 get(nz2 nz2Var) {
-        nz2Var.getClass();
+    public final ku7 b() {
         return null;
     }
 
-    public final int hashCode() {
-        return 0;
-    }
-
     @Override
-    public final oz2 minusKey(nz2 nz2Var) {
-        nz2Var.getClass();
-        return this;
-    }
-
-    @Override
-    public final oz2 plus(oz2 oz2Var) {
-        oz2Var.getClass();
-        return oz2Var;
+    public final boolean isActive() {
+        return this.a;
     }
 
     public final String toString() {
-        return "EmptyCoroutineContext";
-    }
-
-    @Override
-    public final Object fold(Object obj, ov4 ov4Var) {
-        return obj;
+        String str;
+        StringBuilder sb = new StringBuilder("Empty{");
+        if (this.a) {
+            str = "Active";
+        } else {
+            str = "New";
+        }
+        sb.append(str);
+        sb.append('}');
+        return sb.toString();
     }
 }

@@ -1,17 +1,8 @@
 package defpackage;
-public final class t7e implements nx7 {
-    public static final t7e a = new Object();
-
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class t7e {
+    public static vr2 a() {
+        ?? j16Var = new j16(true);
+        j16Var.y(null);
+        return j16Var;
     }
 }

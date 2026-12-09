@@ -1,4 +1,27 @@
 package defpackage;
-public interface yu4 extends pv4 {
-    Object invoke();
+
+import android.os.Build;
+import java.util.UUID;
+public final class yu4 {
+    public static final boolean c;
+    public final UUID a;
+    public final byte[] b;
+
+    static {
+        boolean z;
+        if ("Amazon".equals(Build.MANUFACTURER)) {
+            String str = Build.MODEL;
+            if ("AFTM".equals(str) || "AFTB".equals(str)) {
+                z = true;
+                c = z;
+            }
+        }
+        z = false;
+        c = z;
+    }
+
+    public yu4(UUID uuid, byte[] bArr) {
+        this.a = uuid;
+        this.b = bArr;
+    }
 }

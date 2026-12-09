@@ -1,35 +1,37 @@
 package defpackage;
 
-import android.view.View;
+import android.text.TextUtils;
+import org.telegram.ui.o;
 public final class du implements Runnable {
-    public final byte a = 0;
-    public final tw b;
-    public final View c;
+    public final byte a;
+    public final o b;
+    public final String c;
 
-    public du(tw twVar, View view) {
-        this.b = twVar;
-        this.c = view;
+    public du(o oVar, String str, byte b) {
+        this.a = b;
+        this.b = oVar;
+        this.c = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        View view = this.c;
-        tw twVar = this.b;
+        String str = this.c;
+        o oVar = this.b;
         switch (b) {
             case 0:
-                view.post(new du(twVar, view));
+                gu0 gu0Var = oVar.i0.c0;
+                if (TextUtils.isEmpty(str)) {
+                    str = "about:blank";
+                }
+                gu0Var.setText(str);
+                gu0 gu0Var2 = oVar.i0.c0;
+                gu0Var2.setSelection(gu0Var2.getText().length());
+                bm.H3(oVar.i0.c0);
                 return;
             default:
-                twVar.J.clear();
-                twVar.L.set(null);
-                view.invalidate();
+                v11.o(oVar.M, str, false, null);
                 return;
         }
-    }
-
-    public du(View view, tw twVar) {
-        this.c = view;
-        this.b = twVar;
     }
 }

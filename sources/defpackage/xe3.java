@@ -1,149 +1,113 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.util.Log;
-import j$.util.Objects;
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.Iterator;
-import java.util.List;
-import org.json.JSONObject;
-public final class xe3 implements gv3 {
-    public final byte a;
-    public String b;
+import java.util.Random;
+public final class xe3 {
+    public static final t50 h = new t50((byte) 2);
+    public static final Random i = new Random();
+    public oz6 d;
+    public String f;
+    public final n0c a = new n0c();
+    public final l0c b = new l0c();
+    public final HashMap c = new HashMap();
+    public o0c e = o0c.a;
+    public long g = -1;
 
-    public xe3(String str) {
-        this.a = (byte) 1;
-        str.getClass();
-        this.b = str;
+    public final void a(we3 we3Var) {
+        long j = we3Var.c;
+        if (j != -1 && we3Var.e) {
+            this.g = j;
+        }
+        this.f = null;
     }
 
-    public static void b(uo3 uo3Var, gja gjaVar) {
-        String str = gjaVar.a;
+    public final synchronized void b(ok okVar) {
+        oz6 oz6Var;
+        String str = this.f;
         if (str != null) {
-            uo3Var.A("X-CRASHLYTICS-GOOGLE-APP-ID", str);
+            we3 we3Var = (we3) this.c.get(str);
+            we3Var.getClass();
+            a(we3Var);
         }
-        uo3Var.A("X-CRASHLYTICS-API-CLIENT-TYPE", "android");
-        uo3Var.A("X-CRASHLYTICS-API-CLIENT-VERSION", "20.1.1");
-        uo3Var.A("Accept", "application/json");
-        uo3Var.A("X-CRASHLYTICS-DEVICE-MODEL", gjaVar.b);
-        String str2 = gjaVar.c;
-        if (str2 != null) {
-            uo3Var.A("X-CRASHLYTICS-OS-BUILD-VERSION", str2);
-        }
-        String str3 = gjaVar.d;
-        if (str3 != null) {
-            uo3Var.A("X-CRASHLYTICS-OS-DISPLAY-VERSION", str3);
-        }
-        String str4 = gjaVar.e.c().a;
-        if (str4 != null) {
-            uo3Var.A("X-CRASHLYTICS-INSTALLATION-ID", str4);
+        Iterator it = this.c.values().iterator();
+        while (it.hasNext()) {
+            we3 we3Var2 = (we3) it.next();
+            it.remove();
+            if (we3Var2.e && (oz6Var = this.d) != null) {
+                oz6Var.p(okVar, we3Var2.a);
+            }
         }
     }
 
-    public static HashMap c(gja gjaVar) {
-        HashMap hashMap = new HashMap();
-        hashMap.put("build_version", gjaVar.h);
-        hashMap.put("display_version", gjaVar.g);
-        hashMap.put("source", Integer.toString(gjaVar.i));
-        String str = gjaVar.f;
-        if (!TextUtils.isEmpty(str)) {
-            hashMap.put("instance", str);
-        }
-        return hashMap;
+    public final defpackage.we3 c(int r19, defpackage.n57 r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xe3.c(int, n57):we3");
     }
 
-    public static CharSequence g(Object obj) {
-        Objects.requireNonNull(obj);
-        if (obj instanceof CharSequence) {
-            return (CharSequence) obj;
-        }
-        return obj.toString();
+    public final synchronized String d(o0c o0cVar, n57 n57Var) {
+        return c(o0cVar.g(n57Var.a, this.b).c, n57Var).a;
     }
 
-    public final void a(StringBuilder sb, Iterator it) {
-        try {
-            if (it.hasNext()) {
-                sb.append(g(it.next()));
-                while (it.hasNext()) {
-                    sb.append((CharSequence) this.b);
-                    sb.append(g(it.next()));
+    public final void e(ok okVar) {
+        n57 n57Var;
+        o0c o0cVar = okVar.b;
+        int i2 = okVar.c;
+        n57 n57Var2 = okVar.d;
+        boolean p = o0cVar.p();
+        String str = this.f;
+        HashMap hashMap = this.c;
+        if (p) {
+            if (str != null) {
+                we3 we3Var = (we3) hashMap.get(str);
+                we3Var.getClass();
+                a(we3Var);
+                return;
+            }
+            return;
+        }
+        we3 we3Var2 = (we3) hashMap.get(str);
+        this.f = c(i2, n57Var2).a;
+        f(okVar);
+        if (n57Var2 != null) {
+            long j = n57Var2.d;
+            if (n57Var2.c()) {
+                if (we3Var2 == null || we3Var2.c != j || (n57Var = we3Var2.d) == null || n57Var.b != n57Var2.b || n57Var.c != n57Var2.c) {
+                    c(i2, new n57(j, n57Var2.a));
+                    this.d.getClass();
                 }
             }
-        } catch (IOException e) {
-            s37.b(e);
         }
     }
 
-    @Override
-    public final char charAt(int i) {
-        return this.b.charAt(i);
+    public final synchronized void f(defpackage.ok r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xe3.f(ok):void");
     }
 
-    public final JSONObject d(ym5 ym5Var) {
-        String str = this.b;
-        int i = ym5Var.b;
-        fje fjeVar = fje.b;
-        fjeVar.k("Settings response code was: " + i);
-        if (i != 200 && i != 201 && i != 202 && i != 203) {
-            String str2 = "Settings request failed; (status: " + i + ") from " + str;
-            if (fjeVar.f(6)) {
-                Log.e("FirebaseCrashlytics", str2, null);
+    public final synchronized void g(ok okVar, int i2) {
+        boolean z;
+        this.d.getClass();
+        if (i2 == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Iterator it = this.c.values().iterator();
+        while (it.hasNext()) {
+            we3 we3Var = (we3) it.next();
+            if (we3Var.a(okVar)) {
+                it.remove();
+                boolean equals = we3Var.a.equals(this.f);
+                if (equals) {
+                    a(we3Var);
+                }
+                if (we3Var.e) {
+                    if (z && equals) {
+                        boolean z2 = we3Var.f;
+                    }
+                    this.d.p(okVar, we3Var.a);
+                }
             }
-            return null;
         }
-        String str3 = ym5Var.c;
-        try {
-            return new JSONObject(str3);
-        } catch (Exception e) {
-            fjeVar.l("Failed to parse settings JSON from ".concat(str), e);
-            fjeVar.l("Settings response " + str3, null);
-            return null;
-        }
-    }
-
-    public final String e(List list) {
-        Iterator it = list.iterator();
-        StringBuilder sb = new StringBuilder();
-        a(sb, it);
-        return sb.toString();
-    }
-
-    @Override
-    public final int f(int i) {
-        return -1;
-    }
-
-    @Override
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                return this.b;
-            default:
-                return super.toString();
-        }
-    }
-
-    @Override
-    public final boolean y(int i) {
-        return false;
-    }
-
-    public xe3(String str, grf grfVar) {
-        this.a = (byte) 0;
-        this.b = str;
-    }
-
-    public xe3(byte b) {
-        this.a = b;
+        e(okVar);
     }
 }

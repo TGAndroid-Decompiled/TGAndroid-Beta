@@ -1,33 +1,51 @@
 package defpackage;
 
-import android.view.KeyEvent;
-public final class fy5 implements m8 {
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class fy5 implements View.OnClickListener {
     public final byte a;
-    public final sy5 b;
+    public final TLRPC.User b;
+    public final String c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final gf9 h;
 
-    public fy5(sy5 sy5Var, byte b) {
+    public fy5(gf9 gf9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
         this.a = b;
-        this.b = sy5Var;
+        this.h = gf9Var;
+        this.b = user;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
     }
 
     @Override
-    public final void l(KeyEvent keyEvent) {
-        ly5 ly5Var;
-        ly5 ly5Var2;
+    public final void onClick(View view) {
+        int i;
+        iwb iwbVar;
         byte b = this.a;
-        sy5 sy5Var = this.b;
+        gf9 gf9Var = this.h;
         switch (b) {
             case 0:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (ly5Var = sy5Var.m) != null && ly5Var.isShowing()) {
-                    sy5Var.v();
-                    return;
-                }
+                py5 py5Var = ((ky5) gf9Var).c;
+                esb.b(py5Var.getContext(), py5Var.a, -py5Var.W1, this.b, this.c, this.d, this.e, this.f, py5Var.H0);
+                return;
+            case 1:
+                ProfileActivity profileActivity = ((d09) gf9Var).f;
+                Activity parentActivity = profileActivity.getParentActivity();
+                i = ((e) profileActivity).currentAccount;
+                long a = profileActivity.a();
+                iwbVar = ((e) profileActivity).resourceProvider;
+                esb.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, iwbVar);
                 return;
             default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (ly5Var2 = sy5Var.m) != null && ly5Var2.isShowing()) {
-                    sy5Var.v();
-                    return;
-                }
+                kra kraVar = ((wpa) gf9Var).f;
+                esb.b(kraVar.getContext(), kraVar.y1.getCurrentAccount(), kraVar.m1, this.b, this.c, this.d, this.e, this.f, kraVar.I1);
                 return;
         }
     }

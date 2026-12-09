@@ -1,77 +1,35 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class xt2 extends yt2 {
-    public final double d;
-    public final double e;
-    public final double f;
-    public final double g;
-    public final int h;
-    public volatile double i;
+public final class xt2 implements RequestDelegate {
+    public final byte a;
+    public final ConferenceCall b;
+    public final long c;
 
-    public xt2(String str, double d, double d2, double d3, double d4, int i) {
-        super(str);
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.g = d4;
-        this.h = i;
-        this.i = d;
+    public xt2(ConferenceCall conferenceCall, long j, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
     }
 
     @Override
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
-            double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
-            if (!Double.isNaN(d) && !Double.isInfinite(d)) {
-                double max = Math.max(this.e, Math.min(this.f, d));
-                if (max != this.i && Math.abs(max - this.i) >= this.g) {
-                    this.i = max;
-                    editor.putLong(e(), Double.doubleToRawLongBits(max));
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
+                return;
+            case 1:
+                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
+                return;
+            default:
+                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.h == 2) {
-            double d = this.i;
-            double d2 = this.d;
-            if (d != d2) {
-                this.i = d2;
-                editor.remove(e());
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final void d(SharedPreferences sharedPreferences) {
-        if (!sharedPreferences.contains(e())) {
-            this.i = this.d;
-            return;
-        }
-        try {
-            try {
-                this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
-            } catch (ClassCastException e) {
-                if4.g(e, true);
-                this.i = this.d;
-            }
-        } catch (ClassCastException unused) {
-            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getFloat(e(), (float) this.d)));
-        }
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.i;
     }
 }

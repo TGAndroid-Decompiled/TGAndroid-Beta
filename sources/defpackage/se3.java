@@ -1,113 +1,107 @@
 package defpackage;
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Random;
-public final class se3 {
-    public static final o50 h = new o50((byte) 2);
-    public static final Random i = new Random();
-    public jy6 d;
-    public String f;
-    public final tzb a = new tzb();
-    public final rzb b = new rzb();
-    public final HashMap c = new HashMap();
-    public uzb e = uzb.a;
-    public long g = -1;
+import java.util.List;
+public final class se3 implements ma4 {
+    public final byte a;
+    public final Object b;
 
-    public final void a(re3 re3Var) {
-        long j = re3Var.c;
-        if (j != -1 && re3Var.e) {
-            this.g = j;
-        }
-        this.f = null;
+    public se3() {
+        this.a = (byte) 1;
+        this.b = new yn7(dnb.B, 16);
     }
 
-    public final synchronized void b(ik ikVar) {
-        jy6 jy6Var;
-        String str = this.f;
-        if (str != null) {
-            re3 re3Var = (re3) this.c.get(str);
-            re3Var.getClass();
-            a(re3Var);
-        }
-        Iterator it = this.c.values().iterator();
-        while (it.hasNext()) {
-            re3 re3Var2 = (re3) it.next();
-            it.remove();
-            if (re3Var2.e && (jy6Var = this.d) != null) {
-                jy6Var.p(ikVar, re3Var2.a);
-            }
+    @Override
+    public final ma4 a() {
+        switch (this.a) {
+            case 0:
+                return this;
+            default:
+                return (yn7) this.b;
         }
     }
 
-    public final defpackage.re3 c(int r19, defpackage.j47 r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.se3.c(int, j47):re3");
+    @Override
+    public final int b(na4 na4Var, e31 e31Var) {
+        switch (this.a) {
+            case 0:
+                if (((md3) na4Var).k(Integer.MAX_VALUE) == -1) {
+                    return -1;
+                }
+                return 0;
+            default:
+                return ((yn7) this.b).b(na4Var, e31Var);
+        }
     }
 
-    public final synchronized String d(uzb uzbVar, j47 j47Var) {
-        return c(uzbVar.g(j47Var.a, this.b).c, j47Var).a;
+    @Override
+    public final boolean c(na4 na4Var) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return ((yn7) this.b).c(na4Var);
+        }
     }
 
-    public final void e(ik ikVar) {
-        j47 j47Var;
-        uzb uzbVar = ikVar.b;
-        int i2 = ikVar.c;
-        j47 j47Var2 = ikVar.d;
-        boolean p = uzbVar.p();
-        String str = this.f;
-        HashMap hashMap = this.c;
-        if (p) {
-            if (str != null) {
-                re3 re3Var = (re3) hashMap.get(str);
-                re3Var.getClass();
-                a(re3Var);
+    @Override
+    public final void d(long j, long j2) {
+        switch (this.a) {
+            case 0:
                 return;
-            }
-            return;
-        }
-        re3 re3Var2 = (re3) hashMap.get(str);
-        this.f = c(i2, j47Var2).a;
-        f(ikVar);
-        if (j47Var2 != null) {
-            long j = j47Var2.d;
-            if (j47Var2.c()) {
-                if (re3Var2 == null || re3Var2.c != j || (j47Var = re3Var2.d) == null || j47Var.b != j47Var2.b || j47Var.c != j47Var2.c) {
-                    c(i2, new j47(j, j47Var2.a));
-                    this.d.getClass();
-                }
-            }
+            default:
+                ((yn7) this.b).d(j, j2);
+                return;
         }
     }
 
-    public final synchronized void f(defpackage.ik r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.se3.f(ik):void");
+    @Override
+    public final List e() {
+        switch (this.a) {
+            case 0:
+                au5 au5Var = cu5.b;
+                return mh9.e;
+            default:
+                return ((yn7) this.b).m;
+        }
     }
 
-    public final synchronized void g(ik ikVar, int i2) {
-        boolean z;
-        this.d.getClass();
-        if (i2 == 0) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final void f(oa4 oa4Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                jac m0 = oa4Var.m0(0, 3);
+                oa4Var.x0(new yd0(-9223372036854775807L));
+                oa4Var.A();
+                ur4 ur4Var = (ur4) obj;
+                tr4 a = ur4Var.a();
+                a.s = gm7.n("text/x-unknown");
+                a.k = ur4Var.t;
+                kwb.v(a, m0);
+                return;
+            default:
+                ((yn7) obj).f(new wl8(oa4Var, (byte) 13));
+                return;
         }
-        Iterator it = this.c.values().iterator();
-        while (it.hasNext()) {
-            re3 re3Var = (re3) it.next();
-            if (re3Var.a(ikVar)) {
-                it.remove();
-                boolean equals = re3Var.a.equals(this.f);
-                if (equals) {
-                    a(re3Var);
-                }
-                if (re3Var.e) {
-                    if (z && equals) {
-                        boolean z2 = re3Var.f;
-                    }
-                    this.d.p(ikVar, re3Var.a);
-                }
-            }
-        }
-        e(ikVar);
+    }
+
+    @Override
+    public final void release() {
+        byte b = this.a;
+    }
+
+    public se3(ur4 ur4Var) {
+        this.a = (byte) 0;
+        this.b = ur4Var;
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
+    }
+
+    private final void i(long j, long j2) {
     }
 }

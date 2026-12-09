@@ -1,17 +1,25 @@
 package defpackage;
-public final class zy8 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public zy8(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+import org.telegram.ui.ProfileActivity;
+public final class zy8 extends xk8 {
+    public final ProfileActivity a;
+
+    public zy8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zy8.run():void");
+    public final void F() {
+        this.a.f0.getImageReceiver().v0(true, true);
+    }
+
+    @Override
+    public final defpackage.el8 M(defpackage.pa7 r11, org.telegram.tgnet.TLRPC.FileLocation r12, int r13, boolean r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zy8.M(pa7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):el8");
+    }
+
+    @Override
+    public final void g(String str, String str2, boolean z) {
+        this.a.r0.p(str, str2, z);
     }
 }

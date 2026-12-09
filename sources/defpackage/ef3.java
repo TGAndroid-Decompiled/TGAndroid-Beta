@@ -1,20 +1,20 @@
 package defpackage;
-public final class ef3 extends qp {
-    public final byte c;
 
-    @Override
-    public final int h(int i, int i2) {
-        switch (this.c) {
-            case 1:
-                return i % i2;
-            default:
-                return super.h(i, i2);
-        }
+import android.graphics.Insets;
+import android.view.WindowInsetsAnimation;
+import android.view.animation.Interpolator;
+public abstract class ef3 {
+    public static WindowInsetsAnimation.Bounds a(Insets insets, Insets insets2) {
+        return new WindowInsetsAnimation.Bounds(insets, insets2);
     }
 
-    @Override
-    public final int i(int i) {
-        byte b = this.c;
-        return 1;
+    public static WindowInsetsAnimation b(int i, Interpolator interpolator, long j) {
+        return new WindowInsetsAnimation(i, interpolator, j);
+    }
+
+    public static void c() {
+    }
+
+    public static void d() {
     }
 }

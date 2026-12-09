@@ -1,47 +1,45 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class ok6 implements td {
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class ok6 implements Runnable {
     public final byte a;
-    public final uk6 b;
+    public final am6 b;
 
-    public ok6(uk6 uk6Var, byte b) {
+    public ok6(am6 am6Var, byte b) {
         this.a = b;
-        this.b = uk6Var;
+        this.b = am6Var;
     }
 
     @Override
-    public final void r(wd wdVar, int i) {
+    public final void run() {
         byte b = this.a;
-        uk6 uk6Var = this.b;
+        am6 am6Var = this.b;
         switch (b) {
             case 0:
-                uk6Var.c(true);
-                uk6Var.Q.J1(0, true, null, true);
-                uk6Var.n();
+                am6Var.N.m();
                 return;
             case 1:
-                uk6Var.Q.s0.popup = false;
-                uk6Var.h(null);
+                am6Var.O = null;
+                am6Var.P = null;
+                am6Var.o(true);
+                am6Var.e.n(null, null, am6Var.f, null);
+                oj1 oj1Var = am6Var.n;
+                ia9 ia9Var = am6Var.K;
+                oj1Var.setAnimation(ia9Var);
+                ia9Var.I(0);
+                am6Var.M = true;
                 return;
             case 2:
-                im6 im6Var = uk6Var.Q;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(im6Var.getParentActivity());
-                String M0 = fg6.M0(2131743793, "TermsOfService");
-                wd wdVar2 = alertDialog$Builder.a;
-                wdVar2.S = M0;
-                wdVar2.U = fg6.M0(2131743574, "TosDecline");
-                alertDialog$Builder.j(fg6.M0(2131744993, "SignUp"), new ok6(uk6Var, (byte) 3));
-                alertDialog$Builder.g(fg6.M0(2131751562, "Decline"), new ok6(uk6Var, (byte) 4));
-                im6Var.showDialog(wdVar2);
-                return;
-            case 3:
-                uk6Var.Q.s0.popup = false;
-                uk6Var.h(null);
+                am6Var.M = true;
                 return;
             default:
-                uk6Var.c(true);
-                uk6Var.Q.J1(0, true, null, true);
+                EditTextBoldCursor editTextBoldCursor = am6Var.c;
+                if (editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                    bm.H3(editTextBoldCursor);
+                    return;
+                }
                 return;
         }
     }

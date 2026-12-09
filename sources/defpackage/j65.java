@@ -1,36 +1,49 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.b;
-import org.telegram.ui.Wallet.c;
-public final class j65 implements hkc {
-    public final c a;
-    public final jp1 b;
-    public final vea c;
-    public final k97 d;
-    public final TL_wallet.walletTransaction e;
-    public final String f;
-    public final b g;
-    public final long h;
-    public final TLRPC.User i;
-    public final z65 j;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.Signature;
+import android.util.Log;
+public final class j65 {
+    public static j65 b;
+    public final Context a;
 
-    public j65(c cVar, jp1 jp1Var, vea veaVar, k97 k97Var, TL_wallet.walletTransaction wallettransaction, String str, b bVar, long j, TLRPC.User user, z65 z65Var) {
-        this.a = cVar;
-        this.b = jp1Var;
-        this.c = veaVar;
-        this.d = k97Var;
-        this.e = wallettransaction;
-        this.f = str;
-        this.g = bVar;
-        this.h = j;
-        this.i = user;
-        this.j = z65Var;
+    public j65(Context context) {
+        this.a = context.getApplicationContext();
     }
 
-    @Override
-    public final void a(java.lang.Object r27, java.lang.Object r28, java.lang.Object r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j65.a(java.lang.Object, java.lang.Object, java.lang.Object):void");
+    public static j65 a(Context context) {
+        j65 j65Var;
+        o5f.h(context);
+        synchronized (j65.class) {
+            j65Var = b;
+            if (j65Var == null) {
+                cjf.a(context);
+                j65Var = new j65(context);
+                b = j65Var;
+            }
+        }
+        return j65Var;
+    }
+
+    public static final boolean b(android.content.pm.PackageInfo r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j65.b(android.content.pm.PackageInfo, boolean):boolean");
+    }
+
+    public static s0f c(PackageInfo packageInfo, s0f... s0fVarArr) {
+        Signature[] signatureArr = packageInfo.signatures;
+        if (signatureArr != null) {
+            if (signatureArr.length != 1) {
+                Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
+                return null;
+            }
+            z5f z5fVar = new z5f(packageInfo.signatures[0].toByteArray());
+            for (int i = 0; i < s0fVarArr.length; i++) {
+                if (s0fVarArr[i].equals(z5fVar)) {
+                    return s0fVarArr[i];
+                }
+            }
+        }
+        return null;
     }
 }

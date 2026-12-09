@@ -1,4 +1,10 @@
 package defpackage;
-public abstract class aqe extends ohe implements Cloneable {
-    public static volatile aqe[] a;
+
+import java.util.logging.Logger;
+public abstract class aqe {
+    public static final int a = 0;
+
+    static {
+        Logger.getLogger(aqe.class.getName());
+    }
 }

@@ -1,65 +1,48 @@
 package defpackage;
+public final class dva {
+    public static final dva c = new dva(-1, -1);
+    public final int a;
+    public final int b;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class dva implements Iterator {
-    public int a = -1;
-    public boolean b;
-    public Iterator c;
-    public final bva d;
-
-    public dva(bva bvaVar) {
-        this.d = bvaVar;
+    static {
+        new dva(0, 0);
+        String str = wkc.a;
     }
 
-    public final Iterator a() {
-        Iterator it = this.c;
-        if (it == null) {
-            Iterator it2 = this.d.b.entrySet().iterator();
-            this.c = it2;
-            return it2;
+    public dva(int i, int i2) {
+        boolean z;
+        if ((i != -1 && i < 0) || (i2 != -1 && i2 < 0)) {
+            z = false;
+        } else {
+            z = true;
         }
-        return it;
+        p5f.f(z);
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final boolean hasNext() {
-        int i = this.a + 1;
-        bva bvaVar = this.d;
-        if (i < bvaVar.a.size() || (!bvaVar.b.isEmpty() && a().hasNext())) {
+    public final boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
+        }
+        if (this == obj) {
             return true;
+        }
+        if (obj instanceof dva) {
+            dva dvaVar = (dva) obj;
+            if (this.a == dvaVar.a && this.b == dvaVar.b) {
+                return true;
+            }
         }
         return false;
     }
 
-    @Override
-    public final Object next() {
-        this.b = true;
-        int i = this.a + 1;
-        this.a = i;
-        bva bvaVar = this.d;
-        if (i < bvaVar.a.size()) {
-            return (Map.Entry) bvaVar.a.get(this.a);
-        }
-        return (Map.Entry) a().next();
+    public final int hashCode() {
+        int i = this.a;
+        return this.b ^ ((i << 16) | (i >>> 16));
     }
 
-    @Override
-    public final void remove() {
-        if (this.b) {
-            this.b = false;
-            int i = bva.f;
-            bva bvaVar = this.d;
-            bvaVar.c();
-            if (this.a < bvaVar.a.size()) {
-                int i2 = this.a;
-                this.a = i2 - 1;
-                bvaVar.i(i2);
-                return;
-            }
-            a().remove();
-            return;
-        }
-        fpb.c("remove() was called before next()");
+    public final String toString() {
+        return this.a + "x" + this.b;
     }
 }

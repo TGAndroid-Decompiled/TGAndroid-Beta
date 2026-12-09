@@ -15,10 +15,10 @@ public class CheckBoxBase {
     public int A;
     public float B;
     public String C;
-    public ki2 D;
-    public j87 E;
-    public nvb F;
-    public ly4 G;
+    public oi2 D;
+    public n97 E;
+    public iwb F;
+    public py4 G;
     public long H;
     public View a;
     public final Paint d;
@@ -45,19 +45,19 @@ public class CheckBoxBase {
     private Path j = new Path();
     public boolean k = true;
     public float m = 1.0f;
-    public int r = svb.k7;
+    public int r = nwb.k7;
 
-    public CheckBoxBase(int i, nvb nvbVar, View view) {
-        int i2 = svb.cd;
+    public CheckBoxBase(int i, iwb iwbVar, View view) {
+        int i2 = nwb.cd;
         this.s = i2;
         this.t = i2;
-        this.u = svb.h5;
+        this.u = nwb.h5;
         this.v = 0.0f;
         this.w = 1.0f;
         this.z = true;
-        this.G = new p32((byte) 11);
+        this.G = new t32((byte) 11);
         this.H = 200L;
-        this.F = nvbVar;
+        this.F = iwbVar;
         this.a = view;
         this.B = i;
         if (I == null) {
@@ -69,11 +69,11 @@ public class CheckBoxBase {
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
         paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(ul.M(1.9f));
+        paint.setStrokeWidth(bm.M(1.9f));
         Paint paint2 = new Paint(1);
         this.f = paint2;
         paint2.setStyle(style);
-        paint2.setStrokeWidth(ul.M(1.2f));
+        paint2.setStrokeWidth(bm.M(1.2f));
     }
 
     public final void a(android.graphics.Canvas r32) {
@@ -108,18 +108,18 @@ public class CheckBoxBase {
         if (i != 12 && i != 13) {
             if (i != 4 && i != 5) {
                 if (i == 3) {
-                    paint.setStrokeWidth(ul.M(3.0f));
+                    paint.setStrokeWidth(bm.M(3.0f));
                 } else if (i != 0) {
-                    paint.setStrokeWidth(ul.M(1.5f));
+                    paint.setStrokeWidth(bm.M(1.5f));
                 }
             } else {
-                paint.setStrokeWidth(ul.M(1.9f));
+                paint.setStrokeWidth(bm.M(1.9f));
                 if (i == 5) {
-                    this.d.setStrokeWidth(ul.M(1.5f));
+                    this.d.setStrokeWidth(bm.M(1.5f));
                 }
             }
         } else {
-            paint.setStrokeWidth(ul.M(1.0f));
+            paint.setStrokeWidth(bm.M(1.0f));
         }
         b();
     }
@@ -158,8 +158,8 @@ public class CheckBoxBase {
             }
             ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", f);
             this.p = ofFloat;
-            ofFloat.addListener(new ji2(this, (byte) 0));
-            this.p.setInterpolator(n63.g);
+            ofFloat.addListener(new ni2(this, (byte) 0));
+            this.p.setInterpolator(t63.g);
             this.p.setDuration(this.H);
             this.p.start();
             return;
@@ -236,9 +236,9 @@ public class CheckBoxBase {
         if (this.o != f) {
             this.o = f;
             b();
-            ki2 ki2Var = this.D;
-            if (ki2Var != null) {
-                ki2Var.b();
+            oi2 oi2Var = this.D;
+            if (oi2Var != null) {
+                oi2Var.a();
             }
         }
     }

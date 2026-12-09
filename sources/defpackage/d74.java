@@ -1,13 +1,48 @@
 package defpackage;
-public final class d74 {
-    public final v39 a;
 
-    public d74(v39 v39Var) {
-        v39Var.getClass();
-        this.a = v39Var;
+import java.util.UUID;
+public final class d74 implements ut3 {
+    public final tt3 a;
+
+    public d74(tt3 tt3Var) {
+        this.a = tt3Var;
     }
 
-    public final void a(zga zgaVar) {
-        ((ycc) ((xcc) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new v54("json"), new du3(this, (byte) 11)).a(sa0.a(zgaVar), new fpb((byte) 26));
+    @Override
+    public final UUID a() {
+        return x61.b;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final int e() {
+        return 1;
+    }
+
+    @Override
+    public final boolean f(String str) {
+        return false;
+    }
+
+    @Override
+    public final tt3 g() {
+        return this.a;
+    }
+
+    @Override
+    public final yu4 h() {
+        return null;
+    }
+
+    @Override
+    public final void c(xt3 xt3Var) {
+    }
+
+    @Override
+    public final void d(xt3 xt3Var) {
     }
 }

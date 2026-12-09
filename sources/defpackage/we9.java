@@ -1,31 +1,10 @@
 package defpackage;
 
-import android.util.SparseArray;
-public final class we9 {
-    public final SparseArray a = new SparseArray();
-    public int b = 0;
+import android.view.View;
+public interface we9 {
+    void Q(View view, float f, float f2);
 
-    public final void a() {
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.a;
-            if (i < sparseArray.size()) {
-                ((ve9) sparseArray.valueAt(i)).a.clear();
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
+    void c(float f, float f2, int i, View view);
 
-    public final ve9 b(int i) {
-        SparseArray sparseArray = this.a;
-        ve9 ve9Var = (ve9) sparseArray.get(i);
-        if (ve9Var == null) {
-            ve9 ve9Var2 = new ve9();
-            sparseArray.put(i, ve9Var2);
-            return ve9Var2;
-        }
-        return ve9Var;
-    }
+    boolean p0(View view);
 }

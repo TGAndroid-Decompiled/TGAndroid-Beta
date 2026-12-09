@@ -1,67 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
-public final class lj1 extends RadialProgressView {
-    public final byte O;
-    public final Object P;
+import android.view.View;
+public final class lj1 implements View.OnClickListener {
+    public final byte a;
+    public final rj1 b;
 
-    public lj1(hs5 hs5Var, Context context, byte b) {
-        super(context, null);
-        this.O = b;
-        this.P = hs5Var;
+    public lj1(rj1 rj1Var, byte b) {
+        this.a = b;
+        this.b = rj1Var;
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.O) {
-            case 3:
-                super.invalidate();
-                sj8 sj8Var = ((PhotoViewer) this.P).f0;
-                if (sj8Var != null) {
-                    sj8Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        byte b = this.O;
-        Object obj = this.P;
+    public final void onClick(View view) {
+        byte b = this.a;
+        boolean z = true;
+        rj1 rj1Var = this.b;
         switch (b) {
             case 0:
-                super.setAlpha(f);
-                ((nj1) obj).h.invalidate();
+                rj1Var.h0(view);
                 return;
             case 1:
-                super.setAlpha(f);
-                ((gh5) obj).e.invalidate();
+                mt5 mt5Var = rj1Var.x;
+                if (rj1Var.E == null) {
+                    z = false;
+                }
+                mt5Var.n(z, new ij1(rj1Var, (byte) 2), new o1(rj1Var, (byte) 11), 0);
+                rj1Var.L.I(0);
+                rj1Var.L.L(43);
+                rj1Var.n.d();
                 return;
             case 2:
-                super.setAlpha(f);
-                ((uk6) obj).h.invalidate();
-                return;
+                if (!rj1Var.l0) {
+                    rj1Var.l0();
+                    return;
+                } else if (rj1Var.c0) {
+                    rj1Var.c0 = false;
+                    rj1Var.n0();
+                    return;
+                } else {
+                    return;
+                }
             default:
-                super.setAlpha(f);
-                sj8 sj8Var = ((PhotoViewer) obj).f0;
-                if (sj8Var != null) {
-                    sj8Var.invalidate();
+                if (!rj1Var.c0) {
+                    rj1Var.c0 = true;
+                    rj1Var.n0();
                     return;
                 }
                 return;
         }
-    }
-
-    public lj1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, nvb nvbVar) {
-        super(contextThemeWrapper, nvbVar);
-        this.O = (byte) 3;
-        this.P = photoViewer;
     }
 }

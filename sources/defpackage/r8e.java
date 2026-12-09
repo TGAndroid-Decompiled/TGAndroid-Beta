@@ -1,23 +1,16 @@
 package defpackage;
+public interface r8e {
+    Object a();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class r8e extends c4 {
-    public static final Parcelable.Creator<r8e> CREATOR = new u2e((byte) 24);
-    public final int a;
-    public final n2e b;
+    void b(Object obj);
 
-    public r8e(int i, n2e n2eVar) {
-        this.a = i;
-        this.b = n2eVar;
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, rod rodVar);
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u6f.k(parcel, 3, this.b, i);
-        u6f.s(parcel, r);
-    }
+    void d(swd swdVar, swd swdVar2);
+
+    int e(swd swdVar);
+
+    boolean f(swd swdVar, swd swdVar2);
+
+    boolean g(Object obj);
 }

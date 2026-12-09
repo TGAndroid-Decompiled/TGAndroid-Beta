@@ -1,71 +1,13 @@
 package defpackage;
 
-import android.media.MediaFormat;
-import j$.util.DesugarCollections;
-import java.nio.ByteBuffer;
+import android.text.Spannable;
+import java.lang.ref.WeakReference;
 import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Set;
 public final class km2 {
-    public static final km2 b = new km2(new HashMap());
-    public final Map a;
+    public final WeakReference a;
+    public final HashMap b = new HashMap();
 
-    public km2(HashMap hashMap) {
-        this.a = DesugarCollections.unmodifiableMap(hashMap);
-    }
-
-    public static mhd a(MediaFormat mediaFormat, Set set) {
-        mhd mhdVar = new mhd((byte) 24);
-        HashMap hashMap = (HashMap) mhdVar.a;
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (mediaFormat.containsKey(str)) {
-                int valueTypeForKey = mediaFormat.getValueTypeForKey(str);
-                if (valueTypeForKey != 1) {
-                    if (valueTypeForKey != 2) {
-                        if (valueTypeForKey != 3) {
-                            if (valueTypeForKey != 4) {
-                                if (valueTypeForKey == 5) {
-                                    ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
-                                    if (byteBuffer == null) {
-                                        hashMap.put(str, null);
-                                    } else {
-                                        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining());
-                                        allocate.put(byteBuffer.duplicate());
-                                        allocate.flip();
-                                        hashMap.put(str, allocate);
-                                    }
-                                }
-                            } else {
-                                hashMap.put(str, mediaFormat.getString(str));
-                            }
-                        } else {
-                            hashMap.put(str, Float.valueOf(mediaFormat.getFloat(str)));
-                        }
-                    } else {
-                        hashMap.put(str, Long.valueOf(mediaFormat.getLong(str)));
-                    }
-                } else {
-                    hashMap.put(str, Integer.valueOf(mediaFormat.getInteger(str)));
-                }
-            }
-        }
-        return mhdVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof km2)) {
-            return false;
-        }
-        return this.a.equals(((km2) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    public km2(Spannable spannable) {
+        this.a = new WeakReference(spannable);
     }
 }

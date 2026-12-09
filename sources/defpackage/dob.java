@@ -1,28 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.Switch;
-public final class dob extends AnimatorListenerAdapter {
-    public final byte a;
-    public final Switch b;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
+public class dob extends di3 {
+    public AlertDialog B0;
+    public DialogInterface.OnCancelListener C0;
+    public AlertDialog D0;
 
-    public dob(Switch r1, byte b) {
-        this.a = b;
-        this.b = r1;
+    @Override
+    public final Dialog P() {
+        AlertDialog alertDialog = this.B0;
+        if (alertDialog == null) {
+            this.s0 = false;
+            AlertDialog alertDialog2 = this.D0;
+            if (alertDialog2 == null) {
+                Context n = n();
+                o5f.h(n);
+                AlertDialog create = new AlertDialog.Builder(n).create();
+                this.D0 = create;
+                return create;
+            }
+            return alertDialog2;
+        }
+        return alertDialog;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Switch r1 = this.b;
-        switch (b) {
-            case 0:
-                r1.d = null;
-                return;
-            default:
-                r1.e = null;
-                return;
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.C0;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
         }
     }
 }

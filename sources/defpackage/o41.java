@@ -1,54 +1,84 @@
 package defpackage;
 
+import android.os.Binder;
 import android.os.Bundle;
 import android.os.IBinder;
-import java.util.Arrays;
-public final class o41 {
-    public static final int b = s61.a;
-    public final j41 a;
+import android.os.Parcel;
+import android.os.RemoteException;
+import java.util.List;
+public final class o41 extends Binder {
+    public final cu5 a;
 
-    public o41(byte[] bArr) {
-        vs5 p = ys5.p();
-        int length = bArr.length;
-        int i = b;
-        int g = dkc.g(length, i);
-        for (int i2 = 0; i2 < g; i2++) {
-            Bundle bundle = new Bundle();
-            int i3 = i2 * i;
-            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
-            p.c(bundle);
-        }
-        this.a = new j41(p.f());
+    public o41(List list) {
+        this.a = cu5.q(list);
     }
 
-    public static byte[] a(Bundle bundle) {
-        IBinder binder = bundle.getBinder(p41.g);
-        if (binder != null) {
+    public static cu5 a(IBinder iBinder) {
+        int readInt;
+        if (iBinder instanceof o41) {
+            return ((o41) iBinder).a;
+        }
+        zt5 p = cu5.p();
+        int i = 0;
+        int i2 = 1;
+        while (i2 != 0) {
+            Parcel obtain = Parcel.obtain();
+            Parcel obtain2 = Parcel.obtain();
             try {
-                ys5 a = j41.a(binder);
-                if (a.isEmpty()) {
-                    return dkc.b;
-                }
-                byte[] byteArray = ((Bundle) sye.b(a)).getByteArray("bytes");
-                if (byteArray != null) {
-                    int size = a.size() - 1;
-                    int i = b;
-                    int i2 = size * i;
-                    byte[] bArr = new byte[byteArray.length + i2];
-                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
-                    for (int i3 = 0; i3 < size; i3++) {
-                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
-                        if (byteArray2 != null && byteArray2.length == i) {
-                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
+                obtain.writeInt(i);
+                try {
+                    iBinder.transact(1, obtain, obtain2, 0);
+                    while (true) {
+                        readInt = obtain2.readInt();
+                        if (readInt == 1) {
+                            Bundle readBundle = obtain2.readBundle();
+                            readBundle.getClass();
+                            p.c(readBundle);
+                            i++;
                         }
                     }
-                    return bArr;
+                    obtain2.recycle();
+                    obtain.recycle();
+                    i2 = readInt;
+                } catch (RemoteException e) {
+                    throw new RuntimeException(e);
                 }
-            } catch (RuntimeException e) {
-                vnd.g("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
-                return null;
+            } catch (Throwable th) {
+                obtain2.recycle();
+                obtain.recycle();
+                throw th;
             }
         }
-        return null;
+        return p.f();
+    }
+
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
+        }
+        int i3 = 0;
+        if (parcel2 == null) {
+            return false;
+        }
+        cu5 cu5Var = this.a;
+        int size = cu5Var.size();
+        int readInt = parcel.readInt();
+        while (true) {
+            if (readInt < size) {
+                if (parcel2.dataSize() < x61.a) {
+                    parcel2.writeInt(1);
+                    parcel2.writeBundle((Bundle) cu5Var.get(readInt));
+                    readInt++;
+                } else {
+                    i3 = 2;
+                    break;
+                }
+            } else {
+                break;
+            }
+        }
+        parcel2.writeInt(i3);
+        return true;
     }
 }

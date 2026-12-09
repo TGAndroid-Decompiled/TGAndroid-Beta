@@ -1,66 +1,116 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
+import android.content.Context;
+import android.content.Intent;
+import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class k68 implements View.OnTouchListener {
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.ProxyListActivity;
+public final class k68 extends d6 {
     public final byte a;
-    public final r78 b;
+    public final Object b;
+    public final e c;
 
-    public k68(r78 r78Var, byte b) {
+    public k68(e eVar, Object obj, byte b) {
         this.a = b;
-        this.b = r78Var;
+        this.c = eVar;
+        this.b = obj;
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
+    public final void b(int i) {
+        int i2;
+        int i3;
         byte b = this.a;
-        r78 r78Var = this.b;
+        Object obj = this.b;
+        int i4 = 0;
+        e eVar = this.c;
         switch (b) {
             case 0:
-                if (r78Var.getParentActivity() == null) {
-                    return false;
+                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
+                if (i == -1) {
+                    passcodeActivity.finishFragment();
+                    return;
+                } else if (i == 1) {
+                    passcodeActivity.E = !passcodeActivity.E;
+                    bm.g3(new y38(this, (c8) obj, (byte) 4), 150L);
+                    passcodeActivity.h.setText("");
+                    nm2[] nm2VarArr = passcodeActivity.n.f;
+                    int length = nm2VarArr.length;
+                    while (i4 < length) {
+                        nm2VarArr[i4].setText("");
+                        i4++;
+                    }
+                    passcodeActivity.y0();
+                    return;
+                } else {
+                    return;
                 }
-                if (motionEvent.getAction() == 1) {
-                    m03 m03Var = new m03(null, false);
-                    m03Var.r = new ir6(r78Var, view, (byte) 14);
-                    r78Var.presentFragment(m03Var);
-                }
-                return true;
-            case 1:
-                if (r78Var.getParentActivity() == null) {
-                    return false;
-                }
-                if (motionEvent.getAction() == 1) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(r78Var.getParentActivity());
-                    String M0 = fg6.M0(2131747141, null);
-                    wd wdVar = alertDialog$Builder.a;
-                    wdVar.S = M0;
-                    alertDialog$Builder.e(new CharSequence[]{fg6.M0(2131747183, null), fg6.M0(2131747244, null)}, new u30(r78Var, (byte) 3));
-                    alertDialog$Builder.j(fg6.M0(2131752563, null), null);
-                    r78Var.showDialog(wdVar);
-                }
-                return true;
-            case 2:
-                if (r78Var.getParentActivity() == null) {
-                    return false;
-                }
-                if (motionEvent.getAction() == 1) {
-                    m03 m03Var2 = new m03(null, false);
-                    m03Var2.r = new l68(r78Var, (byte) 2);
-                    r78Var.presentFragment(m03Var2);
-                }
-                return true;
             default:
-                if (r78Var.getParentActivity() == null) {
-                    return false;
+                ProxyListActivity proxyListActivity = (ProxyListActivity) eVar;
+                ArrayList arrayList = proxyListActivity.F;
+                if (i != -1) {
+                    if (i != 0) {
+                        if (i == 1) {
+                            StringBuilder sb = new StringBuilder();
+                            int size = arrayList.size();
+                            while (i4 < size) {
+                                Object obj2 = arrayList.get(i4);
+                                i4++;
+                                ana anaVar = (ana) obj2;
+                                if (sb.length() > 0) {
+                                    sb.append("\n\n");
+                                }
+                                sb.append(anaVar.a.e());
+                            }
+                            Intent intent = new Intent("android.intent.action.SEND");
+                            intent.setType("text/plain");
+                            intent.putExtra("android.intent.extra.TEXT", sb.toString());
+                            if (arrayList.size() > 1) {
+                                i3 = 2131745121;
+                            } else {
+                                i3 = 2131745122;
+                            }
+                            Intent createChooser = Intent.createChooser(intent, kh6.M0(i3, null));
+                            createChooser.setFlags(268435456);
+                            ((Context) obj).startActivity(createChooser);
+                            a40 a40Var = proxyListActivity.a;
+                            if (a40Var != null) {
+                                a40Var.F();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(proxyListActivity.getParentActivity());
+                    if (arrayList.size() > 1) {
+                        i2 = 2131751468;
+                    } else {
+                        i2 = 2131751469;
+                    }
+                    String M0 = kh6.M0(i2, null);
+                    de deVar = alertDialog$Builder.a;
+                    deVar.U = M0;
+                    alertDialog$Builder.g(kh6.M0(2131752563, null), null);
+                    deVar.S = kh6.M0(2131751467, null);
+                    alertDialog$Builder.j(kh6.M0(2131751556, null), new p68(this, (byte) 23));
+                    proxyListActivity.showDialog(deVar);
+                    TextView textView = (TextView) deVar.d(-1);
+                    if (textView != null) {
+                        lxb.X(textView, nwb.q7, null);
+                        return;
+                    }
+                    return;
+                } else if (arrayList.isEmpty()) {
+                    proxyListActivity.finishFragment();
+                    return;
+                } else {
+                    proxyListActivity.a.F();
+                    return;
                 }
-                if (motionEvent.getAction() == 1) {
-                    m03 m03Var3 = new m03(null, false);
-                    m03Var3.r = new l68(r78Var, (byte) 3);
-                    r78Var.presentFragment(m03Var3);
-                }
-                return true;
         }
     }
 }

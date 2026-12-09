@@ -1,35 +1,31 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-public final class czc extends FrameLayout {
-    private final Path a;
+import android.view.View;
+public final class czc extends b0d {
+    public final ozc m0;
 
-    public czc(Context context) {
+    public czc(ozc ozcVar, Context context) {
         super(context);
-        this.a = new Path();
-        setClipChildren(false);
-        setClipToPadding(false);
+        this.m0 = ozcVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int save = canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restoreToCount(save);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        ozc ozcVar = this.m0;
+        if (ozcVar.r > 0 && getMeasuredHeight() > ozcVar.r) {
+            int paddingRight = getPaddingRight() + getPaddingLeft();
+            int paddingBottom = getPaddingBottom() + getPaddingTop();
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, ozcVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
+        }
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Path path = this.a;
-        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
-        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
-        path.rewind();
-        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
-        this.a.offset(getPaddingLeft(), getPaddingTop());
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        ozc ozcVar = this.m0;
+        ozcVar.c1(ozcVar.F0);
+        ozcVar.d1(fArr);
     }
 }

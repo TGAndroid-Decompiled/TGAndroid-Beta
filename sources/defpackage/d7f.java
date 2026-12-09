@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class d7f {
-    public static final k6a a(Object obj) {
-        if (obj != zf3.a) {
-            return (k6a) obj;
-        }
-        fpb.c("Does not contain segment");
-        return null;
+public final class d7f implements sy7 {
+    public static final d7f a = new Object();
+
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static final boolean b(Object obj) {
-        if (obj == zf3.a) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

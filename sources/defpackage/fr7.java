@@ -1,22 +1,163 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-public final class fr7 extends cd4 {
-    public final int F;
-    public final eo0 G;
+import android.view.View;
+public abstract class fr7 extends hva implements dr7, View.OnLayoutChangeListener {
+    public final t89 T;
+    public View U;
+    public er7 V;
+    public ty0 W;
+    public int a0;
+    public boolean b0;
 
-    public fr7(eo0 eo0Var, Context context, mr7 mr7Var, nvb nvbVar, ej7 ej7Var, int i) {
-        super(context, mr7Var, nvbVar, ej7Var);
-        this.G = eo0Var;
-        this.F = i;
+    public fr7(Context context) {
+        super(context, null);
+        this.T = new t89((byte) 3);
+    }
+
+    public final void R() {
+        View view = this.U;
+        if (view != null && this.V != null) {
+            this.a0 = (view.getMeasuredHeight() - this.U.getPaddingBottom()) - this.V.getMeasuredHeight();
+        }
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!((rr7) this.G.c).T0(this.F) && super.onInterceptTouchEvent(motionEvent)) {
+    public final void k(int i, View view) {
+        this.T.b = 0;
+        ty0 ty0Var = this.W;
+        if (ty0Var != null) {
+            ty0Var.onStopNestedScroll(view);
+        }
+    }
+
+    @Override
+    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        er7 er7Var;
+        if (view == this.U && (er7Var = this.V) != null && ((g91) er7Var).getListView() != null) {
+            hf9 listView = ((g91) this.V).getListView();
+            if (this.V.getTop() == this.a0) {
+                iArr[1] = i4;
+                listView.scrollBy(0, i4);
+            }
+        }
+    }
+
+    @Override
+    public final boolean n(View view, View view2, int i, int i2) {
+        if (view.isAttachedToWindow() && i == 2) {
             return true;
         }
         return false;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b0 = true;
+        er7 er7Var = this.V;
+        if (er7Var != null) {
+            er7Var.addOnLayoutChangeListener(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b0 = false;
+        er7 er7Var = this.V;
+        if (er7Var != null) {
+            er7Var.removeOnLayoutChangeListener(this);
+        }
+    }
+
+    @Override
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        R();
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        R();
+    }
+
+    @Override
+    public final void q(View view, View view2, int i, int i2) {
+        this.T.b = i;
+    }
+
+    @Override
+    public final void r(View view, int i, int i2, int[] iArr, int i3) {
+        er7 er7Var;
+        int max;
+        if (view == this.U && (er7Var = this.V) != null && ((g91) er7Var).getListView() != null) {
+            int top = this.V.getTop();
+            if (i2 < 0) {
+                if (top <= this.a0) {
+                    hf9 listView = ((g91) this.V).getListView();
+                    int K0 = ((ra6) listView.getLayoutManager()).K0();
+                    int i4 = -1;
+                    if (K0 != -1) {
+                        ig9 L = listView.L(K0);
+                        if (L != null) {
+                            i4 = L.a.getTop();
+                        }
+                        int paddingTop = listView.getPaddingTop();
+                        if (i4 != paddingTop || K0 != 0) {
+                            if (K0 != 0) {
+                                max = i2;
+                            } else {
+                                max = Math.max(i2, i4 - paddingTop);
+                            }
+                            iArr[1] = max;
+                            listView.scrollBy(0, i2);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                } else if (this.W != null && !this.U.canScrollVertically(i2)) {
+                    this.W.onNestedScroll(view, 0, 0, i, i2);
+                    return;
+                } else {
+                    return;
+                }
+            }
+            ty0 ty0Var = this.W;
+            if (ty0Var != null) {
+                ty0Var.onNestedPreScroll(view, i, i2, iArr);
+            }
+        }
+    }
+
+    public void setBottomSheetContainerView(ty0 ty0Var) {
+        this.W = ty0Var;
+    }
+
+    public void setChildLayout(er7 er7Var) {
+        if (this.V != er7Var) {
+            this.V = er7Var;
+            if (this.b0 && er7Var != null) {
+                g91 g91Var = (g91) er7Var;
+                if (g91Var.getListView() != null) {
+                    g91Var.getListView().addOnLayoutChangeListener(this);
+                }
+            }
+        }
+        R();
+    }
+
+    public void setTargetListView(View view) {
+        this.U = view;
+        R();
+    }
+
+    @Override
+    public final void onStopNestedScroll(View view) {
+    }
+
+    @Override
+    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
     }
 }

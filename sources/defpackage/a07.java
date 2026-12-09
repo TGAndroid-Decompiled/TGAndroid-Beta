@@ -1,30 +1,28 @@
 package defpackage;
+public final class a07 extends t17 {
+    public final String a;
+    public final zz6 b;
 
-import android.view.View;
-public final class a07 implements View.OnClickListener {
-    public final byte a;
-    public final k07 b;
-
-    public a07(k07 k07Var, byte b) {
-        this.a = b;
-        this.b = k07Var;
+    public a07(String str, zz6 zz6Var) {
+        this.a = str;
+        this.b = zz6Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        k07 k07Var = this.b;
-        switch (b) {
-            case 0:
-                k07Var.dismiss();
-                return;
-            default:
-                if (k07Var.r.g()) {
-                    k07Var.f.getClass();
-                    z07.j(2);
-                }
-                k07Var.dismiss();
-                return;
+    public final void f(int i) {
+        zz6 zz6Var;
+        String str = this.a;
+        if (str != null && (zz6Var = this.b) != null) {
+            zz6Var.q(i, str);
+        }
+    }
+
+    @Override
+    public final void i(int i) {
+        zz6 zz6Var;
+        String str = this.a;
+        if (str != null && (zz6Var = this.b) != null) {
+            zz6Var.r(i, str);
         }
     }
 }

@@ -1,57 +1,52 @@
 package defpackage;
+public final class zn7 implements vl7 {
+    public final float a;
+    public final float b;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-public final class zn7 extends r3 {
-    public final r3 e;
-    public final kt4 f;
-
-    public zn7(r3 r3Var, kt4 kt4Var) {
-        r3Var.getClass();
-        this.e = r3Var;
-        this.f = kt4Var;
+    public zn7(float f, float f2) {
+        boolean z;
+        if (f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        p5f.e("Invalid latitude or longitude", z);
+        this.a = f;
+        this.b = f2;
     }
 
     @Override
-    public final void b() {
-        this.e.b();
+    public final ur4 a() {
+        return null;
     }
 
     @Override
-    public final Map d() {
-        return new jp6(this.e.a(), new sq6(this, (byte) 14));
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && zn7.class == obj.getClass()) {
+            zn7 zn7Var = (zn7) obj;
+            if (this.a == zn7Var.a && this.b == zn7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
+    }
+
+    public final String toString() {
+        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
     }
 
     @Override
-    public final Collection e() {
-        return new q3(this, (byte) 0);
-    }
-
-    @Override
-    public final Set f() {
-        return this.e.j();
-    }
-
-    @Override
-    public final Iterator h() {
-        return new az5(this.e.g().iterator(), new gp6(this.f));
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        return e1f.b((List) this.e.i(obj), new ep6(this.f, obj));
-    }
-
-    @Override
-    public final boolean k(Object obj, Object obj2) {
-        return i(obj).remove(obj2);
-    }
-
-    @Override
-    public final int l() {
-        return this.e.l();
+    public final void b(ez6 ez6Var) {
     }
 }

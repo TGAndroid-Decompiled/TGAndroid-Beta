@@ -1,39 +1,57 @@
 package defpackage;
 
-import android.os.Trace;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.Iterator;
-public final class pu4 implements ViewTreeObserver.OnDrawListener {
-    public final byte a;
-    public final View b;
+import android.util.SparseArray;
+public final class pu4 implements w6a {
+    public final SparseArray a;
+    public final SparseArray b;
+    public final long c;
+    public final long d;
+    public final int e;
 
-    public pu4(View view, byte b) {
-        this.a = b;
-        this.b = view;
+    public pu4(SparseArray sparseArray, SparseArray sparseArray2, long j, long j2, int i) {
+        this.a = sparseArray;
+        this.b = sparseArray2;
+        this.c = j;
+        this.d = j2;
+        this.e = i;
     }
 
     @Override
-    public final void onDraw() {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                ((ru4) view).e.incrementAndGet();
-                return;
-            default:
-                yo4 yo4Var = (yo4) view;
-                Trace.beginSection("OnDraw");
-                try {
-                    Iterator it = ((qf9) yo4Var.b).iterator();
-                    while (it.hasNext()) {
-                        ((k25) it.next()).a();
-                    }
-                    return;
-                } finally {
-                    Trace.endSection();
-                    yo4Var.forceLayout();
-                }
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final v6a f(long j) {
+        SparseArray sparseArray = this.a;
+        int i = this.e;
+        long[] jArr = (long[]) sparseArray.get(i);
+        SparseArray sparseArray2 = this.b;
+        long[] jArr2 = (long[]) sparseArray2.get(i);
+        if (jArr == null || jArr2 == null) {
+            jArr = (long[]) sparseArray.get(i);
+            jArr2 = (long[]) sparseArray2.get(i);
+            if (jArr == null || jArr2 == null) {
+                jArr = (long[]) sparseArray.valueAt(0);
+                jArr2 = (long[]) sparseArray2.valueAt(0);
+            }
         }
+        if (jArr.length != 0 && j >= jArr[0]) {
+            int f = wkc.f(jArr, j, true);
+            y6a y6aVar = new y6a(jArr[f], jArr2[f]);
+            return new v6a(y6aVar, y6aVar);
+        }
+        y6a y6aVar2 = new y6a(0L, this.d);
+        return new v6a(y6aVar2, y6aVar2);
+    }
+
+    @Override
+    public final long h() {
+        return this.c;
     }
 }

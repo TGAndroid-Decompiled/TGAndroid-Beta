@@ -1,3 +1,3 @@
 package defpackage;
-public interface vt4 {
+public final class vt4 extends ut4 {
 }

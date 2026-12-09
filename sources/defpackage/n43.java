@@ -1,42 +1,91 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.ResultReceiver;
-public final class n43 {
-    public static x23 a(String str, String str2) {
-        if (dw5.a(str, "CREATE_CANCELED")) {
-            return new v23(str2);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Typeface;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class n43 extends FrameLayout {
+    public final qua a;
+    public final ImageView b;
+    public boolean c;
+    public byte d;
+
+    public n43(int i, iwb iwbVar, Context context) {
+        super(context);
+        int i2;
+        this.d = i;
+        qua quaVar = new qua(context);
+        this.a = quaVar;
+        quaVar.setTextSize(16);
+        if (kh6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
         }
-        if (dw5.a(str, "CREATE_INTERRUPTED")) {
-            return new z23(str2);
-        }
-        return new w23(str2, (byte) 2);
+        quaVar.setGravity(i2);
+        int i3 = nwb.o6;
+        lxb.W(quaVar, i3, iwbVar);
+        quaVar.setTag(Integer.valueOf(i3));
+        addView(quaVar);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView);
+        setWillNotDraw(false);
     }
 
-    public static wy4 b(String str, String str2) {
-        if (str != null) {
-            int hashCode = str.hashCode();
-            if (hashCode != -1567968963) {
-                if (hashCode != -154594663) {
-                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
-                        return new dt7(str2);
-                    }
-                } else if (str.equals("GET_INTERRUPTED")) {
-                    return new xy4(str2);
-                }
-            } else if (str.equals("GET_CANCELED_TAG")) {
-                return new ty4(str2);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            canvas.drawLine(bm.M(this.d), getMeasuredHeight() - 1, bm.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), nwb.j0);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        float f;
+        int M;
+        int measuredWidth;
+        float f2;
+        int i5 = i3 - i;
+        qua quaVar = this.a;
+        int textHeight = ((i4 - i2) - quaVar.getTextHeight()) / 2;
+        boolean z2 = kh6.a0;
+        ImageView imageView = this.b;
+        if (z2) {
+            int measuredWidth2 = getMeasuredWidth() - quaVar.getMeasuredWidth();
+            if (imageView.getVisibility() == 0) {
+                f2 = this.d;
+            } else {
+                f2 = 25.0f;
             }
+            M = measuredWidth2 - bm.M(f2);
+        } else {
+            if (imageView.getVisibility() == 0) {
+                f = this.d;
+            } else {
+                f = 25.0f;
+            }
+            M = bm.M(f);
         }
-        return new vy4(str2, (byte) 2);
+        quaVar.layout(M, textHeight, quaVar.getMeasuredWidth() + M, quaVar.getMeasuredHeight() + textHeight);
+        if (!kh6.a0) {
+            measuredWidth = (bm.M(this.d) - imageView.getMeasuredWidth()) / 2;
+        } else {
+            measuredWidth = (i5 - imageView.getMeasuredWidth()) - bm.M(25.0f);
+        }
+        imageView.layout(measuredWidth, 0, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight());
     }
 
-    public static void c(ResultReceiver resultReceiver, String str, String str2) {
-        resultReceiver.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("FAILURE_RESPONSE", true);
-        bundle.putString("EXCEPTION_TYPE", str);
-        bundle.putString("EXCEPTION_MESSAGE", str2);
-        resultReceiver.send(Integer.MAX_VALUE, bundle);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        Typeface typeface = bm.a;
+        this.a.measure(js8.f(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), 1073741824));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), 1073741824));
+        setMeasuredDimension(size, bm.M(50.0f));
     }
 }

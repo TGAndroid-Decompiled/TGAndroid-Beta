@@ -1,16 +1,31 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class mif implements IInterface {
-    public final IBinder a;
+import android.content.Context;
+public final class mif implements uhf {
+    public final b86 a;
+    public final dhf b;
 
-    public mif(IBinder iBinder) {
-        this.a = iBinder;
+    public mif(Context context, dhf dhfVar) {
+        this.b = dhfVar;
+        z61 z61Var = z61.e;
+        udc.b(context);
+        sdc c = udc.a().c(z61Var);
+        if (z61.d.contains(new z54("json"))) {
+            new b86(new fcf(c, (byte) 4));
+        }
+        this.a = new b86(new fcf(c, (byte) 5));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(oy oyVar) {
+        xa0 xa0Var;
+        this.b.getClass();
+        tdc tdcVar = (tdc) this.a.get();
+        if (oyVar.b) {
+            xa0Var = xa0.a(oyVar.k());
+        } else {
+            xa0Var = new xa0(null, oyVar.k(), su8.b, null);
+        }
+        tdcVar.a(xa0Var, new bqb((byte) 26));
     }
 }

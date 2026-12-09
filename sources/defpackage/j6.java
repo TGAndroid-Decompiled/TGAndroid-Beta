@@ -33,19 +33,19 @@ public final class j6 implements Runnable {
             case 3:
                 Drawable drawable2 = ActionBarLayout.w1;
                 if (actionBarLayout.a && actionBarLayout.getLastFragment() != null && actionBarLayout.s.getChildCount() == 0) {
-                    boolean z = j21.a;
-                    if4.g(new RuntimeException(TextUtils.join(", ", actionBarLayout.p1)), true);
+                    boolean z = o21.a;
+                    mf4.g(new RuntimeException(TextUtils.join(", ", actionBarLayout.p1)), true);
                     actionBarLayout.W(true, true);
                     return;
                 }
                 return;
             case 4:
                 Drawable drawable3 = ActionBarLayout.w1;
-                actionBarLayout.F(false);
+                actionBarLayout.E(false);
                 return;
             default:
                 Drawable drawable4 = ActionBarLayout.w1;
-                actionBarLayout.F(false);
+                actionBarLayout.E(false);
                 return;
         }
     }

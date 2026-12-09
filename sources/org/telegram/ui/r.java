@@ -13,7 +13,7 @@ public final class r extends AnimatorListenerAdapter {
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        if (this.b.b.q8) {
+        if (this.b.b.r8) {
             PhotoViewer photoViewer = this.b.b;
             if (photoViewer.s1) {
                 photoViewer.P2();
@@ -37,13 +37,13 @@ public final class r extends AnimatorListenerAdapter {
         }
         photoViewer.G.setVisibility(0);
         if (photoViewer.j2) {
-            oj8 oj8Var = photoViewer.R1;
-            if (oj8Var.getTag() != null) {
+            vk8 vk8Var = photoViewer.R1;
+            if (vk8Var.getTag() != null) {
                 i = 0;
             } else {
                 i = 4;
             }
-            oj8Var.setVisibility(i);
+            vk8Var.setVisibility(i);
         }
         if (!photoViewer.e2 && !photoViewer.f2) {
             int i2 = photoViewer.d2;

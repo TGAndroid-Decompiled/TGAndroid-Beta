@@ -1,5 +1,8 @@
 package defpackage;
+public final class b43 extends j33 {
+    public final String d;
 
-import android.widget.LinearLayout;
-public final class b43 extends LinearLayout {
+    public b43(java.lang.String r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b43.<init>(java.lang.String):void");
+    }
 }

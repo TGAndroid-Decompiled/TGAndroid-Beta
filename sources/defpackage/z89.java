@@ -1,61 +1,28 @@
 package defpackage;
-public final class z89 extends bn6 {
-    public final byte[] c;
-    public final int d;
-    public final int e;
 
-    public z89(int i, int i2, int[] iArr) {
-        super(i, i2);
-        int i3 = i * i2;
-        if (iArr.length >= i3) {
-            byte[] bArr = new byte[i3];
-            for (int i4 = 0; i4 < i3; i4++) {
-                int i5 = iArr[i4];
-                bArr[i4] = (byte) (((((i5 >> 16) & 255) + ((i5 >> 7) & 510)) + (i5 & 255)) / 4);
-            }
-            this.c = bArr;
-            this.d = i;
-            this.e = i2;
-            return;
-        }
-        eg6.i("Pixel array length is less than width * height");
-        throw null;
+import android.view.View;
+import java.io.Serializable;
+public final class z89 implements elc, flc {
+    public final e99 a;
+
+    @Override
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.g0((sgc) obj, (View) obj2);
     }
 
     @Override
-    public final byte[] a() {
-        byte[] bArr = this.c;
-        int i = this.a;
-        int i2 = this.b;
-        int i3 = this.d;
-        if (i == i3 && i2 == this.e) {
-            return bArr;
-        }
-        int i4 = i * i2;
-        byte[] bArr2 = new byte[i4];
-        if (i == i3) {
-            System.arraycopy(bArr, 0, bArr2, 0, i4);
-            return bArr2;
-        }
-        int i5 = 0;
-        for (int i6 = 0; i6 < i2; i6++) {
-            System.arraycopy(bArr, i5, bArr2, i6 * i, i);
-            i5 += i3;
-        }
-        return bArr2;
-    }
-
-    @Override
-    public final byte[] b(int i, byte[] bArr) {
-        if (i >= 0 && i < this.b) {
-            int i2 = this.a;
-            if (bArr == null || bArr.length < i2) {
-                bArr = new byte[i2];
+    public final Boolean j(sgc sgcVar, View view, Integer num, Float f, Float f2) {
+        boolean z = false;
+        if (sgcVar.a == 16) {
+            Object obj = sgcVar.H;
+            if (!(obj instanceof h99) || !((h99) obj).g) {
+                this.a.i0(sgcVar, view);
+                z = true;
             }
-            System.arraycopy(this.c, i * this.d, bArr, 0, i2);
-            return bArr;
         }
-        eg6.i(to9.k(i, "Requested row is outside the image: "));
-        return null;
+        return Boolean.valueOf(z);
     }
 }

@@ -1,24 +1,27 @@
 package defpackage;
+public final class mv5 implements Runnable {
+    public final byte a;
+    public final ov5 b;
+    public final e98 c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class mv5 extends c4 {
-    public static final Parcelable.Creator<mv5> CREATOR = new fdf((byte) 8);
-    public String a;
-    public String b;
-    public int c;
+    public mv5(ov5 ov5Var, e98 e98Var, byte b) {
+        this.a = b;
+        this.b = ov5Var;
+        this.c = e98Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.l(parcel, 2, this.a);
-        u6f.l(parcel, 3, this.b);
-        int i2 = this.c;
-        if (i2 != 1 && i2 != 2 && i2 != 3) {
-            i2 = 0;
+    public final void run() {
+        byte b = this.a;
+        e98 e98Var = this.c;
+        ov5 ov5Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new mv5(ov5Var, e98Var, (byte) 1));
+                return;
+            default:
+                ov5Var.i = e98Var.a;
+                return;
         }
-        u6f.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        u6f.s(parcel, r);
     }
 }

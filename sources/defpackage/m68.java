@@ -1,37 +1,46 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class m68 implements RequestDelegate {
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+public final class m68 implements ActionMode.Callback {
     public final byte a;
-    public final r78 b;
 
-    public m68(r78 r78Var, byte b) {
-        this.a = b;
-        this.b = r78Var;
+    @Override
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        byte b = this.a;
+        return false;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
         byte b = this.a;
-        r78 r78Var = this.b;
-        switch (b) {
-            case 0:
-                r78Var.getClass();
-                ul.e3(new ci7(r78Var, tL_error, tLObject, (byte) 23));
-                return;
-            case 1:
-                r78Var.getClass();
-                ul.e3(new b58(r78Var, tL_error, (byte) 6));
-                return;
-            case 2:
-                r78Var.getClass();
-                ul.e3(new i68(r78Var, (byte) 5));
-                return;
-            default:
-                ul.e3(new b58(r78Var, tLObject, (byte) 5));
-                return;
-        }
+        return false;
+    }
+
+    @Override
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        return false;
+    }
+
+    private final void a(ActionMode actionMode) {
+    }
+
+    private final void b(ActionMode actionMode) {
+    }
+
+    private final void c(ActionMode actionMode) {
+    }
+
+    private final void d(ActionMode actionMode) {
+    }
+
+    private final void e(ActionMode actionMode) {
     }
 }

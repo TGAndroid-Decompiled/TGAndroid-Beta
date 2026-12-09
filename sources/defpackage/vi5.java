@@ -1,35 +1,14 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.Choreographer;
-public abstract class vi5 {
-    private static volatile Choreographer choreographer;
+import org.telegram.tgnet.TLRPC;
+public final class vi5 {
+    public final boolean a;
+    public final TLRPC.TL_messages_stickerSet b;
+    public final aj5 c;
 
-    static {
-        Object il9Var;
-        try {
-            il9Var = new ui5(a(Looper.getMainLooper()), false);
-        } catch (Throwable th) {
-            il9Var = new il9(th);
-        }
-        if (il9Var instanceof il9) {
-            il9Var = null;
-        }
-        ui5 ui5Var = (ui5) il9Var;
-    }
-
-    public static final Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
-            invoke.getClass();
-            return (Handler) invoke;
-        }
-        try {
-            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-        } catch (NoSuchMethodException unused) {
-            return new Handler(looper);
-        }
+    public vi5(aj5 aj5Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        this.c = aj5Var;
+        this.a = z;
+        this.b = tL_messages_stickerSet;
     }
 }

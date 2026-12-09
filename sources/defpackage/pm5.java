@@ -1,22 +1,18 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class pm5 extends fu5 {
-    public static final Pattern e = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
+import java.util.List;
+public final class pm5 extends qm5 {
+    public final String x;
+    public final cu5 y;
 
-    @Override
-    public final pn6 b() {
-        String a = a(e);
-        if (a != null) {
-            sl2 sl2Var = new sl2((byte) 1);
-            sl2Var.h = a;
-            return sl2Var;
-        }
-        return null;
+    public pm5(String str, pm5 pm5Var, String str2, long j, int i, long j2, st3 st3Var, String str3, String str4, long j3, long j4, boolean z, List list) {
+        super(str, pm5Var, j, i, j2, st3Var, str3, str4, j3, j4, z);
+        this.x = str2;
+        this.y = cu5.q(list);
     }
 
-    @Override
-    public final char c() {
-        return '<';
+    public pm5(String str, long j, long j2, String str2, String str3) {
+        this(str, null, "", 0L, -1, -9223372036854775807L, null, str2, str3, j, j2, false, mh9.e);
+        au5 au5Var = cu5.b;
     }
 }

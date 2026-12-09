@@ -1,46 +1,49 @@
 package defpackage;
-public final class b95 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final d95 c;
-    public final mp7 d;
 
-    public b95(boolean[] zArr, d95 d95Var, mp7 mp7Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = d95Var;
-        this.d = mp7Var;
+import android.app.AlertDialog;
+import android.hardware.fingerprint.FingerprintManager;
+public final class b95 extends FingerprintManager.AuthenticationCallback {
+    public final c95 a;
+
+    public b95(c95 c95Var) {
+        this.a = c95Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        mp7 mp7Var = this.d;
-        d95 d95Var = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    if (d95Var.m) {
-                        ul.f3(this, 1000L);
-                        return;
-                    } else {
-                        mp7Var.dismiss();
-                        return;
-                    }
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        if (this.a.f()) {
+            c95 c95Var = this.a;
+            if (!c95Var.f) {
+                if (i == 5) {
+                    c95Var.c("AUTH_CANCELED");
+                } else {
+                    c95Var.a();
                 }
-                return;
-            default:
-                if (!zArr[0]) {
-                    if (d95Var.m) {
-                        ul.f3(this, 1000L);
-                        return;
-                    } else {
-                        mp7Var.dismiss();
-                        return;
-                    }
-                }
-                return;
+            }
+        }
+    }
+
+    @Override
+    public final void onAuthenticationFailed() {
+        AlertDialog alertDialog;
+        if (this.a.f() && (alertDialog = this.a.i) != null) {
+            alertDialog.setMessage(kh6.M0(2131742700, null));
+        }
+    }
+
+    @Override
+    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
+        AlertDialog alertDialog;
+        if (this.a.f() && (alertDialog = this.a.i) != null) {
+            alertDialog.setMessage(charSequence);
+        }
+    }
+
+    @Override
+    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
+        c95 c95Var = this.a;
+        if (!c95Var.f) {
+            c95Var.c(null);
         }
     }
 }

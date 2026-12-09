@@ -1,37 +1,17 @@
 package defpackage;
+public final class atd implements sy7 {
+    public static final atd a = new Object();
 
-import java.util.Iterator;
-public final class atd extends gqd {
-    public final transient ktd h;
-    public final transient etd n;
-
-    public atd(ktd ktdVar, etd etdVar) {
-        super((byte) 1);
-        this.h = ktdVar;
-        this.n = etdVar;
+    static {
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+        throw new ClassCastException();
     }
 }

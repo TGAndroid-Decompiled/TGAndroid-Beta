@@ -1,10 +1,21 @@
 package defpackage;
-public final class htf extends bif {
-    public final boolean i(Object obj) {
-        if (bif.f.d(this, null, bif.h)) {
-            bif.d(this);
-            return true;
-        }
-        return false;
+
+import java.io.Serializable;
+public enum htf {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(srf.class, srf.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
+
+    htf(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

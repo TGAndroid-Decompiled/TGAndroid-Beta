@@ -1,79 +1,83 @@
 package defpackage;
 
 import android.content.Context;
-public final class md extends pub {
-    public final byte d;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class md extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
 
-    public md(Context context, byte b) {
+    public md(Context context, iwb iwbVar) {
         super(context);
-        this.d = b;
+        int i;
+        int i2 = nwb.I5;
+        Drawable f0 = nwb.f0(nwb.w0(i2, iwbVar), 2, -1);
+        hxb M = lxb.M(i2);
+        setBackground(f0);
+        lxb.j(this, f0, null, M, iwbVar);
+        setPadding(bm.M(23.0f), 0, bm.M(23.0f), 0);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        lxb.s(imageView, nwb.J5, iwbVar, PorterDuff.Mode.MULTIPLY);
+        if (kh6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        addView(imageView, k1f.e(-2, 40, i | 16));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        lxb.X(textView, nwb.j5, iwbVar);
+        textView.setTextSize(1, 16.0f);
+        addView(textView, k1f.e(-2, -2, (kh6.a0 ? 5 : 3) | 16));
+    }
+
+    public final void a(int i, CharSequence charSequence) {
+        int M;
+        int i2;
+        TextView textView = this.a;
+        textView.setText(charSequence);
+        ImageView imageView = this.b;
+        if (i != 0) {
+            imageView.setImageResource(i);
+            imageView.setVisibility(0);
+            if (kh6.a0) {
+                M = 0;
+            } else {
+                M = bm.M(56.0f);
+            }
+            if (kh6.a0) {
+                i2 = bm.M(56.0f);
+            } else {
+                i2 = 0;
+            }
+            textView.setPadding(M, 0, i2, 0);
+            return;
+        }
+        imageView.setVisibility(4);
+        textView.setPadding(0, 0, 0, 0);
     }
 
     @Override
-    public final void setEnabled(boolean z) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        switch (this.d) {
-            case 0:
-                super.setEnabled(z);
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.5f;
-                }
-                setAlpha(f);
-                return;
-            case 1:
-                super.setEnabled(z);
-                if (z) {
-                    f2 = 1.0f;
-                } else {
-                    f2 = 0.5f;
-                }
-                setAlpha(f2);
-                return;
-            case 2:
-                super.setEnabled(z);
-                if (z) {
-                    f3 = 1.0f;
-                } else {
-                    f3 = 0.5f;
-                }
-                setAlpha(f3);
-                return;
-            default:
-                super.setEnabled(z);
-                if (z) {
-                    f4 = 1.0f;
-                } else {
-                    f4 = 0.5f;
-                }
-                setAlpha(f4);
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
     }
 
-    @Override
-    public final void setTextColor(int i) {
-        switch (this.d) {
-            case 0:
-                super.setTextColor(i);
-                setBackground(svb.I0(ul.M(20.0f), i));
-                return;
-            case 1:
-                super.setTextColor(i);
-                setBackground(svb.I0(ul.M(20.0f), i));
-                return;
-            case 2:
-                super.setTextColor(i);
-                setBackground(svb.I0(ul.M(20.0f), i));
-                return;
-            default:
-                super.setTextColor(i);
-                setBackgroundDrawable(svb.I0(ul.M(20.0f), i));
-                return;
-        }
+    public void setGravity(int i) {
+        this.a.setGravity(i);
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 }

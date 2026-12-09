@@ -1,354 +1,144 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.util.StateSet;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public class uyb extends FrameLayout implements ut7, kvb {
-    public ValueAnimator E;
-    public TextPaint F;
-    public StaticLayout G;
-    public ig2 H;
-    public final gf0 I;
-    public final int J;
-    public wub K;
-    public final byte L;
-    public int M;
-    public float N;
-    public z92 O;
-    public boolean P;
-    public final ImageReceiver Q;
-    public uc0 R;
-    public final j87 S;
-    public final j87 T;
-    public TLRPC.WallPaper U;
-    public long V;
-    public int W;
-    public final float a;
-    public boolean a0;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public tyb f;
-    public tyb h;
-    public float n;
-    public final Paint r;
-    public final Paint s;
-    public final RectF w;
-    private final Path x;
-    public final nvb y;
+public final class uyb extends View {
+    public dtb a;
+    public dtb b;
+    public boolean c;
+    public final gn d;
+    public final pg0 e;
+    public final ColorMatrixColorFilter f;
+    public final Paint h;
+    public final Paint n;
+    public final dzb r;
 
-    public uyb(int i, int i2, nvb nvbVar, Context context) {
+    public uyb(dzb dzbVar, Context context) {
         super(context);
-        this.a = ul.M(8.0f);
-        this.b = ul.M(6.0f);
-        this.c = ul.M(4.0f);
-        this.d = ul.M(21.0f);
-        this.e = ul.M(41.0f);
-        this.f = new tyb(this);
-        this.n = 1.0f;
-        Paint paint = new Paint(1);
-        this.r = paint;
-        this.s = new Paint(1);
-        this.w = new RectF();
-        this.x = new Path();
-        this.S = new j87(0, true, false, null);
-        this.T = new j87(0, false, false, null);
-        this.L = i2;
-        this.J = i;
-        this.y = nvbVar;
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.Q = imageReceiver;
-        imageReceiver.q0(ul.M(8.0f));
-        qwb.h(svb.i5, nvbVar, this);
-        gf0 gf0Var = new gf0(context);
-        this.I = gf0Var;
-        gf0Var.getImageReceiver().B0 = true;
-        gf0Var.getImageReceiver().v0 = false;
-        gf0Var.getImageReceiver().M(0);
-        if (i2 != 0 && i2 != 3 && i2 != 2) {
-            addView(gf0Var, n0f.d(36, 36.0f, 81, 0.0f, 0.0f, 0.0f, 12.0f));
+        this.r = dzbVar;
+        this.d = new gn(this, 0L, 350L, t63.h);
+        pg0 Y = nwb.Y(285212671, 8, 8);
+        this.e = Y;
+        this.h = new Paint(1);
+        this.n = new Paint(1);
+        Y.setCallback(this);
+        ColorMatrix colorMatrix = new ColorMatrix();
+        bm.i(colorMatrix, 0.35f);
+        bm.o2(colorMatrix, 0.9f);
+        this.f = new ColorMatrixColorFilter(colorMatrix);
+    }
+
+    public final CharSequence a() {
+        dtb dtbVar = this.a;
+        if (dtbVar != null) {
+            return dtbVar.i();
+        }
+        return null;
+    }
+
+    public final void b(SpannableStringBuilder spannableStringBuilder, boolean z) {
+        boolean z2;
+        if (spannableStringBuilder != null) {
+            this.b = new dtb(spannableStringBuilder, 12.0f, null);
+            z2 = true;
         } else {
-            addView(gf0Var, n0f.d(28, 28.0f, 81, 0.0f, 0.0f, 0.0f, 12.0f));
+            z2 = false;
         }
-        paint.setStrokeWidth(ul.M(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(551805923);
-    }
-
-    public static Bitmap f(Bitmap bitmap) {
-        if (bitmap == null) {
-            return null;
-        }
-        float max = Math.max(ul.M(120.0f) / bitmap.getWidth(), ul.M(140.0f) / bitmap.getHeight());
-        if (bitmap.getWidth() > 0 && bitmap.getHeight() > 0 && Math.abs(max - 1.0f) >= 0.0125f) {
-            int width = (int) (bitmap.getWidth() * max);
-            int height = (int) (bitmap.getHeight() * max);
-            if (height > 0 && width > 0) {
-                return Bitmap.createScaledBitmap(bitmap, width, height, true);
-            }
-            return bitmap;
-        }
-        return bitmap;
-    }
-
-    public StaticLayout getNoThemeStaticLayout() {
-        StaticLayout staticLayout = this.G;
-        if (staticLayout != null) {
-            return staticLayout;
-        }
-        TextPaint textPaint = new TextPaint(129);
-        this.F = textPaint;
-        textPaint.setColor(svb.w0(svb.Of, this.y));
-        this.F.setTextSize(ul.M(d()));
-        this.F.setTypeface(ul.o());
-        int M = ul.M(52.0f);
-        byte b = this.L;
-        if (b == 3 || b == 4) {
-            M = ul.M(77.0f);
-        }
-        String c = c();
-        TextPaint textPaint2 = this.F;
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        StaticLayout d = d8b.d(c, textPaint2, true, M, 3);
-        this.G = d;
-        return d;
-    }
-
-    public String c() {
-        return fg6.M0(2131752175, null);
-    }
-
-    public int d() {
-        return 14;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yt7.n4) {
-            invalidate();
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        tyb tybVar;
-        tyb tybVar2;
-        if (this.H == null) {
-            super.dispatchDraw(canvas);
-            return;
-        }
-        if (this.O != null) {
-            canvas.save();
-            canvas.clipPath(this.x);
-            this.O.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.O.draw(canvas);
-            canvas.restore();
-        }
-        if (this.n != 1.0f && (tybVar2 = this.h) != null) {
-            tybVar2.b(canvas, 1.0f);
-        }
-        float f = this.n;
-        if (f != 0.0f) {
-            this.f.b(canvas, f);
-        }
-        if (this.n != 1.0f && (tybVar = this.h) != null) {
-            tybVar.a(canvas, 1.0f);
-        }
-        float f2 = this.n;
-        if (f2 != 0.0f) {
-            this.f.a(canvas, f2);
-        }
-        float f3 = this.n;
-        if (f3 != 1.0f) {
-            float f4 = f3 + 0.10666667f;
-            this.n = f4;
-            if (f4 >= 1.0f) {
-                this.n = 1.0f;
-            }
-            invalidate();
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    public final void e() {
-        if (this.I.getImageReceiver().y() != null) {
-            ul.r(this.K);
-            this.I.setVisibility(0);
-            if (!this.I.getImageReceiver().y().l0) {
-                this.I.getImageReceiver().y().J(0, true, false);
-                this.I.getImageReceiver().y().start();
-            }
-            this.I.animate().scaleX(2.0f).scaleY(2.0f).setDuration(300L).setInterpolator(ul.H).start();
-            wub wubVar = new wub(this, (byte) 3);
-            this.K = wubVar;
-            ul.f3(wubVar, 2500L);
-        }
-    }
-
-    public final void g(defpackage.ig2 r23, long r24, boolean r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uyb.g(ig2, long, boolean):void");
-    }
-
-    public final void h(boolean z, boolean z2) {
-        float f = 0.0f;
-        if (!z2) {
-            ValueAnimator valueAnimator = this.E;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.a0 = z;
-            if (z) {
-                f = 1.0f;
-            }
-            this.N = f;
-            invalidate();
-            return;
-        }
-        if (this.a0 != z) {
-            float f2 = this.N;
-            ValueAnimator valueAnimator2 = this.E;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-            }
-            if (z) {
-                f = 1.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.E = ofFloat;
-            ofFloat.addUpdateListener(new dxb(this, (byte) 3));
-            this.E.addListener(new m8a((byte) 7, this, z));
-            this.E.setDuration(250L);
-            this.E.start();
-        }
-        this.a0 = z;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yt7.e().b(this, yt7.n4);
-        this.P = true;
-        z92 z92Var = this.O;
-        if (z92Var != null) {
-            z92Var.f(this);
-        }
-        this.Q.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        yt7.e().n(this, yt7.n4);
-        this.P = false;
-        z92 z92Var = this.O;
-        if (z92Var != null) {
-            z92Var.g(this);
-        }
-        this.Q.K();
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setSelected(this.a0);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        byte b = this.L;
-        if (b != 1 && b != 4) {
-            if (b == 0) {
-                f = 77.0f;
-            } else {
-                f = 83.0f;
-            }
-            int M = ul.M(f);
-            int size = View.MeasureSpec.getSize(i2);
-            if (size == 0) {
-                size = (int) (M * 1.35f);
-            }
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), View.MeasureSpec.makeMeasureSpec(size, 1073741824));
-        } else {
-            int size2 = View.MeasureSpec.getSize(i);
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(size2, 1073741824), View.MeasureSpec.makeMeasureSpec((int) (size2 * 1.2f), 1073741824));
-        }
-        gf0 gf0Var = this.I;
-        gf0Var.setPivotY(gf0Var.getMeasuredHeight());
-        gf0Var.setPivotX(gf0Var.getMeasuredWidth() / 2.0f);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (i == i3 && i2 == i4) {
-            return;
-        }
-        float f = this.c;
-        RectF rectF = this.w;
-        rectF.set(f, f, i - f, i2 - f);
-        this.x.reset();
-        Path path = this.x;
-        float f2 = this.b;
-        path.addRoundRect(rectF, f2, f2, Path.Direction.CW);
-    }
-
-    @Override
-    public void setBackgroundColor(int i) {
-        int i2 = svb.i5;
-        nvb nvbVar = this.y;
-        this.s.setColor(svb.w0(i2, nvbVar));
-        TextPaint textPaint = this.F;
-        if (textPaint != null) {
-            textPaint.setColor(svb.w0(svb.Of, nvbVar));
+        this.c = z2;
+        if (!z) {
+            this.d.f(z2, true);
         }
         invalidate();
     }
 
-    public void setFallbackWallpaper(TLRPC.WallPaper wallPaper) {
-        if (this.U != wallPaper) {
-            this.U = wallPaper;
-            ig2 ig2Var = this.H;
-            if (ig2Var != null) {
-                this.H = null;
-                g(ig2Var, 0L, false);
-            }
-        }
+    public final void c(CharSequence charSequence) {
+        this.a = new dtb(charSequence, 14.0f, bm.o());
     }
 
     @Override
-    public final void updateColors() {
-        nvb nvbVar = this.y;
-        try {
-            this.s.setColor(svb.w0(svb.i5, nvbVar));
-            TextPaint textPaint = this.F;
-            if (textPaint != null) {
-                textPaint.setColor(svb.w0(svb.Of, nvbVar));
+    public final void onDraw(Canvas canvas) {
+        float height = getHeight() / 2.0f;
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        dzb dzbVar = this.r;
+        tyb tybVar = dzbVar.z0;
+        eyb eybVar = dzbVar.a;
+        nwb.s(this, tybVar, eybVar);
+        Paint e = eybVar.e("paintChatActionBackground");
+        ColorFilter colorFilter = e.getColorFilter();
+        e.setColorFilter(this.f);
+        canvas.drawRoundRect(rectF, height, height, e);
+        e.setColorFilter(colorFilter);
+        if (dzbVar.O1) {
+            float f = dzbVar.p1;
+            if (f > 0.0f) {
+                int o = vo2.o(-16777216, (int) (f * 255.0f * dzbVar.q1));
+                Paint paint = this.n;
+                paint.setColor(o);
+                canvas.drawRoundRect(rectF, height, height, paint);
             }
-            invalidate();
-        } catch (Exception e) {
-            if4.g(e, true);
         }
+        Paint paint2 = this.h;
+        paint2.setColor(520093695);
+        canvas.drawRoundRect(rectF, height, height, paint2);
+        float d = this.d.d(this.c);
+        dtb dtbVar = this.a;
+        if (dtbVar != null) {
+            dtbVar.p = getWidth() - bm.M(14.0f);
+            dtbVar.c((getWidth() - this.a.j()) / 2.0f, ((bm.M(24.0f) * 0.0f) + (getHeight() / 2.0f)) - (bm.M(7.0f) * d), 1.0f, -1, canvas);
+        }
+        if (this.b != null) {
+            canvas.save();
+            canvas.scale(d, d, getWidth() / 2.0f, (getHeight() / 2.0f) + bm.M(11.0f));
+            dtb dtbVar2 = this.b;
+            dtbVar2.p = getWidth() - bm.M(14.0f);
+            float M = 0.0f * bm.M(24.0f);
+            dtbVar2.c((getWidth() - this.b.j()) / 2.0f, bm.M(11.0f) + M + (getHeight() / 2.0f), 1.0f, nwb.r1(0.75f, -1), canvas);
+            canvas.restore();
+        }
+        int width = getWidth();
+        int height2 = getHeight();
+        pg0 pg0Var = this.e;
+        pg0Var.setBounds(0, 0, width, height2);
+        pg0Var.draw(canvas);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int action = motionEvent.getAction();
+        pg0 pg0Var = this.e;
+        if (action == 0) {
+            pg0Var.setHotspot(motionEvent.getX(), motionEvent.getY());
+            pg0Var.setState(new int[]{16842910, 16842919});
+            z = true;
+        } else {
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                pg0Var.setState(StateSet.NOTHING);
+            }
+            z = false;
+        }
+        if (super.onTouchEvent(motionEvent) || z) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

@@ -1,16 +1,22 @@
 package defpackage;
-public final class v01 {
-    public long a;
-    public long b;
-    public int c;
-    public int d;
-    public Object e;
+public interface v01 {
+    void a(String str);
 
-    public v01(x01 x01Var, long j, int i) {
-        this.a = x01Var.a;
-        this.b = j;
-        this.c = i;
-        this.d = x01Var.e;
-        this.e = x01Var;
-    }
+    void b(float f);
+
+    void c(c11 c11Var);
+
+    void d(long j);
+
+    void e(m01 m01Var);
+
+    void f();
+
+    void g(long j, int i, long j2);
+
+    long h();
+
+    qh i(z01 z01Var, y01 y01Var);
+
+    u01 j(Runnable runnable, long j);
 }

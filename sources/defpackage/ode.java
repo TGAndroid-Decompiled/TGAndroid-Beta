@@ -1,47 +1,119 @@
 package defpackage;
-public abstract class ode {
-    public static final zde a;
 
-    static {
-        zde zdeVar;
-        if (xce.f && xce.e) {
-            zdeVar = new zde((byte) 1);
-        } else {
-            zdeVar = new zde((byte) 0);
-        }
-        a = zdeVar;
+import sun.misc.Unsafe;
+public final class ode extends sic {
+    public final byte b;
+
+    public ode(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
-    public static int a(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 != 0) {
-            if (i5 != 1) {
-                if (i5 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i4 > -12 || i6 > -65 || i7 > -65) {
-                        return -1;
-                    }
-                    i4 ^= i6 << 8;
-                    i3 = i7 << 16;
+    @Override
+    public final double A(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
+        }
+    }
+
+    @Override
+    public final byte B(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (qde.h) {
+                    return qde.m(j, obj);
+                }
+                return qde.n(j, obj);
+            default:
+                if (qde.h) {
+                    return qde.m(j, obj);
+                }
+                return qde.n(j, obj);
+        }
+    }
+
+    @Override
+    public final void m(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void n(Object obj, long j, float f) {
+        byte b = this.b;
+        int floatToIntBits = Float.floatToIntBits(f);
+        switch (b) {
+            case 0:
+                this.a.putInt(obj, j, floatToIntBits);
+                return;
+            default:
+                this.a.putInt(obj, j, floatToIntBits);
+                return;
+        }
+    }
+
+    @Override
+    public final void o(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (qde.h) {
+                    qde.b(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
                 } else {
-                    ka5.h();
-                    return 0;
+                    qde.e(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
                 }
-            } else {
-                int i8 = bArr[i];
-                if (i4 > -12 || i8 > -65) {
-                    return -1;
+            default:
+                if (qde.h) {
+                    qde.b(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    qde.e(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
                 }
-                i3 = i8 << 8;
-            }
-            return i4 ^ i3;
-        } else if (i4 > -12) {
-            return -1;
-        } else {
-            return i4;
+        }
+    }
+
+    @Override
+    public final boolean y(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (qde.h) {
+                    if (qde.m(j, obj) == 0) {
+                        return false;
+                    }
+                } else if (qde.n(j, obj) == 0) {
+                    return false;
+                }
+                return true;
+            default:
+                if (qde.h) {
+                    if (qde.m(j, obj) == 0) {
+                        return false;
+                    }
+                } else if (qde.n(j, obj) == 0) {
+                    return false;
+                }
+                return true;
+        }
+    }
+
+    @Override
+    public final float z(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
         }
     }
 }

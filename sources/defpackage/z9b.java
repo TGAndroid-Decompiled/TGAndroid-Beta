@@ -1,24 +1,35 @@
 package defpackage;
-public final class z9b implements Runnable {
-    public final byte a;
-    public final aab b;
 
-    public z9b(aab aabVar, byte b) {
-        this.a = b;
-        this.b = aabVar;
+import org.telegram.tgnet.TLRPC;
+public final class z9b implements mf2 {
+    public final TLRPC.TL_chatChannelParticipant a;
+    public final boolean b;
+    public final boolean[] c;
+
+    public z9b(TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant, boolean z, boolean[] zArr) {
+        this.a = tL_chatChannelParticipant;
+        this.b = z;
+        this.c = zArr;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        aab aabVar = this.b;
-        switch (b) {
-            case 0:
-                aabVar.b();
-                return;
-            default:
-                aabVar.b();
-                return;
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = this.a;
+        if (i == 0) {
+            TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
+            channelParticipant.admin_rights = null;
+            channelParticipant.rank = "";
+            return;
         }
+        TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant.channelParticipant;
+        channelParticipant2.admin_rights = tL_chatAdminRights;
+        channelParticipant2.rank = str;
+        if (this.b) {
+            this.c[0] = true;
+        }
+    }
+
+    @Override
+    public final void a(TLRPC.User user) {
     }
 }

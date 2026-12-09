@@ -1,27 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class f5d extends TLObject {
-    public double a;
-    public double b;
-    public String c;
-    public float d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.WallpapersListActivity;
+public final class f5d extends View {
+    public int a;
+    public final WallpapersListActivity b;
 
-    public final String a() {
-        boolean a = g5d.a();
-        float f = this.d;
-        if (a) {
-            return Math.round(f) + "°C";
-        }
-        return to9.l(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
+    public f5d(WallpapersListActivity wallpapersListActivity, Context context) {
+        super(context);
+        this.b = wallpapersListActivity;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeDouble(this.a);
-        outputSerializedData.writeDouble(this.b);
-        outputSerializedData.writeString(this.c);
-        outputSerializedData.writeFloat(this.d);
+    public final void onDraw(Canvas canvas) {
+        WallpapersListActivity wallpapersListActivity = this.b;
+        wallpapersListActivity.s.setColor(this.a);
+        canvas.drawCircle(bm.M(25.0f), bm.M(31.0f), bm.M(18.0f), wallpapersListActivity.s);
+        if (this.a == nwb.x0(null, nwb.d6, false)) {
+            canvas.drawCircle(bm.M(25.0f), bm.M(31.0f), bm.M(18.0f), wallpapersListActivity.w);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(bm.M(50.0f), bm.M(62.0f));
     }
 }

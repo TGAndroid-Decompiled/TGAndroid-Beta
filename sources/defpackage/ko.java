@@ -1,34 +1,27 @@
 package defpackage;
 
-import android.util.Property;
-public abstract class ko extends Property {
-    public final byte a;
-
-    public ko(String str, byte b) {
-        super(Float.class, str);
-        this.a = b;
-        switch (b) {
-            case 1:
-                super(Integer.class, str);
-                return;
-            default:
-                return;
-        }
-    }
-
-    public abstract void a(int i, Object obj);
-
-    public abstract void b(Object obj, float f);
+import android.animation.AnimatorSet;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+public final class ko extends Drawable.ConstantState {
+    public imc a;
+    public AnimatorSet b;
+    public ArrayList c;
+    public ot d;
 
     @Override
-    public final void set(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                b(obj, ((Float) obj2).floatValue());
-                return;
-            default:
-                a(((Integer) obj2).intValue(), obj);
-                return;
-        }
+    public final int getChangingConfigurations() {
+        return 0;
+    }
+
+    @Override
+    public final Drawable newDrawable() {
+        throw new IllegalStateException("No constant state support for SDK < 24.");
+    }
+
+    @Override
+    public final Drawable newDrawable(Resources resources) {
+        throw new IllegalStateException("No constant state support for SDK < 24.");
     }
 }

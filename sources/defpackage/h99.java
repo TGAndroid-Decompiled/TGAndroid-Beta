@@ -1,22 +1,20 @@
 package defpackage;
-public enum h99 implements yj {
-    RS256(-257),
-    RS384(-258),
-    RS512(-259),
-    LEGACY_RS1(-262),
-    PS256(-37),
-    PS384(-38),
-    PS512(-39),
-    RS1(-65535);
-    
-    public final int a;
 
-    h99(int i) {
-        this.a = i;
-    }
+import java.util.HashSet;
+public final class h99 {
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public pa7 e;
+    public int f;
+    public boolean g;
+    public final HashSet h = new HashSet();
 
-    @Override
     public final int a() {
-        return this.a;
+        if (this.g) {
+            return this.h.size();
+        }
+        return this.f;
     }
 }

@@ -1,30 +1,66 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class gib extends fo7 {
-    private final Path O;
-    public final kjb P;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import java.util.ArrayList;
+public final class gib extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ArrayList b;
+    public final yaa c;
 
-    public gib(kjb kjbVar, Activity activity, b83 b83Var, wm0 wm0Var) {
-        super(activity, b83Var, wm0Var);
-        this.P = kjbVar;
-        this.O = new Path();
+    public gib(yaa yaaVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = yaaVar;
+        this.b = arrayList;
     }
 
     @Override
-    public final void a(an0 an0Var, Canvas canvas, RectF rectF, float f) {
-        if (!canvas.isHardwareAccelerated()) {
-            return;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        yaa yaaVar = this.c;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < arrayList.size(); i++) {
+                    yaaVar.removeView((View) arrayList.get(i));
+                }
+                yaaVar.getClass();
+                hib hibVar = (hib) yaaVar.n;
+                yaaVar.h.clear();
+                yaaVar.b = null;
+                yaaVar.c = false;
+                hibVar.b.setAllowDrawCursor(true);
+                vhb vhbVar = hibVar.h;
+                if (vhbVar != null) {
+                    vhbVar.run();
+                }
+                if (hibVar.M) {
+                    hibVar.fullScroll(130);
+                    hibVar.M = false;
+                    return;
+                }
+                return;
+            default:
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    yaaVar.removeView((View) arrayList.get(i2));
+                }
+                ArrayList arrayList2 = yaaVar.h;
+                hib hibVar2 = (hib) yaaVar.n;
+                arrayList2.clear();
+                yaaVar.b = null;
+                yaaVar.c = false;
+                hibVar2.b.setAllowDrawCursor(true);
+                vhb vhbVar2 = hibVar2.h;
+                if (vhbVar2 != null) {
+                    vhbVar2.run();
+                }
+                if (hibVar2.M) {
+                    hibVar2.fullScroll(130);
+                    hibVar2.M = false;
+                    return;
+                }
+                return;
         }
-        canvas.save();
-        this.O.rewind();
-        this.O.addRoundRect(rectF, f, f, Path.Direction.CW);
-        canvas.clipPath(this.O);
-        canvas.translate(0.0f, 0.0f);
-        an0Var.b(canvas, true);
-        canvas.restore();
     }
 }

@@ -1,23 +1,27 @@
 package defpackage;
 
 import android.graphics.Canvas;
-public final class lc extends gc {
-    public int n;
+import android.graphics.Color;
+import android.graphics.Shader;
+public final class lc extends hc {
+    public final qka n;
     public int r;
-    public boolean s;
+
+    public lc(String str) {
+        super(str);
+        this.n = new qka(Shader.TileMode.CLAMP);
+        this.r = -1;
+    }
 
     @Override
-    public final void B(Canvas canvas, q3d q3dVar) {
-        d(q3dVar);
-        int e = q3dVar.e();
-        if (!this.s || this.n != q3dVar.j || this.r != e) {
-            this.s = true;
-            int i = q3dVar.j;
-            this.n = i;
-            this.r = e;
-            this.b.setColorUniform("colorGradient", i);
-            this.b.setColorUniform("colorSoftLight", e);
+    public final void G(Canvas canvas, l4d l4dVar) {
+        d(l4dVar);
+        c("shaderGradient", this.n, l4dVar.h, l4dVar.c, b(l4dVar));
+        int alpha = Color.alpha(l4dVar.l);
+        if (alpha != this.r) {
+            this.r = alpha;
+            this.b.setFloatUniform("strength", alpha / 255.0f);
         }
-        a(canvas, q3dVar);
+        a(canvas, l4dVar);
     }
 }

@@ -1,14 +1,24 @@
 package defpackage;
 public final class bka {
-    public double a;
-    public double b;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final mr5 e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public final byte i;
 
-    public bka(double d, double d2) {
-        this.a = d;
-        this.b = d2;
-    }
-
-    public final double a(double d, double d2) {
-        return Math.sqrt(Math.pow(d2 - this.b, 2.0d) + Math.pow(d - this.a, 2.0d));
+    public bka(String str, String str2, String str3, String str4, mr5 mr5Var, String str5, String str6, String str7, int i) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = mr5Var;
+        this.f = str5;
+        this.g = str6;
+        this.h = str7;
+        this.i = i;
     }
 }

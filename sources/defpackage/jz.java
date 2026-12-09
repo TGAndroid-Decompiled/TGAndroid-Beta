@@ -1,88 +1,59 @@
 package defpackage;
 
-import java.util.Map;
-public final class jz implements Map.Entry, Cloneable {
-    public String a;
-    public String b;
-    public kz c;
+import android.graphics.RectF;
+import java.util.Arrays;
+public final class jz {
+    public float B;
+    public int C;
+    public float D;
+    public float E;
+    public float F;
+    public float G;
+    public float H;
+    public int K;
+    public Object M;
+    public Object N;
+    public int a;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public float j;
+    public float l;
+    public boolean m;
+    public float n;
+    public float o;
+    public float p;
+    public float q;
+    public boolean r;
+    public float s;
+    public float t;
+    public float u;
+    public float v;
+    public int w;
+    public boolean x;
+    public float z;
+    public final int[] b = new int[2];
+    public final float[] k = new float[2];
+    public final RectF y = new RectF();
+    public final RectF A = new RectF();
+    public float[] I = new float[48];
+    public float[] J = new float[48];
+    public int L = -1;
 
-    public final Object clone() {
-        try {
-            return (jz) super.clone();
-        } catch (CloneNotSupportedException e) {
-            fpb.d(e);
-            return null;
+    public final void a(float f) {
+        int i = this.K;
+        float[] fArr = this.I;
+        if (i == fArr.length) {
+            this.I = Arrays.copyOf(fArr, i << 1);
+            this.J = Arrays.copyOf(this.J, this.K << 1);
         }
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && jz.class == obj.getClass()) {
-            jz jzVar = (jz) obj;
-            String str = this.a;
-            String str2 = jzVar.a;
-            if (str == null ? str2 != null : !str.equals(str2)) {
-                return false;
-            }
-            String str3 = this.b;
-            String str4 = jzVar.b;
-            if (str3 != null) {
-                return str3.equals(str4);
-            }
-            if (str4 == null) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i;
-        String str = this.a;
-        int i2 = 0;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i3 = i * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return i3 + i2;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        String str;
-        String str2 = (String) obj;
-        kz kzVar = this.c;
-        String str3 = this.a;
-        int h = kzVar.h(str3);
-        String str4 = "";
-        if (h != -1 && (str = kzVar.c[h]) != null) {
-            str4 = str;
-        }
-        int h2 = kzVar.h(str3);
-        if (h2 != -1) {
-            kzVar.c[h2] = str2;
-        }
-        this.b = str2;
-        return str4;
+        float[] fArr2 = this.I;
+        int i2 = this.K;
+        this.K = i2 + 1;
+        fArr2[i2] = f;
     }
 }

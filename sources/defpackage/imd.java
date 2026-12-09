@@ -1,3 +1,3 @@
 package defpackage;
-public final class imd extends hcd implements tmd {
+public final class imd extends add {
 }

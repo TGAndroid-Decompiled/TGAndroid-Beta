@@ -1,19 +1,20 @@
 package defpackage;
-public final class ym7 {
-    public byte a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public String l;
-    public String m;
-    public int n;
-    public boolean o;
-    public String p;
+
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ym7 extends c4 {
+    public static final Parcelable.Creator<ym7> CREATOR = new xed((byte) 1);
+    public final PendingIntent a;
+
+    public ym7(PendingIntent pendingIntent) {
+        this.a = pendingIntent;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.k(parcel, 1, this.a, i);
+        r7f.s(parcel, r);
+    }
 }

@@ -1,75 +1,59 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public class zs5 extends lh0 implements Serializable {
-    public final transient ng9 e;
-    public final transient int f;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+public final class zs5 {
+    public String a;
+    public final boolean b;
+    public Bitmap c;
+    public Drawable d;
+    public int e;
 
-    public zs5(ng9 ng9Var, int i) {
-        this.e = ng9Var;
-        this.f = i;
-    }
-
-    @Override
-    public final boolean c(Object obj) {
-        if (obj != null && super.c(obj)) {
-            return true;
+    public zs5(Bitmap bitmap, String str, int i) {
+        this.c = bitmap;
+        this.a = str;
+        this.e = i;
+        if (str != null) {
+            vs5.z().D(this.a);
         }
-        return false;
     }
 
-    @Override
-    public final Collection e() {
-        return new et5(this);
-    }
-
-    @Override
-    public final Collection g() {
-        return (ss5) super.g();
-    }
-
-    @Override
-    public final Iterator h() {
-        return new dt5(this);
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        ys5 ys5Var = (ys5) this.e.get(obj);
-        if (ys5Var == null) {
-            ws5 ws5Var = ys5.b;
-            return ig9.e;
+    public final void a() {
+        Bitmap bitmap;
+        if (this.a == null) {
+            if (this.b && (bitmap = this.c) != null) {
+                bitmap.recycle();
+            }
+            this.c = null;
+            this.d = null;
+            return;
         }
-        return ys5Var;
-    }
-
-    @Override
-    public final Set j() {
-        ng9 ng9Var = this.e;
-        kt5 kt5Var = ng9Var.b;
-        if (kt5Var == null) {
-            lg9 d = ng9Var.d();
-            ng9Var.b = d;
-            return d;
+        boolean l = vs5.z().l(this.a);
+        if (!vs5.z().F(this.a, false) && l) {
+            Bitmap bitmap2 = this.c;
+            if (bitmap2 != null) {
+                bitmap2.recycle();
+            } else {
+                Drawable drawable = this.d;
+                if (drawable != null) {
+                    if (drawable instanceof ia9) {
+                        ((ia9) drawable).y(false);
+                    } else if (drawable instanceof fn) {
+                        ((fn) drawable).u();
+                    } else if (drawable instanceof BitmapDrawable) {
+                        ((BitmapDrawable) drawable).getBitmap().recycle();
+                    }
+                }
+            }
         }
-        return kt5Var;
+        this.a = null;
+        this.c = null;
+        this.d = null;
     }
 
-    @Override
-    public final boolean k(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int l() {
-        return this.f;
-    }
-
-    @Override
-    public ct5 a() {
-        return this.e;
+    public zs5(Bitmap bitmap) {
+        this.c = bitmap;
+        this.b = true;
     }
 }

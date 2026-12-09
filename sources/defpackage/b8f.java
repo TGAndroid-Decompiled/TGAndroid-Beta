@@ -1,9 +1,24 @@
 package defpackage;
 public abstract class b8f {
-    public static String a(String str) {
-        if (!"null".equals(str) && !"".equals(str)) {
-            return str;
+    public final byte a = 1;
+
+    public final int hashCode() {
+        switch (this.a) {
+            case 1:
+                return toString().hashCode();
+            default:
+                return super.hashCode();
         }
-        return null;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                String b = vg9.a(getClass()).b();
+                b.getClass();
+                return b;
+            default:
+                return super.toString();
+        }
     }
 }

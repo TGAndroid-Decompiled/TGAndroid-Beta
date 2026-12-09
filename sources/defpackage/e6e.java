@@ -1,14 +1,32 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface e6e extends IInterface {
-    boolean getBooleanFlagValue(String str, boolean z, int i);
+import java.util.Arrays;
+public final class e6e {
+    public final ijf a;
+    public final Boolean b;
+    public final jqf c;
 
-    int getIntFlagValue(String str, int i, int i2);
+    public e6e(z0e z0eVar) {
+        this.a = (ijf) z0eVar.b;
+        this.b = (Boolean) z0eVar.c;
+        this.c = (jqf) z0eVar.d;
+    }
 
-    long getLongFlagValue(String str, long j, int i);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof e6e)) {
+            return false;
+        }
+        e6e e6eVar = (e6e) obj;
+        if (m4f.a(this.a, e6eVar.a) && m4f.a(this.b, e6eVar.b) && m4f.a(null, null) && m4f.a(this.c, e6eVar.c)) {
+            return true;
+        }
+        return false;
+    }
 
-    String getStringFlagValue(String str, String str2, int i);
-
-    void init(jp5 jp5Var);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+    }
 }

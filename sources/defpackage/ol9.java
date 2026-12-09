@@ -1,29 +1,36 @@
 package defpackage;
-
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public class ol9 implements Parcelable {
-    public static final Parcelable.Creator<ol9> CREATOR = new a27((byte) 18);
-    public lp5 a;
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        synchronized (this) {
-            lp5 lp5Var = this.a;
-            if (lp5Var == null) {
-                lp5Var = new nl9(this);
-                this.a = lp5Var;
+public final class ol9 extends b4 {
+    public final boolean m(qd6 qd6Var) {
+        v3 v3Var;
+        Object obj = this.a;
+        if (obj == null) {
+            if (qd6Var.isDone()) {
+                if (b4.f.b(this, null, b4.h(qd6Var))) {
+                    b4.e(this);
+                    return true;
+                }
+                return false;
             }
-            parcel.writeStrongBinder(lp5Var.asBinder());
+            y3 y3Var = new y3(this, qd6Var);
+            if (b4.f.b(this, null, y3Var)) {
+                try {
+                    qd6Var.b(y3Var, yq3.a);
+                    return true;
+                } catch (Throwable th) {
+                    try {
+                        v3Var = new v3(th);
+                    } catch (Throwable unused) {
+                        v3Var = v3.b;
+                    }
+                    b4.f.b(this, y3Var, v3Var);
+                    return true;
+                }
+            }
+            obj = this.a;
         }
-    }
-
-    public void a(int i, Bundle bundle) {
+        if (obj instanceof u3) {
+            qd6Var.cancel(((u3) obj).a);
+        }
+        return false;
     }
 }

@@ -1,28 +1,36 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class hbb extends LinearLayout {
-    public TextView a;
-    public boolean b;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+import org.telegram.messenger.ImageReceiver;
+public final class hbb extends ImageReceiver {
+    public final iwb K1;
+    public final ibb L1;
+
+    public hbb(ibb ibbVar, iwb iwbVar) {
+        super(null);
+        this.L1 = ibbVar;
+        this.K1 = iwbVar;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        View view;
-        int measuredHeight;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-        if (this.b && (view = (View) getParent()) != null && getMeasuredHeight() < (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - ul.M(24.0f))) {
-            setMeasuredDimension(getMeasuredWidth(), measuredHeight);
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        ibb ibbVar = this.L1;
+        ImageView imageView = ibbVar.K;
+        if ((drawable instanceof BitmapDrawable) && ibbVar.L == 0) {
+            int J0 = bm.J0(((BitmapDrawable) drawable).getBitmap());
+            ibbVar.L = J0;
+            if (J0 != -1 && J0 != 0) {
+                imageView.setBackground(nwb.b0(bm.M(12.0f), ibbVar.L));
+            } else {
+                int i3 = nwb.q5;
+                iwb iwbVar = this.K1;
+                ibbVar.L = nwb.w0(i3, iwbVar);
+                lxb.B(imageView, nwb.b0(bm.M(12.0f), ibbVar.L), lxb.M(i3), iwbVar);
+            }
+            invalidate();
         }
-    }
-
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
-    }
-
-    public void setIsLast(boolean z) {
-        this.b = z;
-        requestLayout();
+        return super.h0(drawable, str, i, z, i2);
     }
 }

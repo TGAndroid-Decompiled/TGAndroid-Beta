@@ -1,44 +1,75 @@
 package defpackage;
-public final class x99 {
-    public final hy4 a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
 
-    public x99(hy4 hy4Var, String str, Object[] objArr) {
-        this.a = hy4Var;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
+public final class x99 extends MetricAffectingSpan implements LineHeightSpan {
+    public y99 a;
+
+    @Override
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        int i5;
+        int i6;
+        y99 y99Var = this.a;
+        if (y99Var.b) {
+            int i7 = 2;
+            if (y99Var.f) {
+                i5 = 7;
             } else {
-                this.d = i | (charAt2 << i2);
-                return;
+                i5 = 2;
+            }
+            if (i <= y99Var.c) {
+                int i8 = fontMetricsInt.ascent;
+                if (y99Var.n) {
+                    i6 = 2;
+                } else {
+                    i6 = 0;
+                }
+                fontMetricsInt.ascent = i8 - bm.M(i6 + i5);
+                int i9 = fontMetricsInt.top;
+                if (!this.a.n) {
+                    i7 = 0;
+                }
+                fontMetricsInt.top = i9 - bm.M(i7 + i5);
+            }
+            if (i2 >= this.a.d) {
+                float f = i5;
+                fontMetricsInt.descent = bm.M(f) + fontMetricsInt.descent;
+                fontMetricsInt.bottom = bm.M(f) + fontMetricsInt.bottom;
             }
         }
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        float f;
+        if (textPaint == null) {
+            return;
         }
-        if ((i & 4) == 4) {
-            return 3;
+        if (this.a.a) {
+            f = 16.0f;
+        } else {
+            f = bna.R0 - 2;
         }
-        return 2;
+        textPaint.setTextSize(bm.M(f));
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        float f;
+        float f2;
+        if (this.a.a) {
+            f = 16.0f;
+        } else {
+            f = bna.R0 - 2;
+        }
+        textPaint.setTextSize(bm.M(f));
+        if (this.a.a) {
+            f2 = 1.1f;
+        } else {
+            f2 = 1.0f;
+        }
+        textPaint.setTextScaleX(f2);
     }
 }

@@ -1,136 +1,206 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.SystemClock;
-import java.io.File;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.json.JSONObject;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
-public final class ht0 implements Runnable {
-    public final byte a = 1;
+import org.telegram.ui.LaunchActivity;
+public final class ht0 implements View.OnClickListener {
+    public final byte a = 0;
     public final long b;
     public final int c;
-    public final Object d;
+    public final KeyEvent.Callback d;
     public final Object e;
-    public final TLObject f;
+    public final Object f;
     public final Object h;
-    public final Object n;
-    public final Object r;
-    public final Object s;
 
-    public ht0(wd wdVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, File[] fileArr, nvb nvbVar, fv0 fv0Var, p pVar) {
-        this.d = wdVar;
-        this.e = context;
+    public ht0(ut0 ut0Var, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, p pVar, int i, long j, kv0 kv0Var) {
+        this.d = ut0Var;
+        this.e = tL_messages_preparedInlineMessage;
+        this.f = pVar;
         this.c = i;
         this.b = j;
-        this.f = tL_messages_preparedInlineMessage;
-        this.h = fileArr;
-        this.n = nvbVar;
-        this.r = fv0Var;
-        this.s = pVar;
+        this.h = kv0Var;
     }
 
     @Override
-    public final void run() {
-        String h;
-        d95 d95Var;
+    public final void onClick(View view) {
+        kv0 kv0Var;
         byte b = this.a;
-        Object obj = this.s;
-        Object obj2 = this.r;
+        int i = 0;
+        Object obj = this.h;
+        Object obj2 = this.f;
         Object obj3 = this.e;
-        Object obj4 = this.n;
-        Object obj5 = this.h;
-        TLObject tLObject = this.f;
-        Object obj6 = this.d;
+        KeyEvent.Callback callback = this.d;
         switch (b) {
             case 0:
-                ((wd) obj6).dismiss();
-                new pt0((Context) obj3, this.c, this.b, (TLRPC.TL_messages_preparedInlineMessage) tLObject, ((File[]) obj5)[0], null, (nvb) obj4, (fv0) obj2, (p) obj).show();
-                return;
-            case 1:
-                h95 h95Var = (h95) obj6;
-                TL_wallet.tonConnectPending tonconnectpending = (TL_wallet.tonConnectPending) obj3;
-                TL_wallet.tonConnectRequest tonconnectrequest = (TL_wallet.tonConnectRequest) tLObject;
-                b75 b75Var = (b75) obj5;
-                String str = (String) obj4;
-                byte[] bArr = (byte[]) obj2;
-                lg2 lg2Var = (lg2) obj;
-                h95Var.getClass();
-                try {
-                } catch (Exception e) {
-                    e = e;
-                }
-                try {
-                    JSONObject f = h95.f(b75Var, tonconnectpending.session, str, bArr, tonconnectrequest.body, h95Var.f.getCurrentTime());
-                    b75Var = b75Var;
-                    h = null;
-                    d95Var = new d95(tonconnectpending, tonconnectrequest, f, str, bArr);
-                } catch (Exception e2) {
-                    e = e2;
-                    b75Var = b75Var;
-                    h = h95.h("decode request", e);
-                    d95Var = null;
-                    ul.e3(new ef(h95Var, d95Var, lg2Var, h, this.b, this.c, b75Var, (byte) 1));
+                final ut0 ut0Var = (ut0) callback;
+                final TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage = (TLRPC.TL_messages_preparedInlineMessage) obj3;
+                final p pVar = (p) obj2;
+                kv0 kv0Var2 = (kv0) obj;
+                final e S = LaunchActivity.S();
+                if (S != null) {
+                    ut0Var.S1 = true;
+                    Bundle bundle = new Bundle();
+                    bundle.putBoolean("onlySelect", true);
+                    bundle.putBoolean("canSelectTopics", true);
+                    bundle.putInt("dialogsType", 1);
+                    if (!tL_messages_preparedInlineMessage.peer_types.isEmpty()) {
+                        bundle.putBoolean("allowGroups", false);
+                        bundle.putBoolean("allowMegagroups", false);
+                        bundle.putBoolean("allowLegacyGroups", false);
+                        bundle.putBoolean("allowUsers", false);
+                        bundle.putBoolean("allowChannels", false);
+                        bundle.putBoolean("allowBots", false);
+                        ArrayList<TLRPC.InlineQueryPeerType> arrayList = tL_messages_preparedInlineMessage.peer_types;
+                        int size = arrayList.size();
+                        while (i < size) {
+                            TLRPC.InlineQueryPeerType inlineQueryPeerType = arrayList.get(i);
+                            int i2 = i + 1;
+                            TLRPC.InlineQueryPeerType inlineQueryPeerType2 = inlineQueryPeerType;
+                            if (inlineQueryPeerType2 instanceof TLRPC.TL_inlineQueryPeerTypePM) {
+                                bundle.putBoolean("allowUsers", true);
+                                kv0Var = kv0Var2;
+                            } else {
+                                kv0Var = kv0Var2;
+                                if (inlineQueryPeerType2 instanceof TLRPC.TL_inlineQueryPeerTypeBotPM) {
+                                    bundle.putBoolean("allowBots", true);
+                                } else if (inlineQueryPeerType2 instanceof TLRPC.TL_inlineQueryPeerTypeBroadcast) {
+                                    bundle.putBoolean("allowChannels", true);
+                                } else if (inlineQueryPeerType2 instanceof TLRPC.TL_inlineQueryPeerTypeChat) {
+                                    bundle.putBoolean("allowLegacyGroups", true);
+                                } else if (inlineQueryPeerType2 instanceof TLRPC.TL_inlineQueryPeerTypeMegagroup) {
+                                    bundle.putBoolean("allowMegagroups", true);
+                                }
+                            }
+                            kv0Var2 = kv0Var;
+                            i = i2;
+                        }
+                    }
+                    st0 st0Var = new st0(ut0Var, bundle, pVar);
+                    final int i3 = this.c;
+                    final long j = this.b;
+                    st0Var.E2 = new vl3() {
+                        @Override
+                        public final boolean G() {
+                            return false;
+                        }
+
+                        @Override
+                        public final boolean r(bm3 bm3Var, ArrayList arrayList2, CharSequence charSequence, boolean z, boolean z2, int i4, int i5, f8c f8cVar) {
+                            String str;
+                            TLRPC.TL_forumTopic f;
+                            TLRPC.Message message;
+                            ArrayList arrayList3 = new ArrayList();
+                            int size2 = arrayList2.size();
+                            int i6 = 0;
+                            while (true) {
+                                str = null;
+                                r5 = null;
+                                r5 = null;
+                                pa7 pa7Var = null;
+                                if (i6 >= size2) {
+                                    break;
+                                }
+                                Object obj4 = arrayList2.get(i6);
+                                i6++;
+                                ll7 ll7Var = (ll7) obj4;
+                                long j2 = ll7Var.a;
+                                long j3 = ll7Var.b;
+                                if (!gi3.B(j2)) {
+                                    int i7 = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
+                                    int i8 = i3;
+                                    if (i7 != 0 && (f = xi7.s1(i8).j4.f(-j2, j3)) != null && (message = f.topicStartMessage) != null) {
+                                        pa7Var = new pa7(i8, message, false, false);
+                                        pa7Var.p = true;
+                                    }
+                                    pa7 pa7Var2 = pa7Var;
+                                    HashMap hashMap = new HashMap();
+                                    TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage2 = tL_messages_preparedInlineMessage;
+                                    hashMap.put("query_id", String.valueOf(tL_messages_preparedInlineMessage2.query_id));
+                                    hashMap.put("id", String.valueOf(tL_messages_preparedInlineMessage2.result.id));
+                                    hashMap.put("bot", String.valueOf(j));
+                                    qfa.R(i4, j2, 0L, 0L, k5.a(i8), null, pa7Var2, pa7Var2, null, hashMap, tL_messages_preparedInlineMessage2.result, null, S, z2);
+                                    if (charSequence != null) {
+                                        qfa.B(i8).q0(ofa.b(charSequence.toString(), j2, pa7Var2, pa7Var2, null, true, null, null, null, true, 0, 0, null, false));
+                                    }
+                                    arrayList3.add(Long.valueOf(j2));
+                                }
+                            }
+                            ut0 ut0Var2 = ut0.this;
+                            if (!ut0Var2.T1) {
+                                ut0Var2.T1 = true;
+                                if (arrayList3.size() <= 0) {
+                                    str = "USER_DECLINED";
+                                }
+                                pVar.a(str, arrayList3);
+                            }
+                            if (f8cVar != null) {
+                                f8cVar.finishFragment();
+                                bm3Var.removeSelfFromStack();
+                                return true;
+                            }
+                            bm3Var.finishFragment();
+                            return true;
+                        }
+
+                        @Override
+                        public final boolean u(bm3 bm3Var) {
+                            return false;
+                        }
+                    };
+                    S.presentFragment(st0Var);
+                    ut0Var.dismiss();
+                    kv0Var2.run();
                     return;
                 }
-                ul.e3(new ef(h95Var, d95Var, lg2Var, h, this.b, this.c, b75Var, (byte) 1));
                 return;
             default:
-                k5 k5Var = (k5) obj5;
-                l06 l06Var = (l06) obj4;
-                Context context = (Context) obj3;
-                e eVar = (e) obj2;
-                TLRPC.Peer peer = (TLRPC.Peer) obj;
-                try {
-                    ((wd) obj6).dismiss();
-                } catch (Exception e3) {
-                    if4.g(e3, true);
-                }
-                if (tLObject != null) {
-                    TL_phone.joinAsPeers joinaspeers = (TL_phone.joinAsPeers) tLObject;
-                    if (joinaspeers.peers.size() == 1) {
-                        l06Var.a(qh7.s1(k5Var.a).j1(k97.C1(joinaspeers.peers.get(0))), false, false, false);
-                        return;
+                wm6 wm6Var = (wm6) callback;
+                String str = (String) obj3;
+                String str2 = (String) obj2;
+                String str3 = (String) obj;
+                l61 l61Var = wm6Var.b;
+                if (!l61Var.R) {
+                    l61Var.setLoading(true);
+                    TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode = new TLRPC.TL_inputStorePaymentAuthCode();
+                    tL_inputStorePaymentAuthCode.currency = str;
+                    tL_inputStorePaymentAuthCode.amount = this.b;
+                    if (TextUtils.isEmpty(str2)) {
+                        str2 = "";
                     }
-                    n06.y1 = joinaspeers.peers;
-                    long j = this.b;
-                    n06.A1 = j;
-                    n06.z1 = SystemClock.elapsedRealtime();
-                    int i = k5Var.a;
-                    n06.B1 = i;
-                    qh7.s1(i).d4(joinaspeers.chats, false);
-                    qh7.s1(k5Var.a).k4(joinaspeers.users, false);
-                    n06.A0(context, j, joinaspeers.peers, eVar, this.c, peer, l06Var);
+                    tL_inputStorePaymentAuthCode.phone_code_hash = str2;
+                    tL_inputStorePaymentAuthCode.phone_number = str3;
+                    tL_inputStorePaymentAuthCode.premium_days = this.c;
+                    TLRPC.TL_inputInvoicePremiumAuthCode tL_inputInvoicePremiumAuthCode = new TLRPC.TL_inputInvoicePremiumAuthCode();
+                    tL_inputInvoicePremiumAuthCode.purpose = tL_inputStorePaymentAuthCode;
+                    TLRPC.TL_payments_getPaymentForm tL_payments_getPaymentForm = new TLRPC.TL_payments_getPaymentForm();
+                    tL_payments_getPaymentForm.invoice = tL_inputInvoicePremiumAuthCode;
+                    JSONObject u = fy0.u(null, false);
+                    if (u != null) {
+                        TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
+                        tL_payments_getPaymentForm.theme_params = tL_dataJSON;
+                        tL_dataJSON.data = u.toString();
+                        tL_payments_getPaymentForm.flags |= 1;
+                    }
+                    wm6Var.w.getConnectionsManager().sendRequest(tL_payments_getPaymentForm, new zb5(wm6Var, tL_inputInvoicePremiumAuthCode, tL_inputStorePaymentAuthCode, (byte) 10), 74);
                     return;
                 }
                 return;
         }
     }
 
-    public ht0(wd wdVar, TLObject tLObject, k5 k5Var, l06 l06Var, long j, Context context, e eVar, int i, TLRPC.Peer peer) {
-        this.d = wdVar;
-        this.f = tLObject;
-        this.h = k5Var;
-        this.n = l06Var;
+    public ht0(wm6 wm6Var, String str, long j, String str2, String str3, int i) {
+        this.d = wm6Var;
+        this.e = str;
         this.b = j;
-        this.e = context;
-        this.r = eVar;
-        this.c = i;
-        this.s = peer;
-    }
-
-    public ht0(h95 h95Var, TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, b75 b75Var, String str, byte[] bArr, lg2 lg2Var, long j, int i) {
-        this.d = h95Var;
-        this.e = tonconnectpending;
-        this.f = tonconnectrequest;
-        this.h = b75Var;
-        this.n = str;
-        this.r = bArr;
-        this.s = lg2Var;
-        this.b = j;
+        this.f = str2;
+        this.h = str3;
         this.c = i;
     }
 }

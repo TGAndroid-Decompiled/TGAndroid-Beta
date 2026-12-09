@@ -1,76 +1,38 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class o0a {
-    public long a;
-    public boolean b;
-    public int c;
-    public k97 d;
-    public int e;
-    public long f;
-    public long g;
-    public long h;
-    public boolean i;
-    public int j;
-    public int k;
+import java.io.Serializable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class o0a implements a86, Serializable {
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(o0a.class, Object.class, "b");
+    public volatile dv4 a;
+    public volatile Object b;
 
-    public static o0a a(int i, TLRPC.Message message) {
-        ?? obj = new Object();
-        obj.a = k97.R1(uic.h(i).e(), message);
-        obj.b = false;
-        obj.c = message.id;
-        obj.d = new k97(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        return obj;
-    }
-
-    public static o0a b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
-        TLRPC.Message message;
-        ?? obj = new Object();
-        obj.a = ai3.n(saveddialog.peer);
-        obj.b = saveddialog.pinned;
-        obj.c = saveddialog.top_message;
-        obj.f = saveddialog.unread_count;
-        obj.g = saveddialog.read_inbox_max_id;
-        obj.h = saveddialog.read_outbox_max_id;
-        int i2 = 0;
-        while (true) {
-            if (i2 < arrayList.size()) {
-                message = (TLRPC.Message) arrayList.get(i2);
-                if (obj.c == message.id) {
-                    break;
+    @Override
+    public final Object getValue() {
+        Object obj = this.b;
+        dl5 dl5Var = dl5.d;
+        if (obj != dl5Var) {
+            return obj;
+        }
+        dv4 dv4Var = this.a;
+        if (dv4Var != null) {
+            Object invoke = dv4Var.invoke();
+            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
+            while (!atomicReferenceFieldUpdater.compareAndSet(this, dl5Var, invoke)) {
+                if (atomicReferenceFieldUpdater.get(this) != dl5Var) {
+                    return this.b;
                 }
-                i2++;
-            } else {
-                message = null;
-                break;
             }
+            this.a = null;
+            return invoke;
         }
-        TLRPC.Message message2 = message;
-        if (message2 != null) {
-            obj.d = new k97(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        }
-        return obj;
+        return this.b;
     }
 
-    public final int c() {
-        TLRPC.Message message;
-        k97 k97Var = this.d;
-        if (k97Var != null && (message = k97Var.k) != null) {
-            if ((message.flags & 32768) != 0) {
-                return message.edit_date;
-            }
-            return message.date;
+    public final String toString() {
+        if (this.b != dl5.d) {
+            return String.valueOf(getValue());
         }
-        return this.j;
-    }
-
-    public final boolean d() {
-        TLRPC.Message message;
-        k97 k97Var = this.d;
-        if (k97Var != null && (message = k97Var.k) != null && (message.action instanceof TLRPC.TL_messageActionHistoryClear)) {
-            return true;
-        }
-        return false;
+        return "Lazy value not initialized yet.";
     }
 }

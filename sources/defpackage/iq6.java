@@ -1,37 +1,20 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class iq6 implements Comparable {
-    public final long a;
-    public final long b;
-    public final long c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class iq6 extends c4 {
+    public static final Parcelable.Creator<iq6> CREATOR = new mce((byte) 22);
+    public final String a;
 
-    public iq6(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+    public iq6(String str) {
+        o5f.i(str, "json must not be null");
+        this.a = str;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return Long.compare(this.a, ((iq6) obj).a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof iq6)) {
-            return false;
-        }
-        iq6 iq6Var = (iq6) obj;
-        if (this.a == iq6Var.a && this.b == iq6Var.b && this.c == iq6Var.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c));
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.l(parcel, 2, this.a);
+        r7f.s(parcel, r);
     }
 }

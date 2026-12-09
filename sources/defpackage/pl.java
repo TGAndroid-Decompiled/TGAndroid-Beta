@@ -1,24 +1,29 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class pl extends CharacterStyle {
-    public final boolean a;
-    public final int b;
-    public final nvb c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+public final class pl extends AnimatorListenerAdapter {
+    public final byte a;
+    public final View b;
 
-    public pl(boolean z, int i, nvb nvbVar) {
-        this.a = z;
-        this.b = i;
-        this.c = nvbVar;
+    public pl(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        if (this.a) {
-            textPaint.setTypeface(ul.o());
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.setTranslationX(0.0f);
+                return;
+            case 1:
+                bm.E2(this.b);
+                return;
+            default:
+                bm.E2(this.b);
+                return;
         }
-        textPaint.setColor(svb.w0(this.b, this.c));
     }
 }

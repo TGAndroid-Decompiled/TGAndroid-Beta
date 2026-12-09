@@ -1,33 +1,45 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class pa5 implements fkc {
+import android.view.View;
+public final class pa5 implements View.OnClickListener {
     public final byte a;
-    public final td5 b;
+    public final za5 b;
 
-    public pa5(td5 td5Var, byte b) {
+    public pa5(za5 za5Var, byte b) {
         this.a = b;
-        this.b = td5Var;
+        this.b = za5Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void onClick(View view) {
         byte b = this.a;
-        td5 td5Var = this.b;
-        TLRPC.Updates updates = (TLRPC.Updates) obj;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+        za5 za5Var = this.b;
         switch (b) {
             case 0:
-                if (updates != null) {
-                    qh7.s1(td5Var.j1.a).Z3(updates, false);
-                } else {
-                    td5Var.getClass();
+                if (!za5Var.a() && !za5Var.d) {
+                    za5Var.d = false;
+                    if (!za5Var.f) {
+                        za5Var.f = true;
+                        za5Var.b.c();
+                    }
+                    if (!za5Var.e) {
+                        za5Var.a.dismiss();
+                        return;
+                    }
+                    return;
                 }
-                ul.e3(new ga5(td5Var, (byte) 8));
                 return;
             default:
-                if (updates != null) {
-                    qh7.s1(td5Var.j1.a).Z3(updates, false);
+                if (!za5Var.a() && !za5Var.d) {
+                    za5Var.d = false;
+                    if (!za5Var.f) {
+                        za5Var.f = true;
+                        za5Var.b.c();
+                    }
+                    if (!za5Var.e) {
+                        za5Var.a.dismiss();
+                        return;
+                    }
                     return;
                 }
                 return;

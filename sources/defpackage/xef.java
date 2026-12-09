@@ -1,23 +1,46 @@
 package defpackage;
-public abstract class xef {
-    public static String a(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length) {
-            char charAt = str.charAt(i);
-            if (charAt >= 'a' && charAt <= 'z') {
-                char[] charArray = str.toCharArray();
-                while (i < length) {
-                    char c = charArray[i];
-                    if (c >= 'a' && c <= 'z') {
-                        charArray[i] = (char) (c ^ ' ');
+public final class xef {
+    public final byte a;
+
+    public static int a(long j, byte[] bArr, int i, int i2) {
+        int i3;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    byte a = fef.a(j, bArr);
+                    byte a2 = fef.a(j + 1, bArr);
+                    xef xefVar = nef.a;
+                    if (i > -12 || a > -65 || a2 > -65) {
+                        return -1;
                     }
-                    i++;
+                    i ^= a << 8;
+                    i3 = a2 << 16;
+                } else {
+                    pb5.i();
+                    return 0;
                 }
-                return String.valueOf(charArray);
+            } else {
+                byte a3 = fef.a(j, bArr);
+                xef xefVar2 = nef.a;
+                if (i > -12 || a3 > -65) {
+                    return -1;
+                }
+                i3 = a3 << 8;
             }
-            i++;
+            return i ^ i3;
         }
-        return str;
+        xef xefVar3 = nef.a;
+        if (i > -12) {
+            return -1;
+        }
+        return i;
+    }
+
+    public final int b(java.lang.String r26, byte[] r27, int r28, int r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xef.b(java.lang.String, byte[], int, int):int");
+    }
+
+    public final boolean c(int r23, int r24, byte[] r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xef.c(int, int, byte[]):boolean");
     }
 }

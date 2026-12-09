@@ -1,45 +1,57 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-public final class jf9 extends FrameLayout {
-    public View a;
+public abstract class jf9 extends hf9 {
+    public boolean g3;
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        View view = this.a;
-        if (view == null) {
-            ViewParent parent = getParent();
-            while (true) {
-                if (parent instanceof View) {
-                    if (parent instanceof RecyclerView) {
-                        view = (RecyclerView) parent;
-                        break;
+    public final void O0(Canvas canvas, RectF rectF, long j) {
+        super.O0(canvas, rectF, j);
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof if9) {
+                float x = childAt.getX();
+                float y = childAt.getY();
+                if (rectF.intersects(x, y, childAt.getWidth() + x, childAt.getHeight() + y)) {
+                    canvas.save();
+                    canvas.translate(x, y);
+                    ibb ibbVar = (ibb) ((if9) childAt);
+                    if (ibbVar.M) {
+                        ibbVar.b(canvas, this);
                     }
-                    parent = parent.getParent();
-                } else {
-                    view = null;
-                    break;
+                    canvas.restore();
                 }
             }
         }
-        int i3 = 0;
-        if (view != null) {
-            i3 = Math.max(0, (view.getMeasuredHeight() - view.getPaddingTop()) - view.getPaddingBottom());
-        }
-        if (i3 > 0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 
-    public void setViewportView(View view) {
-        if (this.a == view) {
+    @Override
+    public void dispatchDraw(Canvas canvas) {
+        this.g3 = false;
+        for (int i = 0; i < getChildCount(); i++) {
+            if (getChildAt(i) instanceof if9) {
+                if9 if9Var = (if9) getChildAt(i);
+                canvas.save();
+                canvas.translate(if9Var.getX(), if9Var.getY());
+                ibb ibbVar = (ibb) if9Var;
+                if (ibbVar.M) {
+                    ibbVar.b(canvas, this);
+                }
+                canvas.restore();
+            }
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void invalidate() {
+        if (this.g3) {
             return;
         }
-        this.a = view;
-        requestLayout();
+        super.invalidate();
+        this.g3 = true;
     }
 }

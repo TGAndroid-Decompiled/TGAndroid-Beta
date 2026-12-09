@@ -1,10 +1,15 @@
 package defpackage;
-public abstract class mrb implements Runnable {
-    public long a;
-    public boolean b;
 
-    public mrb(long j, boolean z) {
-        this.a = j;
-        this.b = z;
-    }
+import android.graphics.Paint;
+import org.telegram.tgnet.tl.TL_iv;
+public interface mrb {
+    frb c(TL_iv.pageTableCell pagetablecell, int i);
+
+    Paint getHeaderPaint();
+
+    Paint getLinePaint();
+
+    Paint getStripPaint();
+
+    void k(frb frbVar, int i);
 }

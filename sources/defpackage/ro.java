@@ -1,30 +1,38 @@
 package defpackage;
 
-import android.window.BackEvent;
-public final class ro {
-    public static final ro a = new Object();
+import android.util.Property;
+public abstract class ro extends Property {
+    public final byte a;
 
-    public final BackEvent a(float f, float f2, float f3, int i) {
-        return new BackEvent(f, f2, f3, i);
+    public ro(String str, byte b) {
+        super(Float.class, str);
+        this.a = b;
+        switch (b) {
+            case 1:
+                super(Integer.class, str);
+                return;
+            default:
+                return;
+        }
     }
 
-    public final float b(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getProgress();
+    public final void a(Object obj, Float f) {
+        c(obj, f.floatValue());
     }
 
-    public final int c(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getSwipeEdge();
-    }
+    public abstract void b(int i, Object obj);
 
-    public final float d(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getTouchX();
-    }
+    public abstract void c(Object obj, float f);
 
-    public final float e(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getTouchY();
+    @Override
+    public final void set(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                c(obj, ((Float) obj2).floatValue());
+                return;
+            default:
+                b(((Integer) obj2).intValue(), obj);
+                return;
+        }
     }
 }

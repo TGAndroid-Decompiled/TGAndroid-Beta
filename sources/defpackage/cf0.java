@@ -1,35 +1,41 @@
 package defpackage;
-public final class cf0 implements Runnable {
-    public final byte a;
-    public final yx4 b;
-    public final Object c;
 
-    public cf0(yx4 yx4Var, Object obj, byte b) {
-        this.a = b;
-        this.b = yx4Var;
-        this.c = obj;
+import android.graphics.Bitmap;
+import org.telegram.messenger.Utilities;
+public final class cf0 implements ff0 {
+    public final gf0 a;
+    public final w1e[] b;
+    public final Runnable[] c;
+    public final yw5[] d;
+
+    public cf0(gf0 gf0Var, w1e[] w1eVarArr, Runnable[] runnableArr, yw5[] yw5VarArr) {
+        this.a = gf0Var;
+        this.b = w1eVarArr;
+        this.c = runnableArr;
+        this.d = yw5VarArr;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        yx4 yx4Var = this.b;
-        switch (b) {
-            case 0:
-                if (yx4Var.a == 0) {
-                    yx4Var.t(obj);
-                    return;
-                }
-                return;
-            default:
-                int i = yx4Var.a - 1;
-                yx4Var.a = i;
-                if (i == 0) {
-                    yx4Var.t(obj);
-                    return;
-                }
-                return;
+    public final void dispose() {
+        gf0 gf0Var = this.a;
+        w1e[] w1eVarArr = this.b;
+        Runnable[] runnableArr = this.c;
+        yw5[] yw5VarArr = this.d;
+        w1eVarArr[0] = null;
+        if (gf0Var.e.contains(runnableArr)) {
+            dr3 dr3Var = Utilities.e;
+            dr3Var.getClass();
+            for (Runnable runnable : runnableArr) {
+                dr3Var.a(runnable);
+            }
+            gf0Var.e.remove(runnableArr);
+        }
+        for (yw5 yw5Var : yw5VarArr) {
+            Bitmap bitmap = (Bitmap) gf0Var.b.remove(yw5Var);
+            gf0Var.c.remove(yw5Var);
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
         }
     }
 }

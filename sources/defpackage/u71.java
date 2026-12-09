@@ -1,49 +1,45 @@
 package defpackage;
 
 import android.content.Context;
-public final class u71 extends qy0 {
-    public static final int i1 = 0;
-    public final byte h1;
+import android.view.View;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class u71 extends g91 {
+    public final byte I = 0;
+    public final Object J;
 
-    public u71(int i, nvb nvbVar, Context context, boolean z) {
-        super(i, nvbVar, context, z);
-        this.h1 = (byte) 2;
+    public u71(nh3 nh3Var, Context context, e eVar) {
+        super(context, eVar, null, null);
+        this.J = nh3Var;
     }
 
-    @Override
-    public final boolean B() {
-        switch (this.h1) {
-            case 0:
-                return false;
-            default:
-                return super.B();
+    public final void f(boolean z) {
+        i81 i81Var = (i81) this.J;
+        if (z) {
+            nn0 nn0Var = i81Var.T;
+            if (nn0Var != null) {
+                nn0Var.a(true, true);
+            }
+            i81.b0(i81Var).g0();
+            return;
         }
+        i81.c0(i81Var).L();
     }
 
     @Override
-    public final void l0() {
-        switch (this.h1) {
-            case 2:
-                super.l0();
-                try {
-                    int w0 = svb.w0(svb.h5, this.H0);
-                    if (this.F0 != w0) {
-                        G(w0);
-                        return;
-                    }
-                    return;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    return;
-                }
+    public final void onMeasure(int i, int i2) {
+        switch (this.I) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((((nh3) this.J).m1 - a.getCurrentActionBarHeight()) - bm.m, 1073741824));
+                return;
             default:
-                super.l0();
+                super.onMeasure(i, i2);
                 return;
         }
     }
 
-    public u71(byte b, Context context, boolean z) {
-        super(context, z);
-        this.h1 = b;
+    public u71(i81 i81Var, Context context, i81 i81Var2, y35 y35Var, cta ctaVar) {
+        super(context, i81Var2, y35Var, ctaVar);
+        this.J = i81Var;
     }
 }

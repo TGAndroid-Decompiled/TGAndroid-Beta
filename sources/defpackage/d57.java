@@ -1,255 +1,201 @@
 package defpackage;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Set;
-public final class d57 {
-    public static final zs5 f;
-    public static final fl1 g;
-    public static final HashMap h;
-    public static final d57 i;
-    public static final pm4 j;
-    public final String a;
-    public final String b;
-    public final zs5 c;
-    public String d;
-    public int e;
+import android.os.Bundle;
+import android.os.Parcel;
+import j$.util.Objects;
+public final class d57 implements o27 {
+    public final tp5 a;
+    public final int b;
 
-    static {
-        zs5 zs5Var;
-        String c = a0e.c(StandardCharsets.UTF_8.name());
-        z4e.a("charset", c);
-        gr2 b = gr2.b();
-        rs5 rs5Var = (rs5) b.get("charset");
-        if (rs5Var == null) {
-            ws5 ws5Var = ys5.b;
-            z4e.b(4, "expectedSize");
-            rs5Var = new qs5(4);
-            b.put("charset", rs5Var);
+    public d57(tp5 tp5Var, int i) {
+        this.a = tp5Var;
+        this.b = i;
+    }
+
+    @Override
+    public final void a(int i, hha hhaVar) {
+        Bundle bundle = Bundle.EMPTY;
+        Bundle a = hhaVar.a();
+        sp5 sp5Var = (sp5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            cye.a(obtain, a);
+            cye.a(obtain, bundle);
+            sp5Var.a.transact(3005, obtain, null, 1);
+        } finally {
+            obtain.recycle();
         }
-        rs5Var.a(c);
-        Set entrySet = b.entrySet();
-        if (((AbstractCollection) entrySet).isEmpty()) {
-            zs5Var = d54.h;
-        } else {
-            dr2 dr2Var = (dr2) entrySet;
-            cq cqVar = new cq(dr2Var.b.size());
-            Iterator it = dr2Var.iterator();
-            int i2 = 0;
-            while (it.hasNext()) {
-                Map.Entry entry = (Map.Entry) it.next();
-                Object key = entry.getKey();
-                ig9 f2 = ((vs5) entry.getValue()).f();
-                cqVar.x(key, f2);
-                i2 += f2.d;
-            }
-            zs5Var = new zs5(cqVar.e(true), i2);
+    }
+
+    @Override
+    public final void b(int i) {
+        sp5 sp5Var = (sp5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            sp5Var.a.transact(3011, obtain, null, 1);
+        } finally {
+            obtain.recycle();
         }
-        f = zs5Var;
-        gl1 gl1Var = gl1.d;
-        gl1 gl1Var2 = gl1.e;
-        gl1Var2.getClass();
-        hl1 hl1Var = new hl1(gl1Var2);
-        gl1Var.getClass();
-        g = new fl1(new fl1(new fl1(gl1Var, hl1Var), new jl1(' ', (byte) 1)), ml1.a("()<>@,;:\\\"/[]?=").c());
-        ml1.a("\"\\\r").c().getClass();
-        ml1.a(" \t\r\n");
-        h = new HashMap();
-        a("*", "*");
-        a("text", "*");
-        a("image", "*");
-        a("audio", "*");
-        a("video", "*");
-        a("application", "*");
-        a("font", "*");
-        b("text", "cache-manifest");
-        b("text", "css");
-        b("text", "csv");
-        b("text", "html");
-        b("text", "calendar");
-        b("text", "markdown");
-        b("text", "plain");
-        b("text", "javascript");
-        b("text", "tab-separated-values");
-        b("text", "vcard");
-        b("text", "vnd.wap.wml");
-        b("text", "xml");
-        b("text", "vtt");
-        a("image", "bmp");
-        a("image", "x-canon-crw");
-        a("image", "gif");
-        a("image", "vnd.microsoft.icon");
-        a("image", "jpeg");
-        a("image", "png");
-        a("image", "vnd.adobe.photoshop");
-        b("image", "svg+xml");
-        a("image", "tiff");
-        a("image", "webp");
-        a("image", "heif");
-        a("image", "jp2");
-        a("audio", "mp4");
-        a("audio", "mpeg");
-        a("audio", "ogg");
-        a("audio", "webm");
-        a("audio", "l16");
-        a("audio", "l24");
-        a("audio", "basic");
-        a("audio", "aac");
-        a("audio", "vorbis");
-        a("audio", "x-ms-wma");
-        a("audio", "x-ms-wax");
-        a("audio", "vnd.rn-realaudio");
-        a("audio", "vnd.wave");
-        a("video", "mp4");
-        a("video", "mpeg");
-        a("video", "ogg");
-        a("video", "quicktime");
-        a("video", "webm");
-        a("video", "x-ms-wmv");
-        a("video", "x-flv");
-        a("video", "3gpp");
-        a("video", "3gpp2");
-        b("application", "xml");
-        b("application", "atom+xml");
-        a("application", "x-bzip2");
-        b("application", "dart");
-        a("application", "vnd.apple.pkpass");
-        a("application", "vnd.ms-fontobject");
-        a("application", "epub+zip");
-        a("application", "x-www-form-urlencoded");
-        a("application", "pkcs12");
-        a("application", "binary");
-        a("application", "geo+json");
-        a("application", "x-gzip");
-        a("application", "hal+json");
-        b("application", "javascript");
-        a("application", "jose");
-        a("application", "jose+json");
-        i = b("application", "json");
-        a("application", "jwt");
-        b("application", "manifest+json");
-        a("application", "vnd.google-earth.kml+xml");
-        a("application", "vnd.google-earth.kmz");
-        a("application", "mbox");
-        a("application", "x-apple-aspen-config");
-        a("application", "vnd.ms-excel");
-        a("application", "vnd.ms-outlook");
-        a("application", "vnd.ms-powerpoint");
-        a("application", "msword");
-        a("application", "dash+xml");
-        a("application", "wasm");
-        a("application", "x-nacl");
-        a("application", "x-pnacl");
-        a("application", "octet-stream");
-        a("application", "ogg");
-        a("application", "vnd.openxmlformats-officedocument.wordprocessingml.document");
-        a("application", "vnd.openxmlformats-officedocument.presentationml.presentation");
-        a("application", "vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-        a("application", "vnd.oasis.opendocument.graphics");
-        a("application", "vnd.oasis.opendocument.presentation");
-        a("application", "vnd.oasis.opendocument.spreadsheet");
-        a("application", "vnd.oasis.opendocument.text");
-        b("application", "opensearchdescription+xml");
-        a("application", "pdf");
-        a("application", "postscript");
-        a("application", "protobuf");
-        b("application", "rdf+xml");
-        b("application", "rtf");
-        a("application", "font-sfnt");
-        a("application", "x-shockwave-flash");
-        a("application", "vnd.sketchup.skp");
-        b("application", "soap+xml");
-        a("application", "x-tar");
-        a("application", "font-woff");
-        a("application", "font-woff2");
-        b("application", "xhtml+xml");
-        b("application", "xrd+xml");
-        a("application", "zip");
-        a("font", "collection");
-        a("font", "otf");
-        a("font", "sfnt");
-        a("font", "ttf");
-        a("font", "woff");
-        a("font", "woff2");
-        j = new pm4(new xe3("; "));
     }
 
-    public d57(String str, String str2, zs5 zs5Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = zs5Var;
+    @Override
+    public final void c(int i, int i2, int i3) {
+        sp5 sp5Var = (sp5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            obtain.writeInt(i2);
+            obtain.writeInt(i3);
+            sp5Var.a.transact(3018, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
     }
 
-    public static void a(String str, String str2) {
-        d57 d57Var = new d57(str, str2, d54.h);
-        h.put(d57Var, d57Var);
+    @Override
+    public final void d(int i, n86 n86Var) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(n86.d, n86Var.a);
+        bundle.putLong(n86.e, n86Var.b);
+        bundle.putBundle(n86.g, n86Var.c.a());
+        bundle.putInt(n86.f, 4);
+        sp5 sp5Var = (sp5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            cye.a(obtain, bundle);
+            sp5Var.a.transact(3003, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
     }
 
-    public static d57 b(String str, String str2) {
-        d57 d57Var = new d57(str, str2, f);
-        h.put(d57Var, d57Var);
-        StandardCharsets.UTF_8.getClass();
-        return d57Var;
-    }
-
-    public final jp6 c() {
-        return new jp6(this.c.a(), new kt4(new t41((byte) 13), (byte) 12));
+    @Override
+    public final void e() {
+        d8f.a(this.a);
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof d57) {
-                d57 d57Var = (d57) obj;
-                if (this.a.equals(d57Var.a) && this.b.equals(d57Var.b) && c().equals(d57Var.c())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (this == obj) {
+            return true;
         }
-        return true;
+        if (obj != null && obj.getClass() == d57.class) {
+            return Objects.equals(this.a.asBinder(), ((d57) obj).a.asBinder());
+        }
+        return false;
+    }
+
+    @Override
+    public final void f(int i, ao8 ao8Var) {
+        Bundle b = ao8Var.b();
+        sp5 sp5Var = (sp5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            cye.a(obtain, b);
+            sp5Var.a.transact(3009, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override
+    public final void g(int i, gia giaVar) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(gia.e, giaVar.a);
+        bundle.putBundle(gia.f, giaVar.b);
+        bundle.putLong(gia.g, giaVar.c);
+        tha thaVar = giaVar.d;
+        if (thaVar != null) {
+            bundle.putBundle(gia.h, thaVar.a());
+        }
+        sp5 sp5Var = (sp5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            cye.a(obtain, bundle);
+            sp5Var.a.transact(3002, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override
+    public final void h(int i, lo8 lo8Var, ao8 ao8Var, boolean z, boolean z2) {
+        boolean z3;
+        ?? r3;
+        Parcel obtain;
+        boolean z4 = false;
+        int i2 = this.b;
+        if (i2 != 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        p5f.p(z3);
+        if (!z && ao8Var.a(17)) {
+            r3 = 0;
+        } else {
+            r3 = 1;
+        }
+        if (z2 || !ao8Var.a(30)) {
+            z4 = true;
+        }
+        tp5 tp5Var = this.a;
+        if (i2 >= 2) {
+            Bundle f = lo8Var.e(ao8Var, z, z2).f(i2);
+            Bundle bundle = new Bundle();
+            bundle.putBoolean(ko8.a, r3);
+            bundle.putBoolean(ko8.b, z4);
+            sp5 sp5Var = (sp5) tp5Var;
+            obtain = Parcel.obtain();
+            try {
+                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+                obtain.writeInt(i);
+                cye.a(obtain, f);
+                cye.a(obtain, bundle);
+                sp5Var.a.transact(3013, obtain, null, 1);
+                return;
+            } finally {
+            }
+        }
+        Bundle f2 = lo8Var.e(ao8Var, z, true).f(i2);
+        sp5 sp5Var2 = (sp5) tp5Var;
+        obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            cye.a(obtain, f2);
+            obtain.writeInt(r3);
+            sp5Var2.a.transact(3007, obtain, null, 1);
+        } finally {
+        }
     }
 
     public final int hashCode() {
-        int i2 = this.e;
-        if (i2 == 0) {
-            int hashCode = Arrays.hashCode(new Object[]{this.a, this.b, c()});
-            this.e = hashCode;
-            return hashCode;
-        }
-        return i2;
+        return Objects.hash(this.a.asBinder());
     }
 
-    public final String toString() {
-        String str = this.d;
-        if (str == null) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(this.a);
-            sb.append('/');
-            sb.append(this.b);
-            zs5 zs5Var = this.c;
-            if (zs5Var.f != 0) {
-                sb.append("; ");
-                Collection g2 = new zn7(zs5Var, new kt4(new t41((byte) 12), (byte) 12)).g();
-                pm4 pm4Var = j;
-                pm4Var.getClass();
-                try {
-                    pm4Var.L(sb, g2.iterator());
-                } catch (IOException e) {
-                    s37.b(e);
-                    return null;
-                }
-            }
-            String sb2 = sb.toString();
-            this.d = sb2;
-            return sb2;
+    @Override
+    public final void i(int i, dia diaVar, boolean z, boolean z2, int i2) {
+        Bundle b = diaVar.a(z, z2).b(i2);
+        sp5 sp5Var = (sp5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            cye.a(obtain, b);
+            sp5Var.a.transact(3008, obtain, null, 1);
+        } finally {
+            obtain.recycle();
         }
-        return str;
     }
 }

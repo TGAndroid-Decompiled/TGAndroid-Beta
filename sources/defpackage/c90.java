@@ -1,34 +1,17 @@
 package defpackage;
-public final class c90 extends bl2 {
-    public final z80 a;
+public final class c90 implements sy7 {
+    public static final c90 a = new Object();
+    public static final ce4 b = ce4.c("eventType");
+    public static final ce4 c = ce4.c("sessionData");
+    public static final ce4 d = ce4.c("applicationInfo");
 
-    public c90(z80 z80Var) {
-        this.a = z80Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof bl2) {
-                bl2 bl2Var = (bl2) obj;
-                Object obj2 = al2.a;
-                if (obj2.equals(obj2)) {
-                    if (this.a.equals(((c90) bl2Var).a)) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((al2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ClientInfo{clientType=" + al2.a + ", androidClientInfo=" + this.a + "}";
+    @Override
+    public final void a(Object obj, Object obj2) {
+        uha uhaVar = (uha) obj;
+        ty7 ty7Var = (ty7) obj2;
+        uhaVar.getClass();
+        ty7Var.a(b, s74.SESSION_START);
+        ty7Var.a(c, uhaVar.a);
+        ty7Var.a(d, uhaVar.b);
     }
 }

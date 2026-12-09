@@ -1,73 +1,50 @@
 package defpackage;
+public final class yb5 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class yb5 extends tw3 {
-    public final td5 d0;
+    public yb5(int i, int[] iArr, ui5 ui5Var) {
+        this.a = (byte) 4;
+        this.b = i;
+        this.c = iArr;
+        this.d = ui5Var;
+    }
 
-    public yb5(td5 td5Var, LaunchActivity launchActivity, zc5 zc5Var, e eVar, nvb nvbVar) {
-        super(launchActivity, zc5Var, eVar, 5, true, nvbVar);
-        this.d0 = td5Var;
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yb5.a():void");
+    }
+
+    private final void b() {
+        kq8 kq8Var = (kq8) this.c;
+        kw1 kw1Var = ((tm1) this.d).b;
+        int i = kw1.Md;
+        int i2 = this.b;
+        kw1Var.Ta(i2);
+        boolean z = true;
+        if (i2 != 1 && i2 != 13) {
+            z = false;
+        }
+        kq8Var.b(z);
     }
 
     @Override
-    public final void C() {
-        this.d0.b.requestApplyInsets();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yb5.run():void");
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == getEditText()) {
-            canvas.save();
-            td5 td5Var = this.d0;
-            td5Var.w1.getEditText().setTranslationY(view.getMeasuredHeight() - td5Var.m5.f);
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
+    public yb5(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
     }
 
-    @Override
-    public final void g() {
-        super.g();
-        w44 emojiView = getEmojiView();
-        if (emojiView != null) {
-            emojiView.x0 = false;
-            emojiView.x2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(this.d0.b.getPaddingBottom());
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        xa4 xa4Var = this.d0.m5;
-        if (xa4Var.f == 0.0f) {
-            xa4Var.c(getMeasuredHeight());
-        } else {
-            xa4Var.a(getMeasuredHeight());
-        }
-    }
-
-    @Override
-    public final void r() {
-        int i;
-        if (this.e) {
-            i = Math.max(0, getEmojiPadding());
-        } else if (this.N) {
-            i = Math.max(0, getKeyboardHeight());
-        } else {
-            i = 0;
-        }
-        ibd ibdVar = this.d0.s3;
-        if (i > 0) {
-            ibdVar.g(i);
-        } else {
-            ibdVar.i(false);
-        }
+    public yb5(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

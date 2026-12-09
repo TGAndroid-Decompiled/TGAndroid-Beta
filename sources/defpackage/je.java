@@ -2,52 +2,117 @@ package defpackage;
 
 import android.app.Activity;
 import android.content.Context;
-public final class je implements Runnable {
-    public final byte a;
-    public final wd b;
-    public final Context c;
+import android.content.DialogInterface;
+import android.content.res.TypedArray;
+import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+public final class je extends de {
+    public static final int[] v1 = {16842932, 16842933};
+    public int l1;
+    public int m1;
+    public FrameLayout n1;
+    public View o1;
+    public View p1;
+    public DialogInterface.OnShowListener q1;
+    public DialogInterface.OnDismissListener r1;
+    public boolean s1;
+    public short t1;
+    public final c1 u1;
 
-    public je(wd wdVar, Context context) {
-        this.a = (byte) 2;
-        this.c = context;
-        this.b = wdVar;
+    public je(int i, iwb iwbVar, Context context) {
+        super(i, iwbVar, context);
+        this.s1 = false;
+        this.t1 = (short) 0;
+        this.u1 = new c1(this, (byte) 11);
+    }
+
+    public static Activity t(Context context) {
+        if (context instanceof Activity) {
+            return (Activity) context;
+        }
+        if (context instanceof ContextThemeWrapper) {
+            return t(((ContextThemeWrapper) context).getBaseContext());
+        }
+        return null;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        wd wdVar = this.b;
-        Context context = this.c;
-        switch (b) {
-            case 0:
-                if (wdVar != null) {
-                    wdVar.dismiss();
-                }
-                q11.u(context, fg6.M0(2131752869, null));
-                return;
-            case 1:
-                if (wdVar != null) {
-                    wdVar.dismiss();
-                }
-                q11.u(context, fg6.M0(2131752869, null));
-                return;
-            default:
-                if (!((Activity) context).isFinishing()) {
-                    try {
-                        wdVar.dismiss();
-                        return;
-                    } catch (Exception e) {
-                        if4.g(e, true);
-                        return;
-                    }
-                }
-                return;
+    public final void dismiss() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.je.dismiss():void");
+    }
+
+    @Override
+    public final boolean isShowing() {
+        if (u().indexOfChild(this.n1) != -1 && !this.s1) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void r(long j) {
+        if (isShowing()) {
+            return;
+        }
+        this.t1 = (int) j;
+        show();
+    }
+
+    @Override
+    public final void setOnDismissListener(DialogInterface.OnDismissListener onDismissListener) {
+        this.r1 = onDismissListener;
+    }
+
+    @Override
+    public final void setOnShowListener(DialogInterface.OnShowListener onShowListener) {
+        this.q1 = onShowListener;
+    }
+
+    @Override
+    public final void show() {
+        TypedValue typedValue = new TypedValue();
+        getContext().getTheme().resolveAttribute(16842926, typedValue, true);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(typedValue.resourceId, v1);
+        this.l1 = obtainStyledAttributes.getResourceId(0, -1);
+        this.m1 = obtainStyledAttributes.getResourceId(1, -1);
+        obtainStyledAttributes.recycle();
+        this.k0 = true;
+        View g = g(false);
+        this.o1 = g;
+        g.setClickable(true);
+        WindowManager.LayoutParams attributes = getWindow().getAttributes();
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        frameLayout.setOnClickListener(new k1(this, (byte) 8));
+        View view = new View(getContext());
+        this.p1 = view;
+        view.setBackgroundColor(nwb.r1(attributes.dimAmount, -16777216));
+        frameLayout.addView(this.p1, new FrameLayout.LayoutParams(-1, -1));
+        FrameLayout frameLayout2 = new FrameLayout(getContext());
+        frameLayout2.addView(this.o1, new FrameLayout.LayoutParams(-1, -2, 17));
+        frameLayout.addView(frameLayout2, new FrameLayout.LayoutParams(attributes.width, -2, 17));
+        this.n1 = frameLayout;
+        u().addView(this.n1);
+        FrameLayout frameLayout3 = this.n1;
+        WeakHashMap weakHashMap = aqc.a;
+        qpc.c(frameLayout3);
+        spc.i(this.n1, new fe(frameLayout2, (byte) 0));
+        this.n1.setVisibility(4);
+        long j = this.t1;
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        c1 c1Var = this.u1;
+        if (i == 0) {
+            c1Var.run();
+        } else {
+            bm.g3(c1Var, j);
         }
     }
 
-    public je(wd wdVar, Context context, byte b) {
-        this.a = b;
-        this.b = wdVar;
-        this.c = context;
+    public final ViewGroup u() {
+        return (ViewGroup) t(getContext()).getWindow().getDecorView();
     }
 }

@@ -1,20 +1,10 @@
 package defpackage;
-public final class ob4 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final byte e;
 
-    public ob4(int i, int i2, String str, String str2) {
-        this.a = (byte) 1;
-        this.b = i;
-        this.c = str;
-        this.d = str2;
-        this.e = i2;
-    }
-
-    public ob4(int i) {
-        this.a = i;
+import android.text.TextPaint;
+public final class ob4 extends rr4 {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(true);
     }
 }

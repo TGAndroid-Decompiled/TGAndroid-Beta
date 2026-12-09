@@ -1,111 +1,65 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-public final class lta extends View {
-    public final ImageReceiver a;
-    public final uc0 b;
-    public final Paint c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_account;
+public final class lta implements Runnable {
+    public final byte a;
+    public final ota b;
 
-    public lta(Context context) {
-        super(context);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.a = imageReceiver;
-        this.b = new uc0((nvb) null);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        imageReceiver.q0(ul.M(28.0f));
-        paint.setStrokeWidth(ul.M(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f = 0.0f;
-        if (z2) {
-            if (z) {
-                f = 1.0f;
-            }
-            ValueAnimator duration = ValueAnimator.ofFloat(this.d, f).setDuration(200L);
-            duration.setInterpolator(n63.f);
-            duration.addUpdateListener(new dba(this, (byte) 8));
-            duration.addListener(new g59(this, (byte) 22));
-            duration.start();
-            this.f = duration;
-            return;
-        }
-        if (z) {
-            f = 1.0f;
-        }
-        this.d = f;
-        invalidate();
+    public lta(ota otaVar, byte b) {
+        this.a = b;
+        this.b = otaVar;
     }
 
     @Override
-    public final boolean isSelected() {
-        if (this.d == 1.0f) {
-            return true;
+    public final void run() {
+        byte b = this.a;
+        ota otaVar = this.b;
+        switch (b) {
+            case 0:
+                qta qtaVar = otaVar.a;
+                if (qtaVar.e()) {
+                    TL_account.inputSimBindDiagnosticEvent a = otaVar.a("background");
+                    if (!qtaVar.g && qtaVar.e()) {
+                        qtaVar.c(a);
+                        qtaVar.j();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                otaVar.b = null;
+                otaVar.c = 0;
+                if (otaVar.d != null) {
+                    Utilities.d.a(otaVar.d);
+                    otaVar.d = null;
+                }
+                qta qtaVar2 = otaVar.a;
+                qtaVar2.i = null;
+                qtaVar2.f = 0;
+                qtaVar2.e = 0;
+                if (!qtaVar2.g) {
+                    qtaVar2.a();
+                    return;
+                }
+                return;
+            case 2:
+                otaVar.d = null;
+                qta qtaVar3 = otaVar.a;
+                if (qtaVar3.e()) {
+                    TL_account.inputSimBindDiagnosticEvent a2 = otaVar.a("subscription_changed");
+                    if (!qtaVar3.g && qtaVar3.e()) {
+                        qtaVar3.c(a2);
+                        qtaVar3.j();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                otaVar.a.i = otaVar.a("login");
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        float f = (this.d * 0.1f) + 0.9f;
-        canvas.scale(f, f);
-        int x0 = svb.x0(null, svb.m5, false);
-        Paint paint = this.c;
-        paint.setColor(x0);
-        paint.setAlpha((int) (Color.alpha(paint.getColor()) * this.d));
-        float strokeWidth = paint.getStrokeWidth();
-        RectF rectF = ul.P;
-        rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
-        canvas.drawArc(rectF, -90.0f, this.d * 360.0f, false, paint);
-        canvas.restore();
-        if (!this.e) {
-            float strokeWidth2 = paint.getStrokeWidth() * 2.5f * this.d;
-            float f2 = 2.0f * strokeWidth2;
-            ImageReceiver imageReceiver = this.a;
-            imageReceiver.i0(strokeWidth2, strokeWidth2, getWidth() - f2, getHeight() - f2);
-            imageReceiver.h(canvas, null);
-        }
-    }
-
-    public void setAvatar(TLObject tLObject) {
-        uc0 uc0Var = this.b;
-        uc0Var.k(tLObject);
-        this.a.U(tLObject, uc0Var, null);
-    }
-
-    public void setHideAvatar(boolean z) {
-        this.e = z;
-        invalidate();
     }
 }

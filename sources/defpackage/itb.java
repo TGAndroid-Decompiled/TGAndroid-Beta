@@ -1,33 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class itb extends uw3 {
-    public final ktb i2;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class itb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final int b;
+    public final ktb c;
 
-    public itb(ktb ktbVar, Context context) {
-        super(context);
-        this.i2 = ktbVar;
+    public itb(ktb ktbVar, int i, byte b) {
+        this.a = b;
+        this.c = ktbVar;
+        this.b = i;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        m64 m64Var = this.i2.J;
-        if (m64Var != null && m64Var.getVisibility() == 0) {
-            return super.dispatchTouchEvent(motionEvent);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        int i = this.b;
+        ktb ktbVar = this.c;
+        switch (b) {
+            case 0:
+                ktbVar.r = 0;
+                ktbVar.setBackgroundColor(i);
+                ktbVar.invalidate();
+                return;
+            default:
+                ktbVar.setBackgroundColor(i);
+                ktbVar.r = 0;
+                ktbVar.invalidate();
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.i2.m();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.i2.m();
     }
 }

@@ -1,51 +1,36 @@
 package defpackage;
-public abstract class a21 {
-    private int flags;
-
-    public final void addFlag(int i) {
-        this.flags |= i;
+public final class a21 extends e21 {
+    @Override
+    public final float a() {
+        return 1.0f;
     }
 
-    public void clear() {
-        this.flags = 0;
+    @Override
+    public final float c() {
+        return 1.0f;
     }
 
-    public final void clearFlag(int i) {
-        this.flags &= ~i;
+    @Override
+    public final int d() {
+        return 2131624131;
     }
 
-    public final boolean getFlag(int i) {
-        if ((this.flags & i) == i) {
-            return true;
+    @Override
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return "brush";
+            }
+            return "compositeWithMaskEraser";
         }
-        return false;
-    }
-
-    public final boolean hasSupplementalData() {
-        return getFlag(268435456);
-    }
-
-    public final boolean isEndOfStream() {
-        return getFlag(4);
-    }
-
-    public final boolean isFirstSample() {
-        return getFlag(134217728);
-    }
-
-    public final boolean isKeyFrame() {
-        return getFlag(1);
-    }
-
-    public final boolean isLastSample() {
-        return getFlag(536870912);
-    }
-
-    public final boolean notDependedOn() {
-        return getFlag(67108864);
-    }
-
-    public final void setFlags(int i) {
-        this.flags = i;
+        return "blitWithMaskEraser";
     }
 }

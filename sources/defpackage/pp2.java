@@ -1,39 +1,72 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.io.Serializable;
-public final class pp2 implements kkc, lkc, by7, xj7 {
-    public final sp2 a;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class pp2 extends FrameLayout implements fwb {
+    public final lf0 a;
+    public final iwb b;
+    public final TextView c;
+    public final TextView d;
 
-    public pp2(sp2 sp2Var) {
-        this.a = sp2Var;
+    public pp2(Context context, iwb iwbVar) {
+        super(context);
+        this.b = iwbVar;
+        lf0 lf0Var = new lf0(context);
+        this.a = lf0Var;
+        lf0Var.setRoundRadius(bm.M(20.0f));
+        addView(lf0Var, k1f.d(72, 72.0f, 49, 0.0f, 36.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTypeface(bm.o());
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(17);
+        addView(textView, k1f.d(-1, -2.0f, 49, 24.0f, 123.0f, 24.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(17);
+        textView2.setLineSpacing(bm.M(2.0f), 1.0f);
+        addView(textView2, k1f.d(-1, -2.0f, 49, 32.0f, 157.0f, 32.0f, 0.0f));
+        updateColors();
     }
 
     @Override
-    public final Boolean h(yfc yfcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.d0(yfcVar, view));
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(nwb.G6));
+        hashSet.add(Integer.valueOf(nwb.z6));
     }
 
     @Override
-    public final void i(boolean z) {
-        sp2 sp2Var = this.a;
-        sp2Var.finishFragment();
-        sp2Var.getNotificationCenter().k(yt7.L2, Long.valueOf(-sp2Var.c), null, sp2Var.J, Boolean.valueOf(z));
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Drawable drawable = nwb.R0;
+        lf0 lf0Var = this.a;
+        mt3.a(canvas, drawable, (lf0Var.getWidth() / 2.0f) + lf0Var.getLeft(), (lf0Var.getHeight() / 2.0f) + lf0Var.getTop(), lf0Var.getHeight());
     }
 
     @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.c0((yfc) obj);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(218.0f), 1073741824));
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
     }
 
     @Override
-    public final zad w0(View view, zad zadVar) {
-        uu5 f = zadVar.a.f(519);
-        this.a.e.setPadding(0, f.b, 0, f.d);
-        return zad.b;
+    public final void updateColors() {
+        int i = nwb.G6;
+        iwb iwbVar = this.b;
+        this.c.setTextColor(nwb.w0(i, iwbVar));
+        this.d.setTextColor(nwb.w0(nwb.z6, iwbVar));
     }
 }

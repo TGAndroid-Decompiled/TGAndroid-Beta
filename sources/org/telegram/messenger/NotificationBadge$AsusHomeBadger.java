@@ -3,16 +3,16 @@ package org.telegram.messenger;
 import android.content.Intent;
 import java.util.Arrays;
 import java.util.List;
-public class NotificationBadge$AsusHomeBadger implements mt7 {
+public class NotificationBadge$AsusHomeBadger implements ru7 {
     @Override
     public final void a(int i) {
         Intent intent = new Intent("android.intent.action.BADGE_COUNT_UPDATE");
         intent.putExtra("badge_count", i);
-        intent.putExtra("badge_count_package_name", ot7.d.getPackageName());
-        intent.putExtra("badge_count_class_name", ot7.d.getClassName());
+        intent.putExtra("badge_count_package_name", tu7.d.getPackageName());
+        intent.putExtra("badge_count_class_name", tu7.d.getClassName());
         intent.putExtra("badge_vip_count", 0);
-        if (ot7.a(intent)) {
-            ul.e3(new vk(intent, (byte) 3));
+        if (tu7.a(intent)) {
+            bm.f3(new bl(intent, (byte) 3));
         }
     }
 

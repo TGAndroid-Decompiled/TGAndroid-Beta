@@ -1,52 +1,106 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.AbstractList;
 import java.util.Arrays;
-public final class a59 extends c4 {
-    public static final Parcelable.Creator<a59> CREATOR = new yhd((byte) 29);
-    public final String a;
-    public final String b;
-    public final String c;
+import java.util.RandomAccess;
+public final class a59 extends t3 implements RandomAccess {
+    public static final a59 d = new a59(new Object[0], 0, false);
+    public Object[] b;
+    public int c;
 
-    public a59(String str, String str2, String str3) {
-        r4f.h(str);
-        this.a = str;
-        r4f.h(str2);
-        this.b = str2;
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof a59)) {
-            return false;
-        }
-        a59 a59Var = (a59) obj;
-        if (!o3f.a(this.a, a59Var.a) || !o3f.a(this.b, a59Var.b) || !o3f.a(this.c, a59Var.c)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
-        sb.append(this.a);
-        sb.append("', \n name='");
-        sb.append(this.b);
-        sb.append("', \n icon='");
-        return f10.k(sb, this.c, "'}");
+    public a59(Object[] objArr, int i, boolean z) {
+        this.a = z;
+        this.b = objArr;
+        this.c = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.l(parcel, 2, this.a);
-        u6f.l(parcel, 3, this.b);
-        u6f.l(parcel, 4, this.c);
-        u6f.s(parcel, r);
+    public final void add(int i, Object obj) {
+        int i2;
+        h();
+        if (i >= 0 && i <= (i2 = this.c)) {
+            Object[] objArr = this.b;
+            if (i2 < objArr.length) {
+                System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
+            } else {
+                Object[] objArr2 = new Object[j07.y(i2, 3, 2, 1)];
+                System.arraycopy(objArr, 0, objArr2, 0, i);
+                System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
+                this.b = objArr2;
+            }
+            this.b[i] = obj;
+            this.c++;
+            ((AbstractList) this).modCount++;
+            return;
+        }
+        jh6.g(this.c, op9.m(i, "Index:", ", Size:"));
+    }
+
+    @Override
+    public final Object get(int i) {
+        i(i);
+        return this.b[i];
+    }
+
+    public final void i(int i) {
+        if (i >= 0 && i < this.c) {
+            return;
+        }
+        jh6.g(this.c, op9.m(i, "Index:", ", Size:"));
+    }
+
+    public final a59 j(int i) {
+        if (i >= this.c) {
+            return new a59(Arrays.copyOf(this.b, i), this.c, true);
+        }
+        mc8.i();
+        return null;
+    }
+
+    @Override
+    public final Object remove(int i) {
+        int i2;
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override
+    public final int size() {
+        return this.c;
+    }
+
+    @Override
+    public final boolean add(Object obj) {
+        h();
+        int i = this.c;
+        Object[] objArr = this.b;
+        if (i == objArr.length) {
+            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
+            this.b = objArr;
+        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

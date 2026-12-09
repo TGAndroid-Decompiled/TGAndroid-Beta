@@ -1,6 +1,8 @@
 package defpackage;
-public interface bg3 {
-    lr3 a(long j, h0c h0cVar, oz2 oz2Var);
+public interface bg3 extends v06 {
+    Object await(gz2 gz2Var);
 
-    void b(long j, bc1 bc1Var);
+    Object getCompleted();
+
+    Throwable getCompletionExceptionOrNull();
 }

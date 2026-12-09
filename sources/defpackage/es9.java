@@ -1,62 +1,67 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class es9 implements Runnable {
-    public final byte a = 0;
-    public final fs9 b;
-    public final gs9 c;
-    public final View d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+public final class es9 extends xr9 {
+    public final Paint Z;
 
-    public es9(fs9 fs9Var, gs9 gs9Var, View view) {
-        this.b = fs9Var;
-        this.c = gs9Var;
-        this.d = view;
+    public es9(bt9 bt9Var, Rect rect, int i) {
+        super(bt9Var, rect, i);
+        this.Z = new Paint(1);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        View view = this.d;
-        gs9 gs9Var = this.c;
-        fs9 fs9Var = this.b;
-        switch (b) {
-            case 0:
-                fs9Var.getClass();
-                if (view != null) {
-                    view.post(new es9(fs9Var, gs9Var, view));
-                    return;
-                }
-                return;
-            default:
-                if (gs9Var != null) {
-                    fs9Var.getClass();
-                    k97 k97Var = gs9Var.b;
-                    if (k97Var != null) {
-                        k97Var.N0 = true;
-                    }
-                    ArrayList arrayList = gs9Var.n;
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        dub dubVar = (dub) obj;
-                        if (dubVar instanceof fs9) {
-                            ((fs9) dubVar).x.clear();
-                        }
-                    }
-                } else {
-                    fs9Var.x.clear();
-                }
-                view.invalidate();
-                return;
-        }
+    public final int J() {
+        Rect rect = this.b;
+        return op9.w(6.0f, rect.top, 1) + rect.bottom;
     }
 
-    public es9(fs9 fs9Var, View view, gs9 gs9Var) {
-        this.b = fs9Var;
-        this.d = view;
-        this.c = gs9Var;
+    @Override
+    public final int L() {
+        Rect rect = this.b;
+        return bm.M(32.0f) + rect.left + rect.right;
+    }
+
+    @Override
+    public final void X(Canvas canvas) {
+        int i;
+        int i2;
+        float f;
+        bt9 bt9Var = this.a;
+        if (bt9Var.D()) {
+            i = nwb.vl;
+        } else {
+            i = nwb.ul;
+        }
+        int w0 = nwb.w0(i, bt9Var.D);
+        Paint paint = this.Z;
+        paint.setColor(w0);
+        float f2 = -bt9Var.S;
+        int i3 = bt9Var.C + bt9Var.T;
+        Rect rect = this.b;
+        float f3 = (i3 - rect.left) - rect.right;
+        float f4 = 0.0f;
+        if (bt9Var.s) {
+            if (this.U) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            if (this.T) {
+                f4 = 1.0f;
+            }
+            f4 = bm.U1(f, f4, bt9Var.t);
+        } else if (this.T) {
+            f4 = 1.0f;
+        }
+        ds9 ds9Var = this.O;
+        if (ds9Var != null) {
+            i2 = ds9Var.b.bottom;
+        } else {
+            i2 = 0;
+        }
+        float U1 = bm.U1((-1.0f) - i2, bm.M(6.0f), f4);
+        canvas.drawRect(f2, U1, f3, U1 + 1.0f, paint);
     }
 }

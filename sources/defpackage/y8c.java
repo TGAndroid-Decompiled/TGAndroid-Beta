@@ -1,419 +1,191 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class y8c extends FrameLayout implements kvb {
-    public boolean E;
-    public jd0 F;
-    public float G;
-    public boolean H;
-    public ValueAnimator I;
-    public int J;
-    public int K;
-    public ValueAnimator L;
-    public int M;
-    public final int a;
-    public final nvb b;
-    public yja c;
-    public final db6 d;
-    public final zn e;
-    public final yo4 f;
-    public final ImageView h;
+public final class y8c extends FrameLayout implements vz5 {
+    public final lf0 a;
+    public final Paint b;
+    public boolean c;
+    public StaticLayout d;
+    public StaticLayout e;
+    public StaticLayout f;
+    public String h;
     public boolean n;
-    public final zm r;
+    public boolean r;
     public boolean s;
-    public int w;
-    public long x;
-    public boolean y;
+    public Drawable w;
+    public Drawable x;
+    public final z8c y;
 
-    public y8c(int i, nvb nvbVar, Context context) {
+    public y8c(z8c z8cVar, Context context) {
         super(context);
-        this.r = new zm(360L, this, n63.h);
-        this.s = false;
-        this.y = false;
-        this.E = false;
-        this.J = svb.U8;
-        this.M = 0;
-        this.a = i;
-        this.b = nvbVar;
-        setClipChildren(false);
-        setClipToPadding(false);
-        db6 db6Var = new db6(context, nvbVar);
-        this.d = db6Var;
-        db6Var.setTextSize(1, 14.0f);
-        db6Var.setTypeface(ul.o());
-        addView(db6Var, n0f.d(-2, -2.0f, 19, 11.0f, 0.0f, 11.0f, 0.0f));
-        b7f.a(db6Var);
-        ImageView imageView = new ImageView(context);
-        this.h = imageView;
-        addView(imageView, n0f.e(34, 34, 17));
-        zn znVar = new zn(false, false, false);
-        this.e = znVar;
-        znVar.w(ul.M(11.0f));
-        znVar.x(ul.o());
-        znVar.N = ul.q.x;
-        znVar.b = 17;
-        yo4 yo4Var = new yo4(this, context, nvbVar);
-        this.f = yo4Var;
-        addView(yo4Var, n0f.d(-2, -2.0f, 21, 4.66f, 0.0f, 11.0f, 0.0f));
-        b7f.a(yo4Var);
-        h();
+        this.y = z8cVar;
+        this.b = new Paint(1);
+        setWillNotDraw(false);
+        lf0 lf0Var = new lf0(context);
+        this.a = lf0Var;
+        addView(lf0Var, k1f.d(20, 20.0f, 51, 12.0f, 10.0f, 0.0f, 0.0f));
     }
 
-    private int getMeasuringWidth() {
-        int i;
-        zn znVar = this.e;
-        int max = (int) Math.max(ul.M(16.66f), znVar.d + ul.M(10.0f));
-        int measuredWidth = this.d.getMeasuredWidth() + ul.M(11.0f);
-        if (znVar.d > 0.0f) {
-            i = ul.M(4.66f) + max;
-        } else {
-            i = 0;
-        }
-        return ul.M(11.0f) + measuredWidth + i + this.M;
+    @Override
+    public final void d(RectF rectF) {
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
     }
 
-    public int getTextColor() {
+    @Override
+    public final void e(Canvas canvas, float f) {
+        int w0 = nwb.w0(nwb.d6, this.y.e);
+        Paint paint = this.b;
+        paint.setColor(w0);
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), paint);
+        draw(canvas);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        StaticLayout staticLayout;
         float f;
-        int i = svb.z6;
-        nvb nvbVar = this.b;
-        int w0 = svb.w0(i, nvbVar);
-        int w02 = svb.w0(svb.Di, nvbVar);
-        if (this.y) {
-            f = 1.0f;
-        } else {
-            f = this.G;
-        }
-        return qo2.f(f, w0, w02);
-    }
-
-    private void setLayout(boolean z) {
-        if (this.E == z) {
-            return;
-        }
-        this.E = z;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(svb.z6));
-        hashSet.add(Integer.valueOf(svb.Di));
-    }
-
-    public final void b(long j, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        boolean z2;
-        String str;
-        setLayout(false);
-        long j2 = this.x;
-        long j3 = tL_forumTopic.id;
-        if (j2 == j3) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.x = j3;
-        this.h.setVisibility(8);
-        db6 db6Var = this.d;
-        db6Var.setVisibility(0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (tL_forumTopic.id == 1) {
-            spannableStringBuilder.append((CharSequence) "#");
-            if (tL_forumTopic.hidden) {
-                str = "\u200b";
-            } else {
-                str = " ";
-            }
-            spannableStringBuilder.append((CharSequence) str);
-            ro2 ro2Var = new ro2(2131232152, 0);
-            ro2Var.I = 0.66f;
-            ro2Var.J = 0.66f;
-            spannableStringBuilder.setSpan(ro2Var, 0, 1, 18);
-        } else if (tL_forumTopic.icon_emoji_id != 0) {
-            spannableStringBuilder.append((CharSequence) "x ");
-            spannableStringBuilder.setSpan(new um(tL_forumTopic.icon_emoji_id, db6Var.getPaint().getFontMetricsInt()), 0, 1, 33);
-        }
-        if (!tL_forumTopic.hidden) {
-            spannableStringBuilder.append((CharSequence) tL_forumTopic.title);
-        }
-        db6Var.setText(spannableStringBuilder);
-        setSelected(z);
-        h();
-        e(tL_forumTopic.unread_count, qh7.s1(this.a).p2(j, this.x, null), z2);
-        boolean z3 = tL_forumTopic.pinned;
-        if (this.s != z3) {
-            this.s = z3;
-        }
-    }
-
-    public final void c() {
-        setLayout(false);
-        this.x = 0L;
-        this.y = true;
-        this.h.setVisibility(8);
-        db6 db6Var = this.d;
-        db6Var.setVisibility(0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("e\u200b");
-        spannableStringBuilder.setSpan(new ro2(2131231911, 0), 0, 1, 33);
-        db6Var.setText(spannableStringBuilder);
-        setSelected(false);
-        h();
-        e(0, true, false);
-        if (this.s) {
-            this.s = false;
-        }
-    }
-
-    public final void d(boolean z, boolean z2, boolean z3) {
+        float f2;
+        float f3;
         int i;
-        int i2;
-        setLayout(z2);
-        this.x = 0L;
-        this.y = false;
-        int i3 = 8;
-        if (z) {
-            i = 0;
+        Drawable drawable;
+        Drawable drawable2;
+        z8c z8cVar = this.y;
+        TextPaint textPaint = z8cVar.q0;
+        iwb iwbVar = z8cVar.e;
+        int i2 = (getTranslationY() > 0.0f ? 1 : (getTranslationY() == 0.0f ? 0 : -1));
+        Paint paint = this.b;
+        if (i2 != 0) {
+            paint.setColor(nwb.w0(nwb.d6, iwbVar));
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+            paint = paint;
         } else {
-            i = 8;
+            canvas2 = canvas;
         }
-        ImageView imageView = this.h;
-        imageView.setVisibility(i);
-        if (z) {
-            v8c v8cVar = new v8c(getContext());
-            v8cVar.b.setColor(svb.w0(svb.Di, this.b));
-            imageView.setImageDrawable(v8cVar);
-            i2 = 2131753050;
-        } else {
-            i2 = 2131754274;
-        }
-        String M0 = fg6.M0(i2, null);
-        db6 db6Var = this.d;
-        db6Var.setText(M0);
-        if (!z) {
-            i3 = 0;
-        }
-        db6Var.setVisibility(i3);
-        setSelected(z3);
-        h();
-        e(0, true, false);
         if (this.s) {
-            this.s = false;
+            paint.setColor(nwb.r1(0.06f, nwb.w0(nwb.G6, iwbVar)));
+            RectF rectF = bm.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas2.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), paint);
         }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.d) {
-            canvas.save();
-            float d = this.r.d(this.n);
-            if (d > 0.0f) {
-                if (this.c == null) {
-                    this.c = new yja(this);
-                }
-                canvas.translate(getWidth() / 2.0f, getHeight() / 2.0f);
-                this.c.a(canvas, d);
-                canvas.translate((-getWidth()) / 2.0f, (-getHeight()) / 2.0f);
-            }
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
+        int M = bm.M(12.0f);
+        int width = getWidth() - bm.M(12.0f);
+        if (this.d != null) {
+            canvas2.save();
+            canvas2.translate(bm.M(26.0f) + M, ((bm.M(20.0f) - this.d.getHeight()) / 2.0f) + bm.M(10.0f));
+            this.d.draw(canvas2);
+            canvas2.restore();
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public final void e(int i, boolean z, boolean z2) {
-        int i2;
-        zn znVar = this.e;
-        if (i > 0) {
-            if (z) {
-                i2 = svb.V8;
+        float f4 = width;
+        if (this.f != null) {
+            float width2 = f4 - staticLayout.getWidth();
+            canvas2.save();
+            canvas2.translate(width2, ((bm.M(20.0f) - this.f.getHeight()) / 2.0f) + bm.M(10.0f));
+            this.f.draw(canvas2);
+            canvas2.restore();
+            f = width2 - bm.M(6.0f);
+        } else {
+            f = f4;
+        }
+        int w0 = nwb.w0(nwb.y6, iwbVar);
+        if (this.r && (drawable2 = this.x) != null) {
+            drawable2.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+            int M2 = bm.M(13.0f);
+            int i3 = (int) f;
+            f2 = 12.0f;
+            f3 = 2.0f;
+            this.x.setBounds(i3 - M2, bm.M(14.0f), i3, bm.M(14.0f) + M2);
+            this.x.draw(canvas2);
+            f -= bm.M(6.0f) + M2;
+        } else {
+            f2 = 12.0f;
+            f3 = 2.0f;
+        }
+        if (this.n && (drawable = this.w) != null) {
+            drawable.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+            int M3 = bm.M(f2);
+            int i4 = (int) f;
+            this.w.setBounds(i4 - M3, bm.M(14.0f), i4, bm.M(14.0f) + M3);
+            this.w.draw(canvas2);
+        }
+        if (this.e != null) {
+            canvas2.save();
+            canvas2.translate(M, bm.M(34.0f));
+            this.e.draw(canvas2);
+            canvas2.restore();
+        }
+        if (this.h != null) {
+            float max = Math.max(bm.M(23.0f), textPaint.measureText(this.h) + bm.M(14.0f));
+            if (this.n) {
+                i = nwb.V8;
             } else {
-                i2 = svb.U8;
+                i = nwb.U8;
             }
-            this.J = i2;
-            znVar.t(fg6.E(i, ','), z2, true);
-        } else {
-            this.J = svb.V8;
-            znVar.t("", z2, true);
+            paint.setColor(nwb.w0(i, iwbVar));
+            RectF rectF2 = bm.P;
+            rectF2.set(f4 - max, bm.M(34.0f), f4, bm.M(57.0f));
+            canvas2.drawRoundRect(rectF2, bm.M(11.5f), bm.M(11.5f), paint);
+            textPaint.setColor(nwb.w0(nwb.W8, iwbVar));
+            canvas2.drawText(this.h, rectF2.centerX() - (textPaint.measureText(this.h) / f3), rectF2.centerY() - ((textPaint.ascent() + textPaint.descent()) / f3), textPaint);
         }
-        if (z2 && this.K < i) {
-            ValueAnimator valueAnimator = this.L;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.L = null;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.L = ofFloat;
-            ofFloat.addUpdateListener(new w8c(this, (byte) 0));
-            this.L.addListener(new tcb(this, (byte) 12));
-            f10.o(2.0f, this.L);
-            this.L.setDuration(200L);
-            this.L.start();
+        if (this.c && !this.s) {
+            paint.setColor(nwb.w0(nwb.d7, iwbVar));
+            canvas2.drawRect(M, getHeight() - 1, f4, getHeight(), paint);
         }
-        this.K = i;
-        this.f.invalidate();
-        if (getMeasuringWidth() != getMeasuredWidth()) {
-            requestLayout();
-        }
-    }
-
-    public final void f() {
-        setLayout(false);
-        this.x = -1L;
-        this.h.setVisibility(8);
-        db6 db6Var = this.d;
-        db6Var.setVisibility(0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("x");
-        of6 of6Var = new of6(ul.M(42.0f), db6Var);
-        of6Var.e = 0.95f;
-        spannableStringBuilder.setSpan(of6Var, 0, 1, 33);
-        db6Var.setText(spannableStringBuilder);
-        setSelected(false);
-        h();
-        e(0, true, false);
-        if (this.s) {
-            this.s = false;
-        }
-    }
-
-    public final void g(long j, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        boolean z2;
-        setLayout(true);
-        long n = ai3.n(tL_forumTopic.from_id);
-        if (this.x == n) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.x = n;
-        this.h.setVisibility(8);
-        db6 db6Var = this.d;
-        db6Var.setVisibility(0);
-        jd0 jd0Var = this.F;
-        int i = this.a;
-        if (jd0Var == null) {
-            jd0 jd0Var2 = new jd0(18.0f, i, db6Var);
-            this.F = jd0Var2;
-            jd0Var2.w = false;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        TLObject b2 = qh7.s1(i).b2(n);
-        if (b2 != null) {
-            spannableStringBuilder.append((CharSequence) "x  ");
-            jd0 jd0Var3 = this.F;
-            uc0 uc0Var = jd0Var3.c;
-            uc0Var.o(b2);
-            jd0Var3.b.U(b2, uc0Var, null);
-            spannableStringBuilder.setSpan(this.F, 0, 1, 33);
-        }
-        spannableStringBuilder.append((CharSequence) ai3.k(uic.t0, n));
-        db6Var.setText(TextUtils.ellipsize(spannableStringBuilder, db6Var.getPaint(), ul.M(150.0f), TextUtils.TruncateAt.END));
-        setSelected(z);
-        e(tL_forumTopic.unread_count, qh7.s1(i).p2(j, n, null), z2);
-        if (this.s) {
-            this.s = false;
-        }
-    }
-
-    public long getTopicId() {
-        return this.x;
-    }
-
-    public final void h() {
-        int textColor = getTextColor();
-        db6 db6Var = this.d;
-        db6Var.setTextColor(textColor);
-        db6Var.setEmojiColor(textColor);
-        this.f.invalidate();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        ImageView imageView = this.h;
-        int measuredWidth = (i5 - imageView.getMeasuredWidth()) / 2;
-        int measuredHeight = (i6 - imageView.getMeasuredHeight()) / 2;
-        imageView.layout(measuredWidth, measuredHeight, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight() + measuredHeight);
-        int M = ul.M(11.0f);
-        int i7 = i6 / 2;
-        db6 db6Var = this.d;
-        db6Var.layout(M, i7 - (db6Var.getMeasuredHeight() / 2), db6Var.getMeasuredWidth() + ul.M(11.0f), (db6Var.getMeasuredHeight() / 2) + i7);
-        int i8 = (this.e.d > 0.0f ? 1 : (this.e.d == 0.0f ? 0 : -1));
-        yo4 yo4Var = this.f;
-        if (i8 > 0) {
-            yo4Var.layout(((i5 - ul.M(11.0f)) - this.M) - yo4Var.getMeasuredWidth(), i7 - (yo4Var.getMeasuredHeight() / 2), (i5 - ul.M(11.0f)) - this.M, (yo4Var.getMeasuredHeight() / 2) + i7);
-        } else {
-            int M2 = ul.M(11.0f);
-            int M3 = ul.M(4.66f);
-            int measuredWidth2 = db6Var.getMeasuredWidth() + ul.M(11.0f);
-            yo4Var.layout(M3 + db6Var.getMeasuredWidth() + M2, i7 - (yo4Var.getMeasuredHeight() / 2), yo4Var.getMeasuredWidth() + ul.M(4.66f) + measuredWidth2, (yo4Var.getMeasuredHeight() / 2) + i7);
-        }
-        if (this.w != 0 && yo4Var.getLeft() != this.w) {
-            yo4Var.setTranslationX((-yo4Var.getLeft()) + this.w);
-            yo4Var.animate().translationX(0.0f).setDuration(320L).setInterpolator(n63.h).start();
-        }
-        this.w = yo4Var.getLeft();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        this.d.measure(i, i2);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getMeasuringWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(36.0f), 1073741824));
-    }
-
-    public void setReorder(boolean z) {
-        this.n = z;
-        invalidate();
-    }
-
-    @Override
-    public void setSelected(boolean z) {
+        int i3;
         float f;
-        if (this.H == z) {
-            return;
-        }
-        this.H = z;
-        ValueAnimator valueAnimator = this.I;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f2 = this.G;
-        if (z) {
-            f = 1.0f;
+        StaticLayout staticLayout = this.e;
+        if (staticLayout != null && staticLayout.getText().length() > 0) {
+            i3 = this.e.getHeight();
         } else {
-            f = 0.0f;
+            i3 = 0;
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.I = ofFloat;
-        ofFloat.addUpdateListener(new w8c(this, (byte) 1));
-        this.I.addListener(new m8a((byte) 10, this, z));
-        this.I.setInterpolator(n63.h);
-        this.I.setDuration(320L);
-        this.I.start();
+        int M = bm.M(34.0f) + i3;
+        if (i3 > bm.M(24.0f)) {
+            f = 6.0f;
+        } else {
+            f = 10.0f;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(bm.M(48.0f), bm.M(f) + M), 1073741824));
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            if (this.d != null && this.f != null) {
-                h();
-            }
-            ImageView imageView = this.h;
-            if (imageView != null && (imageView.getDrawable() instanceof v8c)) {
-                ((v8c) imageView.getDrawable()).b.setColor(svb.w0(svb.Di, this.b));
-                imageView.invalidate();
-            }
-        } catch (Exception e) {
-            if4.g(e, true);
+    public final void setScrimHidden(boolean z) {
+        bh4.a(this, z);
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        boolean z;
+        boolean z2 = false;
+        if (getTranslationY() != 0.0f) {
+            z = true;
+        } else {
+            z = false;
         }
+        if (f != 0.0f) {
+            z2 = true;
+        }
+        if (z != z2) {
+            invalidate();
+        }
+        super.setTranslationY(f);
     }
 }

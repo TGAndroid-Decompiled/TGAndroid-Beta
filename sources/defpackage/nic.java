@@ -1,17 +1,112 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class nic extends c4 {
-    public static final Parcelable.Creator<nic> CREATOR = new tue((byte) 29);
-    public String a;
-    public String b;
+import android.os.Build;
+import android.text.Spannable;
+import android.text.SpannableString;
+import j$.util.stream.IntStream;
+import java.util.stream.IntStream;
+public final class nic implements Spannable {
+    public boolean a = false;
+    public Spannable b;
+
+    public nic(CharSequence charSequence) {
+        this.b = new SpannableString(charSequence);
+    }
+
+    public final void a() {
+        um7 um7Var;
+        Spannable spannable = this.b;
+        if (!this.a) {
+            if (Build.VERSION.SDK_INT < 28) {
+                um7Var = new um7((byte) 28);
+            } else {
+                um7Var = new um7((byte) 28);
+            }
+            if (um7Var.c(spannable)) {
+                this.b = new SpannableString(spannable);
+            }
+        }
+        this.a = true;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.l(parcel, 2, this.a);
-        u6f.l(parcel, 3, this.b);
-        u6f.s(parcel, r);
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    @Override
+    public final IntStream chars() {
+        return IntStream.Wrapper.convert(chars());
+    }
+
+    @Override
+    public final java.util.stream.IntStream codePoints() {
+        return IntStream.Wrapper.convert(codePoints());
+    }
+
+    @Override
+    public final int getSpanEnd(Object obj) {
+        return this.b.getSpanEnd(obj);
+    }
+
+    @Override
+    public final int getSpanFlags(Object obj) {
+        return this.b.getSpanFlags(obj);
+    }
+
+    @Override
+    public final int getSpanStart(Object obj) {
+        return this.b.getSpanStart(obj);
+    }
+
+    @Override
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        return this.b.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        return this.b.nextSpanTransition(i, i2, cls);
+    }
+
+    @Override
+    public final void removeSpan(Object obj) {
+        a();
+        this.b.removeSpan(obj);
+    }
+
+    @Override
+    public final void setSpan(Object obj, int i, int i2, int i3) {
+        a();
+        this.b.setSpan(obj, i, i2, i3);
+    }
+
+    @Override
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    @Override
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override
+    public final j$.util.stream.IntStream chars() {
+        return ti0.b(this.b);
+    }
+
+    @Override
+    public final j$.util.stream.IntStream codePoints() {
+        return ti0.c(this.b);
+    }
+
+    public nic(Spannable spannable) {
+        this.b = spannable;
     }
 }

@@ -1,29 +1,61 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class nj0 extends gq5 {
-    public final byte[] b;
+import android.os.Parcel;
+public final class nj0 {
+    public byte a;
+    public Object b;
 
-    public nj0(String str, byte[] bArr) {
-        super(str);
-        this.b = bArr;
+    public nj0(int i, Object obj) {
+        this.a = i;
+        this.b = obj;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && nj0.class == obj.getClass()) {
-                nj0 nj0Var = (nj0) obj;
-                if (this.a.equals(nj0Var.a) && Arrays.equals(this.b, nj0Var.b)) {
-                    return true;
+    public final String a(dlf dlfVar) {
+        String str;
+        iwd iwdVar = (iwd) this.b;
+        byte b = this.a;
+        try {
+            if (iwdVar.E != null) {
+                ynd yndVar = iwdVar.E;
+                String packageName = iwdVar.C.getPackageName();
+                if (b != 2) {
+                    if (b != 3) {
+                        if (b != 4) {
+                            if (b != 5) {
+                                if (b != 6) {
+                                    str = "QUERY_PRODUCT_DETAILS_ASYNC";
+                                } else {
+                                    str = "START_CONNECTION";
+                                }
+                            } else {
+                                str = "IS_FEATURE_SUPPORTED";
+                            }
+                        } else {
+                            str = "CONSUME_ASYNC";
+                        }
+                    } else {
+                        str = "ACKNOWLEDGE_PURCHASE";
+                    }
+                } else {
+                    str = "LAUNCH_BILLING_FLOW";
                 }
-                return false;
+                rvd rvdVar = new rvd(dlfVar);
+                cnd cndVar = (cnd) yndVar;
+                Parcel X = cndVar.X();
+                X.writeString(packageName);
+                X.writeString(str);
+                int i = and.a;
+                X.writeStrongBinder(rvdVar);
+                cndVar.b.transact(1, X, null, 1);
+                X.recycle();
+                return "billingOverrideService.getBillingOverride";
             }
-            return false;
+            throw null;
+        } catch (Exception e) {
+            iwdVar.F(95, 28, nxd.p);
+            tud.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
+            dlfVar.a(0);
+            return "billingOverrideService.getBillingOverride";
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + gu2.i(527, 31, this.a);
     }
 }

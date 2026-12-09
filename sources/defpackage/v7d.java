@@ -1,15 +1,21 @@
 package defpackage;
 
-import android.webkit.JavascriptInterface;
-public final class v7d {
-    public final w7d a;
-
-    public v7d(w7d w7dVar) {
-        this.a = w7dVar;
+import j$.util.function.IntUnaryOperator$CC;
+import java.util.function.IntUnaryOperator;
+public final class v7d implements IntUnaryOperator {
+    public final IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$CC.$default$andThen(this, intUnaryOperator);
     }
 
-    @JavascriptInterface
-    public void postEvent(String str, String str2) {
-        ul.e3(new pxc(this, str, (byte) 26));
+    @Override
+    public final int applyAsInt(int i) {
+        if (i >= 16777215) {
+            return 1;
+        }
+        return i + 1;
+    }
+
+    public final IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$CC.$default$compose(this, intUnaryOperator);
     }
 }

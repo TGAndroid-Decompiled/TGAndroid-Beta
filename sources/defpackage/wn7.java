@@ -1,22 +1,32 @@
 package defpackage;
+public final class wn7 implements w6a {
+    public final long a;
+    public final xn7[] b;
+    public final int c;
 
-import android.os.FileObserver;
-import java.util.LinkedHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
-public final class wn7 extends FileObserver {
-    public static final Object b = new Object();
-    public static final LinkedHashMap c = new LinkedHashMap();
-    public final CopyOnWriteArrayList a;
-
-    public wn7(String str) {
-        super(str, 128);
-        this.a = new CopyOnWriteArrayList();
+    public wn7(long j, xn7[] xn7VarArr, int i) {
+        this.a = j;
+        this.b = xn7VarArr;
+        this.c = i;
     }
 
     @Override
-    public final void onEvent(int i, String str) {
-        for (av4 av4Var : this.a) {
-            av4Var.invoke(str);
-        }
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final defpackage.v6a f(long r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wn7.f(long):v6a");
+    }
+
+    @Override
+    public final long h() {
+        return this.a;
     }
 }

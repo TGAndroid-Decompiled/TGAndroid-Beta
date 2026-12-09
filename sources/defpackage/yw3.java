@@ -1,167 +1,221 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLRPC;
-public final class yw3 extends be9 {
-    public final Context c;
-    public Drawable d;
-    public Drawable e;
-    public final bx3 f;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.TextPaint;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public class yw3 extends EditTextBoldCursor {
+    public final Canvas N1;
+    public final TextPaint O1;
+    public final Paint P1;
+    public Bitmap Q1;
+    public boolean R1;
+    public int S1;
+    public float T1;
+    public int U1;
+    public final qz2 V1;
+    public RectF[] W1;
+    public RectF X1;
+    public boolean Y1;
+    public float Z1;
+    public boolean a2;
+    public int[] b2;
+    public long c2;
+    public int d2;
+    public Paint e2;
+    private final Path f2;
+    public final RectF g2;
+    public final RectF h2;
 
-    public yw3(bx3 bx3Var, Context context) {
-        this.f = bx3Var;
-        this.c = context;
+    public yw3(Context context) {
+        super(context);
+        this.N1 = new Canvas();
+        TextPaint textPaint = new TextPaint(1);
+        this.O1 = textPaint;
+        this.P1 = new Paint(1);
+        this.V1 = new qz2();
+        this.d2 = Integer.MIN_VALUE;
+        this.f2 = new Path();
+        this.g2 = new RectF();
+        this.h2 = new RectF();
+        this.S1 = 0;
+        setInputType(getInputType() | 655360);
+        this.R1 = true;
+        this.Y1 = true;
+        setFrameRoundRadius(bm.M(16.0f));
+        textPaint.setStyle(Paint.Style.FILL_AND_STROKE);
     }
 
-    @Override
-    public final boolean D(ef9 ef9Var) {
-        int i = ef9Var.f;
-        if (i == 1 || i == 3) {
-            return true;
+    private void setFrameRoundRadius(float f) {
+        if (Math.abs(this.Z1 - f) > 0.1f) {
+            this.Z1 = f;
+            this.P1.setPathEffect(new CornerPathEffect(f));
+        }
+    }
+
+    public final boolean B(long j) {
+        this.c2 = j;
+        if (this.b2 == null) {
+            return false;
+        }
+        int C = C(j);
+        if (C < 0) {
+            C = -1;
+        } else if (j - this.b2[(C << 2) + 2] < 240) {
+            C = -2;
+        }
+        if (C == this.d2 && C != -2) {
+            return false;
+        }
+        this.d2 = C;
+        invalidate();
+        return true;
+    }
+
+    public final int C(long j) {
+        int i;
+        int i2 = -1;
+        int i3 = 0;
+        while (true) {
+            int i4 = i3;
+            i = i2;
+            i2 = i4;
+            int i5 = i2 << 2;
+            int i6 = i5 + 3;
+            int[] iArr = this.b2;
+            if (i6 >= iArr.length || iArr[i5 + 2] > j) {
+                break;
+            }
+            i3 = i2 + 1;
+        }
+        return i;
+    }
+
+    public final boolean D(Layout layout, int i, RectF rectF) {
+        int[] iArr = this.b2;
+        int i2 = i << 2;
+        int i3 = iArr[i2];
+        int i4 = iArr[i2 + 1];
+        if (i3 >= 0 && i3 < i4 && i4 <= layout.getText().length()) {
+            this.f2.rewind();
+            layout.getSelectionPath(i3, i4, this.f2);
+            this.f2.computeBounds(rectF, false);
+            if (!rectF.isEmpty()) {
+                Paint.FontMetrics fontMetrics = getPaint().getFontMetrics();
+                float lineBaseline = layout.getLineBaseline(layout.getLineForOffset(i3));
+                float textSize = getTextSize() * 0.14f;
+                rectF.set(rectF.left - textSize, ((fontMetrics.ascent * 0.86f) + lineBaseline) - textSize, rectF.right + textSize, lu2.g(fontMetrics.descent, 0.9f, lineBaseline, textSize));
+                return true;
+            }
         }
         return false;
     }
 
     @Override
-    public final int b() {
-        return this.f.w;
+    public final void onDraw(android.graphics.Canvas r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yw3.onDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 2;
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        if (i != i3) {
+            this.Y1 = true;
+            invalidate();
         }
-        bx3 bx3Var = this.f;
-        if (i == bx3Var.h) {
-            return 1;
-        }
-        if (i == bx3Var.s) {
-            return 0;
-        }
-        return 3;
     }
 
     @Override
-    public final void t(ef9 ef9Var, int i) {
-        int i2 = ef9Var.f;
-        View view = ef9Var.a;
-        bx3 bx3Var = this.f;
-        boolean z = true;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 3) {
-                    jh5 jh5Var = (jh5) view;
-                    Long l = (Long) bx3Var.e.get(i - bx3Var.n);
-                    long longValue = l.longValue();
-                    if (ai3.D(longValue)) {
-                        TLRPC.User X1 = bx3Var.getMessagesController().X1(l);
-                        if (i == bx3Var.r - 1) {
-                            z = false;
-                        }
-                        jh5Var.e(X1, null, null, z);
-                        return;
-                    }
-                    TLRPC.Chat M0 = bx3Var.getMessagesController().M0(Long.valueOf(-longValue));
-                    if (i == bx3Var.r - 1) {
-                        z = false;
-                    }
-                    jh5Var.e(M0, null, null, z);
-                    return;
-                }
-                return;
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (i > 0 && i2 > 0) {
+            this.R1 = true;
+            this.Y1 = true;
+            Bitmap bitmap = this.Q1;
+            if (bitmap != null) {
+                bitmap.recycle();
             }
-            ksb ksbVar = (ksb) view;
-            ksbVar.g(-1, svb.q6);
-            if (this.d == null) {
-                Context context = this.c;
-                this.d = context.getResources().getDrawable(2131232583);
-                this.e = context.getResources().getDrawable(2131232584);
-            }
-            Drawable drawable = this.d;
-            Drawable drawable2 = this.e;
-            int i3 = svb.N6;
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            qwb.x(ksbVar, drawable, i3, null, mode);
-            qwb.x(ksbVar, drawable2, svb.k7, null, mode);
-            uo2 uo2Var = new uo2(drawable, drawable2);
-            String M02 = fg6.M0(2131745341, null);
-            if (bx3Var.n == -1) {
-                z = false;
-            }
-            ksbVar.p(M02, uo2Var, z);
-            ksbVar.getImageView().setPadding(0, ul.M(7.0f), 0, 0);
+            this.Q1 = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
             return;
         }
-        atb atbVar = (atb) view;
-        if (i == bx3Var.s) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            int i4 = bx3Var.x;
-            if (i4 == 0) {
-                spannableStringBuilder.append((CharSequence) fg6.M0(2131751170, null));
-            } else if (i4 == 1) {
-                spannableStringBuilder.append((CharSequence) fg6.M0(2131751169, null));
-            }
-            if (fma.r.length() > 0) {
-                spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) ul.U2(fg6.M0(2131742371, null)));
-            }
-            atbVar.setText(spannableStringBuilder);
-        }
+        this.Q1 = null;
     }
 
     @Override
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        ax3 ax3Var;
-        int i2;
-        Context context = this.c;
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        this.R1 = true;
+        this.Y1 = true;
+    }
+
+    public void setFrameColor(int i) {
+        int i2 = this.U1;
+        if (i2 == 0 && i != 0) {
+            setPadding(bm.M(19.0f), bm.M(7.0f), bm.M(19.0f), bm.M(7.0f));
+            setCursorColor(-1);
+        } else if (i2 != 0 && i == 0) {
+            setPadding(bm.M(7.0f), bm.M(7.0f), bm.M(7.0f), bm.M(7.0f));
+            setCursorColor(-1);
+        }
+        this.U1 = i;
         if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    FrameLayout jh5Var = new jh5(context, 0, 0, false);
-                    ImageView k = xg4.k(context, 2131231634);
-                    k.setScaleType(ImageView.ScaleType.CENTER);
-                    jh5Var.setTag(2131296587, k);
-                    if (fg6.a0) {
-                        i2 = 3;
-                    } else {
-                        i2 = 5;
-                    }
-                    jh5Var.addView(k, n0f.d(40, -1.0f, i2 | 16, 10.0f, 0.0f, 10.0f, 0.0f));
-                    k.setOnTouchListener(new h8(this, jh5Var, (byte) 2));
-                    qwb.s(k, svb.b9, null, PorterDuff.Mode.MULTIPLY);
-                    ax3Var = jh5Var;
-                } else {
-                    bx3 bx3Var = this.f;
-                    ax3 ax3Var2 = new ax3(bx3Var, context);
-                    bx3Var.f = ax3Var2;
-                    ax3Var = ax3Var2;
-                }
-            } else {
-                FrameLayout ksbVar = new ksb(context);
-                qwb.h(svb.d6, null, ksbVar);
-                ax3Var = ksbVar;
+            float B = bm.B(i);
+            if (B == 0.0f) {
+                B = Color.red(this.U1) / 255.0f;
             }
-        } else {
-            FrameLayout atbVar = new atb(context);
-            qwb.Z(atbVar, context, 2131231236, svb.b7);
-            ax3Var = atbVar;
+            if (B > 0.87d) {
+                setTextColor(-16777216);
+            } else {
+                setTextColor(-1);
+            }
+            this.Y1 = true;
         }
-        return new ef9(ax3Var);
+        this.R1 = true;
+        invalidate();
     }
 
     @Override
-    public final void y(ef9 ef9Var) {
-        int i = ef9Var.f;
-        if (i != 3 && i != 1) {
+    public void setGravity(int i) {
+        super.setGravity(i);
+        this.R1 = true;
+        this.Y1 = true;
+        invalidate();
+    }
+
+    public void setSpokenWords(int[] iArr) {
+        if (this.b2 == iArr) {
             return;
         }
-        qwb.h(svb.d6, null, ef9Var.a);
+        this.b2 = iArr;
+        this.d2 = Integer.MIN_VALUE;
+        invalidate();
+    }
+
+    public void setStrokeColor(int i) {
+        this.S1 = i;
+        this.R1 = true;
+        invalidate();
+    }
+
+    public void setStrokeWidth(float f) {
+        this.T1 = f;
+        this.R1 = true;
+        invalidate();
+    }
+
+    public void setTallFrame(boolean z) {
+        if (this.a2 == z) {
+            return;
+        }
+        this.a2 = z;
+        this.Y1 = true;
+        invalidate();
     }
 }

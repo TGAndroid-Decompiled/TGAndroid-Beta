@@ -1,3 +1,10 @@
 package defpackage;
-public final class nt6 extends mt6 {
+
+import org.telegram.messenger.MediaController;
+public final class nt6 {
+    public final MediaController a;
+
+    public nt6(MediaController mediaController) {
+        this.a = mediaController;
+    }
 }

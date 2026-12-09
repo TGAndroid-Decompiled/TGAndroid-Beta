@@ -1,61 +1,31 @@
 package defpackage;
 
-import android.text.style.CharacterStyle;
-import android.view.View;
-public final class hu1 extends p11 {
-    public final byte d = 1;
-    public final View e;
-    public final Object f;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+public final class hu1 extends e35 {
+    public final kw1 i1;
 
-    public hu1(ku1 ku1Var, km1 km1Var) {
-        this.f = ku1Var;
-        this.e = km1Var;
+    public hu1(kw1 kw1Var, Activity activity, e eVar) {
+        super(activity, eVar);
+        this.i1 = kw1Var;
     }
 
     @Override
-    public final void c(boolean z) {
-        byte b = this.d;
-        View view = this.e;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    ul.f3(new qk1(this, (km1) view, (byte) 21), 250L);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    ul.f3(new ub7((db6) view, (byte) 16), 240L);
-                    return;
-                }
-                return;
+    public final void y0() {
+        kw1 kw1Var = this.i1;
+        kw1Var.i6();
+        UndoView undoView = kw1Var.N3;
+        if (undoView == null) {
+            return;
         }
+        undoView.j(75, 0L, null);
+        kw1Var.getMessagesController().w4(kw1Var.l6, "CONVERT_GIGAGROUP");
     }
 
     @Override
-    public final void d() {
-        byte b = this.d;
-        Object obj = this.f;
-        View view = this.e;
-        switch (b) {
-            case 0:
-                pu1 pu1Var = ((ku1) obj).a;
-                km1 km1Var = (km1) view;
-                pu1Var.R.uc = km1Var.getMessageObject().f1();
-                gw1 gw1Var = pu1Var.R;
-                gw1Var.vc = 4;
-                gw1Var.wc = null;
-                km1Var.getMessageObject().r = true;
-                km1Var.invalidate();
-                return;
-            default:
-                ((db6) view).setLoading((CharacterStyle) obj);
-                return;
-        }
-    }
-
-    public hu1(db6 db6Var, CharacterStyle characterStyle) {
-        this.e = db6Var;
-        this.f = characterStyle;
+    public final void z0() {
+        kw1 kw1Var = this.i1;
+        kw1Var.getMessagesController().Q(kw1Var.getParentActivity(), kw1Var.e, kw1Var, new cf1(this, (byte) 10));
     }
 }

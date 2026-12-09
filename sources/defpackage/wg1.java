@@ -1,10 +1,8 @@
 package defpackage;
+public final class wg1 {
+    public final hh1 a;
 
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class wg1 extends km1 {
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setVisibleToUser(true);
+    public wg1(hh1 hh1Var) {
+        this.a = hh1Var;
     }
 }

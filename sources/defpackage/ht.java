@@ -1,116 +1,237 @@
 package defpackage;
 
-import j$.util.Map;
+import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-public final class ht extends kta implements Map, j$.util.Map {
-    public dt d;
-    public ft e;
-    public bt f;
+import java.util.Iterator;
+public final class ht implements Collection {
+    public final byte a = 1;
+    public final Object b;
 
-    @Override
-    public final Object compute(Object obj, BiFunction biFunction) {
-        return Map.CC.$default$compute(this, obj, biFunction);
+    public ht(Object[] objArr) {
+        objArr.getClass();
+        this.b = objArr;
     }
 
     @Override
-    public final Object computeIfAbsent(Object obj, Function function) {
-        return Map.CC.$default$computeIfAbsent(this, obj, function);
-    }
-
-    @Override
-    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
-    }
-
-    @Override
-    public final Set entrySet() {
-        dt dtVar = this.d;
-        if (dtVar == null) {
-            dt dtVar2 = new dt(this, (byte) 0);
-            this.d = dtVar2;
-            return dtVar2;
+    public final boolean add(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+            default:
+                throw new UnsupportedOperationException();
         }
-        return dtVar;
     }
 
     @Override
-    public final void forEach(BiConsumer biConsumer) {
-        Map.CC.$default$forEach(this, biConsumer);
+    public final boolean addAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+            default:
+                throw new UnsupportedOperationException();
+        }
     }
 
-    public final boolean j(Collection collection) {
-        for (Object obj : collection) {
-            if (!super.containsKey(obj)) {
+    @Override
+    public final void clear() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+            default:
+                ((ot) this.b).clear();
+                return;
+        }
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                return rt.a((Object[]) obj2, obj);
+            default:
+                if (((ot) obj2).b(obj) >= 0) {
+                    return true;
+                }
                 return false;
-            }
         }
-        return true;
-    }
-
-    public final boolean k(Collection collection) {
-        int i = this.c;
-        for (Object obj : collection) {
-            super.remove(obj);
-        }
-        if (i != this.c) {
-            return true;
-        }
-        return false;
     }
 
     @Override
-    public final Set keySet() {
-        ft ftVar = this.e;
-        if (ftVar == null) {
-            ft ftVar2 = new ft(this);
-            this.e = ftVar2;
-            return ftVar2;
+    public final boolean containsAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                Collection<Object> collection2 = collection;
+                if (collection2.isEmpty()) {
+                    return true;
+                }
+                for (Object obj : collection2) {
+                    if (!rt.a((Object[]) this.b, obj)) {
+                        return false;
+                    }
+                }
+                return true;
+            default:
+                for (Object obj2 : collection) {
+                    if (!contains(obj2)) {
+                        return false;
+                    }
+                }
+                return true;
         }
-        return ftVar;
     }
 
     @Override
-    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.CC.$default$merge(this, obj, obj2, biFunction);
+    public final boolean isEmpty() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (((Object[]) obj).length == 0) {
+                    return true;
+                }
+                return false;
+            default:
+                return ((ot) obj).isEmpty();
+        }
     }
 
     @Override
-    public final void putAll(java.util.Map map) {
-        int size = map.size() + this.c;
-        int i = this.c;
-        int[] iArr = this.a;
-        if (iArr.length < size) {
-            this.a = Arrays.copyOf(iArr, size);
-            this.b = Arrays.copyOf(this.b, size << 1);
+    public final Iterator iterator() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Object[] objArr = (Object[]) obj;
+                objArr.getClass();
+                return new w2(objArr);
+            default:
+                return new lt((ot) obj, (byte) 1);
         }
-        if (this.c == i) {
-            for (Map.Entry entry : map.entrySet()) {
-                put(entry.getKey(), entry.getValue());
-            }
-            return;
-        }
-        pg.b();
     }
 
     @Override
-    public final void replaceAll(BiFunction biFunction) {
-        Map.CC.$default$replaceAll(this, biFunction);
+    public final boolean remove(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+            default:
+                ot otVar = (ot) this.b;
+                int b = otVar.b(obj);
+                if (b >= 0) {
+                    otVar.g(b);
+                    return true;
+                }
+                return false;
+        }
     }
 
     @Override
-    public final Collection values() {
-        bt btVar = this.f;
-        if (btVar == null) {
-            bt btVar2 = new bt(this);
-            this.f = btVar2;
-            return btVar2;
+    public final boolean removeAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+            default:
+                ot otVar = (ot) this.b;
+                int i = otVar.c;
+                int i2 = 0;
+                boolean z = false;
+                while (i2 < i) {
+                    if (collection.contains(otVar.i(i2))) {
+                        otVar.g(i2);
+                        i2--;
+                        i--;
+                        z = true;
+                    }
+                    i2++;
+                }
+                return z;
         }
-        return btVar;
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+            default:
+                ot otVar = (ot) this.b;
+                int i = otVar.c;
+                int i2 = 0;
+                boolean z = false;
+                while (i2 < i) {
+                    if (!collection.contains(otVar.i(i2))) {
+                        otVar.g(i2);
+                        i2--;
+                        i--;
+                        z = true;
+                    }
+                    i2++;
+                }
+                return z;
+        }
+    }
+
+    @Override
+    public final int size() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Object[]) obj).length;
+            default:
+                return ((ot) obj).c;
+        }
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        switch (this.a) {
+            case 0:
+                objArr.getClass();
+                return ub3.c(this, objArr);
+            default:
+                ot otVar = (ot) this.b;
+                int i = otVar.c;
+                if (objArr.length < i) {
+                    objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
+                }
+                for (int i2 = 0; i2 < i; i2++) {
+                    objArr[i2] = otVar.i(i2);
+                }
+                if (objArr.length > i) {
+                    objArr[i] = null;
+                }
+                return objArr;
+        }
+    }
+
+    public ht(ot otVar) {
+        this.b = otVar;
+    }
+
+    @Override
+    public final Object[] toArray() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Object[] objArr = (Object[]) obj;
+                objArr.getClass();
+                Object[] copyOf = Arrays.copyOf(objArr, objArr.length, Object[].class);
+                copyOf.getClass();
+                return copyOf;
+            default:
+                ot otVar = (ot) obj;
+                int i = otVar.c;
+                Object[] objArr2 = new Object[i];
+                for (int i2 = 0; i2 < i; i2++) {
+                    objArr2[i2] = otVar.i(i2);
+                }
+                return objArr2;
+        }
     }
 }

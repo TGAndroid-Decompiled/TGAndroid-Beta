@@ -1,34 +1,37 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class jt5 extends qs5 {
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class jt5 extends xk8 {
+    public final ArrayList a;
+    public final mt5 b;
+
+    public jt5(mt5 mt5Var, ArrayList arrayList) {
+        this.b = mt5Var;
+        this.a = arrayList;
+    }
+
     @Override
-    public final rs5 a(Object obj) {
-        f(obj);
-        return this;
+    public final void L(int i, gnc gncVar, boolean z, int i2, int i3, boolean z2) {
+        this.b.s((hu6) this.a.get(0));
     }
 
-    public final void f(Object obj) {
-        obj.getClass();
-        c(obj);
-    }
-
-    public final kt5 g() {
-        int i = this.b;
-        if (i != 0) {
-            Object[] objArr = this.a;
-            if (i != 1) {
-                kt5 p = kt5.p(i, objArr);
-                this.b = p.size();
-                this.c = true;
-                return p;
-            }
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            int i2 = kt5.c;
-            return new dua(obj);
+    @Override
+    public final el8 M(pa7 pa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        lt5 lt5Var = this.b.b;
+        if (lt5Var == null) {
+            return null;
         }
-        int i3 = kt5.c;
-        return pg9.s;
+        return lt5Var.getCloseIntoObject();
+    }
+
+    @Override
+    public final boolean T() {
+        return false;
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
     }
 }

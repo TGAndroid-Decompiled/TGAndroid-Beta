@@ -1,18 +1,39 @@
 package defpackage;
 
-import android.util.Base64;
-public abstract class e1e {
-    public static byte[] a(String str) {
-        if (str == null) {
-            return null;
-        }
-        return Base64.decode(str, 11);
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class e1e implements Parcelable {
+    public static final Parcelable.Creator<e1e> CREATOR = new ind((byte) 17);
+    public final Messenger a;
+
+    public e1e(IBinder iBinder) {
+        this.a = new Messenger(iBinder);
     }
 
-    public static String b(byte[] bArr) {
-        if (bArr == null) {
-            return null;
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != null) {
+            try {
+                return this.a.getBinder().equals(((e1e) obj).a.getBinder());
+            } catch (ClassCastException unused) {
+                return false;
+            }
         }
-        return Base64.encodeToString(bArr, 11);
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.getBinder().hashCode();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStrongBinder(this.a.getBinder());
     }
 }

@@ -1,45 +1,43 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
+import android.content.SharedPreferences;
 import org.telegram.tgnet.TLRPC;
-public final class wh7 implements Runnable {
-    public final byte a = 0;
-    public final boolean b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
-    public final Object s;
+public final class wh7 extends k81 {
+    public final xi7 e;
 
-    public wh7(gk7 gk7Var, long j, boolean z, String str, long j2, int i, String str2, String str3, String str4) {
-        this.f = gk7Var;
-        this.c = j;
-        this.b = z;
-        this.h = str;
-        this.e = j2;
-        this.d = i;
-        this.n = str2;
-        this.r = str3;
-        this.s = str4;
+    public wh7(xi7 xi7Var) {
+        this.e = xi7Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wh7.run():void");
+    public final boolean b(Object obj) {
+        Integer num = (Integer) obj;
+        return true;
     }
 
-    public wh7(x4b x4bVar, TLObject tLObject, Runnable runnable, TLRPC.TL_error tL_error, boolean z, long j, int i, k97 k97Var, long j2) {
-        this.f = x4bVar;
-        this.h = tLObject;
-        this.n = runnable;
-        this.r = tL_error;
-        this.b = z;
-        this.c = j;
-        this.d = i;
-        this.s = k97Var;
-        this.e = j2;
+    @Override
+    public final void e(int i, Object obj, zkc zkcVar) {
+        Integer num = (Integer) obj;
+        this.e.getMessagesStorage().a.b(new sh7(i, (f) zkcVar, (byte) 1));
+    }
+
+    @Override
+    public final void f(int i, Object obj, long j, j81 j81Var) {
+        Integer num = (Integer) obj;
+        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
+        tL_messages_getAvailableEffects.hash = (int) j;
+        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new th7(j81Var, (byte) 1));
+    }
+
+    @Override
+    public final void g(int i, Object obj, Object obj2) {
+        Integer num = (Integer) obj;
+        ml7.a0(i).a.b(new v23(i, (TLRPC.messages_AvailableEffects) obj2, (byte) 28));
+    }
+
+    @Override
+    public final void h(int i, long j) {
+        SharedPreferences.Editor edit = this.e.a4.edit();
+        edit.putLong("effects_last_" + i, j).apply();
     }
 }

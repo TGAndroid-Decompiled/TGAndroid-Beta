@@ -1,32 +1,17 @@
 package defpackage;
-public final class a2e implements s3e {
-    public s3e[] a;
+public final class a2e implements sy7 {
+    public static final a2e a = new Object();
 
-    @Override
-    public final boolean zza(Class cls) {
-        for (s3e s3eVar : this.a) {
-            if (s3eVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
+    static {
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)));
     }
 
     @Override
-    public final i7e zzb(Class cls) {
-        s3e[] s3eVarArr;
-        String str;
-        for (s3e s3eVar : this.a) {
-            if (s3eVar.zza(cls)) {
-                return s3eVar.zzb(cls);
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        String name = cls.getName();
-        if (name.length() != 0) {
-            str = "No factory is available for message type: ".concat(name);
-        } else {
-            str = new String("No factory is available for message type: ");
-        }
-        throw new UnsupportedOperationException(str);
+        throw new ClassCastException();
     }
 }

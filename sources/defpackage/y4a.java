@@ -1,44 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class y4a extends TLObject {
-    public int a;
-    public TLRPC.TL_decryptedMessageLayer b;
-    public TLRPC.EncryptedFile c;
-    public boolean d;
-    public byte e;
+import android.app.Activity;
+import java.util.ArrayList;
+public final class y4a extends tm3 {
+    public final il3 l0;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        inputSerializedData.readInt64(z);
-        this.a = inputSerializedData.readInt32(z);
-        this.b = TLRPC.TL_decryptedMessageLayer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (inputSerializedData.readBool(z)) {
-            this.c = TLRPC.EncryptedFile.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.d = inputSerializedData.readBool(z);
+    public y4a(il3 il3Var, hf9 hf9Var, Activity activity, int i, int i2) {
+        super(hf9Var, activity, i, i2, false, null);
+        this.l0 = il3Var;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1431655929);
-        outputSerializedData.writeInt64(0L);
-        outputSerializedData.writeInt32(this.a);
-        this.b.serializeToStream(outputSerializedData);
-        if (this.c != null) {
-            z = true;
+    public final void O(boolean z) {
+        boolean z2;
+        ArrayList arrayList;
+        super.O(z);
+        x4a x4aVar = this.l0.o0;
+        if (!this.c0 && !this.d0 && (arrayList = this.W) != null && arrayList.isEmpty()) {
+            z2 = false;
         } else {
-            z = false;
+            z2 = true;
         }
-        outputSerializedData.writeBool(z);
-        TLRPC.EncryptedFile encryptedFile = this.c;
-        if (encryptedFile != null) {
-            encryptedFile.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeBool(this.d);
+        x4aVar.e(z2, z);
+        x4aVar.d.setText(kh6.M0(2131747837, null));
+        x4aVar.e.setVisibility(8);
     }
 }

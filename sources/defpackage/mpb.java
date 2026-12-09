@@ -1,3 +1,9 @@
 package defpackage;
-public interface mpb {
+
+import android.content.Context;
+import android.media.MediaRouter2;
+public abstract class mpb {
+    public static MediaRouter2 a(Context context) {
+        return MediaRouter2.getInstance(context);
+    }
 }

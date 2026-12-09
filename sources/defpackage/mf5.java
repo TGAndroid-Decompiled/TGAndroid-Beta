@@ -1,45 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public final class mf5 extends FrameLayout {
-    public final pc5 a;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
+public final class mf5 implements Runnable {
+    public final byte a;
+    public final GroupCallMessage b;
 
-    public mf5(pc5 pc5Var, Context context) {
-        super(context);
-        this.a = pc5Var;
+    public mf5(GroupCallMessage groupCallMessage, byte b) {
+        this.a = b;
+        this.b = groupCallMessage;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.y0();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        if (View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2)) {
-            z = true;
-        } else {
-            z = false;
+    public final void run() {
+        byte b = this.a;
+        GroupCallMessage groupCallMessage = this.b;
+        switch (b) {
+            case 0:
+                groupCallMessage.notifyStateUpdate();
+                return;
+            default:
+                GroupCallMessagesController.lambda$sendCallMessage$4(groupCallMessage);
+                return;
         }
-        pc5 pc5Var = this.a;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) pc5Var.i1.getLayoutParams();
-        if (z) {
-            int M = ul.M(80.0f);
-            marginLayoutParams.leftMargin = M;
-            marginLayoutParams.rightMargin = M;
-        } else {
-            int M2 = ul.M(16.0f);
-            marginLayoutParams.leftMargin = M2;
-            marginLayoutParams.rightMargin = M2;
-        }
-        int E = er8.E(200.0f, View.MeasureSpec.getSize(i), 2);
-        pc5Var.h1.setPadding(E, 0, E, 0);
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(370.0f), 1073741824));
-        measureChildWithMargins(pc5Var.j1, 0, 0, View.MeasureSpec.makeMeasureSpec(ul.M(64.0f), 1073741824), 0);
     }
 }

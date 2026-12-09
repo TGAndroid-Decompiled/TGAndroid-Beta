@@ -1,12 +1,17 @@
 package defpackage;
+public final class lne implements sy7 {
+    public static final lne a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class lne {
-    public static final lne c = new lne();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final v35 a = new v35((byte) 1);
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)));
+    }
 
-    public final defpackage.doe a(java.lang.Class r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lne.a(java.lang.Class):doe");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

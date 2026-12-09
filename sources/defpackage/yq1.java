@@ -1,24 +1,19 @@
 package defpackage;
-public final class yq1 implements bq8 {
-    public boolean a = true;
-    public final ib9 b;
 
-    public yq1(ib9 ib9Var) {
-        this.b = ib9Var;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class yq1 extends y04 {
+    public final kw1 M1;
+
+    public yq1(kw1 kw1Var, e eVar, Activity activity, iwb iwbVar, ArrayList arrayList) {
+        super(eVar, activity, iwbVar, arrayList);
+        this.M1 = kw1Var;
     }
 
     @Override
-    public final void a(float f, float f2) {
-        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        ib9 ib9Var = this.b;
-        if (i == 0 && !this.a) {
-            ib9Var.p(false);
-            this.a = true;
-        } else if (f == 1.0f && this.a) {
-            ib9Var.setAlpha(1.0f - f2);
-            if (f2 == 1.0f) {
-                this.a = false;
-            }
-        }
+    public final void dismiss() {
+        super.dismiss();
+        this.M1.y6(false, true, 0.0f);
     }
 }

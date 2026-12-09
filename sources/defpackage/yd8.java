@@ -1,128 +1,210 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-public final class yd8 extends FrameLayout {
-    public final RectF a;
-    public boolean b;
-    public final Activity c;
-    public final ge8 d;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class yd8 implements View.OnClickListener {
+    public final byte a;
+    public final de8 b;
 
-    public yd8(ge8 ge8Var, Activity activity, Activity activity2) {
-        super(activity);
-        this.d = ge8Var;
-        this.c = activity2;
-        this.a = new RectF();
+    public yd8(de8 de8Var, byte b) {
+        this.a = b;
+        this.b = de8Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        ge8 ge8Var = this.d;
-        Paint paint = ge8Var.q1;
-        int i = ge8Var.r1 - ge8Var.r0;
-        int M = ul.M(30.0f) + getMeasuredHeight() + ge8Var.r0;
-        float M2 = ul.M(12.0f);
-        int i2 = ge8Var.r0;
-        if (i + i2 < M2) {
-            f = 1.0f - Math.min(1.0f, ((M2 - i) - i2) / M2);
-        } else {
-            f = 1.0f;
+    public final void onClick(View view) {
+        byte b = this.a;
+        de8 de8Var = this.b;
+        switch (b) {
+            case 0:
+                ie8 ie8Var = de8Var.x;
+                qeb qebVar = ie8Var.o1.b;
+                if (qebVar != null) {
+                    qebVar.a();
+                    ie8Var.b1();
+                }
+                de8 de8Var2 = ie8Var.T0;
+                if (de8Var2 != null) {
+                    de8Var2.a();
+                    return;
+                }
+                return;
+            case 1:
+                ie8 ie8Var2 = de8Var.x;
+                ie8Var2.o0();
+                de8 de8Var3 = ie8Var2.T0;
+                if (de8Var3 != null) {
+                    de8Var3.a();
+                    return;
+                }
+                return;
+            case 2:
+                de8Var.x.d3.b();
+                return;
+            case 3:
+                ie8 ie8Var3 = de8Var.x;
+                dy6.d0(ie8Var3.c2).R1(ie8Var3.b1);
+                ie8Var3.s1.l0(ie8Var3.b1, true, false);
+                de8 de8Var4 = ie8Var3.T0;
+                if (de8Var4 != null) {
+                    de8Var4.a();
+                    return;
+                }
+                return;
+            case 4:
+                ie8 ie8Var4 = de8Var.x;
+                ie8Var4.U0(ie8Var4.b1);
+                de8 de8Var5 = ie8Var4.T0;
+                if (de8Var5 != null) {
+                    de8Var5.a();
+                    return;
+                }
+                return;
+            case 5:
+                ie8 ie8Var5 = de8Var.x;
+                ie8Var5.U0(ie8Var5.b1);
+                de8 de8Var6 = ie8Var5.T0;
+                if (de8Var6 != null) {
+                    de8Var6.a();
+                    return;
+                }
+                return;
+            case 6:
+                ie8 ie8Var6 = de8Var.x;
+                ie8Var6.G0();
+                de8 de8Var7 = ie8Var6.T0;
+                if (de8Var7 != null) {
+                    de8Var7.a();
+                    return;
+                }
+                return;
+            case 7:
+                ie8 ie8Var7 = de8Var.x;
+                bm.g(ie8Var7.o1.b());
+                ie8Var7.C0();
+                de8 de8Var8 = ie8Var7.T0;
+                if (de8Var8 != null) {
+                    de8Var8.a();
+                    return;
+                }
+                return;
+            case 8:
+                ie8 ie8Var8 = de8Var.x;
+                ie8Var8.N0(false);
+                de8 de8Var9 = ie8Var8.T0;
+                if (de8Var9 != null) {
+                    de8Var9.a();
+                    return;
+                }
+                return;
+            case 9:
+                ie8 ie8Var9 = de8Var.x;
+                he8 he8Var = ie8Var9.o1;
+                he8Var.a.translated = false;
+                cfb cfbVar = xi7.s1(ie8Var9.c2).O1().k;
+                TL_stories.StoryItem storyItem = he8Var.a;
+                cfbVar.k(storyItem.dialogId, storyItem);
+                ie8Var9.Z();
+                ie8Var9.W0(false);
+                de8 de8Var10 = ie8Var9.T0;
+                if (de8Var10 != null) {
+                    de8Var10.a();
+                    return;
+                }
+                return;
+            case 10:
+                ie8 ie8Var10 = de8Var.x;
+                he8 he8Var2 = ie8Var10.o1;
+                he8Var2.a.translated = true;
+                ie8Var10.Z();
+                ee8 ee8Var = ie8Var10.q1;
+                if (ee8Var != null) {
+                    zkb zkbVar = ((qkb) ee8Var).d;
+                    zkbVar.Z0 = true;
+                    zkbVar.U();
+                }
+                cfb cfbVar2 = xi7.s1(ie8Var10.c2).O1().k;
+                TL_stories.StoryItem storyItem2 = he8Var2.a;
+                cfbVar2.k(storyItem2.dialogId, storyItem2);
+                long currentTimeMillis = System.currentTimeMillis();
+                td8 td8Var = new td8(de8Var, (byte) 0);
+                ndc ndcVar = xi7.s1(ie8Var10.c2).l4;
+                TL_stories.StoryItem storyItem3 = he8Var2.a;
+                gu guVar = new gu(td8Var, currentTimeMillis, (byte) 24);
+                HashSet hashSet = ndcVar.L;
+                if (storyItem3 != null) {
+                    Object obj = new Object();
+                    String C0 = dcc.C0();
+                    if (storyItem3.translatedText != null && TextUtils.equals(storyItem3.translatedLng, C0)) {
+                        guVar.run();
+                    } else if (hashSet.contains(obj)) {
+                        guVar.run();
+                    } else {
+                        hashSet.add(obj);
+                        TLRPC.TL_messages_translateText tL_messages_translateText = new TLRPC.TL_messages_translateText();
+                        tL_messages_translateText.flags |= 2;
+                        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                        tL_textWithEntities.text = storyItem3.caption;
+                        tL_textWithEntities.entities = storyItem3.entities;
+                        tL_messages_translateText.text.add(tL_textWithEntities);
+                        tL_messages_translateText.to_lang = ndc.E(C0);
+                        ndcVar.getConnectionsManager().sendRequest(tL_messages_translateText, new uo0(ndcVar, storyItem3, C0, obj, guVar, tL_textWithEntities, (byte) 6));
+                    }
+                }
+                ie8Var10.W0(false);
+                ie8Var10.H2 = true;
+                ie8Var10.k0.E(true);
+                de8 de8Var11 = ie8Var10.T0;
+                if (de8Var11 != null) {
+                    de8Var11.a();
+                    return;
+                }
+                return;
+            case 11:
+                ie8 ie8Var11 = de8Var.x;
+                ie8Var11.G0();
+                de8 de8Var12 = ie8Var11.T0;
+                if (de8Var12 != null) {
+                    de8Var12.a();
+                    return;
+                }
+                return;
+            case 12:
+                ie8 ie8Var12 = de8Var.x;
+                bm.g(ie8Var12.o1.b());
+                ie8Var12.C0();
+                de8 de8Var13 = ie8Var12.T0;
+                if (de8Var13 != null) {
+                    de8Var13.a();
+                    return;
+                }
+                return;
+            case 13:
+                ie8 ie8Var13 = de8Var.x;
+                ie8Var13.N0(false);
+                de8 de8Var14 = ie8Var13.T0;
+                if (de8Var14 != null) {
+                    de8Var14.a();
+                    return;
+                }
+                return;
+            case 14:
+                sf6 sf6Var = sf6.N;
+                if (sf6Var != null) {
+                    sf6Var.H();
+                }
+                de8 de8Var15 = de8Var.x.T0;
+                if (de8Var15 != null) {
+                    de8Var15.a();
+                    return;
+                }
+                return;
+            default:
+                de8Var.x.e3.b();
+                return;
         }
-        int i3 = ul.m;
-        int i4 = i + i3;
-        ge8Var.q0.setBounds(0, i4, getMeasuredWidth(), M - i3);
-        ge8Var.q0.draw(canvas);
-        if (f != 1.0f) {
-            paint.setColor(svb.w0(svb.h5, ge8Var.H0));
-            int i5 = ge8Var.r0 + i4;
-            RectF rectF = this.a;
-            rectF.set(ge8Var.s0, ge8Var.r0 + i4, getMeasuredWidth() - ge8Var.s0, ul.M(24.0f) + i5);
-            float f2 = M2 * f;
-            canvas.drawRoundRect(rectF, f2, f2, paint);
-        }
-        int w0 = svb.w0(svb.h5, ge8Var.H0);
-        paint.setColor(Color.argb((int) (ge8Var.k1.getAlpha() * 255.0f), (int) (Color.red(w0) * 0.8f), (int) (Color.green(w0) * 0.8f), (int) (Color.blue(w0) * 0.8f)));
-        canvas.drawRect(ge8Var.s0, 0.0f, getMeasuredWidth() - ge8Var.s0, ul.m, paint);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            ge8 ge8Var = this.d;
-            if (ge8Var.r1 != 0 && motionEvent.getY() < ge8Var.r1 && ge8Var.k1.getAlpha() == 0.0f) {
-                ge8Var.dismiss();
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        ge8 ge8Var = this.d;
-        ge8Var.p1 = true;
-        super.onLayout(z, i, i2, i3, i4);
-        ge8Var.p1 = false;
-        ge8Var.z0(false);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i2);
-        this.b = true;
-        ge8 ge8Var = this.d;
-        zd8 zd8Var = ge8Var.i1;
-        int i4 = ge8Var.s0;
-        setPadding(i4, ul.m, i4, 0);
-        this.b = false;
-        int paddingTop = size - getPaddingTop();
-        View.MeasureSpec.getSize(i);
-        ((FrameLayout.LayoutParams) ge8Var.l1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
-        this.b = true;
-        int M = ul.M(80.0f);
-        pm4 pm4Var = ge8Var.h1;
-        int i5 = ((ge8) pm4Var.a).u1;
-        for (int i6 = 0; i6 < i5; i6++) {
-            ViewGroup T = pm4Var.T(this.c, i6);
-            T.measure(i, 0);
-            M += T.getMeasuredHeight();
-        }
-        if (M < paddingTop) {
-            i3 = paddingTop - M;
-        } else {
-            i3 = paddingTop / 5;
-        }
-        if (zd8Var.getPaddingTop() != i3) {
-            zd8Var.getPaddingTop();
-            zd8Var.setPadding(0, i3, 0, 0);
-        }
-        this.b = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.d.I && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.b) {
-            return;
-        }
-        super.requestLayout();
     }
 }

@@ -1,91 +1,65 @@
 package defpackage;
 
 import android.os.Handler;
-import android.os.Looper;
-import android.os.Process;
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-public final class ar3 extends Thread {
-    public volatile Handler a;
-    public final Object b = new Object();
-    public ArrayList c = new ArrayList();
-    public final CountDownLatch d = new CountDownLatch(1);
-    public final int e = -1000;
+import android.os.Message;
+import java.util.Iterator;
+public final class ar3 implements Handler.Callback {
+    public final byte a;
+    public final Object b;
 
-    public ar3(String str) {
-        setName(str);
-        start();
-    }
-
-    public final void a(Runnable runnable) {
-        Handler handler = this.a;
-        if (handler != null) {
-            handler.removeCallbacks(runnable);
-            return;
-        }
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList != null) {
-                for (int size = arrayList.size() - 1; size >= 0; size--) {
-                    if (((zq3) this.c.get(size)).b == runnable) {
-                        this.c.remove(size);
-                    }
-                }
-                return;
-            }
-            this.a.removeCallbacks(runnable);
-        }
-    }
-
-    public final void b(Runnable runnable) {
-        SystemClock.elapsedRealtime();
-        c(runnable, 0L);
-    }
-
-    public final boolean c(Runnable runnable, long j) {
-        Handler handler = this.a;
-        if (handler != null) {
-            if (j <= 0) {
-                return handler.post(runnable);
-            }
-            return handler.postDelayed(runnable, j);
-        }
-        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList != null) {
-                arrayList.add(new zq3(0, max, runnable));
-                return true;
-            }
-            return this.a.postAtTime(runnable, max);
-        }
+    public ar3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        Looper.prepare();
-        Handler handler = new Handler(Looper.myLooper(), new Object());
-        synchronized (this.b) {
-            for (int i = 0; i < this.c.size(); i++) {
-                zq3 zq3Var = (zq3) this.c.get(i);
-                boolean z = zq3Var.a;
-                if (!z) {
-                    handler.postAtTime(zq3Var.b, zq3Var.c);
-                } else if (z) {
-                    handler.postAtFrontOfQueue(zq3Var.b);
-                } else {
-                    handler.sendMessageAtTime(null, zq3Var.c);
+    public final boolean handleMessage(Message message) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((er3) obj).handleMessage(message);
+                return true;
+            case 1:
+                xd6 xd6Var = (xd6) obj;
+                vd6 vd6Var = xd6Var.c;
+                vd6Var.getClass();
+                Iterator it = xd6Var.d.iterator();
+                while (it.hasNext()) {
+                    wd6 wd6Var = (wd6) it.next();
+                    if (!wd6Var.d && wd6Var.c) {
+                        tn4 g = wd6Var.b.g();
+                        wd6Var.b = new w41();
+                        wd6Var.c = false;
+                        vd6Var.f(wd6Var.a, g);
+                    }
+                    kpb kpbVar = xd6Var.b;
+                    kpbVar.getClass();
+                    if (kpbVar.a.hasMessages(1)) {
+                        return true;
+                    }
                 }
-            }
-            this.c = null;
-            this.a = handler;
+                return true;
+            default:
+                ya0 ya0Var = (ya0) obj;
+                int i = message.what;
+                if (i != 1) {
+                    if (i != 2) {
+                        if (i != 3) {
+                            if (i != 4) {
+                                return false;
+                            }
+                            ((lmb) ya0Var.j).a();
+                        } else {
+                            ((kmb) ya0Var.i).a();
+                        }
+                    } else {
+                        ((jmb) ya0Var.h).a();
+                    }
+                } else {
+                    ((imb) ya0Var.g).a();
+                }
+                return true;
         }
-        this.d.countDown();
-        int i2 = this.e;
-        if (i2 != -1000) {
-            Process.setThreadPriority(i2);
-        }
-        Looper.loop();
     }
 }

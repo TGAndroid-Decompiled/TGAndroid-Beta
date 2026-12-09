@@ -1,20 +1,37 @@
 package defpackage;
+public abstract class q86 {
+    public static final int[] a;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class q86 implements View.OnClickListener {
-    public final r86 a;
-
-    public q86(r86 r86Var) {
-        this.a = r86Var;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(((mb) view.getParent()).getCurrentChannel());
-        z86 z86Var = this.a.c;
-        int i = z86.N2;
-        z86Var.j1(arrayList);
+    static {
+        int[] iArr = new int[r86.values().length];
+        try {
+            iArr[r86.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[r86.ON_STOP.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[r86.ON_START.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[r86.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[r86.ON_RESUME.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[r86.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[r86.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

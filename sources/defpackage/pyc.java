@@ -1,57 +1,56 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class pyc extends FrameLayout implements kvb {
-    public final nvb a;
-    public final ImageView b;
-    public final TextView c;
-    public final TextView d;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class pyc extends erc {
+    public final ArrayList a;
+    public final Context b;
+    public final iwb c;
+    public final Rect d;
+    public final int e;
+    public final lr7[] f;
 
-    public pyc(Context context, nvb nvbVar) {
-        super(context);
-        this.a = nvbVar;
-        setPadding(ul.M(36.0f), ul.M(8.0f), ul.M(36.0f), ul.M(8.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, n0f.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, n0f.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        gu2.s(textView, 1, 14.0f);
-        TextView m = er8.m(linearLayout, textView, n0f.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.d = m;
-        m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, n0f.t(-1, -2, 55, 0, 0, 0, 2));
-        updateColors();
-    }
-
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.b.setImageResource(i);
-        this.c.setText(charSequence);
-        this.d.setText(charSequence2);
+    public pyc(ArrayList arrayList, Context context, iwb iwbVar, Rect rect, int i, lr7[] lr7VarArr) {
+        this.a = arrayList;
+        this.b = context;
+        this.c = iwbVar;
+        this.d = rect;
+        this.e = i;
+        this.f = lr7VarArr;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(svb.G6));
-        hashSet.add(Integer.valueOf(svb.z6));
+    public final void b(View view, int i, int i2) {
+        FrameLayout frameLayout = (FrameLayout) view;
+        frameLayout.removeAllViews();
+        lr7[] lr7VarArr = this.f;
+        frameLayout.addView(ozc.k0(this.b, this.e, (TL_wallet.walletTransaction) this.a.get(i), null, null, null, null, this.c, lr7VarArr, true), k1f.c(-2.0f, -1));
     }
 
     @Override
-    public final void updateColors() {
-        int i = svb.G6;
-        nvb nvbVar = this.a;
-        this.b.setColorFilter(new PorterDuffColorFilter(svb.w0(i, nvbVar), PorterDuff.Mode.SRC_IN));
-        this.c.setTextColor(svb.w0(i, nvbVar));
-        this.d.setTextColor(svb.w0(svb.z6, nvbVar));
+    public final View d(int i) {
+        FrameLayout frameLayout = new FrameLayout(this.b);
+        int M = bm.M(20.0f);
+        int i2 = nwb.d6;
+        iwb iwbVar = this.c;
+        ShapeDrawable c0 = nwb.c0(M, 0, nwb.w0(i2, iwbVar));
+        Rect rect = this.d;
+        InsetDrawable insetDrawable = new InsetDrawable((Drawable) c0, rect.left, 0, rect.right, 0);
+        hxb M2 = lxb.M(i2);
+        frameLayout.setBackground(insetDrawable);
+        lxb.j(frameLayout, insetDrawable, M2, null, iwbVar);
+        return frameLayout;
+    }
+
+    @Override
+    public final int e() {
+        return this.a.size();
     }
 }

@@ -1,17 +1,13 @@
 package defpackage;
-public final class g1e implements nx7 {
-    public static final g1e a = new Object();
+public final class g1e {
+    public final g7e a;
+    public final z74 b;
+    public final whf c;
 
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public g1e(g7e g7eVar, z74 z74Var) {
+        whf c = hjf.c();
+        this.a = g7eVar;
+        this.b = z74Var;
+        this.c = c;
     }
 }

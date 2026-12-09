@@ -1,100 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.MotionEvent;
-import android.view.View;
-public final class fo2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public float c;
-    public final oo2 d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ColorPicker$RadioButton;
+import org.telegram.ui.Components.p;
+public final class fo2 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final p b;
 
-    public fo2(oo2 oo2Var, Context context) {
-        super(context);
-        this.d = oo2Var;
-        this.a = new Paint(1);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(ul.M(3.0f));
-    }
-
-    public final void a() {
-        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{0, this.d.l1}, (float[]) null, Shader.TileMode.CLAMP));
-    }
-
-    public final void b(float f) {
-        float M = ul.M(6.0f);
-        float a = t1f.a(((f - M) + (ul.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
-        this.c = a;
-        oo2 oo2Var = this.d;
-        oo2Var.z0(qo2.o(oo2Var.l1, (int) (a * 255.0f)), 1);
-        invalidate();
+    public fo2(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        Path path3;
-        super.onDraw(canvas);
-        float height = getHeight() / 2.0f;
-        float M = ul.M(6.0f);
-        RectF rectF = ul.P;
-        float f = height - M;
-        float f2 = height + M;
-        rectF.set(M, f, getWidth() - M, f2);
-        canvas.save();
-        oo2 oo2Var = this.d;
-        path = oo2Var.k1;
-        path.rewind();
-        path2 = oo2Var.k1;
-        path2.addRoundRect(rectF, ul.M(16.0f), ul.M(16.0f), Path.Direction.CW);
-        path3 = oo2Var.k1;
-        canvas.clipPath(path3);
-        s18.G1(canvas, rectF, ul.M(6.0f));
-        canvas.restore();
-        rectF.set(M, f, getWidth() - M, f2);
-        canvas.drawRoundRect(rectF, ul.M(16.0f), ul.M(16.0f), this.a);
-        float M2 = ul.M(13.0f);
-        Paint paint = this.b;
-        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
-        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * this.c) + M) - strokeWidth);
-        canvas.drawCircle(max, height, M2, paint);
-        s18.H1(max, height, strokeWidth, qo2.o(oo2Var.l1, (int) (this.c * 255.0f)), canvas);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked != 1) {
-                if (actionMasked != 2) {
-                    if (actionMasked == 3) {
-                        getParent().requestDisallowInterceptTouchEvent(false);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                if (pVar.L == pVar.M) {
+                    pVar.H.setVisibility(4);
+                }
+                pVar.E = null;
+                return;
+            default:
+                ColorPicker$RadioButton[] colorPicker$RadioButtonArr = pVar.w;
+                if (pVar.L == 1) {
+                    pVar.G.setVisibility(4);
+                }
+                for (int i = 0; i < colorPicker$RadioButtonArr.length; i++) {
+                    if (colorPicker$RadioButtonArr[i].getTag(2131296463) == null) {
+                        colorPicker$RadioButtonArr[i].setVisibility(4);
                     }
                 }
-            } else {
-                b(motionEvent.getX());
-                getParent().requestDisallowInterceptTouchEvent(false);
-            }
-            return true;
+                pVar.E = null;
+                return;
         }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        b(motionEvent.getX());
-        return true;
     }
 }

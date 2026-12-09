@@ -1,4 +1,61 @@
 package defpackage;
-public interface qac {
-    Object apply(Object obj);
+
+import java.util.Arrays;
+public final class qac {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public final int a;
+    public final fac b;
+    public final boolean c;
+    public final int[] d;
+    public final boolean[] e;
+
+    static {
+        String str = wkc.a;
+        f = "0";
+        g = "1";
+        h = "3";
+        i = "4";
+    }
+
+    public qac(fac facVar, boolean z, int[] iArr, boolean[] zArr) {
+        boolean z2;
+        int i2 = facVar.a;
+        this.a = i2;
+        boolean z3 = false;
+        if (i2 == iArr.length && i2 == zArr.length) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        p5f.f(z2);
+        this.b = facVar;
+        if (z && i2 > 1) {
+            z3 = true;
+        }
+        this.c = z3;
+        this.d = (int[]) iArr.clone();
+        this.e = (boolean[]) zArr.clone();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && qac.class == obj.getClass()) {
+                qac qacVar = (qac) obj;
+                if (this.c == qacVar.c && this.b.equals(qacVar.b) && Arrays.equals(this.d, qacVar.d) && Arrays.equals(this.e, qacVar.e)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = Arrays.hashCode(this.d);
+        return Arrays.hashCode(this.e) + ((hashCode + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
+    }
 }

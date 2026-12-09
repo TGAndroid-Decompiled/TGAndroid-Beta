@@ -1,3 +1,4 @@
 package defpackage;
-public final class o11 {
+public interface o11 {
+    void onRejoinRequested();
 }

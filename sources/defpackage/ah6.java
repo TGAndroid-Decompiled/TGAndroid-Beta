@@ -1,23 +1,35 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Spanned;
-public final class ah6 implements InputFilter {
+import android.content.SharedPreferences;
+public final class ah6 implements Runnable {
     public final byte a;
+    public final kh6 b;
+    public final String c;
+    public final b56 d;
+
+    public ah6(kh6 kh6Var, String str, b56 b56Var, byte b) {
+        this.a = b;
+        this.b = kh6Var;
+        this.c = str;
+        this.d = b56Var;
+    }
 
     @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        b56 b56Var = this.d;
+        String str = this.c;
+        kh6 kh6Var = this.b;
+        switch (b) {
             case 0:
-                if (charSequence != null) {
-                    String charSequence2 = charSequence.toString();
-                    if (charSequence2.contains("\n")) {
-                        return charSequence2.replaceAll("\n", "");
-                    }
-                }
-                return null;
+                bm.f3(new ah6(kh6Var, str, b56Var, (byte) 1));
+                return;
             default:
-                return String.valueOf(charSequence).replaceAll("[^\\d_\\p{L}\\x{200c}\\x{00b7}\\x{0d80}-\\x{0dff}]", "");
+                SharedPreferences.Editor edit = xi7.e1().edit();
+                edit.putBoolean("langpack_patched" + str, true).apply();
+                b56Var.run();
+                kh6Var.Q = false;
+                return;
         }
     }
 }

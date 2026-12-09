@@ -1,40 +1,47 @@
 package defpackage;
 
-import android.view.View;
-public final class fc3 implements pc6, sd9, nd9 {
-    public final byte a;
-    public final Object b;
+import android.text.TextUtils;
+public final class fc3 {
+    public final String a;
+    public final ur4 b;
+    public final ur4 c;
+    public final byte d;
+    public final int e;
 
-    public fc3(ik ikVar, int i, wm8 wm8Var, wm8 wm8Var2) {
-        this.b = ikVar;
-        this.a = i;
+    public fc3(String str, ur4 ur4Var, ur4 ur4Var2, int i, int i2) {
+        boolean z;
+        if (i != 0 && i2 != 0) {
+            z = false;
+        } else {
+            z = true;
+        }
+        p5f.f(z);
+        p5f.f(!TextUtils.isEmpty(str));
+        this.a = str;
+        ur4Var.getClass();
+        this.b = ur4Var;
+        ur4Var2.getClass();
+        this.c = ur4Var2;
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override
-    public final boolean d(int i, View view) {
-        hb9 hb9Var;
-        ib9 ib9Var = (ib9) this.b;
-        if (this.a == 5 || (hb9Var = ib9Var.h0) == null || !(view instanceof gb9)) {
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && fc3.class == obj.getClass()) {
+                fc3 fc3Var = (fc3) obj;
+                if (this.d == fc3Var.d && this.e == fc3Var.e && this.a.equals(fc3Var.a) && this.b.equals(fc3Var.b) && this.c.equals(fc3Var.c)) {
+                    return true;
+                }
+                return false;
+            }
             return false;
         }
-        hb9Var.p(ib9Var, ((gb9) view).e, true, false);
         return true;
     }
 
-    @Override
-    public final void invoke(Object obj) {
-        jk jkVar = (jk) obj;
-        jkVar.getClass();
-        jkVar.y((ik) this.b, this.a);
-    }
-
-    @Override
-    public final int run() {
-        return ((jwa) this.b).a.H1(this.a);
-    }
-
-    public fc3(Object obj, int i) {
-        this.b = obj;
-        this.a = i;
+    public final int hashCode() {
+        int i = lu2.i((((527 + this.d) * 31) + this.e) * 31, 31, this.a);
+        return this.c.hashCode() + ((this.b.hashCode() + i) * 31);
     }
 }

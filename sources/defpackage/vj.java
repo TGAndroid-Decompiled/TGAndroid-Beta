@@ -1,4 +1,7 @@
 package defpackage;
-public interface vj {
-    void B(int i, int i2, boolean z);
+public final class vj extends by7 {
+    @Override
+    public final CharSequence d(int i) {
+        return kh6.G(i, "Hours", new Object[0]);
+    }
 }

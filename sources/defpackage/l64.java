@@ -1,30 +1,20 @@
 package defpackage;
-public interface l64 {
-    void A(n64 n64Var);
 
-    void B(boolean z);
+import java.util.regex.Pattern;
+public final class l64 extends jv5 {
+    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
 
-    void C();
+    @Override
+    public final vo6 b() {
+        String a = a(e);
+        if (a != null) {
+            return e(qn5.a(a));
+        }
+        return null;
+    }
 
-    void d(boolean z);
-
-    void e(boolean z);
-
-    void f();
-
-    void g();
-
-    boolean i(n64 n64Var);
-
-    void j(boolean z);
-
-    boolean o();
-
-    boolean p();
-
-    void u(float f, float f2, float[] fArr);
-
-    int[] v(n64 n64Var);
-
-    void x();
+    @Override
+    public final char c() {
+        return '&';
+    }
 }

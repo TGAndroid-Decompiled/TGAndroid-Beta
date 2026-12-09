@@ -1,13 +1,15 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class he0 {
-    public Class a;
+public final class he0 extends hz2 {
+    public Object[] a;
     public int b;
-    public TLRPC.Chat c;
-    public TLRPC.User d;
-    public TLRPC.TL_forumTopic e;
-    public long f;
-    public int g;
-    public int h;
+    public int c;
+    public Object d;
+    public int e;
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.e |= Integer.MIN_VALUE;
+        return r1e.c(null, this);
+    }
 }

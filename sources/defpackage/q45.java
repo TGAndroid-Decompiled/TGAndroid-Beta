@@ -1,8 +1,6 @@
 package defpackage;
-public final class q45 {
-    public final yn5 a;
 
-    public q45(yn5 yn5Var) {
-        this.a = yn5Var;
-    }
+import android.graphics.Canvas;
+public interface q45 {
+    void J(float f, float f2, float f3, float f4, Canvas canvas);
 }

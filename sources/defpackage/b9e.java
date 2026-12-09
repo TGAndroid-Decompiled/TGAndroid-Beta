@@ -1,17 +1,24 @@
 package defpackage;
-public final class b9e implements nx7 {
-    public static final b9e a = new Object();
 
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class b9e extends c4 {
+    public static final Parcelable.Creator<b9e> CREATOR = new n3e((byte) 23);
+    public final int a;
+    public final ArrayList b;
+
+    public b9e(int i, ArrayList arrayList) {
+        this.a = i;
+        this.b = arrayList;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        r7f.p(parcel, 3, this.b);
+        r7f.s(parcel, r);
     }
 }

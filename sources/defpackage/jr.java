@@ -1,19 +1,18 @@
 package defpackage;
-public final class jr extends in6 {
-    public final kr e;
 
-    public jr(kr krVar) {
-        super(krVar);
-        this.e = krVar;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+import java.util.Locale;
+public abstract class jr {
+    public static Drawable[] a(TextView textView) {
+        return textView.getCompoundDrawablesRelative();
     }
 
-    @Override
-    public final void r(int i) {
-        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
+    public static void b(TextView textView, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        textView.setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
     }
 
-    @Override
-    public final void s(int i) {
-        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
+    public static void c(TextView textView, Locale locale) {
+        textView.setTextLocale(locale);
     }
 }

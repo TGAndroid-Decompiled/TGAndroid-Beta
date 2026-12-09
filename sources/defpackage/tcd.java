@@ -1,39 +1,121 @@
 package defpackage;
-public final class tcd implements xcd {
-    public static final Object c = new Object();
-    public volatile ucd a;
-    public volatile Object b;
+public final class tcd implements b7a {
+    public final long a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long[] g;
 
-    public static tcd b(ucd ucdVar) {
-        if (ucdVar instanceof tcd) {
-            return (tcd) ucdVar;
-        }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = ucdVar;
-        return obj;
+    public tcd(long j, int i, long j2, long j3, long[] jArr) {
+        this.a = j;
+        this.b = i;
+        this.c = j2;
+        this.d = o3f.a(j3 - i, j2);
+        this.e = j3;
+        this.g = jArr;
+        this.f = j3 != -1 ? j + j3 : -1L;
     }
 
     @Override
-    public final Object a() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.a();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
-                }
-            }
-            return obj;
+    public final long a() {
+        return this.f;
+    }
+
+    @Override
+    public final long b() {
+        return this.a + this.b;
+    }
+
+    @Override
+    public final boolean c() {
+        if (this.g != null) {
+            return true;
         }
-        return obj2;
+        return false;
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final long e(long j) {
+        long j2;
+        double d;
+        long j3 = j - this.a;
+        if (c() && j3 > this.b) {
+            long[] jArr = this.g;
+            jArr.getClass();
+            double d2 = (j3 * 256.0d) / this.e;
+            int f = wkc.f(jArr, (long) d2, true);
+            long j4 = this.c;
+            long j5 = (f * j4) / 100;
+            long j6 = jArr[f];
+            int i = f + 1;
+            long j7 = (j4 * i) / 100;
+            if (f == 99) {
+                j2 = 256;
+            } else {
+                j2 = jArr[i];
+            }
+            if (j6 == j2) {
+                d = 0.0d;
+            } else {
+                d = (d2 - j6) / (j2 - j6);
+            }
+            return Math.round(d * (j7 - j5)) + j5;
+        }
+        return 0L;
+    }
+
+    @Override
+    public final v6a f(long j) {
+        double d;
+        double d2;
+        boolean c = c();
+        int i = this.b;
+        long j2 = this.a;
+        if (!c) {
+            y6a y6aVar = new y6a(0L, j2 + i);
+            return new v6a(y6aVar, y6aVar);
+        }
+        long j3 = wkc.j(j, 0L, this.c);
+        double d3 = (j3 * 100.0d) / this.c;
+        double d4 = 0.0d;
+        if (d3 <= 0.0d) {
+            d = 256.0d;
+        } else if (d3 >= 100.0d) {
+            d = 256.0d;
+            d4 = 256.0d;
+        } else {
+            int i2 = (int) d3;
+            long[] jArr = this.g;
+            jArr.getClass();
+            double d5 = jArr[i2];
+            if (i2 == 99) {
+                d = 256.0d;
+                d2 = 256.0d;
+            } else {
+                d = 256.0d;
+                d2 = jArr[i2 + 1];
+            }
+            d4 = ((d2 - d5) * (d3 - i2)) + d5;
+        }
+        long j4 = this.e;
+        y6a y6aVar2 = new y6a(j3, j2 + wkc.j(Math.round((d4 / d) * j4), i, j4 - 1));
+        return new v6a(y6aVar2, y6aVar2);
+    }
+
+    @Override
+    public final int g() {
+        return this.d;
+    }
+
+    @Override
+    public final long h() {
+        return this.c;
     }
 }

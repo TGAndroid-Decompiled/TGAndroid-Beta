@@ -1,13 +1,17 @@
 package defpackage;
 public final class kn3 implements Runnable {
     public final byte a;
-    public final int b;
-    public final Object c;
+    public final d5a b;
+    public final int c;
+    public final String d;
+    public final String e;
 
-    public kn3(int i, Object obj, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
+    public kn3(d5a d5aVar, int i, String str, String str2) {
+        this.a = (byte) 1;
+        this.b = d5aVar;
+        this.c = i;
+        this.d = str;
+        this.e = str2;
     }
 
     @Override
@@ -15,9 +19,11 @@ public final class kn3 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.kn3.run():void");
     }
 
-    public kn3(Object obj, int i, byte b) {
+    public kn3(d5a d5aVar, String str, int i, String str2, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = i;
+        this.b = d5aVar;
+        this.d = str;
+        this.c = i;
+        this.e = str2;
     }
 }

@@ -1,10 +1,17 @@
 package defpackage;
-public final class jce implements nx7 {
+public final class jce implements sy7 {
     public static final jce a = new Object();
-    public static final yd4 b = new yd4("identifiedLanguage", f10.n(pvb.o(nld.class, new gkd(1))));
+
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((ox7) obj2).a(b, ((j0f) obj).a);
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

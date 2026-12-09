@@ -1,60 +1,29 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
-public final class im9 implements dub {
-    public final Layout a;
-    public final int b;
-    public final int c;
-    public final km9 d;
-
-    public im9(km9 km9Var, Layout layout, int i, int i2) {
-        this.d = km9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
-    }
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public class im9 implements Parcelable {
+    public static final Parcelable.Creator<im9> CREATOR = new e37((byte) 18);
+    public pq5 a;
 
     @Override
-    public final Layout a() {
-        return this.a;
-    }
-
-    @Override
-    public final Rect c() {
-        return null;
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
+    public final int describeContents() {
         return 0;
     }
 
     @Override
-    public final CharSequence getText() {
-        TL_iv.PageBlock pageBlock;
-        TL_iv.PageCaption pageCaption;
-        TL_iv.RichText richText;
-        ql0 U0 = this.d.c.U0();
-        if (U0 != null && (pageBlock = U0.b) != null && (pageCaption = pageBlock.caption) != null && (richText = pageCaption.text) != null) {
-            return mt9.r(richText, null, true);
+    public final void writeToParcel(Parcel parcel, int i) {
+        synchronized (this) {
+            pq5 pq5Var = this.a;
+            if (pq5Var == null) {
+                pq5Var = new hm9(this);
+                this.a = pq5Var;
+            }
+            parcel.writeStrongBinder(pq5Var.asBinder());
         }
-        return "";
     }
 
-    @Override
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override
-    public final int getY() {
-        return this.c;
+    public void a(int i, Bundle bundle) {
     }
 }

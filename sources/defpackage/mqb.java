@@ -1,35 +1,22 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class mqb extends ViewGroup.MarginLayoutParams {
-    public oqb a;
-    public oqb b;
+import java.nio.ByteBuffer;
+public abstract class mqb {
+    public int a;
+    public ByteBuffer b;
+    public int c;
+    public int d;
 
     public mqb() {
-        super(-2, -2);
-        oqb oqbVar = oqb.e;
-        this.a = oqbVar;
-        this.b = oqbVar;
-        setMargins(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
-        this.a = oqbVar;
-        this.b = oqbVar;
+        if (kjf.F == null) {
+            kjf.F = new kjf((byte) 28);
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final int a(int i) {
+        if (i < this.d) {
+            return this.b.getShort(this.c + i);
         }
-        if (obj == null || mqb.class != obj.getClass()) {
-            return false;
-        }
-        mqb mqbVar = (mqb) obj;
-        if (this.b.equals(mqbVar.b) && this.a.equals(mqbVar.a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+        return 0;
     }
 }

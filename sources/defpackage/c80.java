@@ -1,8 +1,10 @@
 package defpackage;
-public interface c80 {
-    void dismiss();
 
-    void p(int i, int i2);
-
-    void x();
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class c80 implements RequestDelegate {
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
 }

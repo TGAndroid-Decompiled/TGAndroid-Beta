@@ -1,17 +1,10 @@
 package defpackage;
-public final class cvd implements nx7 {
-    public static final cvd a = new Object();
+public final class cvd {
+    public final h7e a;
+    public final z74 b;
 
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public cvd(h7e h7eVar, z74 z74Var) {
+        this.a = h7eVar;
+        this.b = z74Var;
     }
 }

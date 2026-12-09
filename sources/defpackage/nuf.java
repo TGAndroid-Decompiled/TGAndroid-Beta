@@ -1,37 +1,44 @@
 package defpackage;
+public final class nuf {
+    public final erf a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-import java.util.Iterator;
-public final class nuf extends vpf {
-    public final transient dvf h;
-    public final transient wuf n;
-
-    public nuf(dvf dvfVar, wuf wufVar) {
-        super((byte) 2);
-        this.h = dvfVar;
-        this.n = wufVar;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+    public nuf(erf erfVar, String str, Object[] objArr) {
+        this.a = erfVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
         }
-        return false;
+        int i = charAt & 8191;
+        int i2 = 1;
+        int i3 = 13;
+        while (true) {
+            int i4 = i2 + 1;
+            char charAt2 = str.charAt(i2);
+            if (charAt2 >= 55296) {
+                i |= (charAt2 & 8191) << i3;
+                i3 += 13;
+                i2 = i4;
+            } else {
+                this.d = i | (charAt2 << i3);
+                return;
+            }
+        }
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
+        }
+        if ((i & 4) == 4) {
+            return 3;
+        }
+        return 2;
     }
 }

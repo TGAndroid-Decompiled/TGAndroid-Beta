@@ -1,35 +1,24 @@
 package defpackage;
-public final class o9d {
-    public final r8d a;
-    public final p9d[] b;
-    public final double c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final v9d g;
-    public final boolean h;
-    public final boolean i;
+public final class o9d implements ya5 {
+    public final p9d a;
+    public final y9d b;
+    public final long c;
+    public final byte[] d;
 
-    public o9d(r8d r8dVar, p9d[] p9dVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, v9d v9dVar, boolean z, boolean z2) {
-        this.g = v9dVar;
-        this.h = z;
-        this.i = z2;
-        this.a = r8dVar;
-        this.b = p9dVarArr;
-        this.c = d;
-        this.d = i;
-        this.e = i2;
-        this.f = i5;
+    public o9d(p9d p9dVar, y9d y9dVar, long j, byte[] bArr) {
+        this.a = p9dVar;
+        this.b = y9dVar;
+        this.c = j;
+        this.d = bArr;
     }
 
-    public final boolean a() {
-        if (this.a.e()) {
-            for (p9d p9dVar : this.b) {
-                if (p9dVar.a.e()) {
-                }
-            }
-            return true;
-        }
-        return false;
+    @Override
+    public final void a() {
+        this.b.b(5, null, this.c);
+    }
+
+    @Override
+    public final void b() {
+        this.b.b(3, null, this.c);
     }
 }

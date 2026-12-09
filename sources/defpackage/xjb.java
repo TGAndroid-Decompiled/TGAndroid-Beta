@@ -1,7 +1,6 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.RectF;
 public interface xjb {
-    void c(float f, Canvas canvas, RectF rectF, boolean z);
+    bkb a(long j);
+
+    void b(long j, zya zyaVar);
 }

@@ -1,45 +1,89 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class sc0 implements Runnable {
-    public final l72 a;
+import android.app.Activity;
+import android.view.View;
+import java.util.ArrayList;
+public final class sc0 extends hf9 {
+    public final ArrayList g3;
+    public final int h3;
+    public int i3;
+    public final is j3;
+    public rc0 k3;
+    public final wc0 l3;
 
-    public sc0(l72 l72Var) {
-        this.a = l72Var;
+    public sc0(wc0 wc0Var, Activity activity) {
+        super(activity, null);
+        this.l3 = wc0Var;
+        this.g3 = new ArrayList();
+        this.h3 = 200;
+        this.i3 = -1;
+        ra6 ra6Var = new ra6();
+        ra6Var.i1(0);
+        setLayoutManager(ra6Var);
+        for (int i = 0; i < 7; i++) {
+            ?? obj = new Object();
+            int i2 = this.h3;
+            this.h3 = i2 + 1;
+            obj.a = i2;
+            int[] iArr = wc0.d0[i];
+            obj.c = iArr[0];
+            obj.d = iArr[1];
+            obj.e = iArr[2];
+            obj.f = iArr[3];
+            this.g3.add(obj);
+        }
+        for (int i3 = 0; i3 < 30; i3++) {
+            ?? obj2 = new Object();
+            int i4 = this.h3;
+            this.h3 = i4 + 1;
+            obj2.a = i4;
+            int[] iArr2 = wc0.e0[i3];
+            obj2.c = iArr2[0];
+            obj2.d = iArr2[1];
+            obj2.e = 0;
+            obj2.f = 0;
+            obj2.b = true;
+            this.g3.add(obj2);
+        }
+        setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
+        setClipToPadding(false);
+        this.g1 = true;
+        setOnItemClickListener(new u(this, (byte) 6));
+        is isVar = new is(this, (byte) 1);
+        this.j3 = isVar;
+        setAdapter(isVar);
+        setOverScrollMode(1);
+    }
+
+    public final void G1(rc0 rc0Var) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.g3;
+            if (i < arrayList.size()) {
+                if (((rc0) arrayList.get(i)).equals(rc0Var)) {
+                    this.i3 = ((rc0) arrayList.get(i)).a;
+                    break;
+                }
+                i++;
+            } else {
+                this.k3 = rc0Var;
+                this.i3 = 1;
+                break;
+            }
+        }
+        this.j3.f();
     }
 
     @Override
-    public final void run() {
-        am amVar;
-        l72 l72Var = this.a;
-        ul.f3(l72Var.E, 1000L);
-        TLRPC.TL_emojiList tL_emojiList = l72Var.n;
-        if (tL_emojiList != null && !tL_emojiList.document_id.isEmpty() && l72Var.x == 1.0f) {
-            if (l72Var.y || ((amVar = l72Var.b.k) != null && amVar.C())) {
-                int i = l72Var.w + 1;
-                l72Var.w = i;
-                l72Var.s++;
-                if (i > tL_emojiList.document_id.size() - 1) {
-                    l72Var.w = 0;
-                }
-                if (l72Var.s > 6) {
-                    l72Var.s = 0;
-                }
-                jm jmVar = new jm(4, l72Var.r, tL_emojiList.document_id.get(l72Var.w).longValue());
-                l72Var.a = jmVar;
-                l72Var.d.setAnimatedEmojiDrawable(jmVar);
-                int[] iArr = rc0.d0[l72Var.s];
-                int i2 = iArr[0];
-                int i3 = iArr[1];
-                int i4 = iArr[2];
-                int i5 = iArr[3];
-                n55 n55Var = new n55();
-                l72Var.f = n55Var;
-                n55Var.d(i2, i3, i4, i5);
-                l72Var.x = 0.0f;
-                l72Var.b();
-                l72Var.invalidate();
-            }
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i) / this.j3.b();
+        wc0 wc0Var = this.l3;
+        wc0Var.Q = size;
+        if (size < bm.M(39.0f)) {
+            wc0Var.Q = bm.M(39.0f);
+        } else if (wc0Var.Q > bm.M(150.0f)) {
+            wc0Var.Q = bm.M(48.0f);
         }
+        super.onMeasure(i, i2);
     }
 }

@@ -1,35 +1,19 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageView;
-public final class m24 extends ImageView {
-    public final w44 a;
+public final class m24 extends o44 {
+    public final a54 I;
 
-    public m24(w44 w44Var, Context context) {
-        super(context);
-        this.a = w44Var;
+    public m24(a54 a54Var, Context context) {
+        super(a54Var, context, 0);
+        this.I = a54Var;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        x34 x34Var;
-        int action = motionEvent.getAction();
-        w44 w44Var = this.a;
-        if (action == 0) {
-            w44Var.Q1 = true;
-            w44Var.R1 = false;
-            ul.f3(new kn3(w44Var, 350, (byte) 5), 350L);
-        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-            w44Var.Q1 = false;
-            if (!w44Var.R1 && (x34Var = w44Var.u1) != null && x34Var.l()) {
-                try {
-                    w44Var.y.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
+    public final void setTranslationY(float f) {
+        if (f != getTranslationY()) {
+            super.setTranslationY(f);
+            this.I.y0.invalidate();
         }
-        super.onTouchEvent(motionEvent);
-        return true;
     }
 }

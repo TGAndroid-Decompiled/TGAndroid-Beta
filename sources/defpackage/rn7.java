@@ -1,21 +1,47 @@
 package defpackage;
-public final class rn7 extends cz2 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public final tn7 e;
-    public int f;
+public final class rn7 {
+    public final byte a;
+    public final byte b;
+    public final float c;
 
-    public rn7(tn7 tn7Var, bz2 bz2Var) {
-        super(bz2Var);
-        this.e = tn7Var;
+    public rn7(float f, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.c(null, this);
+    public static rn7 a(int i) {
+        int i2;
+        int i3 = (i >> 13) & 7;
+        if (i3 == 0) {
+            return null;
+        }
+        int i4 = (i >> 10) & 7;
+        int i5 = i & 511;
+        if ((i & 512) != 0) {
+            i2 = -1;
+        } else {
+            i2 = 1;
+        }
+        return new rn7((i5 * i2) / 10.0f, i3, i4);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof rn7) {
+            rn7 rn7Var = (rn7) obj;
+            if (this.a == rn7Var.a && this.b == rn7Var.b && Float.compare(this.c, rn7Var.c) == 0) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
+    }
+
+    public final String toString() {
+        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
     }
 }

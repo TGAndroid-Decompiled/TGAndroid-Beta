@@ -1,82 +1,99 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Random;
-public final class zra {
-    public final Random a;
-    public final int[] b;
-    public final int[] c;
+import android.util.Log;
+public final class zra extends lob implements tv4 {
+    public final byte a;
+    public boolean b;
+    public final dsa c;
 
-    public zra(int[] iArr, Random random) {
-        this.b = iArr;
-        this.a = random;
-        this.c = new int[iArr.length];
-        for (int i = 0; i < iArr.length; i++) {
-            this.c[iArr[i]] = i;
+    public zra(dsa dsaVar, gz2 gz2Var, byte b) {
+        super(2, gz2Var);
+        this.a = b;
+        this.c = dsaVar;
+    }
+
+    @Override
+    public final gz2 create(Object obj, gz2 gz2Var) {
+        byte b = this.a;
+        dsa dsaVar = this.c;
+        switch (b) {
+            case 0:
+                return new zra(dsaVar, gz2Var, (byte) 0);
+            default:
+                return new zra(dsaVar, gz2Var, (byte) 1);
         }
     }
 
-    public final zra a() {
-        return new zra(new Random(this.a.nextLong()));
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        whc whcVar = whc.a;
+        b03 b03Var = (b03) obj;
+        gz2 gz2Var = (gz2) obj2;
+        switch (b) {
+            case 0:
+                return ((zra) create(b03Var, gz2Var)).invokeSuspend(whcVar);
+            default:
+                return ((zra) create(b03Var, gz2Var)).invokeSuspend(whcVar);
+        }
     }
 
-    public final zra b(int i, int i2) {
-        int[] iArr;
-        Random random;
-        int[] iArr2 = new int[i2];
-        int[] iArr3 = new int[i2];
-        int i3 = 0;
-        while (true) {
-            iArr = this.b;
-            random = this.a;
-            if (i3 >= i2) {
-                break;
-            }
-            iArr2[i3] = random.nextInt(iArr.length + 1);
-            int i4 = i3 + 1;
-            int nextInt = random.nextInt(i4);
-            iArr3[i3] = iArr3[nextInt];
-            iArr3[nextInt] = i3 + i;
-            i3 = i4;
-        }
-        Arrays.sort(iArr2);
-        int[] iArr4 = new int[iArr.length + i2];
-        int i5 = 0;
-        int i6 = 0;
-        for (int i7 = 0; i7 < iArr.length + i2; i7++) {
-            if (i5 < i2 && i6 == iArr2[i5]) {
-                iArr4[i7] = iArr3[i5];
-                i5++;
-            } else {
-                int i8 = i6 + 1;
-                int i9 = iArr[i6];
-                iArr4[i7] = i9;
-                if (i9 >= i) {
-                    iArr4[i7] = i9 + i2;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        whc whcVar = whc.a;
+        Object obj2 = c03.a;
+        dsa dsaVar = this.c;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        f7f.b(obj);
+                        return whcVar;
+                    }
+                    bqb.d("call to 'resume' before 'invoke' with coroutine");
+                    return null;
                 }
-                i6 = i8;
-            }
+                f7f.b(obj);
+                i37 i37Var = new i37(dsaVar.e.getData(), new yra(dsaVar, null), false, (byte) 28);
+                ia3 ia3Var = new ia3(dsaVar, (byte) 2);
+                this.b = true;
+                if (i37Var.i(ia3Var, this) == obj2) {
+                    return obj2;
+                }
+                return whcVar;
+            default:
+                boolean z2 = this.b;
+                try {
+                    if (z2) {
+                        if (z2) {
+                            f7f.b(obj);
+                        } else {
+                            bqb.d("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                    } else {
+                        f7f.b(obj);
+                        x93 x93Var = dsaVar.e;
+                        bsa bsaVar = new bsa(dsaVar, null, (byte) 0);
+                        this.b = true;
+                        if (x93Var.a(bsaVar, this) == obj2) {
+                            whcVar = obj2;
+                        }
+                    }
+                    return whcVar;
+                } catch (Exception e) {
+                    Log.d("FirebaseSessions", "App backgrounded, failed to update data. Message: " + e.getMessage());
+                    oha ohaVar = dsaVar.h;
+                    if (ohaVar != null) {
+                        dsaVar.d.getClass();
+                        dsaVar.h = oha.a(ohaVar, null, g0c.a(), null, 5);
+                        return whcVar;
+                    }
+                    hx5.e("localSessionData");
+                    throw null;
+                }
         }
-        return new zra(iArr4, new Random(random.nextLong()));
-    }
-
-    public final int c() {
-        return this.b.length;
-    }
-
-    public final int d(int i) {
-        int i2 = this.c[i] - 1;
-        if (i2 < 0) {
-            return -1;
-        }
-        return this.b[i2];
-    }
-
-    public zra() {
-        this(new Random());
-    }
-
-    public zra(Random random) {
-        this(new int[0], random);
     }
 }

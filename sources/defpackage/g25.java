@@ -1,58 +1,39 @@
 package defpackage;
+public final class g25 implements Runnable {
+    public final byte a;
+    public final a35 b;
+    public final glc c;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class g25 implements l35, u25 {
-    public final int a;
-    public final h25 b;
-
-    public g25(h25 h25Var, int i) {
-        this.b = h25Var;
-        this.a = i;
+    public g25(a35 a35Var, glc glcVar, byte b) {
+        this.a = b;
+        this.b = a35Var;
+        this.c = glcVar;
     }
 
     @Override
-    public final void B(float f, float f2, float f3, float f4, Canvas canvas) {
-        this.b.c(canvas, this.a, f, f2, f3, f4);
-    }
-
-    @Override
-    public final int a() {
-        boolean c = xg4.c(this.a);
-        h25 h25Var = this.b;
-        if (c) {
-            return h25Var.s;
+    public final void run() {
+        byte b = this.a;
+        glc glcVar = this.c;
+        a35 a35Var = this.b;
+        switch (b) {
+            case 0:
+                if (glcVar != null) {
+                    glcVar.a(Boolean.FALSE);
+                }
+                a35Var.dismiss();
+                return;
+            case 1:
+                if (glcVar != null) {
+                    glcVar.a(Boolean.FALSE);
+                }
+                a35Var.dismiss();
+                return;
+            default:
+                if (glcVar != null) {
+                    glcVar.a(Boolean.FALSE);
+                }
+                a35Var.dismiss();
+                return;
         }
-        return h25Var.q;
-    }
-
-    @Override
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        this.b.b(this.a, canvas, rectF, i, f, f2);
-    }
-
-    @Override
-    public final int e() {
-        boolean c = xg4.c(this.a);
-        h25 h25Var = this.b;
-        if (c) {
-            return h25Var.n;
-        }
-        return h25Var.m;
-    }
-
-    @Override
-    public final int f() {
-        boolean c = xg4.c(this.a);
-        h25 h25Var = this.b;
-        if (c) {
-            return h25Var.r;
-        }
-        return h25Var.p;
-    }
-
-    @Override
-    public final boolean g() {
-        return true;
     }
 }

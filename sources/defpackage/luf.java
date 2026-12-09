@@ -1,94 +1,88 @@
 package defpackage;
-public abstract class luf {
-    public static final rod a;
 
-    static {
-        if (iuf.e && iuf.d) {
-            int i = pqf.a;
-        }
-        a = new rod((byte) 4);
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.Charset;
+public final class luf {
+    public static final luf c = new luf();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final fid a = new fid((byte) 2);
 
-    public static int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 != 0) {
-            if (i4 != 1) {
-                if (i4 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i5 <= -12 && i6 <= -65 && i7 <= -65) {
-                        i3 = i7 << 16;
-                        i5 ^= i6 << 8;
-                    } else {
-                        return -1;
-                    }
-                } else {
-                    ka5.h();
-                    return 0;
+    public final ouf a(Class cls) {
+        boolean z;
+        ouf j;
+        Class cls2;
+        Charset charset = zsf.a;
+        if (cls != null) {
+            ConcurrentHashMap concurrentHashMap = this.b;
+            ouf oufVar = (ouf) concurrentHashMap.get(cls);
+            if (oufVar == null) {
+                Class cls3 = puf.a;
+                if (!qsf.class.isAssignableFrom(cls) && (cls2 = puf.a) != null && !cls2.isAssignableFrom(cls)) {
+                    jh6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+                    return null;
                 }
-            } else {
-                int i8 = bArr[i];
-                if (i5 <= -12 && i8 <= -65) {
-                    i3 = i8 << 8;
+                nuf zzb = ((vtf) this.a.b).zzb(cls);
+                if ((zzb.d & 2) == 2) {
+                    z = true;
                 } else {
-                    return -1;
+                    z = false;
                 }
-            }
-            return i5 ^ i3;
-        } else if (i5 <= -12) {
-            return i5;
-        } else {
-            return -1;
-        }
-    }
-
-    public static int b(java.lang.String r9, byte[] r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.luf.b(java.lang.String, byte[], int, int):int");
-    }
-
-    public static int c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
-        }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
+                if (z) {
+                    if (qsf.class.isAssignableFrom(cls)) {
+                        j = new huf(puf.c, ksf.a, zzb.a);
                     } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) >= 65536) {
-                                i++;
-                            } else {
-                                throw new juf(i, length2);
-                            }
+                        yuf yufVar = puf.b;
+                        jsf jsfVar = ksf.b;
+                        if (jsfVar != null) {
+                            j = new huf(yufVar, jsfVar, zzb.a);
+                        } else {
+                            bqb.d("Protobuf runtime is not correctly loaded.");
+                            return null;
                         }
                     }
-                    i++;
+                } else if (qsf.class.isAssignableFrom(cls)) {
+                    if (zzb.a() - 1 != 1) {
+                        int i = juf.a;
+                        rtf rtfVar = ttf.b;
+                        yuf yufVar2 = puf.c;
+                        jsf jsfVar2 = ksf.a;
+                        int i2 = xtf.a;
+                        j = guf.j(zzb, rtfVar, yufVar2, jsfVar2);
+                    } else {
+                        int i3 = juf.a;
+                        rtf rtfVar2 = ttf.b;
+                        yuf yufVar3 = puf.c;
+                        int i4 = xtf.a;
+                        j = guf.j(zzb, rtfVar2, yufVar3, null);
+                    }
+                } else if (zzb.a() - 1 != 1) {
+                    int i5 = juf.a;
+                    ptf ptfVar = ttf.a;
+                    yuf yufVar4 = puf.b;
+                    jsf jsfVar3 = ksf.b;
+                    if (jsfVar3 != null) {
+                        int i6 = xtf.a;
+                        j = guf.j(zzb, ptfVar, yufVar4, jsfVar3);
+                    } else {
+                        bqb.d("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                } else {
+                    int i7 = juf.a;
+                    ptf ptfVar2 = ttf.a;
+                    yuf yufVar5 = puf.b;
+                    int i8 = xtf.a;
+                    j = guf.j(zzb, ptfVar2, yufVar5, null);
                 }
-                i2 += i3;
+                ouf oufVar2 = (ouf) concurrentHashMap.putIfAbsent(cls, j);
+                if (oufVar2 == null) {
+                    return j;
+                }
+                return oufVar2;
             }
+            return oufVar;
         }
-        if (i2 >= length) {
-            return i2;
-        }
-        kuf.a(i2 + 4294967296L);
-        return 0;
+        c9d.i("messageType");
+        return null;
     }
 }

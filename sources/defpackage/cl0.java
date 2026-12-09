@@ -1,6 +1,8 @@
 package defpackage;
-public interface cl0 {
-    lc6 F(by6 by6Var);
 
-    lc6 O(byte[] bArr);
+import java.lang.ref.WeakReference;
+public final class cl0 {
+    public WeakReference a;
+    public long b;
+    public boolean c;
 }

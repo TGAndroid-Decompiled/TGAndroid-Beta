@@ -1,203 +1,83 @@
 package defpackage;
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class bvd extends ncd implements List, RandomAccess, j$.util.List {
-    public static final htd n = new htd(syd.w, 0);
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class bvd extends c4 {
+    public static final Parcelable.Creator<bvd> CREATOR = new eud((byte) 24);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final jpd e;
+    public final String f;
+    public final Bundle h;
 
-    public static syd A(int i, Object[] objArr) {
-        if (i == 0) {
-            return syd.w;
+    public bvd(String str, String str2, String str3, String str4, jpd jpdVar, String str5, Bundle bundle) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = jpdVar;
+        this.f = str5;
+        if (bundle != null) {
+            this.h = bundle;
+        } else {
+            bundle = Bundle.EMPTY;
+            this.h = bundle;
         }
-        return new syd(i, objArr);
-    }
-
-    public static syd B(Object[] objArr) {
-        if (objArr.length == 0) {
-            return syd.w;
+        ClassLoader classLoader = bvd.class.getClassLoader();
+        if (classLoader != null) {
+            bundle.setClassLoader(classLoader);
+            return;
         }
-        Object[] objArr2 = (Object[]) objArr.clone();
-        int length = objArr2.length;
-        for (int i = 0; i < length; i++) {
-            if (objArr2[i] == null) {
-                i8d.i(to9.k(i, "at index "));
-                return null;
-            }
+        StringBuilder sb = new StringBuilder(29);
+        sb.append((CharSequence) "expected a non-null reference", 0, 29);
+        throw new RuntimeException(sb.toString());
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ActionImpl { { actionType: '");
+        sb.append(this.a);
+        sb.append("' } { objectName: '");
+        sb.append(this.b);
+        sb.append("' } { objectUrl: '");
+        sb.append(this.c);
+        sb.append("' } ");
+        String str = this.d;
+        if (str != null) {
+            js8.z("{ objectSameAs: '", str, "' } ", sb);
         }
-        return A(length, objArr2);
-    }
-
-    @Override
-    public final htd listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            if (isEmpty()) {
-                return n;
-            }
-            return new htd(this, i);
+        jpd jpdVar = this.e;
+        if (jpdVar != null) {
+            sb.append("{ metadata: '");
+            sb.append(jpdVar.toString());
+            sb.append("' } ");
         }
-        du3.g(vdf.c(i, size, "index"));
-        return null;
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
+        String str2 = this.f;
+        if (str2 != null) {
+            js8.z("{ actionStatus: '", str2, "' } ", sb);
         }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            if (rdf.a(get(i), list.get(i))) {
-                            }
-                        }
-                        return true;
-                    }
-                    htd listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (it.hasNext()) {
-                                if (!rdf.a(listIterator.next(), it.next())) {
-                                    break;
-                                }
-                            } else {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
-                    }
-                }
-            }
-            return false;
+        Bundle bundle = this.h;
+        if (!bundle.isEmpty()) {
+            sb.append("{ ");
+            sb.append(bundle);
+            sb.append(" } ");
         }
-        return true;
+        sb.append("}");
+        return sb.toString();
     }
 
     @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public int p(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
-    }
-
-    @Override
-    public final rhc u() {
-        return listIterator(0);
-    }
-
-    public bvd y() {
-        if (size() <= 1) {
-            return this;
-        }
-        return new oud(this);
-    }
-
-    @Override
-    public bvd subList(int i, int i2) {
-        vdf.b(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return syd.w;
-        }
-        return new uud(this, i, i3);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.l(parcel, 1, this.a);
+        r7f.l(parcel, 2, this.b);
+        r7f.l(parcel, 3, this.c);
+        r7f.l(parcel, 4, this.d);
+        r7f.k(parcel, 5, this.e, i);
+        r7f.l(parcel, 6, this.f);
+        r7f.b(parcel, 7, this.h);
+        r7f.s(parcel, r);
     }
 }

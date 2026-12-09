@@ -1,59 +1,28 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.MappedByteBuffer;
 public abstract class i2f {
-    public static vk7 a(MappedByteBuffer mappedByteBuffer) {
-        long j;
-        ByteBuffer duplicate = mappedByteBuffer.duplicate();
-        duplicate.order(ByteOrder.BIG_ENDIAN);
-        duplicate.position(duplicate.position() + 4);
-        int i = duplicate.getShort() & 65535;
-        if (i <= 100) {
-            duplicate.position(duplicate.position() + 6);
-            int i2 = 0;
-            while (true) {
-                if (i2 < i) {
-                    int i3 = duplicate.getInt();
-                    duplicate.position(duplicate.position() + 4);
-                    j = duplicate.getInt() & 4294967295L;
-                    duplicate.position(duplicate.position() + 4);
-                    if (1835365473 == i3) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    j = -1;
-                    break;
-                }
-            }
-            if (j != -1) {
-                duplicate.position(duplicate.position() + ((int) (j - duplicate.position())));
-                duplicate.position(duplicate.position() + 12);
-                long j2 = duplicate.getInt() & 4294967295L;
-                for (int i4 = 0; i4 < j2; i4++) {
-                    int i5 = duplicate.getInt();
-                    long j3 = duplicate.getInt() & 4294967295L;
-                    duplicate.getInt();
-                    if (1164798569 == i5 || 1701669481 == i5) {
-                        duplicate.position((int) (j3 + j));
-                        ?? qpbVar = new qpb();
-                        duplicate.order(ByteOrder.LITTLE_ENDIAN);
-                        int position = duplicate.position() + duplicate.getInt(duplicate.position());
-                        qpbVar.b = duplicate;
-                        qpbVar.a = position;
-                        int i6 = position - duplicate.getInt(position);
-                        qpbVar.c = i6;
-                        qpbVar.d = qpbVar.b.getShort(i6);
-                        return qpbVar;
-                    }
-                }
-            }
-            du3.d("Cannot read metadata.");
-            return null;
+    public static long[] a(long[]... jArr) {
+        boolean z;
+        long j = 0;
+        for (long[] jArr2 : jArr) {
+            j += jArr2.length;
         }
-        du3.d("Cannot read metadata.");
-        return null;
+        int i = (int) j;
+        if (j == i) {
+            z = true;
+        } else {
+            z = false;
+        }
+        p5f.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
+        long[] jArr3 = new long[i];
+        int i2 = 0;
+        for (long[] jArr4 : jArr) {
+            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
+            i2 += jArr4.length;
+        }
+        return jArr3;
+    }
+
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

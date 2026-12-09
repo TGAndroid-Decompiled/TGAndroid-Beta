@@ -1,39 +1,43 @@
 package defpackage;
-public enum u2c extends m4c {
+public enum u2c extends g5c {
     public u2c() {
-        super("ScriptDataDoubleEscapedDashDash", 30);
+        super("RCDATAEndTagName", 12);
+    }
+
+    public static void e(q2c q2cVar, ul1 ul1Var) {
+        q2cVar.h("</".concat(q2cVar.h.toString()));
+        ul1Var.q();
+        q2cVar.c = g5c.c;
     }
 
     @Override
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        char d = pl1Var.d();
-        r2c r2cVar = m4c.S;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    if (d != '>') {
-                        if (d != 65535) {
-                            w1cVar.f(d);
-                            w1cVar.c = r2cVar;
-                            return;
-                        }
-                        w1cVar.l(this);
-                        w1cVar.c = m4c.a;
-                        return;
-                    }
-                    w1cVar.f(d);
-                    w1cVar.c = m4c.f;
-                    return;
-                }
-                w1cVar.f(d);
-                w1cVar.c = m4c.V;
-                return;
-            }
-            w1cVar.f(d);
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        if (ul1Var.o()) {
+            String e = ul1Var.e();
+            q2cVar.i.y(e);
+            q2cVar.h.append(e);
             return;
         }
-        w1cVar.m(this);
-        w1cVar.f((char) 65533);
-        w1cVar.c = r2cVar;
+        char d = ul1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '/') {
+                if (d != '>') {
+                    e(q2cVar, ul1Var);
+                } else if (q2cVar.n()) {
+                    q2cVar.k();
+                    q2cVar.c = g5c.a;
+                } else {
+                    e(q2cVar, ul1Var);
+                }
+            } else if (q2cVar.n()) {
+                q2cVar.c = g5c.f0;
+            } else {
+                e(q2cVar, ul1Var);
+            }
+        } else if (q2cVar.n()) {
+            q2cVar.c = g5c.X;
+        } else {
+            e(q2cVar, ul1Var);
+        }
     }
 }

@@ -1,36 +1,50 @@
 package defpackage;
 
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class gi extends FrameLayout {
+import android.view.KeyEvent;
+import android.widget.TextView;
+public final class gi implements TextView.OnEditorActionListener {
     public final byte a;
-    public final ni2[] b;
 
-    public gi(Activity activity, ni2[] ni2VarArr, byte b) {
-        super(activity);
+    public gi(byte b) {
         this.a = b;
-        this.b = ni2VarArr;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        ni2[] ni2VarArr = this.b;
-        switch (b) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        switch (this.a) {
             case 0:
-                super.onMeasure(i, i2);
-                if (ni2VarArr[0] != null) {
-                    setMeasuredDimension(getMeasuredWidth(), ul.M(7.0f) + ni2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
-                    return;
+                bm.w1(textView);
+                return false;
+            case 1:
+                if (i != 6) {
+                    return false;
                 }
-                return;
+                bm.w1(textView);
+                return true;
+            case 2:
+                if (i == 6) {
+                    textView.clearFocus();
+                    bm.w1(textView);
+                }
+                return false;
+            case 3:
+                if (i == 6) {
+                    textView.clearFocus();
+                    bm.w1(textView);
+                }
+                return false;
+            case 4:
+                if (i != 6) {
+                    return false;
+                }
+                bm.w1(textView);
+                return true;
             default:
-                super.onMeasure(i, i2);
-                if (ni2VarArr[0] != null) {
-                    setMeasuredDimension(getMeasuredWidth(), ul.M(7.0f) + ni2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
-                    return;
+                if (i != 6) {
+                    return false;
                 }
-                return;
+                bm.w1(textView);
+                return true;
         }
     }
 }

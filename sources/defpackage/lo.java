@@ -1,23 +1,48 @@
 package defpackage;
 
-import android.view.animation.OvershootInterpolator;
-public abstract class lo {
-    public static final OvershootInterpolator a = new OvershootInterpolator(1.9f);
-    public static final jo b = new jo("alpha", (byte) 0);
-    public static final in c;
-    public static final jo d;
-    public static final jo e;
-    public static final in f;
-    public static final in g;
-    public static final in h;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+public final class lo extends Drawable.ConstantState {
+    public final Drawable.ConstantState a;
 
-    static {
-        new jo("color", (byte) 1);
-        c = new in("currentAlpha", (byte) 1);
-        d = new jo("alpha", (byte) 2);
-        e = new jo("alpha", (byte) 3);
-        f = new in("animationProgress", (byte) 2);
-        g = new in("animationValue", (byte) 3);
-        h = new in("clipProgress", (byte) 4);
+    public lo(Drawable.ConstantState constantState) {
+        this.a = constantState;
+    }
+
+    @Override
+    public final boolean canApplyTheme() {
+        return this.a.canApplyTheme();
+    }
+
+    @Override
+    public final int getChangingConfigurations() {
+        return this.a.getChangingConfigurations();
+    }
+
+    @Override
+    public final Drawable newDrawable() {
+        mo moVar = new mo(null);
+        Drawable newDrawable = this.a.newDrawable();
+        moVar.b = newDrawable;
+        newDrawable.setCallback(moVar.e);
+        return moVar;
+    }
+
+    @Override
+    public final Drawable newDrawable(Resources resources) {
+        mo moVar = new mo(null);
+        Drawable newDrawable = this.a.newDrawable(resources);
+        moVar.b = newDrawable;
+        newDrawable.setCallback(moVar.e);
+        return moVar;
+    }
+
+    @Override
+    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
+        mo moVar = new mo(null);
+        Drawable newDrawable = this.a.newDrawable(resources, theme);
+        moVar.b = newDrawable;
+        newDrawable.setCallback(moVar.e);
+        return moVar;
     }
 }

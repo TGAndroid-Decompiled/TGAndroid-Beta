@@ -1,4 +1,17 @@
 package defpackage;
-public interface dq5 {
-    boolean a(int i, int i2, int i3, int i4, int i5);
+
+import android.app.Activity;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+public final class dq5 extends ActionBarLayout {
+    public final m0 z1;
+
+    public dq5(Activity activity, m0 m0Var) {
+        super(activity, false);
+        this.z1 = m0Var;
+    }
+
+    @Override
+    public final vy0 getBottomSheet() {
+        return ((vy0[]) this.z1.b)[0];
+    }
 }

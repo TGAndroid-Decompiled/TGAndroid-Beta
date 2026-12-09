@@ -1,13 +1,14 @@
 package defpackage;
+public final class ln7 {
+    public final String a;
+    public final String b;
+    public final long c;
+    public final long d;
 
-import android.text.Layout;
-import android.view.View;
-public interface ln7 {
-    Layout a();
-
-    boolean e();
-
-    View f();
-
-    String g();
+    public ln7(String str, String str2, long j, long j2) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.d = j2;
+    }
 }

@@ -1,28 +1,41 @@
 package defpackage;
-public final class z5c implements Runnable {
-    public final byte a;
-    public final l6c b;
-    public final long c;
 
-    public z5c(l6c l6cVar, long j, byte b) {
-        this.a = b;
-        this.b = l6cVar;
-        this.c = j;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+public final class z5c extends TextView {
+    public View a;
+    public ViewPropertyAnimator b;
+    public boolean c;
+    public psb d;
+
+    public final void a() {
+        if (this.a == null) {
+            return;
+        }
+        View view = (View) getParent();
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
+            i3 += view2.getTop();
+            i2 += view2.getLeft();
+        }
+        int width = ((this.a.getWidth() / 2) + i2) - (getMeasuredWidth() / 2);
+        if (width >= 0) {
+            if (getMeasuredWidth() + width > view.getMeasuredWidth()) {
+                i = (view.getMeasuredWidth() - getMeasuredWidth()) - bm.M(16.0f);
+            } else {
+                i = width;
+            }
+        }
+        setTranslationX(i);
+        setTranslationY(i3 - getMeasuredHeight());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        l6c l6cVar = this.b;
-        switch (b) {
-            case 0:
-                l6cVar.c.put(j, 0);
-                l6cVar.getNotificationCenter().k(325, Long.valueOf(j), Boolean.FALSE);
-                return;
-            default:
-                l6cVar.n(0, j, false);
-                return;
-        }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
     }
 }

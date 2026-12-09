@@ -1,13 +1,12 @@
 package defpackage;
-public final class gxb extends ee3 {
-    public final jyb F;
 
-    public gxb(jyb jybVar) {
-        this.F = jybVar;
-    }
-
-    @Override
-    public final void P(ef9 ef9Var) {
-        this.F.w0.m1();
-    }
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+public final class gxb {
+    public final fxb[] a = new fxb[6];
+    public ArrayList b;
+    public ArrayList c;
+    public Drawable d;
+    public fxb e;
+    public fxb f;
 }

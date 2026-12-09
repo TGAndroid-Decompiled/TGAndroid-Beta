@@ -1,272 +1,58 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.content.res.XmlResourceParser;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.LayerDrawable;
-import android.os.Build;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.TypedValue;
-import android.util.Xml;
-import java.lang.ref.WeakReference;
-import java.util.WeakHashMap;
-import org.xmlpull.v1.XmlPullParserException;
-public final class xk9 {
-    public static xk9 i;
-    public WeakHashMap a;
-    public kta b;
-    public yva c;
-    public final WeakHashMap d = new WeakHashMap(0);
-    public TypedValue e;
-    public boolean f;
-    public wp g;
-    public static final PorterDuff.Mode h = PorterDuff.Mode.SRC_IN;
-    public static final vk9 j = new an6(6);
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+public final class xk9 extends rgc {
+    public static final int b = 0;
 
-    public static synchronized xk9 d() {
-        xk9 xk9Var;
-        synchronized (xk9.class) {
-            if (i == null) {
-                xk9 xk9Var2 = new xk9();
-                i = xk9Var2;
-                j(xk9Var2);
-            }
-            xk9Var = i;
-        }
-        return xk9Var;
+    static {
+        rgc.h(new rgc());
     }
 
-    public static synchronized PorterDuffColorFilter h(int i2, PorterDuff.Mode mode) {
-        PorterDuffColorFilter porterDuffColorFilter;
-        synchronized (xk9.class) {
-            vk9 vk9Var = j;
-            vk9Var.getClass();
-            int i3 = (31 + i2) * 31;
-            porterDuffColorFilter = (PorterDuffColorFilter) vk9Var.a(Integer.valueOf(mode.hashCode() + i3));
-            if (porterDuffColorFilter == null) {
-                porterDuffColorFilter = new PorterDuffColorFilter(i2, mode);
-                PorterDuffColorFilter porterDuffColorFilter2 = (PorterDuffColorFilter) vk9Var.b(Integer.valueOf(mode.hashCode() + i3), porterDuffColorFilter);
+    @Override
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        yk9 yk9Var = (yk9) view;
+        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) sgcVar.H;
+        int i = sgcVar.A;
+        String str = (String) sgcVar.m;
+        boolean z2 = sgcVar.e;
+        iwb iwbVar = yk9Var.P;
+        la9 la9Var = yk9Var.c;
+        wk9 wk9Var = yk9Var.d0;
+        if (wk9Var == null || yk9Var.c0 != stargiftattributepattern.document.id) {
+            yk9Var.c0 = stargiftattributepattern.document.id;
+            if (wk9Var != null) {
+                wk9Var.o(la9Var);
             }
+            ?? qmVar = new qm(3, yk9Var.b0, stargiftattributepattern.document);
+            yk9Var.d0 = qmVar;
+            lxb.x(yk9Var, qmVar, nwb.E8, iwbVar, PorterDuff.Mode.SRC_IN);
         }
-        return porterDuffColorFilter;
+        if (la9Var.isAttachedToWindow()) {
+            yk9Var.d0.b(la9Var);
+        }
+        SpannableStringBuilder spannableStringBuilder = stargiftattributepattern.name;
+        if (!TextUtils.isEmpty(str)) {
+            spannableStringBuilder = bm.x1(spannableStringBuilder, str, iwbVar);
+        }
+        if (i > 0) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
+            spannableStringBuilder2.append((CharSequence) "  ");
+            int length = spannableStringBuilder2.length();
+            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
+            spannableStringBuilder2.setSpan(new pgc(bm.o()), length, spannableStringBuilder2.length(), 33);
+            spannableStringBuilder = spannableStringBuilder2;
+        }
+        yk9Var.k(spannableStringBuilder, 0, yk9Var.d0);
+        yk9Var.setChecked(z2);
     }
 
-    public static void j(xk9 xk9Var) {
-        if (Build.VERSION.SDK_INT < 24) {
-            xk9Var.a("vector", new wk9((byte) 3));
-            xk9Var.a("animated-vector", new wk9((byte) 2));
-            xk9Var.a("animated-selector", new wk9((byte) 1));
-            xk9Var.a("drawable", new wk9((byte) 0));
-        }
-    }
-
-    public static void n(android.graphics.drawable.Drawable r4, defpackage.k54 r5, int[] r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xk9.n(android.graphics.drawable.Drawable, k54, int[]):void");
-    }
-
-    public final void a(String str, wk9 wk9Var) {
-        kta ktaVar = this.b;
-        if (ktaVar == null) {
-            ktaVar = new kta(0);
-            this.b = ktaVar;
-        }
-        ktaVar.put(str, wk9Var);
-    }
-
-    public final synchronized void b(Context context, long j2, Drawable drawable) {
-        Drawable.ConstantState constantState = drawable.getConstantState();
-        if (constantState != null) {
-            qm6 qm6Var = (qm6) this.d.get(context);
-            if (qm6Var == null) {
-                qm6Var = new qm6();
-                this.d.put(context, qm6Var);
-            }
-            qm6Var.k(j2, new WeakReference(constantState));
-        }
-    }
-
-    public final Drawable c(Context context, int i2) {
-        TypedValue typedValue = this.e;
-        if (typedValue == null) {
-            typedValue = new TypedValue();
-            this.e = typedValue;
-        }
-        context.getResources().getValue(i2, typedValue, true);
-        long j2 = (typedValue.assetCookie << 32) | typedValue.data;
-        Drawable e = e(context, j2);
-        if (e != null) {
-            return e;
-        }
-        LayerDrawable layerDrawable = null;
-        if (this.g != null) {
-            if (i2 == 2131230799) {
-                layerDrawable = new LayerDrawable(new Drawable[]{g(context, 2131230798), g(context, 2131230800)});
-            } else if (i2 == 2131230834) {
-                layerDrawable = wp.g(this, context, 2131165243);
-            } else if (i2 == 2131230833) {
-                layerDrawable = wp.g(this, context, 2131165244);
-            } else if (i2 == 2131230835) {
-                layerDrawable = wp.g(this, context, 2131165245);
-            }
-        }
-        if (layerDrawable != null) {
-            layerDrawable.setChangingConfigurations(typedValue.changingConfigurations);
-            b(context, j2, layerDrawable);
-        }
-        return layerDrawable;
-    }
-
-    public final synchronized Drawable e(Context context, long j2) {
-        qm6 qm6Var = (qm6) this.d.get(context);
-        if (qm6Var == null) {
-            return null;
-        }
-        WeakReference weakReference = (WeakReference) qm6Var.f(j2);
-        if (weakReference != null) {
-            Drawable.ConstantState constantState = (Drawable.ConstantState) weakReference.get();
-            if (constantState != null) {
-                return constantState.newDrawable(context.getResources());
-            }
-            qm6Var.l(j2);
-        }
-        return null;
-    }
-
-    public final synchronized Drawable f(int i2, Context context, boolean z) {
-        Drawable k;
-        if (!this.f) {
-            this.f = true;
-            Drawable g = g(context, 2131230861);
-            if (g == null || (!(g instanceof olc) && !"android.graphics.drawable.VectorDrawable".equals(g.getClass().getName()))) {
-                this.f = false;
-                throw new IllegalStateException("This app has been built with an incorrect configuration. Please configure your build for VectorDrawableCompat.");
-            }
-        }
-        k = k(context, i2);
-        if (k == null) {
-            k = c(context, i2);
-        }
-        if (k == null) {
-            k = context.getDrawable(i2);
-        }
-        if (k != null) {
-            k = m(context, i2, z, k);
-        }
-        if (k != null) {
-            jt3.a(k);
-        }
-        return k;
-    }
-
-    public final synchronized Drawable g(Context context, int i2) {
-        return f(i2, context, false);
-    }
-
-    public final synchronized ColorStateList i(Context context, int i2) {
-        ColorStateList colorStateList;
-        yva yvaVar;
-        WeakHashMap weakHashMap = this.a;
-        ColorStateList colorStateList2 = null;
-        if (weakHashMap != null && (yvaVar = (yva) weakHashMap.get(context)) != null) {
-            colorStateList = (ColorStateList) kqd.a(yvaVar, i2);
-        } else {
-            colorStateList = null;
-        }
-        if (colorStateList == null) {
-            wp wpVar = this.g;
-            if (wpVar != null) {
-                colorStateList2 = wpVar.h(context, i2);
-            }
-            if (colorStateList2 != null) {
-                WeakHashMap weakHashMap2 = this.a;
-                if (weakHashMap2 == null) {
-                    weakHashMap2 = new WeakHashMap();
-                    this.a = weakHashMap2;
-                }
-                yva yvaVar2 = (yva) weakHashMap2.get(context);
-                if (yvaVar2 == null) {
-                    yvaVar2 = new yva();
-                    this.a.put(context, yvaVar2);
-                }
-                yvaVar2.a(i2, colorStateList2);
-            }
-            colorStateList = colorStateList2;
-        }
-        return colorStateList;
-    }
-
-    public final Drawable k(Context context, int i2) {
-        int next;
-        kta ktaVar = this.b;
-        if (ktaVar != null && !ktaVar.isEmpty()) {
-            yva yvaVar = this.c;
-            if (yvaVar != null) {
-                String str = (String) kqd.a(yvaVar, i2);
-                if (!"appcompat_skip_skip".equals(str)) {
-                    if (str != null && this.b.get(str) == null) {
-                        return null;
-                    }
-                } else {
-                    return null;
-                }
-            } else {
-                this.c = new yva();
-            }
-            TypedValue typedValue = this.e;
-            if (typedValue == null) {
-                typedValue = new TypedValue();
-                this.e = typedValue;
-            }
-            Resources resources = context.getResources();
-            resources.getValue(i2, typedValue, true);
-            long j2 = (typedValue.assetCookie << 32) | typedValue.data;
-            Drawable e = e(context, j2);
-            if (e != null) {
-                return e;
-            }
-            CharSequence charSequence = typedValue.string;
-            if (charSequence != null && charSequence.toString().endsWith(".xml")) {
-                try {
-                    XmlResourceParser xml = resources.getXml(i2);
-                    AttributeSet asAttributeSet = Xml.asAttributeSet(xml);
-                    do {
-                        next = xml.next();
-                        if (next == 2) {
-                            String name = xml.getName();
-                            this.c.a(i2, name);
-                            wk9 wk9Var = (wk9) this.b.get(name);
-                            if (wk9Var != null) {
-                                e = wk9Var.a(context, xml, asAttributeSet, context.getTheme());
-                            }
-                            if (e != null) {
-                                e.setChangingConfigurations(typedValue.changingConfigurations);
-                                b(context, j2, e);
-                            }
-                        }
-                    } while (next != 1);
-                    throw new XmlPullParserException("No start tag found");
-                } catch (Exception e2) {
-                    Log.e("ResourceManagerInternal", "Exception while inflating drawable", e2);
-                }
-            }
-            if (e == null) {
-                this.c.a(i2, "appcompat_skip_skip");
-            }
-            return e;
-        }
-        return null;
-    }
-
-    public final synchronized void l(wp wpVar) {
-        this.g = wpVar;
-    }
-
-    public final android.graphics.drawable.Drawable m(android.content.Context r9, int r10, boolean r11, android.graphics.drawable.Drawable r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xk9.m(android.content.Context, int, boolean, android.graphics.drawable.Drawable):android.graphics.drawable.Drawable");
+    @Override
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        return new yk9(i, iwbVar, context);
     }
 }

@@ -1,32 +1,44 @@
 package defpackage;
-public enum uv8 {
-    d(2131231159, 2131232518, "MESSAGE"),
-    e(2131231160, 2131232519, "NOTIFICATION_MUTE"),
-    f(2131231166, 2131232524, "NOTIFICATION_UNMUTE"),
-    h(2131231159, 2131232518, "DISCUSS"),
-    n(2131231222, 2131231510, "GIFT"),
-    r(2131230863, 2131232371, "SHARE"),
-    s(2131231156, 2131232515, "CALL"),
-    w(2131231167, 2131232525, "VIDEO"),
-    x(2131231158, 2131232517, "JOIN"),
-    y(2131232699, 2131232341, "REPORT"),
-    E(2131231627, 2131231627, "LEAVE"),
-    F(2131231640, 2131231640, "VOICE_CHAT"),
-    G(2131231640, 2131231640, "STREAM"),
-    H(2131231165, 2131232523, "STORY"),
-    I(2131231164, 2131232522, "STOP"),
-    J(2131231161, 2131232520, "SET_PHOTO"),
-    EF16(2131231157, 2131232516, "EDIT_USERNAME"),
-    K(2131231157, 2131232516, "EDIT_INFO"),
-    L(2131231163, 2131232521, "SETTINGS");
-    
-    public final int a;
-    public final int b;
-    public final int c;
 
-    uv8(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Iterator;
+public final class uv8 implements py4, xe9, zh5 {
+    public final xv8 a;
+
+    public uv8(xv8 xv8Var) {
+        this.a = xv8Var;
+    }
+
+    @Override
+    public final void a(ArrayList arrayList, boolean z, boolean z2) {
+        Iterator it = arrayList.iterator();
+        if (!it.hasNext()) {
+            this.a.a0();
+        } else {
+            Long l = (Long) it.next();
+            throw null;
+        }
+    }
+
+    @Override
+    public final boolean d(int i, View view) {
+        xv8 xv8Var = this.a;
+        if (i >= xv8Var.r && i < xv8Var.s) {
+            if (xv8Var.E) {
+                xv8Var.Z(Long.valueOf(xv8Var.getMessagesController().z0.keyAt(i - xv8Var.r)), view);
+                return true;
+            }
+            throw null;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object h(Object obj) {
+        if (((Integer) obj).intValue() != this.a.x) {
+            return null;
+        }
+        return Integer.valueOf(nwb.r1(0.12f, nwb.x0(null, nwb.p7, false)));
     }
 }

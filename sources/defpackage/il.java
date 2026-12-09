@@ -1,9 +1,8 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 import android.view.View;
-public final class il extends AnimatorListenerAdapter {
+public final class il implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
     public final View b;
 
@@ -13,16 +12,19 @@ public final class il extends AnimatorListenerAdapter {
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
             case 0:
-                this.b.setTranslationX(0.0f);
-                return;
-            case 1:
-                ul.D2(this.b);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                double sin = Math.sin(floatValue * 3.141592653589793d * 4.0d);
+                view.setTranslationX((float) (sin * (1.0f - floatValue) * floatValue * 4.0f * bm.M(4.0f)));
                 return;
             default:
-                ul.D2(this.b);
+                float sin2 = (((float) Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d)) * 0.03f) + 1.0f;
+                view.setScaleX(sin2);
+                view.setScaleY(sin2);
                 return;
         }
     }

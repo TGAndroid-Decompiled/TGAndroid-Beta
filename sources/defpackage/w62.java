@@ -1,97 +1,79 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ObjectAnimator;
-import android.view.View;
-import android.widget.ImageView;
+import java.util.HashMap;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class w62 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ChatAttachAlertPhotoLayout b;
+import org.telegram.ui.PhotoViewer;
+public final class w62 implements glc {
+    public final byte a = 1;
+    public final boolean b;
+    public final boolean c;
+    public final int d;
+    public final k72 e;
 
-    public w62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
-        this.a = b;
-        this.b = chatAttachAlertPhotoLayout;
+    public w62(c72 c72Var, boolean z, boolean z2, int i) {
+        this.e = c72Var;
+        this.b = z;
+        this.c = z2;
+        this.d = i;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void a(Object obj) {
         int i;
         byte b = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        k72 k72Var = this.e;
         switch (b) {
             case 0:
-                ImageView imageView = chatAttachAlertPhotoLayout.D0;
-                h72 h72Var = chatAttachAlertPhotoLayout.e0;
-                if (h72Var != null && h72Var.isFrontface()) {
-                    i = 2131230932;
-                } else {
-                    i = 2131230933;
+                Long l = (Long) obj;
+                f32 f32Var = ((e72) k72Var).b.d;
+                if (f32Var != null) {
+                    f32Var.M2 = true;
                 }
-                imageView.setImageResource(i);
-                ObjectAnimator.ofFloat(imageView, View.SCALE_X, 1.0f).setDuration(100L).start();
-                return;
-            case 1:
-                chatAttachAlertPhotoLayout.y0 = null;
-                return;
-            case 2:
-                chatAttachAlertPhotoLayout.u1.e();
-                chatAttachAlertPhotoLayout.p0 = false;
-                h72 h72Var2 = chatAttachAlertPhotoLayout.e0;
-                if (h72Var2 != null) {
-                    h72Var2.invalidateOutline();
-                    chatAttachAlertPhotoLayout.e0.invalidate();
-                }
-                if (chatAttachAlertPhotoLayout.n0) {
-                    chatAttachAlertPhotoLayout.d.d3.e0();
-                }
-                h72 h72Var3 = chatAttachAlertPhotoLayout.e0;
-                if (h72Var3 != null) {
-                    h72Var3.setSystemUiVisibility(1028);
-                }
-                x62 x62Var = chatAttachAlertPhotoLayout.Q;
-                if (x62Var != null) {
-                    x62Var.invalidate();
-                    return;
-                }
+                f32Var.d3.x0(7, true, this.b, this.d, 0, 0L, f32Var.w0(), this.c, l.longValue());
+                HashMap hashMap = ChatAttachAlertPhotoLayout.L1;
+                hashMap.clear();
+                ChatAttachAlertPhotoLayout.K1.clear();
+                ChatAttachAlertPhotoLayout.M1.clear();
+                hashMap.clear();
+                PhotoViewer.r0();
+                PhotoViewer.r0().B(PhotoViewer.r0().Q, false);
+                PhotoViewer.r0().v2 = true;
                 return;
             default:
-                dcd dcdVar = chatAttachAlertPhotoLayout.x0;
-                chatAttachAlertPhotoLayout.u1.e();
-                chatAttachAlertPhotoLayout.B1 = false;
-                chatAttachAlertPhotoLayout.setAlertKeepScreenOn(false);
-                chatAttachAlertPhotoLayout.setCameraOpenProgress(0.0f);
-                chatAttachAlertPhotoLayout.p0 = false;
-                x62 x62Var2 = chatAttachAlertPhotoLayout.Q;
-                if (x62Var2 != null) {
-                    x62Var2.invalidate();
+                Long l2 = (Long) obj;
+                PhotoViewer.r0();
+                PhotoViewer.r0().P = false;
+                PhotoViewer.r0().v2 = false;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((c72) k72Var).c;
+                f32 f32Var2 = chatAttachAlertPhotoLayout.d;
+                f32Var2.u4 = true;
+                f32Var2.M2 = true;
+                chatAttachAlertPhotoLayout.p0(false);
+                z22 z22Var = f32Var2.d3;
+                boolean z = this.b;
+                if (z) {
+                    i = 4;
+                } else {
+                    i = 8;
                 }
-                h72 h72Var4 = chatAttachAlertPhotoLayout.e0;
-                if (h72Var4 != null) {
-                    h72Var4.invalidateOutline();
-                    chatAttachAlertPhotoLayout.e0.invalidate();
-                }
-                chatAttachAlertPhotoLayout.n0 = false;
-                ld ldVar = chatAttachAlertPhotoLayout.v0;
-                if (ldVar != null) {
-                    ldVar.setVisibility(8);
-                }
-                if (dcdVar != null) {
-                    dcdVar.setVisibility(8);
-                    dcdVar.setTag(null);
-                }
-                x62 x62Var3 = chatAttachAlertPhotoLayout.K;
-                if (x62Var3 != null) {
-                    x62Var3.setVisibility(8);
-                }
-                h72 h72Var5 = chatAttachAlertPhotoLayout.e0;
-                if (h72Var5 != null) {
-                    h72Var5.setFpsLimit(30);
-                    chatAttachAlertPhotoLayout.e0.setSystemUiVisibility(1024);
-                    return;
-                }
+                z22Var.x0(i, true, this.c, this.d, 0, 0L, f32Var2.w0(), z, l2.longValue());
+                ChatAttachAlertPhotoLayout.K1.clear();
+                ChatAttachAlertPhotoLayout.M1.clear();
+                ChatAttachAlertPhotoLayout.L1.clear();
+                chatAttachAlertPhotoLayout.S.f();
+                chatAttachAlertPhotoLayout.M.f();
+                f32Var2.W(true);
+                PhotoViewer.r0();
+                PhotoViewer.r0().B(PhotoViewer.r0().Q, false);
+                PhotoViewer.r0().v2 = true;
                 return;
         }
+    }
+
+    public w62(e72 e72Var, boolean z, int i, boolean z2) {
+        this.e = e72Var;
+        this.b = z;
+        this.d = i;
+        this.c = z2;
     }
 }

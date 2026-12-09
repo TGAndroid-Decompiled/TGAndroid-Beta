@@ -1,20 +1,29 @@
 package defpackage;
+public final class hmd extends jr2 {
+    public final byte f;
+    public final lr2 h;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class hmd {
-    public static final int a = 0;
-
-    static {
-        hmd.class.getClassLoader();
+    public hmd(lr2 lr2Var, byte b) {
+        super(lr2Var, (char) 0);
+        this.f = b;
+        this.h = lr2Var;
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override
+    public final Object b(int i) {
+        byte b = this.f;
+        lr2 lr2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = lr2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new hnd(lr2Var, i);
+            default:
+                Object[] objArr2 = lr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

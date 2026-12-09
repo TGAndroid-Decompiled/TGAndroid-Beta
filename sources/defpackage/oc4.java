@@ -1,26 +1,12 @@
 package defpackage;
-public final class oc4 implements Runnable {
-    public final byte a;
-    public final tc4 b;
 
-    public oc4(tc4 tc4Var, byte b) {
-        this.a = b;
-        this.b = tc4Var;
-    }
+import org.telegram.tgnet.TLRPC;
+public final class oc4 {
+    public final ws5 a;
+    public final TLRPC.PhotoSize b;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        tc4 tc4Var = this.b;
-        switch (b) {
-            case 0:
-                tc4Var.U = false;
-                tc4Var.T = true;
-                tc4Var.g();
-                return;
-            default:
-                tc4Var.post(new oc4(tc4Var, (byte) 0));
-                return;
-        }
+    public oc4(ws5 ws5Var, TLRPC.PhotoSize photoSize) {
+        this.a = ws5Var;
+        this.b = photoSize;
     }
 }

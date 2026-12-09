@@ -1,101 +1,161 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
+import android.text.Html;
+import android.text.Spanned;
+import android.text.TextUtils;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class smb extends e implements ut7 {
-    public final long a;
-    public je0 b;
-    public mhc c;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class smb implements fnb {
+    public static final Pattern d = Pattern.compile("\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*-->\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*");
+    public static final Pattern e = Pattern.compile("\\{\\\\.*?\\}");
+    public final StringBuilder a = new StringBuilder();
+    public final ArrayList b = new ArrayList();
+    public final z58 c = new z58();
 
-    public smb(long j) {
-        super(null);
-        this.a = j;
+    public static defpackage.v63 a(android.text.Spanned r21, java.lang.String r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.smb.a(android.text.Spanned, java.lang.String):v63");
     }
 
-    public final void Z(ArrayList arrayList, hhc hhcVar) {
-        mu0 e = ou0.g(this.currentAccount).e(this.a);
-        ArrayList arrayList2 = e.e;
-        for (int i = 0; i < arrayList2.size(); i++) {
-            Object obj = arrayList2.get(i);
-            int i2 = qh1.b;
-            yfc L = yfc.L(qh1.class);
-            L.H = obj;
-            L.s = false;
-            arrayList.add(L);
+    public static long b(Matcher matcher, int i) {
+        long j;
+        String group = matcher.group(i + 1);
+        if (group != null) {
+            j = Long.parseLong(group) * 3600000;
+        } else {
+            j = 0;
         }
-        if (e.h) {
-            arrayList.add(yfc.p(29));
-            arrayList.add(yfc.p(29));
-            arrayList.add(yfc.p(29));
+        String group2 = matcher.group(i + 2);
+        group2.getClass();
+        long parseLong = (Long.parseLong(group2) * 60000) + j;
+        String group3 = matcher.group(i + 3);
+        group3.getClass();
+        long parseLong2 = (Long.parseLong(group3) * 1000) + parseLong;
+        String group4 = matcher.group(i + 4);
+        if (group4 != null) {
+            parseLong2 += Long.parseLong(group4);
         }
-    }
-
-    public final void a0(yfc yfcVar) {
-        Object obj = yfcVar.H;
-        if (obj instanceof TL_payments.starRefProgram) {
-            uh1.J0(getParentActivity(), this.currentAccount, (TL_payments.starRefProgram) obj, this.a, this.resourceProvider, false);
-        }
+        return parseLong2 * 1000;
     }
 
     @Override
-    public final View createView(Context context) {
-        a aVar = this.actionBar;
-        je0 je0Var = new je0(false);
-        this.b = je0Var;
-        aVar.setBackButtonDrawable(je0Var);
-        this.b.k = 240.0f;
-        this.actionBar.setActionBarMenuOnItemClick(new qu8(this, (byte) 18));
-        qwb.h(svb.d6, null, this.actionBar);
-        a aVar2 = this.actionBar;
-        int i = svb.G6;
-        qwb.l(aVar2, 1, i, null);
-        qwb.b(this.actionBar, i, null, true);
-        qwb.l(this.actionBar, 3, svb.z8, null);
-        qwb.l(this.actionBar, 5, i, null);
-        this.actionBar.setTitle(fg6.M0(2131752439, null));
-        kua kuaVar = new kua(context, null);
-        mhc mhcVar = new mhc(this, new x6b(this, (byte) 4), new rqa(this, (byte) 23), null);
-        this.c = mhcVar;
-        kuaVar.addView(mhcVar, n0f.e(-1, -1, 119));
-        this.fragmentView = kuaVar;
-        return kuaVar;
+    public final vmb h(int i, int i2, byte[] bArr) {
+        return op9.c(this, bArr, i2);
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        mhc mhcVar;
-        if (i == yt7.O3 && ((Long) objArr[0]).longValue() == this.a && (mhcVar = this.c) != null && (mhcVar.getAdapter() instanceof hhc)) {
-            ((hhc) this.c.getAdapter()).O(true);
+    public final void m(byte[] bArr, int i, int i2, enb enbVar, uv2 uv2Var) {
+        ArrayList arrayList;
+        String n;
+        String str;
+        smb smbVar = this;
+        long j = enbVar.a;
+        z58 z58Var = smbVar.c;
+        z58Var.L(i + i2, bArr);
+        z58Var.N(i);
+        Charset J = z58Var.J();
+        if (J == null) {
+            J = StandardCharsets.UTF_8;
         }
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        if (getLastStoryViewer() == null || getLastStoryViewer().H0) {
-            int x0 = svb.x0(null, svb.d6, false);
-            if (this.actionBar.C()) {
-                x0 = svb.x0(null, svb.w8, false);
+        long j2 = -9223372036854775807L;
+        if (j != -9223372036854775807L && enbVar.b) {
+            arrayList = new ArrayList();
+        } else {
+            arrayList = null;
+        }
+        while (true) {
+            String n2 = z58Var.n(J);
+            if (n2 == null) {
+                break;
+            } else if (!n2.isEmpty()) {
+                try {
+                    Integer.parseInt(n2);
+                    n = z58Var.n(J);
+                } catch (NumberFormatException unused) {
+                    ood.f("SubripParser", "Skipping invalid index: ".concat(n2));
+                }
+                if (n == null) {
+                    ood.f("SubripParser", "Unexpected end");
+                    break;
+                }
+                Matcher matcher = d.matcher(n);
+                if (matcher.matches()) {
+                    long b = b(matcher, 1);
+                    long b2 = b(matcher, 6);
+                    StringBuilder sb = smbVar.a;
+                    sb.setLength(0);
+                    long j3 = j2;
+                    ArrayList arrayList2 = smbVar.b;
+                    arrayList2.clear();
+                    for (String n3 = z58Var.n(J); !TextUtils.isEmpty(n3); n3 = z58Var.n(J)) {
+                        if (sb.length() > 0) {
+                            sb.append("<br>");
+                        }
+                        String trim = n3.trim();
+                        StringBuilder sb2 = new StringBuilder(trim);
+                        Matcher matcher2 = e.matcher(trim);
+                        int i3 = 0;
+                        while (matcher2.find()) {
+                            String group = matcher2.group();
+                            arrayList2.add(group);
+                            int start = matcher2.start() - i3;
+                            int length = group.length();
+                            sb2.replace(start, start + length, "");
+                            i3 += length;
+                            j = j;
+                        }
+                        sb.append(sb2.toString());
+                    }
+                    long j4 = j;
+                    Spanned fromHtml = Html.fromHtml(sb.toString());
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < arrayList2.size()) {
+                            str = (String) arrayList2.get(i4);
+                            if (str.matches("\\{\\\\an[1-9]\\}")) {
+                                break;
+                            }
+                            i4++;
+                        } else {
+                            str = null;
+                            break;
+                        }
+                    }
+                    if (j4 != j3 && b2 < j4) {
+                        if (arrayList != null) {
+                            arrayList.add(new y63(b, b2 - b, cu5.u(a(fromHtml, str))));
+                        }
+                    } else {
+                        uv2Var.accept(new y63(b, b2 - b, cu5.u(a(fromHtml, str))));
+                    }
+                    smbVar = this;
+                    j2 = j3;
+                    j = j4;
+                } else {
+                    ood.f("SubripParser", "Skipping invalid timing: ".concat(n));
+                    smbVar = this;
+                }
             }
-            if (qo2.h(x0) > 0.699999988079071d) {
-                return true;
+        }
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i5 = 0;
+            while (i5 < size) {
+                Object obj = arrayList.get(i5);
+                i5++;
+                uv2Var.accept((y63) obj);
             }
         }
-        return false;
     }
 
     @Override
-    public final boolean onFragmentCreate() {
-        yt7.f(this.currentAccount).b(this, yt7.O3);
-        return super.onFragmentCreate();
+    public final int r() {
+        return 1;
     }
 
     @Override
-    public final void onFragmentDestroy() {
-        yt7.f(this.currentAccount).n(this, yt7.O3);
-        super.onFragmentDestroy();
+    public final void reset() {
     }
 }

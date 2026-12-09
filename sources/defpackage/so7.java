@@ -1,10 +1,13 @@
 package defpackage;
-public final class so7 {
-    public final int a;
-    public final int b;
 
-    public so7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
+import android.text.Layout;
+import android.view.View;
+public interface so7 {
+    Layout a();
+
+    boolean e();
+
+    View f();
+
+    String g();
 }

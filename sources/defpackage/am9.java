@@ -1,315 +1,476 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.res.Resources;
 import android.graphics.Paint;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.TextureView;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.view.inputmethod.InputMethodSubtype;
 import android.widget.FrameLayout;
-import java.io.Serializable;
-import java.util.function.IntSupplier;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.tl.TL_iv;
-import org.webrtc.FrameDecryptor;
-import org.webrtc.FrameEncryptor;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpParameters;
-import org.webrtc.RtpReceiver;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
-public final class am9 implements dw3, nm9, kkc, rl3, td, t5a, xs9, fh0, qm0, xr5, NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeDisposer, sd9, th9, rd9, ceb, ki2, ek7 {
-    public final byte a;
-    public final Object b;
+import j$.util.Collection;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+public final class am9 extends e implements zu7 {
+    public static boolean s;
+    public static HashSet w;
+    public f56 a;
+    public hf9 b;
+    public f56 c;
+    public n54 d;
+    public int e;
+    public ArrayList f;
+    public ArrayList h;
+    public HashSet n;
+    public HashSet r;
 
-    public am9(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public am9() {
+        super(null);
+        this.e = -1;
     }
 
-    @Override
-    public final boolean F() {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final void a(String str) {
-        oqa oqaVar = ((ona) this.b).d;
-        oqa.b(oqaVar).q(oqaVar.m1, str, new hna(oqaVar, (byte) 1));
-    }
-
-    @Override
-    public final void b() {
-        tla tlaVar = (tla) this.b;
-        float progress = 1.0f - (tlaVar.d.getProgress() * 0.143f);
-        gf0 gf0Var = tlaVar.a;
-        gf0Var.setScaleX(progress);
-        gf0Var.setScaleY(progress);
-        tlaVar.invalidate();
-    }
-
-    @Override
-    public final void c(float r19, float r20, int r21, android.view.View r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.am9.c(float, float, int, android.view.View):void");
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$setParameters$4;
-        Boolean lambda$setDirection$5;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 17:
-                lambda$setParameters$4 = RtpSender.lambda$setParameters$4((RtpParameters) obj, j);
-                return lambda$setParameters$4;
-            default:
-                lambda$setDirection$5 = RtpTransceiver.lambda$setDirection$5((RtpTransceiver.RtpTransceiverDirection) obj, j);
-                return lambda$setDirection$5;
-        }
-    }
-
-    @Override
-    public final boolean d(int i, View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 21:
-                c3a c3aVar = (c3a) obj;
-                ry0 ry0Var = c3aVar.c;
-                k97 E = ry0Var.E(i);
-                c3a c3aVar2 = (c3a) ry0Var.d;
-                if (E == null) {
-                    return false;
-                }
-                if (!c3aVar.J.v()) {
-                    c3aVar.J.i();
-                    ry0Var.m(0, c3aVar2.r);
-                }
-                if (c3aVar.J.v()) {
-                    c3aVar.J.o(E, view, 0);
-                    if (!c3aVar.J.v()) {
-                        ry0Var.m(0, c3aVar2.r);
-                    }
-                    yj4 yj4Var = c3aVar.K;
-                    int f1 = E.f1();
-                    yj4Var.a = k97.B0(E.k);
-                    yj4Var.b = f1;
-                }
-                return true;
-            default:
-                return ((n9a) obj).U0(i, view);
-        }
-    }
-
-    @Override
-    public final void dispose(long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 18:
-                ((RtpSender) obj).lambda$dispose$8(j);
-                return;
-            default:
-                ((RtpTransceiver) obj).lambda$dispose$10(j);
-                return;
-        }
-    }
-
-    @Override
-    public final sy5 e(en9 en9Var) {
-        return sy5.K((yn9) ((n59) this.b).b, en9Var);
-    }
-
-    @Override
-    public final void f(float f) {
-        k97 k97Var = ((br9) this.b).Z;
-        if (k97Var == null) {
+    public static void Z(boolean z) {
+        boolean z2 = xi7.e1().getBoolean("translate_button_restricted_languages_changed", false);
+        if (xi7.e1().getInt("translate_button_restricted_languages_version", 0) == 2 && (!z || z2)) {
             return;
         }
-        k97Var.b0 = f;
-        MediaController.z().k0(k97Var, f);
-    }
-
-    @Override
-    public final void h(boolean z) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 26:
-                bba bbaVar = (bba) obj;
-                if (bbaVar != null) {
-                    bbaVar.c();
-                    return;
+        jn0 jn0Var = new jn0((byte) 24);
+        final HashSet hashSet = new HashSet();
+        Utilities.u(0, new glc() {
+            @Override
+            public final void a(Object obj) {
+                byte b = r2;
+                HashSet hashSet2 = hashSet;
+                Runnable runnable = (Runnable) obj;
+                switch (b) {
+                    case 0:
+                        try {
+                            String str = kh6.D0().B.f;
+                            if (dcc.F0(str, null, null, false) != null) {
+                                hashSet2.add(str);
+                            }
+                        } catch (Exception e) {
+                            mf4.g(e, true);
+                        }
+                        runnable.run();
+                        return;
+                    case 1:
+                        try {
+                            String language = Resources.getSystem().getConfiguration().locale.getLanguage();
+                            if (dcc.F0(language, null, null, false) != null) {
+                                hashSet2.add(language);
+                            }
+                        } catch (Exception e2) {
+                            mf4.g(e2, true);
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        try {
+                            InputMethodManager inputMethodManager = (InputMethodManager) a.b.getSystemService("input_method");
+                            for (InputMethodInfo inputMethodInfo : inputMethodManager.getEnabledInputMethodList()) {
+                                for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(inputMethodInfo, true)) {
+                                    if ("keyboard".equals(inputMethodSubtype.getMode())) {
+                                        String locale = inputMethodSubtype.getLocale();
+                                        if (locale != null && locale.contains("_")) {
+                                            locale = locale.split("_")[0];
+                                        }
+                                        if (dcc.F0(locale, null, null, false) != null) {
+                                            hashSet2.add(locale);
+                                        }
+                                    }
+                                }
+                            }
+                        } catch (Exception e3) {
+                            mf4.g(e3, true);
+                        }
+                        runnable.run();
+                        return;
                 }
-                return;
-            default:
-                odb odbVar = (odb) obj;
-                if (z) {
-                    odbVar.p(30, false);
-                    return;
-                }
-                return;
-        }
-    }
-
-    public final void i(int i) {
-        bm9 bm9Var = (bm9) this.b;
-        bm9Var.c = i;
-        bm9Var.e(i);
-    }
-
-    public final void j(Canvas canvas) {
-        gy9 gy9Var = (gy9) this.b;
-        Paint paint = gy9Var.K;
-        RectF rectF = gy9Var.d;
-        gy9Var.d(canvas);
-        hy9 hy9Var = gy9Var.P;
-        FrameLayout frameLayout = hy9Var.h;
-        TextureView textureView = hy9Var.n;
-        if (frameLayout.getVisibility() == 0 && frameLayout.getWidth() > 0) {
-            canvas.save();
-            canvas.translate(frameLayout.getLeft(), frameLayout.getTop());
-            canvas.concat(frameLayout.getMatrix());
-            float M = (1.0f - hy9Var.U) * ul.M(12.0f);
-            rectF.set(0.0f, 0.0f, frameLayout.getWidth(), frameLayout.getHeight());
-            canvas.clipRect(rectF);
-            paint.setColor(-16777216);
-            canvas.drawRoundRect(rectF, M, M, paint);
-            if (textureView.isAvailable() && textureView.isAttachedToWindow()) {
-                canvas.translate(textureView.getLeft(), textureView.getTop());
-                canvas.concat(textureView.getMatrix());
-                textureView.draw(canvas);
             }
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        yfc yfcVar = (yfc) obj;
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        if (((op9[]) this.b)[0] != null && (view instanceof kt9)) {
-            ((kt9) view).A();
-        }
-    }
-
-    @Override
-    public final int l(nvb nvbVar, boolean z) {
-        return ((IntSupplier) this.b).getAsInt();
-    }
-
-    @Override
-    public final void m(long j, r48 r48Var) {
-        a4e.a(j, r48Var, ((r6a) this.b).c);
-    }
-
-    @Override
-    public final void n() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 1:
-                sm9 sm9Var = (sm9) obj;
-                en9 en9Var = sm9Var.d;
-                ql0 ql0Var = sm9Var.f;
-                if (ql0Var != null) {
-                    ql0Var.s = true;
-                    ql0Var.r = en9Var.r2;
+        }, new glc() {
+            @Override
+            public final void a(Object obj) {
+                byte b = r2;
+                HashSet hashSet2 = hashSet;
+                Runnable runnable = (Runnable) obj;
+                switch (b) {
+                    case 0:
+                        try {
+                            String str = kh6.D0().B.f;
+                            if (dcc.F0(str, null, null, false) != null) {
+                                hashSet2.add(str);
+                            }
+                        } catch (Exception e) {
+                            mf4.g(e, true);
+                        }
+                        runnable.run();
+                        return;
+                    case 1:
+                        try {
+                            String language = Resources.getSystem().getConfiguration().locale.getLanguage();
+                            if (dcc.F0(language, null, null, false) != null) {
+                                hashSet2.add(language);
+                            }
+                        } catch (Exception e2) {
+                            mf4.g(e2, true);
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        try {
+                            InputMethodManager inputMethodManager = (InputMethodManager) a.b.getSystemService("input_method");
+                            for (InputMethodInfo inputMethodInfo : inputMethodManager.getEnabledInputMethodList()) {
+                                for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(inputMethodInfo, true)) {
+                                    if ("keyboard".equals(inputMethodSubtype.getMode())) {
+                                        String locale = inputMethodSubtype.getLocale();
+                                        if (locale != null && locale.contains("_")) {
+                                            locale = locale.split("_")[0];
+                                        }
+                                        if (dcc.F0(locale, null, null, false) != null) {
+                                            hashSet2.add(locale);
+                                        }
+                                    }
+                                }
+                            }
+                        } catch (Exception e3) {
+                            mf4.g(e3, true);
+                        }
+                        runnable.run();
+                        return;
                 }
-                if (ql0Var != null) {
-                    TL_iv.PageBlock pageBlock = ql0Var.b;
-                    if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                        ((TL_iv.pageBlockDetails) pageBlock).title = mt9.f(en9Var.getText());
+            }
+        }, new glc() {
+            @Override
+            public final void a(Object obj) {
+                byte b = r2;
+                HashSet hashSet2 = hashSet;
+                Runnable runnable = (Runnable) obj;
+                switch (b) {
+                    case 0:
+                        try {
+                            String str = kh6.D0().B.f;
+                            if (dcc.F0(str, null, null, false) != null) {
+                                hashSet2.add(str);
+                            }
+                        } catch (Exception e) {
+                            mf4.g(e, true);
+                        }
+                        runnable.run();
+                        return;
+                    case 1:
+                        try {
+                            String language = Resources.getSystem().getConfiguration().locale.getLanguage();
+                            if (dcc.F0(language, null, null, false) != null) {
+                                hashSet2.add(language);
+                            }
+                        } catch (Exception e2) {
+                            mf4.g(e2, true);
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        try {
+                            InputMethodManager inputMethodManager = (InputMethodManager) a.b.getSystemService("input_method");
+                            for (InputMethodInfo inputMethodInfo : inputMethodManager.getEnabledInputMethodList()) {
+                                for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(inputMethodInfo, true)) {
+                                    if ("keyboard".equals(inputMethodSubtype.getMode())) {
+                                        String locale = inputMethodSubtype.getLocale();
+                                        if (locale != null && locale.contains("_")) {
+                                            locale = locale.split("_")[0];
+                                        }
+                                        if (dcc.F0(locale, null, null, false) != null) {
+                                            hashSet2.add(locale);
+                                        }
+                                    }
+                                }
+                            }
+                        } catch (Exception e3) {
+                            mf4.g(e3, true);
+                        }
+                        runnable.run();
+                        return;
+                }
+            }
+        }, new u75(jn0Var, hashSet, (byte) 27));
+    }
+
+    public static void a0() {
+        s = false;
+        xi7.e1().edit().remove("translate_button_restricted_languages_changed").remove("translate_button_restricted_languages_version").remove("translate_button_restricted_languages").apply();
+        Z(false);
+    }
+
+    public static HashSet c0() {
+        if (!s) {
+            HashSet hashSet = null;
+            Set<String> stringSet = xi7.e1().getStringSet("translate_button_restricted_languages", null);
+            if (stringSet != null) {
+                hashSet = new HashSet(stringSet);
+            }
+            w = hashSet;
+            s = true;
+        }
+        HashSet hashSet2 = w;
+        if (hashSet2 == null) {
+            HashSet hashSet3 = new HashSet(j2f.a(1));
+            Collections.addAll(hashSet3, kh6.D0().B.f);
+            w = hashSet3;
+            return hashSet3;
+        }
+        return hashSet2;
+    }
+
+    public static void f0(HashSet hashSet, Boolean bool) {
+        w = hashSet;
+        s = true;
+        SharedPreferences.Editor edit = xi7.e1().edit();
+        if (hashSet == null) {
+            edit.remove("translate_button_restricted_languages");
+        } else {
+            edit.putStringSet("translate_button_restricted_languages", hashSet);
+        }
+        if (bool == null) {
+            edit.remove("translate_button_restricted_languages_changed");
+        } else if (bool.booleanValue()) {
+            edit.putBoolean("translate_button_restricted_languages_changed", true);
+        }
+        edit.apply();
+    }
+
+    @Override
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(nwb.A6));
+        hashSet.add(Integer.valueOf(nwb.G6));
+        hashSet.add(Integer.valueOf(nwb.d7));
+        hashSet.add(Integer.valueOf(nwb.i6));
+        hashSet.add(Integer.valueOf(nwb.t8));
+        hashSet.add(Integer.valueOf(nwb.A8));
+        hashSet.add(Integer.valueOf(nwb.v8));
+        hashSet.add(Integer.valueOf(nwb.s8));
+        hashSet.add(Integer.valueOf(nwb.d6));
+    }
+
+    public final void b0() {
+        this.h = ndc.n();
+        String str = kh6.D0().B.f;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList(this.n);
+        fdc fdcVar = null;
+        int i = 0;
+        while (i < this.h.size()) {
+            fdc fdcVar2 = (fdc) this.h.get(i);
+            if (TextUtils.equals(fdcVar2.a, str)) {
+                arrayList2.remove(fdcVar2.a);
+                this.h.remove(i);
+                i--;
+                fdcVar = fdcVar2;
+            } else if (this.n.contains(fdcVar2.a)) {
+                arrayList.add(fdcVar2);
+                arrayList2.remove(fdcVar2.a);
+                this.h.remove(i);
+                i--;
+            }
+            i++;
+        }
+        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+            ?? obj = new Object();
+            String str2 = (String) arrayList2.get(i2);
+            obj.a = str2;
+            String upperCase = str2.toUpperCase();
+            obj.b = upperCase;
+            obj.c = upperCase;
+            obj.d = obj.a.toLowerCase();
+            arrayList.add(obj);
+        }
+        this.e = 0;
+        this.h.addAll(0, arrayList);
+        int size = arrayList.size() + this.e;
+        this.e = size;
+        if (fdcVar != null) {
+            this.h.add(0, fdcVar);
+            size = this.e + 1;
+            this.e = size;
+        }
+        if (size <= 0) {
+            this.e = -1;
+        }
+    }
+
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        this.simpleActionBar.setTitle(kh6.M0(2131751316, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new vv8(this, (byte) 9));
+        eua a = this.simpleActionBar.E().a(0, 2131232512);
+        a.N();
+        a.E0 = new z20(this, (byte) 21);
+        a.setSearchFieldHint(kh6.M0(2131745500, null));
+        this.a = new f56(this, context, false, (byte) 1);
+        this.c = new f56(this, context, true, (byte) 1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        n54 n54Var = new n54(context, null);
+        this.d = n54Var;
+        n54Var.setText(kh6.M0(2131747837, null));
+        this.d.c();
+        this.d.setShowAtCenter(true);
+        hf9 hf9Var = new hf9(context, null);
+        this.b = hf9Var;
+        hf9Var.y1();
+        this.b.setEmptyView(this.d);
+        this.b.setSectionsDrawBackground(true);
+        this.b.setLayoutManager(new ra6(1, false));
+        this.b.setVerticalScrollBarEnabled(false);
+        this.b.setAdapter(this.a);
+        frameLayout.addView(this.b, k1f.c(-1.0f, -1));
+        frameLayout.addView(this.d, k1f.c(-1.0f, -1));
+        this.b.setOnItemClickListener(new lb9(this, (byte) 3));
+        this.b.setOnScrollListener(new no7(this, (byte) 16));
+        return this.fragmentView;
+    }
+
+    public final void d0(int i, View view) {
+        boolean z;
+        fdc fdcVar;
+        ArrayList arrayList;
+        if (getParentActivity() != null && this.parentLayout != null && (view instanceof ltb)) {
+            int i2 = 0;
+            if (this.b.getAdapter() == this.c) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z && (arrayList = this.f) != null) {
+                fdcVar = (fdc) arrayList.get(i);
+            } else {
+                int i3 = this.e;
+                if (i3 >= 0 && i > i3) {
+                    i--;
+                }
+                if (i >= 0 && i < this.h.size()) {
+                    fdcVar = (fdc) this.h.get(i);
+                } else {
+                    fdcVar = null;
+                }
+            }
+            if (fdcVar != null && fdcVar.a != null) {
+                hh6 hh6Var = kh6.D0().B;
+                String str = fdcVar.a;
+                boolean contains = this.r.contains(str);
+                HashSet hashSet = this.r;
+                if (contains) {
+                    Collection.EL.removeIf(hashSet, new d56(str, (byte) 2));
+                } else {
+                    hashSet.add(str);
+                }
+                if (this.r.size() == 1 && this.r.contains(hh6Var.f)) {
+                    f0(null, null);
+                } else {
+                    f0(this.r, Boolean.TRUE);
+                }
+                if (z) {
+                    int i4 = 0;
+                    while (i2 < this.f.size()) {
+                        if (TextUtils.equals(str, ((fdc) this.f.get(i2)).a)) {
+                            e0(i4);
+                        }
+                        i2++;
+                        i4++;
+                    }
+                } else {
+                    int i5 = 0;
+                    while (i2 < this.h.size()) {
+                        if (i5 == this.e) {
+                            i5++;
+                        }
+                        if (TextUtils.equals(str, ((fdc) this.h.get(i2)).a)) {
+                            e0(i5);
+                        }
+                        i2++;
+                        i5++;
                     }
                 }
-                xo9 xo9Var = sm9Var.h;
-                if (xo9Var != null && sm9Var.f != null) {
-                    xo9Var.a.d4();
-                    return;
-                }
-                return;
-            case 7:
-                ((os9) obj).g();
-                return;
-            default:
-                ws9 ws9Var = (ws9) obj;
-                ql0 ql0Var2 = ws9Var.a;
-                if (ql0Var2 != null) {
-                    ql0Var2.s = true;
-                    ql0Var2.r = ws9Var.r.r2;
-                }
-                ws9Var.w();
-                wo9 wo9Var = ws9Var.F;
-                if (wo9Var != null && ws9Var.a != null) {
-                    wo9Var.a.d4();
-                    return;
-                }
-                return;
+                xi7.s1(this.currentAccount).l4.g();
+            }
         }
     }
 
     @Override
-    public final boolean o0(View view) {
-        return false;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == dv7.D4 && this.a != null) {
+            b0();
+            this.a.f();
+        }
     }
 
-    @Override
-    public final void r(wd wdVar, int i) {
-        ((hg7) this.b).run();
-    }
-
-    @Override
-    public final void run(long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 15:
-                RtpReceiver.lambda$setFrameDecryptor$5((FrameDecryptor) obj, j);
+    public final void e0(int i) {
+        int b;
+        mf9 adapter = this.b.getAdapter();
+        for (int i2 = 0; i2 < this.b.getChildCount(); i2++) {
+            ig9 U = this.b.U(this.b.getChildAt(i2));
+            if (U != null && (b = U.b()) != -1 && b == i) {
+                adapter.t(U, i);
                 return;
-            default:
-                RtpSender.lambda$setFrameEncryptor$7((FrameEncryptor) obj, j);
-                return;
+            }
         }
     }
 
     @Override
-    public final boolean s(defpackage.xl3 r24, java.util.ArrayList r25, java.lang.CharSequence r26, boolean r27, boolean r28, int r29, int r30, defpackage.l7c r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.am9.s(xl3, java.util.ArrayList, java.lang.CharSequence, boolean, boolean, int, int, l7c):boolean");
+    public final hf9 getListViewForSimpleGlass() {
+        return this.b;
     }
 
     @Override
-    public final boolean u(xl3 xl3Var) {
-        byte b = this.a;
-        return false;
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new nxb(this.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (mxb) null, nwb.c7));
+        arrayList.add(new nxb(this.b, 0, new Class[]{u46.class}, new String[]{"checkImage"}, (Drawable[]) null, (mxb) null, nwb.Bi));
+        return arrayList;
     }
 
     @Override
-    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        ky9 ky9Var = (ky9) this.b;
-        if (z && !z2) {
-            ky9Var.a();
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        this.n = c0();
+        this.r = c0();
+        b0();
+        kh6.D0().V0(this.currentAccount, true);
+        dv7.e().b(this, dv7.D4);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        dv7.e().n(this, dv7.D4);
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        f56 f56Var = this.a;
+        if (f56Var != null) {
+            f56Var.f();
         }
     }
 
     @Override
-    public final void g(float f) {
-    }
-
-    @Override
-    public final void t(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void D(int i, Drawable drawable) {
-    }
-
-    @Override
-    public final void Q(View view, float f, float f2) {
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

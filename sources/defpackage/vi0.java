@@ -1,38 +1,24 @@
 package defpackage;
-public final class vi0 {
-    public static final byte[] e = new byte[1792];
-    public final CharSequence a;
-    public final int b;
-    public int c;
-    public char d;
+public final class vi0 implements Runnable {
+    public final byte a;
+    public final xi0 b;
 
-    static {
-        for (int i = 0; i < 1792; i++) {
-            e[i] = Character.getDirectionality(i);
-        }
+    public vi0(xi0 xi0Var, byte b) {
+        this.a = b;
+        this.b = xi0Var;
     }
 
-    public vi0(CharSequence charSequence) {
-        this.a = charSequence;
-        this.b = charSequence.length();
-    }
-
-    public final byte a() {
-        CharSequence charSequence = this.a;
-        char charAt = charSequence.charAt(this.c - 1);
-        this.d = charAt;
-        boolean isLowSurrogate = Character.isLowSurrogate(charAt);
-        int i = this.c;
-        if (isLowSurrogate) {
-            int codePointBefore = Character.codePointBefore(charSequence, i);
-            this.c -= Character.charCount(codePointBefore);
-            return Character.getDirectionality(codePointBefore);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        xi0 xi0Var = this.b;
+        switch (b) {
+            case 0:
+                xi0Var.a(null, false);
+                return;
+            default:
+                xi0Var.b(true);
+                return;
         }
-        this.c = i - 1;
-        char c = this.d;
-        if (c < 1792) {
-            return e[c];
-        }
-        return Character.getDirectionality(c);
     }
 }

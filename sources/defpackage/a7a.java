@@ -1,39 +1,22 @@
 package defpackage;
-
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLRPC;
-public final class a7a implements mkc {
-    public final byte a;
-    public final LinkedHashSet b;
-    public final Runnable c;
-
-    public a7a(LinkedHashSet linkedHashSet, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = linkedHashSet;
-        this.c = runnable;
+public final class a7a extends yd0 implements b7a {
+    @Override
+    public final long a() {
+        return -1L;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        LinkedHashSet linkedHashSet = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                if (arrayList != null) {
-                    linkedHashSet.addAll(arrayList);
-                }
-                runnable.run();
-                return;
-            default:
-                TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) obj;
-                if (tL_emojiList != null) {
-                    linkedHashSet.addAll(tL_emojiList.document_id);
-                }
-                runnable.run();
-                return;
-        }
+    public final long b() {
+        return 0L;
+    }
+
+    @Override
+    public final long e(long j) {
+        return 0L;
+    }
+
+    @Override
+    public final int g() {
+        return -2147483647;
     }
 }

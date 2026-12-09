@@ -1,40 +1,53 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class x4a implements Runnable {
-    public final byte a;
-    public final z4a b;
-    public final ArrayList c;
+import android.app.Activity;
+public final class x4a extends kbb {
+    public final byte L;
+    public final il3 M;
 
-    public x4a(z4a z4aVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = z4aVar;
-        this.c = arrayList;
+    public x4a(il3 il3Var, Activity activity, bo4 bo4Var, byte b) {
+        super(activity, bo4Var, 1, null);
+        this.L = b;
+        this.M = il3Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        z4a z4aVar = this.b;
+    public final void setVisibility(int i) {
+        byte b = this.L;
+        il3 il3Var = this.M;
         switch (b) {
             case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    k97 k97Var = new k97(z4aVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
-                    k97Var.C0 = true;
-                    z4aVar.getSendMessagesHelper().j0(0L, k97Var, true);
+                if (il3Var.P0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
                 }
-                return;
+            case 1:
+                if (il3Var.P0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
+            case 2:
+                if (il3Var.P0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
             default:
-                z4aVar.getClass();
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    k97 k97Var2 = (k97) z4aVar.getMessagesController().V.f(((Long) arrayList.get(i2)).longValue());
-                    if (k97Var2 != null) {
-                        k97Var2.Z = true;
-                    }
+                if (il3Var.P0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
                 }
-                return;
         }
     }
 }

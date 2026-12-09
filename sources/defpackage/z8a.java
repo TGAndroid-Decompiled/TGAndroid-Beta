@@ -1,10 +1,24 @@
 package defpackage;
+public final class z8a implements Runnable {
+    public final byte a;
+    public final a00 b;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class z8a extends FrameLayout {
+    public z8a(a00 a00Var, byte b) {
+        this.a = b;
+        this.b = a00Var;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(240.0f), 1073741824));
+    public final void run() {
+        byte b = this.a;
+        a00 a00Var = this.b;
+        switch (b) {
+            case 0:
+                bm.H3(((c8a) a00Var.g2).h);
+                return;
+            default:
+                a00Var.requestFocus();
+                return;
+        }
     }
 }

@@ -1,29 +1,38 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class bdd {
-    public static final int a = 0;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import java.util.ArrayList;
+public final class bdd extends oed {
+    public final IBinder h;
+    public final tga n;
 
-    static {
-        bdd.class.getClassLoader();
+    public bdd(tga tgaVar, IBinder iBinder) {
+        this.h = iBinder;
+        this.n = tgaVar;
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override
+    public final void b() {
+        ddd dddVar = (ddd) this.n.b;
+        dddVar.n = (IInterface) dddVar.i.a(this.h);
+        med medVar = dddVar.b;
+        int i = 0;
+        medVar.b("linkToDeath", new Object[0]);
+        try {
+            dddVar.n.asBinder().linkToDeath(dddVar.k, 0);
+        } catch (RemoteException e) {
+            medVar.a(e, "linkToDeath failed", new Object[0]);
         }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
+        dddVar.g = false;
+        ArrayList arrayList = dddVar.d;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
         }
-        throw new BadParcelableException(to9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+        dddVar.d.clear();
     }
 }

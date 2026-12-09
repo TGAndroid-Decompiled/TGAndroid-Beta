@@ -1,104 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public abstract class r04 implements ut7 {
-    public final ArrayList a;
-    public ArrayList b;
-    public ArrayList[] c;
-    public final int d;
-    public boolean e = false;
-    public final t04 f;
+public final class r04 extends View {
+    public ys5[] a;
+    public hm b;
+    public bn c;
+    public ValueAnimator d;
+    public float e;
 
-    public r04(t04 t04Var, int i, ArrayList arrayList) {
-        this.f = t04Var;
-        this.d = i;
-        this.a = arrayList == null ? new ArrayList() : arrayList;
-    }
-
-    public final void a(int i, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        int i2;
-        ArrayList<Long> arrayList;
-        if (i >= 0) {
-            ArrayList[] arrayListArr = this.c;
-            if (i < arrayListArr.length) {
-                if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents != null) {
-                    arrayListArr[i] = new ArrayList();
-                    for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
-                        TLRPC.Document document = tL_messages_stickerSet.documents.get(i3);
-                        if (document == null) {
-                            this.c[i].add(null);
-                        } else {
-                            ?? obj = new Object();
-                            long j = document.id;
-                            for (int i4 = 0; i4 < tL_messages_stickerSet.packs.size() && ((arrayList = tL_messages_stickerSet.packs.get(i4).documents) == null || !arrayList.contains(Long.valueOf(j))); i4++) {
-                            }
-                            obj.a = tL_messages_stickerSet;
-                            obj.b = document.id;
-                            this.c[i].add(obj);
-                            if (this.f.x1) {
-                                TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-                                if (stickerSet != null && !stickerSet.emojis) {
-                                    i2 = 10;
-                                } else {
-                                    i2 = 16;
-                                }
-                                if (this.c[i].size() >= i2) {
-                                    return;
-                                }
-                            } else {
-                                continue;
-                            }
-                        }
-                    }
-                    return;
-                }
-                arrayListArr[i] = new ArrayList(12);
-                for (int i5 = 0; i5 < 12; i5++) {
-                    this.c[i].add(null);
-                }
+    public TLRPC.Document getDocument() {
+        bn bnVar = this.c;
+        if (bnVar != null) {
+            TLRPC.Document document = bnVar.document;
+            if (document == null) {
+                return qm.e(njc.t0, bnVar.getDocumentId());
             }
+            return document;
         }
+        return null;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TLRPC.StickerSet stickerSet;
-        ts1 ts1Var;
-        if (i == yt7.D0) {
-            for (int i3 = 0; i3 < this.b.size(); i3++) {
-                if (this.b.get(i3) == null) {
-                    yw6 d0 = yw6.d0(this.d);
-                    ArrayList arrayList = this.a;
-                    TLRPC.TL_messages_stickerSet n0 = d0.n0((TLRPC.InputStickerSet) arrayList.get(i3), true);
-                    if (this.b.size() == 1 && n0 != null && (stickerSet = n0.set) != null && !stickerSet.emojis) {
-                        t04 t04Var = this.f;
-                        t04Var.dismiss();
-                        Context context = t04Var.getContext();
-                        e eVar = t04Var.i1;
-                        TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i3);
-                        e eVar2 = t04Var.i1;
-                        if (eVar2 instanceof gw1) {
-                            ts1Var = ((gw1) eVar2).a0;
-                        } else {
-                            ts1Var = null;
-                        }
-                        new icb(context, eVar, inputStickerSet, null, ts1Var, t04Var.H0).show();
-                        return;
-                    }
-                    this.b.set(i3, n0);
-                    if (n0 != null) {
-                        a(i3, n0);
-                    }
-                }
+    public final void onMeasure(int i, int i2) {
+        setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824));
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.d) != null) {
+                valueAnimator.removeAllListeners();
+                this.d.cancel();
             }
-            t04 t04Var2 = ((f04) this).h;
-            t04Var2.D0();
-            zw zwVar = t04Var2.m1;
-            if (zwVar != null && zwVar.getAdapter() != null) {
-                zwVar.getAdapter().f();
+            if (!z) {
+                float f = this.e;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.d = ofFloat;
+                    ofFloat.addUpdateListener(new eq1(this, (byte) 24));
+                    this.d.addListener(new ni2(this, (byte) 18));
+                    k10.o(5.0f, this.d);
+                    this.d.setDuration(350L);
+                    this.d.start();
+                }
             }
         }
     }

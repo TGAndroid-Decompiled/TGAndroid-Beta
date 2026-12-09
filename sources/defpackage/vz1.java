@@ -1,295 +1,84 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
-public final class vz1 implements wj8 {
-    public boolean a;
-    public final Object b;
-    public final Object c;
-    public final ct6 d;
-    public final xz1 e;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.LaunchActivity;
+public final class vz1 implements Runnable {
+    public final pa7 a;
+    public final long b;
+    public final TL_keyboard.KeyboardButtonProto c;
+    public final pa7 d;
+    public final TLRPC.User e;
+    public final ChatActivityEnterView f;
 
-    public vz1(xz1 xz1Var, Object obj, Object obj2, ct6 ct6Var) {
-        this.e = xz1Var;
-        this.b = obj;
-        this.c = obj2;
-        this.d = ct6Var;
+    public vz1(ChatActivityEnterView chatActivityEnterView, pa7 pa7Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, pa7 pa7Var2, TLRPC.User user) {
+        this.f = chatActivityEnterView;
+        this.a = pa7Var;
+        this.b = j;
+        this.c = keyboardButtonProto;
+        this.d = pa7Var2;
+        this.e = user;
     }
 
     @Override
-    public final CharSequence B(int i) {
-        return null;
-    }
-
-    @Override
-    public final int D(int i, lmc lmcVar) {
-        return 0;
-    }
-
-    @Override
-    public final void E(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public final int G() {
-        return 0;
-    }
-
-    @Override
-    public final boolean H() {
-        return true;
-    }
-
-    @Override
-    public final boolean J() {
-        return false;
-    }
-
-    @Override
-    public final boolean K() {
-        return false;
-    }
-
-    @Override
-    public final void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2) {
-        this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
-    }
-
-    @Override
-    public final xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return null;
-    }
-
-    @Override
-    public final boolean N() {
-        return true;
-    }
-
-    @Override
-    public final boolean O() {
-        return false;
-    }
-
-    @Override
-    public final boolean P() {
-        return false;
-    }
-
-    @Override
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override
-    public final int R(Object obj) {
-        return 0;
-    }
-
-    @Override
-    public final int S(int i) {
-        return 0;
-    }
-
-    @Override
-    public final boolean T() {
-        return false;
-    }
-
-    @Override
-    public final boolean U() {
-        return true;
-    }
-
-    @Override
-    public final k97 V() {
-        return null;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean a0() {
-        return false;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final String c0() {
-        return "";
-    }
-
-    @Override
-    public final ArrayList d() {
-        return null;
-    }
-
-    @Override
-    public final CharSequence d0(int i) {
-        return null;
-    }
-
-    @Override
-    public final void e() {
-        pc1 pc1Var;
-        zc1 d0 = PhotoViewer.r0().d0();
-        if (d0 != null && (pc1Var = d0.f) != null) {
-            mw3 mw3Var = pc1Var.a;
-            mw3Var.requestFocus();
-            sw3 sw3Var = pc1Var.Q;
-            if (sw3Var != null) {
-                ((b32) ((in6) sw3Var).a).w(mw3Var);
-            } else {
-                ul.G3(mw3Var);
+    public final void run() {
+        int i;
+        long j7;
+        String E1;
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        kw1 kw1Var = chatActivityEnterView.E3;
+        if (chatActivityEnterView.b2.J() <= bm.M(20.0f) && !chatActivityEnterView.T0()) {
+            if (kw1Var != null) {
+                int i2 = chatActivityEnterView.R;
+                long j = this.a.k.dialog_id;
+                TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
+                String text = keyboardButtonProto.getText();
+                String url = keyboardButtonProto.getUrl();
+                boolean c = rpb.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+                pa7 pa7Var = this.d;
+                if (pa7Var != null) {
+                    i = pa7Var.k.id;
+                } else {
+                    i = 0;
+                }
+                if (kw1Var == null) {
+                    j7 = 0;
+                } else {
+                    j7 = kw1Var.j7();
+                }
+                n8d b = n8d.b(i2, j, this.b, text, url, c ? 1 : 0, i, j7, null, false, null, null, 0, false, false);
+                LaunchActivity launchActivity = LaunchActivity.H1;
+                if (launchActivity != null && launchActivity.O() != null && LaunchActivity.H1.O().l(b) != null) {
+                    mq0 mq0Var = chatActivityEnterView.m0;
+                    if (mq0Var != null) {
+                        mq0Var.setOpened(false);
+                        return;
+                    }
+                    return;
+                }
+                TLRPC.User user = this.e;
+                if (user == null) {
+                    E1 = null;
+                } else {
+                    E1 = xi7.s1(chatActivityEnterView.R).E1(user.restriction_reason);
+                }
+                if (!TextUtils.isEmpty(E1)) {
+                    xi7.s1(chatActivityEnterView.R);
+                    xi7.g5(E1, kw1Var);
+                    return;
+                }
+                fy0 fy0Var = new fy0(chatActivityEnterView.getContext(), chatActivityEnterView.K4);
+                fy0Var.m0 = chatActivityEnterView.D3;
+                fy0Var.x(kw1Var, b);
+                fy0Var.show();
+                return;
             }
+            return;
         }
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final boolean i() {
-        return false;
-    }
-
-    @Override
-    public final vr5 k(int i) {
-        return null;
-    }
-
-    @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final boolean o() {
-        return false;
-    }
-
-    @Override
-    public final boolean p() {
-        return false;
-    }
-
-    @Override
-    public final boolean q() {
-        return false;
-    }
-
-    @Override
-    public final boolean s() {
-        return true;
-    }
-
-    @Override
-    public final boolean t() {
-        return false;
-    }
-
-    @Override
-    public final HashMap u() {
-        return null;
-    }
-
-    @Override
-    public final boolean v() {
-        return false;
-    }
-
-    @Override
-    public final boolean w(int i) {
-        return false;
-    }
-
-    @Override
-    public final int x() {
-        return 0;
-    }
-
-    @Override
-    public final boolean y() {
-        return true;
-    }
-
-    @Override
-    public final boolean z() {
-        return this.a;
-    }
-
-    @Override
-    public final void A(int i) {
-    }
-
-    @Override
-    public final void C() {
-    }
-
-    @Override
-    public final void F() {
-    }
-
-    @Override
-    public final void I() {
-    }
-
-    @Override
-    public final void W() {
-    }
-
-    @Override
-    public final void X(int i) {
-    }
-
-    @Override
-    public final void Y(gw1 gw1Var) {
-    }
-
-    @Override
-    public final void Z(int i) {
-    }
-
-    @Override
-    public final void b0(int i) {
-    }
-
-    @Override
-    public final void c(lmc lmcVar) {
-    }
-
-    @Override
-    public final void f(CharSequence charSequence) {
-    }
-
-    @Override
-    public final void j() {
-    }
-
-    @Override
-    public final void m() {
-    }
-
-    @Override
-    public final void n() {
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void g(String str, String str2, boolean z) {
+        chatActivityEnterView.M0(false);
+        bm.w1(chatActivityEnterView);
+        bm.g3(this, 150L);
     }
 }

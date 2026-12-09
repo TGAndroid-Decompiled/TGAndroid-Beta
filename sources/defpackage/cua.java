@@ -1,23 +1,71 @@
 package defpackage;
-public final class cua implements c6a {
-    @Override
-    public final boolean c() {
-        return true;
+
+import android.view.View;
+public final class cua implements sc6, fh3 {
+    public final View a;
+    public boolean b;
+    public float c = 1.0f;
+    public float d = 1.0f;
+    public float e = 1.0f;
+
+    public cua(View view) {
+        this.a = view;
     }
 
     @Override
-    public final boolean d() {
+    public final void a() {
+        View view = this.a;
+        if (!dua.g(view)) {
+            if (view instanceof eua) {
+                ((eua) view).X();
+            } else {
+                view.setVisibility(8);
+            }
+            c(1.0f, 1.0f);
+        }
+    }
+
+    @Override
+    public final int b(boolean z) {
+        return 0;
+    }
+
+    public final void c(float f, float f2) {
+        float f3 = this.c;
+        if (f3 == f && this.d == f2) {
+            return;
+        }
+        int i = (f3 > 1.0f ? 1 : (f3 == 1.0f ? 0 : -1));
+        View view = this.a;
+        if (i == 0) {
+            this.e = view.getAlpha();
+        }
+        this.c = f;
+        this.d = f2;
+        view.setAlpha(this.e * f);
+        float min = Math.min(bm.U1(0.6f, 1.0f, f), f2);
+        view.setScaleX(min);
+        view.setScaleY(min);
+    }
+
+    public final boolean equals(Object obj) {
+        if ((obj instanceof cua) && ((cua) obj).a == this.a) {
+            return true;
+        }
         return false;
     }
 
     @Override
-    public final b6a f(long j) {
-        e6a e6aVar = new e6a(j, 0L);
-        return new b6a(e6aVar, e6aVar);
+    public final int getHeight() {
+        return this.a.getMeasuredHeight();
     }
 
     @Override
-    public final long h() {
-        return -9223372036854775807L;
+    public final int getWidth() {
+        return dua.e(this.a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

@@ -1,172 +1,400 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class eh5 extends be9 {
-    public final Context c;
-    public int d;
-    public final ArrayList e = new ArrayList();
-    public final gh5 f;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.os.SystemClock;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public final class eh5 {
+    public la9 c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public dh5 g;
+    public TLRPC.GroupCallParticipant h;
+    public boolean k;
+    public final ch5 i = new Runnable(this) {
+        public final eh5 b;
 
-    public eh5(gh5 gh5Var, Context context) {
-        this.f = gh5Var;
-        this.c = context;
-    }
-
-    @Override
-    public final void A(ef9 ef9Var) {
-        if (ef9Var.f == 2) {
-            ((jh5) ef9Var.a).a.getImageReceiver().c();
+        {
+            this.b = this;
         }
-    }
 
-    @Override
-    public final boolean D(ef9 ef9Var) {
-        int i = ef9Var.f;
-        if (i != 3 && i != 4) {
-            if (i != 6 || !this.f.R) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        return this.e.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return ((dh5) this.e.get(i)).a;
-    }
-
-    @Override
-    public final void f() {
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        arrayList.add(new ma(0, true));
-        gh5 gh5Var = this.f;
-        if (gh5Var.Q == 5) {
-            arrayList.add(new ma(6, true));
-            arrayList.add(new dh5(fg6.M0(2131750541, null)));
-        } else {
-            arrayList.add(new ma(4, true));
-            arrayList.add(new dh5(fg6.M0(2131749202, null)));
-        }
-        if (gh5Var.U != null) {
-            arrayList.add(new ma(1, true));
-            arrayList.add(new ma(3, true));
-            arrayList.add(new ma(0, true));
-        }
-        if (gh5Var.L.size() > 0) {
-            arrayList.add(new ma(1, true));
-            this.d = arrayList.size();
-            for (int i = 0; i < gh5Var.L.size(); i++) {
-                arrayList.add(new ma(2, true));
-            }
-            arrayList.add(new ma(7, true));
-        }
-        super.f();
-    }
-
-    @Override
-    public final void t(ef9 ef9Var, int i) {
-        String c0;
-        boolean z;
-        int i2 = ef9Var.f;
-        View view = ef9Var.a;
-        ArrayList arrayList = this.e;
-        boolean z2 = false;
-        gh5 gh5Var = this.f;
-        switch (i2) {
-            case 1:
-                vj5 vj5Var = (vj5) view;
-                if (gh5Var.U != null && i == 1) {
-                    vj5Var.setText(fg6.M0(2131753946, null));
+        @Override
+        public final void run() {
+            byte b = r2;
+            int i = 0;
+            eh5 eh5Var = this.b;
+            switch (b) {
+                case 0:
+                    eh5Var.b.O(0, null);
+                    ia9 ia9Var = eh5Var.a;
+                    ia9Var.O(0, null);
+                    la9 la9Var = eh5Var.c;
+                    if (la9Var != null) {
+                        la9Var.setAnimation(ia9Var);
+                        return;
+                    }
                     return;
-                } else {
-                    vj5Var.setText(fg6.G(gh5Var.L.size(), "Members", new Object[0]));
-                    return;
-                }
-            case 2:
-                jh5 jh5Var = (jh5) view;
-                jh5Var.d(gh5Var.getMessagesController().X1((Long) gh5Var.L.get(i - this.d)), null, null);
-                if (i != arrayList.size() - 1) {
-                    z2 = true;
-                }
-                jh5Var.setDrawDivider(z2);
-                return;
-            case 3:
-                ((iub) view).b(gh5Var.U, false);
-                return;
-            case 4:
-                ksb ksbVar = (ksb) view;
-                int i3 = gh5Var.X;
-                if (i3 == 0) {
-                    c0 = fg6.M0(2131747114, null);
-                } else {
-                    c0 = fg6.c0(i3);
-                }
-                String str = c0;
-                String M0 = fg6.M0(2131753835, null);
-                z = ((e) gh5Var).fragmentBeginToShow;
-                ksbVar.u(M0, str, z, 2131232068, false);
-                return;
-            case 5:
-                ((atb) view).setText(((dh5) arrayList.get(i)).c);
-                return;
-            case 6:
-                ksb ksbVar2 = (ksb) view;
-                ksbVar2.n(2131232415, fg6.M0(2131752240, null), true);
-                ksbVar2.getCheckBox().setAlpha(0.75f);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        vj5 vj5Var;
-        Context context = this.c;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            if (i != 6) {
-                                if (i != 7) {
-                                    vj5Var = new iub(context);
-                                } else {
-                                    View view = new View(context);
-                                    view.setTag(-33024);
-                                    vj5Var = view;
+                case 1:
+                    ia9 ia9Var2 = eh5Var.b;
+                    int nextInt = Utilities.b.nextInt(100);
+                    int i2 = 120;
+                    if (nextInt >= 32) {
+                        int i3 = 240;
+                        if (nextInt >= 64) {
+                            i2 = 420;
+                            if (nextInt >= 97) {
+                                i3 = 540;
+                                if (nextInt != 98) {
+                                    i2 = 720;
                                 }
-                            } else {
-                                vj5Var = new ksb(23, this.f.getResourceProvider(), context, false, true);
                             }
-                        } else {
-                            vj5Var = new atb(context);
+                            i = i3;
                         }
+                        i = i2;
+                        i2 = i3;
+                    }
+                    ia9Var2.L(i2);
+                    ia9Var2.O(i2 - 1, eh5Var.i);
+                    ia9Var2.I(i);
+                    la9 la9Var2 = eh5Var.c;
+                    if (la9Var2 != null) {
+                        la9Var2.setAnimation(ia9Var2);
+                        eh5Var.c.d();
+                        return;
+                    }
+                    return;
+                case 2:
+                    eh5Var.e = false;
+                    dh5 dh5Var = eh5Var.g;
+                    if (dh5Var != null) {
+                        dh5Var.a();
+                    }
+                    eh5Var.d = false;
+                    return;
+                default:
+                    eh5Var.c(true);
+                    return;
+            }
+        }
+    };
+    public final ch5 j = new Runnable(this) {
+        public final eh5 b;
+
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            int i = 0;
+            eh5 eh5Var = this.b;
+            switch (b) {
+                case 0:
+                    eh5Var.b.O(0, null);
+                    ia9 ia9Var = eh5Var.a;
+                    ia9Var.O(0, null);
+                    la9 la9Var = eh5Var.c;
+                    if (la9Var != null) {
+                        la9Var.setAnimation(ia9Var);
+                        return;
+                    }
+                    return;
+                case 1:
+                    ia9 ia9Var2 = eh5Var.b;
+                    int nextInt = Utilities.b.nextInt(100);
+                    int i2 = 120;
+                    if (nextInt >= 32) {
+                        int i3 = 240;
+                        if (nextInt >= 64) {
+                            i2 = 420;
+                            if (nextInt >= 97) {
+                                i3 = 540;
+                                if (nextInt != 98) {
+                                    i2 = 720;
+                                }
+                            }
+                            i = i3;
+                        }
+                        i = i2;
+                        i2 = i3;
+                    }
+                    ia9Var2.L(i2);
+                    ia9Var2.O(i2 - 1, eh5Var.i);
+                    ia9Var2.I(i);
+                    la9 la9Var2 = eh5Var.c;
+                    if (la9Var2 != null) {
+                        la9Var2.setAnimation(ia9Var2);
+                        eh5Var.c.d();
+                        return;
+                    }
+                    return;
+                case 2:
+                    eh5Var.e = false;
+                    dh5 dh5Var = eh5Var.g;
+                    if (dh5Var != null) {
+                        dh5Var.a();
+                    }
+                    eh5Var.d = false;
+                    return;
+                default:
+                    eh5Var.c(true);
+                    return;
+            }
+        }
+    };
+    public final ch5 l = new Runnable(this) {
+        public final eh5 b;
+
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            int i = 0;
+            eh5 eh5Var = this.b;
+            switch (b) {
+                case 0:
+                    eh5Var.b.O(0, null);
+                    ia9 ia9Var = eh5Var.a;
+                    ia9Var.O(0, null);
+                    la9 la9Var = eh5Var.c;
+                    if (la9Var != null) {
+                        la9Var.setAnimation(ia9Var);
+                        return;
+                    }
+                    return;
+                case 1:
+                    ia9 ia9Var2 = eh5Var.b;
+                    int nextInt = Utilities.b.nextInt(100);
+                    int i2 = 120;
+                    if (nextInt >= 32) {
+                        int i3 = 240;
+                        if (nextInt >= 64) {
+                            i2 = 420;
+                            if (nextInt >= 97) {
+                                i3 = 540;
+                                if (nextInt != 98) {
+                                    i2 = 720;
+                                }
+                            }
+                            i = i3;
+                        }
+                        i = i2;
+                        i2 = i3;
+                    }
+                    ia9Var2.L(i2);
+                    ia9Var2.O(i2 - 1, eh5Var.i);
+                    ia9Var2.I(i);
+                    la9 la9Var2 = eh5Var.c;
+                    if (la9Var2 != null) {
+                        la9Var2.setAnimation(ia9Var2);
+                        eh5Var.c.d();
+                        return;
+                    }
+                    return;
+                case 2:
+                    eh5Var.e = false;
+                    dh5 dh5Var = eh5Var.g;
+                    if (dh5Var != null) {
+                        dh5Var.a();
+                    }
+                    eh5Var.d = false;
+                    return;
+                default:
+                    eh5Var.c(true);
+                    return;
+            }
+        }
+    };
+    public final ch5 m = new Runnable(this) {
+        public final eh5 b;
+
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            int i = 0;
+            eh5 eh5Var = this.b;
+            switch (b) {
+                case 0:
+                    eh5Var.b.O(0, null);
+                    ia9 ia9Var = eh5Var.a;
+                    ia9Var.O(0, null);
+                    la9 la9Var = eh5Var.c;
+                    if (la9Var != null) {
+                        la9Var.setAnimation(ia9Var);
+                        return;
+                    }
+                    return;
+                case 1:
+                    ia9 ia9Var2 = eh5Var.b;
+                    int nextInt = Utilities.b.nextInt(100);
+                    int i2 = 120;
+                    if (nextInt >= 32) {
+                        int i3 = 240;
+                        if (nextInt >= 64) {
+                            i2 = 420;
+                            if (nextInt >= 97) {
+                                i3 = 540;
+                                if (nextInt != 98) {
+                                    i2 = 720;
+                                }
+                            }
+                            i = i3;
+                        }
+                        i = i2;
+                        i2 = i3;
+                    }
+                    ia9Var2.L(i2);
+                    ia9Var2.O(i2 - 1, eh5Var.i);
+                    ia9Var2.I(i);
+                    la9 la9Var2 = eh5Var.c;
+                    if (la9Var2 != null) {
+                        la9Var2.setAnimation(ia9Var2);
+                        eh5Var.c.d();
+                        return;
+                    }
+                    return;
+                case 2:
+                    eh5Var.e = false;
+                    dh5 dh5Var = eh5Var.g;
+                    if (dh5Var != null) {
+                        dh5Var.a();
+                    }
+                    eh5Var.d = false;
+                    return;
+                default:
+                    eh5Var.c(true);
+                    return;
+            }
+        }
+    };
+    public final ia9 a = new ia9(2131624330, bm.M(24.0f), bm.M(24.0f), true, null);
+    public final ia9 b = new ia9(2131624046, bm.M(15.0f), bm.M(15.0f), true, null);
+
+    public final void a(double d) {
+        if (d > 1.5d) {
+            boolean z = this.d;
+            ch5 ch5Var = this.l;
+            if (z) {
+                bm.r(ch5Var);
+            }
+            if (!this.e) {
+                this.e = true;
+                dh5 dh5Var = this.g;
+                if (dh5Var != null) {
+                    dh5Var.a();
+                }
+            }
+            bm.g3(ch5Var, 500L);
+            this.d = true;
+        }
+    }
+
+    public final void b() {
+        this.g = null;
+        this.e = false;
+        bm.r(this.l);
+        bm.r(this.j);
+        bm.r(this.m);
+        this.a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
+    }
+
+    public final void c(boolean z) {
+        TLRPC.GroupCallParticipant groupCallParticipant;
+        ia9 ia9Var;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        int i;
+        boolean L;
+        if (this.c != null && (groupCallParticipant = this.h) != null && (ia9Var = this.a) != null) {
+            if (groupCallParticipant.muted_by_you && !groupCallParticipant.self) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            TLRPC.GroupCallParticipant groupCallParticipant2 = this.h;
+            if (elapsedRealtime - groupCallParticipant2.lastVoiceUpdateTime < 500) {
+                z3 = groupCallParticipant2.hasVoiceDelayed;
+            } else {
+                z3 = groupCallParticipant2.hasVoice;
+            }
+            if (!groupCallParticipant2.self ? !((!groupCallParticipant2.muted || (this.e && z3)) && !z2) : !(VoIPService.getSharedInstance() == null || !VoIPService.getSharedInstance().isMicMute() || (this.e && z3))) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            TLRPC.GroupCallParticipant groupCallParticipant3 = this.h;
+            if (((groupCallParticipant3.muted && !this.e) || z2) && !groupCallParticipant3.can_self_unmute && groupCallParticipant3.raise_hand_rating != 0) {
+                z5 = true;
+            } else {
+                z5 = false;
+            }
+            if (z5) {
+                long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                long j = this.h.lastRaiseHandDate;
+                long j2 = elapsedRealtime2 - j;
+                if (j != 0 && j2 <= 5000) {
+                    bm.g3(this.m, 5000 - j2);
+                }
+                L = ia9Var.L(136);
+            } else {
+                this.c.setAnimation(ia9Var);
+                ia9Var.O(0, null);
+                if (z4) {
+                    if (this.f) {
+                        L = ia9Var.L(36);
                     } else {
-                        vj5Var = new ksb(context);
+                        i = 99;
                     }
                 } else {
-                    vj5Var = new jh5(context, 0, 3, false);
+                    i = 69;
+                }
+                L = ia9Var.L(i);
+            }
+            if (z) {
+                if (L) {
+                    if (z5) {
+                        ia9Var.I(99);
+                        ia9Var.L(136);
+                    } else if (z4 && this.f && !z5) {
+                        ia9Var.I(0);
+                        ia9Var.L(36);
+                    } else if (z4) {
+                        ia9Var.I(69);
+                        ia9Var.L(99);
+                    } else {
+                        ia9Var.I(36);
+                        ia9Var.L(69);
+                    }
+                    this.c.d();
+                    this.c.invalidate();
                 }
             } else {
-                vj5 vj5Var2 = new vj5(context);
-                vj5Var2.setHeight(46);
-                vj5Var = vj5Var2;
+                ia9Var.J(ia9Var.f - 1, false, true);
+                this.c.invalidate();
             }
-        } else {
-            vj5Var = new xja(context, (to9) null);
+            this.c.setAnimation(ia9Var);
+            this.f = z5;
+            if (this.k != z2) {
+                this.k = z2;
+                dh5 dh5Var = this.g;
+                if (dh5Var != null) {
+                    dh5Var.a();
+                }
+            }
         }
-        return new ef9(vj5Var);
     }
 }

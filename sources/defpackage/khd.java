@@ -1,45 +1,47 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class khd extends ihd {
-    public static final khd w = new khd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient boolean s;
-
-    public khd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.r = objArr;
-        this.s = i;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class khd extends h55 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
+        if (queryLocalInterface instanceof mgd) {
+            return (mgd) queryLocalInterface;
+        }
+        return new add(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
     }
 
     @Override
-    public final Object get(int i) {
-        jcf.a(i, this.s ? 1 : 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final ib4[] f() {
+        return yrd.b;
     }
 
     @Override
-    public final int l(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        boolean z = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
-        return z ? 1 : 0;
+    public final int i() {
+        return 17895000;
     }
 
     @Override
-    public final int m() {
-        return this.s ? 1 : 0;
+    public final String l() {
+        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
     }
 
     @Override
-    public final Object[] o() {
-        return this.r;
+    public final String n() {
+        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
     }
 
     @Override
-    public final int size() {
-        return this.s ? 1 : 0;
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

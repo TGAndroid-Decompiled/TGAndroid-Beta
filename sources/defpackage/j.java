@@ -21,13 +21,13 @@ public final class j implements TextView.OnEditorActionListener {
                 if (i != 3) {
                     return false;
                 }
-                ul.v1(editTextBoldCursor);
+                bm.w1(editTextBoldCursor);
                 return true;
             default:
                 if (i != 3) {
                     return false;
                 }
-                ul.v1(editTextBoldCursor);
+                bm.w1(editTextBoldCursor);
                 return true;
         }
     }

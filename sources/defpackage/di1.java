@@ -1,97 +1,56 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import j$.util.Objects;
 import org.telegram.tgnet.tl.TL_stories;
-public final class di1 {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public int f;
-    public int g;
-    public TL_stories.TL_premium_myBoosts h;
-    public int i = 0;
-    public long j;
-    public TLRPC.Chat k;
-    public boolean l;
-    public boolean m;
+public final class di1 extends na {
+    public final String c;
+    public final TL_stories.Boost d;
+    public TL_stories.PrepaidGiveaway e;
+    public boolean f;
+    public final int g;
 
-    public final void a(TL_stories.TL_premium_myBoosts tL_premium_myBoosts) {
-        this.h = tL_premium_myBoosts;
-        this.i = 0;
-        this.g = 0;
-        this.d = false;
-        this.a = false;
-        this.e = false;
-        this.c = 0L;
-        if (tL_premium_myBoosts.my_boosts.isEmpty()) {
-            this.b = true;
-        }
-        ArrayList<TL_stories.TL_myBoost> arrayList = tL_premium_myBoosts.my_boosts;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
-            i++;
-            if (this.j == ai3.n(tL_myBoost.peer)) {
-                this.i++;
-            }
-        }
-        if (this.i > 0) {
-            this.d = true;
-        }
-        ArrayList<TL_stories.TL_myBoost> arrayList2 = tL_premium_myBoosts.my_boosts;
-        int size2 = arrayList2.size();
-        int i2 = 0;
-        while (true) {
-            if (i2 >= size2) {
-                break;
-            }
-            TL_stories.TL_myBoost tL_myBoost2 = arrayList2.get(i2);
-            i2++;
-            TL_stories.TL_myBoost tL_myBoost3 = tL_myBoost2;
-            if (tL_myBoost3.peer == null) {
-                this.g = tL_myBoost3.slot;
-                break;
-            }
-        }
-        if (this.g == 0) {
-            ArrayList arrayList3 = new ArrayList();
-            ArrayList<TL_stories.TL_myBoost> arrayList4 = tL_premium_myBoosts.my_boosts;
-            int size3 = arrayList4.size();
-            int i3 = 0;
-            while (i3 < size3) {
-                TL_stories.TL_myBoost tL_myBoost4 = arrayList4.get(i3);
-                i3++;
-                TL_stories.TL_myBoost tL_myBoost5 = tL_myBoost4;
-                TLRPC.Peer peer = tL_myBoost5.peer;
-                if (peer != null && ai3.n(peer) != (-this.k.id)) {
-                    arrayList3.add(tL_myBoost5);
+    public di1(TL_stories.Boost boost, boolean z, int i) {
+        super(5, true);
+        this.d = boost;
+        this.f = z;
+        this.g = i;
+    }
+
+    public final boolean equals(Object obj) {
+        TL_stories.PrepaidGiveaway prepaidGiveaway;
+        boolean z = this.f;
+        if (this != obj) {
+            if (obj != null && di1.class == obj.getClass()) {
+                di1 di1Var = (di1) obj;
+                TL_stories.Boost boost = di1Var.d;
+                boolean z2 = di1Var.f;
+                TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
+                if (prepaidGiveaway2 != null && (prepaidGiveaway = di1Var.e) != null) {
+                    if (prepaidGiveaway2.id == prepaidGiveaway.id && z == z2) {
+                        return true;
+                    }
+                    return false;
                 }
-            }
-            if (arrayList3.size() == 1 && ((TL_stories.TL_myBoost) arrayList3.get(0)).cooldown_until_date == 0) {
-                TL_stories.TL_myBoost tL_myBoost6 = (TL_stories.TL_myBoost) arrayList3.get(0);
-                this.c = ai3.n(tL_myBoost6.peer);
-                this.g = tL_myBoost6.slot;
-                this.a = true;
-            } else if (arrayList3.size() >= 1) {
-                this.e = true;
-                if (!ro0.k()) {
-                    TL_stories.TL_myBoost tL_myBoost7 = (TL_stories.TL_myBoost) arrayList3.get(0);
-                    this.c = ai3.n(tL_myBoost7.peer);
-                    this.g = tL_myBoost7.slot;
+                TL_stories.Boost boost2 = this.d;
+                if (boost2 != null && boost != null) {
+                    if (boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == di1Var.g) {
+                        return true;
+                    }
+                    return false;
                 }
-                this.a = true;
-            } else {
-                this.a = false;
+                return true;
             }
-        } else {
-            this.a = true;
+            return false;
         }
-        if (this.m) {
-            this.a = false;
-        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    }
+
+    public di1(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

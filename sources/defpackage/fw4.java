@@ -1,6 +1,6 @@
 package defpackage;
-
-import android.widget.LinearLayout;
-public abstract class fw4 extends LinearLayout {
-    public static final float a = 1.0f;
+public abstract class fw4 extends ew4 {
+    public fw4(int i, Class cls, String str, String str2, int i2) {
+        super(i, db1.NO_RECEIVER, cls, str, str2, i2);
+    }
 }

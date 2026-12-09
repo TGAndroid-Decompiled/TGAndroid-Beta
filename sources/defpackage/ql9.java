@@ -1,18 +1,60 @@
 package defpackage;
-public final class ql9 extends vz5 {
-    public final bc1 e;
 
-    public ql9(bc1 bc1Var) {
-        this.e = bc1Var;
+import android.content.Context;
+import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.util.Log;
+public final class ql9 {
+    public final byte a;
+
+    public ql9(byte b) {
+        this.a = b;
     }
 
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        this.e.resumeWith(chc.a);
+    public final Drawable a(Context context, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
+        switch (this.a) {
+            case 0:
+                String classAttribute = attributeSet.getClassAttribute();
+                if (classAttribute == null) {
+                    return null;
+                }
+                try {
+                    Drawable drawable = (Drawable) ql9.class.getClassLoader().loadClass(classAttribute).asSubclass(Drawable.class).getDeclaredConstructor(null).newInstance(null);
+                    tr2.c(drawable, context.getResources(), xmlResourceParser, attributeSet, theme);
+                    return drawable;
+                } catch (Exception e) {
+                    Log.e("DrawableDelegate", "Exception while inflating <drawable>", e);
+                    return null;
+                }
+            case 1:
+                try {
+                    return xn.c(context, context.getResources(), xmlResourceParser, attributeSet, theme);
+                } catch (Exception e2) {
+                    Log.e("AsldcInflateDelegate", "Exception while inflating <animated-selector>", e2);
+                    return null;
+                }
+            case 2:
+                try {
+                    Resources resources = context.getResources();
+                    mo moVar = new mo(context);
+                    moVar.inflate(resources, xmlResourceParser, attributeSet, theme);
+                    return moVar;
+                } catch (Exception e3) {
+                    Log.e("AvdcInflateDelegate", "Exception while inflating <animated-vector>", e3);
+                    return null;
+                }
+            default:
+                try {
+                    Resources resources2 = context.getResources();
+                    imc imcVar = new imc();
+                    imcVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
+                    return imcVar;
+                } catch (Exception e4) {
+                    Log.e("VdcInflateDelegate", "Exception while inflating <vector>", e4);
+                    return null;
+                }
+        }
     }
 }

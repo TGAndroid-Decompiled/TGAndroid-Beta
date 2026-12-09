@@ -1,15 +1,31 @@
 package defpackage;
 
-import android.view.View;
-public abstract class y5f {
-    public abstract void a();
+import android.os.Bundle;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class y5f extends jkd {
+    public final byte c;
+    public final TaskCompletionSource d;
 
-    public void b() {
+    public y5f(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
     }
 
-    public void c() {
-    }
-
-    public void d(View view) {
+    @Override
+    public final void U(Bundle bundle) {
+        byte b = this.c;
+        TaskCompletionSource taskCompletionSource = this.d;
+        switch (b) {
+            case 0:
+                taskCompletionSource.setResult(bundle);
+                return;
+            case 1:
+                taskCompletionSource.setResult(bundle);
+                return;
+            default:
+                taskCompletionSource.setResult(bundle);
+                return;
+        }
     }
 }

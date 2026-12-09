@@ -1,25 +1,29 @@
 package defpackage;
-public final class mt8 {
-    public static final mt8 a;
-    public static final mt8 b;
-    public static final mt8 c;
-    public static final mt8[] d;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        ?? r1 = new Enum("VERY_LOW", 1);
-        b = r1;
-        ?? r3 = new Enum("HIGHEST", 2);
-        c = r3;
-        d = new mt8[]{r0, r1, r3};
+import org.telegram.ui.PremiumPreviewFragment;
+public final class mt8 implements Runnable {
+    public final byte a;
+    public final PremiumPreviewFragment b;
+
+    public mt8(PremiumPreviewFragment premiumPreviewFragment, byte b) {
+        this.a = b;
+        this.b = premiumPreviewFragment;
     }
 
-    public static mt8 valueOf(String str) {
-        return (mt8) Enum.valueOf(mt8.class, str);
-    }
-
-    public static mt8[] values() {
-        return (mt8[]) d.clone();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        PremiumPreviewFragment premiumPreviewFragment = this.b;
+        switch (b) {
+            case 0:
+                premiumPreviewFragment.a.postOnAnimation(new mt8(premiumPreviewFragment, (byte) 2));
+                return;
+            case 1:
+                premiumPreviewFragment.getMediaDataController().U0(false);
+                return;
+            default:
+                premiumPreviewFragment.n0();
+                return;
+        }
     }
 }

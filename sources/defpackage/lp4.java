@@ -1,103 +1,77 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import android.widget.ListView;
-public final class lp4 extends ListView {
-    public final np4 a;
-    public final LinearGradient b;
-    public final Paint c;
-    public final Paint d;
-    public final Matrix e;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
+import android.widget.RelativeLayout;
+public final class lp4 extends Animation {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final float d;
+    public final tp4 e;
 
-    public lp4(np4 np4Var) {
-        super(np4Var.a);
-        int[] iArr = new int[8];
-        PathInterpolator pathInterpolator = m55.i;
-        m55.a(pathInterpolator, -16777216, iArr);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, ul.M(16.0f), 0.0f, 0.0f, iArr, (float[]) null, tileMode);
-        int[] iArr2 = new int[8];
-        m55.a(pathInterpolator, -16777216, iArr2);
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, ul.M(16.0f), iArr2, (float[]) null, tileMode);
-        this.b = linearGradient2;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.e = new Matrix();
-        paint.setShader(linearGradient);
-        PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        paint2.setShader(linearGradient2);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
-        this.a = np4Var;
-        setVerticalScrollBarEnabled(false);
+    public lp4(tp4 tp4Var, int i, int i2, float f, byte b) {
+        this.a = b;
+        this.e = tp4Var;
+        this.b = i;
+        this.c = i2;
+        this.d = f;
     }
 
     @Override
-    public final boolean awakenScrollBars() {
-        return super.awakenScrollBars();
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        float f2 = this.d;
+        tp4 tp4Var = this.e;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                int i3 = (int) (f * (i2 - i));
+                RelativeLayout relativeLayout = tp4Var.f;
+                tp4.l(relativeLayout, relativeLayout.getLayoutParams().width, i + i3);
+                if (tp4Var.M) {
+                    RelativeLayout relativeLayout2 = tp4Var.f;
+                    relativeLayout2.setY(f2 - relativeLayout2.getHeight());
+                    tp4Var.g();
+                    return;
+                }
+                return;
+            case 1:
+                RelativeLayout relativeLayout3 = tp4Var.f;
+                tp4.l(relativeLayout3, ((int) (f * (i2 - i))) + i, relativeLayout3.getLayoutParams().height);
+                RelativeLayout relativeLayout4 = tp4Var.f;
+                relativeLayout4.setX(f2 - relativeLayout4.getWidth());
+                tp4Var.g.setX(relativeLayout4.getWidth() - i);
+                tp4Var.h.setX(relativeLayout4.getWidth() - i2);
+                return;
+            case 2:
+                int i4 = (int) (f * (i2 - i));
+                RelativeLayout relativeLayout5 = tp4Var.f;
+                tp4.l(relativeLayout5, relativeLayout5.getLayoutParams().width, i4 + i);
+                if (tp4Var.M) {
+                    RelativeLayout relativeLayout6 = tp4Var.f;
+                    relativeLayout6.setY(f2 - (relativeLayout6.getHeight() - i));
+                    tp4Var.g();
+                    return;
+                }
+                return;
+            default:
+                RelativeLayout relativeLayout7 = tp4Var.f;
+                tp4.l(relativeLayout7, ((int) (f * (i2 - i))) + i, relativeLayout7.getLayoutParams().height);
+                RelativeLayout relativeLayout8 = tp4Var.f;
+                relativeLayout8.setX(f2 - relativeLayout8.getWidth());
+                tp4Var.g.setX(relativeLayout8.getWidth() - i2);
+                tp4Var.h.setX(relativeLayout8.getWidth() - i);
+                return;
+        }
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.d()) {
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        boolean z;
-        boolean z2;
-        float y = view.getY();
-        float height = y + view.getHeight();
-        if (y < ul.M(16.0f)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (height > getHeight() - ul.M(16.0f)) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (!z && !z2) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.saveLayer(0.0f, y, getWidth(), height, null);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        if (z) {
-            canvas.drawRect(0.0f, 0.0f, getWidth(), ul.M(16.0f), this.c);
-        }
-        if (z2) {
-            canvas.drawRect(0.0f, getHeight() - ul.M(16.0f), getWidth(), getHeight(), this.d);
-        }
-        canvas.restore();
-        return drawChild;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        np4 np4Var = this.a;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(np4Var.I.getHeight() - np4Var.H.getHeight(), 1073741824));
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        Matrix matrix = this.e;
-        matrix.reset();
-        matrix.postTranslate(0.0f, i2 - ul.M(16.0f));
-        this.b.setLocalMatrix(matrix);
+    public lp4(tp4 tp4Var, int i, int i2, float f, float f2, byte b) {
+        this.a = b;
+        this.e = tp4Var;
+        this.b = i;
+        this.c = i2;
+        this.d = f2;
     }
 }

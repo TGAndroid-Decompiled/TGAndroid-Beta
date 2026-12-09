@@ -1,43 +1,93 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.os.SystemClock;
+import java.io.Serializable;
 import java.util.ArrayList;
-public final class of0 extends sg0 {
-    @Override
-    public float getMinDistance() {
-        return 0.1f;
-    }
+import java.util.Collections;
+import java.util.Random;
+import java.util.TimeZone;
+public final class of0 {
+    public int a;
+    public boolean b;
+    public final Serializable c;
+    public final Serializable d;
+    public final Object e;
+    public Object f;
 
-    @Override
-    public final void k(android.graphics.Canvas r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.of0.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        F();
-        k(canvas);
-        i(canvas);
-        ArrayList arrayList = this.b;
-        this.n0 = arrayList.size();
-        int i = 0;
-        while (true) {
-            this.o0 = i;
-            int i2 = this.o0;
-            if (i2 < this.n0) {
-                l(canvas, (yl1) arrayList.get(i2));
-                p(canvas, (yl1) arrayList.get(this.o0));
-                i = this.o0 + 1;
-            } else {
-                j(canvas);
-                m(canvas);
-                super.onDraw(canvas);
-                return;
+    public of0(zk2 zk2Var, byte[] bArr) {
+        this.f = zk2Var;
+        this.a = zk2Var.e;
+        this.c = zk2Var.d;
+        this.d = zk2Var.f;
+        ?? obj = new Object();
+        obj.a = 0L;
+        obj.b = 0L;
+        obj.c = 0;
+        if (tqe.a == null) {
+            synchronized (fje.a) {
+                if (tqe.a == null) {
+                    tqe.a = new tqe[0];
+                }
             }
         }
+        obj.d = tqe.a;
+        byte[] bArr2 = kvd.b;
+        obj.e = bArr2;
+        obj.f = bArr2;
+        obj.h = "";
+        obj.n = "";
+        obj.r = "";
+        obj.s = 180000L;
+        obj.w = bArr2;
+        obj.x = "";
+        obj.y = kvd.a;
+        obj.E = false;
+        this.e = obj;
+        this.b = false;
+        obj.E = ejd.a(zk2Var.a);
+        zk2Var.h.getClass();
+        obj.a = System.currentTimeMillis();
+        zk2Var.h.getClass();
+        obj.b = SystemClock.elapsedRealtime();
+        obj.s = TimeZone.getDefault().getOffset(obj.a) / 1000;
+        obj.f = bArr;
     }
 
-    @Override
-    public final void o(Canvas canvas) {
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.of0.a():void");
+    }
+
+    public final Object b() {
+        ArrayList arrayList = (ArrayList) this.d;
+        if (((ArrayList) this.c).isEmpty()) {
+            return null;
+        }
+        Object obj = this.f;
+        if (this.a >= arrayList.size()) {
+            if (this.b) {
+                Collections.shuffle(arrayList, (Random) this.e);
+                this.a = 0;
+            } else {
+                this.a = 0;
+            }
+        }
+        int i = this.a;
+        this.a = i + 1;
+        this.f = arrayList.get(i);
+        return obj;
+    }
+
+    public of0(ArrayList arrayList) {
+        this.b = true;
+        ArrayList arrayList2 = new ArrayList(arrayList == null ? new ArrayList() : arrayList);
+        this.c = arrayList2;
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        this.d = arrayList3;
+        this.a = 0;
+        Random random = new Random();
+        this.e = random;
+        Collections.shuffle(arrayList3, random);
+        this.a = 0;
+        b();
     }
 }

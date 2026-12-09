@@ -1,85 +1,96 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
-public final class sd5 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public Shader g;
-    public final byte i;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+public final class sd5 implements vd, p16 {
+    public final zd5 a;
 
-    public sd5(int i) {
-        this.i = i;
+    public sd5(zd5 zd5Var) {
+        this.a = zd5Var;
     }
 
-    public final void a() {
-        byte b = this.i;
-        if (td5.c1(b)) {
-            this.a = ez6.d(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
-            this.b = 1.0f;
-        } else if (b == 1) {
-            SecureRandom secureRandom = Utilities.b;
-            this.a = ez6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
-            this.b = ez6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
-        } else {
-            SecureRandom secureRandom2 = Utilities.b;
-            this.a = f10.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
-            this.b = secureRandom2.nextInt(100) / 100.0f;
-        }
-    }
-
-    public final void b(int i, int i2, int i3, long j, float f) {
-        float f2;
-        if (this.g == null) {
-            return;
-        }
-        float f3 = this.e;
-        if (f3 == 0.0f || this.f >= f3) {
-            this.e = Utilities.b.nextInt(200) + 1500;
-            this.f = 0.0f;
-            if (this.a == -1.0f) {
-                a();
-            }
-            this.c = this.a;
-            this.d = this.b;
-            a();
-        }
-        float f4 = (float) j;
-        float f5 = 1.0f;
-        float f6 = (f4 * 0.02f * f) + (f4 * 1.0f) + this.f;
-        this.f = f6;
-        float f7 = this.e;
-        if (f6 > f7) {
-            this.f = f7;
-            f6 = f7;
-        }
-        float interpolation = n63.g.getInterpolation(f6 / f7);
-        float f8 = i3;
-        float f9 = this.c;
-        float f10 = (((((this.a - f9) * interpolation) + f9) * f8) + i2) - 200.0f;
-        float f11 = this.d;
-        float f12 = (((((this.b - f11) * interpolation) + f11) * f8) + i) - 200.0f;
-        byte b = this.i;
-        if (!td5.c1(b)) {
-            if (b == 1) {
-                f2 = 4.0f;
+    @Override
+    public final void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3) {
+        TLObject M0;
+        xe5 xe5Var = this.a.b;
+        ue2 ue2Var = xe5Var.P2;
+        k5 k5Var = xe5Var.j1;
+        if (ue2Var != null) {
+            boolean z4 = inputPeer instanceof TLRPC.TL_inputPeerUser;
+            if (z4) {
+                M0 = xi7.s1(k5Var.a).X1(Long.valueOf(inputPeer.user_id));
+            } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
+                M0 = xi7.s1(k5Var.a).M0(Long.valueOf(inputPeer.chat_id));
             } else {
-                f2 = 2.5f;
+                M0 = xi7.s1(k5Var.a).M0(Long.valueOf(inputPeer.channel_id));
             }
-            f5 = f2;
+            TLObject tLObject = M0;
+            if (xe5Var.P2.k()) {
+                xe5Var.X0().k(0L, 37, tLObject, xe5Var.O2, null, null);
+                if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
+                    TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
+                    xe5Var.q2 = tL_peerChannel;
+                    tL_peerChannel.channel_id = inputPeer.channel_id;
+                } else if (z4) {
+                    TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                    xe5Var.q2 = tL_peerUser;
+                    tL_peerUser.user_id = inputPeer.user_id;
+                } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
+                    TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
+                    xe5Var.q2 = tL_peerChat;
+                    tL_peerChat.chat_id = inputPeer.chat_id;
+                }
+                xe5Var.N2 = inputPeer;
+                TLRPC.ChatFull N0 = xi7.s1(k5Var.a).N0(xe5Var.U0());
+                if (N0 != null) {
+                    N0.groupcall_default_join_as = xe5Var.q2;
+                    boolean z5 = N0 instanceof TLRPC.TL_chatFull;
+                    int i = N0.flags;
+                    if (z5) {
+                        N0.flags = i | 32768;
+                    } else {
+                        N0.flags = i | 67108864;
+                    }
+                }
+                TL_phone.saveDefaultGroupCallJoinAs savedefaultgroupcalljoinas = new TL_phone.saveDefaultGroupCallJoinAs();
+                savedefaultgroupcalljoinas.peer = xi7.l1(xe5Var.O2);
+                savedefaultgroupcalljoinas.join_as = inputPeer;
+                ConnectionsManager.getInstance(k5Var.a).sendRequest(savedefaultgroupcalljoinas, new wg2((byte) 0));
+                xe5Var.z1();
+            } else if (VoIPService.getSharedInstance() != null && z) {
+                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) xe5Var.P2.d.f(pa7.C1(xe5Var.q2));
+                VoIPService.getSharedInstance().setGroupCallPeer(inputPeer);
+                xe5Var.r2 = tLObject;
+            }
         }
-        float M = (ul.M(122.0f) / 400.0f) * f5;
-        Matrix matrix = this.h;
-        matrix.reset();
-        matrix.postTranslate(f10, f12);
-        matrix.postScale(M, M, f10 + 200.0f, f12 + 200.0f);
-        this.g.setLocalMatrix(matrix);
+    }
+
+    @Override
+    public final void m(de deVar, int i) {
+        zd5 zd5Var = this.a;
+        xe5 xe5Var = zd5Var.b;
+        ue2 ue2Var = xe5Var.P2;
+        k5 k5Var = xe5Var.j1;
+        if (ue2Var.k()) {
+            int i2 = k5Var.a;
+            int i3 = k5Var.a;
+            TLRPC.ChatFull N0 = xi7.s1(i2).N0(xe5Var.U0());
+            if (N0 != null) {
+                N0.flags &= -2097153;
+                N0.call = null;
+                dv7.f(i3).k(dv7.x2, Long.valueOf(xe5Var.U0()), Long.valueOf(xe5Var.P2.b.id), Boolean.FALSE);
+            }
+            TL_phone.discardGroupCall discardgroupcall = new TL_phone.discardGroupCall();
+            ue2 ue2Var2 = xe5Var.P2;
+            discardgroupcall.call = ue2Var2.h(ue2Var2.a);
+            ConnectionsManager.getInstance(i3).sendRequest(discardgroupcall, new z65(zd5Var, (byte) 2));
+        } else if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
+        }
+        xe5Var.dismiss();
+        dv7.e().k(dv7.w2, new Object[0]);
     }
 }

@@ -1,5 +1,11 @@
 package defpackage;
-public final class sxa extends vl1 {
-    public long[] l;
-    public et4 m;
+public final class sxa {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public int h;
 }

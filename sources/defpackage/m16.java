@@ -1,232 +1,85 @@
 package defpackage;
 
-import android.util.Base64;
-import android.util.JsonWriter;
-import java.io.Writer;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-public final class m16 implements ox7, wkc {
-    public final boolean a = true;
-    public final JsonWriter b;
-    public final HashMap c;
-    public final HashMap d;
-    public final d16 e;
-    public final boolean f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class m16 extends FrameLayout {
+    public final r16 a;
 
-    public m16(Writer writer, HashMap hashMap, HashMap hashMap2, d16 d16Var, boolean z) {
-        this.b = new JsonWriter(writer);
-        this.c = hashMap;
-        this.d = hashMap2;
-        this.e = d16Var;
-        this.f = z;
+    public m16(r16 r16Var, Context context) {
+        super(context);
+        this.a = r16Var;
     }
 
     @Override
-    public final ox7 a(yd4 yd4Var, Object obj) {
-        i(obj, yd4Var.a);
-        return this;
+    public final void onDraw(Canvas canvas) {
+        r16 r16Var = this.a;
+        Drawable drawable = r16Var.h1;
+        drawable.setBounds(0, r16Var.q1 - r16Var.r0, getMeasuredWidth(), getMeasuredHeight());
+        drawable.draw(canvas);
     }
 
     @Override
-    public final wkc b(String str) {
-        j();
-        this.b.value(str);
-        return this;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            r16 r16Var = this.a;
+            if (r16Var.q1 != 0 && motionEvent.getY() < r16Var.q1) {
+                r16Var.dismiss();
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
     @Override
-    public final wkc c(boolean z) {
-        j();
-        this.b.value(z);
-        return this;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.C0();
     }
 
     @Override
-    public final ox7 d(yd4 yd4Var, boolean z) {
-        String str = yd4Var.a;
-        j();
-        JsonWriter jsonWriter = this.b;
-        jsonWriter.name(str);
-        j();
-        jsonWriter.value(z);
-        return this;
-    }
-
-    @Override
-    public final ox7 e(yd4 yd4Var, int i) {
-        String str = yd4Var.a;
-        j();
-        JsonWriter jsonWriter = this.b;
-        jsonWriter.name(str);
-        j();
-        jsonWriter.value(i);
-        return this;
-    }
-
-    @Override
-    public final ox7 f(yd4 yd4Var, double d) {
-        String str = yd4Var.a;
-        j();
-        JsonWriter jsonWriter = this.b;
-        jsonWriter.name(str);
-        j();
-        jsonWriter.value(d);
-        return this;
-    }
-
-    @Override
-    public final ox7 g(yd4 yd4Var, long j) {
-        String str = yd4Var.a;
-        j();
-        JsonWriter jsonWriter = this.b;
-        jsonWriter.name(str);
-        j();
-        jsonWriter.value(j);
-        return this;
-    }
-
-    public final m16 h(Object obj) {
-        JsonWriter jsonWriter = this.b;
-        if (obj == null) {
-            jsonWriter.nullValue();
-            return this;
-        } else if (obj instanceof Number) {
-            jsonWriter.value((Number) obj);
-            return this;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i2) - bm.m;
+        r16 r16Var = this.a;
+        TextView textView = r16Var.n1;
+        measureChildWithMargins(textView, i, 0, i2, 0);
+        int measuredHeight = textView.getMeasuredHeight();
+        n16 n16Var = r16Var.l1;
+        ((FrameLayout.LayoutParams) n16Var.getLayoutParams()).topMargin = bm.M(65.0f) + measuredHeight;
+        getMeasuredWidth();
+        int w = op9.w(55.0f, op9.y(58.0f, r16Var.o1.size(), bm.M(80.0f)) + r16Var.r0, measuredHeight);
+        int i4 = size / 5;
+        if (w < i4 * 3) {
+            i3 = size - w;
         } else {
-            int i = 0;
-            if (obj.getClass().isArray()) {
-                if (obj instanceof byte[]) {
-                    j();
-                    jsonWriter.value(Base64.encodeToString((byte[]) obj, 2));
-                    return this;
-                }
-                jsonWriter.beginArray();
-                if (obj instanceof int[]) {
-                    int[] iArr = (int[]) obj;
-                    int length = iArr.length;
-                    while (i < length) {
-                        jsonWriter.value(iArr[i]);
-                        i++;
-                    }
-                } else if (obj instanceof long[]) {
-                    long[] jArr = (long[]) obj;
-                    int length2 = jArr.length;
-                    while (i < length2) {
-                        long j = jArr[i];
-                        j();
-                        jsonWriter.value(j);
-                        i++;
-                    }
-                } else if (obj instanceof double[]) {
-                    double[] dArr = (double[]) obj;
-                    int length3 = dArr.length;
-                    while (i < length3) {
-                        jsonWriter.value(dArr[i]);
-                        i++;
-                    }
-                } else if (obj instanceof boolean[]) {
-                    boolean[] zArr = (boolean[]) obj;
-                    int length4 = zArr.length;
-                    while (i < length4) {
-                        jsonWriter.value(zArr[i]);
-                        i++;
-                    }
-                } else if (obj instanceof Number[]) {
-                    Number[] numberArr = (Number[]) obj;
-                    int length5 = numberArr.length;
-                    while (i < length5) {
-                        h(numberArr[i]);
-                        i++;
-                    }
-                } else {
-                    Object[] objArr = (Object[]) obj;
-                    int length6 = objArr.length;
-                    while (i < length6) {
-                        h(objArr[i]);
-                        i++;
-                    }
-                }
-                jsonWriter.endArray();
-                return this;
-            } else if (obj instanceof Collection) {
-                jsonWriter.beginArray();
-                for (Object obj2 : (Collection) obj) {
-                    h(obj2);
-                }
-                jsonWriter.endArray();
-                return this;
-            } else if (obj instanceof Map) {
-                jsonWriter.beginObject();
-                for (Map.Entry entry : ((Map) obj).entrySet()) {
-                    Object key = entry.getKey();
-                    try {
-                        i(entry.getValue(), (String) key);
-                    } catch (ClassCastException e) {
-                        throw new RuntimeException(String.format("Only String keys are currently supported in maps, got %s of type %s instead.", key, key.getClass()), e);
-                    }
-                }
-                jsonWriter.endObject();
-                return this;
-            } else {
-                nx7 nx7Var = (nx7) this.c.get(obj.getClass());
-                if (nx7Var != null) {
-                    jsonWriter.beginObject();
-                    nx7Var.a(obj, this);
-                    jsonWriter.endObject();
-                    return this;
-                }
-                vkc vkcVar = (vkc) this.d.get(obj.getClass());
-                if (vkcVar != null) {
-                    vkcVar.a(obj, this);
-                    return this;
-                } else if (obj instanceof Enum) {
-                    if (obj instanceof yw7) {
-                        int a = ((yw7) obj).a();
-                        j();
-                        jsonWriter.value(a);
-                        return this;
-                    }
-                    String name = ((Enum) obj).name();
-                    j();
-                    jsonWriter.value(name);
-                    return this;
-                } else {
-                    jsonWriter.beginObject();
-                    this.e.a(obj, this);
-                    throw null;
-                }
-            }
+            i3 = i4 << 1;
         }
+        if (n16Var.getPaddingTop() != i3) {
+            r16Var.p1 = true;
+            n16Var.setPadding(0, i3, 0, 0);
+            r16Var.p1 = false;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
     }
 
-    public final m16 i(Object obj, String str) {
-        boolean z = this.f;
-        JsonWriter jsonWriter = this.b;
-        if (z) {
-            if (obj == null) {
-                return this;
-            }
-            j();
-            jsonWriter.name(str);
-            h(obj);
-            return this;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.a.I && super.onTouchEvent(motionEvent)) {
+            return true;
         }
-        j();
-        jsonWriter.name(str);
-        if (obj == null) {
-            jsonWriter.nullValue();
-            return this;
-        }
-        h(obj);
-        return this;
+        return false;
     }
 
-    public final void j() {
-        if (this.a) {
+    @Override
+    public final void requestLayout() {
+        if (this.a.p1) {
             return;
         }
-        fpb.c("Parent context used since this context was created. Cannot use this context anymore.");
+        super.requestLayout();
     }
 }

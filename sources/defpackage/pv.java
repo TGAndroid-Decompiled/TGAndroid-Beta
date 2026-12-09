@@ -1,294 +1,304 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.CheckBoxBase;
-import org.telegram.ui.o;
-public final class pv extends ViewGroup implements stb, vw {
-    public CheckBoxBase E;
-    public final gn5 a;
-    public final vx b;
-    public tw c;
-    public md9 d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public boolean s;
-    public int w;
-    public nx x;
-    public boolean y;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.net.Uri;
+import android.net.http.SslError;
+import android.text.TextUtils;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.SslErrorHandler;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.ImageView;
+import java.io.ByteArrayInputStream;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.j;
+public final class pv extends WebViewClient {
+    public final byte a;
+    public final Object b;
 
-    public pv(Activity activity, gn5 gn5Var, vx vxVar) {
-        super(activity);
-        this.a = gn5Var;
-        this.b = vxVar;
-        setWillNotDraw(false);
+    public pv(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final int a() {
-        tw twVar;
-        nx nxVar = this.x;
-        if (nxVar != null) {
-            twVar = nxVar.i;
-        } else {
-            twVar = null;
-        }
-        if (twVar == null) {
-            return 0;
-        }
-        gn5 gn5Var = this.a;
-        vx vxVar = this.b;
-        if (vxVar != null && vxVar.H) {
-            int h = er8.h(gn5Var, 15.0f, getMeasuredWidth());
-            ox oxVar = this.x.c;
-            return (h - oxVar.c) - (ul.M(12.0f) * oxVar.f);
-        }
-        gn5Var.getClass();
-        return to9.y(12.0f, this.x.c.f, (ul.M(15.0f) + this.x.c.c) - ((int) Math.ceil(twVar.d.getLineWidth(0))));
-    }
-
-    @Override
-    public int getBoundLeft() {
-        int i;
-        int boundLeft;
-        this.a.getClass();
-        int M = ul.M(18.0f);
-        if (this.E != null) {
-            i = Math.min(Integer.MAX_VALUE, (this.e - ul.M(26.0f)) - M);
-        } else {
-            i = Integer.MAX_VALUE;
-        }
-        nx nxVar = this.x;
-        if (nxVar != null && nxVar.i != null) {
-            i = Math.min(i, (this.x.i.m() + a()) - M);
-        }
-        tw twVar = this.c;
-        if (twVar != null) {
-            i = Math.min(i, (twVar.m() + twVar.s) - M);
-        }
-        md9 md9Var = this.d;
-        if (md9Var != null) {
-            View view = md9Var.a;
-            if ((view instanceof vw) && (boundLeft = ((vw) view).getBoundLeft()) != -1) {
-                i = Math.min(i, this.n + boundLeft);
-            }
-        }
-        if (i == Integer.MAX_VALUE) {
-            return -1;
-        }
-        return i;
-    }
-
-    @Override
-    public int getBoundRight() {
-        int i;
-        int boundRight;
-        this.a.getClass();
-        int M = ul.M(18.0f);
-        nx nxVar = this.x;
-        if (nxVar != null && nxVar.i != null) {
-            i = Math.max(Integer.MIN_VALUE, this.x.i.n() + a() + M);
-        } else {
-            i = Integer.MIN_VALUE;
-        }
-        tw twVar = this.c;
-        if (twVar != null) {
-            i = Math.max(i, twVar.n() + twVar.s + M);
-        }
-        md9 md9Var = this.d;
-        if (md9Var != null) {
-            View view = md9Var.a;
-            if ((view instanceof vw) && (boundRight = ((vw) view).getBoundRight()) != -1) {
-                i = Math.max(i, this.n + boundRight);
-            }
-        }
-        if (i == Integer.MIN_VALUE) {
-            return -1;
-        }
-        return i;
-    }
-
-    @Override
-    public int getLastLineBoundRight() {
-        int lastLineBoundRight;
-        tw twVar = this.c;
-        if (twVar != null) {
-            return er8.C(this.a, 18.0f, twVar.o() + twVar.s);
-        }
-        md9 md9Var = this.d;
-        if (md9Var != null) {
-            View view = md9Var.a;
-            if ((view instanceof vw) && (lastLineBoundRight = ((vw) view).getLastLineBoundRight()) != -1) {
-                return this.n + lastLineBoundRight;
-            }
-        }
-        return -1;
-    }
-
-    public int getMinWidth() {
-        return er8.a(this);
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        md9 md9Var = this.d;
-        if (md9Var != null) {
-            md9Var.a.invalidate();
-        }
-    }
-
-    @Override
-    public final void j(ArrayList arrayList) {
-        md9 md9Var = this.d;
-        if (md9Var != null) {
-            View view = md9Var.a;
-            if (view instanceof stb) {
-                ((stb) view).j(arrayList);
-            }
-        }
-        tw twVar = this.c;
-        if (twVar != null) {
-            arrayList.add(twVar);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        tw twVar = this.c;
-        if (twVar != null) {
-            twVar.k(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        tw twVar = this.c;
-        if (twVar != null) {
-            twVar.h(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        nx nxVar;
-        int i;
-        int i2;
-        if (this.x != null) {
-            int measuredWidth = getMeasuredWidth();
-            tw twVar = this.x.i;
-            gn5 gn5Var = this.a;
-            if (twVar != null) {
-                canvas.save();
-                vx vxVar = this.b;
-                if (vxVar != null && vxVar.H) {
-                    int h = er8.h(gn5Var, 15.0f, measuredWidth);
-                    ox oxVar = this.x.c;
-                    float M = (h - oxVar.c) - (ul.M(12.0f) * oxVar.f);
-                    int i3 = this.f + this.h;
-                    if (this.y) {
-                        i2 = ul.M(1.0f);
-                    } else {
-                        i2 = 0;
-                    }
-                    canvas.translate(M, i3 - i2);
-                } else {
-                    gn5Var.getClass();
-                    float y = to9.y(12.0f, this.x.c.f, (ul.M(15.0f) + this.x.c.c) - ((int) Math.ceil(nxVar.i.d.getLineWidth(0))));
-                    int i4 = this.f + this.h;
-                    if (this.y) {
-                        i = ul.M(1.0f);
-                    } else {
-                        i = 0;
-                    }
-                    canvas.translate(y, i4 - i);
+    public final boolean a(String str) {
+        if (!TextUtils.isEmpty(str)) {
+            Uri parse = Uri.parse(str);
+            if ("tg".equals(parse.getScheme())) {
+                ((q8d) this.b).finishFragment(false);
+                try {
+                    Intent intent = new Intent("android.intent.action.VIEW", parse);
+                    intent.setComponent(new ComponentName(a.b.getPackageName(), LaunchActivity.class.getName()));
+                    intent.putExtra("com.android.browser.application_id", a.b.getPackageName());
+                    a.b.startActivity(intent);
+                    return true;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                    return true;
                 }
-                this.x.i.d(canvas, this);
-                canvas.restore();
             }
-            CheckBoxBase checkBoxBase = this.E;
-            if (checkBoxBase != null) {
-                checkBoxBase.e(this.e - ul.M(26.0f), this.f, ul.M(20.0f), ul.M(20.0f));
-                this.E.a(canvas);
-            }
-            if (this.c != null) {
-                canvas.save();
-                canvas.translate(this.e, this.f);
-                o.s(gn5Var, canvas, this, 0);
-                this.c.d(canvas, this);
-                canvas.restore();
-            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void onLoadResource(WebView webView, String str) {
+        switch (this.a) {
+            case 4:
+                if (!a(str)) {
+                    super.onLoadResource(webView, str);
+                    return;
+                }
+                return;
+            default:
+                super.onLoadResource(webView, str);
+                return;
         }
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setEnabled(true);
-        tw twVar = this.c;
-        if (twVar == null) {
-            return;
+    public final void onPageFinished(WebView webView, String str) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 1:
+                super.onPageFinished(webView, str);
+                wx3 wx3Var = (wx3) obj;
+                ImageView imageView = wx3Var.s1;
+                if (!wx3Var.t1) {
+                    wx3Var.n1.setVisibility(4);
+                    wx3Var.m1.setVisibility(4);
+                    imageView.setEnabled(true);
+                    imageView.setAlpha(1.0f);
+                    return;
+                }
+                return;
+            case 2:
+                super.onPageFinished(webView, str);
+                lk8 lk8Var = (lk8) obj;
+                c8 c8Var = lk8Var.r;
+                if (!lk8Var.y) {
+                    lk8Var.n.setVisibility(4);
+                    lk8Var.h.setVisibility(4);
+                    c8Var.setEnabled(true);
+                    c8Var.setAlpha(1.0f);
+                    return;
+                }
+                return;
+            case 3:
+            default:
+                super.onPageFinished(webView, str);
+                return;
+            case 4:
+                super.onPageFinished(webView, str);
+                q8d q8dVar = (q8d) obj;
+                dz2 dz2Var = q8dVar.c;
+                if (dz2Var != null && dz2Var.getVisibility() == 0) {
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    q8dVar.b.getContentView().setVisibility(0);
+                    q8dVar.b.setEnabled(true);
+                    animatorSet.playTogether(ObjectAnimator.ofFloat(q8dVar.c, "scaleX", 1.0f, 0.1f), ObjectAnimator.ofFloat(q8dVar.c, "scaleY", 1.0f, 0.1f), ObjectAnimator.ofFloat(q8dVar.c, "alpha", 1.0f, 0.0f), ObjectAnimator.ofFloat(q8dVar.b.getContentView(), "scaleX", 0.0f, 1.0f), ObjectAnimator.ofFloat(q8dVar.b.getContentView(), "scaleY", 0.0f, 1.0f), ObjectAnimator.ofFloat(q8dVar.b.getContentView(), "alpha", 0.0f, 1.0f));
+                    animatorSet.addListener(new mvc(this, (byte) 10));
+                    animatorSet.setDuration(150L);
+                    animatorSet.start();
+                    return;
+                }
+                return;
         }
-        accessibilityNodeInfo.setText(o.g(this.a, this.b, twVar));
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        md9 md9Var = this.d;
-        if (md9Var != null) {
-            View view = md9Var.a;
-            int i5 = this.n;
-            view.layout(i5, this.r, view.getMeasuredWidth() + i5, this.d.a.getMeasuredHeight() + this.r);
+    public final void onReceivedError(WebView webView, WebResourceRequest webResourceRequest, WebResourceError webResourceError) {
+        switch (this.a) {
+            case 3:
+                if (webResourceRequest.isForMainFrame()) {
+                    x7d x7dVar = (x7d) this.b;
+                    if (webView == x7dVar.o) {
+                        x7dVar.h();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.onReceivedError(webView, webResourceRequest, webResourceError);
+                return;
         }
     }
 
     @Override
-    public final void onMeasure(int r18, int r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pv.onMeasure(int, int):void");
+    public final void onReceivedHttpError(WebView webView, WebResourceRequest webResourceRequest, WebResourceResponse webResourceResponse) {
+        switch (this.a) {
+            case 3:
+                if (webResourceRequest.isForMainFrame()) {
+                    x7d x7dVar = (x7d) this.b;
+                    if (webView == x7dVar.o) {
+                        x7dVar.h();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.onReceivedHttpError(webView, webResourceRequest, webResourceResponse);
+                return;
+        }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (o.i(this.a, this.b, motionEvent, this, this.c, this.e, this.f)) {
-            return true;
+    public final void onReceivedSslError(WebView webView, SslErrorHandler sslErrorHandler, SslError sslError) {
+        switch (this.a) {
+            case 3:
+                sslErrorHandler.cancel();
+                x7d x7dVar = (x7d) this.b;
+                if (webView == x7dVar.o) {
+                    x7dVar.h();
+                    return;
+                }
+                return;
+            default:
+                super.onReceivedSslError(webView, sslErrorHandler, sslError);
+                return;
         }
-        return super.onTouchEvent(motionEvent);
     }
 
-    public void setBlock(nx nxVar) {
-        nx nxVar2 = this.x;
-        vx vxVar = this.b;
-        if (nxVar2 != nxVar) {
-            this.x = nxVar;
-            md9 md9Var = this.d;
-            if (md9Var != null) {
-                removeView(md9Var.a);
-                this.d = null;
-            }
-            TL_iv.PageBlock pageBlock = this.x.d;
-            if (pageBlock != null && vxVar != null) {
-                int I = vx.I(pageBlock);
-                this.w = I;
-                ef9 x = vxVar.x(this, I);
-                this.d = (md9) x;
-                addView(x.a);
-            }
+    @Override
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    LaunchActivity launchActivity = LaunchActivity.H1;
+                    if (launchActivity == null || !launchActivity.isFinishing()) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, ((j) obj).getContext());
+                        de deVar = alertDialog$Builder.a;
+                        deVar.S = kh6.M0(2131752062, null);
+                        deVar.U = bm.Q2(kh6.M0(2131752063, null), -1, 0, new c1(this, (byte) 24), null);
+                        alertDialog$Builder.j(kh6.M0(2131747497, null), null);
+                        alertDialog$Builder.o();
+                    }
+                    return true;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                    return false;
+                }
+            case 1:
+                wx3 wx3Var = (wx3) obj;
+                try {
+                    if (bm.N1(wx3Var.getContext())) {
+                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, wx3Var.H0, wx3Var.getContext());
+                        de deVar2 = alertDialog$Builder2.a;
+                        deVar2.S = kh6.M0(2131752062, null);
+                        deVar2.U = bm.Q2(kh6.M0(2131752063, null), -1, 0, new ed3(this, (byte) 29), null);
+                        alertDialog$Builder2.j(kh6.M0(2131747497, null), null);
+                        alertDialog$Builder2.o();
+                    }
+                    return true;
+                } catch (Exception e2) {
+                    mf4.g(e2, true);
+                    return false;
+                }
+            case 2:
+            default:
+                return super.onRenderProcessGone(webView, renderProcessGoneDetail);
+            case 3:
+                x7d x7dVar = (x7d) obj;
+                if (webView == x7dVar.o) {
+                    x7dVar.h();
+                }
+                return true;
         }
-        TL_iv.PageBlock pageBlock2 = this.x.d;
-        if (pageBlock2 != null && vxVar != null) {
-            vxVar.H(this.w, this.d, pageBlock2, 0, 0, false);
+    }
+
+    @Override
+    public final WebResourceResponse shouldInterceptRequest(WebView webView, WebResourceRequest webResourceRequest) {
+        switch (this.a) {
+            case 2:
+                String uri = webResourceRequest.getUrl().toString();
+                if (((lk8) this.b).y && uri.startsWith("https://www.youtube.com/youtubei/v1/player?key=")) {
+                    Utilities.j.b(new wd8(this, uri, webResourceRequest, (byte) 7));
+                }
+                return null;
+            case 3:
+                Uri url = webResourceRequest.getUrl();
+                if (!"http".equalsIgnoreCase(url.getScheme()) && !"https".equalsIgnoreCase(url.getScheme())) {
+                    return null;
+                }
+                x7d x7dVar = (x7d) this.b;
+                x7dVar.getClass();
+                String path = url.getPath();
+                if ("https".equalsIgnoreCase(url.getScheme()) && x7dVar.c.equalsIgnoreCase(url.getHost()) && url.getUserInfo() == null && ((url.getPort() == -1 || url.getPort() == 443) && path != null && path.startsWith(x7dVar.d))) {
+                    return null;
+                }
+                return new WebResourceResponse("text/plain", "UTF-8", new ByteArrayInputStream(new byte[0]));
+            default:
+                return super.shouldInterceptRequest(webView, webResourceRequest);
         }
-        requestLayout();
+    }
+
+    @Override
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                j jVar = (j) obj;
+                if (!jVar.s) {
+                    return false;
+                }
+                v11.u(jVar.y.M, str);
+                return true;
+            case 1:
+                if (((wx3) obj).t1) {
+                    v11.u(webView.getContext(), str);
+                    return true;
+                }
+                return super.shouldOverrideUrlLoading(webView, str);
+            case 2:
+                if (((lk8) obj).y) {
+                    v11.u(webView.getContext(), str);
+                    return true;
+                }
+                return super.shouldOverrideUrlLoading(webView, str);
+            case 3:
+            default:
+                return super.shouldOverrideUrlLoading(webView, str);
+            case 4:
+                if (!a(str) && !super.shouldOverrideUrlLoading(webView, str)) {
+                    return false;
+                }
+                return true;
+        }
+    }
+
+    @Override
+    public final boolean shouldOverrideUrlLoading(WebView webView, WebResourceRequest webResourceRequest) {
+        switch (this.a) {
+            case 3:
+                if (webResourceRequest.isForMainFrame()) {
+                    x7d x7dVar = (x7d) this.b;
+                    Uri url = webResourceRequest.getUrl();
+                    if (url != null) {
+                        if (x7dVar.g.equals(url.toString())) {
+                            return false;
+                        }
+                    } else {
+                        x7dVar.getClass();
+                    }
+                }
+                return true;
+            default:
+                return super.shouldOverrideUrlLoading(webView, webResourceRequest);
+        }
     }
 }

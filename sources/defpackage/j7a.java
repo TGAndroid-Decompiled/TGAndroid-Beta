@@ -1,36 +1,16 @@
 package defpackage;
+public final class j7a extends k7a {
+    public final long d;
+    public final long e;
 
-import android.content.Context;
-import android.view.View;
-public final class j7a extends View {
-    public final byte a;
-    public final Integer b;
-
-    public j7a(Context context, Integer num, byte b) {
-        super(context);
-        this.a = b;
-        this.b = num;
+    public j7a(ua9 ua9Var, long j, long j2, long j3, long j4) {
+        super(ua9Var, j, j2);
+        this.d = j3;
+        this.e = j4;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        Integer num = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
-                }
-                return;
-            default:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
-                }
-                return;
-        }
+    public final k7a a() {
+        return new j7a(this.a, this.b, 0L, this.d, this.e);
     }
 }

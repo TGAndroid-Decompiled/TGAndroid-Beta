@@ -1,41 +1,29 @@
 package defpackage;
+public final class enb {
+    public static final enb c = new enb(-9223372036854775807L, false);
+    public long a;
+    public boolean b;
 
-import java.io.Serializable;
-public final class enb implements dnb, Serializable {
-    public final transient Object a = new Object();
-    public final dnb b;
-    public volatile transient boolean c;
-    public transient Object d;
-
-    public enb(dnb dnbVar) {
-        this.b = dnbVar;
+    public enb(long j, boolean z) {
+        this.a = j;
+        this.b = z;
     }
 
-    @Override
-    public final Object get() {
-        if (!this.c) {
-            synchronized (this.a) {
-                if (!this.c) {
-                    Object obj = this.b.get();
-                    this.d = obj;
-                    this.c = true;
-                    return obj;
-                }
-            }
-        }
-        return this.d;
+    public final void a(long j) {
+        this.a = dy6.r(this.a, j);
     }
 
-    public final String toString() {
-        Object obj;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (this.c) {
-            obj = "<supplier that returned " + this.d + ">";
+    public final void b(boolean z) {
+        long j;
+        if (z) {
+            j = 1;
         } else {
-            obj = this.b;
+            j = 0;
         }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+        a(j);
+    }
+
+    public final void c(float f) {
+        a(Float.floatToIntBits(f));
     }
 }

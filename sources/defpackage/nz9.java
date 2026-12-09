@@ -1,53 +1,12 @@
 package defpackage;
-
-import java.util.Map;
-public final class nz9 implements Map.Entry {
-    public final Object a;
-    public final Object b;
-    public nz9 c;
-    public nz9 d;
-
-    public nz9(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+public final class nz9 extends xs6 {
+    @Override
+    public final boolean V0(js6 js6Var) {
+        return false;
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof nz9) {
-                nz9 nz9Var = (nz9) obj;
-                if (this.a.equals(nz9Var.a) && this.b.equals(nz9Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.a.hashCode() ^ this.b.hashCode();
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException("An entry modification is not supported");
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
+    public final boolean W0(js6 js6Var) {
+        return false;
     }
 }

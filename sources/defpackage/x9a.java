@@ -1,21 +1,19 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class x9a extends ReplacementSpan {
-    public final byte a;
+import androidx.recyclerview.widget.RecyclerView;
+public final class x9a extends yf9 {
+    public final aaa a;
 
-    public x9a(int i) {
-        this.a = i;
+    public x9a(aaa aaaVar) {
+        this.a = aaaVar;
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return ul.M(this.a);
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        aaa aaaVar = this.a;
+        if (aaaVar.j1.J1) {
+            bm.w1(aaaVar.T1);
+        }
+        aaaVar.V0();
     }
 }

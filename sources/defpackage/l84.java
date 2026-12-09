@@ -1,4 +1,10 @@
 package defpackage;
 public final class l84 {
-    public static final l84 a = new Object();
+    public final byte[] a;
+    public final String b;
+
+    public l84(String str, byte[] bArr) {
+        this.a = bArr;
+        this.b = str;
+    }
 }

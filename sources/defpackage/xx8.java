@@ -1,74 +1,36 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
 import android.graphics.RectF;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
-public final class xx8 extends AnimatorListenerAdapter {
+public final class xx8 implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final ProfileActivity c;
+    public final TLRPC.User b;
 
-    public xx8(ProfileActivity profileActivity, boolean z, byte b) {
+    public xx8(TLRPC.User user, byte b) {
         this.a = b;
-        this.c = profileActivity;
-        this.b = z;
+        this.b = user;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                this.c.g0 = null;
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        eg5 eg5Var;
+    public final void run() {
         byte b = this.a;
-        boolean z = this.b;
-        ProfileActivity profileActivity = this.c;
+        TLRPC.User user = this.b;
         switch (b) {
             case 0:
                 RectF rectF = ProfileActivity.s7;
-                profileActivity.q4(z);
-                profileActivity.Y.setClickable(true);
-                if (z) {
-                    hta htaVar = profileActivity.U0;
-                    if (htaVar.G.getWidth() != 0 && !htaVar.e.isFocused()) {
-                        htaVar.e.requestFocus();
-                        ul.G3(htaVar.e);
-                    }
-                }
-                profileActivity.Y2(true);
-                profileActivity.W1 = null;
-                profileActivity.fragmentView.invalidate();
-                if (z) {
-                    profileActivity.Y4 = true;
-                    profileActivity.t3();
-                    Activity parentActivity = profileActivity.getParentActivity();
-                    i = ((e) profileActivity).classGuid;
-                    ul.X2(parentActivity, i);
-                    profileActivity.P.setPreventMoving(false);
-                    return;
-                }
+                bm.g("@" + bkc.p(user));
+                return;
+            case 1:
+                cu8.b1(new ArrayList(Arrays.asList(user)));
+                return;
+            case 2:
+                cu8.b1(new ArrayList(Arrays.asList(user)));
                 return;
             default:
-                if (profileActivity.g0 != null && (eg5Var = profileActivity.h0) != null) {
-                    if (!z) {
-                        eg5Var.setVisibility(4);
-                    }
-                    profileActivity.g0 = null;
-                    return;
-                }
+                cu8.b1(new ArrayList(Arrays.asList(user)));
                 return;
         }
     }

@@ -1,21 +1,16 @@
 package defpackage;
-
-import android.content.Context;
-import java.util.concurrent.atomic.AtomicLong;
-public final class cbf {
-    public final wd4 a;
-    public final AtomicLong b;
-
-    public cbf(Context context, byte b) {
-        switch (b) {
-            case 1:
-                this.b = new AtomicLong(-1L);
-                this.a = new g45(context, wd4.o, new bsb("mlkit:vision"), f45.c);
-                return;
-            default:
-                this.b = new AtomicLong(-1L);
-                this.a = new g45(context, wd4.o, new bsb("mlkit:natural_language"), f45.c);
-                return;
+public abstract class cbf {
+    public static long a(z58 z58Var, int i, int i2) {
+        z58Var.N(i);
+        if (z58Var.a() >= 5) {
+            int m = z58Var.m();
+            if ((8388608 & m) == 0 && ((2096896 & m) >> 8) == i2 && (m & 32) != 0 && z58Var.A() >= 7 && z58Var.a() >= 7 && (z58Var.A() & 16) == 16) {
+                byte[] bArr = new byte[6];
+                z58Var.k(0, 6, bArr);
+                return ((bArr[0] & 255) << 25) | ((bArr[1] & 255) << 17) | ((bArr[2] & 255) << 9) | ((bArr[3] & 255) << 1) | ((bArr[4] & 255) >> 7);
+            }
+            return -9223372036854775807L;
         }
+        return -9223372036854775807L;
     }
 }

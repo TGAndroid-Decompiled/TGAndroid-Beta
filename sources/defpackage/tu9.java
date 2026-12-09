@@ -1,1086 +1,186 @@
 package defpackage;
 
-import android.media.AudioRecord;
-import android.media.AudioTimestamp;
-import android.media.MediaCodec;
-import android.media.MediaCodecInfo;
-import android.media.MediaCrypto;
-import android.media.MediaFormat;
-import android.os.Build;
-import android.os.Process;
-import android.os.SystemClock;
-import android.view.Surface;
-import java.io.IOException;
-import java.nio.ByteBuffer;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class tu9 implements yu9 {
-    public boolean A;
-    public volatile long C;
-    public boolean D;
-    public boolean E;
-    public long F;
-    public long G;
-    public long H;
-    public int I;
-    public int J;
-    public int K;
-    public long L;
-    public long M;
-    public int N;
-    public volatile long O;
-    public long P;
-    public long Q;
-    public long R;
-    public long S;
-    public long T;
-    public int U;
-    public int V;
-    public int W;
-    public int X;
-    public int Y;
-    public int Z;
-    public final dv9 a;
-    public int a0;
-    public final long b;
-    public int b0;
-    public final short c;
-    public boolean c0;
-    public final int d;
-    public long d0;
-    public final byte e;
-    public final uu9 f;
-    public final hu9 g;
-    public final hu9 h;
-    public MediaCodec n;
-    public MediaCodec o;
-    public AudioRecord p;
-    public Surface q;
-    public Thread r;
-    public Thread s;
-    public iu9 t;
-    public iu9 u;
-    public volatile boolean v;
-    public volatile boolean w;
-    public volatile boolean x;
-    public boolean y;
-    public int z;
-    public final AtomicBoolean i = new AtomicBoolean();
-    public final ArrayList j = new ArrayList();
-    public final AudioTimestamp k = new AudioTimestamp();
-    public final long[] l = new long[256];
-    public final long[] m = new long[256];
-    public volatile long B = Long.MAX_VALUE;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class tu9 {
+    public static volatile long g;
+    public static volatile long h;
+    public static final HashSet i = new HashSet(Arrays.asList("audio/mpeg3", "audio/mpeg", "audio/ogg", "audio/m4a"));
+    public final long a;
+    public final int c;
+    public int d;
+    public boolean f;
+    public String b = null;
+    public final ArrayList e = new ArrayList();
 
-    public tu9(dv9 dv9Var, long j, int i, int i2, int i3, uu9 uu9Var, hu9 hu9Var, hu9 hu9Var2) {
-        this.a = dv9Var;
-        this.b = j;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = uu9Var;
-        this.g = hu9Var;
-        this.h = hu9Var2;
+    public tu9(int i2) {
+        this.c = i2;
+        this.a = njc.h(i2).n;
+        SharedPreferences d = d();
+        try {
+            g = d.getLong("hash", 0L);
+            h = d.getLong("lastReload", 0L);
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+        bm.f3(new ru9(this, (byte) 0));
     }
 
-    public static MediaFormat c(int i, int i2, int i3) {
-        MediaFormat createVideoFormat = MediaFormat.createVideoFormat("video/avc", i, i);
-        createVideoFormat.setInteger("color-format", 2130708361);
-        createVideoFormat.setInteger("bitrate", i2);
-        createVideoFormat.setInteger("frame-rate", i3);
-        createVideoFormat.setInteger("i-frame-interval", 1);
-        return createVideoFormat;
-    }
-
-    public static int f(MediaFormat mediaFormat) {
-        int remaining;
-        int i = 0;
-        if (!mediaFormat.containsKey("prepend-sps-pps-to-idr-frames") || mediaFormat.getInteger("prepend-sps-pps-to-idr-frames") != 1) {
-            return 0;
-        }
-        ByteBuffer byteBuffer = mediaFormat.getByteBuffer("csd-0");
-        ByteBuffer byteBuffer2 = mediaFormat.getByteBuffer("csd-1");
-        if (byteBuffer == null) {
-            remaining = 0;
-        } else {
-            remaining = byteBuffer.remaining();
-        }
-        if (byteBuffer2 != null) {
-            i = byteBuffer2.remaining();
-        }
-        return remaining + i;
-    }
-
-    public static String k(long j, long j2) {
-        if (j == Long.MIN_VALUE) {
-            return "n/a";
-        }
-        return j + ".." + j2;
-    }
-
-    public final void a() {
-        int minBufferSize = AudioRecord.getMinBufferSize(48000, 16, 2);
-        if (minBufferSize > 0) {
-            int max = Math.max(minBufferSize << 2, 16384);
-            MediaFormat createAudioFormat = MediaFormat.createAudioFormat("audio/mp4a-latm", 48000, 1);
-            createAudioFormat.setInteger("aac-profile", 2);
-            createAudioFormat.setInteger("bitrate", 64000);
-            createAudioFormat.setInteger("max-input-size", max);
-            this.o = MediaCodec.createEncoderByType("audio/mp4a-latm");
-            this.f.b("audio encoder configure: codec=" + this.o.getName() + ", format=" + createAudioFormat + ", minBufferSize=" + minBufferSize + ", audioBufferSize=" + max);
-            this.o.configure(createAudioFormat, (Surface) null, (MediaCrypto) null, 1);
-            AudioRecord audioRecord = new AudioRecord(5, 48000, 16, 2, max);
-            this.p = audioRecord;
-            if (audioRecord.getState() == 1) {
-                return;
-            }
-            fpb.c("Unable to initialize AudioRecord");
+    public final void a(TLRPC.Document document) {
+        if (document == null || c(document.id) != null) {
             return;
         }
-        fpb.c("Unsupported audio recording configuration");
+        ?? obj = new Object();
+        obj.a = document;
+        int i2 = this.d;
+        this.d = i2 + 1;
+        obj.c = i2;
+        obj.d = false;
+        this.e.add(obj);
+        h();
     }
 
     public final void b() {
-        short s = this.c;
-        int i = this.d;
-        byte b = this.e;
-        MediaFormat c = c(s, i, b);
-        MediaCodec createEncoderByType = MediaCodec.createEncoderByType("video/avc");
-        this.n = createEncoderByType;
-        MediaCodecInfo.VideoCapabilities videoCapabilities = createEncoderByType.getCodecInfo().getCapabilitiesForType("video/avc").getVideoCapabilities();
-        if (videoCapabilities.isSizeSupported(s, s) && videoCapabilities.areSizeAndRateSupported(s, s, b)) {
-            this.f.b("video encoder configure: codec=" + this.n.getName() + ", format=" + c);
-            this.n.configure(c, (Surface) null, (MediaCrypto) null, 1);
-            this.q = this.n.createInputSurface();
-            return;
+        if (!this.f) {
+            f(true);
+            this.f = true;
         }
-        du3.d(to9.l(gu2.o("Video encoder does not support ", s, "x", s, " at "), b, " fps"));
+        Utilities.e.b(new hj9(this, new ArrayList(this.e), (byte) 21));
     }
 
-    public final boolean d(MediaCodec.BufferInfo bufferInfo, long j) {
-        ByteBuffer outputBuffer;
-        int dequeueOutputBuffer = this.o.dequeueOutputBuffer(bufferInfo, j);
-        boolean z = false;
+    public final TLRPC.Document c(long j) {
+        ArrayList arrayList = this.e;
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            try {
+                if (arrayList.get(i2) != null && ((su9) arrayList.get(i2)).a != null && ((su9) arrayList.get(i2)).a.id == j) {
+                    return ((su9) arrayList.get(i2)).a;
+                }
+            } catch (Exception e) {
+                mf4.g(e, true);
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public final SharedPreferences d() {
+        if (this.b == null) {
+            this.b = "ringtones_pref_" + this.a;
+        }
+        return a.b.getSharedPreferences(this.b, 0);
+    }
+
+    public final String e(long j) {
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        int i2 = 0;
         while (true) {
-            boolean z2 = true;
-            if (dequeueOutputBuffer < 0) {
-                break;
-            }
-            if (bufferInfo.size > 0 && (bufferInfo.flags & 2) == 0 && (outputBuffer = this.o.getOutputBuffer(dequeueOutputBuffer)) != null && !this.x) {
-                if (bufferInfo.presentationTimeUs >= this.B) {
-                    this.Z++;
-                    this.a0++;
-                } else if (this.c0) {
-                    this.J++;
-                    this.H += bufferInfo.size;
-                    m(false, bufferInfo);
-                    v(false, outputBuffer, bufferInfo);
-                } else {
-                    ByteBuffer allocateDirect = ByteBuffer.allocateDirect(bufferInfo.size);
-                    int position = outputBuffer.position();
-                    int limit = outputBuffer.limit();
-                    try {
-                        outputBuffer.position(bufferInfo.offset);
-                        outputBuffer.limit(bufferInfo.offset + bufferInfo.size);
-                        allocateDirect.put(outputBuffer).flip();
-                        outputBuffer.limit(limit);
-                        outputBuffer.position(position);
-                        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
-                        bufferInfo2.set(0, bufferInfo.size, bufferInfo.presentationTimeUs, bufferInfo.flags);
-                        this.j.add(new su9(allocateDirect, bufferInfo2));
-                        long j2 = this.O;
-                        if (j2 != Long.MIN_VALUE && bufferInfo.presentationTimeUs >= j2) {
-                            e(j2, false);
-                        }
-                    } catch (Throwable th) {
-                        outputBuffer.limit(limit);
-                        outputBuffer.position(position);
-                        throw th;
+            ArrayList arrayList = this.e;
+            if (i2 < arrayList.size()) {
+                if (((su9) arrayList.get(i2)).a != null && ((su9) arrayList.get(i2)).a.id == j) {
+                    if (!TextUtils.isEmpty(((su9) arrayList.get(i2)).b)) {
+                        return ((su9) arrayList.get(i2)).b;
                     }
+                    hf4.H(this.c);
+                    return hf4.K(((su9) arrayList.get(i2)).a).toString();
                 }
-            }
-            if ((bufferInfo.flags & 4) == 0) {
-                z2 = false;
-            }
-            z |= z2;
-            this.o.releaseOutputBuffer(dequeueOutputBuffer, false);
-            dequeueOutputBuffer = this.o.dequeueOutputBuffer(bufferInfo, 0L);
-        }
-        if (dequeueOutputBuffer == -2) {
-            s(this.o.getOutputFormat(), false);
-        }
-        if (z && !this.c0 && this.O != Long.MIN_VALUE) {
-            e(this.O, true);
-        }
-        return z;
-    }
-
-    public final void e(long j, boolean z) {
-        ArrayList arrayList = this.j;
-        if (!arrayList.isEmpty()) {
-            int i = 0;
-            while (true) {
-                if (i < arrayList.size()) {
-                    if (((su9) arrayList.get(i)).b.presentationTimeUs >= j) {
-                        break;
-                    }
-                    i++;
-                } else {
-                    i = -1;
-                    break;
-                }
-            }
-            if (i < 0) {
-                if (!z) {
-                    return;
-                }
-                i = arrayList.size() - 1;
-            } else if (i > 0 && j - ((su9) arrayList.get(i - 1)).b.presentationTimeUs <= ((su9) arrayList.get(i)).b.presentationTimeUs - j) {
-                i--;
-            }
-            for (int i2 = 0; i2 < i; i2++) {
-                this.Z++;
-            }
-            su9 su9Var = (su9) arrayList.get(i);
-            this.d0 = su9Var.b.presentationTimeUs - j;
-            while (i < arrayList.size()) {
-                su9 su9Var2 = (su9) arrayList.get(i);
-                ByteBuffer byteBuffer = su9Var2.a;
-                MediaCodec.BufferInfo bufferInfo = su9Var2.b;
-                this.J++;
-                this.H += bufferInfo.size;
-                m(false, bufferInfo);
-                v(false, byteBuffer, bufferInfo);
-                i++;
-            }
-            arrayList.clear();
-            this.c0 = true;
-            StringBuilder o = er8.o(j, "A/V start aligned: videoPtsUs=", ", audioPtsUs=");
-            o.append(su9Var.b.presentationTimeUs);
-            o.append(", deltaUs=");
-            o.append(this.d0);
-            this.f.b(o.toString());
-        }
-    }
-
-    public final boolean g() {
-        if (this.O != Long.MIN_VALUE && this.P != Long.MIN_VALUE && this.Q != Long.MIN_VALUE && this.R != Long.MIN_VALUE) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void h(Thread thread, long j) {
-        if (thread != null) {
-            try {
-                thread.join(j);
-                if (thread.isAlive()) {
-                    uu9 uu9Var = this.f;
-                    uu9Var.b("encoder thread did not stop: " + thread.getName());
-                }
-            } catch (InterruptedException unused) {
-                Thread.currentThread().interrupt();
-            }
-        }
-    }
-
-    public final void i() {
-        synchronized (this) {
-            if (this.t != null && !this.v) {
-                iu9 iu9Var = this.t;
-                this.t = null;
-                this.f.b("audio capture ready; waiting for common A/V start frame");
-                iu9Var.run();
-            }
-        }
-    }
-
-    public final void j() {
-        boolean z;
-        synchronized (this) {
-            z = true;
-            int i = this.z - 1;
-            this.z = i;
-            if (!this.A || i != 0) {
-                z = false;
-            }
-            if (z) {
-                this.A = false;
-            }
-        }
-        if (z) {
-            this.f.b("deferred codec release: encoder threads exited");
-            n();
-        }
-    }
-
-    public final void l(long j) {
-        int i;
-        long j2 = this.C;
-        long max = Math.max(0L, j2 - 256);
-        do {
-            j2--;
-            if (j2 >= max) {
-                i = (int) (j2 % 256);
+                i2++;
             } else {
-                return;
+                return "NoSound";
             }
-        } while (this.l[i] != j);
-        long nanoTime = System.nanoTime() - this.m[i];
-        this.K++;
-        this.L += nanoTime;
-        this.M = Math.max(this.M, nanoTime);
-        if (this.K % 30 == 0) {
-            this.f.b("codec latency: average=" + ((((float) this.L) / this.K) / 1000000.0f) + " ms, max=" + (((float) this.M) / 1000000.0f) + " ms");
         }
     }
 
-    public final void m(boolean z, MediaCodec.BufferInfo bufferInfo) {
-        long j = bufferInfo.presentationTimeUs;
+    public final void f(boolean z) {
+        SharedPreferences d = d();
+        int i2 = d.getInt("count", 0);
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        for (int i3 = 0; i3 < i2; i3++) {
+            String string = d.getString("tone_document" + i3, "");
+            String string2 = d.getString("tone_local_path" + i3, "");
+            SerializedData serializedData = new SerializedData(Utilities.v(string));
+            try {
+                TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+                ?? obj = new Object();
+                obj.a = TLdeserialize;
+                obj.b = string2;
+                int i4 = this.d;
+                this.d = i4 + 1;
+                obj.c = i4;
+                arrayList.add(obj);
+            } catch (Throwable th) {
+                boolean z2 = o21.a;
+                mf4.g(th, true);
+            }
+        }
         if (z) {
-            if (this.O == Long.MIN_VALUE) {
-                this.O = j;
-            }
-            long j2 = this.P;
-            if (j2 != Long.MIN_VALUE && j < j2) {
-                this.V++;
-            }
-            this.P = Math.max(j2, j);
-            if ((bufferInfo.flags & 1) != 0) {
-                this.U++;
-                long j3 = this.S;
-                if (j3 != Long.MIN_VALUE) {
-                    this.T = Math.max(this.T, j - j3);
-                }
-                this.S = j;
-                return;
-            }
+            bm.f3(new ru9(this, (byte) 1));
+        }
+    }
+
+    public final void g(boolean z) {
+        boolean z2;
+        if (!z && System.currentTimeMillis() - h <= 86400000) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        TL_account.getSavedRingtones getsavedringtones = new TL_account.getSavedRingtones();
+        getsavedringtones.hash = g;
+        if (z2) {
+            ConnectionsManager.getInstance(this.c).sendRequest(getsavedringtones, new z65(this, (byte) 29));
             return;
         }
-        if (this.Q == Long.MIN_VALUE) {
-            this.Q = j;
+        if (!this.f) {
+            f(true);
+            this.f = true;
         }
-        long j4 = this.R;
-        if (j4 != Long.MIN_VALUE && j < j4) {
-            this.W++;
-        }
-        this.R = Math.max(j4, j);
+        b();
     }
 
-    public final void n() {
-        this.D = false;
-        this.E = false;
-        this.t = null;
-        this.u = null;
-        AudioRecord audioRecord = this.p;
-        if (audioRecord != null) {
-            audioRecord.release();
-            this.p = null;
-        }
-        Surface surface = this.q;
-        if (surface != null) {
-            surface.release();
-            this.q = null;
-        }
-        MediaCodec mediaCodec = this.n;
-        if (mediaCodec != null) {
-            try {
-                mediaCodec.stop();
-            } catch (IllegalStateException unused) {
-            }
-            mediaCodec.release();
-        }
-        MediaCodec mediaCodec2 = this.o;
-        if (mediaCodec2 != null) {
-            try {
-                mediaCodec2.stop();
-            } catch (IllegalStateException unused2) {
-            }
-            mediaCodec2.release();
-        }
-        this.o = null;
-        this.n = null;
-        this.s = null;
-        this.r = null;
-    }
-
-    public final void o(RuntimeException runtimeException) {
-        String str;
-        if (runtimeException instanceof MediaCodec.CodecException) {
-            MediaCodec.CodecException codecException = (MediaCodec.CodecException) runtimeException;
-            str = ": diagnostic=" + codecException.getDiagnosticInfo() + ", recoverable=" + codecException.isRecoverable() + ", transient=" + codecException.isTransient();
-        } else {
-            str = "";
-        }
-        this.f.a("codec error".concat(str), runtimeException);
-        if (this.i.compareAndSet(false, true)) {
-            this.g.a(runtimeException);
-        }
-    }
-
-    public final long p() {
-        synchronized (this) {
-            if (this.D && this.E) {
-                if (this.v) {
-                    return this.B;
-                }
-                this.v = true;
-                long max = Math.max(0L, (SystemClock.elapsedRealtimeNanos() - this.F) / 1000);
-                this.B = max;
-                AudioRecord audioRecord = this.p;
-                if (audioRecord != null) {
-                    try {
-                        if (audioRecord.getRecordingState() == 3) {
-                            audioRecord.stop();
-                        }
-                    } catch (IllegalStateException e) {
-                        this.f.a("AudioRecord stop failed", e);
+    public final void h() {
+        SharedPreferences d = d();
+        d.edit().clear().apply();
+        SharedPreferences.Editor edit = d.edit();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 < arrayList.size()) {
+                if (!((su9) arrayList.get(i2)).d) {
+                    i3++;
+                    TLRPC.Document document = ((su9) arrayList.get(i2)).a;
+                    String str = ((su9) arrayList.get(i2)).b;
+                    SerializedData serializedData = new SerializedData(document.getObjectSize());
+                    document.serializeToStream(serializedData);
+                    edit.putString("tone_document" + i2, Utilities.f(serializedData.toByteArray()));
+                    if (str != null) {
+                        edit.putString("tone_local_path" + i2, str);
                     }
                 }
-                uu9 uu9Var = this.f;
-                uu9Var.b("recording stop boundary: presentationTimeUs=" + max);
-                return max;
-            }
-            return Long.MAX_VALUE;
-        }
-    }
-
-    public final void q() {
-        this.v = false;
-        this.w = false;
-        this.x = false;
-        this.y = false;
-        this.z = 0;
-        this.A = false;
-        this.B = Long.MAX_VALUE;
-        this.F = 0L;
-        this.H = 0L;
-        this.G = 0L;
-        this.J = 0;
-        this.I = 0;
-        this.C = 0L;
-        this.K = 0;
-        this.M = 0L;
-        this.L = 0L;
-        this.P = Long.MIN_VALUE;
-        this.O = Long.MIN_VALUE;
-        this.R = Long.MIN_VALUE;
-        this.Q = Long.MIN_VALUE;
-        this.S = Long.MIN_VALUE;
-        this.T = 0L;
-        this.U = 0;
-        this.W = 0;
-        this.V = 0;
-        this.Y = 0;
-        this.X = 0;
-        this.Z = 0;
-        this.a0 = 0;
-        this.b0 = 0;
-        this.c0 = false;
-        this.d0 = Long.MIN_VALUE;
-        this.t = null;
-        this.u = null;
-        this.j.clear();
-    }
-
-    public final long r(int i) {
-        long max = Math.max(0L, ((SystemClock.elapsedRealtimeNanos() - this.F) / 1000) - ((i * 1000000) / 48000));
-        int i2 = Build.VERSION.SDK_INT;
-        uu9 uu9Var = this.f;
-        if (i2 >= 24) {
-            AudioRecord audioRecord = this.p;
-            AudioTimestamp audioTimestamp = this.k;
-            if (audioRecord.getTimestamp(audioTimestamp, 1) == 0) {
-                long max2 = Math.max(0L, ((audioTimestamp.nanoTime - this.F) / 1000) - ((audioTimestamp.framePosition * 1000000) / 48000));
-                uu9Var.b("audio timestamp alignment: framePosition=" + audioTimestamp.framePosition + ", timestampDeltaUs=" + ((audioTimestamp.nanoTime - this.F) / 1000) + ", timestampBaseUs=" + max2 + ", readCompletionBaseUs=" + max);
-                return max2;
-            }
-        }
-        uu9Var.b("audio timestamp unavailable: readCompletionBaseUs=" + max);
-        return max;
-    }
-
-    public final void s(MediaFormat mediaFormat, boolean z) {
-        String str;
-        if (z) {
-            try {
-                this.N = f(mediaFormat);
-                dv9 dv9Var = this.a;
-                byte b = this.e;
-                synchronized (dv9Var) {
-                    try {
-                        dv9Var.t = b;
-                    } finally {
-                    }
-                }
-            } catch (av9 e) {
-                if (!this.x) {
-                    this.x = true;
-                    this.f.a("recording segment rejected; earlier segments are kept", e);
-                    this.h.a(e);
-                    return;
-                }
-                return;
-            } catch (IOException e2) {
-                dma.k(e2);
+                i2++;
+            } else {
+                edit.putInt("count", i3);
+                edit.apply();
+                dv7.f(this.c).k(dv7.j5, new Object[0]);
                 return;
             }
-        }
-        uu9 uu9Var = this.f;
-        StringBuilder sb = new StringBuilder();
-        if (z) {
-            str = "video";
-        } else {
-            str = "audio";
-        }
-        sb.append(str);
-        sb.append(" output format: ");
-        sb.append(mediaFormat);
-        uu9Var.b(sb.toString());
-        this.a.n(mediaFormat, z);
-    }
-
-    public final synchronized void t(iu9 iu9Var, iu9 iu9Var2) {
-        if (this.E) {
-            return;
-        }
-        if (this.D) {
-            try {
-                this.o.start();
-                this.p.startRecording();
-                if (this.p.getRecordingState() == 3) {
-                    this.F = SystemClock.elapsedRealtimeNanos();
-                    this.t = iu9Var;
-                    this.u = iu9Var2;
-                    this.E = true;
-                    uu9 uu9Var = this.f;
-                    uu9Var.b("audio and video recording started: timeOriginNs=" + this.F + ", timelineOffsetUs=" + this.b + ", audioSessionId=" + this.p.getAudioSessionId());
-                    this.r = new Thread(new Runnable(this) {
-                        public final tu9 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            tu9 tu9Var;
-                            boolean z;
-                            long j;
-                            long j2;
-                            long j3;
-                            String str;
-                            long j4;
-                            boolean z2 = false;
-                            switch (r2) {
-                                case 0:
-                                    tu9Var = this.b;
-                                    tu9Var.getClass();
-                                    MediaCodec.BufferInfo bufferInfo = new MediaCodec.BufferInfo();
-                                    boolean z3 = false;
-                                    while (!z3) {
-                                        try {
-                                            try {
-                                            } catch (RuntimeException e) {
-                                                if (!tu9Var.v) {
-                                                    tu9Var.o(e);
-                                                } else {
-                                                    tu9Var.f.a("video drain failed while stopping", e);
-                                                }
-                                            }
-                                            if (!tu9Var.w) {
-                                                int dequeueOutputBuffer = tu9Var.n.dequeueOutputBuffer(bufferInfo, 10000L);
-                                                if (dequeueOutputBuffer == -2) {
-                                                    tu9Var.s(tu9Var.n.getOutputFormat(), true);
-                                                } else if (dequeueOutputBuffer >= 0) {
-                                                    if (bufferInfo.size > 0 && (bufferInfo.flags & 2) == 0) {
-                                                        z = true;
-                                                    } else {
-                                                        z = false;
-                                                    }
-                                                    if (z) {
-                                                        if (bufferInfo.presentationTimeUs < tu9Var.B) {
-                                                            tu9Var.I++;
-                                                            tu9Var.G += bufferInfo.size;
-                                                            tu9Var.m(true, bufferInfo);
-                                                            tu9Var.l(bufferInfo.presentationTimeUs);
-                                                            tu9Var.v(true, tu9Var.n.getOutputBuffer(dequeueOutputBuffer), bufferInfo);
-                                                        } else {
-                                                            tu9Var.b0++;
-                                                        }
-                                                    }
-                                                    if ((bufferInfo.flags & 4) != 0) {
-                                                        z3 = true;
-                                                    } else {
-                                                        z3 = false;
-                                                    }
-                                                    tu9Var.n.releaseOutputBuffer(dequeueOutputBuffer, false);
-                                                }
-                                            } else {
-                                                return;
-                                            }
-                                        } finally {
-                                        }
-                                    }
-                                    return;
-                                default:
-                                    tu9Var = this.b;
-                                    tu9Var.getClass();
-                                    Process.setThreadPriority(-16);
-                                    MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
-                                    long j5 = Long.MIN_VALUE;
-                                    boolean z4 = false;
-                                    long j6 = Long.MIN_VALUE;
-                                    long j7 = 0;
-                                    while (!z2) {
-                                        try {
-                                            try {
-                                                if (!tu9Var.w) {
-                                                    if (z4) {
-                                                        j = 10000;
-                                                    } else {
-                                                        j = 0;
-                                                    }
-                                                    z2 = tu9Var.d(bufferInfo2, j);
-                                                    if (!z2) {
-                                                        int dequeueInputBuffer = tu9Var.o.dequeueInputBuffer(10000L);
-                                                        if (dequeueInputBuffer >= 0) {
-                                                            if (tu9Var.v) {
-                                                                if (j6 == j5) {
-                                                                    j3 = 0;
-                                                                } else {
-                                                                    j3 = j6 + ((1000000 * j7) / 48000);
-                                                                }
-                                                                tu9Var.o.queueInputBuffer(dequeueInputBuffer, 0, 0, j3, 4);
-                                                                z4 = true;
-                                                            } else {
-                                                                ByteBuffer inputBuffer = tu9Var.o.getInputBuffer(dequeueInputBuffer);
-                                                                if (inputBuffer == null) {
-                                                                    tu9Var.o.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 0);
-                                                                } else {
-                                                                    inputBuffer.clear();
-                                                                    j2 = j5;
-                                                                    int read = tu9Var.p.read(inputBuffer, Math.min(inputBuffer.remaining(), 2048));
-                                                                    if (read <= 0) {
-                                                                        if (read < 0) {
-                                                                            int i = tu9Var.X + 1;
-                                                                            tu9Var.X = i;
-                                                                            if (read == -6 || i >= 3) {
-                                                                                throw new IllegalStateException("AudioRecord read failed: " + read);
-                                                                            }
-                                                                        } else {
-                                                                            tu9Var.Y++;
-                                                                        }
-                                                                        if (j6 == j2) {
-                                                                            j4 = 0;
-                                                                        } else {
-                                                                            j4 = j6 + ((1000000 * j7) / 48000);
-                                                                        }
-                                                                        tu9Var.o.queueInputBuffer(dequeueInputBuffer, 0, 0, j4, 0);
-                                                                    } else {
-                                                                        int i2 = read / 2;
-                                                                        if (j6 == j2) {
-                                                                            long r = tu9Var.r(i2);
-                                                                            uu9 uu9Var2 = tu9Var.f;
-                                                                            StringBuilder sb = new StringBuilder();
-                                                                            sb.append("first audio input: basePtsUs=");
-                                                                            sb.append(r);
-                                                                            sb.append(", frames=");
-                                                                            sb.append(i2);
-                                                                            sb.append(", timestampSource=");
-                                                                            if (Build.VERSION.SDK_INT >= 24) {
-                                                                                str = "AudioTimestamp";
-                                                                            } else {
-                                                                                str = "read completion";
-                                                                            }
-                                                                            sb.append(str);
-                                                                            uu9Var2.b(sb.toString());
-                                                                            j6 = r;
-                                                                        }
-                                                                        tu9Var.o.queueInputBuffer(dequeueInputBuffer, 0, i2 << 1, j6 + ((1000000 * j7) / 48000), 0);
-                                                                        j7 += i2;
-                                                                        tu9Var.i();
-                                                                    }
-                                                                    j5 = j2;
-                                                                }
-                                                            }
-                                                        }
-                                                        j2 = j5;
-                                                        j5 = j2;
-                                                    }
-                                                }
-                                            } catch (RuntimeException e2) {
-                                                if (!tu9Var.v) {
-                                                    tu9Var.o(e2);
-                                                } else {
-                                                    tu9Var.f.a("audio capture failed while stopping", e2);
-                                                }
-                                            }
-                                            return;
-                                        } finally {
-                                        }
-                                    }
-                                    return;
-                            }
-                        }
-                    }, "RoundVideoVideoEncoder");
-                    this.s = new Thread(new Runnable(this) {
-                        public final tu9 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            tu9 tu9Var;
-                            boolean z;
-                            long j;
-                            long j2;
-                            long j3;
-                            String str;
-                            long j4;
-                            boolean z2 = false;
-                            switch (r2) {
-                                case 0:
-                                    tu9Var = this.b;
-                                    tu9Var.getClass();
-                                    MediaCodec.BufferInfo bufferInfo = new MediaCodec.BufferInfo();
-                                    boolean z3 = false;
-                                    while (!z3) {
-                                        try {
-                                            try {
-                                            } catch (RuntimeException e) {
-                                                if (!tu9Var.v) {
-                                                    tu9Var.o(e);
-                                                } else {
-                                                    tu9Var.f.a("video drain failed while stopping", e);
-                                                }
-                                            }
-                                            if (!tu9Var.w) {
-                                                int dequeueOutputBuffer = tu9Var.n.dequeueOutputBuffer(bufferInfo, 10000L);
-                                                if (dequeueOutputBuffer == -2) {
-                                                    tu9Var.s(tu9Var.n.getOutputFormat(), true);
-                                                } else if (dequeueOutputBuffer >= 0) {
-                                                    if (bufferInfo.size > 0 && (bufferInfo.flags & 2) == 0) {
-                                                        z = true;
-                                                    } else {
-                                                        z = false;
-                                                    }
-                                                    if (z) {
-                                                        if (bufferInfo.presentationTimeUs < tu9Var.B) {
-                                                            tu9Var.I++;
-                                                            tu9Var.G += bufferInfo.size;
-                                                            tu9Var.m(true, bufferInfo);
-                                                            tu9Var.l(bufferInfo.presentationTimeUs);
-                                                            tu9Var.v(true, tu9Var.n.getOutputBuffer(dequeueOutputBuffer), bufferInfo);
-                                                        } else {
-                                                            tu9Var.b0++;
-                                                        }
-                                                    }
-                                                    if ((bufferInfo.flags & 4) != 0) {
-                                                        z3 = true;
-                                                    } else {
-                                                        z3 = false;
-                                                    }
-                                                    tu9Var.n.releaseOutputBuffer(dequeueOutputBuffer, false);
-                                                }
-                                            } else {
-                                                return;
-                                            }
-                                        } finally {
-                                        }
-                                    }
-                                    return;
-                                default:
-                                    tu9Var = this.b;
-                                    tu9Var.getClass();
-                                    Process.setThreadPriority(-16);
-                                    MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
-                                    long j5 = Long.MIN_VALUE;
-                                    boolean z4 = false;
-                                    long j6 = Long.MIN_VALUE;
-                                    long j7 = 0;
-                                    while (!z2) {
-                                        try {
-                                            try {
-                                                if (!tu9Var.w) {
-                                                    if (z4) {
-                                                        j = 10000;
-                                                    } else {
-                                                        j = 0;
-                                                    }
-                                                    z2 = tu9Var.d(bufferInfo2, j);
-                                                    if (!z2) {
-                                                        int dequeueInputBuffer = tu9Var.o.dequeueInputBuffer(10000L);
-                                                        if (dequeueInputBuffer >= 0) {
-                                                            if (tu9Var.v) {
-                                                                if (j6 == j5) {
-                                                                    j3 = 0;
-                                                                } else {
-                                                                    j3 = j6 + ((1000000 * j7) / 48000);
-                                                                }
-                                                                tu9Var.o.queueInputBuffer(dequeueInputBuffer, 0, 0, j3, 4);
-                                                                z4 = true;
-                                                            } else {
-                                                                ByteBuffer inputBuffer = tu9Var.o.getInputBuffer(dequeueInputBuffer);
-                                                                if (inputBuffer == null) {
-                                                                    tu9Var.o.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 0);
-                                                                } else {
-                                                                    inputBuffer.clear();
-                                                                    j2 = j5;
-                                                                    int read = tu9Var.p.read(inputBuffer, Math.min(inputBuffer.remaining(), 2048));
-                                                                    if (read <= 0) {
-                                                                        if (read < 0) {
-                                                                            int i = tu9Var.X + 1;
-                                                                            tu9Var.X = i;
-                                                                            if (read == -6 || i >= 3) {
-                                                                                throw new IllegalStateException("AudioRecord read failed: " + read);
-                                                                            }
-                                                                        } else {
-                                                                            tu9Var.Y++;
-                                                                        }
-                                                                        if (j6 == j2) {
-                                                                            j4 = 0;
-                                                                        } else {
-                                                                            j4 = j6 + ((1000000 * j7) / 48000);
-                                                                        }
-                                                                        tu9Var.o.queueInputBuffer(dequeueInputBuffer, 0, 0, j4, 0);
-                                                                    } else {
-                                                                        int i2 = read / 2;
-                                                                        if (j6 == j2) {
-                                                                            long r = tu9Var.r(i2);
-                                                                            uu9 uu9Var2 = tu9Var.f;
-                                                                            StringBuilder sb = new StringBuilder();
-                                                                            sb.append("first audio input: basePtsUs=");
-                                                                            sb.append(r);
-                                                                            sb.append(", frames=");
-                                                                            sb.append(i2);
-                                                                            sb.append(", timestampSource=");
-                                                                            if (Build.VERSION.SDK_INT >= 24) {
-                                                                                str = "AudioTimestamp";
-                                                                            } else {
-                                                                                str = "read completion";
-                                                                            }
-                                                                            sb.append(str);
-                                                                            uu9Var2.b(sb.toString());
-                                                                            j6 = r;
-                                                                        }
-                                                                        tu9Var.o.queueInputBuffer(dequeueInputBuffer, 0, i2 << 1, j6 + ((1000000 * j7) / 48000), 0);
-                                                                        j7 += i2;
-                                                                        tu9Var.i();
-                                                                    }
-                                                                    j5 = j2;
-                                                                }
-                                                            }
-                                                        }
-                                                        j2 = j5;
-                                                        j5 = j2;
-                                                    }
-                                                }
-                                            } catch (RuntimeException e2) {
-                                                if (!tu9Var.v) {
-                                                    tu9Var.o(e2);
-                                                } else {
-                                                    tu9Var.f.a("audio capture failed while stopping", e2);
-                                                }
-                                            }
-                                            return;
-                                        } finally {
-                                        }
-                                    }
-                                    return;
-                            }
-                        }
-                    }, "RoundVideoAudioEncoder");
-                    this.z = 2;
-                    this.r.start();
-                    this.s.start();
-                    return;
-                }
-                throw new IllegalStateException("Unable to start AudioRecord");
-            } catch (RuntimeException e) {
-                n();
-                throw e;
-            }
-        }
-        throw new IllegalStateException("Recorder is not prepared");
-    }
-
-    public final void u() {
-        long j;
-        long j2;
-        long j3;
-        long j4;
-        String valueOf;
-        String valueOf2;
-        String valueOf3;
-        String valueOf4;
-        Long valueOf5;
-        String valueOf6;
-        p();
-        synchronized (this) {
-            if (this.D && !this.y) {
-                if (!this.E) {
-                    n();
-                    return;
-                }
-                this.y = true;
-                try {
-                    this.n.signalEndOfInputStream();
-                } catch (IllegalStateException e) {
-                    this.f.a("video encoder EOS failed", e);
-                }
-                h(this.r, 5000L);
-                h(this.s, 5000L);
-                Object obj = "n/a";
-                if (g()) {
-                    j = this.Q - this.O;
-                } else {
-                    j = Long.MIN_VALUE;
-                }
-                if (g()) {
-                    j2 = this.R - this.P;
-                } else {
-                    j2 = Long.MIN_VALUE;
-                }
-                long j5 = this.O;
-                long j6 = this.P;
-                if (j5 != Long.MIN_VALUE && j6 > j5) {
-                    j3 = j6 - j5;
-                } else {
-                    j3 = 0;
-                }
-                long j7 = this.Q;
-                long j8 = this.R;
-                if (j7 != Long.MIN_VALUE && j8 > j7) {
-                    j4 = j8 - j7;
-                } else {
-                    j4 = 0;
-                }
-                uu9 uu9Var = this.f;
-                StringBuilder sb = new StringBuilder("codec summary: videoBuffers=");
-                sb.append(this.I);
-                sb.append(", videoBytes=");
-                sb.append(this.G);
-                sb.append(", videoPts=");
-                long j9 = j3;
-                sb.append(k(this.O, this.P));
-                sb.append(", actualVideoBitrate=");
-                long j10 = this.G;
-                if (j9 <= 0) {
-                    valueOf = "n/a";
-                } else {
-                    valueOf = String.valueOf((j10 * 8000000) / j9);
-                }
-                sb.append(valueOf);
-                sb.append(", keyframes=");
-                sb.append(this.U);
-                sb.append(", maxKeyframeIntervalUs=");
-                sb.append(this.T);
-                sb.append(", nonMonotonicVideoPts=");
-                sb.append(this.V);
-                sb.append(", audioBuffers=");
-                sb.append(this.J);
-                sb.append(", audioBytes=");
-                sb.append(this.H);
-                sb.append(", audioPts=");
-                sb.append(k(this.Q, this.R));
-                sb.append(", actualAudioBitrate=");
-                long j11 = this.H;
-                if (j4 <= 0) {
-                    valueOf2 = "n/a";
-                } else {
-                    valueOf2 = String.valueOf((j11 * 8000000) / j4);
-                }
-                sb.append(valueOf2);
-                sb.append(", nonMonotonicAudioPts=");
-                sb.append(this.W);
-                sb.append(", avStartDeltaUs=");
-                if (j == Long.MIN_VALUE) {
-                    valueOf3 = "n/a";
-                } else {
-                    valueOf3 = String.valueOf(j);
-                }
-                sb.append(valueOf3);
-                sb.append(", avEndDeltaUs=");
-                if (j2 == Long.MIN_VALUE) {
-                    valueOf4 = "n/a";
-                } else {
-                    valueOf4 = String.valueOf(j2);
-                }
-                sb.append(valueOf4);
-                sb.append(", audioReadErrors=");
-                sb.append(this.X);
-                sb.append(", emptyAudioReads=");
-                sb.append(this.Y);
-                sb.append(", droppedAudioBuffers=");
-                sb.append(this.Z);
-                sb.append(", droppedAudioAfterStop=");
-                sb.append(this.a0);
-                sb.append(", droppedVideoAfterStop=");
-                sb.append(this.b0);
-                sb.append(", stopPresentationTimeUs=");
-                if (this.B == Long.MAX_VALUE) {
-                    valueOf5 = "n/a";
-                } else {
-                    valueOf5 = Long.valueOf(this.B);
-                }
-                sb.append(valueOf5);
-                sb.append(", alignedAudioStartDeltaUs=");
-                long j12 = this.d0;
-                if (j12 == Long.MIN_VALUE) {
-                    valueOf6 = "n/a";
-                } else {
-                    valueOf6 = String.valueOf(j12);
-                }
-                sb.append(valueOf6);
-                sb.append(", codecLatencyAvgMs=");
-                int i = this.K;
-                if (i != 0) {
-                    obj = Float.valueOf((((float) this.L) / i) / 1000000.0f);
-                }
-                sb.append(obj);
-                sb.append(", codecLatencyMaxMs=");
-                sb.append(((float) this.M) / 1000000.0f);
-                uu9Var.b(sb.toString());
-                synchronized (this) {
-                    if (this.z > 0) {
-                        this.w = true;
-                    }
-                }
-                if (this.w) {
-                    h(this.r, 1000L);
-                    h(this.s, 1000L);
-                }
-                synchronized (this) {
-                    if (this.z > 0) {
-                        this.A = true;
-                        this.f.b("codec release deferred until encoder threads exit: running=" + this.z);
-                        return;
-                    }
-                    n();
-                }
-            }
-        }
-    }
-
-    public final void v(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        int i;
-        if (byteBuffer != null && !this.x) {
-            if (z) {
-                try {
-                    int i2 = this.N;
-                    if (i2 > 0 && (bufferInfo.flags & 1) != 0 && (i = bufferInfo.size) > i2) {
-                        bufferInfo.offset += i2;
-                        bufferInfo.size = i - i2;
-                    }
-                } catch (IOException e) {
-                    dma.k(e);
-                    return;
-                }
-            }
-            this.a.q(z, byteBuffer, bufferInfo, this.b);
         }
     }
 }

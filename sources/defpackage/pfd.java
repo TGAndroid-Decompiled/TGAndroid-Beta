@@ -1,17 +1,15 @@
 package defpackage;
+public final class pfd implements xe0 {
+    public final q55 a;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-public final class pfd extends BasePendingResult {
-    public final Status o;
-
-    public pfd(Status status) {
-        super(null);
-        this.o = status;
+    public pfd(q55 q55Var) {
+        this.a = q55Var;
     }
 
     @Override
-    public final kl9 d(Status status) {
-        return this.o;
+    public final void a(boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        eh9 eh9Var = this.a.y;
+        eh9Var.sendMessage(eh9Var.obtainMessage(1, valueOf));
     }
 }

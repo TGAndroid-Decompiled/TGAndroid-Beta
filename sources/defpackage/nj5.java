@@ -1,110 +1,52 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-public abstract class nj5 extends hhc {
-    public final int Q;
-    public final ArrayList R;
-    public boolean S;
-    public jdb T;
-    public boolean U;
-    public boolean V;
-    public int W;
-    public int X;
-    public boolean Y;
-    public int Z;
-    public String a0;
-    public String b0;
-    public int c0;
-    public ta5 d0;
-    public final boolean[] e0;
+import java.io.Serializable;
+import java.util.Arrays;
+public final class nj5 {
+    public static final byte[] f = {0, 0, 1};
+    public int a;
+    public int b;
+    public boolean c;
+    public byte d;
+    public Serializable e;
 
-    public nj5(ce9 ce9Var, Activity activity, int i) {
-        super(ce9Var, activity, i, 0, false, null, null);
-        this.R = new ArrayList();
-        this.W = 0;
-        this.X = -1;
-        this.e0 = new boolean[1];
-        this.w = new ox4(this, (byte) 12);
-        this.Q = i;
-    }
-
-    public static String Y(String str, boolean[] zArr) {
-        boolean z;
-        if (zArr != null) {
-            zArr[0] = false;
+    public final la0 a() {
+        String str;
+        if (this.d == 7 && (str = (String) this.e) != null) {
+            return new la0(this.a, this.b, str, this.c);
         }
-        if (str != null && !str.isEmpty()) {
-            String trim = str.trim();
-            if (trim.length() > 1) {
-                if ((trim.charAt(0) == '#' || trim.charAt(0) == '$') && trim.indexOf(64) < 0) {
-                    if (zArr != null) {
-                        if (trim.charAt(0) == '$') {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        zArr[0] = z;
-                    }
-                    return trim.substring(1);
-                }
-                return null;
-            }
-            return null;
+        StringBuilder sb = new StringBuilder();
+        if (((String) this.e) == null) {
+            sb.append(" processName");
         }
+        if ((this.d & 1) == 0) {
+            sb.append(" pid");
+        }
+        if ((this.d & 2) == 0) {
+            sb.append(" importance");
+        }
+        if ((this.d & 4) == 0) {
+            sb.append(" defaultProcess");
+        }
+        bqb.d(lu2.n("Missing required properties:", sb));
         return null;
     }
 
-    public final void W() {
-        jdb jdbVar = this.T;
-        if (jdbVar != null && jdbVar.I != 0) {
-            ConnectionsManager.getInstance(jdbVar.c).cancelRequest(jdbVar.I, true);
-            jdbVar.I = 0;
-        }
-        this.S = false;
-        if (this.X >= 0) {
-            ConnectionsManager.getInstance(this.Q).cancelRequest(this.X, true);
-            this.X = -1;
-        }
-        ul.r(this.d0);
-        this.W++;
-        this.V = false;
-    }
-
-    public final void X() {
-        ce9 ce9Var;
-        if (!TextUtils.isEmpty(this.a0) && !this.Y && !this.V && (ce9Var = this.d) != null) {
-            for (int i = 0; i < ce9Var.getChildCount(); i++) {
-                if (ce9Var.getChildAt(i) instanceof wn4) {
-                    Z(this.a0);
-                    return;
-                }
-            }
-        }
-    }
-
-    public final void Z(String str) {
-        this.a0 = str;
-        String Y = Y(str, this.e0);
-        if (!TextUtils.equals(this.b0, Y)) {
-            this.R.clear();
-            this.Y = false;
-            this.Z = 0;
-            W();
-        } else if (this.V) {
+    public final void b(int i, int i2, byte[] bArr) {
+        if (!this.c) {
             return;
         }
-        int i = this.W + 1;
-        this.W = i;
-        if (Y == null) {
-            return;
+        int i3 = i2 - i;
+        byte[] bArr2 = (byte[]) this.e;
+        int length = bArr2.length;
+        int i4 = this.a + i3;
+        byte[] bArr3 = bArr2;
+        if (length < i4) {
+            ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
+            this.e = copyOf;
+            bArr3 = copyOf;
         }
-        this.V = true;
-        O(true);
-        ta5 ta5Var = new ta5(this, i, Y, (byte) 2);
-        this.d0 = ta5Var;
-        ul.f3(ta5Var, 300L);
+        System.arraycopy(bArr, i, bArr3, this.a, i3);
+        this.a += i3;
     }
 }

@@ -1,86 +1,48 @@
 package defpackage;
 
-import java.util.Locale;
-public final class lvc implements Runnable {
+import android.animation.ValueAnimator;
+public final class lvc implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final svc b;
+    public final ovc b;
 
-    public lvc(svc svcVar, byte b) {
+    public lvc(ovc ovcVar, byte b) {
         this.a = b;
-        this.b = svcVar;
+        this.b = ovcVar;
     }
 
     @Override
-    public final void run() {
-        String str;
-        String str2;
-        long j;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        boolean z = true;
-        svc svcVar = this.b;
+        ovc ovcVar = this.b;
         switch (b) {
             case 0:
-                if (svcVar.c == 2) {
-                    if (svcVar.y == 0) {
-                        if4.l("VoiceLive: SELF-CHECK FAILED: no PCM from the recorder tap 1.5 s after lock (neither MediaController nor AudioCapture fed it)");
-                        return;
-                    }
-                    StringBuilder sb = new StringBuilder("VoiceLive: self-check ok: chunks=");
-                    sb.append(svcVar.y);
-                    sb.append(" in=");
-                    sb.append(svcVar.w);
-                    sb.append("B out=");
-                    sb.append(svcVar.x);
-                    sb.append("B (ratio ");
-                    if (svcVar.x > 0) {
-                        str = String.format(Locale.US, "%.2f", Double.valueOf(svcVar.w / svcVar.x));
-                    } else {
-                        str = "-";
-                    }
-                    sb.append(str);
-                    sb.append(", expect 3.00 at 48 kHz) source=");
-                    byte b2 = svcVar.F;
-                    if (b2 == 1) {
-                        str2 = "MediaController";
-                    } else if (b2 == 2) {
-                        str2 = "AudioRecorderV2";
-                    } else {
-                        str2 = "none";
-                    }
-                    to9.s(str2, sb);
-                    return;
-                }
+                ovcVar.getClass();
+                ovcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ovcVar.invalidate();
+                ovcVar.U.c();
                 return;
             case 1:
-                if (svcVar.c == 2) {
-                    svcVar.u();
-                    return;
-                }
+                ovcVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ovcVar.invalidate();
+                ovcVar.U.c();
                 return;
             case 2:
-                svcVar.t();
-                gw1 gw1Var = svcVar.b.a.E3;
-                if (gw1Var != null) {
-                    gw1Var.presentFragment(new jwa());
-                    return;
-                }
+                ovcVar.getClass();
+                ovcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ovcVar.invalidate();
+                ovcVar.U.c();
+                return;
+            case 3:
+                ovcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ovcVar.invalidate();
+                return;
+            case 4:
+                ovcVar.G = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ovcVar.invalidate();
                 return;
             default:
-                if (svcVar.c != 4) {
-                    z = false;
-                }
-                svcVar.k("field send preview", false);
-                kvc kvcVar = svcVar.L;
-                if (kvcVar != null) {
-                    bnc bncVar = new bnc(svcVar, kvcVar, (byte) 20);
-                    if (z) {
-                        j = 470;
-                    } else {
-                        j = 60;
-                    }
-                    ul.f3(bncVar, j);
-                    return;
-                }
+                ovcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ovcVar.invalidate();
                 return;
         }
     }

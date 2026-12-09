@@ -1,30 +1,10 @@
 package defpackage;
+public final class zj6 {
+    public final long a;
+    public final yj6 b;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class zj6 implements RequestDelegate {
-    public final byte a;
-    public final ak6 b;
-    public final String c;
-    public final String d;
-
-    public zj6(ak6 ak6Var, String str, String str2, byte b) {
-        this.a = b;
-        this.b = ak6Var;
-        this.c = str;
-        this.d = str2;
-    }
-
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                ul.e3(new wj6(this.b, tL_error, this.c, this.d, tLObject));
-                return;
-            default:
-                ul.e3(new wj6(this.b, tL_error, tLObject, this.c, this.d));
-                return;
-        }
+    public zj6(long j, yj6 yj6Var) {
+        this.a = j;
+        this.b = yj6Var;
     }
 }

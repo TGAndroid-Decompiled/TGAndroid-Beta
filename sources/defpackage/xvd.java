@@ -1,50 +1,48 @@
 package defpackage;
-public abstract class xvd implements Cloneable {
-    public final zvd a;
-    public zvd b;
-    public boolean c = false;
 
-    public xvd(zvd zvdVar) {
-        this.a = zvdVar;
-        this.b = (zvd) zvdVar.a(4);
+import java.util.Iterator;
+import java.util.Map;
+public final class xvd extends ttd {
+    public final transient dld c;
+    public final transient Object[] d;
+    public final transient int e;
+
+    public xvd(dld dldVar, Object[] objArr, int i) {
+        this.c = dldVar;
+        this.d = objArr;
+        this.e = i;
     }
 
-    public final void a(zvd zvdVar) {
-        b();
-        zvd zvdVar2 = this.b;
-        w6e w6eVar = w6e.c;
-        w6eVar.getClass();
-        w6eVar.a(zvdVar2.getClass()).d(zvdVar2, zvdVar);
-    }
-
-    public final void b() {
-        if (this.c) {
-            zvd zvdVar = (zvd) this.b.a(4);
-            zvd zvdVar2 = this.b;
-            w6e w6eVar = w6e.c;
-            w6eVar.getClass();
-            w6eVar.a(zvdVar.getClass()).d(zvdVar, zvdVar2);
-            this.b = zvdVar;
-            this.c = false;
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.c.get(key))) {
+                return true;
+            }
         }
+        return false;
     }
 
-    public final zvd c() {
-        boolean z = this.c;
-        zvd zvdVar = this.b;
-        if (z) {
-            return zvdVar;
-        }
-        w6e w6eVar = w6e.c;
-        w6eVar.getClass();
-        w6eVar.a(zvdVar.getClass()).b(zvdVar);
-        this.c = true;
-        return this.b;
+    @Override
+    public final int h(Object[] objArr) {
+        return k().h(objArr);
     }
 
-    public final Object clone() {
-        xvd xvdVar = (xvd) this.a.a(5);
-        xvdVar.a(c());
-        return xvdVar;
+    @Override
+    public final Iterator iterator() {
+        return k().listIterator(0);
+    }
+
+    @Override
+    public final btd n() {
+        return new qvd(this);
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

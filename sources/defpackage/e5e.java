@@ -1,14 +1,17 @@
 package defpackage;
+public final class e5e implements sy7 {
+    public static final e5e a = new Object();
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public abstract class e5e {
-    public static List a(List list) {
-        if (list == null) {
-            return Collections.EMPTY_LIST;
+    static {
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return DesugarCollections.unmodifiableList(new ArrayList(list));
+        throw new ClassCastException();
     }
 }

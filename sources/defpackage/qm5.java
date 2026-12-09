@@ -1,59 +1,42 @@
 package defpackage;
+public abstract class qm5 implements Comparable {
+    public final String a;
+    public final pm5 b;
+    public final long c;
+    public final int d;
+    public final long e;
+    public final st3 f;
+    public final String h;
+    public final String n;
+    public final long r;
+    public final long s;
+    public final boolean w;
 
-import java.util.ArrayList;
-import java.util.Map;
-public final class qm5 extends sm5 {
-    public final qm5 e;
-    public ArrayList f;
-
-    public qm5(String str, int i, Map map, qm5 qm5Var) {
-        super(i, str, map);
-        this.e = qm5Var;
+    public qm5(String str, pm5 pm5Var, long j, int i, long j2, st3 st3Var, String str2, String str3, long j3, long j4, boolean z) {
+        this.a = str;
+        this.b = pm5Var;
+        this.c = j;
+        this.d = i;
+        this.e = j2;
+        this.f = st3Var;
+        this.h = str2;
+        this.n = str3;
+        this.r = j3;
+        this.s = j4;
+        this.w = z;
     }
 
     @Override
-    public final Map a() {
-        return this.c;
-    }
-
-    public final void b(int i) {
-        if (this.d > -1) {
-            return;
+    public final int compareTo(Object obj) {
+        Long l = (Long) obj;
+        long longValue = l.longValue();
+        long j = this.e;
+        if (j > longValue) {
+            return 1;
         }
-        this.d = i;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((qm5) obj).b(i);
-            }
+        if (j < l.longValue()) {
+            return -1;
         }
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("BlockImpl{name='");
-        sb.append(this.a);
-        sb.append("', start=");
-        sb.append(this.b);
-        sb.append(", end=");
-        sb.append(this.d);
-        sb.append(", attributes=");
-        sb.append(this.c);
-        sb.append(", parent=");
-        qm5 qm5Var = this.e;
-        if (qm5Var != null) {
-            str = qm5Var.a;
-        } else {
-            str = null;
-        }
-        sb.append(str);
-        sb.append(", children=");
-        sb.append(this.f);
-        sb.append('}');
-        return sb.toString();
+        return 0;
     }
 }

@@ -1,37 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public final class oe8 extends gf0 {
-    public final Paint H;
-    public long I;
-    public Drawable J;
-    public Drawable K;
-    public final se8 L;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class oe8 extends za9 {
+    public static final String c;
+    public final float b;
 
-    public oe8(se8 se8Var, Context context) {
-        super(context);
-        this.L = se8Var;
-        this.H = new Paint(1);
+    static {
+        String str = wkc.a;
+        c = "1";
     }
 
-    @Override
-    public final void onDraw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oe8.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
+    public oe8(float f) {
         boolean z;
-        super.onMeasure(i, i2);
-        se8 se8Var = this.L;
-        ct6 ct6Var = se8Var.I;
-        if (ct6Var != null && ct6Var.M) {
+        if (f >= 0.0f && f <= 100.0f) {
             z = true;
         } else {
             z = false;
         }
-        se8Var.i(z);
+        p5f.e("percent must be in the range of [0, 100]", z);
+        this.b = f;
+    }
+
+    @Override
+    public final boolean b() {
+        if (this.b != -1.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(za9.a, 1);
+        bundle.putFloat(c, this.b);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof oe8)) {
+            return false;
+        }
+        if (this.b != ((oe8) obj).b) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Float.valueOf(this.b));
+    }
+
+    public oe8() {
+        this.b = -1.0f;
     }
 }

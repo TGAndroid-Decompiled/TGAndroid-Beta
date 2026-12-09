@@ -1,40 +1,16 @@
 package defpackage;
-public final class nm7 implements pk7 {
-    public final int a;
+public final class nm7 extends Exception {
+    public final byte a;
 
-    public nm7(int i) {
+    public nm7(String str, Throwable th) {
+        super(str, th);
+        o5f.g(str, "Provided message must not be empty.");
+        this.a = (byte) 13;
+    }
+
+    public nm7(String str, int i) {
+        super(str);
+        o5f.g(str, "Provided message must not be empty.");
         this.a = i;
-    }
-
-    @Override
-    public final or4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof nm7) && this.a == ((nm7) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        return "Mp4AlternateGroup: " + this.a;
-    }
-
-    @Override
-    public final void b(zx6 zx6Var) {
     }
 }

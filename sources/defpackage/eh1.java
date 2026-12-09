@@ -1,148 +1,189 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import androidx.profileinstaller.ProfileInstallerInitializer;
-import java.util.Random;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.utils.twidget.z;
-public final class eh1 implements Runnable {
-    public final byte a;
-    public final Context b;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class eh1 extends mf9 {
+    public final Context c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public final hh1 n;
 
-    public eh1(ProfileInstallerInitializer profileInstallerInitializer, Context context) {
-        this.a = (byte) 6;
-        this.b = context;
+    public eh1(hh1 hh1Var, Context context) {
+        this.n = hh1Var;
+        this.c = context;
+        C(true);
+    }
+
+    public final void D(boolean z) {
+        this.d = 0;
+        hh1 hh1Var = this.n;
+        ArrayList arrayList = hh1Var.q0;
+        if (!arrayList.isEmpty()) {
+            if (!hh1Var.s0) {
+                int i = this.d;
+                this.d = i + 1;
+                this.e = i;
+            } else {
+                this.e = -1;
+            }
+            int i2 = this.d;
+            this.f = i2;
+            int size = arrayList.size() + i2;
+            this.d = size;
+            this.h = size;
+            return;
+        }
+        this.e = -1;
+        this.f = -1;
+        this.h = -1;
     }
 
     @Override
-    public final void run() {
-        Handler handler;
-        byte b = this.a;
-        Context context = this.b;
-        switch (b) {
-            case 0:
-                q11.u(context, fg6.M0(2131752474, null));
-                return;
-            case 1:
-                svb.J(context, false);
-                return;
-            case 2:
-                new gi5(context).show();
-                return;
-            case 3:
-                af5.k(context);
-                return;
-            case 4:
-                q11.u(context, fg6.M0(2131744565, null));
-                return;
-            case 5:
-                Activity X = ul.X(context);
-                if (X == null) {
-                    X = LaunchActivity.H1;
-                }
-                if (X != null && !X.isFinishing()) {
-                    X.moveTaskToBack(true);
-                    return;
-                }
-                return;
-            case 6:
-                if (Build.VERSION.SDK_INT >= 28) {
-                    handler = p19.a(Looper.getMainLooper());
-                } else {
-                    handler = new Handler(Looper.getMainLooper());
-                }
-                handler.postDelayed(new eh1(context, (byte) 7), new Random().nextInt(1000) + 5000);
-                return;
-            case 7:
-                new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new eh1(context, (byte) 8));
-                return;
-            case 8:
-                opd.b(context, new sc((byte) 1), opd.a, false);
-                return;
-            case 9:
-                q11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 10:
-                q11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 11:
-                q11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 12:
-                q11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 13:
-                q11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 14:
-                q11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 15:
-                new gi5(context).show();
-                return;
-            case 16:
-                q11.u(context, fg6.M0(2131744565, null));
-                return;
-            case 17:
-                q11.u(context, fg6.M0(2131744565, null));
-                return;
-            case 18:
-                q11.u(context, fg6.M0(2131747409, null));
-                return;
-            case 19:
-                q11.u(context, fg6.M0(2131744618, null));
-                return;
-            case 20:
-                q11.u(context, fg6.M0(2131744565, null));
-                return;
-            case 21:
-                q11.u(context, fg6.M0(2131744643, null));
-                return;
-            case 22:
-                Activity X2 = ul.X(context);
-                if (X2 instanceof LaunchActivity) {
-                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, z86.g1(10)));
-                    return;
-                }
-                return;
-            case 23:
-                Activity X3 = ul.X(context);
-                if (X3 instanceof LaunchActivity) {
-                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, z86.g1(9)));
-                    return;
-                }
-                return;
-            case 24:
-                new gi5(context).show();
-                return;
-            case 25:
-                q11.w(context, fg6.M0(2131743791, null), false);
-                return;
-            case 26:
-                q11.w(context, fg6.M0(2131743791, null), false);
-                return;
-            case 27:
-                new yyc(context.getApplicationContext(), 2131232843, 46, new uc((byte) 10));
-                return;
-            case 28:
-                q11.u(context, fg6.M0(2131742443, null));
-                return;
-            default:
-                z.d(context);
-                return;
+    public final int b() {
+        return this.d;
+    }
+
+    @Override
+    public final long c(int i) {
+        if (i >= this.f && i < this.h) {
+            ArrayList arrayList = this.n.q0;
+            return ((pa7) arrayList.get((arrayList.size() - (i - this.f)) - 1)).m1;
+        } else if (i == this.e) {
+            return 2L;
+        } else {
+            return 5L;
         }
     }
 
-    public eh1(Context context, byte b) {
-        this.a = b;
-        this.b = context;
+    @Override
+    public final int d(int i) {
+        if (i >= this.f && i < this.h) {
+            ArrayList arrayList = this.n.q0;
+            return ((pa7) arrayList.get((arrayList.size() - (i - this.f)) - 1)).U;
+        }
+        return 4;
+    }
+
+    @Override
+    public final void f() {
+        D(true);
+        try {
+            super.f();
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void g(int i) {
+        D(false);
+        try {
+            super.g(i);
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void j(int i, int i2) {
+        D(false);
+        try {
+            super.j(i, i2);
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void m(int i, int i2) {
+        D(false);
+        try {
+            super.m(i, i2);
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void p(int i, int i2) {
+        D(false);
+        try {
+            super.p(i, i2);
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void q(int i, int i2) {
+        D(false);
+        try {
+            super.q(i, i2);
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void t(defpackage.ig9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eh1.t(ig9, int):void");
+    }
+
+    @Override
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        iwb iwbVar;
+        de2 de2Var;
+        int i2;
+        View view;
+        hh1 hh1Var = this.n;
+        ArrayList arrayList = hh1Var.h;
+        Context context = this.c;
+        if (i == 0) {
+            if (arrayList.isEmpty()) {
+                i2 = ((e) hh1Var).currentAccount;
+                view = new vd2(context, i2);
+            } else {
+                arrayList.remove(0);
+                view = (View) arrayList.get(0);
+            }
+            vd2 vd2Var = (vd2) view;
+            vd2Var.setDelegate(new zg1(this));
+            vd2Var.setAllowAssistant(true);
+            de2Var = view;
+        } else if (i == 1) {
+            pm1 pm1Var = new pm1(context);
+            pm1Var.setDelegate(new ch1(this));
+            de2Var = pm1Var;
+        } else if (i == 2) {
+            de2Var = new ah2(context, null);
+        } else if (i == 10) {
+            iwbVar = ((e) hh1Var).resourceProvider;
+            de2 de2Var2 = new de2(context, iwbVar);
+            de2Var2.setDelegate(new oo6(this));
+            de2Var = de2Var2;
+        } else {
+            de2Var = new ad2(context, null);
+        }
+        return j07.h(de2Var, de2Var, -1, -2);
+    }
+
+    @Override
+    public final void y(ig9 ig9Var) {
+        View view = ig9Var.a;
+        if ((view instanceof vd2) || (view instanceof pm1)) {
+            view.getViewTreeObserver().addOnPreDrawListener(new dh1(this, view, ig9Var, (byte) 0));
+        }
+        if (view instanceof vd2) {
+            vd2 vd2Var = (vd2) view;
+            vd2Var.getMessageObject();
+            vd2Var.setBackgroundDrawable(null);
+            vd2Var.k3(true, false);
+            vd2Var.setHighlighted(false);
+        }
     }
 }

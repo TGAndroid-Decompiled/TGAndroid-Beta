@@ -1,43 +1,34 @@
 package defpackage;
+public final class tze extends yfe {
+    private static final tze zzb;
+    private int zzd;
+    private boolean zze;
+    private boolean zzf;
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class tze extends pef {
-    public final AtomicReferenceFieldUpdater a;
-    public final AtomicReferenceFieldUpdater b;
-    public final AtomicReferenceFieldUpdater c;
-    public final AtomicReferenceFieldUpdater d;
-    public final AtomicReferenceFieldUpdater e;
-
-    public tze(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
-        this.a = atomicReferenceFieldUpdater;
-        this.b = atomicReferenceFieldUpdater2;
-        this.c = atomicReferenceFieldUpdater3;
-        this.d = atomicReferenceFieldUpdater4;
-        this.e = atomicReferenceFieldUpdater5;
+    static {
+        ?? yfeVar = new yfe();
+        zzb = yfeVar;
+        yfe.k(tze.class, yfeVar);
     }
 
     @Override
-    public final void a(bdf bdfVar, bdf bdfVar2) {
-        this.b.lazySet(bdfVar, bdfVar2);
-    }
-
-    @Override
-    public final void b(bdf bdfVar, Thread thread) {
-        this.a.lazySet(bdfVar, thread);
-    }
-
-    @Override
-    public final boolean c(bif bifVar, ipe ipeVar, ipe ipeVar2) {
-        return fgf.a(this.d, bifVar, ipeVar, ipeVar2);
-    }
-
-    @Override
-    public final boolean d(bif bifVar, Object obj, Object obj2) {
-        return fgf.a(this.e, bifVar, obj, obj2);
-    }
-
-    @Override
-    public final boolean e(bif bifVar, bdf bdfVar, bdf bdfVar2) {
-        return fgf.a(this.c, bifVar, bdfVar, bdfVar2);
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new aee(zzb);
+                }
+                return new yfe();
+            }
+            return new qoe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        }
+        return (byte) 1;
     }
 }

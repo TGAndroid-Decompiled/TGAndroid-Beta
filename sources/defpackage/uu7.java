@@ -1,29 +1,29 @@
 package defpackage;
+public final class uu7 implements Runnable {
+    public final byte a;
+    public final dv7 b;
 
-import android.os.Bundle;
-public abstract class uu7 {
-    public lu7 a;
-    public CharSequence b;
-    public CharSequence c;
-    public boolean d = false;
-
-    public void a(Bundle bundle) {
-        if (this.d) {
-            bundle.putCharSequence("android.summaryText", this.c);
-        }
-        CharSequence charSequence = this.b;
-        if (charSequence != null) {
-            bundle.putCharSequence("android.title.big", charSequence);
-        }
-        String c = c();
-        if (c != null) {
-            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
-        }
+    public uu7(dv7 dv7Var, byte b) {
+        this.a = b;
+        this.b = dv7Var;
     }
 
-    public abstract void b(u41 u41Var);
-
-    public String c() {
-        return null;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        dv7 dv7Var = this.b;
+        switch (b) {
+            case 0:
+            case 2:
+                dv7Var.c();
+                return;
+            case 1:
+                dv7Var.getClass();
+                dv7Var.i = new uu7(dv7Var, (byte) 2);
+                return;
+            default:
+                dv7Var.o();
+                return;
+        }
     }
 }

@@ -1,14 +1,10 @@
 package defpackage;
 public abstract class kqd {
-    public static final Object a = new Object();
-
-    public static final Object a(yva yvaVar, int i) {
-        Object obj;
-        yvaVar.getClass();
-        int a2 = ws3.a(yvaVar.c, i, yvaVar.a);
-        if (a2 >= 0 && (obj = yvaVar.b[a2]) != a) {
-            return obj;
-        }
-        return null;
-    }
+    public static final byte[] a = {48, 49, 53, 0};
+    public static final byte[] b = {48, 49, 48, 0};
+    public static final byte[] c = {48, 48, 57, 0};
+    public static final byte[] d = {48, 48, 53, 0};
+    public static final byte[] e = {48, 48, 49, 0};
+    public static final byte[] f = {48, 48, 49, 0};
+    public static final byte[] g = {48, 48, 50, 0};
 }

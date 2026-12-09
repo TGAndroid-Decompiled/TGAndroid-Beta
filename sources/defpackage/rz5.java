@@ -1,24 +1,34 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public interface rz5 extends mz2 {
-    ri2 attachChild(ui2 ui2Var);
+import android.graphics.Path;
+import android.view.View;
+public final class rz5 implements glc {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final View d;
 
-    void cancel(CancellationException cancellationException);
+    public rz5(View view, float f, float f2, byte b) {
+        this.a = b;
+        this.d = view;
+        this.b = f;
+        this.c = f2;
+    }
 
-    CancellationException getCancellationException();
-
-    kfa getChildren();
-
-    lr3 invokeOnCompletion(av4 av4Var);
-
-    lr3 invokeOnCompletion(boolean z, boolean z2, av4 av4Var);
-
-    boolean isActive();
-
-    boolean isCancelled();
-
-    Object join(bz2 bz2Var);
-
-    boolean start();
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        float f = this.c;
+        float f2 = this.b;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                ((sz5) view).b(f2, f, (Path) obj);
+                return;
+            default:
+                Boolean bool = (Boolean) obj;
+                ((ora) view).n(f2, f);
+                return;
+        }
+    }
 }

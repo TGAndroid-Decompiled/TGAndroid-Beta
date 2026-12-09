@@ -1,17 +1,23 @@
 package defpackage;
-public final class mae implements nx7 {
-    public static final mae a = new Object();
 
-    static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class mae extends c4 {
+    public static final Parcelable.Creator<mae> CREATOR = new n3e((byte) 27);
+    public final int a;
+    public final vme b;
+
+    public mae(int i, vme vmeVar) {
+        this.a = i;
+        this.b = vmeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        r7f.k(parcel, 3, this.b, i);
+        r7f.s(parcel, r);
     }
 }

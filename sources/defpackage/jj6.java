@@ -1,46 +1,29 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class jj6 implements Runnable {
-    public final byte a;
-    public final uk6 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+public final class jj6 extends c4 {
+    public static final Parcelable.Creator<jj6> CREATOR = new stf((byte) 15);
+    public final ArrayList a;
+    public final boolean b;
+    public final boolean c;
 
-    public jj6(uk6 uk6Var, byte b) {
-        this.a = b;
-        this.b = uk6Var;
+    public jj6(ArrayList arrayList, boolean z, boolean z2) {
+        this.a = arrayList;
+        this.b = z;
+        this.c = z2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        uk6 uk6Var = this.b;
-        switch (b) {
-            case 0:
-                uk6Var.N.m();
-                return;
-            case 1:
-                uk6Var.O = null;
-                uk6Var.P = null;
-                uk6Var.o(true);
-                uk6Var.e.n(null, null, uk6Var.f, null);
-                kj1 kj1Var = uk6Var.n;
-                d99 d99Var = uk6Var.K;
-                kj1Var.setAnimation(d99Var);
-                d99Var.I(0);
-                uk6Var.M = true;
-                return;
-            case 2:
-                uk6Var.M = true;
-                return;
-            default:
-                EditTextBoldCursor editTextBoldCursor = uk6Var.c;
-                if (editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                    ul.G3(editTextBoldCursor);
-                    return;
-                }
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
+        r7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        r7f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        r7f.s(parcel, r);
     }
 }

@@ -1,25 +1,56 @@
 package defpackage;
-public final class b21 {
-    public static final b21 a;
-    public static final b21 b;
-    public static final b21 c;
-    public static final b21[] d;
-
-    static {
-        ?? r0 = new Enum("SUSPEND", 0);
-        a = r0;
-        ?? r1 = new Enum("DROP_OLDEST", 1);
-        b = r1;
-        ?? r3 = new Enum("DROP_LATEST", 2);
-        c = r3;
-        d = new b21[]{r0, r1, r3};
+public final class b21 extends e21 {
+    @Override
+    public final float a() {
+        return 0.7f;
     }
 
-    public static b21 valueOf(String str) {
-        return (b21) Enum.valueOf(b21.class, str);
+    @Override
+    public final int b() {
+        return -13318311;
     }
 
-    public static b21[] values() {
-        return (b21[]) d.clone();
+    @Override
+    public final float c() {
+        return 0.5f;
+    }
+
+    @Override
+    public final int d() {
+        return 2131624133;
+    }
+
+    @Override
+    public final float f() {
+        return 0.2f;
+    }
+
+    @Override
+    public final float g() {
+        return 1.45f;
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return "brushLight";
+            }
+            return "compositeWithMaskLight";
+        }
+        return "blitWithMaskLight";
+    }
+
+    @Override
+    public final float j() {
+        return 0.07f;
+    }
+
+    @Override
+    public final int k() {
+        return 2131232536;
     }
 }

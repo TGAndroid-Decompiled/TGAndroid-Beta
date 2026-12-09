@@ -1,41 +1,126 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Property;
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class egc extends URLSpan {
-    public final jub a;
-    public boolean b;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class egc extends ScrollView {
+    public final int[] a;
+    public final Rect b;
+    public boolean c;
+    public final fgc d;
 
-    public egc(String str, jub jubVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = jubVar;
+    public egc(fgc fgcVar, Context context) {
+        super(context);
+        this.d = fgcVar;
+        this.a = new int[2];
+        this.b = new Rect();
+        this.c = true;
     }
 
     @Override
-    public final void onClick(View view) {
-        if (this.b && (view.getContext() instanceof LaunchActivity)) {
-            ((LaunchActivity) view.getContext()).X0 = true;
-        }
-        q11.r(view.getContext(), Uri.parse(getURL()), true, true);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.c = false;
+        super.onLayout(z, i, i2, i3, i4);
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        a aVar;
         boolean z;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        jub jubVar = this.a;
-        if (jubVar != null) {
-            jubVar.a(textPaint);
-            if (textPaint.linkColor == color) {
+        boolean z2;
+        Integer num;
+        float f;
+        a aVar2;
+        super.onScrollChanged(i, i2, i3, i4);
+        fgc fgcVar = this.d;
+        TextView textView = fgcVar.c;
+        if (textView != null) {
+            int[] iArr = this.a;
+            textView.getLocationOnScreen(iArr);
+            int measuredHeight = fgcVar.c.getMeasuredHeight() + iArr[1];
+            aVar = ((e) fgcVar).actionBar;
+            if (measuredHeight < aVar.getBottom()) {
                 z = true;
             } else {
                 z = false;
             }
-            textPaint.setUnderlineText(z);
+            if (fgcVar.c.getTag() == null) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (z != z2) {
+                TextView textView2 = fgcVar.c;
+                if (z) {
+                    num = null;
+                } else {
+                    num = 1;
+                }
+                textView2.setTag(num);
+                AnimatorSet animatorSet = fgcVar.L;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                    fgcVar.L = null;
+                }
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                fgcVar.L = animatorSet2;
+                k91 k91Var = fgcVar.E;
+                float f2 = 0.0f;
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                float[] fArr = {f};
+                Property property = View.ALPHA;
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(k91Var, property, fArr);
+                aVar2 = ((e) fgcVar).actionBar;
+                qua titleTextView = aVar2.getTitleTextView();
+                if (z) {
+                    f2 = 1.0f;
+                }
+                animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(titleTextView, property, f2));
+                fgcVar.L.setDuration(150L);
+                fgcVar.L.addListener(new tcb(this, (byte) 18));
+                fgcVar.L.start();
+            }
+        }
+    }
+
+    @Override
+    public final void requestChildFocus(View view, View view2) {
+        if (Build.VERSION.SDK_INT < 29 && view2 != null && !this.c) {
+            scrollToDescendant(view2);
+        }
+        super.requestChildFocus(view, view2);
+    }
+
+    @Override
+    public final void requestLayout() {
+        this.c = true;
+        super.requestLayout();
+    }
+
+    @Override
+    public final void scrollToDescendant(View view) {
+        Rect rect = this.b;
+        view.getDrawingRect(rect);
+        offsetDescendantRectToMyCoords(view, rect);
+        rect.bottom = bm.M(120.0f) + rect.bottom;
+        int computeScrollDeltaToGetChildRectOnScreen = computeScrollDeltaToGetChildRectOnScreen(rect);
+        if (computeScrollDeltaToGetChildRectOnScreen < 0) {
+            computeScrollDeltaToGetChildRectOnScreen -= (getMeasuredHeight() - view.getMeasuredHeight()) / 2;
+        }
+        if (computeScrollDeltaToGetChildRectOnScreen != 0) {
+            smoothScrollBy(0, computeScrollDeltaToGetChildRectOnScreen);
         }
     }
 }

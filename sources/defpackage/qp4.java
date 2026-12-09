@@ -1,4 +1,11 @@
 package defpackage;
-public interface qp4 {
-    Object j(rp4 rp4Var, bz2 bz2Var);
+
+import android.view.animation.Interpolator;
+public final class qp4 implements Interpolator {
+    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
+
+    @Override
+    public final float getInterpolation(float f) {
+        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
+    }
 }

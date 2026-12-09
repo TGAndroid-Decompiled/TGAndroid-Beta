@@ -1,32 +1,25 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ih3 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final sh3 b;
+import java.util.TreeMap;
+public final class ih3 {
+    public final String a;
+    public final String b;
+    public final long c;
+    public long d = 0;
+    public int e;
+    public final int f;
+    public final int g;
+    public int[] h;
+    public final TreeMap i;
 
-    public ih3(sh3 sh3Var, byte b) {
-        this.a = b;
-        this.b = sh3Var;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        sh3 sh3Var = this.b;
-        switch (b) {
-            case 0:
-                sh3Var.V3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sh3Var.invalidate();
-                return;
-            case 1:
-                sh3Var.W3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sh3Var.invalidate();
-                return;
-            default:
-                sh3Var.y4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sh3Var.invalidate();
-                return;
-        }
+    public ih3(String str, String str2, long j, int i, int i2, int i3, int[] iArr, TreeMap treeMap) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.e = i;
+        this.f = i2;
+        this.g = i3;
+        this.h = iArr;
+        this.i = treeMap;
     }
 }

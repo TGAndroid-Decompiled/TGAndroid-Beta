@@ -1,24 +1,120 @@
 package defpackage;
 
-import android.os.HandlerThread;
-public final class iy implements dnb {
-    public final byte a;
-    public final int b;
+import android.content.Context;
+import android.content.res.AssetManager;
+import android.net.Uri;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+public final class iy extends ah0 {
+    public final AssetManager a;
+    public Uri b;
+    public InputStream c;
+    public long d;
+    public boolean e;
 
-    public iy(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public iy(Context context) {
+        super(false);
+        this.a = context.getAssets();
     }
 
     @Override
-    public final Object get() {
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                return new HandlerThread(ky.o(i, "ExoPlayer:MediaCodecAsyncAdapter:"));
-            default:
-                return new HandlerThread(ky.o(i, "ExoPlayer:MediaCodecQueueingThread:"));
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                InputStream inputStream = this.c;
+                if (inputStream != null) {
+                    inputStream.close();
+                }
+            } catch (IOException e) {
+                throw new t93(e, 2000);
+            }
+        } finally {
+            this.c = null;
+            if (this.e) {
+                this.e = false;
+                transferEnded();
+            }
         }
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override
+    public final long open(w93 w93Var) {
+        int i;
+        try {
+            Uri uri = w93Var.a;
+            long j = w93Var.e;
+            this.b = uri;
+            String path = uri.getPath();
+            path.getClass();
+            if (path.startsWith("/android_asset/")) {
+                path = path.substring(15);
+            } else if (path.startsWith("/")) {
+                path = path.substring(1);
+            }
+            transferInitializing(w93Var);
+            InputStream open = this.a.open(path, 1);
+            this.c = open;
+            if (open.skip(j) >= j) {
+                long j2 = w93Var.f;
+                if (j2 != -1) {
+                    this.d = j2;
+                } else {
+                    long available = this.c.available();
+                    this.d = available;
+                    if (available == 2147483647L) {
+                        this.d = -1L;
+                    }
+                }
+                this.e = true;
+                transferStarted(w93Var);
+                return this.d;
+            }
+            throw new t93((Exception) null, 2008);
+        } catch (hy e) {
+            throw e;
+        } catch (IOException e2) {
+            if (e2 instanceof FileNotFoundException) {
+                i = 2005;
+            } else {
+                i = 2000;
+            }
+            throw new t93(e2, i);
+        }
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.d;
+        if (j != 0) {
+            if (j != -1) {
+                try {
+                    i2 = (int) Math.min(j, i2);
+                } catch (IOException e) {
+                    throw new t93(e, 2000);
+                }
+            }
+            InputStream inputStream = this.c;
+            String str = wkc.a;
+            int read = inputStream.read(bArr, i, i2);
+            if (read != -1) {
+                long j2 = this.d;
+                if (j2 != -1) {
+                    this.d = j2 - read;
+                }
+                bytesTransferred(read);
+                return read;
+            }
+        }
+        return -1;
     }
 }

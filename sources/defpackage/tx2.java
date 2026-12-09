@@ -1,106 +1,50 @@
 package defpackage;
-public final class tx2 extends sh0 {
-    public final int F;
-    public final long G;
-    public final s41 H;
-    public long I;
-    public volatile boolean J;
-    public boolean K;
 
-    public tx2(l93 l93Var, r93 r93Var, or4 or4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5, int i2, long j6, s41 s41Var) {
-        super(l93Var, r93Var, or4Var, i, obj, j, j2, j3, j4, j5);
-        this.F = i2;
-        this.G = j6;
-        this.H = s41Var;
-    }
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class tx2 extends LinearLayout {
+    public final lf0 a;
 
-    @Override
-    public final void a() {
-        boolean z;
-        boolean z2;
-        a0a[] a0aVarArr;
-        long j;
-        fj2 fj2Var = this.y;
-        fj2Var.getClass();
-        if (this.I == 0) {
-            long j2 = this.G;
-            for (a0a a0aVar : (a0a[]) fj2Var.c) {
-                if (a0aVar.I != j2) {
-                    a0aVar.I = j2;
-                    a0aVar.C = true;
-                }
-            }
-            s41 s41Var = this.H;
-            long j3 = this.w;
-            long j4 = -9223372036854775807L;
-            if (j3 == -9223372036854775807L) {
-                j = -9223372036854775807L;
-            } else {
-                j = j3 - this.G;
-            }
-            long j5 = this.x;
-            if (j5 != -9223372036854775807L) {
-                j4 = j5 - this.G;
-            }
-            s41Var.b(fj2Var, j, j4);
+    public tx2(Context context) {
+        super(context);
+        setOrientation(1);
+        lf0 lf0Var = new lf0(context);
+        this.a = lf0Var;
+        lf0Var.setImageDrawable(new ug6(lf0Var, "m418 282.6c13.4-21.1 20.2-44.9 20.2-70.8 0-88.3-79.8-175.3-178.9-175.3-100.1 0-178.9 88-178.9 175.3 0 46.6 16.9 73.1 29.1 86.1-19.3 23.4-30.9 52.3-34.6 86.1-2.5 22.7 3.2 41.4 17.4 57.3 14.3 16 51.7 35 148.1 35 41.2 0 119.9-5.3 156.7-18.3 49.5-17.4 59.2-41.1 59.2-76.2 0-41.5-12.9-74.8-38.3-99.2z", bm.M(110.0f), bm.M(110.0f)));
+        if (!bm.R1()) {
+            addView(lf0Var, k1f.r(110, 110, 49));
         }
-        try {
-            r93 b = this.b.b(this.I);
-            q9b q9bVar = this.r;
-            hd3 hd3Var = new hd3(q9bVar, b.e, q9bVar.open(b));
-            while (!this.J) {
-                int b2 = this.H.a.b(hd3Var, s41.s);
-                if (b2 != 1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                u4f.p(z);
-                if (b2 == 0) {
-                    z2 = true;
-                    continue;
-                } else {
-                    z2 = false;
-                    continue;
-                }
-                if (!z2) {
-                    break;
-                }
-            }
-            or4 or4Var = this.d;
-            String str = or4Var.s;
-            int i = or4Var.V;
-            int i2 = or4Var.W;
-            if (al7.k(str) && ((i > 1 || i2 > 1) && i != -1 && i2 != -1)) {
-                p9c P = fj2Var.P(4);
-                int i3 = i * i2;
-                long j6 = (this.n - this.h) / i3;
-                for (int i4 = 1; i4 < i3; i4++) {
-                    P.e(0, new r48());
-                    P.a(i4 * j6, 0, 0, 0, null);
-                }
-            }
-            this.I = hd3Var.d - this.b.e;
-            wpe.a(this.r);
-            this.K = !this.J;
-        } catch (Throwable th) {
-            wpe.a(this.r);
-            throw th;
-        }
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        lxb.X(textView, nwb.G6, null);
+        textView.setGravity(1);
+        textView.setText(kh6.M0(2131747889, null));
+        textView.setTypeface(bm.o());
+        addView(textView, k1f.t(-2, -2, 49, 0, 15, 0, 7));
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 14.0f);
+        lxb.X(textView2, nwb.c7, null);
+        textView2.setGravity(1);
+        textView2.setText(kh6.M0(2131747888, null));
+        textView2.setMaxWidth(bm.M(260.0f));
+        textView2.setLineSpacing(bm.M(2.0f), 1.0f);
+        addView(textView2, k1f.t(-2, -2, 49, 0, 0, 0, 19));
+        l61 l61Var = new l61(null, context, true);
+        l61Var.setUseWrapContent(true);
+        l61Var.f();
+        l61Var.setPadding(bm.M(28.0f), 0, bm.M(28.0f), 0);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
+        spannableStringBuilder.setSpan(new wo2(2131231137, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) kh6.M0(2131748018, null));
+        l61Var.i(spannableStringBuilder, false, true);
+        addView(l61Var, k1f.r(-2, 44, 49));
     }
 
     @Override
-    public final long b() {
-        return this.s + this.F;
-    }
-
-    @Override
-    public final void c() {
-        this.J = true;
-    }
-
-    @Override
-    public final boolean d() {
-        return this.K;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.setImageDrawable(new ia9(2131624318, bm.M(110.0f), bm.M(110.0f)));
     }
 }

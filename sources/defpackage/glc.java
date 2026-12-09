@@ -1,3 +1,4 @@
 package defpackage;
-public final class glc extends klc {
+public interface glc {
+    void a(Object obj);
 }

@@ -1,54 +1,66 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class sf2 implements Runnable {
-    public final byte a;
-    public final jg2 b;
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
+public abstract class sf2 extends FrameLayout {
+    public lrc a;
+    public float b;
+    public boolean c;
+    public float d;
+    public ValueAnimator e;
 
-    public sf2(jg2 jg2Var, byte b) {
-        this.a = b;
-        this.b = jg2Var;
+    public abstract void a(boolean z);
+
+    public final void b(boolean z) {
+        float f;
+        this.c = z;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            this.e = null;
+            valueAnimator.cancel();
+        }
+        if (z) {
+            setVisibility(0);
+        }
+        float f2 = this.d;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.e = ofFloat;
+        ofFloat.addUpdateListener(new eq1(this, (byte) 12));
+        this.e.setInterpolator(t63.h);
+        this.e.setDuration(320L);
+        this.e.addListener(new a8((byte) 19, this, z));
+        this.e.start();
+    }
+
+    public int getCurrentHeight() {
+        return (int) (getMeasuredHeight() * this.b);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        jg2 jg2Var = this.b;
-        switch (b) {
-            case 0:
-                jg2Var.m1.f();
-                return;
-            case 1:
-                jg2Var.z0(true);
-                return;
-            case 2:
-                gw1 gw1Var = jg2Var.q1;
-                e e0 = l9b.e0(gw1Var.getMessagesController().M0(Long.valueOf(-gw1Var.a())), true);
-                ?? obj = new Object();
-                obj.a = true;
-                e0.setResourceProvider(gw1Var.getResourceProvider());
-                obj.c = new uc((byte) 23);
-                obj.d = new sf2(jg2Var, (byte) 3);
-                obj.b = new sf2(jg2Var, (byte) 4);
-                obj.e = true;
-                jg2Var.M1 = e0;
-                gw1Var.showAsSheet(e0, obj);
-                return;
-            case 3:
-                jg2Var.D0();
-                return;
-            case 4:
-                jg2Var.M1 = null;
-                return;
-            case 5:
-                jg2Var.D0();
-                return;
-            case 6:
-                jg2Var.M1 = null;
-                return;
-            default:
-                jg2Var.J1.c(jg2Var.v1);
-                return;
+    public final boolean isShown() {
+        return this.c;
+    }
+
+    public void setShown(float f) {
+        this.b = f;
+        lrc lrcVar = this.a;
+        if (lrcVar != null) {
+            lrcVar.setPivotX(lrcVar.getWidth() / 2.0f);
+            this.a.setPivotY(0.0f);
+            this.a.setScaleX(bm.U1(0.8f, 1.0f, f));
+            this.a.setScaleY(bm.U1(0.8f, 1.0f, f));
         }
+        setAlpha(f);
+        invalidate();
+    }
+
+    public void setTabs(lrc lrcVar) {
+        this.a = lrcVar;
+        addView(lrcVar, k1f.c(-1.0f, -1));
     }
 }

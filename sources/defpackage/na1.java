@@ -1,68 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
+import android.os.Bundle;
 import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class na1 extends FrameLayout implements kvb {
-    public final c29 a;
-    public final u29 b;
-    public TLRPC.Chat c;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
+public final class na1 extends ei5 {
+    public final int w0;
+    public final e x0;
 
-    public na1(Context context) {
-        super(context);
-        int i;
-        int M;
-        String M0 = fg6.M0(2131743036, null);
-        u29 u29Var = new u29(context);
-        this.b = u29Var;
-        int ceil = (int) Math.ceil(u29Var.getPaint().measureText(M0));
-        c29 c29Var = new c29(context, null);
-        this.a = c29Var;
-        c29Var.N0 = true;
-        c29Var.F0 = true;
-        if (fg6.a0) {
-            i = ul.M(44.0f) + ceil;
-        } else {
-            i = 0;
-        }
-        if (fg6.a0) {
-            M = 0;
-        } else {
-            M = ul.M(44.0f) + ceil;
-        }
-        c29Var.setPadding(i, 0, M, 0);
-        c29Var.b0 = 0;
-        c29Var.c0 = -ul.M(4.0f);
-        addView(c29Var, n0f.c(-1.0f, -1));
-        u29Var.setText(M0);
-        u29Var.setTextSize(1, 14.0f);
-        qwb.X(u29Var, svb.Hi, null);
-        u29Var.setProgressColor(svb.x0(null, svb.Ci, false));
-        int i2 = svb.Wl;
-        int x0 = svb.x0(null, i2, false);
-        svb.x0(null, svb.Fi, false);
-        u29Var.setBackground(jvb.e(x0, 16.0f));
-        Drawable background = u29Var.getBackground();
-        mwb M2 = qwb.M(i2);
-        u29Var.setBackground(background);
-        qwb.j(u29Var, background, M2, null, null);
-        u29Var.setPadding(ul.M(14.0f), 0, ul.M(14.0f), 0);
-        addView(u29Var, n0f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
+    public na1(Bundle bundle, int i, e eVar) {
+        super(bundle);
+        this.w0 = i;
+        this.x0 = eVar;
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            this.b.setProgressColor(svb.x0(null, svb.Ci, false));
-            invalidate();
-        } catch (Exception e) {
-            if4.g(e, true);
+    public final void r0(HashSet hashSet) {
+        int size = hashSet.size();
+        int i = this.w0;
+        if (size == 1) {
+            TLRPC.User X1 = xi7.s1(i).X1((Long) hashSet.iterator().next());
+            TLRPC.UserFull Y1 = xi7.s1(i).Y1(X1.id);
+            if (Y1 == null) {
+                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
+                tL_users_getFullUser.id = xi7.s1(i).o1(X1.id);
+                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new jh7(this, i, X1, (byte) 2));
+                return;
+            }
+            ptc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, k5.a(i));
+        } else {
+            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
+            createconferencecall.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new jh7(i, hashSet, this.x0, (byte) 3));
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        finishFragment();
     }
 }

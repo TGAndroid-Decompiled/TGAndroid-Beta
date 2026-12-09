@@ -1,63 +1,31 @@
 package defpackage;
-
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 public final class wv2 implements Runnable {
-    public final byte a = 0;
-    public final byte b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+    public final byte a;
+    public final iw2 b;
 
-    public wv2(dw2 dw2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
-        this.c = dw2Var;
-        this.d = fileLocation;
-        this.f = inputFile;
-        this.h = tLObject;
-        this.e = fileLocation2;
-        this.b = i;
+    public wv2(iw2 iw2Var, byte b) {
+        this.a = b;
+        this.b = iw2Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
+        iw2 iw2Var = this.b;
         switch (b) {
             case 0:
-                ((dw2) obj5).g0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
+                iw2Var.e0();
                 return;
-            default:
-                yw6 yw6Var = (yw6) obj5;
-                boolean[] zArr = (boolean[]) obj4;
-                ArrayList arrayList = (ArrayList) obj3;
-                Context context = (Context) obj2;
-                e eVar = (e) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        yw6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
-                    }
+            case 1:
+                if (iw2Var.K) {
+                    iw2Var.d.d.requestFocus();
+                    bm.H3(iw2Var.d.d);
                     return;
                 }
                 return;
+            default:
+                iw2Var.presentFragment(kw1.ga(iw2Var.I), true);
+                return;
         }
-    }
-
-    public wv2(yw6 yw6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = yw6Var;
-        this.d = zArr;
-        this.e = arrayList;
-        this.f = context;
-        this.h = eVar;
-        this.b = i;
     }
 }

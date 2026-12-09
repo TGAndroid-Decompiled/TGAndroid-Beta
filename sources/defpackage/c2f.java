@@ -1,37 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 public abstract class c2f {
-    public static int a(Context context) {
-        boolean z;
-        int i;
-        float fraction;
-        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
-        if (displayMetrics.widthPixels < displayMetrics.heightPixels) {
-            z = true;
-        } else {
-            z = false;
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
+
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length >= 0) {
+                if (length <= Integer.MAX_VALUE) {
+                    return;
+                }
+                throw b3f.a();
+            }
+            throw b3f.b();
+        } catch (b3f e) {
+            throw new IllegalArgumentException(e);
         }
-        TypedValue typedValue = new TypedValue();
-        Resources resources = context.getResources();
-        if (z) {
-            i = 2131165335;
-        } else {
-            i = 2131165334;
+    }
+
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static j1f b(Object obj, Object obj2) {
+        j1f j1fVar = (j1f) ((lre) obj);
+        f1f f1fVar = (f1f) j1fVar.d(5);
+        f1fVar.a(j1fVar);
+        lre lreVar = (lre) obj2;
+        if (f1fVar.a.getClass().isInstance(lreVar)) {
+            f1fVar.a((j1f) lreVar);
+            return f1fVar.e();
         }
-        resources.getValue(i, typedValue, true);
-        int i2 = typedValue.type;
-        if (i2 == 5) {
-            fraction = typedValue.getDimension(displayMetrics);
-        } else if (i2 == 6) {
-            int i3 = displayMetrics.widthPixels;
-            fraction = typedValue.getFraction(i3, i3);
-        } else {
-            return -2;
-        }
-        return (int) fraction;
+        jh6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

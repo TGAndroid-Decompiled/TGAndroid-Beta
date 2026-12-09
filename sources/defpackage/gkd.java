@@ -1,48 +1,37 @@
 package defpackage;
-public final class gkd implements nld {
-    public final byte a;
 
-    public gkd(int i) {
-        this.a = i;
-    }
-
+import android.os.IBinder;
+import android.os.IInterface;
+public final class gkd extends h55 {
     @Override
-    public final Class annotationType() {
-        return nld.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof nld) {
-                nld nldVar = (nld) obj;
-                if (this.a == nldVar.zza() && hld.a.equals(nldVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        if (queryLocalInterface instanceof fjd) {
+            return (fjd) queryLocalInterface;
+        }
+        return new fjd(iBinder);
+    }
+
+    @Override
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
+    }
+
+    @Override
+    public final boolean x() {
         return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (hld.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + hld.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final hld zzb() {
-        return hld.a;
     }
 }

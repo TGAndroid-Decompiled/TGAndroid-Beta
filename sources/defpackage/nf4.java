@@ -1,12 +1,6 @@
 package defpackage;
+public interface nf4 {
+    void a();
 
-import java.util.HashSet;
-public final class nf4 {
-    public final long a;
-    public final HashSet b;
-
-    public nf4(long j, HashSet hashSet) {
-        this.a = j;
-        this.b = hashSet;
-    }
+    String b();
 }

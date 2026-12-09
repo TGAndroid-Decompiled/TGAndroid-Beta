@@ -1,49 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class v8c extends Drawable {
-    public final Drawable a;
-    public final Paint b = new Paint(1);
-    public final RectF c = new RectF();
+import org.telegram.tgnet.TLRPC;
+public final class v8c {
+    public TLRPC.TL_forumTopic a;
+    public j1a b;
+    public final z8c c;
 
-    public v8c(Context context) {
-        this.a = f10.e(context, 2131231911);
+    public v8c(z8c z8cVar) {
+        this.c = z8cVar;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Paint paint = this.b;
-        canvas.drawRoundRect(this.c, ul.M(10.0f), ul.M(10.0f), paint);
-        this.a.draw(canvas);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.c.set(rect);
-        int centerX = rect.centerX() - ul.M(12.0f);
-        int centerY = rect.centerY() - ul.M(12.0f);
-        this.a.setBounds(centerX, centerY, ul.M(24.0f) + centerX, ul.M(24.0f) + centerY);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final long a() {
+        j1a j1aVar = this.b;
+        if (j1aVar != null) {
+            return j1aVar.a;
+        }
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        if (tL_forumTopic == null) {
+            return 0L;
+        }
+        int i = z8c.r0;
+        if (this.c.c) {
+            return gi3.n(tL_forumTopic.from_id);
+        }
+        return tL_forumTopic.id;
     }
 }

@@ -1,20 +1,40 @@
 package defpackage;
 
-import android.os.Build;
-import android.widget.EdgeEffect;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import org.telegram.messenger.Utilities;
 public abstract class mse {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return nv3.b(edgeEffect);
+    public static float[] a;
+
+    public static int a(int i, boolean z) {
+        float f;
+        float[] fArr = a;
+        if (fArr == null) {
+            fArr = new float[3];
+            a = fArr;
         }
-        return 0.0f;
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = a;
+        float f2 = fArr2[2];
+        if (z) {
+            f = -0.05f;
+        } else {
+            f = 0.07f;
+        }
+        fArr2[2] = Utilities.i(f2 + f, 0.85f, 0.15f);
+        float[] fArr3 = a;
+        float f3 = fArr3[1];
+        if (f3 > 0.1f && f3 <= 0.95f) {
+            if (f3 <= 0.5f) {
+                fArr3[1] = Utilities.i(f3 + 0.2f, 1.0f, 0.0f);
+            } else if (f3 > 0.8f) {
+                fArr3[1] = Utilities.i(f3 - 0.4f, 1.0f, 0.0f);
+            }
+        }
+        return Color.HSVToColor(a);
     }
 
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return nv3.c(edgeEffect, f, f2);
-        }
-        mv3.a(edgeEffect, f, f2);
-        return f;
+    public static int[] b(Bitmap bitmap, boolean z) {
+        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
     }
 }

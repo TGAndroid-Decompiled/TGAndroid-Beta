@@ -1,31 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-public final class es0 extends is0 {
-    public final js0 w;
+import android.view.View;
+public final class es0 implements View.OnClickListener {
+    public final byte a;
+    public final os0 b;
 
-    public es0(js0 js0Var, Context context) {
-        super(js0Var, context);
-        this.w = js0Var;
+    public es0(os0 os0Var, byte b) {
+        this.a = b;
+        this.b = os0Var;
     }
 
     @Override
-    public final void f() {
-        boolean z;
-        super.f();
-        js0 js0Var = this.w;
-        if (js0Var.r.getVisibility() == 0) {
-            js0Var.x.f();
-        }
-        pab pabVar = js0Var.E;
-        if (pabVar != null) {
-            idb idbVar = this.e;
-            if (idbVar != null && idbVar.C) {
-                z = true;
-            } else {
-                z = false;
-            }
-            pabVar.e(z, true);
+    public final void onClick(View view) {
+        String str;
+        byte b = this.a;
+        os0 os0Var = this.b;
+        switch (b) {
+            case 0:
+                foa foaVar = os0Var.a0;
+                eeb eebVar = os0Var.a;
+                if (eebVar == null) {
+                    str = "";
+                } else {
+                    str = eebVar.E;
+                }
+                foaVar.a(str);
+                return;
+            default:
+                os0Var.a0.b(os0Var.a.E);
+                return;
         }
     }
 }

@@ -1,29 +1,17 @@
 package defpackage;
-
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
 public final class tv6 implements Runnable {
-    public final yw6 a;
-    public final long b;
-    public final byte c;
+    public final byte a;
+    public final dy6 b;
+    public final String c;
 
-    public tv6(yw6 yw6Var, long j, int i) {
-        this.a = yw6Var;
-        this.b = j;
-        this.c = i;
+    public tv6(dy6 dy6Var, String str, byte b) {
+        this.a = b;
+        this.b = dy6Var;
+        this.c = str;
     }
 
     @Override
     public final void run() {
-        yw6 yw6Var = this.a;
-        long j = this.b;
-        byte b = this.c;
-        try {
-            SQLiteDatabase sQLiteDatabase = yw6Var.getMessagesStorage().b;
-            Locale locale = Locale.US;
-            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
-        } catch (Exception e) {
-            if4.g(e, true);
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tv6.run():void");
     }
 }

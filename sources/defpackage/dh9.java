@@ -1,4 +1,8 @@
 package defpackage;
 public interface dh9 {
-    Object a();
+    int a();
+
+    void b(ch9 ch9Var);
+
+    void c();
 }

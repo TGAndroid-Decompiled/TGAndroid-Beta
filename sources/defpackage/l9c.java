@@ -1,212 +1,185 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-public final class l9c {
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final String b;
-    public final int c;
-    public final or4[] d;
-    public int e;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class l9c extends gic {
+    public final xo3 o3;
+    public final gn p3;
+    public final gn q3;
+    public final RectF r3;
+    public final Paint s3;
+    public final gn t3;
+    public Drawable u3;
+    public int v3;
+    public final Paint w3;
+    public final x9c x3;
 
-    static {
-        String str = dkc.a;
-        f = "0";
-        g = "1";
+    public l9c(x9c x9cVar, Activity activity, int i, k9c k9cVar, f9c f9cVar, f9c f9cVar2, iwb iwbVar) {
+        super(activity, i, 0, false, k9cVar, f9cVar, f9cVar2, iwbVar);
+        this.x3 = x9cVar;
+        this.o3 = new xo3((byte) 8);
+        t63 t63Var = t63.h;
+        this.p3 = new gn(320L, this, t63Var);
+        this.q3 = new gn(320L, this, t63Var);
+        this.r3 = new RectF();
+        this.s3 = new Paint(1);
+        this.t3 = new gn(420L, this, t63Var);
+        this.w3 = new Paint(1);
     }
 
-    public l9c(String str, or4... or4VarArr) {
+    @Override
+    public final Integer b1(int i) {
+        return 0;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
         boolean z;
-        int h;
-        if (or4VarArr.length > 0) {
-            z = true;
-        } else {
+        Canvas canvas2;
+        float f;
+        float f2;
+        float f3;
+        int i;
+        boolean z2;
+        float d = this.p3.d(canScrollHorizontally(-1));
+        float d2 = this.q3.d(canScrollHorizontally(1));
+        int i2 = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        if (i2 <= 0 && d2 <= 0.0f) {
             z = false;
-        }
-        u4f.f(z);
-        this.b = str;
-        this.d = or4VarArr;
-        this.a = or4VarArr.length;
-        String str2 = or4VarArr[0].t;
-        if (TextUtils.isEmpty(str2)) {
-            h = al7.h(or4VarArr[0].s);
         } else {
-            h = al7.h(str2);
+            z = true;
         }
-        this.c = h;
-        String str3 = or4VarArr[0].d;
-        str3 = (str3 == null || str3.equals("und")) ? "" : "";
-        int i = or4VarArr[0].f | 16384;
-        for (int i2 = 1; i2 < or4VarArr.length; i2++) {
-            String str4 = or4VarArr[i2].d;
-            if (!str3.equals((str4 == null || str4.equals("und")) ? "" : "")) {
-                b("languages", i2, or4VarArr[0].d, or4VarArr[i2].d);
-                return;
-            } else if (i != (or4VarArr[i2].f | 16384)) {
-                b("role flags", i2, Integer.toBinaryString(or4VarArr[0].f), Integer.toBinaryString(or4VarArr[i2].f));
-                return;
+        if (z) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        float width = getWidth();
+        float f4 = 0.0f;
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt instanceof s9c) {
+                s9c s9cVar = (s9c) childAt;
+                if (s9cVar.s) {
+                    if (width > s9cVar.getX()) {
+                        width = s9cVar.getX();
+                        RecyclerView.S(s9cVar);
+                    }
+                    if (f4 < s9cVar.getX() + s9cVar.getWidth()) {
+                        f4 = s9cVar.getX() + s9cVar.getWidth();
+                        RecyclerView.S(s9cVar);
+                    }
+                }
             }
         }
-    }
-
-    public static void b(String str, int i, String str2, String str3) {
-        StringBuilder l = pvb.l("Different ", str, " combined in one TrackGroup: '", str2, "' (track 0) and '");
-        l.append(str3);
-        l.append("' (track ");
-        l.append(i);
-        l.append(")");
-        vnd.d("TrackGroup", "", new IllegalStateException(l.toString()));
-    }
-
-    public final int a(or4 or4Var) {
-        int i = 0;
-        while (true) {
-            or4[] or4VarArr = this.d;
-            if (i < or4VarArr.length) {
-                if (or4Var == or4VarArr[i]) {
-                    return i;
+        int i4 = (f4 > width ? 1 : (f4 == width ? 0 : -1));
+        iwb iwbVar = this.o2;
+        if (i4 > 0) {
+            int r1 = nwb.r1(0.06f, nwb.w0(nwb.G6, iwbVar));
+            Paint paint = this.w3;
+            paint.setColor(r1);
+            RectF rectF = bm.P;
+            f2 = 14.0f;
+            f = 1.0f;
+            rectF.set(width + bm.M(1.0f), (getHeight() - bm.M(28.0f)) / 2.0f, f4 - bm.M(1.0f), (bm.M(28.0f) + getHeight()) / 2.0f);
+            canvas2.drawRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), paint);
+            if (this.u3 == null) {
+                this.u3 = getContext().getResources().getDrawable(2131232211).mutate();
+            }
+            int w0 = nwb.w0(nwb.b9, iwbVar);
+            if (this.v3 != w0) {
+                Drawable drawable = this.u3;
+                this.v3 = w0;
+                drawable.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+            }
+            this.u3.setBounds((int) (bm.M(-17.0f) + f4), (int) (rectF.top + bm.M(10.0f)), (int) (f4 + bm.M(-7.0f)), (int) (rectF.top + bm.M(20.0f)));
+            this.u3.draw(canvas2);
+        } else {
+            f = 1.0f;
+            f2 = 14.0f;
+        }
+        super.dispatchDraw(canvas);
+        x9c x9cVar = this.x3;
+        long j = x9cVar.L;
+        int i5 = (j > x9cVar.f0 ? 1 : (j == x9cVar.f0 ? 0 : -1));
+        gn gnVar = this.t3;
+        if (i5 != 0) {
+            x9cVar.M = j;
+            gnVar.e(true, 0.0f);
+        }
+        x9cVar.L = x9cVar.f0;
+        s9c s9cVar2 = null;
+        s9c s9cVar3 = null;
+        int i6 = 0;
+        while (i6 < getChildCount()) {
+            View childAt2 = getChildAt(i6);
+            if (childAt2 instanceof s9c) {
+                s9c s9cVar4 = (s9c) childAt2;
+                if (!s9cVar4.y) {
+                    i = i2;
+                    if (s9cVar4.getTopicId() == x9cVar.f0) {
+                        s9cVar2 = s9cVar4;
+                    }
+                    z2 = z;
+                    if (s9cVar4.getTopicId() == x9cVar.M) {
+                        s9cVar3 = s9cVar4;
+                    }
+                    i6++;
+                    i2 = i;
+                    z = z2;
                 }
-                i++;
+            }
+            i = i2;
+            z2 = z;
+            i6++;
+            i2 = i;
+            z = z2;
+        }
+        int i7 = i2;
+        boolean z3 = z;
+        if (s9cVar2 != null) {
+            float x = s9cVar2.getX() + bm.M(f);
+            float y = s9cVar2.getY() + bm.M(4.0f);
+            float x2 = (s9cVar2.getX() + s9cVar2.getWidth()) - bm.M(f);
+            float y2 = (s9cVar2.getY() + getHeight()) - bm.M(4.0f);
+            RectF rectF2 = this.r3;
+            rectF2.set(x, y, x2, y2);
+            if (s9cVar3 != null) {
+                RectF rectF3 = bm.P;
+                rectF3.set(s9cVar3.getX() + bm.M(f), s9cVar3.getY() + bm.M(4.0f), (s9cVar3.getX() + s9cVar3.getWidth()) - bm.M(f), (s9cVar3.getY() + getHeight()) - bm.M(4.0f));
+                bm.Y1(gnVar.e(false, f), rectF3, rectF2, rectF2);
+            }
+            int o = vo2.o(nwb.w0(nwb.Di, iwbVar), 31);
+            Paint paint2 = this.s3;
+            paint2.setColor(o);
+            canvas2.drawRoundRect(rectF2, bm.M(f2), bm.M(f2), paint2);
+        }
+        if (z3) {
+            canvas2.save();
+            xo3 xo3Var = this.o3;
+            if (i7 > 0) {
+                RectF rectF4 = bm.P;
+                f3 = 0.0f;
+                rectF4.set(0.0f, 0.0f, bm.M(12.0f), getHeight());
+                xo3Var.r(canvas2, rectF4, 0, d);
             } else {
-                return -1;
+                f3 = 0.0f;
             }
+            if (d2 > f3) {
+                RectF rectF5 = bm.P;
+                rectF5.set(getWidth() - bm.M(12.0f), f3, getWidth(), getHeight());
+                xo3Var.r(canvas2, rectF5, 2, d2);
+            }
+            canvas2.restore();
+            canvas2.restore();
         }
-    }
-
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        or4[] or4VarArr = this.d;
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(or4VarArr.length);
-        int length = or4VarArr.length;
-        int i = 0;
-        while (i < length) {
-            or4 or4Var = or4VarArr[i];
-            List list = or4Var.w;
-            Bundle bundle2 = new Bundle();
-            bundle2.putString(or4.a0, or4Var.a);
-            bundle2.putString(or4.b0, or4Var.b);
-            String str = or4.F0;
-            ys5 ys5Var = or4Var.c;
-            ArrayList<? extends Parcelable> arrayList2 = new ArrayList<>(ys5Var.size());
-            int size = ys5Var.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = ys5Var.get(i2);
-                i2++;
-                j36 j36Var = (j36) obj;
-                j36Var.getClass();
-                Bundle bundle3 = new Bundle();
-                or4[] or4VarArr2 = or4VarArr;
-                String str2 = j36Var.a;
-                int i3 = length;
-                if (str2 != null) {
-                    bundle3.putString(j36.c, str2);
-                }
-                bundle3.putString(j36.d, j36Var.b);
-                arrayList2.add(bundle3);
-                or4VarArr = or4VarArr2;
-                length = i3;
-            }
-            or4[] or4VarArr3 = or4VarArr;
-            int i4 = length;
-            bundle2.putParcelableArrayList(str, arrayList2);
-            bundle2.putString(or4.c0, or4Var.d);
-            bundle2.putInt(or4.d0, or4Var.e);
-            bundle2.putInt(or4.e0, or4Var.f);
-            bundle2.putFloat(or4.O0, or4Var.g);
-            int i5 = or4Var.h;
-            if (i5 != or4.Z.h) {
-                bundle2.putInt(or4.G0, i5);
-            }
-            bundle2.putInt(or4.f0, or4Var.i);
-            bundle2.putInt(or4.g0, or4Var.j);
-            bundle2.putString(or4.h0, or4Var.l);
-            String str3 = or4Var.n;
-            if (str3 != null) {
-                bundle2.putString(or4.K0, str3);
-            }
-            bundle2.putString(or4.i0, or4Var.s);
-            bundle2.putString(or4.j0, or4Var.t);
-            bundle2.putInt(or4.k0, or4Var.u);
-            for (int i6 = 0; i6 < list.size(); i6++) {
-                bundle2.putByteArray(or4.l0 + "_" + Integer.toString(i6, 36), (byte[]) list.get(i6));
-            }
-            bundle2.putParcelable(or4.m0, or4Var.x);
-            bundle2.putLong(or4.n0, or4Var.y);
-            bundle2.putInt(or4.o0, or4Var.A);
-            bundle2.putInt(or4.p0, or4Var.B);
-            bundle2.putInt(or4.N0, or4Var.C);
-            bundle2.putInt(or4.I0, or4Var.D);
-            bundle2.putInt(or4.J0, or4Var.E);
-            bundle2.putFloat(or4.q0, or4Var.F);
-            bundle2.putInt(or4.r0, or4Var.G);
-            bundle2.putBoolean(or4.M0, or4Var.H);
-            bundle2.putFloat(or4.s0, or4Var.I);
-            bundle2.putByteArray(or4.t0, or4Var.J);
-            bundle2.putInt(or4.u0, or4Var.K);
-            wn2 wn2Var = or4Var.L;
-            if (wn2Var != null) {
-                String str4 = or4.v0;
-                Bundle bundle4 = new Bundle();
-                bundle4.putInt(wn2.i, wn2Var.a);
-                bundle4.putInt(wn2.j, wn2Var.b);
-                bundle4.putInt(wn2.k, wn2Var.c);
-                bundle4.putByteArray(wn2.l, wn2Var.d);
-                bundle4.putInt(wn2.m, wn2Var.e);
-                bundle4.putInt(wn2.n, wn2Var.f);
-                bundle2.putBundle(str4, bundle4);
-            }
-            bundle2.putInt(or4.H0, or4Var.M);
-            bundle2.putInt(or4.w0, or4Var.N);
-            bundle2.putInt(or4.L0, or4Var.O);
-            bundle2.putInt(or4.x0, or4Var.P);
-            bundle2.putInt(or4.y0, or4Var.Q);
-            bundle2.putInt(or4.z0, or4Var.R);
-            bundle2.putInt(or4.A0, or4Var.S);
-            bundle2.putInt(or4.B0, or4Var.T);
-            bundle2.putInt(or4.D0, or4Var.V);
-            bundle2.putInt(or4.E0, or4Var.W);
-            bundle2.putInt(or4.C0, or4Var.X);
-            arrayList.add(bundle2);
-            i++;
-            or4VarArr = or4VarArr3;
-            length = i4;
-        }
-        bundle.putParcelableArrayList(f, arrayList);
-        bundle.putString(g, this.b);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && l9c.class == obj.getClass()) {
-            l9c l9cVar = (l9c) obj;
-            if (this.b.equals(l9cVar.b) && Arrays.equals(this.d, l9cVar.d)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.e;
-        if (i == 0) {
-            int hashCode = Arrays.hashCode(this.d) + gu2.i(527, 31, this.b);
-            this.e = hashCode;
-            return hashCode;
-        }
-        return i;
-    }
-
-    public final String toString() {
-        return this.b + ": " + Arrays.toString(this.d);
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
-public final class k0a extends l0a {
-    public long d;
+public abstract class k0a {
+    public abstract void a(i0a i0aVar);
 }

@@ -1,10 +1,45 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class dc8 implements RequestDelegate {
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+public final class dc8 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
+    public final byte a;
+    public final PeerConnection b;
+    public final MediaStream c;
+
+    public dc8(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = mediaStream;
+    }
+
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final Object call() {
+        Boolean lambda$addStream$17;
+        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
+        return lambda$addStream$17;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        MediaStream mediaStream = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$removeStream$19(mediaStream);
+                return;
+            default:
+                peerConnection.lambda$dispose$47(mediaStream);
+                return;
+        }
+    }
+
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$addStream$16;
+        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
+        return lambda$addStream$16;
     }
 }

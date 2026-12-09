@@ -1,32 +1,49 @@
 package defpackage;
-public final class m8c implements Runnable {
-    public final byte a;
-    public final d9c b;
 
-    public m8c(d9c d9cVar, byte b) {
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class m8c implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final z8c b;
+
+    public m8c(z8c z8cVar, byte b) {
         this.a = b;
-        this.b = d9cVar;
+        this.b = z8cVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
         byte b = this.a;
-        d9c d9cVar = this.b;
+        z8c z8cVar = this.b;
         switch (b) {
             case 0:
-                if (d9cVar.i()) {
-                    d9cVar.j();
-                    return;
+                z8cVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                z8cVar.a0 = floatValue;
+                dxb dxbVar = z8cVar.S;
+                if (floatValue > 0.0f) {
+                    i = 0;
+                } else {
+                    i = 8;
                 }
+                dxbVar.setVisibility(i);
+                dxbVar.setAlpha(floatValue);
+                dxbVar.setTranslationY((1.0f - floatValue) * (-bm.M(8.0f)));
+                z8cVar.b(floatValue);
+                int M = bm.M(100.0f) + bm.m + ((int) (bm.M(36.0f) * floatValue));
+                ((FrameLayout.LayoutParams) z8cVar.r.getLayoutParams()).topMargin = M;
+                View view = z8cVar.F;
+                if (view != null) {
+                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
+                }
+                z8cVar.h.requestLayout();
                 return;
             default:
-                t8c t8cVar = d9cVar.K;
-                t8cVar.G1(true);
-                r8c r8cVar = d9cVar.y;
-                r8cVar.G1(true);
-                d9cVar.N.a(true, true);
-                ul.X3(r8cVar);
-                ul.X3(t8cVar);
+                z8cVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
     }

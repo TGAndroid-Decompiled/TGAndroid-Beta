@@ -1,28 +1,6 @@
 package defpackage;
-public final class d6f {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final vuf e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
-
-    public d6f(r5f r5fVar) {
-        this.a = r5fVar.a;
-        this.b = r5fVar.b;
-        this.c = r5fVar.c;
-        this.d = r5fVar.d;
-        this.e = (vuf) r5fVar.k;
-        this.f = r5fVar.e;
-        this.g = r5fVar.f;
-        this.h = r5fVar.g;
-        this.i = r5fVar.h;
-        this.j = r5fVar.i;
-        this.k = r5fVar.j;
+public abstract class d6f {
+    public static final java.lang.Object a(defpackage.tw8 r4, defpackage.lg4 r5, defpackage.hz2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d6f.a(tw8, lg4, hz2):java.lang.Object");
     }
 }

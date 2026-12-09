@@ -1,6 +1,8 @@
 package defpackage;
-public interface mr4 {
-    void a();
+public final class mr4 implements lr4 {
+    public final nr4[] a;
 
-    void b();
+    public mr4(nr4[] nr4VarArr) {
+        this.a = nr4VarArr;
+    }
 }

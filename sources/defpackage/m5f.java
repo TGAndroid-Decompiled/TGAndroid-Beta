@@ -1,13 +1,17 @@
 package defpackage;
+public final class m5f implements sy7 {
+    public static final m5f a = new Object();
 
-import android.content.Context;
-import android.content.SharedPreferences;
-public abstract class m5f {
-    public static SharedPreferences a(Context context) {
-        Context applicationContext = context.getApplicationContext();
-        if (applicationContext != null) {
-            context = applicationContext;
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return context.getSharedPreferences("com.google.firebase.messaging", 0);
+        throw new ClassCastException();
     }
 }

@@ -1,12 +1,19 @@
 package defpackage;
 public abstract class kdf {
-    public static int a(Object obj) {
-        int hashCode;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+    public static String a(int i) {
+        if (i != 100) {
+            if (i != 102) {
+                if (i != 104) {
+                    if (i == 105) {
+                        return "PASSIVE";
+                    }
+                    mc8.i();
+                    return null;
+                }
+                return "LOW_POWER";
+            }
+            return "BALANCED_POWER_ACCURACY";
         }
-        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
+        return "HIGH_ACCURACY";
     }
 }

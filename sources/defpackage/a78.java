@@ -1,71 +1,66 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-public final class a78 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final r78 c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class a78 extends Drawable implements Drawable.Callback {
+    public final qm0 a;
+    public final RectF b = new RectF();
+    public int c = 255;
 
-    public a78(r78 r78Var, boolean z, byte b) {
-        this.a = b;
-        this.c = r78Var;
-        this.b = z;
+    public a78(qm0 qm0Var) {
+        this.a = qm0Var;
+        qm0Var.setCallback(this);
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        r78 r78Var = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = r78Var.N;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    r78Var.N = null;
-                    return;
-                }
-                return;
-            default:
-                AnimatorSet animatorSet2 = r78Var.N;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    r78Var.N = null;
-                    return;
-                }
-                return;
-        }
+    public final void draw(Canvas canvas) {
+        this.a.draw(canvas);
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
+        float f = this.c / 255.0f;
+        o79.c(canvas, rectF, min, f);
+        o79.a(min, f, 0, canvas, rectF);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        r78 r78Var = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = r78Var.N;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        r78Var.O.setVisibility(4);
-                        return;
-                    } else {
-                        r78Var.M.getContentView().setVisibility(4);
-                        return;
-                    }
-                }
-                return;
-            default:
-                AnimatorSet animatorSet2 = r78Var.N;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    if (!z) {
-                        r78Var.Q.setVisibility(4);
-                        return;
-                    } else {
-                        r78Var.P.setVisibility(4);
-                        return;
-                    }
-                }
-                return;
-        }
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.c = i;
+        this.a.setAlpha(i);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.getClass();
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
     }
 }

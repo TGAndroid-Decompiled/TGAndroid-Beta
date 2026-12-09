@@ -1,21 +1,30 @@
 package defpackage;
+
+import android.view.View;
 public final class pxc implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final txc b;
 
-    public pxc(Object obj, Object obj2, byte b) {
+    public pxc(txc txcVar, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pxc.a():void");
+        this.b = txcVar;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pxc.run():void");
+        byte b = this.a;
+        txc txcVar = this.b;
+        switch (b) {
+            case 0:
+                pm1 pm1Var = txcVar.a;
+                if (pm1Var.getParent() instanceof View) {
+                    ((View) pm1Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            default:
+                txcVar.p();
+                return;
+        }
     }
 }

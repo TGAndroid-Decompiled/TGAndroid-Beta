@@ -1,17 +1,9 @@
 package defpackage;
-public final class vqe implements nx7 {
-    public static final vqe a = new Object();
 
-    static {
-        pvb.y(pvb.q(oxd.class, new gwd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import android.content.Context;
+import java.io.File;
+public abstract class vqe {
+    public static final File a(Context context, String str) {
+        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
     }
 }

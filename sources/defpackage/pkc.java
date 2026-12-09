@@ -1,6 +1,6 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 public interface pkc {
-    void d(int i, TLObject tLObject);
+    void d(int i, ArrayList arrayList);
 }

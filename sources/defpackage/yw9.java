@@ -1,22 +1,22 @@
 package defpackage;
+public final class yw9 {
+    public static final yw9 a;
+    public static final yw9 b;
+    public static final yw9[] c;
 
-import org.telegram.messenger.voip.NativeInstance;
-public final class yw9 implements j11, NativeInstance.BroadcastStateCallback {
-    public final fx9 a;
-    public final NativeInstance b;
-
-    public yw9(fx9 fx9Var, NativeInstance nativeInstance) {
-        this.a = fx9Var;
-        this.b = nativeInstance;
+    static {
+        ?? r0 = new Enum("FRONT", 0);
+        a = r0;
+        ?? r1 = new Enum("BACK", 1);
+        b = r1;
+        c = new yw9[]{r0, r1};
     }
 
-    @Override
-    public final void onBroadcastStateChanged(boolean z, boolean z2) {
-        ul.e3(new hb1(this.a, this.b, z2, z, (byte) 5));
+    public static yw9 valueOf(String str) {
+        return (yw9) Enum.valueOf(yw9.class, str);
     }
 
-    @Override
-    public final void onRejoinRequested() {
-        ul.e3(new si9(this.a, this.b, (byte) 21));
+    public static yw9[] values() {
+        return (yw9[]) c.clone();
     }
 }

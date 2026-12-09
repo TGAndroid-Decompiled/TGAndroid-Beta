@@ -1,21 +1,22 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-public final class xuc extends View {
-    public kva a;
-    public boolean b;
+import android.content.Context;
+public final class xuc extends pvb {
+    public final yuc M;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        kva kvaVar;
-        if (!this.b && (kvaVar = this.a) != null) {
-            kvaVar.b(canvas, this);
-        }
+    public xuc(yuc yucVar, Context context) {
+        super(context);
+        this.M = yucVar;
     }
 
-    public void setState(boolean z) {
-        this.b = z;
-        invalidate();
+    @Override
+    public final void onFirstFrameRendered() {
+        super.onFirstFrameRendered();
+        this.M.b();
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
     }
 }

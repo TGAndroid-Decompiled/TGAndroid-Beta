@@ -1,24 +1,28 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class jp4 extends AnimatorListenerAdapter {
+import android.view.View;
+public final class jp4 implements View.OnClickListener {
     public final byte a;
-    public final np4 b;
+    public final tp4 b;
 
-    public jp4(np4 np4Var, byte b) {
+    public jp4(tp4 tp4Var, byte b) {
         this.a = b;
-        this.b = np4Var;
+        this.b = tp4Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
+    public final void onClick(View view) {
+        byte b = this.a;
+        tp4 tp4Var = this.b;
+        switch (b) {
             case 0:
-                yt7.f(uic.t0).d(new sk4(this, (byte) 7));
+                tp4Var.f();
+                return;
+            case 1:
+                tp4Var.f();
                 return;
             default:
-                yt7.f(uic.t0).d(new sk4(this, (byte) 8));
+                tp4Var.f();
                 return;
         }
     }

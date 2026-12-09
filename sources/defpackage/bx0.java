@@ -1,55 +1,289 @@
 package defpackage;
 
-import org.telegram.ui.PasscodeActivity;
-public final class bx0 implements jua {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class bx0 implements RequestDelegate {
     public final byte a;
-    public final Object b;
+    public final fy0 b;
 
-    public bx0(Object obj, byte b) {
+    public bx0(fy0 fy0Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = fy0Var;
     }
 
     @Override
-    public final void M(int i, boolean z) {
-        xl6 xl6Var;
-        z48 z48Var;
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Object obj = this.b;
+        final fy0 fy0Var = this.b;
         switch (b) {
             case 0:
-                rx0 rx0Var = ((ay0) obj).x;
-                if (i > ul.M(20.0f)) {
-                    rx0Var.d(rx0Var.getTopActionBarOffsetY() + (-rx0Var.getOffsetY()));
-                    return;
-                }
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        n8d n8dVar;
+                        n8d n8dVar2;
+                        n8d n8dVar3;
+                        n8d n8dVar4;
+                        n8d n8dVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        fy0 fy0Var2 = fy0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (n8dVar = fy0Var2.x0) != null) {
+                                    n8dVar.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (n8dVar2 = fy0Var2.x0) != null) {
+                                    n8dVar2.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (n8dVar3 = fy0Var2.x0) != null) {
+                                    n8dVar3.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (n8dVar4 = fy0Var2.x0) != null) {
+                                    n8dVar4.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (n8dVar5 = fy0Var2.x0) != null) {
+                                    n8dVar5.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
             case 1:
-                im6 im6Var = (im6) obj;
-                if (i > ul.M(20.0f) && im6Var.s1()) {
-                    ul.v1(im6Var.fragmentView);
-                }
-                if (i <= ul.M(20.0f) && (xl6Var = im6Var.U) != null) {
-                    xl6Var.run();
-                    im6Var.U = null;
-                    return;
-                }
+                bm.f3(new f40(fy0Var, tL_error, (byte) 22));
                 return;
             case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (i >= ul.M(20.0f) && (z48Var = passcodeActivity.U) != null) {
-                    z48Var.run();
-                    passcodeActivity.U = null;
-                    return;
-                }
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        n8d n8dVar;
+                        n8d n8dVar2;
+                        n8d n8dVar3;
+                        n8d n8dVar4;
+                        n8d n8dVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        fy0 fy0Var2 = fy0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (n8dVar = fy0Var2.x0) != null) {
+                                    n8dVar.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (n8dVar2 = fy0Var2.x0) != null) {
+                                    n8dVar2.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (n8dVar3 = fy0Var2.x0) != null) {
+                                    n8dVar3.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (n8dVar4 = fy0Var2.x0) != null) {
+                                    n8dVar4.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (n8dVar5 = fy0Var2.x0) != null) {
+                                    n8dVar5.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 3:
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        n8d n8dVar;
+                        n8d n8dVar2;
+                        n8d n8dVar3;
+                        n8d n8dVar4;
+                        n8d n8dVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        fy0 fy0Var2 = fy0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (n8dVar = fy0Var2.x0) != null) {
+                                    n8dVar.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (n8dVar2 = fy0Var2.x0) != null) {
+                                    n8dVar2.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (n8dVar3 = fy0Var2.x0) != null) {
+                                    n8dVar3.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (n8dVar4 = fy0Var2.x0) != null) {
+                                    n8dVar4.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (n8dVar5 = fy0Var2.x0) != null) {
+                                    n8dVar5.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 4:
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        n8d n8dVar;
+                        n8d n8dVar2;
+                        n8d n8dVar3;
+                        n8d n8dVar4;
+                        n8d n8dVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        fy0 fy0Var2 = fy0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (n8dVar = fy0Var2.x0) != null) {
+                                    n8dVar.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (n8dVar2 = fy0Var2.x0) != null) {
+                                    n8dVar2.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (n8dVar3 = fy0Var2.x0) != null) {
+                                    n8dVar3.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (n8dVar4 = fy0Var2.x0) != null) {
+                                    n8dVar4.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (n8dVar5 = fy0Var2.x0) != null) {
+                                    n8dVar5.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                b3d b3dVar = (b3d) obj;
-                if (i <= ul.M(20.0f)) {
-                    i = 0;
-                }
-                b3dVar.n = i;
-                b3dVar.onInsets(b3dVar.r, b3dVar.s, b3dVar.w, b3dVar.x);
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        n8d n8dVar;
+                        n8d n8dVar2;
+                        n8d n8dVar3;
+                        n8d n8dVar4;
+                        n8d n8dVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        fy0 fy0Var2 = fy0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (n8dVar = fy0Var2.x0) != null) {
+                                    n8dVar.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (n8dVar2 = fy0Var2.x0) != null) {
+                                    n8dVar2.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (n8dVar3 = fy0Var2.x0) != null) {
+                                    n8dVar3.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (n8dVar4 = fy0Var2.x0) != null) {
+                                    n8dVar4.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (n8dVar5 = fy0Var2.x0) != null) {
+                                    n8dVar5.a(tLObject2);
+                                    fy0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }

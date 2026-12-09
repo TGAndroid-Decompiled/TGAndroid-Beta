@@ -1,70 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-public abstract class q5d extends Drawable {
-    private final Path a = new Path();
-    public final Paint b;
-    public final zm c;
+import com.google.android.gms.tasks.OnFailureListener;
+public final class q5d implements OnFailureListener {
+    public final byte a;
+    public final l61 b;
 
-    public q5d() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        this.c = new zm(new p5d(this, (byte) 0), 350L, n63.h, 0);
+    public q5d(l61 l61Var, byte b) {
+        this.a = b;
+        this.b = l61Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        float d = this.c.d(true);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float width = getBounds().width();
-        float f = 0.57f * width;
-        this.a.rewind();
-        float f2 = f / 2.0f;
-        this.a.moveTo(centerX - ul.T1(f2, (-f) / 2.0f, d), centerY);
-        float f3 = f2 + centerX;
-        this.a.lineTo(f3, centerY);
-        float f4 = f3 - (0.27f * width);
-        float f5 = (0.54f * width) / 2.0f;
-        this.a.moveTo(f4, centerY - f5);
-        this.a.lineTo(f3, centerY);
-        this.a.lineTo(f4, f5 + centerY);
-        canvas.save();
-        Paint paint = this.b;
-        paint.setStrokeWidth(ul.M(2.0f));
-        canvas.translate(0.0f, (-width) * 0.1f * d);
-        canvas.rotate(d * 90.0f, centerX, centerY);
-        canvas.drawPath(this.a, paint);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return ul.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return ul.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onFailure(Exception exc) {
+        byte b = this.a;
+        l61 l61Var = this.b;
+        switch (b) {
+            case 0:
+                mf4.d("wear-auth: /answer send failed: " + exc.getMessage());
+                l61Var.setLoading(false);
+                return;
+            default:
+                mf4.d("wear-auth: /token send failed: " + exc.getMessage());
+                l61Var.setLoading(false);
+                return;
+        }
     }
 }

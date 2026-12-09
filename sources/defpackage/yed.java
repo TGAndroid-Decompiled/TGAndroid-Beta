@@ -1,34 +1,29 @@
 package defpackage;
+public final class yed extends mfd {
+    public final byte b = 1;
+    public final Object c;
 
-import java.util.Arrays;
-public final class yed {
-    public final zo a;
-    public final eb4 b;
-
-    public yed(zo zoVar, eb4 eb4Var) {
-        this.a = zoVar;
-        this.b = eb4Var;
+    public yed(zed zedVar, zed zedVar2) {
+        super(zedVar2);
+        this.c = zedVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof yed) {
-            yed yedVar = (yed) obj;
-            if (o3f.a(this.a, yedVar.a) && o3f.a(this.b, yedVar.b)) {
-                return true;
-            }
-            return false;
+    @Override
+    public final void a() {
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((zed) obj).G0(1);
+                return;
+            default:
+                ((oh0) obj).a(new bv2(16, null, null));
+                return;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        et4 et4Var = new et4(this);
-        et4Var.d(this.a, "key");
-        et4Var.d(this.b, "feature");
-        return et4Var.toString();
+    public yed(cfd cfdVar, lfd lfdVar, oh0 oh0Var) {
+        super(lfdVar);
+        this.c = oh0Var;
     }
 }

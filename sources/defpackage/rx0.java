@@ -1,58 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-public final class rx0 extends v32 {
-    public final byte d0;
-    public final Object e0;
+import android.content.res.Resources;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.appcompat.widget.SearchView;
+public final class rx0 implements View.OnLayoutChangeListener {
+    public final byte a;
+    public final Object b;
 
-    public rx0(byte b, Context context, Object obj) {
-        super(context);
-        this.d0 = b;
-        this.e0 = obj;
+    public rx0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onMeasure(int r8, int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rx0.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final void requestLayout() {
-        switch (this.d0) {
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        int i9;
+        byte b = this.a;
+        int i10 = 0;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                if (!((ay0) this.e0).H) {
-                    super.requestLayout();
+                view.removeOnLayoutChangeListener(this);
+                fy0 fy0Var = (fy0) obj;
+                gr0 gr0Var = fy0Var.o0;
+                wx0 wx0Var = fy0Var.x;
+                wx0Var.setSwipeOffsetY(wx0Var.getHeight());
+                fy0Var.f.setAlpha(1.0f);
+                if (fy0Var.I0 != Float.MAX_VALUE) {
+                    wx0Var.setSwipeOffsetAnimationDisallowed(true);
+                    wx0Var.setOffsetY(fy0Var.I0);
+                    wx0Var.setSwipeOffsetAnimationDisallowed(false);
+                }
+                fy0Var.E.l(true, true);
+                po poVar = new po((int[]) null);
+                poVar.d();
+                if (!fy0Var.H0 && !fy0Var.p()) {
+                    fya fyaVar = new fya((Object) wx0Var, (do4) z32.c0, 0.0f);
+                    gya gyaVar = new gya(0.0f);
+                    gyaVar.a(0.75f);
+                    gyaVar.b(500.0f);
+                    fyaVar.m = gyaVar;
+                    fyaVar.a(new qx0(poVar, (byte) 0));
+                    fyaVar.h();
+                } else {
+                    wx0Var.e(wx0Var.getTopActionBarOffsetY() + (-wx0Var.getOffsetY()), false, new ct0(poVar, (byte) 7));
+                }
+                wx0Var.L = true;
+                if (fy0Var.f0 && gr0Var != null) {
+                    gr0Var.setAlpha(0.0f);
+                    gr0Var.animate().alpha(1.0f).setDuration(220L).start();
                     return;
                 }
                 return;
-            default:
-                super.requestLayout();
+            case 1:
+                ((p51) obj).m0();
                 return;
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        switch (this.d0) {
-            case 0:
-                super.setTranslationY(f);
-                ay0 ay0Var = (ay0) this.e0;
-                br0 br0Var = ay0Var.o0;
-                if (br0Var != null) {
-                    br0Var.setTranslationY(ul.M(24.0f) + f);
-                }
-                FrameLayout frameLayout = ay0Var.r0;
-                if (frameLayout != null) {
-                    int currentActionBarHeight = a.getCurrentActionBarHeight() - ul.M(24.0f);
-                    int M = ul.M(70.0f) + ay0Var.n.top;
-                    frameLayout.setTranslationY(ay0Var.x.getTranslationY() + ul.W1(ay0Var.h0, currentActionBarHeight, M));
+            default:
+                SearchView searchView = (SearchView) obj;
+                SearchView.SearchAutoComplete searchAutoComplete = searchView.G;
+                View view2 = searchView.O;
+                if (view2.getWidth() > 1) {
+                    Resources resources = searchView.getContext().getResources();
+                    int paddingLeft = searchView.I.getPaddingLeft();
+                    Rect rect = new Rect();
+                    boolean a = wrc.a(searchView);
+                    if (searchView.g0) {
+                        i10 = resources.getDimensionPixelSize(2131165225) + resources.getDimensionPixelSize(2131165226);
+                    }
+                    searchAutoComplete.getDropDownBackground().getPadding(rect);
+                    int i11 = rect.left;
+                    if (a) {
+                        i9 = -i11;
+                    } else {
+                        i9 = paddingLeft - (i11 + i10);
+                    }
+                    searchAutoComplete.setDropDownHorizontalOffset(i9);
+                    searchAutoComplete.setDropDownWidth((((view2.getWidth() + rect.left) + rect.right) + i10) - paddingLeft);
                     return;
                 }
-                return;
-            default:
-                super.setTranslationY(f);
                 return;
         }
     }

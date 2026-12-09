@@ -1,124 +1,29 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class bc extends FrameLayout {
-    public final nvb a;
-    public final ImageView b;
-    public final FrameLayout.LayoutParams c;
-    public final FrameLayout.LayoutParams d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-
-    public bc(Context context, nvb nvbVar) {
-        super(context);
-        this.a = nvbVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        FrameLayout.LayoutParams d = n0f.d(28, 28.0f, 51, 17.0f, 14.33f, 0.0f, 0.0f);
-        this.c = d;
-        addView(imageView, d);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        FrameLayout.LayoutParams d2 = n0f.d(-1, -2.0f, 55, 62.0f, 10.0f, 40.0f, 8.66f);
-        this.d = d2;
-        addView(linearLayout, d2);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        er8.v(textView, 1, 15.0f);
-        qwb.X(textView, svb.G6, nvbVar);
-        TextView m = er8.m(linearLayout, textView, n0f.t(-1, -2, 55, 0, 0, 0, 0), context);
-        this.f = m;
-        m.setTextSize(1, 14.0f);
-        qwb.X(m, svb.z6, nvbVar);
-        linearLayout.addView(m, n0f.t(-1, -2, 55, 0, 3, 0, 0));
-        ImageView imageView2 = new ImageView(context);
-        qwb.s(imageView2, svb.M6, nvbVar, mode);
-        imageView2.setImageResource(2131232067);
-        imageView2.setScaleType(scaleType);
-        addView(imageView2, n0f.d(24, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.h = textView2;
-        textView2.setTextColor(-1);
-        int M = ul.M(4.0f);
-        int i = svb.jk;
-        ShapeDrawable b0 = svb.b0(M, svb.w0(i, nvbVar));
-        mwb M2 = qwb.M(i);
-        textView2.setBackground(b0);
-        qwb.j(textView2, b0, M2, null, nvbVar);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setTypeface(ul.o());
-        textView2.setPadding(ul.M(5.0f), 0, ul.M(4.0f), 0);
-        textView2.setGravity(17);
-        textView2.setVisibility(8);
-        addView(textView2, n0f.d(-2, 18.0f, 21, 0.0f, 0.0f, 35.33f, 0.0f));
+public final class bc extends rgc {
+    static {
+        rgc.h(new rgc());
     }
 
-    public final void a(int i, int i2, CharSequence charSequence, CharSequence charSequence2) {
-        ImageView imageView = this.b;
-        imageView.setImageResource(i2);
-        ShapeDrawable b0 = svb.b0(ul.M(9.0f), i);
-        int i3 = svb.jk;
-        nvb nvbVar = this.a;
-        if (i == svb.w0(i3, nvbVar)) {
-            qwb.B(imageView, b0, qwb.M(i3), nvbVar);
-        } else {
-            imageView.setBackground(b0);
-        }
-        TextView textView = this.e;
-        textView.setText(charSequence);
-        boolean isEmpty = TextUtils.isEmpty(charSequence2);
-        TextView textView2 = this.f;
-        FrameLayout.LayoutParams layoutParams = this.c;
-        FrameLayout.LayoutParams layoutParams2 = this.d;
-        if (isEmpty) {
-            layoutParams.topMargin = ul.M(10.0f);
-            layoutParams.bottomMargin = ul.M(10.0f);
-            textView.setTypeface(null);
-            textView.setTextSize(1, 16.0f);
-            layoutParams2.topMargin = 0;
-            layoutParams2.bottomMargin = 0;
-            layoutParams2.gravity = 23;
-            textView2.setVisibility(8);
-            return;
-        }
-        layoutParams.topMargin = ul.M(14.33f);
-        layoutParams.bottomMargin = ul.M(10.0f);
-        textView.setTypeface(ul.o());
-        textView.setTextSize(1, 15.0f);
-        layoutParams2.topMargin = ul.M(10.0f);
-        layoutParams2.bottomMargin = ul.M(8.66f);
-        layoutParams2.gravity = 55;
-        textView2.setText(charSequence2);
-        textView2.setVisibility(0);
+    public static sgc i(int i, int i2, CharSequence charSequence, String str) {
+        sgc L = sgc.L(bc.class);
+        L.d = i;
+        L.A = i2;
+        L.k = 2131231110;
+        L.m = charSequence;
+        L.n = str;
+        return L;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        ((cc) view).a(sgcVar.A, sgcVar.k, sgcVar.m, sgcVar.n);
     }
 
-    public void setPercent(CharSequence charSequence) {
-        boolean isEmpty = TextUtils.isEmpty(charSequence);
-        TextView textView = this.h;
-        if (isEmpty) {
-            textView.setVisibility(8);
-            return;
-        }
-        textView.setVisibility(0);
-        textView.setText(charSequence);
+    @Override
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        return new cc(context, iwbVar);
     }
 }

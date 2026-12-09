@@ -1,98 +1,148 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-public final class ih1 implements mkc {
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import androidx.profileinstaller.ProfileInstallerInitializer;
+import java.util.Random;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.utils.twidget.z;
+public final class ih1 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Context c;
-    public final int d;
-    public final long e;
-    public final nvb f;
+    public final Context b;
 
-    public ih1(Object obj, Context context, int i, long j, nvb nvbVar, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = context;
-        this.d = i;
-        this.e = j;
-        this.f = nvbVar;
+    public ih1(ProfileInstallerInitializer profileInstallerInitializer, Context context) {
+        this.a = (byte) 6;
+        this.b = context;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
+        Handler handler;
         byte b = this.a;
-        Object obj2 = this.b;
+        Context context = this.b;
         switch (b) {
             case 0:
-                final qy0 qy0Var = (qy0) obj2;
-                final TLRPC.UserFull userFull = (TLRPC.UserFull) obj;
-                final Context context = this.c;
-                final int i = this.d;
-                final long j = this.e;
-                final nvb nvbVar = this.f;
-                ul.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r8;
-                        qy0 qy0Var2 = qy0Var;
-                        TLRPC.UserFull userFull2 = userFull;
-                        switch (b2) {
-                            case 0:
-                                if (userFull2 != null && userFull2.starref_program != null) {
-                                    qy0Var2.dismiss();
-                                    uh1.J0(context, i, userFull2.starref_program, j, nvbVar, true);
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (userFull2 != null && userFull2.starref_program != null) {
-                                    qy0Var2.dismiss();
-                                    uh1.J0(context, i, userFull2.starref_program, j, nvbVar, true);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                v11.u(context, kh6.M0(2131752474, null));
                 return;
             case 1:
-                final qy0 qy0Var2 = (qy0) obj2;
-                final TLRPC.UserFull userFull2 = (TLRPC.UserFull) obj;
-                final Context context2 = this.c;
-                final int i2 = this.d;
-                final long j2 = this.e;
-                final nvb nvbVar2 = this.f;
-                ul.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r8;
-                        qy0 qy0Var22 = qy0Var2;
-                        TLRPC.UserFull userFull22 = userFull2;
-                        switch (b2) {
-                            case 0:
-                                if (userFull22 != null && userFull22.starref_program != null) {
-                                    qy0Var22.dismiss();
-                                    uh1.J0(context2, i2, userFull22.starref_program, j2, nvbVar2, true);
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (userFull22 != null && userFull22.starref_program != null) {
-                                    qy0Var22.dismiss();
-                                    uh1.J0(context2, i2, userFull22.starref_program, j2, nvbVar2, true);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                nwb.J(context, false);
+                return;
+            case 2:
+                new kj5(context).show();
+                return;
+            case 3:
+                fg5.k(context);
+                return;
+            case 4:
+                v11.u(context, kh6.M0(2131744556, null));
+                return;
+            case 5:
+                Activity X = bm.X(context);
+                if (X == null) {
+                    X = LaunchActivity.H1;
+                }
+                if (X != null && !X.isFinishing()) {
+                    X.moveTaskToBack(true);
+                    return;
+                }
+                return;
+            case 6:
+                if (Build.VERSION.SDK_INT >= 28) {
+                    handler = y29.a(Looper.getMainLooper());
+                } else {
+                    handler = new Handler(Looper.getMainLooper());
+                }
+                handler.postDelayed(new ih1(context, (byte) 7), new Random().nextInt(1000) + 5000);
+                return;
+            case 7:
+                new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new ih1(context, (byte) 8));
+                return;
+            case 8:
+                hqd.b(context, new tc((byte) 1), hqd.a, false);
+                return;
+            case 9:
+                v11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 10:
+                v11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 11:
+                v11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 12:
+                v11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 13:
+                v11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 14:
+                v11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 15:
+                new kj5(context).show();
+                return;
+            case 16:
+                v11.u(context, kh6.M0(2131744556, null));
+                return;
+            case 17:
+                v11.u(context, kh6.M0(2131744556, null));
+                return;
+            case 18:
+                v11.u(context, kh6.M0(2131747400, null));
+                return;
+            case 19:
+                v11.u(context, kh6.M0(2131744609, null));
+                return;
+            case 20:
+                v11.u(context, kh6.M0(2131744556, null));
+                return;
+            case 21:
+                v11.u(context, kh6.M0(2131744634, null));
+                return;
+            case 22:
+                Activity X2 = bm.X(context);
+                if (X2 instanceof LaunchActivity) {
+                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, fa6.g1(10)));
+                    return;
+                }
+                return;
+            case 23:
+                Activity X3 = bm.X(context);
+                if (X3 instanceof LaunchActivity) {
+                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, fa6.g1(9)));
+                    return;
+                }
+                return;
+            case 24:
+                new kj5(context).show();
+                return;
+            case 25:
+                v11.w(context, kh6.M0(2131743782, null), false);
+                return;
+            case 26:
+                v11.w(context, kh6.M0(2131743782, null), false);
+                return;
+            case 27:
+                new qzc(context.getApplicationContext(), 2131232846, 46, new vc((byte) 10));
+                return;
+            case 28:
+                v11.u(context, kh6.M0(2131742434, null));
                 return;
             default:
-                ((qy0[]) obj2)[0].dismiss();
-                uh1.K0(this.c, this.d, (TL_payments.connectedBotStarRef) obj, this.e, this.f);
+                z.d(context);
                 return;
         }
+    }
+
+    public ih1(Context context, byte b) {
+        this.a = b;
+        this.b = context;
     }
 }

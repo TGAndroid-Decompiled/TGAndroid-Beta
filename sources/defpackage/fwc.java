@@ -1,108 +1,105 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
-import android.view.animation.LinearInterpolator;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class fwc {
-    public final hm a;
-    public ValueAnimator b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public final suc k;
-    public final int l;
-    public int m = 0;
-    public float n = 0.0f;
-    public int o;
-    public int p;
-    public boolean q;
-    public ValueAnimator r;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
+public final class fwc implements glc {
+    public final byte a;
+    public final mwc b;
 
-    public fwc(TLRPC.User user, suc sucVar, int i) {
-        this.k = sucVar;
-        this.l = i;
-        boolean e = wc6.e(512);
-        long o = ijc.o(user);
-        if (e && o != 0) {
-            hm hmVar = new hm(i, 13, sucVar, false);
-            this.a = hmVar;
-            hmVar.j(o, false);
-            hmVar.k(-16777216);
-            hmVar.w = this.m;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.b = ofFloat;
-            ofFloat.addUpdateListener(new scb(this, sucVar, (byte) 6));
-            this.e = ul.M(12.0f) + this.c;
-            this.f = ul.M(12.0f) + this.d;
-            SecureRandom secureRandom = Utilities.b;
-            this.c = ul.M(12.0f) + secureRandom.nextInt(ul.M(16.0f));
-            this.d = ul.M(12.0f) + secureRandom.nextInt(ul.M(16.0f));
-            this.b.setInterpolator(new LinearInterpolator());
-            this.b.addListener(new ewc(this));
-            this.b.setDuration(2000L);
-        }
+    public fwc(mwc mwcVar, byte b) {
+        this.a = b;
+        this.b = mwcVar;
     }
 
-    public final void a(Canvas canvas) {
-        hm hmVar = this.a;
-        if (hmVar == null) {
-            return;
-        }
-        canvas.save();
-        float f = this.n;
-        canvas.scale(f, f, this.o / 2.0f, ul.M(300.0f));
-        canvas.translate(this.i - this.p, this.j);
-        int i = this.g;
-        int i2 = this.h;
-        int i3 = this.l;
-        hmVar.setBounds(i, i2, i + i3, i3 + i2);
-        hmVar.w = this.m;
-        hmVar.draw(canvas);
-        canvas.restore();
-    }
-
-    public final void b(int i, int i2) {
-        int i3;
-        am amVar;
-        hm hmVar = this.a;
-        if (hmVar != null) {
-            this.i = i;
-            this.j = i2;
-            this.k.invalidate();
-            if (!this.q) {
-                Drawable drawable = hmVar.f[0];
-                if ((drawable instanceof jm) && ((amVar = ((jm) drawable).k) == null || !amVar.C())) {
+    @Override
+    public final void a(Object obj) {
+        pwc pwcVar;
+        String str;
+        int I0;
+        byte b = this.a;
+        mwc mwcVar = this.b;
+        switch (b) {
+            case 0:
+                String str2 = (String) obj;
+                if (mwcVar.c == 3 && (pwcVar = mwcVar.h) != null) {
+                    pwcVar.setBusy(false);
+                    if (str2 != null && !str2.trim().isEmpty()) {
+                        mwcVar.n = str2;
+                        mwcVar.h.r(str2);
+                        return;
+                    }
                     return;
                 }
-                this.q = true;
-                if (this.i > this.o / 2) {
-                    i3 = ul.M(12.0f);
-                } else {
-                    i3 = -ul.M(12.0f);
+                return;
+            default:
+                if (!mwcVar.n.trim().isEmpty()) {
+                    c cVar = mwcVar.b;
+                    String trim = mwcVar.n.trim();
+                    if (!trim.isEmpty() && mwcVar.h != null) {
+                        bm.r(mwcVar.m0);
+                        bm.r(mwcVar.l0);
+                        Drawable drawable = null;
+                        if (gcf.a == mwcVar) {
+                            gcf.a = null;
+                        }
+                        mq3 mq3Var = mwcVar.f;
+                        if (mq3Var != null) {
+                            mq3Var.c();
+                            mwcVar.f = null;
+                        }
+                        cp3 cp3Var = mwcVar.d;
+                        if (cp3Var != null) {
+                            cp3Var.d();
+                            mwcVar.d = null;
+                        }
+                        mwcVar.e = null;
+                        mwcVar.c = (byte) 3;
+                        mf4.b("VoiceLive: review: voice paused, restyling " + trim.length() + " chars");
+                        mwcVar.h.setListening(false);
+                        cVar.e();
+                        if (mwcVar.H == null) {
+                            mwcVar.H = trim;
+                        }
+                        pwc pwcVar2 = mwcVar.h;
+                        boolean z = obj instanceof io3;
+                        if (z) {
+                            str = ((io3) obj).a();
+                        } else {
+                            str = null;
+                        }
+                        pwcVar2.setStyleLabel(str);
+                        pwc pwcVar3 = mwcVar.h;
+                        ChatActivityEnterView chatActivityEnterView = cVar.a;
+                        if (z) {
+                            io3 io3Var = (io3) obj;
+                            long j = io3Var.b;
+                            if (j != 0) {
+                                drawable = qm.m(chatActivityEnterView.R, j, null, 2);
+                            } else if (io3Var.d) {
+                                drawable = new sc(chatActivityEnterView.getContext());
+                                if (nwb.I.o()) {
+                                    I0 = -1;
+                                } else {
+                                    int i = nwb.G6;
+                                    int i2 = ChatActivityEnterView.W7;
+                                    I0 = chatActivityEnterView.I0(i);
+                                }
+                                drawable.setColorFilter(new PorterDuffColorFilter(I0, PorterDuff.Mode.SRC_IN));
+                            }
+                        }
+                        pwcVar3.setStyleIcon(drawable);
+                        mwcVar.h.setReview(true);
+                        mwcVar.h.setBusy(true);
+                        cVar.f(obj, mwcVar.H, new fwc(mwcVar, (byte) 0));
+                        bm.g3(mwcVar.I, 400L);
+                        return;
+                    }
+                    return;
                 }
-                this.p = i3;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.setInterpolator(new n63(0.34d, 1.36d, 0.64d, 1.0d));
-                ofFloat.addUpdateListener(new dwc(this, (byte) 0));
-                ofFloat.setDuration(350L);
-                ofFloat.setStartDelay(180L);
-                ofFloat.start();
-                ValueAnimator ofInt = ValueAnimator.ofInt(0, 255, 255);
-                ofInt.setInterpolator(n63.f);
-                ofInt.addUpdateListener(new dwc(this, (byte) 1));
-                ofInt.setStartDelay(180L);
-                ofInt.setDuration(350L);
-                ofInt.start();
-            }
+                return;
         }
     }
 }

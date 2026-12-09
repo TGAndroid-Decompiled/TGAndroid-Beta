@@ -1,72 +1,34 @@
 package defpackage;
+public final class i90 extends bs2 {
+    public final db0 a;
 
-import java.util.List;
-public final class i90 extends d13 {
-    public final int a;
-    public final String b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final String h;
-    public final List i;
-
-    public i90(int i, String str, int i2, int i3, long j, long j2, long j3, String str2, List list) {
-        this.a = i;
-        this.b = str;
-        this.c = i2;
-        this.d = i3;
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = str2;
-        this.i = list;
+    public i90(db0 db0Var) {
+        as2 as2Var = as2.a;
+        this.a = db0Var;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof d13) {
-            i90 i90Var = (i90) ((d13) obj);
-            if (this.a == i90Var.a && this.b.equals(i90Var.b) && this.c == i90Var.c && this.d == i90Var.d && this.e == i90Var.e && this.f == i90Var.f && this.g == i90Var.g) {
-                String str = i90Var.h;
-                String str2 = this.h;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    List list = i90Var.i;
-                    List list2 = this.i;
-                    if (list2 != null ? list2.equals(list) : list == null) {
+        if (obj != this) {
+            if (obj instanceof bs2) {
+                if (this.a.equals(((i90) ((bs2) obj)).a)) {
+                    Object obj2 = as2.a;
+                    if (obj2.equals(obj2)) {
                         return true;
                     }
+                    return false;
                 }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        int hashCode;
-        long j = this.e;
-        long j2 = this.f;
-        long j3 = this.g;
-        int hashCode2 = (((((((((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003) ^ this.d) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ ((int) ((j3 >>> 32) ^ j3))) * 1000003;
-        int i = 0;
-        String str = this.h;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        int i2 = (hashCode2 ^ hashCode) * 1000003;
-        List list = this.i;
-        if (list != null) {
-            i = list.hashCode();
-        }
-        return i2 ^ i;
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ as2.a.hashCode();
     }
 
     public final String toString() {
-        return "ApplicationExitInfo{pid=" + this.a + ", processName=" + this.b + ", reasonCode=" + this.c + ", importance=" + this.d + ", pss=" + this.e + ", rss=" + this.f + ", timestamp=" + this.g + ", traceFile=" + this.h + ", buildIdMappingForArch=" + this.i + "}";
+        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + as2.a + "}";
     }
 }

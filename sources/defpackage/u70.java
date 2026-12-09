@@ -1,10 +1,10 @@
 package defpackage;
-public final class u70 implements nx7 {
+public final class u70 implements sy7 {
     public static final u70 a = new Object();
-    public static final yd4 b = yd4.c("identifier");
+    public static final ce4 b = ce4.c("content");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((ox7) obj2).a(b, ((qa0) ((b23) obj)).a);
+        ((ty7) obj2).a(b, ((oa0) ((a23) obj)).a);
     }
 }

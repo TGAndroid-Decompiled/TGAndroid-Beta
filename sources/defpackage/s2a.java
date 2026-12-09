@@ -1,5 +1,4 @@
 package defpackage;
-public final class s2a {
-    public String a;
-    public int b;
+public interface s2a {
+    void a(int i);
 }

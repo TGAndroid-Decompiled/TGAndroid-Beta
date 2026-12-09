@@ -1,24 +1,17 @@
 package defpackage;
+public final class ije implements sy7 {
+    public static final ije a = new Object();
 
-import android.os.Bundle;
-public final class ije extends rhd {
-    public final kh0 g;
-
-    public ije(kh0 kh0Var, int i, Bundle bundle) {
-        super(kh0Var, i, bundle);
-        this.g = kh0Var;
+    static {
+        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
     @Override
-    public final boolean a() {
-        this.g.o.a(wu2.f);
-        return true;
-    }
-
-    @Override
-    public final void b(wu2 wu2Var) {
-        kh0 kh0Var = this.g;
-        kh0Var.o.a(wu2Var);
-        kh0Var.s(wu2Var);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

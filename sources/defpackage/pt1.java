@@ -1,37 +1,35 @@
 package defpackage;
-public final class pt1 implements Runnable {
-    public final byte a;
-    public final qt1 b;
 
-    public pt1(qt1 qt1Var, byte b) {
-        this.a = b;
-        this.b = qt1Var;
+import android.animation.LayoutTransition;
+import android.view.View;
+import android.view.ViewGroup;
+public final class pt1 implements LayoutTransition.TransitionListener {
+    public nd a;
+    public int b;
+    public final s6 c;
+    public final kw1 d;
+
+    public pt1(kw1 kw1Var, s6 s6Var) {
+        this.d = kw1Var;
+        this.c = s6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qt1 qt1Var = this.b;
-        switch (b) {
-            case 0:
-                ts1 ts1Var = qt1Var.I.a0;
-                if (ts1Var != null) {
-                    ts1Var.n1();
-                    return;
-                }
-                return;
-            default:
-                ts1 ts1Var2 = qt1Var.I.a0;
-                if (ts1Var2 != null) {
-                    ts1Var2.U0 = false;
-                    tz1 tz1Var = ts1Var2.V0;
-                    if (tz1Var != null) {
-                        tz1Var.t(false);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        int i2 = this.b - 1;
+        this.b = i2;
+        if (i2 == 0 && this.a != null) {
+            this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
+            this.a = null;
         }
+    }
+
+    @Override
+    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        if (this.b == 0 && this.a == null) {
+            this.a = new nd(this, (byte) 2);
+            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
+        }
+        this.b++;
     }
 }

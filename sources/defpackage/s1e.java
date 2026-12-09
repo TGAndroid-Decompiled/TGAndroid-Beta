@@ -1,62 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
 import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+import java.util.Collections;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
-public final class s1e {
-    public static final zi6 j = new zi6("ConnectivityMonitor", null);
-    public final ppf a;
-    public final ConnectivityManager c;
-    public boolean f;
-    public final Context g;
-    public final Object h = new Object();
-    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
-    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
-    public final List e = DesugarCollections.synchronizedList(new ArrayList());
-    public final l1e b = new l1e(this);
+public final class s1e extends p0e {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
-    public s1e(Context context, ppf ppfVar) {
-        this.a = ppfVar;
-        this.g = context;
-        this.c = (ConnectivityManager) context.getSystemService("connectivity");
-    }
-
-    public final void a(Network network, LinkProperties linkProperties) {
-        synchronized (this.h) {
-            if (this.d != null && this.e != null) {
-                j.b("a new network is available", new Object[0]);
-                if (this.d.containsKey(network)) {
-                    this.e.remove(network);
-                }
-                this.d.put(network, linkProperties);
-                this.e.add(network);
-                b();
+    @Override
+    public final void b(swd swdVar, swd swdVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) qde.l(j, swdVar2);
+        int size = list.size();
+        List list2 = (List) qde.l(j, swdVar);
+        if (list2.isEmpty()) {
+            if (list2 instanceof k0e) {
+                list2 = new zzd(size);
+            } else {
+                list2 = new ArrayList(size);
             }
-        }
-    }
-
-    public final void b() {
-        if (this.a == null) {
-            return;
-        }
-        synchronized (this.i) {
-            for (Object obj : this.i) {
-                if (obj == null) {
-                    if (!this.a.a.isShutdown()) {
-                        this.a.execute(new f1e(this, (byte) 1));
-                    }
-                } else {
-                    throw new ClassCastException();
-                }
+            qde.d(j, swdVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof ade) {
+                ade adeVar = (ade) list2;
+                List zzdVar = new zzd(adeVar.a.size() + size);
+                zzdVar.addAll(adeVar);
+                arrayList = zzdVar;
             }
+            qde.d(j, swdVar, arrayList);
+            list2 = arrayList;
         }
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
+        }
+        if (size2 > 0) {
+            list = list2;
+        }
+        qde.d(j, swdVar, list);
     }
 }

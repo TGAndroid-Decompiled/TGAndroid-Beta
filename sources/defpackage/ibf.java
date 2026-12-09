@@ -1,38 +1,53 @@
 package defpackage;
-public final class ibf implements nx7 {
-    public static final ibf a = new Object();
-    public static final yd4 b = new yd4("appId", f10.n(pvb.p(kvd.class, new ftd(1))));
-    public static final yd4 c = new yd4("appVersion", f10.n(pvb.p(kvd.class, new ftd(2))));
-    public static final yd4 d = new yd4("firebaseProjectId", f10.n(pvb.p(kvd.class, new ftd(3))));
-    public static final yd4 e = new yd4("mlSdkVersion", f10.n(pvb.p(kvd.class, new ftd(4))));
-    public static final yd4 f = new yd4("tfliteSchemaVersion", f10.n(pvb.p(kvd.class, new ftd(5))));
-    public static final yd4 g = new yd4("gcmSenderId", f10.n(pvb.p(kvd.class, new ftd(6))));
-    public static final yd4 h = new yd4("apiKey", f10.n(pvb.p(kvd.class, new ftd(7))));
-    public static final yd4 i = new yd4("languages", f10.n(pvb.p(kvd.class, new ftd(8))));
-    public static final yd4 j = new yd4("mlSdkInstanceId", f10.n(pvb.p(kvd.class, new ftd(9))));
-    public static final yd4 k = new yd4("isClearcutClient", f10.n(pvb.p(kvd.class, new ftd(10))));
-    public static final yd4 l = new yd4("isStandaloneMlkit", f10.n(pvb.p(kvd.class, new ftd(11))));
-    public static final yd4 m = new yd4("isJsonLogging", f10.n(pvb.p(kvd.class, new ftd(12))));
-    public static final yd4 n = new yd4("buildLevel", f10.n(pvb.p(kvd.class, new ftd(13))));
-    public static final yd4 o = new yd4("optionalModuleVersion", f10.n(pvb.p(kvd.class, new ftd(14))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        dqf dqfVar = (dqf) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, dqfVar.a);
-        ox7Var.a(c, dqfVar.b);
-        ox7Var.a(d, null);
-        ox7Var.a(e, dqfVar.c);
-        ox7Var.a(f, dqfVar.d);
-        ox7Var.a(g, null);
-        ox7Var.a(h, null);
-        ox7Var.a(i, dqfVar.e);
-        ox7Var.a(j, dqfVar.f);
-        ox7Var.a(k, dqfVar.g);
-        ox7Var.a(l, dqfVar.h);
-        ox7Var.a(m, dqfVar.i);
-        ox7Var.a(n, dqfVar.j);
-        ox7Var.a(o, dqfVar.k);
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import org.xmlpull.v1.XmlPullParser;
+public abstract class ibf {
+    public static jq a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
+        jq jqVar;
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            TypedValue typedValue = new TypedValue();
+            typedArray.getValue(i, typedValue);
+            int i2 = typedValue.type;
+            if (i2 >= 28 && i2 <= 31) {
+                return new jq((Object) null, (Object) null, typedValue.data, (byte) 3);
+            }
+            try {
+                jqVar = jq.g(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
+            } catch (Exception e) {
+                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
+                jqVar = null;
+            }
+            if (jqVar != null) {
+                return jqVar;
+            }
+        }
+        return new jq((Object) null, (Object) null, 0, (byte) 3);
+    }
+
+    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
+        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            return typedArray.getString(i);
+        }
+        return null;
+    }
+
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
+        if (theme == null) {
+            return resources.obtainAttributes(attributeSet, iArr);
+        }
+        return theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
     }
 }

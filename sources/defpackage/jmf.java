@@ -1,27 +1,41 @@
 package defpackage;
+public final class jmf extends qsf {
+    private static final jmf zzb;
+    private int zzd;
+    private long zze;
+    private wsf zzf;
+    private wsf zzg;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class jmf extends c4 {
-    public static final Parcelable.Creator<jmf> CREATOR = new fdf((byte) 18);
-    public final int a;
-    public final ArrayList b;
-    public final bze c;
+    static {
+        jmf jmfVar = new jmf();
+        zzb = jmfVar;
+        qsf.e(jmf.class, jmfVar);
+    }
 
-    public jmf(int i, ArrayList arrayList, bze bzeVar) {
-        this.a = i;
-        this.b = arrayList;
-        this.c = bzeVar;
+    public jmf() {
+        utf utfVar = utf.d;
+        this.zzf = utfVar;
+        this.zzg = utfVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u6f.p(parcel, 2, this.b);
-        u6f.k(parcel, 3, this.c, i);
-        u6f.s(parcel, r);
+    public final Object h(int i, qsf qsfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new psf(zzb);
+                }
+                return new jmf();
+            }
+            return new nuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001စ\u0000\u0002\u0017\u0003\u0017", new Object[]{"zzd", "zze", "zzf", "zzg"});
+        }
+        return (byte) 1;
     }
 }

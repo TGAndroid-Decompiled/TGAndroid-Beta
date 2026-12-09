@@ -1,176 +1,270 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class e41 extends ClickableSpan {
-    public final byte a;
-    public final Object b;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.e;
+public class e41 {
+    public static e41 x;
+    public int a;
+    public int b;
+    public r21 c;
+    public fya d;
+    public final i31 e;
+    public final u21 f;
+    public final e g;
+    public final FrameLayout h;
+    public final Runnable i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public int p;
+    public a31 q;
+    public h31 r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public Runnable w;
 
-    public e41(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public e41(e eVar, FrameLayout frameLayout, i31 i31Var, int i) {
+        this.i = new t21(this, (byte) 2);
+        this.s = true;
+        this.v = true;
+        this.e = i31Var;
+        this.o = !(i31Var instanceof j31);
+        this.f = new u21(this, i31Var, frameLayout);
+        this.g = eVar;
+        this.h = frameLayout;
+        this.j = i;
     }
 
-    @Override
-    public final void onClick(View view) {
-        k97 k97Var;
-        GroupCallMessage groupCallMessage;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((h41) obj).a.presentFragment(new PremiumPreviewFragment(0, "settings"));
-                return;
-            case 1:
-                ag1 ag1Var = (ag1) obj;
-                Context context = ag1Var.getContext();
-                q11.u(context, "https://fragment.com/username/" + ((bg1) ag1Var.N).e.r);
-                return;
-            case 2:
-                ((dh1) obj).finishFragment();
-                return;
-            case 3:
-                ((xv0) obj).run();
-                return;
-            case 4:
-                u52 u52Var = (u52) obj;
-                wyc.O0(u52Var.J, u52Var.c, u52Var.getContext());
-                return;
-            case 5:
-                mc4 mc4Var = (mc4) obj;
-                ic4 ic4Var = mc4Var.P;
-                if (ic4Var != null && (k97Var = mc4Var.Q) != null) {
-                    mr7 mr7Var = (mr7) ic4Var;
-                    if (mr7Var.o3 == 0) {
-                        at7 at7Var = mr7Var.F3.o0;
-                        TLRPC.Message message = k97Var.k;
-                        at7Var.getClass();
-                        String g = at7.g(message);
-                        HashSet hashSet = at7Var.h;
-                        if (!hashSet.remove(g)) {
-                            hashSet.add(g);
-                        }
-                        at7Var.b.a(message);
-                        return;
+    public static void a(FrameLayout frameLayout, a31 a31Var) {
+        if (frameLayout != null) {
+            frameLayout.setTag(2131296353, a31Var);
+        }
+    }
+
+    public static void d(FrameLayout frameLayout) {
+        e41 e41Var;
+        int childCount = frameLayout.getChildCount();
+        int i = 0;
+        while (true) {
+            if (i < childCount) {
+                View childAt = frameLayout.getChildAt(i);
+                if (childAt instanceof i31) {
+                    e41Var = ((i31) childAt).bulletin;
+                    break;
+                }
+                i++;
+            } else {
+                e41Var = null;
+                break;
+            }
+        }
+        if (e41Var != null) {
+            e41Var.c(0L, xi7.e1().getBoolean("view_animations", true));
+        }
+    }
+
+    public static void e() {
+        e41 e41Var = x;
+        if (e41Var != null) {
+            e41Var.b();
+        }
+    }
+
+    public static e41 f(FrameLayout frameLayout, i31 i31Var, int i) {
+        if (frameLayout == null) {
+            return new e41();
+        }
+        return new e41(null, frameLayout, i31Var, i);
+    }
+
+    public static e41 g(e eVar, i31 i31Var, int i) {
+        if (eVar == null) {
+            return new e41();
+        }
+        if (eVar instanceof kw1) {
+            do4 do4Var = i31.IN_OUT_OFFSET_Y;
+            i31Var.e(-2, 1);
+        } else if (eVar instanceof bm3) {
+            do4 do4Var2 = i31.IN_OUT_OFFSET_Y;
+            i31Var.e(-1, 0);
+        }
+        return new e41(eVar, eVar.getBulletinLayoutContainer(), i31Var, i);
+    }
+
+    public static void h(FrameLayout frameLayout) {
+        if (frameLayout != null) {
+            frameLayout.setTag(2131296353, null);
+        }
+    }
+
+    public final void b() {
+        c(0L, xi7.e1().getBoolean("view_animations", true));
+    }
+
+    public final void c(long j, boolean z) {
+        i31 i31Var = this.e;
+        if (i31Var != null && this.m) {
+            this.m = false;
+            if (x == this) {
+                x = null;
+            }
+            WeakHashMap weakHashMap = aqc.a;
+            if (i31Var.isLaidOut() || this.u) {
+                i31Var.removeCallbacks(this.i);
+                if (z) {
+                    i31Var.transitionRunningExit = true;
+                    i31Var.delegate = this.q;
+                    i31Var.invalidate();
+                    if (j >= 0 && !this.l) {
+                        ?? obj = new Object();
+                        obj.a = j;
+                        this.r = obj;
+                    } else if (i31Var != null && this.r == null) {
+                        this.r = i31Var.createTransition();
                     }
+                    h31 h31Var = this.r;
+                    Objects.requireNonNull(i31Var);
+                    h31Var.C(i31Var, new s21(i31Var, (byte) 0), new t21(this, (byte) 0), new dx(this, (byte) 2));
                     return;
                 }
-                return;
-            case 6:
-                fe5 fe5Var = (fe5) obj;
-                ce5 ce5Var = fe5Var.J;
-                if (ce5Var != null && (groupCallMessage = fe5Var.I) != null) {
-                    ((wb5) ce5Var).a(groupCallMessage);
-                    return;
-                }
-                return;
-            case 7:
-                ((ActionBarLayout) ((LaunchActivity) obj).N()).S(new PremiumPreviewFragment(0, "gift"));
-                return;
-            case 8:
-                z86 z86Var = ((r86) obj).c;
-                go0.y0(z86Var.n1, z86Var.H0, z86Var.R1, null);
-                return;
-            case 9:
-                ((uk6) obj).p(false);
-                return;
-            case 10:
-                return;
-            case 11:
-                ((ajb) obj).S1.T();
-                return;
-            case 12:
-                e2d e2dVar = (e2d) obj;
-                wyc.O0(e2d.e0(e2dVar), e2dVar.getResourceProvider(), e2dVar.getParentActivity());
-                return;
-            default:
-                u2d u2dVar = (u2d) obj;
-                wyc.O0(u2d.d0(u2dVar), u2dVar.getResourceProvider(), u2dVar.getParentActivity());
-                return;
+            }
+            a31 a31Var = this.q;
+            if (a31Var != null && !i31Var.top) {
+                a31Var.b(0.0f);
+                this.q.c(this);
+            }
+            i31Var.onExitTransitionStart();
+            i31Var.onExitTransitionEnd();
+            i31Var.onHide();
+            if (this.h != null) {
+                bm.f3(new t21(this, (byte) 1));
+            }
+            i31Var.onDetach();
+            Runnable runnable = this.w;
+            if (runnable != null) {
+                runnable.run();
+            }
         }
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 1:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 3:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 4:
-                textPaint.setColor(svb.w0(svb.Di, ((u52) obj).c));
-                textPaint.setUnderlineText(false);
-                return;
-            case 5:
-                textPaint.setColor(svb.w0(svb.J6, ((mc4) obj).b));
-                textPaint.setUnderlineText(false);
-                return;
-            case 6:
-                return;
-            case 7:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 8:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                int i = svb.Xc;
-                z86 z86Var = ((r86) obj).c;
-                int i2 = z86.N2;
-                textPaint.setColor(svb.w0(i, z86Var.H0));
-                return;
-            case 9:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 10:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                Integer num = ((gs8) obj).l2;
-                if (num != null) {
-                    textPaint.setColor(num.intValue());
+    public final void i(boolean z) {
+        boolean z2;
+        i31 i31Var;
+        if (z && this.o) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (this.n != z2 && (i31Var = this.e) != null) {
+            this.n = z2;
+            Runnable runnable = this.i;
+            if (z2) {
+                int i = this.j;
+                if (i >= 0) {
+                    i31Var.postDelayed(runnable, i);
                     return;
                 }
                 return;
-            case 11:
-                textPaint.setUnderlineText(false);
-                return;
-            case 12:
-                textPaint.setColor(((e2d) obj).getThemedColor(svb.Di));
-                textPaint.setUnderlineText(false);
-                return;
-            default:
-                textPaint.setColor(((u2d) obj).getThemedColor(svb.Di));
-                textPaint.setUnderlineText(false);
-                return;
+            }
+            i31Var.removeCallbacks(runnable);
         }
     }
 
-    private final void a(View view) {
+    public e41 j() {
+        k(false);
+        return this;
     }
 
-    private final void b(TextPaint textPaint) {
+    public final void k(final boolean z) {
+        FrameLayout frameLayout;
+        if (!this.m && (frameLayout = this.h) != 0) {
+            this.m = true;
+            i31 i31Var = this.e;
+            i31Var.setTop(z);
+            CharSequence accessibilityText = i31Var.getAccessibilityText();
+            if (accessibilityText != null) {
+                bm.j2(accessibilityText);
+            }
+            ViewParent parent = i31Var.getParent();
+            u21 u21Var = this.f;
+            if (parent == u21Var) {
+                e41 e41Var = x;
+                if (e41Var != null) {
+                    e41Var.b();
+                }
+                x = this;
+                i31Var.onAttach(this);
+                ?? r2 = new View.OnLayoutChangeListener() {
+                    @Override
+                    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+                        int i9;
+                        e41 e41Var2 = e41.this;
+                        a31 a31Var = e41Var2.q;
+                        if ((a31Var == null || a31Var.a()) && !z) {
+                            a31 a31Var2 = e41Var2.q;
+                            if (a31Var2 != null) {
+                                i9 = a31Var2.e(e41Var2.a);
+                            } else {
+                                i9 = 0;
+                            }
+                            int i10 = e41Var2.p;
+                            if (i10 != i9) {
+                                fya fyaVar = e41Var2.d;
+                                if (fyaVar != null && fyaVar.f) {
+                                    fyaVar.m.i = i9;
+                                } else {
+                                    fya fyaVar2 = new fya(new fo4(i10));
+                                    gya gyaVar = new gya();
+                                    gyaVar.i = i9;
+                                    gyaVar.b(900.0f);
+                                    gyaVar.a(1.0f);
+                                    fyaVar2.m = gyaVar;
+                                    e41Var2.d = fyaVar2;
+                                    fyaVar2.b(new q20(e41Var2, (byte) 1));
+                                    e41Var2.d.a(new qx0(e41Var2, (byte) 1));
+                                }
+                                e41Var2.d.h();
+                            }
+                        }
+                    }
+                };
+                this.c = r2;
+                frameLayout.addOnLayoutChangeListener(r2);
+                i31Var.addOnLayoutChangeListener(new v21(this, z));
+                if (!this.u) {
+                    i31Var.addOnAttachStateChangeListener(new id(this, (byte) 4));
+                }
+                frameLayout.addView(u21Var);
+                return;
+            }
+            bqb.d("Layout has incorrect parent");
+        }
+    }
+
+    public final void l() {
+        i31 i31Var = this.e;
+        if (i31Var != null) {
+            i31Var.updatePosition();
+        }
+    }
+
+    public e41() {
+        this.i = new t21(this, (byte) 2);
+        this.o = true;
+        this.s = true;
+        this.v = true;
+        this.e = null;
+        this.f = null;
+        this.g = null;
+        this.h = null;
     }
 }

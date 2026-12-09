@@ -1,50 +1,24 @@
 package defpackage;
+public final class j94 {
+    public final n57 a;
+    public final long b;
+    public final long c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final byte i;
 
-import java.util.List;
-public interface j94 {
-    boolean a(int i, long j);
-
-    void b(long j, long j2, long j3, List list, xq6[] xq6VarArr);
-
-    l9c c();
-
-    int d();
-
-    int e(or4 or4Var);
-
-    void enable();
-
-    void f();
-
-    boolean g(long j, lj2 lj2Var, List list);
-
-    void h(boolean z);
-
-    or4 i(int i);
-
-    int j(int i);
-
-    int k(long j, List list);
-
-    void l();
-
-    int length();
-
-    int m();
-
-    or4 n();
-
-    int o();
-
-    boolean p(int i, long j);
-
-    void q(float f);
-
-    Object r();
-
-    void s();
-
-    void t();
-
-    int u(int i);
+    public j94(n57 n57Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
+        this.a = n57Var;
+        this.b = j;
+        this.c = j2;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
+        this.g = z4;
+        this.h = z5;
+        this.i = i;
+    }
 }

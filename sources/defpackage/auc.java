@@ -1,29 +1,49 @@
 package defpackage;
 
-import android.media.AudioManager;
 import org.telegram.messenger.voip.VoIPService;
-public final class auc implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class auc implements RequestDelegate {
     public final byte a;
     public final VoIPService b;
-    public final AudioManager c;
 
-    public auc(VoIPService voIPService, AudioManager audioManager, byte b) {
+    public auc(VoIPService voIPService, byte b) {
         this.a = b;
         this.b = voIPService;
-        this.c = audioManager;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        AudioManager audioManager = this.c;
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                VoIPService.P(voIPService, audioManager);
+                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
+                return;
+            case 1:
+                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
+                return;
+            case 2:
+                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
+                return;
+            case 3:
+                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
+                return;
+            case 4:
+                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
+                return;
+            case 5:
+                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
+                return;
+            case 6:
+                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
+                return;
+            case 7:
+                voIPService.lambda$hangUp$4(tLObject, tL_error);
                 return;
             default:
-                VoIPService.Z(voIPService, audioManager);
+                voIPService.lambda$hangUp$5(tLObject, tL_error);
                 return;
         }
     }

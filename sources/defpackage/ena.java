@@ -1,15 +1,28 @@
 package defpackage;
-
-import java.util.Comparator;
-public final class ena implements Comparator {
+public final class ena implements Runnable {
     public final byte a;
+    public final gna b;
 
-    public ena(byte b) {
+    public ena(gna gnaVar, byte b) {
         this.a = b;
+        this.b = gnaVar;
     }
 
     @Override
-    public final int compare(java.lang.Object r6, java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ena.compare(java.lang.Object, java.lang.Object):int");
+    public final void run() {
+        byte b = this.a;
+        gna gnaVar = this.b;
+        switch (b) {
+            case 0:
+                gnaVar.post(new ena(gnaVar, (byte) 1));
+                return;
+            default:
+                gnaVar.c0.N0 = true;
+                gnaVar.I.clear();
+                gnaVar.J.clear();
+                gnaVar.K.clear();
+                gnaVar.invalidate();
+                return;
+        }
     }
 }

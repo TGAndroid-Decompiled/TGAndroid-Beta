@@ -1,23 +1,15 @@
 package defpackage;
 
-import java.util.List;
-import java.util.Map;
-public interface o16 extends n16 {
-    Object call(Object... objArr);
+import androidx.recyclerview.widget.RecyclerView;
+public final class o16 extends yf9 {
+    public final r16 a;
 
-    Object callBy(Map map);
+    public o16(r16 r16Var) {
+        this.a = r16Var;
+    }
 
-    List getParameters();
-
-    t16 getReturnType();
-
-    List getTypeParameters();
-
-    u16 getVisibility();
-
-    boolean isAbstract();
-
-    boolean isFinal();
-
-    boolean isOpen();
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        this.a.C0();
+    }
 }

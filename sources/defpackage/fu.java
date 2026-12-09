@@ -1,52 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.o;
-public final class fu implements RequestDelegate {
-    public final byte a = 0;
-    public final int b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import org.telegram.ui.web.HttpGetFileTask;
+public final class fu implements Runnable {
+    public final byte a;
+    public final float b;
+    public final Object c;
 
-    public fu(p11 p11Var, wd[] wdVarArr, int i, Uri uri, Context context, boolean z) {
-        this.d = p11Var;
-        this.e = wdVarArr;
-        this.b = i;
-        this.f = uri;
-        this.g = context;
-        this.c = z;
+    public fu(Object obj, float f, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = f;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.g;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
+        float f = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                ul.e3(new wt((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (k97) obj2, this.c, (String) obj));
+                ((o) obj).i0.N.c(true, f);
+                return;
+            case 1:
+                u21 u21Var = (u21) obj;
+                if (u21Var.a.getTranslationX() == f) {
+                    u21Var.E.b();
+                    return;
+                }
+                return;
+            case 2:
+                HttpGetFileTask.a((HttpGetFileTask) obj, f);
+                return;
+            case 3:
+                ew8 ew8Var = (ew8) obj;
+                int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+                ysc yscVar = ew8Var.c;
+                int i2 = yscVar.x;
+                if (i > 0) {
+                    if (i2 < 2) {
+                        yscVar.c(i2 + 1, true);
+                    }
+                } else if (i2 > 0) {
+                    yscVar.c(i2 - 1, true);
+                }
+                ew8Var.b = false;
+                return;
+            case 4:
+                dz9 dz9Var = ((sy9) obj).a;
+                if (dz9Var.t0 != f) {
+                    dz9Var.t0 = f;
+                    dz9Var.r();
+                    dz9Var.f.requestLayout();
+                    return;
+                }
                 return;
             default:
-                ul.e3(new wt((p11) obj4, (wd[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
+                pz9 pz9Var = (pz9) obj;
+                pz9Var.i = f;
+                b94 b94Var = pz9Var.f;
+                if (b94Var != null) {
+                    b94Var.R(f);
+                    return;
+                }
                 return;
         }
-    }
-
-    public fu(o oVar, int i, TLRPC.WebPage webPage, k97 k97Var, boolean z, String str) {
-        this.d = oVar;
-        this.b = i;
-        this.e = webPage;
-        this.f = k97Var;
-        this.c = z;
-        this.g = str;
     }
 }

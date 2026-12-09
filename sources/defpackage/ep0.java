@@ -1,45 +1,38 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-public final class ep0 implements Runnable {
-    public final byte a;
-    public final op0 b;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class ep0 implements glc {
+    public final ip0 a;
+    public final TL_stories.TL_prepaidStarsGiveaway b;
+    public final long c;
+    public final long d;
+    public final TL_stories.PrepaidGiveaway e;
 
-    public ep0(op0 op0Var, byte b) {
-        this.a = b;
-        this.b = op0Var;
+    public ep0(ip0 ip0Var, TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway, long j, long j2, TL_stories.PrepaidGiveaway prepaidGiveaway) {
+        this.a = ip0Var;
+        this.b = tL_prepaidStarsGiveaway;
+        this.c = j;
+        this.d = j2;
+        this.e = prepaidGiveaway;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        op0 op0Var = this.b;
-        switch (b) {
-            case 0:
-                op0Var.h0 = false;
-                op0Var.J0(true);
+    public final void a(Object obj) {
+        Void r6 = (Void) obj;
+        ip0 ip0Var = this.a;
+        ip0Var.dismiss();
+        if (this.b != null) {
+            e S = LaunchActivity.S();
+            if (S != null) {
+                kw1 ga = kw1.ga(this.c);
+                ga.whenFullyVisible(new fp0(ga, this.d, (byte) 0));
+                S.presentFragment(ga);
                 return;
-            case 1:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                op0Var.F0(countDownLatch, null);
-                op0Var.G0(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                }
-                yt7.f(op0Var.T).d(new ep0(op0Var, (byte) 4));
-                return;
-            case 2:
-                op0Var.h0 = false;
-                op0Var.J0(true);
-                return;
-            case 3:
-                op0Var.h0 = false;
-                op0Var.J0(true);
-                return;
-            default:
-                ul.e3(new ep0(op0Var, (byte) 0));
-                return;
+            }
+            return;
         }
+        bm.g3(new f40(ip0Var, this.e, (byte) 14), 220L);
     }
 }

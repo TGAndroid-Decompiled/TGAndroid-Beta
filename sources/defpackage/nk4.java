@@ -1,73 +1,34 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-public final class nk4 extends ma {
-    public CharSequence c;
-    public wg7 d;
-    public TLRPC.TL_dialogFilterSuggested e;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class nk4 implements Runnable {
+    public final byte a;
+    public final FiltersSetupActivity b;
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        if (obj == this) {
-            return true;
+    public nk4(FiltersSetupActivity filtersSetupActivity, byte b) {
+        this.a = b;
+        this.b = filtersSetupActivity;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        FiltersSetupActivity filtersSetupActivity = this.b;
+        switch (b) {
+            case 0:
+                filtersSetupActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                return;
+            case 1:
+                filtersSetupActivity.a.j1(new nw3(filtersSetupActivity, (byte) 21));
+                return;
+            case 2:
+                filtersSetupActivity.showDialog(new ys8((e) filtersSetupActivity, 9, true));
+                return;
+            default:
+                filtersSetupActivity.getMessagesController().k3(true, null);
+                return;
         }
-        if (!(obj instanceof nk4)) {
-            return false;
-        }
-        nk4 nk4Var = (nk4) obj;
-        int i = nk4Var.a;
-        int i2 = this.a;
-        if (i != i2) {
-            return false;
-        }
-        if ((i2 == 0 || i2 == 4 || i2 == 3 || i2 == 6) && !TextUtils.equals(this.c, nk4Var.c)) {
-            return false;
-        }
-        int i3 = this.a;
-        if (i3 == 2) {
-            wg7 wg7Var = this.d;
-            if (wg7Var == null) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            wg7 wg7Var2 = nk4Var.d;
-            if (wg7Var2 == null) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            if (z3 != z4) {
-                return false;
-            }
-            if (wg7Var != null && wg7Var.a != wg7Var2.a) {
-                return false;
-            }
-        }
-        if (i3 == 5) {
-            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested = this.e;
-            if (tL_dialogFilterSuggested == null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested2 = nk4Var.e;
-            if (tL_dialogFilterSuggested2 == null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z != z2) {
-                return false;
-            }
-            if (tL_dialogFilterSuggested != null && tL_dialogFilterSuggested.filter.id != tL_dialogFilterSuggested2.filter.id) {
-                return false;
-            }
-        }
-        return true;
     }
 }

@@ -1,17 +1,20 @@
 package defpackage;
-public final class gxd implements nx7 {
-    public static final gxd a = new Object();
+public final class gxd implements Runnable {
+    public final p2e a;
+    public final u0e b;
 
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)));
+    public gxd(p2e p2eVar, u0e u0eVar) {
+        this.a = p2eVar;
+        this.b = u0eVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+    public final void run() {
+        if (this.a.a == this) {
+            u0e u0eVar = this.b;
+            if (xxd.h.f(this.a, this, p2e.h(u0eVar))) {
+                p2e.j(this.a);
+            }
         }
-        throw new ClassCastException();
     }
 }

@@ -1,38 +1,121 @@
 package defpackage;
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.Arrays;
-public abstract class use implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
+import sun.misc.Unsafe;
+public final class use extends sic {
+    public final byte b;
+
+    public use(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
-    public static use d(byte... bArr) {
-        bArr.getClass();
-        jte jteVar = new jte(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return vff.a(jteVar);
-        } finally {
-            try {
-                jteVar.close();
-            } catch (IOException unused) {
-            }
+    @Override
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
         }
     }
 
-    public int a() {
-        return 0;
-    }
-
-    public final use b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (use) cls.cast(this);
+    @Override
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
         }
-        throw new Exception(xg4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
     }
 
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+    @Override
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (ite.g) {
+                    ite.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    ite.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (ite.g) {
+                    ite.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    ite.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (ite.g) {
+                    ite.c(obj, j, b);
+                    return;
+                } else {
+                    ite.d(obj, j, b);
+                    return;
+                }
+            default:
+                if (ite.g) {
+                    ite.c(obj, j, b);
+                    return;
+                } else {
+                    ite.d(obj, j, b);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (ite.g) {
+                    return ite.j(obj, j);
+                }
+                return ite.k(obj, j);
+            default:
+                if (ite.g) {
+                    return ite.j(obj, j);
+                }
+                return ite.k(obj, j);
+        }
     }
 }

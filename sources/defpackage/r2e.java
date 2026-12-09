@@ -1,12 +1,17 @@
 package defpackage;
-public final class r2e {
-    public final f2e a;
-    public final Integer b;
-    public final v2f c;
+public final class r2e implements sy7 {
+    public static final r2e a = new Object();
 
-    public r2e(g0e g0eVar) {
-        this.a = (f2e) g0eVar.b;
-        this.b = (Integer) g0eVar.c;
-        this.c = (v2f) g0eVar.d;
+    static {
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,46 +1,53 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class i0a extends ma {
-    public final k0a c;
-    public final String d;
+import java.util.Map;
+public final class i0a implements Map.Entry {
+    public final Object a;
+    public final Object b;
+    public i0a c;
+    public i0a d;
 
-    public i0a(int i, String str) {
-        super(i, false);
-        this.d = str;
-        this.c = null;
+    public i0a(Object obj, Object obj2) {
+        this.a = obj;
+        this.b = obj2;
     }
 
+    @Override
     public final boolean equals(Object obj) {
-        k0a k0aVar;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || i0a.class != obj.getClass()) {
+        if (obj != this) {
+            if (obj instanceof i0a) {
+                i0a i0aVar = (i0a) obj;
+                if (this.a.equals(i0aVar.a) && this.b.equals(i0aVar.b)) {
+                    return true;
+                }
+                return false;
+            }
             return false;
         }
-        i0a i0aVar = (i0a) obj;
-        if (this.a != i0aVar.a) {
-            return false;
-        }
-        String str = this.d;
-        if (str != null) {
-            return Objects.equals(str, i0aVar.d);
-        }
-        k0a k0aVar2 = this.c;
-        if (k0aVar2 == null || (k0aVar = i0aVar.c) == null || k0aVar2.d == k0aVar.d) {
-            return true;
-        }
-        return false;
+        return true;
     }
 
-    public i0a(k0a k0aVar) {
-        super(2, false);
-        this.c = k0aVar;
+    @Override
+    public final Object getKey() {
+        return this.a;
     }
 
-    public i0a(int i) {
-        super(i, false);
-        this.c = null;
+    @Override
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.a.hashCode() ^ this.b.hashCode();
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException("An entry modification is not supported");
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.b;
     }
 }

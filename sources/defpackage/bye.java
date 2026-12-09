@@ -1,17 +1,21 @@
 package defpackage;
-public final class bye implements nx7 {
-    public static final bye a = new Object();
 
-    static {
-        pvb.y(pvb.p(kvd.class, new ftd(1)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class bye {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+            return;
         }
-        throw new ClassCastException();
+        parcel.writeInt(0);
     }
 }

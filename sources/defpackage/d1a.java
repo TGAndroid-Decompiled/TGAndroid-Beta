@@ -1,36 +1,46 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class d1a extends e1a {
-    public final TLRPC.Chat b;
+import j$.util.Objects;
+public final class d1a extends na {
+    public final f1a c;
+    public final String d;
 
-    public d1a(String str, TLRPC.Chat chat) {
-        super(str);
-        this.b = chat;
+    public d1a(int i, String str) {
+        super(i, false);
+        this.d = str;
+        this.c = null;
     }
 
-    @Override
-    public final String a() {
-        return fg6.M0(2131754814, null);
+    public final boolean equals(Object obj) {
+        f1a f1aVar;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || d1a.class != obj.getClass()) {
+            return false;
+        }
+        d1a d1aVar = (d1a) obj;
+        if (this.a != d1aVar.a) {
+            return false;
+        }
+        String str = this.d;
+        if (str != null) {
+            return Objects.equals(str, d1aVar.d);
+        }
+        f1a f1aVar2 = this.c;
+        if (f1aVar2 == null || (f1aVar = d1aVar.c) == null || f1aVar2.d == f1aVar.d) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final String b() {
-        return this.b.title;
+    public d1a(f1a f1aVar) {
+        super(2, false);
+        this.c = f1aVar;
     }
 
-    @Override
-    public final void c(e eVar) {
-        eVar.presentFragment(gw1.ga(-this.b.id));
-    }
-
-    @Override
-    public final void d(ImageReceiver imageReceiver) {
-        uc0 uc0Var = new uc0((nvb) null);
-        TLRPC.Chat chat = this.b;
-        uc0Var.p(chat);
-        imageReceiver.U(chat, uc0Var, null);
+    public d1a(int i) {
+        super(i, false);
+        this.c = null;
     }
 }

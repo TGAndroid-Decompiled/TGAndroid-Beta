@@ -1,47 +1,32 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class qgd extends c45 {
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import java.util.ArrayList;
+public final class qgd extends c4 implements em9 {
+    public static final Parcelable.Creator<qgd> CREATOR = new xed((byte) 10);
+    public final ArrayList a;
+    public final String b;
+
+    public qgd(String str, ArrayList arrayList) {
+        this.a = arrayList;
+        this.b = str;
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final Status a() {
+        if (this.b != null) {
+            return Status.e;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
-        if (queryLocalInterface instanceof tfd) {
-            return (tfd) queryLocalInterface;
-        }
-        return new hcd(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
+        return Status.r;
     }
 
     @Override
-    public final eb4[] f() {
-        return grd.b;
-    }
-
-    @Override
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.n(parcel, 1, this.a);
+        r7f.l(parcel, 2, this.b);
+        r7f.s(parcel, r);
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public final class vld extends hcd {
+public interface vld {
+    int zza();
 }

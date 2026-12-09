@@ -1,188 +1,92 @@
 package defpackage;
 
-import java.io.UnsupportedEncodingException;
-import java.security.SecureRandom;
-public final class i7d {
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public int e;
-    public boolean f;
-    public byte[] g;
+import android.graphics.Bitmap;
+import android.view.TextureView;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+public final class i7d implements Runnable {
+    public final byte a;
+    public final p7d b;
 
-    public static i7d a(int i, String str) {
-        ?? obj = new Object();
-        obj.a = true;
-        obj.e = 8;
-        byte[] bArr = {3, (byte) (i & 255)};
-        if (str != null && str.length() != 0) {
-            byte[] a = el7.a(str);
-            byte[] bArr2 = new byte[a.length + 2];
-            System.arraycopy(bArr, 0, bArr2, 0, 2);
-            System.arraycopy(a, 0, bArr2, 2, a.length);
-            obj.c(bArr2);
-            return obj;
-        }
-        obj.c(bArr);
-        return obj;
+    public i7d(p7d p7dVar, byte b) {
+        this.a = b;
+        this.b = p7dVar;
     }
 
-    public final int b() {
-        byte[] bArr = this.g;
-        if (bArr != null && bArr.length >= 2) {
-            return ((bArr[0] & 255) << 8) | (bArr[1] & 255);
-        }
-        return 1005;
-    }
-
-    public final void c(byte[] bArr) {
-        if (bArr != null && bArr.length == 0) {
-            bArr = null;
-        }
-        this.g = bArr;
-    }
-
-    public final String toString() {
-        String str;
-        String str2;
-        String str3;
-        String str4;
-        int length;
-        StringBuilder r = xg4.r("WebSocketFrame(FIN=");
-        String str5 = "0";
-        if (!this.a) {
-            str = "0";
-        } else {
-            str = "1";
-        }
-        r.append(str);
-        r.append(",RSV1=");
-        if (!this.b) {
-            str2 = "0";
-        } else {
-            str2 = "1";
-        }
-        r.append(str2);
-        r.append(",RSV2=");
-        if (!this.c) {
-            str3 = "0";
-        } else {
-            str3 = "1";
-        }
-        r.append(str3);
-        r.append(",RSV3=");
-        if (this.d) {
-            str5 = "1";
-        }
-        r.append(str5);
-        r.append(",Opcode=");
-        int i = this.e;
-        SecureRandom secureRandom = el7.a;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    switch (i) {
-                        case 8:
-                            str4 = "CLOSE";
-                            break;
-                        case 9:
-                            str4 = "PING";
-                            break;
-                        case 10:
-                            str4 = "PONG";
-                            break;
-                        default:
-                            if (1 <= i && i <= 7) {
-                                str4 = String.format("DATA(0x%X)", Integer.valueOf(i));
-                                break;
-                            } else if (8 <= i && i <= 15) {
-                                str4 = String.format("CONTROL(0x%X)", Integer.valueOf(i));
-                                break;
-                            } else {
-                                str4 = String.format("0x%X", Integer.valueOf(i));
-                                break;
-                            }
-                            break;
-                    }
-                } else {
-                    str4 = "BINARY";
+    @Override
+    public final void run() {
+        byte b = this.a;
+        p7d p7dVar = this.b;
+        switch (b) {
+            case 0:
+                l7d l7dVar = p7dVar.g0;
+                doc docVar = p7dVar.a;
+                if (docVar != null && docVar.c0()) {
+                    l7dVar.c((int) (docVar.S() / 1000));
+                    l7dVar.x = (int) (docVar.N() / 1000);
+                    l7dVar.invalidate();
+                    bm.g3(p7dVar.j0, 1000L);
+                    return;
                 }
-            } else {
-                str4 = "TEXT";
-            }
-        } else {
-            str4 = "CONTINUATION";
-        }
-        r.append(str4);
-        r.append(",Length=");
-        byte[] bArr = this.g;
-        if (bArr == null) {
-            length = 0;
-        } else {
-            length = bArr.length;
-        }
-        r.append(length);
-        int i2 = this.e;
-        String str6 = null;
-        if (i2 != 1) {
-            if (i2 != 2) {
-                if (i2 == 8) {
-                    r.append(",CloseCode=");
-                    r.append(b());
-                    r.append(",Reason=");
-                    byte[] bArr2 = this.g;
-                    if (bArr2 != null && bArr2.length >= 3) {
-                        try {
-                            str6 = new String(bArr2, 2, bArr2.length - 2, "UTF-8");
-                        } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused) {
-                        }
-                    }
-                    if (str6 == null) {
-                        r.append("null");
-                    } else {
-                        er8.z("\"", str6, "\"", r);
-                    }
+                return;
+            default:
+                l7d l7dVar2 = p7dVar.g0;
+                ImageView imageView = p7dVar.e;
+                TextureView textureView = p7dVar.d;
+                p7dVar.a0 = false;
+                Bitmap bitmap = p7dVar.h;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                    p7dVar.h = null;
                 }
-            } else {
-                r.append(",Payload=");
-                if (this.g == null) {
-                    r.append("null");
-                } else if (this.b) {
-                    r.append("compressed");
-                } else {
-                    int i3 = 0;
-                    while (true) {
-                        byte[] bArr3 = this.g;
-                        if (i3 < bArr3.length) {
-                            r.append(String.format("%02X ", Integer.valueOf(bArr3[i3] & 255)));
-                            i3++;
-                        } else if (bArr3.length != 0) {
-                            r.setLength(r.length() - 1);
-                        }
-                    }
-                }
-            }
-        } else {
-            r.append(",Payload=");
-            if (this.g == null) {
-                r.append("null");
-            } else if (this.b) {
-                r.append("compressed");
-            } else {
-                r.append("\"");
-                byte[] bArr4 = this.g;
-                if (bArr4 != null) {
+                p7dVar.T = true;
+                if (imageView != null) {
                     try {
-                        str6 = new String(bArr4, 0, bArr4.length, "UTF-8");
-                    } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused2) {
+                        int width = textureView.getWidth();
+                        int height = textureView.getHeight();
+                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                        Bitmap a = wd1.a(width, height);
+                        p7dVar.h = a;
+                        textureView.getBitmap(a);
+                    } catch (Throwable th) {
+                        Bitmap bitmap2 = p7dVar.h;
+                        if (bitmap2 != null) {
+                            bitmap2.recycle();
+                            p7dVar.h = null;
+                        }
+                        mf4.g(th, true);
+                    }
+                    if (p7dVar.h != null) {
+                        imageView.setVisibility(0);
+                        imageView.setImageBitmap(p7dVar.h);
+                    } else {
+                        imageView.setImageDrawable(null);
                     }
                 }
-                r.append(str6);
-                r.append("\"");
-            }
+                p7dVar.V = true;
+                p7dVar.n();
+                p7dVar.o();
+                p7dVar.k();
+                p7dVar.m();
+                ViewGroup viewGroup = (ViewGroup) l7dVar2.getParent();
+                if (viewGroup != null) {
+                    viewGroup.removeView(l7dVar2);
+                }
+                m7d m7dVar = p7dVar.w;
+                l7d l7dVar3 = p7dVar.g0;
+                boolean z = p7dVar.V;
+                int i = p7dVar.h0;
+                int i2 = p7dVar.i0;
+                p7dVar.c.getVideoRotation();
+                TextureView f = m7dVar.f(l7dVar3, z, i, i2, p7dVar.J);
+                p7dVar.n = f;
+                f.setVisibility(4);
+                ViewGroup viewGroup2 = (ViewGroup) textureView.getParent();
+                if (viewGroup2 != null) {
+                    viewGroup2.removeView(textureView);
+                }
+                l7dVar2.d(false, false);
+                return;
         }
-        r.append(")");
-        return r.toString();
     }
 }

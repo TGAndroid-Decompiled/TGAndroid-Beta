@@ -1,31 +1,29 @@
 package defpackage;
-public final class lb1 implements yu3 {
-    public final byte a;
-    public final rb1 b;
 
-    public lb1(rb1 rb1Var, byte b) {
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraSession;
+public final class lb1 implements Runnable {
+    public final byte a;
+    public final CameraController b;
+    public final CameraSession c;
+
+    public lb1(CameraController cameraController, CameraSession cameraSession, byte b) {
         this.a = b;
-        this.b = rb1Var;
+        this.b = cameraController;
+        this.c = cameraSession;
     }
 
     @Override
-    public final void a(jxa jxaVar, float f, float f2) {
-        float f3;
+    public final void run() {
         byte b = this.a;
-        rb1 rb1Var = this.b;
+        CameraSession cameraSession = this.c;
+        CameraController cameraController = this.b;
         switch (b) {
             case 0:
-                if (rb1Var.P) {
-                    f3 = f / 500.0f;
-                } else {
-                    f3 = 1.0f - (f / 500.0f);
-                }
-                rb1Var.d0 = f3;
-                rb1Var.fragmentView.invalidate();
+                CameraController.b(cameraController, cameraSession);
                 return;
             default:
-                rb1Var.G = f / 500.0f;
-                rb1Var.fragmentView.invalidate();
+                CameraController.o(cameraController, cameraSession);
                 return;
         }
     }

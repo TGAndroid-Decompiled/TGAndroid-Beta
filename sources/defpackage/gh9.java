@@ -1,110 +1,175 @@
 package defpackage;
 
-import android.graphics.RecordingCanvas;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.util.SparseArray;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-public final class gh9 {
-    public final RenderNode a;
-    public final r41 b;
-    public final imb c = new Object();
-    public long d = 0;
-    public int e;
-    public int f;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.List;
+public final class gh9 extends s17 implements dh9 {
+    public final String f;
+    public String g;
+    public String h;
+    public boolean i;
+    public int k;
+    public ch9 l;
+    public final ih9 n;
+    public int j = -1;
+    public int m = -1;
 
-    public gh9(RenderNode renderNode, r41 r41Var) {
-        this.a = renderNode;
-        this.b = r41Var;
+    public gh9(ih9 ih9Var, String str) {
+        this.n = ih9Var;
+        this.f = str;
     }
 
-    public final void a() {
-        long j;
-        boolean z;
-        RecordingCanvas recordingCanvas;
-        q35 B;
-        q35 B2;
-        int width = this.a.getWidth();
-        int height = this.a.getHeight();
-        imb imbVar = this.c;
-        imbVar.a = 0L;
-        int i = 0;
-        imbVar.b = false;
-        r41 r41Var = this.b;
-        boolean z2 = r41Var.b;
-        wn6 wn6Var = (wn6) r41Var.c;
-        int themedColor = wn6Var.getThemedColor(svb.d6);
-        RectF rectF = wn6Var.Z;
-        imbVar.a(themedColor);
-        imbVar.b(fma.f());
-        SparseArray sparseArray = wn6Var.a;
-        int size = sparseArray.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            e eVar = ((dqc) sparseArray.valueAt(i2)).a;
-            View view = eVar.fragmentView;
-            if (view != null && wqc.c(view, wn6Var.b, rectF) && rectF.right > 0.0f && rectF.left < wn6Var.fragmentView.getMeasuredWidth()) {
-                vn6 vn6Var = (vn6) eVar;
-                if (z2) {
-                    B2 = vn6Var.j();
-                } else {
-                    B2 = vn6Var.B();
-                }
-                if (B2 != null) {
-                    imbVar.c(rectF.left);
-                    imbVar.c(rectF.top);
-                    imbVar.a(eVar.getClassGuid());
-                }
+    @Override
+    public final int a() {
+        return this.m;
+    }
+
+    @Override
+    public final void b(ch9 ch9Var) {
+        fh9 fh9Var = new fh9(this);
+        this.l = ch9Var;
+        int i = ch9Var.e;
+        ch9Var.e = i + 1;
+        int i2 = ch9Var.d;
+        ch9Var.d = i2 + 1;
+        Bundle bundle = new Bundle();
+        bundle.putString("memberRouteId", this.f);
+        ch9Var.b(11, i2, i, null, bundle);
+        ch9Var.n.put(i2, fh9Var);
+        this.m = i;
+        if (this.i) {
+            ch9Var.a(i);
+            int i3 = this.j;
+            if (i3 >= 0) {
+                ch9Var.c(this.m, i3);
+                this.j = -1;
+            }
+            int i4 = this.k;
+            if (i4 != 0) {
+                ch9Var.d(this.m, i4);
+                this.k = 0;
             }
         }
-        if (imbVar.b) {
-            j = -1;
-        } else {
-            j = imbVar.a;
+    }
+
+    @Override
+    public final void c() {
+        ch9 ch9Var = this.l;
+        if (ch9Var != null) {
+            int i = this.m;
+            int i2 = ch9Var.d;
+            ch9Var.d = i2 + 1;
+            ch9Var.b(4, i2, i, null, null);
+            this.l = null;
+            this.m = 0;
         }
-        if (this.a.hasDisplayList() && width == this.e && height == this.f && j == this.d && j != -1) {
-            z = false;
-        } else {
-            z = true;
+    }
+
+    @Override
+    public final void d() {
+        ih9 ih9Var = this.n;
+        ih9Var.w.remove(this);
+        c();
+        ih9Var.r();
+    }
+
+    @Override
+    public final void e() {
+        this.i = true;
+        ch9 ch9Var = this.l;
+        if (ch9Var != null) {
+            ch9Var.a(this.m);
         }
-        this.e = width;
-        this.f = height;
-        this.d = j;
-        if (z) {
-            RecordingCanvas beginRecording = this.a.beginRecording();
-            View view2 = wn6Var.fragmentView;
-            SparseArray sparseArray2 = wn6Var.a;
-            RectF rectF2 = wn6Var.Z;
-            int measuredWidth = view2.getMeasuredWidth();
-            int measuredHeight = wn6Var.fragmentView.getMeasuredHeight();
-            beginRecording.drawColor(wn6Var.getThemedColor(svb.d6));
-            int size2 = sparseArray2.size();
-            while (i < size2) {
-                e eVar2 = ((dqc) sparseArray2.valueAt(i)).a;
-                View view3 = eVar2.fragmentView;
-                if (view3 != null && wqc.c(view3, wn6Var.b, rectF2) && rectF2.right > 0.0f && rectF2.left < wn6Var.fragmentView.getMeasuredWidth()) {
-                    vn6 vn6Var2 = (vn6) eVar2;
-                    if (z2) {
-                        B = vn6Var2.j();
-                    } else {
-                        B = vn6Var2.B();
-                    }
-                    q35 q35Var = B;
-                    if (q35Var != null) {
-                        beginRecording.save();
-                        beginRecording.translate(rectF2.left, rectF2.top);
-                        recordingCanvas = beginRecording;
-                        q35Var.B(0.0f, 0.0f, measuredWidth, measuredHeight, recordingCanvas);
-                        recordingCanvas.restore();
-                        i++;
-                        beginRecording = recordingCanvas;
-                    }
-                }
-                recordingCanvas = beginRecording;
-                i++;
-                beginRecording = recordingCanvas;
-            }
-            this.a.endRecording();
+    }
+
+    @Override
+    public final void f(int i) {
+        ch9 ch9Var = this.l;
+        if (ch9Var != null) {
+            ch9Var.c(this.m, i);
+            return;
+        }
+        this.j = i;
+        this.k = 0;
+    }
+
+    @Override
+    public final void g() {
+        h(0);
+    }
+
+    @Override
+    public final void h(int i) {
+        this.i = false;
+        ch9 ch9Var = this.l;
+        if (ch9Var != null) {
+            int i2 = this.m;
+            Bundle j = j07.j(i, "unselectReason");
+            int i3 = ch9Var.d;
+            ch9Var.d = i3 + 1;
+            ch9Var.b(6, i3, i2, null, j);
+        }
+    }
+
+    @Override
+    public final void i(int i) {
+        ch9 ch9Var = this.l;
+        if (ch9Var != null) {
+            ch9Var.d(this.m, i);
+        } else {
+            this.k += i;
+        }
+    }
+
+    @Override
+    public final String j() {
+        return this.g;
+    }
+
+    @Override
+    public final String k() {
+        return this.h;
+    }
+
+    @Override
+    public final void m(String str) {
+        ch9 ch9Var = this.l;
+        if (ch9Var != null) {
+            int i = this.m;
+            ch9Var.getClass();
+            Bundle bundle = new Bundle();
+            bundle.putString("memberRouteId", str);
+            int i2 = ch9Var.d;
+            ch9Var.d = i2 + 1;
+            ch9Var.b(12, i2, i, null, bundle);
+        }
+    }
+
+    @Override
+    public final void n(String str) {
+        ch9 ch9Var = this.l;
+        if (ch9Var != null) {
+            int i = this.m;
+            ch9Var.getClass();
+            Bundle bundle = new Bundle();
+            bundle.putString("memberRouteId", str);
+            int i2 = ch9Var.d;
+            ch9Var.d = i2 + 1;
+            ch9Var.b(13, i2, i, null, bundle);
+        }
+    }
+
+    @Override
+    public final void o(List list) {
+        ch9 ch9Var = this.l;
+        if (ch9Var != null) {
+            int i = this.m;
+            ch9Var.getClass();
+            Bundle bundle = new Bundle();
+            bundle.putStringArrayList("memberRouteIds", new ArrayList<>(list));
+            int i2 = ch9Var.d;
+            ch9Var.d = i2 + 1;
+            ch9Var.b(14, i2, i, null, bundle);
         }
     }
 }

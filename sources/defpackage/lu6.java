@@ -1,56 +1,64 @@
 package defpackage;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class lu6 implements Runnable {
-    public final byte a = 1;
-    public final yw6 b;
-    public final fk7 c;
-    public final TLRPC.Message d;
-
-    public lu6(yw6 yw6Var, fk7 fk7Var, TLRPC.Message message) {
-        this.b = yw6Var;
-        this.c = fk7Var;
-        this.d = message;
-    }
+public final class lu6 extends au6 {
+    public String B;
+    public String C;
+    public String D;
+    public int E;
+    public int F;
+    public int G;
+    public boolean H;
+    public CharSequence I;
+    public TLRPC.Document J;
+    public TLRPC.Photo K;
+    public TLRPC.PhotoSize L;
+    public TLRPC.PhotoSize M;
+    public TLRPC.BotInlineResult N;
+    public HashMap O;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Message message = this.d;
-        fk7 fk7Var = this.c;
-        yw6 yw6Var = this.b;
-        switch (b) {
-            case 0:
-                yw6Var.getNotificationCenter().k(72, message, fk7Var);
-                return;
-            default:
-                qm6 qm6Var = yw6Var.B1;
-                HashMap hashMap = yw6Var.A1;
-                TLRPC.Message message2 = (TLRPC.Message) hashMap.get(fk7Var);
-                hashMap.put(fk7Var, message);
-                qm6 qm6Var2 = yw6Var.z1;
-                ArrayList arrayList = (ArrayList) qm6Var2.f(fk7Var.a);
-                if (arrayList == null) {
-                    arrayList = new ArrayList();
-                }
-                arrayList.add(message);
-                qm6Var2.k(fk7Var.a, arrayList);
-                if (k97.v0(message) == 0) {
-                    if (message2 != null) {
-                        qm6Var.e(message2.id);
-                    }
-                    qm6Var.k(message.id, fk7Var);
-                }
-                yw6Var.getNotificationCenter().k(72, message, fk7Var);
-                return;
+    public final String a() {
+        if (this.L != null) {
+            hf4.H(njc.t0);
+            return hf4.L(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            hf4.H(njc.t0);
+            return hf4.L(this.J, null, true, true).getAbsolutePath();
+        } else {
+            return vs5.w(this.C).getAbsolutePath();
         }
     }
 
-    public lu6(yw6 yw6Var, TLRPC.Message message, fk7 fk7Var) {
-        this.b = yw6Var;
-        this.d = message;
-        this.c = fk7Var;
+    public final lu6 clone() {
+        ?? obj = new Object();
+        obj.B = this.B;
+        obj.C = this.C;
+        obj.D = this.D;
+        obj.E = this.E;
+        obj.F = this.F;
+        obj.G = this.G;
+        obj.H = this.H;
+        obj.I = this.I;
+        obj.J = this.J;
+        obj.K = this.K;
+        obj.L = this.L;
+        obj.M = this.M;
+        obj.N = this.N;
+        obj.O = this.O;
+        return obj;
+    }
+
+    public final String g() {
+        if (this.L != null) {
+            hf4.H(njc.t0);
+            return hf4.L(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            hf4.H(njc.t0);
+            return hf4.L(this.J, null, true, true).getAbsolutePath();
+        } else {
+            return this.C;
+        }
     }
 }

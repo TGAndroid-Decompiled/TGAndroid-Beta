@@ -1,61 +1,45 @@
 package defpackage;
-public final class bua extends sh0 {
-    public final int F;
-    public final or4 G;
-    public long H;
-    public boolean I;
+public final class bua implements qc6, o7 {
+    public final dua a;
 
-    public bua(l93 l93Var, r93 r93Var, or4 or4Var, int i, Object obj, long j, long j2, long j3, int i2, or4 or4Var2) {
-        super(l93Var, r93Var, or4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
-        this.F = i2;
-        this.G = or4Var2;
+    public bua(dua duaVar) {
+        this.a = duaVar;
+    }
+
+    @Override
+    public final void k(int i) {
+        d6 d6Var = this.a.a.k0;
+        if (d6Var != null) {
+            d6Var.b(i);
+        }
+    }
+
+    @Override
+    public final void q0() {
+        dua duaVar = this.a;
+        duaVar.d();
+        duaVar.a.invalidate();
+    }
+
+    @Override
+    public final boolean u() {
+        return false;
+    }
+
+    @Override
+    public final boolean v(float f) {
+        return false;
     }
 
     @Override
     public final void a() {
-        a0a[] a0aVarArr;
-        q9b q9bVar = this.r;
-        fj2 fj2Var = this.y;
-        fj2Var.getClass();
-        int i = 0;
-        for (a0a a0aVar : (a0a[]) fj2Var.c) {
-            if (a0aVar.I != 0) {
-                a0aVar.I = 0L;
-                a0aVar.C = true;
-            }
-        }
-        p9c P = fj2Var.P(this.F);
-        P.g(this.G);
-        try {
-            long open = q9bVar.open(this.b.b(this.H));
-            if (open != -1) {
-                open += this.H;
-            }
-            hd3 hd3Var = new hd3(q9bVar, this.H, open);
-            while (true) {
-                long j = this.H;
-                if (i != -1) {
-                    this.H = j + i;
-                    i = P.f(hd3Var, Integer.MAX_VALUE, true);
-                } else {
-                    P.a(this.h, 1, (int) j, 0, null);
-                    wpe.a(q9bVar);
-                    this.I = true;
-                    return;
-                }
-            }
-        } catch (Throwable th) {
-            wpe.a(q9bVar);
-            throw th;
-        }
     }
 
     @Override
-    public final boolean d() {
-        return this.I;
+    public final void s(boolean z) {
     }
 
     @Override
-    public final void c() {
+    public final void z() {
     }
 }

@@ -1,19 +1,4 @@
 package defpackage;
-public final class dod extends vqd {
-    public static final dod a = new Object();
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 2040732332;
-    }
-
-    public final String toString() {
-        return "Optional.absent()";
-    }
+public abstract class dod {
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 }

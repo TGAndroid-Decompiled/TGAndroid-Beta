@@ -1,137 +1,161 @@
 package defpackage;
 
+import android.app.DownloadManager;
+import android.content.ContentValues;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.text.TextUtils;
+import android.webkit.MimeTypeMap;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.HashMap;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class du6 implements RequestDelegate {
-    public final byte a;
-    public final Object b;
-    public final long c;
-    public final long d;
-    public final Object e;
+public final class du6 implements zu7 {
+    public k5 a;
+    public de b;
+    public ArrayList c;
+    public HashMap d;
+    public float e;
+    public boolean f;
+    public boolean h;
+    public int n;
+    public CountDownLatch r;
+    public fl7 s;
+    public boolean w;
 
-    public du6(yw6 yw6Var, long j, long j2, TLRPC.TL_channels_getMessages tL_channels_getMessages) {
-        this.a = (byte) 1;
-        this.b = yw6Var;
-        this.c = j;
-        this.d = j2;
-        this.e = tL_channels_getMessages;
+    public final void a(java.io.File r28, java.io.File r29, java.lang.String r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.du6.a(java.io.File, java.io.File, java.lang.String):void");
+    }
+
+    public final boolean b(pa7 pa7Var) {
+        TLRPC.MessageMedia o1;
+        TLRPC.Photo photo;
+        TLRPC.PhotoSize x;
+        ?? r2;
+        ?? r6;
+        boolean z = false;
+        if (!pa7Var.E3() || (o1 = pa7.o1(pa7Var.k)) == null || (photo = o1.photo) == null || o1.document == null || (x = hf4.x(photo.sizes, bm.a1(true), false, null, true)) == null) {
+            return false;
+        }
+        hf4.H(this.a.a);
+        File L = hf4.L(x, null, false, true);
+        File L2 = hf4.L(o1.document, null, false, true);
+        if (L != null && L.exists()) {
+            r2 = 0;
+        } else {
+            r2 = 1;
+        }
+        if (L2 != null && L2.exists()) {
+            r6 = 0;
+        } else {
+            r6 = 1;
+        }
+        int i = r2 + r6;
+        if (i > 0) {
+            this.r = new CountDownLatch(i);
+            bm.f3(new xw6(this, (boolean) r2, x, pa7Var, o1.photo, (boolean) r6, o1.document));
+            this.r.await();
+        }
+        if (!this.f) {
+            if (L == null || !L.exists()) {
+                L = hf4.L(x, null, true, true);
+            }
+            if (L2 == null || !L2.exists()) {
+                L2 = hf4.L(o1.document, null, true, true);
+            }
+            if (L != null && L.exists() && L2 != null && L2.exists()) {
+                String E = hf4.E(L);
+                if (TextUtils.isEmpty(E)) {
+                    E = "jpg";
+                }
+                String mimeTypeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(E.toLowerCase());
+                if (TextUtils.isEmpty(mimeTypeFromExtension)) {
+                    mimeTypeFromExtension = "image/jpeg";
+                }
+                String q0 = bm.q0(0, E);
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentValues contentValues = new ContentValues();
+                    Uri contentUri = MediaStore.Downloads.getContentUri("external_primary");
+                    contentValues.put("relative_path", new File(Environment.DIRECTORY_DOWNLOADS, "Telegram") + File.separator);
+                    contentValues.put("_display_name", q0);
+                    contentValues.put("mime_type", mimeTypeFromExtension);
+                    Uri insert = a.b.getContentResolver().insert(contentUri, contentValues);
+                    if (insert != null) {
+                        OutputStream openOutputStream = a.b.getContentResolver().openOutputStream(insert);
+                        if (openOutputStream != null) {
+                            try {
+                                MediaController.M0(L, L2, openOutputStream, null);
+                                z = !this.f;
+                                openOutputStream.close();
+                            } catch (Throwable th) {
+                                try {
+                                    openOutputStream.close();
+                                } catch (Throwable th2) {
+                                    th.addSuppressed(th2);
+                                }
+                                throw th;
+                            }
+                        }
+                        if (z) {
+                            this.n++;
+                        } else {
+                            try {
+                                a.b.getContentResolver().delete(insert, null, null);
+                            } catch (Exception unused) {
+                            }
+                        }
+                    }
+                } else {
+                    File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Telegram");
+                    file.mkdirs();
+                    File file2 = new File(file, q0);
+                    if (!file2.exists()) {
+                        file2.createNewFile();
+                    }
+                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                    try {
+                        MediaController.M0(L, L2, fileOutputStream, null);
+                        fileOutputStream.close();
+                        if (this.f) {
+                            file2.delete();
+                        } else {
+                            ((DownloadManager) a.b.getSystemService("download")).addCompletedDownload(file2.getName(), file2.getName(), false, mimeTypeFromExtension, file2.getAbsolutePath(), file2.length(), true);
+                            this.n++;
+                        }
+                    } catch (Throwable th3) {
+                        try {
+                            fileOutputStream.close();
+                        } catch (Throwable th4) {
+                            th3.addSuppressed(th4);
+                        }
+                        throw th3;
+                    }
+                }
+                float size = (100.0f / this.c.size()) + this.e;
+                this.e = size;
+                bm.f3(new bu6(this, (int) size, (byte) 3));
+                return true;
+            }
+        }
+        return true;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        long j;
-        long j2;
-        int i;
-        int i2;
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                yw6 yw6Var = (yw6) obj2;
-                int[] iArr = (int[]) obj;
-                yw6Var.getClass();
-                for (int i3 = 0; i3 < 9; i3++) {
-                    if (iArr[i3] < 0) {
-                        iArr[i3] = 0;
-                    }
-                }
-                boolean z = tLObject instanceof Vector;
-                long j3 = this.c;
-                long j4 = this.d;
-                if (z) {
-                    Vector vector = (Vector) tLObject;
-                    int size = vector.objects.size();
-                    int i4 = 0;
-                    while (i4 < size) {
-                        TLRPC.TL_messages_searchCounter tL_messages_searchCounter = (TLRPC.TL_messages_searchCounter) vector.objects.get(i4);
-                        TLRPC.MessagesFilter messagesFilter = tL_messages_searchCounter.filter;
-                        if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotoVideo) {
-                            i2 = 0;
-                        } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterDocument) {
-                            i2 = 1;
-                        } else {
-                            if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterRoundVoice) {
-                                i = 2;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterUrl) {
-                                i = 3;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterMusic) {
-                                i = 4;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterGif) {
-                                i = 5;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotos) {
-                                i = 6;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterVideo) {
-                                i = 7;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPoll) {
-                                i = 8;
-                            } else {
-                                j = j3;
-                                j2 = j4;
-                                i4++;
-                                j3 = j;
-                                j4 = j2;
-                            }
-                            i2 = i;
-                        }
-                        int i5 = tL_messages_searchCounter.count;
-                        iArr[i2] = i5;
-                        long j5 = j3;
-                        long j6 = j4;
-                        yw6Var.L1(i2, i5, j5, j6);
-                        j = j5;
-                        j2 = j6;
-                        i4++;
-                        j3 = j;
-                        j4 = j2;
-                    }
-                }
-                ul.e3(new cu6(yw6Var, j3, j4, iArr, (byte) 2));
-                return;
-            case 1:
-                yw6 yw6Var2 = (yw6) obj2;
-                TLRPC.TL_channels_getMessages tL_channels_getMessages = (TLRPC.TL_channels_getMessages) obj;
-                long j7 = this.d;
-                if (tL_error == null) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    yw6.O1(messages_messages.messages);
-                    if (!messages_messages.messages.isEmpty()) {
-                        yw6Var2.getMessagesController().M0(Long.valueOf(this.c));
-                        rr5.T(messages_messages.messages);
-                        yw6Var2.m(messages_messages.messages, messages_messages.users, messages_messages.chats, false, false);
-                        yw6Var2.getMessagesStorage().o1(messages_messages.users, messages_messages.chats, true, true);
-                        ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
-                        if (!arrayList.isEmpty()) {
-                            yw6Var2.getMessagesStorage().a.b(new qu6(yw6Var2, arrayList, j7, (byte) 1));
-                            return;
-                        }
-                        return;
-                    }
-                }
-                yw6Var2.getMessagesStorage().f2(j7, tL_channels_getMessages.id, false, -1, 0, false, null);
-                return;
-            case 2:
-                m2b m2bVar = (m2b) obj2;
-                mkc mkcVar = (mkc) obj;
-                if (tLObject instanceof TLRPC.Updates) {
-                    qh7.s1(m2bVar.a).Z3((TLRPC.Updates) tLObject, false);
-                }
-                ul.e3(new p75(m2bVar, mkcVar, tL_error, tLObject, this.c, this.d));
-                return;
-            default:
-                ul.e3(new fz4((l6c) obj2, tLObject, (TLRPC.TL_forumTopic) obj, this.c, this.d, (byte) 1));
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        HashMap hashMap = this.d;
+        if (i != dv7.a2 && i != dv7.b2) {
+            if (i == dv7.Z1 && hashMap.containsKey((String) objArr[0])) {
+                bm.f3(new bu6(this, (int) k10.B(((float) ((Long) objArr[1]).longValue()) / ((float) ((Long) objArr[2]).longValue()), this.c.size(), 100.0f, this.e), (byte) 0));
+            }
+        } else if (hashMap.remove((String) objArr[0]) != null) {
+            this.r.countDown();
         }
-    }
-
-    public du6(Object obj, Object obj2, long j, long j2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.e = obj2;
-        this.c = j;
-        this.d = j2;
     }
 }

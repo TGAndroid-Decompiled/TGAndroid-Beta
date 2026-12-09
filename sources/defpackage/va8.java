@@ -1,137 +1,265 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.graphics.Point;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
 public final class va8 extends FrameLayout {
-    public int E;
-    public int F;
-    public ea8 G;
-    public lm0 H;
-    public lm0 I;
-    public boolean J;
-    private Path K;
-    public int L;
-    public final xu a;
-    public final l96 b;
-    public final bs c;
-    public int d;
-    public final zm e;
-    public final ArrayList f;
-    public ha8 h;
-    public final RectF n;
-    public final RectF r;
-    public final RectF s;
-    public final Paint w;
-    public final Paint x;
-    public int y;
+    public final TextView a;
+    public final TextView b;
+    public final TextView c;
+    public final lf0 d;
 
-    public va8(Context context, nvb nvbVar) {
+    public va8(Context context) {
         super(context);
-        this.f = new ArrayList();
-        this.n = new RectF();
-        this.r = new RectF();
-        this.s = new RectF();
-        this.w = new Paint(1);
-        this.x = new Paint(1);
-        this.K = new Path();
-        this.L = Integer.MIN_VALUE;
-        xu xuVar = new xu(this, context, nvbVar, (byte) 27);
-        this.a = xuVar;
-        xuVar.setClipToPadding(false);
-        xuVar.setClipChildren(false);
-        xuVar.setPadding(ul.M(4.0f), ul.M(4.0f), ul.M(4.0f), ul.M(4.0f));
-        xuVar.setOverScrollMode(2);
-        xuVar.setHorizontalScrollBarEnabled(false);
-        xuVar.setItemAnimator(null);
-        l96 l96Var = new l96(0, false);
-        this.b = l96Var;
-        xuVar.setLayoutManager(l96Var);
-        bs bsVar = new bs(this, (byte) 6);
-        this.c = bsVar;
-        xuVar.setAdapter(bsVar);
-        xuVar.setOnItemClickListener(new hk4(this, (byte) 17));
-        addView(xuVar, n0f.e(-1, -1, 119));
-        setHorizontalScrollBarEnabled(false);
-        setClipToPadding(false);
-        setClipChildren(false);
-        this.e = new zm(xuVar, 0L, 320L, n63.h);
-    }
-
-    public final void a(int i, boolean z) {
-        int i2 = this.d;
-        this.d = i;
-        if (!z) {
-            this.e.e(true, i);
-        }
-        b(i2);
-        if (i != i2) {
-            b(i);
-        }
-        ArrayList arrayList = this.f;
-        boolean isEmpty = arrayList.isEmpty();
-        xu xuVar = this.a;
-        if (!isEmpty) {
-            int j = Utilities.j(i, arrayList.size() - 1, 0);
-            if (z) {
-                xuVar.C0(j);
-            } else {
-                xuVar.z0(j);
-            }
-        }
-        xuVar.invalidate();
-    }
-
-    public final void b(int i) {
+        int i;
         int i2;
-        View m = this.b.m(i);
-        if (m instanceof TextView) {
-            TextView textView = (TextView) m;
-            if (i == this.d) {
-                i2 = this.F;
-            } else {
-                i2 = this.E;
-            }
-            textView.setTextColor(i2);
-            m.invalidate();
+        int i3;
+        float f;
+        float f2;
+        int i4;
+        int i5;
+        float f3;
+        float f4;
+        int i6;
+        float f5;
+        float f6;
+        lf0 lf0Var = new lf0(context);
+        this.d = lf0Var;
+        lf0Var.getImageReceiver().q0(bm.M(8.0f));
+        if (kh6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
+        addView(lf0Var, k1f.d(100, 100.0f, i, 10.0f, 10.0f, 10.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        int i7 = nwb.G6;
+        lxb.X(textView, i7, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setTypeface(bm.o());
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        if (kh6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        textView.setGravity(i2 | 48);
+        boolean z = kh6.a0;
+        if (z) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        int i8 = i3 | 48;
+        if (z) {
+            f = 10.0f;
+        } else {
+            f = 123.0f;
+        }
+        if (z) {
+            f2 = 123.0f;
+        } else {
+            f2 = 10.0f;
+        }
+        addView(textView, k1f.d(-1, -2.0f, i8, f, 9.0f, f2, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        lxb.X(textView2, i7, null);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setMaxLines(3);
+        textView2.setEllipsize(truncateAt);
+        if (kh6.a0) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        textView2.setGravity(i4 | 48);
+        boolean z2 = kh6.a0;
+        if (z2) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        int i9 = i5 | 48;
+        if (z2) {
+            f3 = 10.0f;
+        } else {
+            f3 = 123.0f;
+        }
+        if (z2) {
+            f4 = 123.0f;
+        } else {
+            f4 = 10.0f;
+        }
+        addView(textView2, k1f.d(-1, -2.0f, i9, f3, 33.0f, f4, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.c = textView3;
+        lxb.X(textView3, nwb.z6, null);
+        js8.w(textView3, 1, 14.0f, 1, 1);
+        textView3.setSingleLine(true);
+        textView3.setEllipsize(truncateAt);
+        if (kh6.a0) {
+            i6 = 5;
+        } else {
+            i6 = 3;
+        }
+        textView3.setGravity(i6 | 48);
+        boolean z3 = kh6.a0;
+        int i10 = (z3 ? 5 : 3) | 48;
+        if (z3) {
+            f5 = 10.0f;
+        } else {
+            f5 = 123.0f;
+        }
+        if (z3) {
+            f6 = 123.0f;
+        } else {
+            f6 = 10.0f;
+        }
+        addView(textView3, k1f.d(-1, -2.0f, i10, f5, 90.0f, f6, 9.0f));
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        lm0 lm0Var;
-        it3.g(this.H, 0, 0, getWidth(), getHeight());
-        it3.g(this.I, 0, 0, getWidth(), getHeight());
-        if (this.J) {
-            lm0Var = this.I;
+    public final void a(String str, String str2, TLRPC.WebDocument webDocument, String str3, Object obj) {
+        int min;
+        int i;
+        int i2;
+        int i3;
+        float f;
+        float f2;
+        int i4;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        textView2.setText(str2);
+        TextView textView3 = this.c;
+        textView3.setText(str3);
+        if (bm.R1()) {
+            min = bm.R0();
         } else {
-            lm0Var = this.H;
+            Point point = bm.q;
+            min = Math.min(point.x, point.y);
         }
-        lm0Var.draw(canvas);
-        canvas.save();
-        canvas.clipPath(this.K);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+        float M = 640.0f / (((int) (min * 0.7f)) - bm.M(2.0f));
+        int i5 = (int) (640.0f / M);
+        int i6 = (int) (360.0f / M);
+        lf0 lf0Var = this.d;
+        int i7 = 3;
+        if (webDocument != null && webDocument.mime_type.startsWith("image/")) {
+            boolean z = kh6.a0;
+            if (z) {
+                i3 = 5;
+            } else {
+                i3 = 3;
+            }
+            int i8 = i3 | 48;
+            if (z) {
+                f = 10.0f;
+            } else {
+                f = 123.0f;
+            }
+            if (z) {
+                f2 = 123.0f;
+            } else {
+                f2 = 10.0f;
+            }
+            textView.setLayoutParams(k1f.d(-1, -2.0f, i8, f, 9.0f, f2, 0.0f));
+            boolean z2 = kh6.a0;
+            if (z2) {
+                i4 = 5;
+            } else {
+                i4 = 3;
+            }
+            int i9 = i4 | 48;
+            if (z2) {
+                f3 = 10.0f;
+            } else {
+                f3 = 123.0f;
+            }
+            if (z2) {
+                f4 = 123.0f;
+            } else {
+                f4 = 10.0f;
+            }
+            textView2.setLayoutParams(k1f.d(-1, -2.0f, i9, f3, 33.0f, f4, 0.0f));
+            boolean z3 = kh6.a0;
+            if (z3) {
+                i7 = 5;
+            }
+            int i10 = i7 | 48;
+            if (z3) {
+                f5 = 10.0f;
+            } else {
+                f5 = 123.0f;
+            }
+            if (z3) {
+                f6 = 123.0f;
+            } else {
+                f6 = 10.0f;
+            }
+            textView3.setLayoutParams(k1f.d(-1, -2.0f, i10, f5, 90.0f, f6, 0.0f));
+            lf0Var.setVisibility(0);
+            Locale locale = Locale.US;
+            lf0Var.getImageReceiver().Z(ws5.p(q6d.c(webDocument)), bh4.m(i5, i6, "_"), null, null, null, -1L, null, obj, 1);
+            return;
+        }
+        if (kh6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setLayoutParams(k1f.d(-1, -2.0f, i | 48, 17.0f, 9.0f, 17.0f, 0.0f));
+        if (kh6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        textView2.setLayoutParams(k1f.d(-1, -2.0f, i2 | 48, 17.0f, 33.0f, 17.0f, 0.0f));
+        if (kh6.a0) {
+            i7 = 5;
+        }
+        textView3.setLayoutParams(k1f.d(-1, -2.0f, i7 | 48, 17.0f, 90.0f, 17.0f, 9.0f));
+        lf0Var.setVisibility(8);
+    }
+
+    public final void b(TLRPC.TL_messageMediaInvoice tL_messageMediaInvoice, String str) {
+        a(tL_messageMediaInvoice.title, tL_messageMediaInvoice.description, tL_messageMediaInvoice.webPhoto, str, tL_messageMediaInvoice);
+    }
+
+    public final void c(TLRPC.PaymentReceipt paymentReceipt, String str) {
+        a(paymentReceipt.title, paymentReceipt.description, paymentReceipt.photo, str, paymentReceipt);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        int M = ul.M(3.0f);
-        this.K.rewind();
-        float f = M;
-        this.K.addRoundRect(f, f, i - M, i2 - M, ul.M(18.0f) - M, ul.M(18.0f) - M, Path.Direction.CW);
+        va8 va8Var;
+        int i3;
+        int i4;
+        if (this.d.getVisibility() != 8) {
+            i4 = View.MeasureSpec.makeMeasureSpec(bm.M(120.0f), 1073741824);
+            va8Var = this;
+            i3 = i;
+        } else {
+            TextView textView = this.b;
+            va8Var = this;
+            i3 = i;
+            va8Var.measureChildWithMargins(textView, i3, 0, i2, 0);
+            ((FrameLayout.LayoutParams) va8Var.c.getLayoutParams()).topMargin = bm.M(3.0f) + textView.getMeasuredHeight() + bm.M(33.0f);
+            i4 = 0;
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i3), 1073741824), i4);
     }
 }

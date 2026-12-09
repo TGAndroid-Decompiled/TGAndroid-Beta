@@ -1,25 +1,10 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public interface pmb {
-    boolean a();
+import java.util.ArrayList;
+public final class pmb {
+    public final ArrayList a;
 
-    void d(TextWatcher textWatcher);
-
-    EditTextBoldCursor getEditField();
-
-    float getEditFieldBottomOffset();
-
-    Editable getEditText();
-
-    CharSequence getFieldText();
-
-    e getParentFragment();
-
-    int getVisibility();
-
-    void setFieldText(CharSequence charSequence);
+    public pmb(ArrayList arrayList) {
+        this.a = arrayList;
+    }
 }

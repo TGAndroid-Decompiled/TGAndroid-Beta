@@ -1,104 +1,71 @@
 package defpackage;
+public final class z90 extends q13 {
+    public final int a;
+    public final String b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public final boolean f;
+    public final int g;
+    public final String h;
+    public final String i;
 
-import java.util.List;
-public final class z90 extends r13 {
-    public final List a;
-    public final ba0 b;
-    public final d13 c;
-    public final i13 d;
-    public final ca0 e;
-    public final List f;
-
-    public z90(List list, ba0 ba0Var, d13 d13Var, i13 i13Var, ca0 ca0Var, List list2) {
-        this.a = list;
-        this.b = ba0Var;
-        this.c = d13Var;
-        this.d = i13Var;
-        this.e = ca0Var;
-        this.f = list2;
+    public z90(int i, String str, int i2, long j, long j2, boolean z, int i3, String str2, String str3) {
+        this.a = i;
+        this.b = str;
+        this.c = i2;
+        this.d = j;
+        this.e = j2;
+        this.f = z;
+        this.g = i3;
+        this.h = str2;
+        this.i = str3;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof r13) {
-                r13 r13Var = (r13) obj;
-                List list = this.a;
-                if (list == null) {
-                    if (((z90) r13Var).a != null) {
-                        return false;
-                    }
-                } else if (!list.equals(((z90) r13Var).a)) {
-                    return false;
-                }
-                ba0 ba0Var = this.b;
-                if (ba0Var == null) {
-                    if (((z90) r13Var).b != null) {
-                        return false;
-                    }
-                } else if (!ba0Var.equals(((z90) r13Var).b)) {
-                    return false;
-                }
-                d13 d13Var = this.c;
-                if (d13Var == null) {
-                    if (((z90) r13Var).c != null) {
-                        return false;
-                    }
-                } else if (!d13Var.equals(((z90) r13Var).c)) {
-                    return false;
-                }
-                i13 i13Var = this.d;
-                if (i13Var == null) {
-                    if (((z90) r13Var).d != null) {
-                        return false;
-                    }
-                } else if (!i13Var.equals(((z90) r13Var).d)) {
-                    return false;
-                }
-                z90 z90Var = (z90) r13Var;
-                if (this.e.equals(z90Var.e) && this.f.equals(z90Var.f)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof q13) {
+            z90 z90Var = (z90) ((q13) obj);
+            if (this.a == z90Var.a && this.b.equals(z90Var.b) && this.c == z90Var.c && this.d == z90Var.d && this.e == z90Var.e && this.f == z90Var.f && this.g == z90Var.g && this.h.equals(z90Var.h) && this.i.equals(z90Var.i)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int i = 0;
-        List list = this.a;
-        if (list == null) {
-            hashCode = 0;
+        int i;
+        long j = this.d;
+        long j2 = this.e;
+        int hashCode = (((((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
+        if (this.f) {
+            i = 1231;
         } else {
-            hashCode = list.hashCode();
+            i = 1237;
         }
-        int i2 = (hashCode ^ 1000003) * 1000003;
-        ba0 ba0Var = this.b;
-        if (ba0Var == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = ba0Var.hashCode();
-        }
-        int i3 = (i2 ^ hashCode2) * 1000003;
-        d13 d13Var = this.c;
-        if (d13Var == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = d13Var.hashCode();
-        }
-        int i4 = (i3 ^ hashCode3) * 1000003;
-        i13 i13Var = this.d;
-        if (i13Var != null) {
-            i = i13Var.hashCode();
-        }
-        return ((((i4 ^ i) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode();
+        return ((((((hashCode ^ i) * 1000003) ^ this.g) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode();
     }
 
     public final String toString() {
-        return "Execution{threads=" + this.a + ", exception=" + this.b + ", appExitInfo=" + this.c + ", profilingManagerInfo=" + this.d + ", signal=" + this.e + ", binaries=" + this.f + "}";
+        StringBuilder sb = new StringBuilder("Device{arch=");
+        sb.append(this.a);
+        sb.append(", model=");
+        sb.append(this.b);
+        sb.append(", cores=");
+        sb.append(this.c);
+        sb.append(", ram=");
+        sb.append(this.d);
+        sb.append(", diskSpace=");
+        sb.append(this.e);
+        sb.append(", simulator=");
+        sb.append(this.f);
+        sb.append(", state=");
+        sb.append(this.g);
+        sb.append(", manufacturer=");
+        sb.append(this.h);
+        sb.append(", modelClass=");
+        return k10.k(sb, this.i, "}");
     }
 }

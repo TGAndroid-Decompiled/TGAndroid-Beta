@@ -1,35 +1,29 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.ByteChannel;
-public final class k61 implements ByteChannel {
-    public ByteBuffer a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class k61 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final l61 b;
 
-    @Override
-    public final boolean isOpen() {
-        return true;
+    public k61(l61 l61Var, byte b) {
+        this.a = b;
+        this.b = l61Var;
     }
 
     @Override
-    public final int read(ByteBuffer byteBuffer) {
-        int remaining = byteBuffer.remaining();
-        ByteBuffer byteBuffer2 = this.a;
-        if (byteBuffer2.remaining() <= 0) {
-            return -1;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        l61 l61Var = this.b;
+        switch (b) {
+            case 0:
+                l61Var.N = false;
+                l61Var.e.t(null, false, true);
+                return;
+            default:
+                l61Var.U = 1.0f;
+                l61Var.invalidate();
+                return;
         }
-        byteBuffer.put((ByteBuffer) byteBuffer2.duplicate().limit(byteBuffer.remaining() + byteBuffer2.position()));
-        byteBuffer2.position(byteBuffer2.position() + remaining);
-        return remaining;
-    }
-
-    @Override
-    public final int write(ByteBuffer byteBuffer) {
-        int remaining = byteBuffer.remaining();
-        this.a.put(byteBuffer);
-        return remaining;
-    }
-
-    @Override
-    public final void close() {
     }
 }

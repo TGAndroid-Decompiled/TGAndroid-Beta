@@ -1,24 +1,58 @@
 package defpackage;
 
-import android.text.Editable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public interface v22 {
-    void C0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2);
+import android.content.Context;
+import android.widget.TextView;
+public final class v22 extends w22 {
+    public byte b;
+    public final f32 c;
 
-    boolean I0();
+    public v22(f32 f32Var, Context context) {
+        super(context);
+        this.c = f32Var;
+        setWillNotDraw(false);
+        setFocusable(true);
+        iwb iwbVar = f32Var.a;
+        y45 y45Var = new y45(context);
+        y45Var.d = iwbVar;
+        y45Var.R = true;
+        y45Var.U = true;
+        TextView textView = y45Var.a;
+        textView.setTextSize(1, 11.0f);
+        textView.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
+        y45Var.b(false);
+        y45Var.b.setLayoutParams(k1f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        y45Var.x = nwb.w0(nwb.Rl, iwbVar);
+        y45Var.s = nwb.w0(nwb.Pl, iwbVar);
+        y45Var.w = nwb.w0(nwb.Ql, iwbVar);
+        y45Var.a();
+        this.a = y45Var;
+        addView(y45Var, k1f.c(-1.0f, -1));
+    }
 
-    void Q();
+    public final void a(int i, String str, x45 x45Var) {
+        this.a.setText(str);
+        this.a.setTabAnimation(x45Var);
+        this.b = i;
+    }
 
-    void e0();
+    public final void b(boolean z) {
+        boolean z2;
+        if (this.b == this.c.f2) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.a.f(z2, z);
+    }
 
-    void h0(Object obj);
+    @Override
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
 
-    void n(p1 p1Var);
-
-    void o0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2);
-
-    boolean x();
-
-    void y0(TLRPC.User user);
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        b(false);
+    }
 }

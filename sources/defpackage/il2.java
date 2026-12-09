@@ -1,76 +1,92 @@
 package defpackage;
+public final class il2 implements x0a {
+    public final x0a a;
+    public final boolean b;
+    public boolean c;
+    public final jl2 d;
 
-import java.util.ArrayList;
-public final class il2 extends vbd {
-    public final ArrayList l;
-    public final tzb m;
-    public final ix6 n;
-    public gl2 o;
-    public hl2 p;
-    public long q;
-    public long r;
-
-    public il2(jy jyVar) {
-        super((uh0) jyVar.c);
-        this.n = new ix6((hx6) jyVar.d);
-        this.l = new ArrayList();
-        this.m = new tzb();
+    public il2(jl2 jl2Var, x0a x0aVar, boolean z) {
+        this.d = jl2Var;
+        this.a = x0aVar;
+        this.b = z;
     }
 
     @Override
-    public final void A(uzb uzbVar) {
-        if (this.p != null) {
-            return;
+    public final int a() {
+        int a = this.a.a();
+        if (this.d.r != Long.MIN_VALUE) {
+            a |= 1;
         }
-        C(uzbVar);
-    }
-
-    public final void C(defpackage.uzb r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.il2.C(uzb):void");
+        if (this.b) {
+            return (a & (-3)) | 4;
+        }
+        return a;
     }
 
     @Override
-    public final boolean a(tx6 tx6Var) {
-        uh0 uh0Var = this.k;
-        if (uh0Var.a(tx6Var) && uh0Var.i().e.equals(tx6Var.e)) {
+    public final void f() {
+        this.a.f();
+    }
+
+    @Override
+    public final boolean j() {
+        if (!this.d.b() && this.a.j()) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final ly6 c(j47 j47Var, f27 f27Var, long j) {
-        fl2 fl2Var = new fl2(this.k.c(j47Var, f27Var, j), !this.n.g, this.q, this.r, 0);
-        this.l.add(fl2Var);
-        return fl2Var;
-    }
-
-    @Override
-    public final void k() {
-        hl2 hl2Var = this.p;
-        if (hl2Var == null) {
-            super.k();
-            return;
+    public final int n(long j) {
+        if (this.d.b()) {
+            return -3;
         }
-        throw hl2Var;
+        return this.a.n(j);
     }
 
     @Override
-    public final void o(ly6 ly6Var) {
-        ArrayList arrayList = this.l;
-        u4f.p(arrayList.remove(ly6Var));
-        this.k.o(((fl2) ly6Var).a);
-        if (arrayList.isEmpty() && !this.n.e) {
-            gl2 gl2Var = this.o;
-            gl2Var.getClass();
-            C(gl2Var.e);
+    public final int o(dq4 dq4Var, bc3 bc3Var, int i) {
+        jl2 jl2Var = this.d;
+        if (jl2Var.b()) {
+            return -3;
         }
-    }
-
-    @Override
-    public final void q() {
-        super.q();
-        this.p = null;
-        this.o = null;
+        if (this.c) {
+            bc3Var.setFlags(4);
+            return -4;
+        }
+        long t = jl2Var.t();
+        int o = this.a.o(dq4Var, bc3Var, i);
+        if (jl2Var.h != -9223372036854775807L && o != -3) {
+            jl2Var.h = -9223372036854775807L;
+        }
+        if (o == -5) {
+            long j = jl2Var.n;
+            long j2 = jl2Var.r;
+            ur4 ur4Var = (ur4) dq4Var.c;
+            ur4Var.getClass();
+            int i2 = ur4Var.S;
+            int i3 = ur4Var.R;
+            if (i3 != 0 || i2 != 0) {
+                if (j != 0) {
+                    i3 = 0;
+                }
+                if (j2 != Long.MIN_VALUE) {
+                    i2 = 0;
+                }
+                tr4 a = ur4Var.a();
+                a.Q = i3;
+                a.R = i2;
+                dq4Var.c = new ur4(a);
+            }
+            return -5;
+        }
+        long j3 = jl2Var.r;
+        if (j3 != Long.MIN_VALUE && ((o == -4 && bc3Var.e >= j3) || (o == -3 && t == Long.MIN_VALUE && !bc3Var.d))) {
+            bc3Var.clear();
+            bc3Var.setFlags(4);
+            this.c = true;
+            return -4;
+        }
+        return o;
     }
 }

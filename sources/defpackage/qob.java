@@ -1,9 +1,12 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.MediaRouter2;
-public abstract class qob {
-    public static MediaRouter2 a(Context context) {
-        return MediaRouter2.getInstance(context);
+import android.graphics.RectF;
+public final class qob {
+    public final RectF a;
+    public final float b;
+
+    public qob(RectF rectF, float f) {
+        this.a = rectF;
+        this.b = f;
     }
 }

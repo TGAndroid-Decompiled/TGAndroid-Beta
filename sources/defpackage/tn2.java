@@ -1,15 +1,21 @@
 package defpackage;
 
-import java.util.AbstractCollection;
-import java.util.Collection;
-public abstract class tn2 extends sn2 {
-    public static void d(Iterable iterable, AbstractCollection abstractCollection) {
-        if (iterable instanceof Collection) {
-            abstractCollection.addAll((Collection) iterable);
-            return;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+public abstract class tn2 {
+    public static List a(Object obj) {
+        List singletonList = Collections.singletonList(obj);
+        singletonList.getClass();
+        return singletonList;
+    }
+
+    public static List b(Object... objArr) {
+        if (objArr.length > 0) {
+            List asList = Arrays.asList(objArr);
+            asList.getClass();
+            return asList;
         }
-        for (Object obj : iterable) {
-            abstractCollection.add(obj);
-        }
+        return j54.a;
     }
 }

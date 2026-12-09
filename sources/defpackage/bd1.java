@@ -1,33 +1,31 @@
 package defpackage;
-public final class bd1 implements mkc {
-    public final byte a;
-    public final ajb b;
 
-    public bd1(ajb ajbVar, byte b) {
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class bd1 implements Runnable {
+    public final byte a;
+    public final ed1 b;
+
+    public bd1(ed1 ed1Var, byte b) {
         this.a = b;
-        this.b = ajbVar;
+        this.b = ed1Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        ajb ajbVar = this.b;
-        Integer num = (Integer) obj;
+        ed1 ed1Var = this.b;
         switch (b) {
             case 0:
-                ajbVar.setPeriod(num.intValue());
-                mkc mkcVar = ajbVar.B1;
-                if (mkcVar != null) {
-                    mkcVar.a(num);
+                if (ed1Var.o1) {
+                    ed1Var.o1 = false;
+                    ed1Var.invalidate();
                     return;
                 }
                 return;
             default:
-                mkc mkcVar2 = ajbVar.C1;
-                if (mkcVar2 != null) {
-                    mkcVar2.a(num);
-                    return;
-                }
+                Drawable[] drawableArr = PhotoViewer.f9;
+                ed1Var.setVisibility(8);
                 return;
         }
     }

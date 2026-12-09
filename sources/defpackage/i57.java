@@ -1,50 +1,89 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class i57 extends t57 {
-    public final byte E = 1;
-    public final Object F;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.Surface;
+import android.view.SurfaceHolder;
+public final class i57 implements SurfaceHolder {
+    public final Surface a;
+    public final Rect b;
+    public SurfaceHolder.Callback c;
 
-    public i57(uv0 uv0Var, uv0 uv0Var2, FrameLayout frameLayout, long j) {
-        super(uv0Var2, frameLayout, j, true);
-        this.F = uv0Var;
+    public i57(Surface surface, int i, int i2) {
+        Rect rect = new Rect();
+        this.b = rect;
+        this.a = surface;
+        rect.set(0, 0, i, i2);
     }
 
     @Override
-    public final void f(String str, boolean z, boolean z2) {
-        byte b = this.E;
-        Object obj = this.F;
-        switch (b) {
-            case 0:
-                if (z2) {
-                    uv0.Z((uv0) obj).setSearchFieldText("");
-                    return;
-                } else {
-                    super.f(str, z, z2);
-                    return;
-                }
-            default:
-                t02 t02Var = (t02) obj;
-                pab pabVar = t02Var.M1;
-                if (this.e.isEmpty()) {
-                    if (pabVar.getVisibility() != 4) {
-                        pabVar.setVisibility(4);
-                        return;
-                    }
-                    return;
-                } else if (z2) {
-                    t02Var.r1.L.setText("");
-                    return;
-                } else {
-                    super.f(str, z, z2);
-                    return;
-                }
+    public final void addCallback(SurfaceHolder.Callback callback) {
+        this.c = callback;
+    }
+
+    @Override
+    public final Surface getSurface() {
+        return this.a;
+    }
+
+    @Override
+    public final Rect getSurfaceFrame() {
+        return this.b;
+    }
+
+    @Override
+    public final boolean isCreating() {
+        return false;
+    }
+
+    @Override
+    public final Canvas lockCanvas() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void removeCallback(SurfaceHolder.Callback callback) {
+        if (this.c == callback) {
+            this.c = null;
         }
     }
 
-    public i57(t02 t02Var, e eVar, hy0 hy0Var, long j) {
-        super(eVar, hy0Var, j, false);
-        this.F = t02Var;
+    @Override
+    public final void setFixedSize(int i, int i2) {
+        this.b.set(0, 0, i, i2);
+        SurfaceHolder.Callback callback = this.c;
+        if (callback != null) {
+            callback.surfaceChanged(this, 1, i, i2);
+        }
+    }
+
+    @Override
+    public final Canvas lockCanvas(Rect rect) {
+        throw new UnsupportedOperationException();
+    }
+
+    public i57(Surface surface) {
+        this.b = new Rect();
+        this.a = surface;
+    }
+
+    @Override
+    public final void setSizeFromLayout() {
+    }
+
+    @Override
+    public final void setFormat(int i) {
+    }
+
+    @Override
+    public final void setKeepScreenOn(boolean z) {
+    }
+
+    @Override
+    public final void setType(int i) {
+    }
+
+    @Override
+    public final void unlockCanvasAndPost(Canvas canvas) {
     }
 }

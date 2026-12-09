@@ -1,72 +1,74 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.HashMap;
-import java.util.List;
-public final class ge3 implements r76 {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+public final class ge3 extends AnimatorListenerAdapter {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final he3 b;
+    public final ViewPropertyAnimator c;
+    public final View d;
+    public final je3 e;
 
-    public ge3(Object obj) {
-        this.a = (byte) 2;
-        this.b = obj;
-        hk2 hk2Var = hk2.c;
-        Class<?> cls = obj.getClass();
-        fk2 fk2Var = (fk2) hk2Var.a.get(cls);
-        this.c = fk2Var == null ? hk2Var.a(cls, null) : fk2Var;
+    public ge3(je3 je3Var, he3 he3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
+        this.a = b;
+        this.e = je3Var;
+        this.b = he3Var;
+        this.c = viewPropertyAnimator;
+        this.d = view;
     }
 
     @Override
-    public final void b(u76 u76Var, k76 k76Var) {
-        Handler handler;
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
+        je3 je3Var = this.e;
+        View view = this.d;
+        ViewPropertyAnimator viewPropertyAnimator = this.c;
+        he3 he3Var = this.b;
         switch (b) {
             case 0:
-                qz3 qz3Var = (qz3) obj;
-                int i = fe3.a[k76Var.ordinal()];
-                if (i != 3) {
-                    if (i == 7) {
-                        eg6.i("ON_ANY must not been send by anybody");
-                        return;
-                    }
-                } else {
-                    if (Build.VERSION.SDK_INT >= 28) {
-                        handler = mt2.a(Looper.getMainLooper());
-                    } else {
-                        handler = new Handler(Looper.getMainLooper());
-                    }
-                    handler.postDelayed(new kw((byte) 7), 500L);
-                    qz3Var.a.b(qz3Var);
+                viewPropertyAnimator.setListener(null);
+                view.setAlpha(1.0f);
+                if (je3Var.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
                 }
-                r76 r76Var = (r76) obj2;
-                if (r76Var != null) {
-                    r76Var.b(u76Var, k76Var);
-                    return;
-                }
-                return;
-            case 1:
-                if (k76Var == k76.ON_START) {
-                    ((m76) obj).b(this);
-                    ((gp) obj2).g();
-                    return;
-                }
+                view.setTranslationX(0.0f);
+                view.setTranslationY(0.0f);
+                ig9 ig9Var = he3Var.a;
+                je3Var.O();
+                je3Var.d(he3Var.a);
+                je3Var.B.remove(he3Var.a);
+                je3Var.G();
                 return;
             default:
-                HashMap hashMap = ((fk2) obj2).a;
-                fk2.a((List) hashMap.get(k76Var), u76Var, k76Var, obj);
-                fk2.a((List) hashMap.get(k76.ON_ANY), u76Var, k76Var, obj);
+                viewPropertyAnimator.setListener(null);
+                view.setAlpha(1.0f);
+                if (je3Var.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                }
+                view.setTranslationX(0.0f);
+                view.setTranslationY(0.0f);
+                ig9 ig9Var2 = he3Var.b;
+                je3Var.O();
+                je3Var.d(he3Var.b);
+                je3Var.B.remove(he3Var.b);
+                je3Var.G();
                 return;
         }
     }
 
-    public ge3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                ig9 ig9Var = this.b.a;
+                return;
+            default:
+                ig9 ig9Var2 = this.b.b;
+                return;
+        }
     }
 }

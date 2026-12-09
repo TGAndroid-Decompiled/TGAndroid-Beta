@@ -1,150 +1,140 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public abstract class y2d {
-    public static DecimalFormat a;
-    public static DecimalFormat b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.SystemClock;
+public final class y2d {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final boolean f;
+    public final long g;
+    public final z2d h;
 
-    public static FrameLayout a(Context context, int i, String str, String str2, nvb nvbVar) {
-        FrameLayout frameLayout = new FrameLayout(context);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(i);
-        int i2 = svb.G6;
-        qwb.s(imageView, i2, nvbVar, PorterDuff.Mode.SRC_IN);
-        frameLayout.addView(imageView, n0f.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        frameLayout.addView(linearLayout, n0f.d(-1, -2.0f, 55, 44.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        er8.v(textView, 1, 15.0f);
-        qwb.X(textView, i2, nvbVar);
-        textView.setText(str);
-        TextView m = er8.m(linearLayout, textView, n0f.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
-        m.setTextSize(1, 14.0f);
-        qwb.X(m, svb.y6, nvbVar);
-        m.setText(str2);
-        linearLayout.addView(m, n0f.o(-1, -2));
-        return frameLayout;
-    }
-
-    public static String b(double d) {
-        if (a == null) {
-            DecimalFormat decimalFormat = new DecimalFormat("0.#", new DecimalFormatSymbols(Locale.US));
-            a = decimalFormat;
-            decimalFormat.setRoundingMode(RoundingMode.HALF_UP);
+    public y2d(z2d z2dVar, y2d y2dVar, float f, boolean z) {
+        long uptimeMillis;
+        float f2;
+        float A;
+        float f3;
+        this.h = z2dVar;
+        this.f = z;
+        this.b = f;
+        this.a = y2dVar != null ? y2dVar.a : f;
+        if (y2dVar != null && !z) {
+            uptimeMillis = y2dVar.g;
+        } else {
+            uptimeMillis = SystemClock.uptimeMillis();
         }
-        return a.format(Math.max(0.0d, d) * 100.0d) + "%";
-    }
-
-    public static SpannableStringBuilder c(long j) {
-        if (j >= 1000000000) {
-            return c.p("Grams", fg6.E(BigDecimal.valueOf(j, 9).setScale(0, RoundingMode.HALF_UP).longValue(), ','), 2131749254);
+        this.g = uptimeMillis;
+        float f4 = 0.0f;
+        if (y2dVar != null && z) {
+            f2 = y2dVar.a();
+        } else {
+            f2 = 0.0f;
         }
-        return c.w(j, false);
-    }
-
-    public static String d(long j) {
-        if (b == null) {
-            DecimalFormat decimalFormat = new DecimalFormat("#,##0.##", new DecimalFormatSymbols(Locale.US));
-            b = decimalFormat;
-            decimalFormat.setRoundingMode(RoundingMode.DOWN);
+        if (y2dVar != null) {
+            float f5 = y2dVar.c;
+            f4 = bh4.A(1.0f, f5, f2, f5);
         }
-        return b.format(BigDecimal.valueOf(j, 9));
+        this.c = f4;
+        if (y2dVar == null) {
+            A = z2dVar.P;
+        } else {
+            float f6 = y2dVar.d;
+            A = bh4.A(1.0f, f6, f2, f6);
+        }
+        this.d = A;
+        if (y2dVar == null) {
+            f3 = (-bm.O(44.0f)) * 0.1f;
+        } else {
+            f3 = y2dVar.e * (1.0f - f2);
+        }
+        this.e = f3;
     }
 
-    public static SpannableStringBuilder e(String str, boolean z) {
-        int i;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("G ");
+    public final float a() {
+        if (this.h.J >= 1.0f) {
+            return 1.0f;
+        }
+        return z2d.T.getInterpolation(Math.min(1.0f, ((float) (SystemClock.uptimeMillis() - this.g)) / 320.0f));
+    }
+
+    public final void b(Canvas canvas, Paint paint, String str, float f, int i) {
+        float f2;
+        float f3;
+        float a = a();
+        float f4 = 1.0f;
+        boolean z = this.f;
         if (z) {
-            i = 2131231962;
+            f2 = 0.0f;
         } else {
-            i = 2131232851;
+            f2 = 1.0f;
         }
-        ro2 ro2Var = new ro2(i, 2);
-        ro2Var.d = z;
-        ro2Var.c(ul.M(16.0f));
-        spannableStringBuilder.setSpan(ro2Var, 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) str);
-        return spannableStringBuilder;
-    }
-
-    public static ImageView f(Context context, int i) {
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131231130);
-        imageView.setColorFilter(-1);
-        imageView.setBackground(svb.L(ul.M(i), -11154873, -14175180));
-        return imageView;
-    }
-
-    public static LinearLayout g(int i, nvb nvbVar, Context context) {
-        LinearLayout j = to9.j(context, 1);
-        j.setPadding(ul.M(8.0f), 0, ul.M(8.0f), 0);
-        j.addView(new c0d(110, context, false), n0f.t(110, 110, 1, 0, 16, 0, 8));
-        TextView textView = new TextView(context);
-        textView.setGravity(17);
-        gu2.s(textView, 1, 24.0f);
-        er8.x(textView, svb.G6, nvbVar, null, i);
-        j.addView(textView, n0f.k(8.0f, 0.0f, 8.0f, 24.0f, -1, -2));
-        return j;
-    }
-
-    public static void h(Context context, int i, nvb nvbVar, dxc dxcVar) {
-        double d;
-        CharSequence f2;
-        qy0 h = to9.h(1, nvbVar, context, false);
-        TL_wallet.walletStakingInfo b2 = o75.c(i).b();
-        if (b2 != null) {
-            d = b2.apr;
+        float f5 = this.c;
+        float A = bh4.A(f2, f5, a, f5);
+        if (A <= 0.0f) {
+            return;
+        }
+        int alpha = paint.getAlpha();
+        float measureText = paint.measureText(str);
+        canvas.save();
+        float d = d() + f;
+        float f6 = i;
+        float f7 = this.e;
+        float f8 = f6 + f7;
+        if (z) {
+            f3 = bm.O(44.0f) * 0.1f;
         } else {
-            d = 0.0d;
+            f3 = 0.0f;
         }
-        String b3 = b(d);
-        LinearLayout g = g(2131742531, nvbVar, context);
-        g.addView(a(context, 2131232506, fg6.M0(2131742553, null), fg6.a0(null, null, 2131742552, b3), nvbVar), n0f.k(16.0f, 0.0f, 16.0f, 18.0f, -1, -2));
-        g.addView(a(context, 2131231831, fg6.M0(2131742551, null), fg6.M0(2131742550, null), nvbVar), n0f.k(16.0f, 0.0f, 16.0f, 8.0f, -1, -2));
-        g61 i2 = pvb.i(24, nvbVar, context, true);
-        if (dxcVar != null) {
-            f2 = fg6.M0(2131742554, null);
-        } else {
-            f2 = m2b.f2(fg6.M0(2131743485, null));
+        canvas.translate(d, bh4.A(f3, f7, a, f8));
+        if (z) {
+            f4 = this.h.P;
         }
-        i2.i(f2, false, true);
-        i2.setOnClickListener(new vpb(h, dxcVar, (byte) 25));
-        g.addView(i2, n0f.t(-1, 48, 55, 8, 24, 8, 12));
-        h.N = g;
-        h.show();
+        float f9 = this.d;
+        float A2 = bh4.A(f4, f9, a, f9);
+        canvas.scale(A2, A2, measureText / 2.0f, (paint.descent() + paint.ascent()) / 2.0f);
+        paint.setAlpha(Math.round(alpha * A));
+        canvas.drawText(str, 0.0f, 0.0f, paint);
+        paint.setAlpha(alpha);
+        canvas.restore();
     }
 
-    public static SpannableStringBuilder i(int i, String str, boolean z) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("S");
-        ro2 ro2Var = new ro2(2, new x2d(i, z));
-        ro2Var.d = false;
-        ro2Var.c(ul.M(18.0f));
-        ro2Var.F = ul.M(23.67f);
-        spannableStringBuilder.setSpan(ro2Var, 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) str);
-        return spannableStringBuilder;
+    public final y2d c() {
+        z2d z2dVar = this.h;
+        if (z2dVar.J >= 1.0f) {
+            return new y2d(z2dVar, d());
+        }
+        return new y2d(z2dVar, d(), this);
     }
 
-    public static long j(double d, long j) {
-        if (j <= 0 || d <= 0.0d || Double.isInfinite(d)) {
-            return 0L;
-        }
-        return BigDecimal.valueOf(j).multiply(BigDecimal.valueOf(d)).setScale(0, RoundingMode.HALF_UP).longValue();
+    public final float d() {
+        float f = this.b;
+        float f2 = this.a;
+        return (z2d.T.getInterpolation(this.h.J) * (f - f2)) + f2;
+    }
+
+    public y2d(z2d z2dVar, float f) {
+        this.h = z2dVar;
+        this.f = false;
+        this.b = f;
+        this.a = f;
+        this.c = 1.0f;
+        this.d = 1.0f;
+        this.e = 0.0f;
+        this.g = SystemClock.uptimeMillis();
+    }
+
+    public y2d(z2d z2dVar, float f, y2d y2dVar) {
+        this.h = z2dVar;
+        this.f = y2dVar.f;
+        this.b = f;
+        this.a = f;
+        this.c = y2dVar.c;
+        this.d = y2dVar.d;
+        this.e = y2dVar.e;
+        this.g = y2dVar.g;
     }
 }

@@ -1,20 +1,14 @@
 package defpackage;
 
+import android.view.textclassifier.TextClassificationManager;
+import android.view.textclassifier.TextClassifier;
 import android.widget.TextView;
 public abstract class fr {
-    public static int a(TextView textView) {
-        return textView.getAutoSizeStepGranularity();
-    }
-
-    public static void b(TextView textView, int i, int i2, int i3, int i4) {
-        textView.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
-    }
-
-    public static void c(TextView textView, int[] iArr, int i) {
-        textView.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
-    }
-
-    public static boolean d(TextView textView, String str) {
-        return textView.setFontVariationSettings(str);
+    public static TextClassifier a(TextView textView) {
+        TextClassificationManager textClassificationManager = (TextClassificationManager) textView.getContext().getSystemService(TextClassificationManager.class);
+        if (textClassificationManager != null) {
+            return textClassificationManager.getTextClassifier();
+        }
+        return TextClassifier.NO_OP;
     }
 }

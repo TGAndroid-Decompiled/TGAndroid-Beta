@@ -1,25 +1,17 @@
 package defpackage;
 public final class fq6 {
-    public long a;
-    public int b;
-    public int c;
-    public Object d;
-
-    public final long a() {
-        int i;
-        long j = this.a;
-        if (j != -1 && j != 0) {
-            wm7 wm7Var = (wm7) this.d;
-            long j2 = j * wm7Var.g;
-            int i2 = this.b;
-            if (i2 != -1 && (i = this.c) != -1) {
-                j2 -= i2 + i;
+    public static eq6 a(Object obj, Object obj2) {
+        eq6 eq6Var = (eq6) obj;
+        eq6 eq6Var2 = (eq6) obj2;
+        if (!eq6Var2.isEmpty()) {
+            if (!eq6Var.a) {
+                eq6Var = eq6Var.c();
             }
-            if (j2 > 0) {
-                return dkc.Z(wm7Var.d, j2 - 1);
+            eq6Var.b();
+            if (!eq6Var2.isEmpty()) {
+                eq6Var.putAll(eq6Var2);
             }
-            return -9223372036854775807L;
         }
-        return -9223372036854775807L;
+        return eq6Var;
     }
 }

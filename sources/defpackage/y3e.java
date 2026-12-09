@@ -1,17 +1,10 @@
 package defpackage;
-public final class y3e implements nx7 {
-    public static final y3e a = new Object();
-
-    static {
-        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+public abstract class y3e {
+    public static final x26 a(x26 x26Var) {
+        x26Var.getClass();
+        if (x26Var.d().c()) {
+            return x26Var;
         }
-        throw new ClassCastException();
+        return new vx7(x26Var);
     }
 }

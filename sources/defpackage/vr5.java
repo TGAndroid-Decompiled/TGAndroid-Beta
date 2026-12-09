@@ -1,59 +1,61 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
+import java.util.Arrays;
 public final class vr5 {
-    public String a;
-    public final boolean b;
-    public Bitmap c;
-    public Drawable d;
-    public int e;
+    public final String a;
+    public final float b;
+    public final int c;
+    public final String d;
 
-    public vr5(Bitmap bitmap, String str, int i) {
-        this.c = bitmap;
-        this.a = str;
-        this.e = i;
-        if (str != null) {
-            rr5.z().D(this.a);
-        }
+    public vr5(float f, int i, String str, String str2) {
+        int i2 = zpe.a;
+        this.a = str == null ? "" : str;
+        this.b = f;
+        this.c = i;
+        this.d = str2;
     }
 
-    public final void a() {
-        Bitmap bitmap;
-        if (this.a == null) {
-            if (this.b && (bitmap = this.c) != null) {
-                bitmap.recycle();
-            }
-            this.c = null;
-            this.d = null;
-            return;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        boolean l = rr5.z().l(this.a);
-        if (!rr5.z().F(this.a, false) && l) {
-            Bitmap bitmap2 = this.c;
-            if (bitmap2 != null) {
-                bitmap2.recycle();
-            } else {
-                Drawable drawable = this.d;
-                if (drawable != null) {
-                    if (drawable instanceof d99) {
-                        ((d99) drawable).y(false);
-                    } else if (drawable instanceof ym) {
-                        ((ym) drawable).u();
-                    } else if (drawable instanceof BitmapDrawable) {
-                        ((BitmapDrawable) drawable).getBitmap().recycle();
-                    }
-                }
-            }
+        if (!(obj instanceof vr5)) {
+            return false;
         }
-        this.a = null;
-        this.c = null;
-        this.d = null;
+        vr5 vr5Var = (vr5) obj;
+        if (m4f.a(this.a, vr5Var.a) && Float.compare(this.b, vr5Var.b) == 0 && this.c == vr5Var.c && m4f.a(this.d, vr5Var.d)) {
+            return true;
+        }
+        return false;
     }
 
-    public vr5(Bitmap bitmap) {
-        this.c = bitmap;
-        this.b = true;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Float.valueOf(this.b), Integer.valueOf(this.c), this.d});
+    }
+
+    public final String toString() {
+        z0e z0eVar = new z0e(vr5.class.getSimpleName(), (byte) 0);
+        kv9 kv9Var = new kv9((byte) 27, false);
+        ((kv9) z0eVar.d).d = kv9Var;
+        z0eVar.d = kv9Var;
+        kv9Var.c = this.a;
+        kv9Var.b = "text";
+        String valueOf = String.valueOf(this.b);
+        kv9 kv9Var2 = new kv9((byte) 27, false);
+        ((kv9) z0eVar.d).d = kv9Var2;
+        z0eVar.d = kv9Var2;
+        kv9Var2.c = valueOf;
+        kv9Var2.b = "confidence";
+        String valueOf2 = String.valueOf(this.c);
+        kv9 kv9Var3 = new kv9((byte) 27, false);
+        ((kv9) z0eVar.d).d = kv9Var3;
+        kv9Var3.c = valueOf2;
+        kv9Var3.b = "index";
+        kv9 kv9Var4 = new kv9((byte) 27, false);
+        kv9Var3.d = kv9Var4;
+        z0eVar.d = kv9Var4;
+        kv9Var4.c = this.d;
+        kv9Var4.b = "mid";
+        return z0eVar.toString();
     }
 }

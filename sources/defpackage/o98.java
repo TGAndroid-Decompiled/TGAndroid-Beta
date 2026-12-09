@@ -1,13 +1,16 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public interface o98 {
-    void a(TL_account.Password password);
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class o98 extends c4 {
+    public static final Parcelable.Creator<o98> CREATOR = new stf((byte) 16);
+    public PendingIntent a;
 
-    void b();
-
-    boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard);
-
-    void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.k(parcel, 1, this.a, i);
+        r7f.s(parcel, r);
+    }
 }

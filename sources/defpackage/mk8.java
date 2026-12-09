@@ -1,520 +1,226 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.provider.Settings;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class mk8 extends xxa {
-    public float[] J1;
-    public float[] K1;
-    public float L1;
-    public boolean M1;
-    public int N1;
-    public RectF O1;
-    public TextPaint P1;
-    public float Q1;
-    public float R1;
-    public String[] S1;
-    public ok8 T1;
-    public float U1;
-    public int V1;
-    public int W1;
-    public int X1;
+import org.telegram.messenger.a;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.b0;
+import org.telegram.ui.z;
+public final class mk8 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    @Override
-    public final void A(boolean z, boolean z2, boolean z3) {
-        super.A(z, z2, z3);
-        vl1 vl1Var = this.i0;
-        if (vl1Var != null && ((wxa) vl1Var).b != null) {
-            bm1 bm1Var = this.h0;
-            N(bm1Var.k, bm1Var.l, z2);
-        }
+    public mk8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void C(int i, int i2) {
-        ArrayList arrayList;
-        double d;
-        double d2;
-        RectF rectF = this.O1;
-        if (this.i0 != null && !this.M1) {
-            RectF rectF2 = this.I0;
-            float degrees = (float) (Math.toDegrees(Math.atan2((rectF2.centerY() + ul.M(16.0f)) - i2, rectF2.centerX() - i)) - 90.0d);
-            float f = 0.0f;
-            if (degrees < 0.0f) {
-                degrees = (float) (degrees + 360.0d);
-            }
-            float f2 = degrees / 360.0f;
-            int i3 = 0;
-            float f3 = 0.0f;
-            int i4 = 0;
-            while (true) {
-                arrayList = this.d;
-                if (i4 < arrayList.size()) {
-                    if (((nk8) arrayList.get(i4)).n || ((nk8) arrayList.get(i4)).o != 0.0f) {
-                        if (f2 > f3) {
-                            float f4 = this.K1[i4] + f3;
-                            if (f2 < f4) {
-                                f = f4;
-                                break;
-                            }
-                        }
-                        f3 += this.K1[i4];
-                    }
-                    i4++;
-                } else {
-                    i4 = -1;
-                    f3 = 0.0f;
-                    break;
-                }
-            }
-            if (this.N1 != i4 && i4 >= 0) {
-                this.N1 = i4;
-                invalidate();
-                this.T1.setVisibility(0);
-                c96 c96Var = (c96) arrayList.get(i4);
-                ok8 ok8Var = this.T1;
-                String str = c96Var.a.d;
-                int i5 = c96Var.m;
-                ok8Var.N.setText(str);
-                TextView textView = ok8Var.O;
-                textView.setText(Integer.toString((int) this.J1[this.N1]));
-                textView.setTextColor(i5);
-                this.T1.measure(View.MeasureSpec.makeMeasureSpec(getMeasuredWidth(), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), Integer.MIN_VALUE));
-                double width = rectF.width() / 2.0f;
-                int min = (int) Math.min(rectF.centerX() + (Math.cos(Math.toRadians((f * 360.0f) - 90.0f)) * width), rectF.centerX() + (Math.cos(Math.toRadians((f3 * 360.0f) - 90.0f)) * width));
-                if (min >= 0) {
-                    i3 = min;
-                }
-                if (this.T1.getMeasuredWidth() + i3 > getMeasuredWidth() - ul.M(16.0f)) {
-                    i3 -= (this.T1.getMeasuredWidth() + i3) - (getMeasuredWidth() - ul.M(16.0f));
-                }
-                int min2 = ((int) Math.min(rectF.centerY(), (int) Math.min((Math.sin(Math.toRadians(d2)) * width) + rectF.centerY(), (Math.sin(Math.toRadians(d)) * width) + rectF.centerY()))) - ul.M(50.0f);
-                this.T1.setTranslationX(i3);
-                this.T1.setTranslationY(min2);
-                ul.Y3(this);
-            }
-            x((this.H0 * this.h0.k) - sg0.l1);
-        }
-    }
-
-    @Override
-    public final boolean D(vl1 vl1Var) {
-        wxa wxaVar = (wxa) vl1Var;
-        boolean D = super.D(wxaVar);
-        if (wxaVar != null) {
-            this.J1 = new float[wxaVar.d.size()];
-            this.K1 = new float[wxaVar.d.size()];
-            A(false, true, false);
-        }
-        return D;
-    }
-
-    @Override
-    public final void J(vl1 vl1Var, long j) {
-        float length;
-        int length2 = vl1Var.a.length;
-        long j2 = j - (j % 86400000);
-        int i = 0;
-        for (int i2 = 0; i2 < length2; i2++) {
-            if (j2 >= vl1Var.a[i2]) {
-                i = i2;
-            }
-        }
-        if (vl1Var.b.length < 2) {
-            length = 0.5f;
-        } else {
-            length = 1.0f / vl1Var.a.length;
-        }
-        bm1 bm1Var = this.h0;
-        if (i == 0) {
-            bm1Var.k = 0.0f;
-            bm1Var.l = length;
-        } else if (i >= vl1Var.a.length - 1) {
-            bm1Var.k = 1.0f - length;
-            bm1Var.l = 1.0f;
-        } else {
-            float f = i * length;
-            bm1Var.k = f;
-            float f2 = f + length;
-            bm1Var.l = f2;
-            if (f2 > 1.0f) {
-                bm1Var.l = 1.0f;
-            }
-            A(true, true, false);
-        }
-    }
-
-    @Override
-    public final yxa L(ul1 ul1Var) {
-        return new yxa(ul1Var);
-    }
-
-    public final void N(float f, float f2, boolean z) {
-        float f3;
-        if (this.J1 != null) {
-            int length = ((wxa) this.i0).b.length;
-            ArrayList arrayList = this.d;
-            int size = arrayList.size();
-            int i = 0;
-            int i2 = -1;
-            int i3 = -1;
-            for (int i4 = 0; i4 < length; i4++) {
-                float f4 = ((wxa) this.i0).b[i4];
-                if (f4 >= f && i3 == -1) {
-                    i3 = i4;
-                }
-                if (f4 <= f2) {
-                    i2 = i4;
-                }
-            }
-            if (i2 < i3) {
-                i3 = i2;
-            }
-            if (z || this.X1 != i2 || this.W1 != i3) {
-                this.X1 = i2;
-                this.W1 = i3;
-                this.M1 = true;
-                this.L1 = 0.0f;
-                for (int i5 = 0; i5 < size; i5++) {
-                    this.J1[i5] = 0.0f;
-                }
-                while (i3 <= i2) {
-                    for (int i6 = 0; i6 < size; i6++) {
-                        float[] fArr = this.J1;
-                        fArr[i6] = fArr[i6] + ((float) ((ul1) ((wxa) this.i0).d.get(i6)).a[i3]);
-                        this.L1 += (float) ((ul1) ((wxa) this.i0).d.get(i6)).a[i3];
-                        if (this.M1 && ((nk8) arrayList.get(i6)).n && ((ul1) ((wxa) this.i0).d.get(i6)).a[i3] > 0) {
-                            this.M1 = false;
-                        }
-                    }
-                    i3++;
-                }
-                if (!z) {
-                    while (i < size) {
-                        nk8 nk8Var = (nk8) arrayList.get(i);
-                        ValueAnimator valueAnimator = nk8Var.s;
-                        if (valueAnimator != null) {
-                            valueAnimator.cancel();
-                        }
-                        float f5 = this.L1;
-                        if (f5 == 0.0f) {
-                            f3 = 0.0f;
-                        } else {
-                            f3 = this.J1[i] / f5;
-                        }
-                        ValueAnimator e = sg0.e(nk8Var.r, f3, new zk(this, nk8Var, (byte) 22));
-                        nk8Var.s = e;
-                        e.start();
-                        i++;
-                    }
+    public final void run() {
+        int i;
+        boolean z;
+        byte b = this.a;
+        int i2 = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                PhotoViewer photoViewer = ((tj8) obj).b;
+                Runnable runnable = photoViewer.o4;
+                if (runnable != null) {
+                    runnable.run();
+                    photoViewer.o4 = null;
                     return;
                 }
-                while (i < size) {
-                    if (this.L1 == 0.0f) {
-                        ((nk8) arrayList.get(i)).r = 0.0f;
-                    } else {
-                        ((nk8) arrayList.get(i)).r = this.J1[i] / this.L1;
-                    }
-                    i++;
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void a(float f, float f2, boolean z) {
-        if (this.i0 == null) {
-            return;
-        }
-        if (z) {
-            N(f, f2, false);
-            return;
-        }
-        H();
-        invalidate();
-    }
-
-    @Override
-    public final c76 g() {
-        ?? c76Var = new c76(getContext(), null);
-        LinearLayout linearLayout = new LinearLayout(c76Var.getContext());
-        linearLayout.setPadding(ul.M(4.0f), ul.M(2.0f), ul.M(4.0f), ul.M(2.0f));
-        TextView textView = new TextView(c76Var.getContext());
-        c76Var.N = textView;
-        linearLayout.addView(textView);
-        textView.getLayoutParams().width = ul.M(96.0f);
-        TextView textView2 = new TextView(c76Var.getContext());
-        c76Var.O = textView2;
-        linearLayout.addView(textView2);
-        c76Var.addView(linearLayout);
-        textView2.setTypeface(Typeface.create("sans-serif-medium", 0));
-        c76Var.setPadding(ul.M(12.0f), ul.M(12.0f), ul.M(12.0f), ul.M(12.0f));
-        c76Var.f.setVisibility(8);
-        c76Var.G = false;
-        this.T1 = c76Var;
-        return c76Var;
-    }
-
-    @Override
-    public final c96 h(ul1 ul1Var) {
-        return new yxa(ul1Var);
-    }
-
-    @Override
-    public final void k(android.graphics.Canvas r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mk8.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void n(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        int i;
-        mk8 mk8Var = this;
-        vl1 vl1Var = mk8Var.i0;
-        if (vl1Var != null) {
-            int length = ((wxa) vl1Var).b.length;
-            ArrayList arrayList = mk8Var.d;
-            int size = arrayList.size();
-            int i2 = 0;
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                ((c96) arrayList.get(i3)).j = 0;
-            }
-            float length2 = (1.0f / ((wxa) mk8Var.i0).b.length) * mk8Var.D0;
-            int i4 = 0;
-            while (i4 < length) {
-                float A = xg4.A(mk8Var.D0, length2, ((wxa) mk8Var.i0).b[i4], length2 / 2.0f);
-                int i5 = 1;
-                int i6 = i2;
-                int i7 = i6;
-                boolean z = true;
-                float f4 = 0.0f;
-                while (i6 < size) {
-                    c96 c96Var = (c96) arrayList.get(i6);
-                    boolean z2 = c96Var.n;
-                    if (!z2 && c96Var.o == 0.0f) {
-                        i = i4;
-                    } else {
-                        i = i4;
-                        float f5 = ((float) c96Var.a.a[i]) * c96Var.o;
-                        f4 += f5;
-                        if (f5 > 0.0f) {
-                            i7++;
-                            if (z2) {
-                                z = false;
-                            }
-                        }
-                    }
-                    i6++;
-                    i4 = i;
-                }
-                int i8 = i4;
-                float f6 = 0.0f;
-                int i9 = 0;
-                while (i9 < size) {
-                    c96 c96Var2 = (c96) arrayList.get(i9);
-                    if (c96Var2.n || c96Var2.o != 0.0f) {
-                        long[] jArr = c96Var2.a.a;
-                        if (i7 == i5) {
-                            if (jArr[i8] != 0) {
-                                f3 = c96Var2.o;
-                                int i10 = mk8Var.C0;
-                                float f7 = f3 * i10;
-                                float[] fArr = c96Var2.k;
-                                int i11 = c96Var2.j;
-                                int i12 = i11 + 1;
-                                c96Var2.j = i12;
-                                fArr[i11] = A;
-                                int i13 = i11 + 2;
-                                c96Var2.j = i13;
-                                fArr[i12] = (i10 - f7) - f6;
-                                int i14 = i11 + 3;
-                                c96Var2.j = i14;
-                                fArr[i13] = A;
-                                c96Var2.j = i11 + 4;
-                                fArr[i14] = i10 - f6;
-                                f6 += f7;
-                            }
-                            f3 = 0.0f;
-                            int i102 = mk8Var.C0;
-                            float f72 = f3 * i102;
-                            float[] fArr2 = c96Var2.k;
-                            int i112 = c96Var2.j;
-                            int i122 = i112 + 1;
-                            c96Var2.j = i122;
-                            fArr2[i112] = A;
-                            int i132 = i112 + 2;
-                            c96Var2.j = i132;
-                            fArr2[i122] = (i102 - f72) - f6;
-                            int i142 = i112 + 3;
-                            c96Var2.j = i142;
-                            fArr2[i132] = A;
-                            c96Var2.j = i112 + 4;
-                            fArr2[i142] = i102 - f6;
-                            f6 += f72;
-                        } else {
-                            if (f4 != 0.0f) {
-                                if (z) {
-                                    f2 = c96Var2.o;
-                                    f = (((float) jArr[i8]) / f4) * f2;
-                                } else {
-                                    f = ((float) jArr[i8]) / f4;
-                                    f2 = c96Var2.o;
-                                }
-                                f3 = f * f2;
-                                int i1022 = mk8Var.C0;
-                                float f722 = f3 * i1022;
-                                float[] fArr22 = c96Var2.k;
-                                int i1122 = c96Var2.j;
-                                int i1222 = i1122 + 1;
-                                c96Var2.j = i1222;
-                                fArr22[i1122] = A;
-                                int i1322 = i1122 + 2;
-                                c96Var2.j = i1322;
-                                fArr22[i1222] = (i1022 - f722) - f6;
-                                int i1422 = i1122 + 3;
-                                c96Var2.j = i1422;
-                                fArr22[i1322] = A;
-                                c96Var2.j = i1122 + 4;
-                                fArr22[i1422] = i1022 - f6;
-                                f6 += f722;
-                            }
-                            f3 = 0.0f;
-                            int i10222 = mk8Var.C0;
-                            float f7222 = f3 * i10222;
-                            float[] fArr222 = c96Var2.k;
-                            int i11222 = c96Var2.j;
-                            int i12222 = i11222 + 1;
-                            c96Var2.j = i12222;
-                            fArr222[i11222] = A;
-                            int i13222 = i11222 + 2;
-                            c96Var2.j = i13222;
-                            fArr222[i12222] = (i10222 - f7222) - f6;
-                            int i14222 = i11222 + 3;
-                            c96Var2.j = i14222;
-                            fArr222[i13222] = A;
-                            c96Var2.j = i11222 + 4;
-                            fArr222[i14222] = i10222 - f6;
-                            f6 += f7222;
-                        }
-                    }
-                    i9++;
-                    i5 = 1;
-                    mk8Var = this;
-                }
-                i4 = i8 + 1;
-                mk8Var = this;
-                i2 = 0;
-            }
-            for (int i15 = 0; i15 < size; i15++) {
-                c96 c96Var3 = (c96) arrayList.get(i15);
-                Paint paint = c96Var3.c;
-                Paint paint2 = c96Var3.c;
-                paint.setStrokeWidth(length2);
-                paint2.setAlpha(255);
-                paint2.setAntiAlias(false);
-                canvas.drawLines(c96Var3.k, 0, c96Var3.j, paint2);
-            }
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.i0 != null) {
-            int i = 0;
-            while (true) {
-                ArrayList arrayList = this.d;
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                if (i == this.N1) {
-                    if (((nk8) arrayList.get(i)).q < 1.0f) {
-                        ((nk8) arrayList.get(i)).q += 0.1f;
-                        if (((nk8) arrayList.get(i)).q > 1.0f) {
-                            ((nk8) arrayList.get(i)).q = 1.0f;
-                        }
-                        invalidate();
-                    }
-                } else if (((nk8) arrayList.get(i)).q > 0.0f) {
-                    ((nk8) arrayList.get(i)).q -= 0.1f;
-                    if (((nk8) arrayList.get(i)).q < 0.0f) {
-                        ((nk8) arrayList.get(i)).q = 0.0f;
-                    }
-                    invalidate();
-                }
-                i++;
-            }
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float width;
-        super.onMeasure(i, i2);
-        if (getMeasuredWidth() != this.V1) {
-            this.V1 = getMeasuredWidth();
-            RectF rectF = this.I0;
-            if (rectF.width() > rectF.height()) {
-                width = rectF.height();
-            } else {
-                width = rectF.width();
-            }
-            int i3 = (int) (width * 0.45f);
-            this.Q1 = i3 / 13;
-            this.R1 = i3 / 7;
-        }
-    }
-
-    @Override
-    public final void q(rac racVar) {
-        k(null);
-        float f = 0.0f;
-        int i = 0;
-        while (true) {
-            float[] fArr = this.K1;
-            if (i < fArr.length) {
-                f += fArr[i];
-                racVar.k[i] = (360.0f * f) - 180.0f;
-                i++;
-            } else {
                 return;
-            }
+            case 1:
+                ((uk8) obj).y.e(true);
+                return;
+            case 2:
+                ((yk8) obj).d = true;
+                return;
+            case 3:
+                z zVar = (z) obj;
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) zVar.a.O0.getLayoutParams();
+                ((WindowManager) a.b.getSystemService("window")).getDefaultDisplay().getRotation();
+                int E = js8.E(34.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight(), 2);
+                PhotoViewer photoViewer2 = zVar.a;
+                if (!photoViewer2.s) {
+                    i = bm.m;
+                } else {
+                    i = 0;
+                }
+                int i3 = E + i;
+                if (i3 != layoutParams.topMargin) {
+                    layoutParams.topMargin = i3;
+                    photoViewer2.O0.setLayoutParams(layoutParams);
+                }
+                FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) zVar.a.P0.getLayoutParams();
+                int E2 = js8.E(40.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight(), 2);
+                PhotoViewer photoViewer3 = zVar.a;
+                if (!photoViewer3.s) {
+                    i2 = bm.m;
+                }
+                int i4 = E2 + i2;
+                if (layoutParams2.topMargin != i4) {
+                    layoutParams2.topMargin = i4;
+                    photoViewer3.P0.setLayoutParams(layoutParams2);
+                    return;
+                }
+                return;
+            case 4:
+                ((kl8) obj).h = null;
+                return;
+            case 5:
+                kl8 kl8Var = (kl8) ((kt4) obj).c;
+                kl8Var.d.p0(kl8Var.e, false);
+                return;
+            case 6:
+                lk8 lk8Var = (lk8) obj;
+                if (lk8Var.y) {
+                    lk8Var.h("pollPosition();");
+                }
+                if (lk8Var.H) {
+                    bm.g3(lk8Var.M, 500L);
+                    return;
+                }
+                return;
+            case 7:
+                pe3 pe3Var = (pe3) obj;
+                ArrayList arrayList = (ArrayList) pe3Var.c;
+                for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                    nm8 nm8Var = (nm8) arrayList.get(i5);
+                    gp4 gp4Var = nm8Var.e;
+                    if (gp4Var != null && nm8Var.c == 1 && gp4Var.h && !gp4Var.N) {
+                        if (!gp4Var.d && gp4Var.b.I() && Settings.canDrawOverlays(gp4Var.c)) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        if (z != gp4Var.g) {
+                            gp4Var.m();
+                            gp4Var.a();
+                        }
+                    }
+                }
+                pe3Var.d();
+                return;
+            case 8:
+                ((km8) obj).m0();
+                return;
+            case 9:
+                nm8 nm8Var2 = (nm8) obj;
+                if (nm8Var2.c == 1) {
+                    nm8Var2.a.v0();
+                    return;
+                }
+                return;
+            case 10:
+                ((yn8) obj).m--;
+                return;
+            case 11:
+                ((qo8) obj).f();
+                return;
+            case 12:
+                bm.H3(((yo8) obj).a);
+                return;
+            case 13:
+                la9 la9Var = ((ps8) obj).G;
+                la9Var.getAnimatedDrawable().J(0, true, false);
+                la9Var.d();
+                return;
+            case 14:
+                ((ys8) ((vs8) obj).c).y0();
+                return;
+            case 15:
+                PremiumPreviewFragment premiumPreviewFragment = ((b0) obj).c;
+                premiumPreviewFragment.showDialog(new kj5(premiumPreviewFragment.getParentActivity(), premiumPreviewFragment.getResourceProvider(), (y0) null));
+                return;
+            case 16:
+                gu8 gu8Var = (gu8) obj;
+                int size = 1073741823 - (1073741823 % gu8Var.g3.size());
+                ra6 ra6Var = gu8Var.h3;
+                gu8Var.u3 = size;
+                ra6Var.g1(size, (gu8Var.getMeasuredHeight() - gu8Var.getChildAt(0).getMeasuredHeight()) >> 1);
+                gu8Var.G1(null, false);
+                return;
+            case 17:
+                ((vjb) obj).r();
+                return;
+            case 18:
+                rw8 rw8Var = (rw8) obj;
+                d96 d96Var = rw8Var.f;
+                if (rw8Var.b == 0) {
+                    rw8Var.c = true;
+                    d96Var.e(r86.ON_PAUSE);
+                }
+                if (rw8Var.a == 0 && rw8Var.c) {
+                    d96Var.e(r86.ON_STOP);
+                    rw8Var.d = true;
+                    return;
+                }
+                return;
+            case 19:
+                RectF rectF = ProfileActivity.s7;
+                ((dx8) obj).a(0);
+                return;
+            case 20:
+                by8 by8Var = (by8) obj;
+                by8Var.X0(by8Var.getTabProgress());
+                return;
+            case 21:
+                ey8 ey8Var = (ey8) obj;
+                ey8Var.G.getNotificationCenter().j(ey8Var.F);
+                return;
+            case 22:
+                ProfileActivity profileActivity = (ProfileActivity) ((pu) obj).c;
+                if (profileActivity.t5 != 1.0f) {
+                    ny8 ny8Var = profileActivity.o0;
+                    while (ny8Var.E0.k(i2) != ny8Var.getRealCount() - 1) {
+                        i2++;
+                    }
+                    ny8Var.x(i2, true);
+                    return;
+                }
+                return;
+            case 23:
+                ProfileActivity profileActivity2 = ((iz8) obj).b;
+                RectF rectF2 = ProfileActivity.s7;
+                profileActivity2.getMessagesController().s5(profileActivity2.e1, 0, true, new oq2(profileActivity2, true, (byte) 1));
+                return;
+            case 24:
+                ((g09) obj).c();
+                return;
+            case 25:
+                ((x09) obj).a();
+                return;
+            case 26:
+                u09 u09Var = (u09) obj;
+                u09Var.f.add(u09Var.c);
+                u09Var.a();
+                return;
+            case 27:
+                Runnable[] runnableArr = (Runnable[]) obj;
+                runnableArr[0].run();
+                runnableArr[0] = null;
+                return;
+            case 28:
+                ((l39) obj).invalidate();
+                return;
+            default:
+                m39 m39Var = (m39) obj;
+                if (m39Var.getParent() instanceof hf9) {
+                    ((hf9) m39Var.getParent()).getOnItemClickListener().d(RecyclerView.S(m39Var), m39Var);
+                    return;
+                } else {
+                    m39Var.callOnClick();
+                    return;
+                }
         }
-    }
-
-    @Override
-    public final void y() {
-        this.N1 = -1;
-        this.T1.setVisibility(8);
-        invalidate();
-    }
-
-    @Override
-    public final void i(Canvas canvas) {
-    }
-
-    @Override
-    public final void j(Canvas canvas) {
-    }
-
-    @Override
-    public final void o(Canvas canvas) {
-    }
-
-    @Override
-    public final void l(Canvas canvas, yl1 yl1Var) {
-    }
-
-    @Override
-    public final void p(Canvas canvas, yl1 yl1Var) {
     }
 }

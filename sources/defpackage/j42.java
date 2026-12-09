@@ -1,38 +1,9 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class j42 implements Runnable {
-    public final byte a;
-    public final k42 b;
-    public final String c;
-    public final int d;
+import org.telegram.tgnet.TLRPC;
+public interface j42 {
+    void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2);
 
-    public j42(k42 k42Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = k42Var;
-        this.c = str;
-        this.d = i;
-    }
-
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                k42 k42Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                k42Var.getClass();
-                ul.e3(new j42(k42Var, str, i, (byte) 1));
-                return;
-            default:
-                k42 k42Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                k42Var2.getClass();
-                int i3 = uic.t0;
-                Utilities.g.b(new m01(k42Var2, str2, new ArrayList(nx2.r(i3).Z.values()), new ArrayList(nx2.r(i3).f0), i3, i2));
-                return;
-        }
-    }
+    void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j);
 }

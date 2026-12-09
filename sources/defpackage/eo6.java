@@ -1,28 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class eo6 implements RequestDelegate {
-    public final byte a;
-    public final to6 b;
-
-    public eo6(to6 to6Var, byte b) {
-        this.a = b;
-        this.b = to6Var;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class eo6 extends c4 {
+    public static final Parcelable.Creator<eo6> CREATOR = new mve((byte) 3);
+    public int a;
+    public String b;
+    public double c;
+    public String d;
+    public long e;
+    public int f;
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        to6 to6Var = this.b;
-        switch (b) {
-            case 0:
-                ul.e3(new j86(to6Var, tL_error, (byte) 28));
-                return;
-            default:
-                ul.e3(new do6(to6Var, tL_error, tLObject, (byte) 1));
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        int i2 = this.a;
+        r7f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        r7f.l(parcel, 3, this.b);
+        double d = this.c;
+        r7f.q(parcel, 4, 8);
+        parcel.writeDouble(d);
+        r7f.l(parcel, 5, this.d);
+        long j = this.e;
+        r7f.q(parcel, 6, 8);
+        parcel.writeLong(j);
+        int i3 = this.f;
+        r7f.q(parcel, 7, 4);
+        parcel.writeInt(i3);
+        r7f.s(parcel, r);
     }
 }

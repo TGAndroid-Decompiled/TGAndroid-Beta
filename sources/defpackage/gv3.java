@@ -1,12 +1,6 @@
 package defpackage;
+
+import android.content.Context;
 public interface gv3 {
-    char charAt(int i);
-
-    int f(int i);
-
-    int length();
-
-    CharSequence subSequence(int i, int i2);
-
-    boolean y(int i);
+    zd0 a(Context context, String str, fv3 fv3Var);
 }

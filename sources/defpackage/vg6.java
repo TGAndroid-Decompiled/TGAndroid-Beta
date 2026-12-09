@@ -1,49 +1,45 @@
 package defpackage;
 
-import org.telegram.messenger.a;
-public final class vg6 implements Runnable {
-    public final byte a;
-    public final lh6 b;
-    public final go5 c;
+import android.content.Context;
+import android.os.Bundle;
+public final class vg6 implements aka {
+    public final Bundle a;
 
-    public vg6(lh6 lh6Var, go5 go5Var, byte b) {
-        this.a = b;
-        this.b = lh6Var;
-        this.c = go5Var;
+    public vg6(Context context) {
+        context.getClass();
+        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
+        this.a = bundle == null ? Bundle.EMPTY : bundle;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                lh6 lh6Var = this.b;
-                go5 go5Var = this.c;
-                if (lh6Var.H != null && lh6Var.getParentActivity() != null) {
-                    try {
-                        ((vn2) go5Var).y();
-                        ((lcf) a.j()).initializeMaps(a.b);
-                        ((vn2) lh6Var.H).p(new yw(lh6Var, (byte) 9));
-                        lh6Var.x0 = true;
-                        if (lh6Var.y0) {
-                            ((vn2) lh6Var.H).B();
-                            return;
-                        }
-                        return;
-                    } catch (Exception e) {
-                        if4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                lh6 lh6Var2 = this.b;
-                go5 go5Var2 = this.c;
-                try {
-                    ((vn2) go5Var2).y();
-                } catch (Exception unused) {
-                }
-                ul.e3(new vg6(lh6Var2, go5Var2, (byte) 0));
-                return;
+    public final Object a(gz2 gz2Var) {
+        return whc.a;
+    }
+
+    @Override
+    public final Boolean b() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_enabled")) {
+            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
         }
+        return null;
+    }
+
+    @Override
+    public final nu3 c() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
+            return new nu3(zse.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), ru3.SECONDS));
+        }
+        return null;
+    }
+
+    @Override
+    public final Double d() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
+            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
+        }
+        return null;
     }
 }

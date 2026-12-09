@@ -1,15 +1,27 @@
 package defpackage;
-public final class pq9 implements Runnable {
-    public final byte a;
-    public final rq9 b;
 
-    public pq9(rq9 rq9Var, byte b) {
-        this.a = b;
-        this.b = rq9Var;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class pq9 {
+    public String a;
+    public boolean b;
+    public String c;
+    public HashMap d;
+    public final ArrayList e = new ArrayList();
+
+    public final String a(String str) {
+        HashMap hashMap = this.d;
+        if (hashMap == null) {
+            return null;
+        }
+        return (String) hashMap.get(str);
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pq9.run():void");
+    public final boolean b(String str) {
+        HashMap hashMap = this.d;
+        if (hashMap != null && hashMap.containsKey(str)) {
+            return true;
+        }
+        return false;
     }
 }

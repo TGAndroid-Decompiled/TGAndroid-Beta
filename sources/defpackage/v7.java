@@ -30,96 +30,96 @@ public final class v7 extends AnimatorListenerAdapter {
                 y7Var.invalidate();
                 return;
             case 1:
-                gi0 gi0Var = (gi0) obj;
-                gi0Var.g = f;
-                gi0Var.invalidateSelf();
+                li0 li0Var = (li0) obj;
+                li0Var.g = f;
+                li0Var.invalidateSelf();
                 return;
             case 2:
-                jz0 jz0Var = (jz0) obj;
-                jz0Var.i = f;
-                jz0Var.b.invalidate();
+                oz0 oz0Var = (oz0) obj;
+                oz0Var.i = f;
+                oz0Var.b.invalidate();
                 return;
             case 3:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
                 chatActivityEnterView.a7 = null;
                 chatActivityEnterView.b7 = false;
                 if (!chatActivityEnterView.N2) {
-                    az1 az1Var = chatActivityEnterView.F0;
-                    if (az1Var != null) {
-                        az1Var.setText("");
+                    ez1 ez1Var = chatActivityEnterView.F0;
+                    if (ez1Var != null) {
+                        ez1Var.setText("");
                         chatActivityEnterView.F0.setAlpha(1.0f);
                     }
-                    ip3 ip3Var = chatActivityEnterView.j1;
-                    if (ip3Var != null) {
-                        ip3Var.o();
+                    lp3 lp3Var = chatActivityEnterView.j1;
+                    if (lp3Var != null) {
+                        lp3Var.o();
                     }
                     chatActivityEnterView.R0.invalidate();
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ofFloat.addUpdateListener(new xn1(this, f, (byte) 2));
+                    ofFloat.addUpdateListener(new co1(this, f, (byte) 2));
                     ofFloat.setDuration(200L);
-                    ofFloat.setInterpolator(n63.g);
+                    ofFloat.setInterpolator(t63.g);
                     ofFloat.start();
                     return;
                 }
                 return;
             case 4:
-                cq8 cq8Var = (cq8) obj;
-                cq8Var.I.e();
-                cq8Var.b = f;
+                hr8 hr8Var = (hr8) obj;
+                hr8Var.I.e();
+                hr8Var.b = f;
                 if (f <= 0.0f) {
-                    cq8Var.H = -1;
+                    hr8Var.H = -1;
                 }
-                cq8Var.c(true);
-                cq8Var.f = false;
-                if (cq8Var.Q != null && Math.abs(f - 1.0f) < 0.01f) {
-                    cq8Var.Q.run();
+                hr8Var.c(true);
+                hr8Var.f = false;
+                if (hr8Var.Q != null && Math.abs(f - 1.0f) < 0.01f) {
+                    hr8Var.Q.run();
                     return;
                 }
                 return;
             case 5:
-                s29 s29Var = (s29) obj;
-                jzc jzcVar = s29Var.r;
-                jzcVar.getClass();
-                jzcVar.setLayerType(0, null);
+                d49 d49Var = (d49) obj;
+                b0d b0dVar = d49Var.r;
+                b0dVar.getClass();
+                b0dVar.setLayerType(0, null);
                 if (f == 0.0f) {
-                    s29Var.b();
+                    d49Var.b();
                     return;
-                } else if (!s29Var.S) {
-                    ValueAnimator valueAnimator = s29Var.Q;
+                } else if (!d49Var.S) {
+                    ValueAnimator valueAnimator = d49Var.Q;
                     if (valueAnimator != null) {
                         valueAnimator.cancel();
                     }
-                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(s29Var.R, 1.0f);
-                    s29Var.Q = ofFloat2;
+                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(d49Var.R, 1.0f);
+                    d49Var.Q = ofFloat2;
                     ofFloat2.setDuration(320L);
-                    s29Var.Q.setInterpolator(n63.g);
-                    s29Var.Q.addUpdateListener(new n29(s29Var, (byte) 0));
-                    s29Var.Q.start();
+                    d49Var.Q.setInterpolator(t63.g);
+                    d49Var.Q.addUpdateListener(new y39(d49Var, (byte) 0));
+                    d49Var.Q.start();
                     return;
                 } else {
                     return;
                 }
             case 6:
-                fa9 fa9Var = (fa9) obj;
-                fa9Var.G = f;
-                fa9Var.invalidate();
+                kb9 kb9Var = (kb9) obj;
+                kb9Var.G = f;
+                kb9Var.invalidate();
                 return;
             case 7:
                 ColorMatrix colorMatrix = new ColorMatrix();
-                pua puaVar = (pua) obj;
-                puaVar.w = f;
+                mva mvaVar = (mva) obj;
+                mvaVar.w = f;
                 colorMatrix.setSaturation(f);
-                if (svb.I.o()) {
-                    ul.h(colorMatrix, (1.0f - puaVar.w) * (-0.3f));
+                if (nwb.I.o()) {
+                    bm.h(colorMatrix, (1.0f - mvaVar.w) * (-0.3f));
                 }
-                puaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                mvaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
                 return;
             default:
-                wyc wycVar = (wyc) obj;
-                if (wycVar.s0 == animator) {
-                    wycVar.s0 = null;
-                    wycVar.S0(f);
-                    wycVar.x0.l(false);
+                ozc ozcVar = (ozc) obj;
+                if (ozcVar.s0 == animator) {
+                    ozcVar.s0 = null;
+                    ozcVar.S0(f);
+                    ozcVar.x0.l(false);
                     return;
                 }
                 return;
@@ -130,9 +130,9 @@ public final class v7 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 4:
-                cq8 cq8Var = (cq8) this.c;
-                cq8Var.f = true;
-                cq8Var.c = this.b;
+                hr8 hr8Var = (hr8) this.c;
+                hr8Var.f = true;
+                hr8Var.c = this.b;
                 return;
             default:
                 super.onAnimationStart(animator);

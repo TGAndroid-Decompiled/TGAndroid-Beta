@@ -1,124 +1,106 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class hp3 extends FrameLayout {
-    public final TextView a;
-    public final jm b;
-    public final Drawable c;
-    public final boolean d;
-    public final Paint e;
-    public final Paint f;
-    public long h;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class hp3 implements View.OnClickListener {
+    public final byte a = 1;
+    public final boolean b;
+    public final int c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public hp3(Context context, fo3 fo3Var, int i, int i2, boolean z) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.e = paint;
-        this.f = new Paint(1);
-        this.d = z;
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 19.0f);
-        textView.setGravity(17);
-        addView(textView, n0f.d(28, 28.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
-        long j = fo3Var.b;
-        if (j != 0) {
-            this.b = jm.m(i2, j, null, 2);
-        } else if (fo3Var.f != 0) {
-            Drawable mutate = context.getResources().getDrawable(fo3Var.f).mutate();
-            this.c = mutate;
-            mutate.setColorFilter(new PorterDuffColorFilter(svb.x0(null, svb.F8, false), PorterDuff.Mode.SRC_IN));
-        } else if (fo3Var.d) {
-            rc rcVar = new rc(context);
-            this.c = rcVar;
-            rcVar.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-        }
-        TextView textView2 = new TextView(context);
-        this.a = textView2;
-        textView2.setText(fo3Var.a());
-        textView2.setTextSize(1, 16.0f);
-        textView2.setTextColor(i);
-        textView2.setSingleLine(true);
-        textView2.setGravity(16);
-        addView(textView2, n0f.d(-2, -1.0f, 3, 54.0f, 0.0f, 40.0f, 0.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(ul.O(1.75f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setColor(i);
+    public hp3(l61 l61Var, boolean z, int i, z71 z71Var, Runnable runnable, Context context, iwb iwbVar) {
+        this.d = l61Var;
+        this.b = z;
+        this.c = i;
+        this.e = z71Var;
+        this.f = runnable;
+        this.h = context;
+        this.n = iwbVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float min;
-        super.dispatchDraw(canvas);
-        float height = getHeight() / 2.0f;
-        jm jmVar = this.b;
-        if (jmVar != null) {
-            int M = ul.M(24.0f);
-            int M2 = ul.M(16.0f);
-            am amVar = jmVar.k;
-            if (amVar != null && amVar.C() && this.h == 0) {
-                this.h = SystemClock.uptimeMillis();
-            }
-            if (this.h == 0) {
-                min = 0.0f;
-            } else {
-                min = Math.min(1.0f, ((float) (SystemClock.uptimeMillis() - this.h)) / 260.0f);
-            }
-            float f = min;
-            if (f < 1.0f) {
-                int r1 = svb.r1((1.0f - f) * 0.08f, this.a.getCurrentTextColor());
-                Paint paint = this.f;
-                paint.setColor(r1);
-                canvas.drawRoundRect(ul.M(1.0f) + M2, height - ul.M(11.0f), (M2 + M) - ul.M(1.0f), height + ul.M(11.0f), ul.M(7.0f), ul.M(7.0f), paint);
-                invalidate();
-            }
-            jmVar.setAlpha((int) (f * 255.0f));
-            float f2 = M / 2.0f;
-            jmVar.setBounds(M2, (int) (height - f2), M + M2, (int) (f2 + height));
-            jmVar.draw(canvas);
-        } else {
-            Drawable drawable = this.c;
-            if (drawable != null) {
-                int M3 = ul.M(24.0f);
-                int M4 = ul.M(16.0f);
-                float f3 = M3 / 2.0f;
-                drawable.setBounds(M4, (int) (height - f3), M3 + M4, (int) (f3 + height));
-                drawable.draw(canvas);
-            }
-        }
-        if (this.d) {
-            float width = getWidth() - ul.M(26.0f);
-            Paint paint2 = this.e;
-            canvas.drawLine(width - ul.M(5.0f), height, width - ul.M(1.5f), height + ul.M(3.5f), paint2);
-            canvas.drawLine(width - ul.M(1.5f), height + ul.M(3.5f), width + ul.M(5.5f), height - ul.M(4.0f), paint2);
+    public final void onClick(View view) {
+        boolean z;
+        byte b = this.a;
+        boolean z2 = false;
+        Object obj = this.n;
+        Object obj2 = this.h;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        boolean z3 = this.b;
+        Object obj5 = this.d;
+        switch (b) {
+            case 0:
+                lp3 lp3Var = (lp3) obj5;
+                String str = (String) obj3;
+                String[] strArr = (String[]) obj2;
+                w05 w05Var = (w05) obj;
+                lp3Var.getClass();
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                String v0 = DictationAsr.v0((vo3) obj4, str);
+                int length = strArr.length;
+                int i = 0;
+                while (i < length) {
+                    String str2 = strArr[i];
+                    Context context = lp3Var.h;
+                    String R = lp3.R(str2);
+                    if (z3 && str2.equals(v0)) {
+                        z = true;
+                    } else {
+                        z = z2;
+                    }
+                    arrayList.add(new m7(context, R, null, this.c, z));
+                    arrayList2.add(new nx2(lp3Var, str, str2, (byte) 10));
+                    i++;
+                    z2 = false;
+                }
+                w05Var.h(arrayList, arrayList2);
+                return;
+            default:
+                l61 l61Var = (l61) obj5;
+                z71 z71Var = (z71) obj4;
+                Runnable runnable = (Runnable) obj3;
+                Context context2 = (Context) obj2;
+                iwb iwbVar = (iwb) obj;
+                l61Var.setLoading(true);
+                int i2 = this.c;
+                if (z3) {
+                    TL_account.setPrivacy setprivacy = new TL_account.setPrivacy();
+                    setprivacy.key = new TLRPC.TL_inputPrivacyKeyStatusTimestamp();
+                    setprivacy.rules.add(new TLRPC.TL_inputPrivacyValueAllowAll());
+                    ConnectionsManager.getInstance(i2).sendRequest(setprivacy, new zb5(l61Var, z71Var, runnable, (byte) 13));
+                    return;
+                }
+                TL_account.setGlobalPrivacySettings setglobalprivacysettings = new TL_account.setGlobalPrivacySettings();
+                TLRPC.GlobalPrivacySettings globalPrivacySettings = sx2.r(i2).Y;
+                setglobalprivacysettings.settings = globalPrivacySettings;
+                if (globalPrivacySettings == null) {
+                    globalPrivacySettings = new TLRPC.TL_globalPrivacySettings();
+                    setglobalprivacysettings.settings = globalPrivacySettings;
+                }
+                globalPrivacySettings.hide_read_marks = false;
+                ConnectionsManager.getInstance(i2).sendRequest(setglobalprivacysettings, new qo0(context2, iwbVar, l61Var, z71Var, runnable, (byte) 9));
+                return;
         }
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        jm jmVar = this.b;
-        if (jmVar != null) {
-            jmVar.b(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        jm jmVar = this.b;
-        if (jmVar != null) {
-            jmVar.o(this);
-        }
+    public hp3(lp3 lp3Var, vo3 vo3Var, String str, String[] strArr, int i, boolean z, w05 w05Var) {
+        this.d = lp3Var;
+        this.e = vo3Var;
+        this.f = str;
+        this.h = strArr;
+        this.c = i;
+        this.b = z;
+        this.n = w05Var;
     }
 }

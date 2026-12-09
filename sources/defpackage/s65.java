@@ -1,53 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.Wallet.c;
-public final class s65 implements Runnable, ut7 {
-    public boolean a;
-    public final yt7 b;
-    public final j86 c;
-    public final c d;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class s65 implements Runnable {
+    public final byte a;
+    public final e b;
+    public final TwoStepVerificationActivity c;
 
-    public s65(yt7 yt7Var, j86 j86Var, c cVar) {
-        this.b = yt7Var;
-        this.c = j86Var;
-        this.d = cVar;
-    }
-
-    public final void a() {
-        if (!this.a) {
-            c cVar = this.d;
-            if (cVar.e != null) {
-                ArrayList arrayList = cVar.J;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    if (((a75) obj).d) {
-                        return;
-                    }
-                }
-                run();
-            }
-        }
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yt7.e4) {
-            a();
-        }
+    public s65(e eVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = twoStepVerificationActivity;
     }
 
     @Override
     public final void run() {
-        if (this.a) {
-            return;
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(twoStepVerificationActivity);
+                return;
+            default:
+                ?? obj = new Object();
+                obj.a = true;
+                eVar.showAsSheet(twoStepVerificationActivity, obj);
+                return;
         }
-        this.a = true;
-        ul.r(this);
-        this.b.n(this, yt7.e4);
-        this.c.run();
     }
 }

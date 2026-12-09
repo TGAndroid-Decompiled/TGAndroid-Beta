@@ -1,45 +1,48 @@
 package defpackage;
-public final class tn1 implements Runnable {
-    public final byte a;
-    public final gw1 b;
-    public final o1a c;
-    public final String d;
 
-    public tn1(gw1 gw1Var, o1a o1aVar, String str, byte b) {
-        this.a = b;
-        this.b = gw1Var;
-        this.c = o1aVar;
-        this.d = str;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class tn1 implements Runnable {
+    public final byte a = 0;
+    public final kw1 b;
+    public final xi7 c;
+    public final CharSequence d;
+    public final boolean e;
+
+    public tn1(kw1 kw1Var, xi7 xi7Var, CharSequence charSequence, boolean z) {
+        this.b = kw1Var;
+        this.c = xi7Var;
+        this.d = charSequence;
+        this.e = z;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        o1a o1aVar = this.c;
-        gw1 gw1Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                o1aVar.dismiss();
-                ul.g(str);
-                h41.b0(gw1Var).i(fg6.M0(2131746010, null)).j();
-                return;
-            case 1:
-                gw1Var.getClass();
-                o1aVar.dismiss();
-                ul.g(str);
-                h41.b0(gw1Var).i(fg6.M0(2131742794, null)).j();
-                return;
-            case 2:
-                o1aVar.dismiss();
-                ul.g("@".concat(str));
-                h41.b0(gw1Var).i(fg6.M0(2131743262, null)).j();
+                this.b.B9(this.d, this.c, this.e);
                 return;
             default:
-                o1aVar.dismiss();
-                ul.g(str);
-                h41.b0(gw1Var).i(fg6.M0(2131752527, null)).j();
+                kw1 kw1Var = this.b;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, kw1Var.Da, kw1Var.getParentActivity());
+                String M0 = kh6.M0(2131689472, null);
+                de deVar = alertDialog$Builder.a;
+                deVar.S = M0;
+                String M02 = kh6.M0(2131747497, null);
+                xi7 xi7Var = this.c;
+                alertDialog$Builder.j(M02, new ug(kw1Var, xi7Var, this.d, this.e, (byte) 1));
+                alertDialog$Builder.g(kh6.M0(2131752563, null), null);
+                deVar.U = kh6.M0(2131745349, null);
+                kw1Var.showDialog(deVar);
+                xi7Var.B2 = 0;
+                xi7.e1().edit().putInt("secretWebpage2", xi7Var.B2).commit();
                 return;
         }
+    }
+
+    public tn1(kw1 kw1Var, CharSequence charSequence, xi7 xi7Var, boolean z) {
+        this.b = kw1Var;
+        this.d = charSequence;
+        this.c = xi7Var;
+        this.e = z;
     }
 }

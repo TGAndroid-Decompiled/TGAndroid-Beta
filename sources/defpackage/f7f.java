@@ -1,6 +1,14 @@
 package defpackage;
-public interface f7f {
-    boolean zza(Class cls);
+public abstract class f7f {
+    public static final cm9 a(Throwable th) {
+        th.getClass();
+        return new cm9(th);
+    }
 
-    u9f zzb(Class cls);
+    public static final void b(Object obj) {
+        if (!(obj instanceof cm9)) {
+            return;
+        }
+        throw ((cm9) obj).a;
+    }
 }

@@ -1,4 +1,20 @@
 package defpackage;
-public interface r76 extends t76 {
-    void b(u76 u76Var, k76 k76Var);
+
+import android.view.View;
+public final class r76 implements View.OnLayoutChangeListener {
+    public boolean a;
+
+    @Override
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        boolean z;
+        if (i4 - i2 > i3 - i) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z != this.a) {
+            bm.f3(new qo3(this, (byte) 23));
+            this.a = z;
+        }
+    }
 }

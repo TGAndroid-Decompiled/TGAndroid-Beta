@@ -1,58 +1,67 @@
 package defpackage;
-public abstract class ckc {
-    public static final akc a;
 
-    static {
-        akc akcVar;
-        if (zhc.e && zhc.d && !lk.a()) {
-            akcVar = new akc((byte) 1);
-        } else {
-            akcVar = new akc((byte) 0);
-        }
-        a = akcVar;
+import java.util.ArrayList;
+public final class ckc implements Runnable {
+    public final byte a;
+    public final ikc b;
+
+    public ckc(ikc ikcVar, byte b) {
+        this.a = b;
+        this.b = ikcVar;
     }
 
-    public static int a(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
-        }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (55296 <= charAt2 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) >= 65536) {
-                                i++;
-                            } else {
-                                throw new bkc(i, length2);
-                            }
-                        }
-                    }
-                    i++;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ikc ikcVar = this.b;
+        switch (b) {
+            case 0:
+                ikcVar.X0(true);
+                return;
+            case 1:
+                ikcVar.U1.setVisibility(8);
+                return;
+            case 2:
+                ikcVar.T0();
+                ikcVar.b1(true, false);
+                return;
+            case 3:
+                lo7 lo7Var = ikcVar.Q1;
+                lo7Var.b.s(kh6.M0(2131745500, null), true);
+                return;
+            case 4:
+                lo7 lo7Var2 = ikcVar.Q1;
+                lo7Var2.b.s(kh6.M0(2131749423, null), true);
+                return;
+            case 5:
+                ikcVar.T0();
+                ikcVar.b1(true, false);
+                return;
+            case 6:
+                ikcVar.U1.setVisibility(8);
+                return;
+            case 7:
+                ArrayList arrayList = ikcVar.Z1;
+                if (arrayList.isEmpty()) {
+                    arrayList.addAll(dy6.d0(ikcVar.a).j1);
+                    ikcVar.a1(true, true);
+                    return;
                 }
-                i2 += i3;
-            }
+                return;
+            case 8:
+                ikcVar.T0();
+                ikcVar.b1(true, false);
+                return;
+            case 9:
+                ikcVar.a1(true, true);
+                return;
+            case 10:
+                ikcVar.dismiss();
+                return;
+            default:
+                ikcVar.T0();
+                ikcVar.b1(true, false);
+                return;
         }
-        if (i2 >= length) {
-            return i2;
-        }
-        kuf.a(i2 + 4294967296L);
-        return 0;
     }
 }

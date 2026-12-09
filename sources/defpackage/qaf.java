@@ -1,146 +1,122 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.net.Uri;
-import android.os.ParcelFileDescriptor;
-import android.os.Process;
-import android.os.StrictMode;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.MappedByteBuffer;
-import java.nio.channels.FileChannel;
-public abstract class qaf {
-    public static boolean a(File file, Resources resources, int i) {
-        InputStream inputStream;
-        try {
-            inputStream = resources.openRawResource(i);
-        } catch (Throwable th) {
-            th = th;
-            inputStream = null;
-        }
-        try {
-            boolean b = b(file, inputStream);
-            if (inputStream != null) {
-                try {
-                    inputStream.close();
-                } catch (IOException unused) {
-                }
-            }
-            return b;
-        } catch (Throwable th2) {
-            th = th2;
-            if (inputStream != null) {
-                try {
-                    inputStream.close();
-                } catch (IOException unused2) {
-                }
-            }
-            throw th;
-        }
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
+public final class qaf extends jse implements RandomAccess {
+    public static final qaf d;
+    public Object[] b;
+    public int c;
+
+    static {
+        qaf qafVar = new qaf(0, new Object[0]);
+        d = qafVar;
+        qafVar.a = false;
     }
 
-    public static boolean b(File file, InputStream inputStream) {
-        FileOutputStream fileOutputStream;
-        StrictMode.ThreadPolicy allowThreadDiskWrites = StrictMode.allowThreadDiskWrites();
-        FileOutputStream fileOutputStream2 = null;
-        try {
-            try {
-                fileOutputStream = new FileOutputStream(file, false);
-            } catch (IOException e) {
-                e = e;
-            }
-        } catch (Throwable th) {
-            th = th;
-        }
-        try {
-            byte[] bArr = new byte[1024];
-            while (true) {
-                int read = inputStream.read(bArr);
-                if (read != -1) {
-                    fileOutputStream.write(bArr, 0, read);
-                } else {
-                    try {
-                        break;
-                    } catch (IOException unused) {
-                    }
-                }
-            }
-            fileOutputStream.close();
-            StrictMode.setThreadPolicy(allowThreadDiskWrites);
-            return true;
-        } catch (IOException e2) {
-            e = e2;
-            fileOutputStream2 = fileOutputStream;
-            Log.e("TypefaceCompatUtil", "Error copying resource contents to temp file: " + e.getMessage());
-            if (fileOutputStream2 != null) {
-                try {
-                    fileOutputStream2.close();
-                } catch (IOException unused2) {
-                }
-            }
-            StrictMode.setThreadPolicy(allowThreadDiskWrites);
-            return false;
-        } catch (Throwable th2) {
-            th = th2;
-            fileOutputStream2 = fileOutputStream;
-            if (fileOutputStream2 != null) {
-                try {
-                    fileOutputStream2.close();
-                } catch (IOException unused3) {
-                }
-            }
-            StrictMode.setThreadPolicy(allowThreadDiskWrites);
-            throw th;
-        }
+    public qaf(int i, Object[] objArr) {
+        this.b = objArr;
+        this.c = i;
     }
 
-    public static File c(Context context) {
-        File cacheDir = context.getCacheDir();
-        if (cacheDir == null) {
-            return null;
-        }
-        String str = ".font" + Process.myPid() + "-" + Process.myTid() + "-";
-        for (int i = 0; i < 100; i++) {
-            File file = new File(cacheDir, to9.k(i, str));
-            if (file.createNewFile()) {
-                return file;
+    @Override
+    public final void add(int i, Object obj) {
+        int i2;
+        h();
+        if (i >= 0 && i <= (i2 = this.c)) {
+            Object[] objArr = this.b;
+            if (i2 < objArr.length) {
+                System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
+            } else {
+                Object[] objArr2 = new Object[j07.y(i2, 3, 2, 1)];
+                System.arraycopy(objArr, 0, objArr2, 0, i);
+                System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
+                this.b = objArr2;
             }
+            this.b[i] = obj;
+            this.c++;
+            ((AbstractList) this).modCount++;
+            return;
         }
+        hu3.g(j(i));
+    }
+
+    @Override
+    public final Object get(int i) {
+        i(i);
+        return this.b[i];
+    }
+
+    public final void i(int i) {
+        if (i >= 0 && i < this.c) {
+            return;
+        }
+        hu3.g(j(i));
+    }
+
+    public final String j(int i) {
+        int i2 = this.c;
+        StringBuilder sb = new StringBuilder(35);
+        sb.append("Index:");
+        sb.append(i);
+        sb.append(", Size:");
+        sb.append(i2);
+        return sb.toString();
+    }
+
+    @Override
+    public final Object remove(int i) {
+        int i2;
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override
+    public final int size() {
+        return this.c;
+    }
+
+    @Override
+    public final g3f zza(int i) {
+        if (i >= this.c) {
+            return new qaf(this.c, Arrays.copyOf(this.b, i));
+        }
+        mc8.i();
         return null;
     }
 
-    public static MappedByteBuffer d(Context context, Uri uri) {
-        ParcelFileDescriptor openFileDescriptor;
-        try {
-            openFileDescriptor = context.getContentResolver().openFileDescriptor(uri, "r", null);
-        } catch (IOException unused) {
+    @Override
+    public final boolean add(Object obj) {
+        h();
+        int i = this.c;
+        Object[] objArr = this.b;
+        if (i == objArr.length) {
+            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
+            this.b = objArr;
         }
-        if (openFileDescriptor == null) {
-            if (openFileDescriptor != null) {
-                openFileDescriptor.close();
-                return null;
-            }
-            return null;
-        }
-        FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
-        try {
-            FileChannel channel = fileInputStream.getChannel();
-            MappedByteBuffer map = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
-            fileInputStream.close();
-            openFileDescriptor.close();
-            return map;
-        } catch (Throwable th) {
-            try {
-                fileInputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
-        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

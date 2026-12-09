@@ -1,16 +1,29 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class udd implements ydd, IInterface {
-    public final IBinder a;
+import android.os.BadParcelableException;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class udd {
+    public static final int a = 0;
 
-    public udd(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        udd.class.getClassLoader();
     }
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(op9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 }

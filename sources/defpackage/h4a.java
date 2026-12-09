@@ -1,20 +1,48 @@
 package defpackage;
 
-import android.app.Activity;
-public final class h4a extends nj5 {
-    public final el3 f0;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class h4a implements TextView.OnEditorActionListener {
+    public final g4a a;
+    public final int b;
+    public final TLRPC.Reaction c;
+    public final de[] d;
+    public final View e;
 
-    public h4a(el3 el3Var, ce9 ce9Var, Activity activity, int i) {
-        super(ce9Var, activity, i);
-        this.f0 = el3Var;
+    public h4a(g4a g4aVar, int i, TLRPC.Reaction reaction, de[] deVarArr, View view) {
+        this.a = g4aVar;
+        this.b = i;
+        this.c = reaction;
+        this.d = deVarArr;
+        this.e = view;
     }
 
     @Override
-    public final void O(boolean z) {
-        super.O(z);
-        d4a d4aVar = this.f0.v0;
-        d4aVar.e(false, z);
-        d4aVar.d.setText(fg6.M0(2131747846, null));
-        d4aVar.e.setVisibility(8);
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
+        }
+        g4a g4aVar = this.a;
+        String obj = g4aVar.getText().toString();
+        if (obj.length() > 12) {
+            bm.C3(g4aVar);
+            return true;
+        }
+        xi7.s1(this.b).x4(bd9.d(this.c), obj);
+        de[] deVarArr = this.d;
+        de deVar = deVarArr[0];
+        if (deVar != null) {
+            deVar.dismiss();
+        }
+        if (deVarArr[0] == m4a.I) {
+            m4a.I = null;
+        }
+        View view = this.e;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

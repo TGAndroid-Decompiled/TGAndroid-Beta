@@ -1,11 +1,17 @@
 package defpackage;
-public enum i4c extends m4c {
+public enum i4c extends g5c {
     public i4c() {
-        super("ScriptData", 5);
+        super("CharacterReferenceInRcdata", 3);
     }
 
     @Override
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        m4c.d(w1cVar, pl1Var, this, m4c.G);
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        int[] c = q2cVar.c(null, false);
+        if (c == null) {
+            q2cVar.f('&');
+        } else {
+            q2cVar.h(new String(c, 0, c.length));
+        }
+        q2cVar.c = g5c.c;
     }
 }

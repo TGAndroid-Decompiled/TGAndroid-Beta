@@ -1,120 +1,154 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.utils.recorder.audio.c;
-public final class z30 implements Runnable {
+import android.app.Activity;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ProfileActivity;
+public final class z30 implements DialogInterface.OnClickListener {
     public final byte a;
-    public final long b;
-    public final long c;
-    public final Object d;
+    public final Object b;
 
-    public z30(Object obj, long j, long j2, byte b) {
+    public z30(Object obj, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        hhc hhcVar;
-        switch (this.a) {
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        m40 m40Var;
+        String str;
+        byte b = this.a;
+        int i2 = 0;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                k40 k40Var = (k40) this.d;
-                long j = this.b;
-                long j2 = this.c;
-                if (k40Var.G == 7) {
-                    long j3 = ((j - j2) * 48000) / 1000;
-                    k40Var.p = j3;
-                    k40Var.r = 0L;
-                    k40Var.s = k40.r(j3);
-                    k40Var.i();
-                    return;
+                ix9 ix9Var = (ix9) obj;
+                ix9Var.getClass();
+                u64 u64Var = xqd.b;
+                if (i == 0) {
+                    m40Var = m40.a;
+                } else {
+                    m40Var = m40.b;
                 }
+                u64Var.b(m40Var);
+                ((a40) ix9Var.c).g(2);
                 return;
             case 1:
-                long j4 = this.b;
-                long j5 = this.c;
-                k40 k40Var2 = (k40) ((p30) this.d).c;
-                if (j4 == k40Var2.o) {
-                    k40Var2.n = null;
-                    k40Var2.p += j5;
-                    k40Var2.q = 0L;
-                    k40Var2.i.removeCallbacks(k40Var2.D);
-                    int i = k40Var2.G;
-                    if (i == 10) {
-                        k40Var2.c();
-                        k40Var2.t();
-                        k40Var2.l("cancelled");
-                        return;
-                    } else if (i == 9) {
-                        k40Var2.c();
-                        k40Var2.t();
-                        return;
-                    } else if (k40Var2.v) {
-                        k40Var2.v = false;
-                        k40Var2.i();
-                        return;
-                    } else if (i == 4) {
-                        i40 i40Var = k40Var2.z;
-                        if (i40Var == null) {
-                            k40Var2.g(new IllegalStateException("Output generation is missing"));
+                bm3 bm3Var = (bm3) obj;
+                if (i == 0) {
+                    ml7 messagesStorage = bm3Var.getMessagesStorage();
+                    messagesStorage.a.b(new cj7(messagesStorage, 1, (byte) 3));
+                    return;
+                } else if (i != 1 || bm3Var.f0 == null) {
+                    return;
+                } else {
+                    while (true) {
+                        am3[] am3VarArr = bm3Var.f0;
+                        if (i2 < am3VarArr.length) {
+                            am3 am3Var = am3VarArr[i2];
+                            if (am3Var.s == 0 && am3Var.getVisibility() == 0) {
+                                yh3 m3 = bm3.m3(bm3Var.f0[i2]);
+                                xl3 xl3Var = bm3Var.f0[i2].a;
+                                int i3 = xl3.D3;
+                                xl3Var.J1(true, m3);
+                            }
+                            i2++;
+                        } else {
                             return;
                         }
-                        long j6 = k40Var2.j();
-                        k40Var2.r = 0L;
-                        k40Var2.s = j6;
-                        k40Var2.j.execute(new c(k40Var2, i40Var, (byte) 1));
+                    }
+                }
+                break;
+            case 2:
+                mn6 mn6Var = (mn6) obj;
+                if (i == 0) {
+                    o21.a = !o21.a;
+                    a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", o21.a).commit();
+                    m41 b0 = m41.b0(mn6Var.h0);
+                    if (o21.a) {
+                        str = "Logs enabled.";
+                    } else {
+                        str = "Logs disabled.";
+                    }
+                    b0.Q(2131623982, 36, str).j();
+                    if (o21.a) {
+                        js8.q(a.s, new StringBuilder("app start time = "));
+                        try {
+                            mf4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
+                            return;
+                        } catch (Exception e) {
+                            mf4.g(e, true);
+                            return;
+                        }
+                    }
+                    return;
+                }
+                ProfileActivity.w3(mn6Var.h0.getParentActivity(), false);
+                return;
+            case 3:
+                w88 w88Var = (w88) obj;
+                if (i == 0) {
+                    w88Var.x = "male";
+                    w88Var.Z[4].setText(kh6.M0(2131747174, null));
+                    return;
+                } else if (i == 1) {
+                    w88Var.x = "female";
+                    w88Var.Z[4].setText(kh6.M0(2131747235, null));
+                    return;
+                } else {
+                    return;
+                }
+            case 4:
+                ((VoIPService) obj).lambda$toggleSpeakerphoneOrShowRouteSheet$90(dialogInterface, i);
+                return;
+            default:
+                ao2 ao2Var = (ao2) obj;
+                y4d y4dVar = (y4d) ao2Var.e;
+                Activity activity = (Activity) ao2Var.c;
+                try {
+                    if (i == 0) {
+                        try {
+                            Intent intent = new Intent("android.media.action.IMAGE_CAPTURE");
+                            File r0 = bm.r0(null, false);
+                            if (r0 != null) {
+                                if (Build.VERSION.SDK_INT >= 24) {
+                                    a.d();
+                                    intent.putExtra("output", FileProvider.c(activity, "org.telegram.messenger.beta.provider", r0));
+                                    intent.addFlags(2);
+                                    intent.addFlags(1);
+                                } else {
+                                    intent.putExtra("output", Uri.fromFile(r0));
+                                }
+                                ao2Var.b = r0.getAbsolutePath();
+                            }
+                            activity.startActivityForResult(intent, 10);
+                            return;
+                        } catch (Exception e2) {
+                            mf4.g(e2, true);
+                            return;
+                        }
+                    } else if (i == 1) {
+                        ao2Var.C();
+                        return;
+                    } else if (i == 2) {
+                        y4dVar.a();
+                        return;
+                    } else if (i == 3) {
+                        y4dVar.b(null, null, false);
                         return;
                     } else {
                         return;
                     }
-                }
-                return;
-            case 2:
-                ((za2) this.d).j0(this.b, this.c);
-                return;
-            case 3:
-                long j7 = this.b;
-                ((ip3) this.d).l(j7, Math.max(120L, this.c - j7));
-                return;
-            case 4:
-                qh7 qh7Var = (qh7) this.d;
-                long j8 = this.b;
-                long j9 = this.c;
-                qm6 qm6Var = qh7Var.L1;
-                HashMap hashMap = qh7Var.N1;
-                if (j8 != 0) {
-                    String str = j9 + "_" + j8;
-                    jh7 jh7Var = (jh7) hashMap.get(str);
-                    if (jh7Var != null) {
-                        qh7Var.P(jh7Var);
-                        qh7Var.M1.remove(jh7Var);
-                        hashMap.remove(str);
-                        return;
-                    }
+                } catch (Exception e3) {
+                    mf4.g(e3, true);
                     return;
                 }
-                jh7 jh7Var2 = (jh7) qm6Var.f(j9);
-                if (jh7Var2 != null) {
-                    qh7Var.P(jh7Var2);
-                    qh7Var.K1.remove(jh7Var2);
-                    qm6Var.l(j9);
-                    return;
-                }
-                return;
-            default:
-                w5d w5dVar = (w5d) this.d;
-                long j10 = this.b;
-                long j11 = this.c;
-                w5dVar.h = j10;
-                w5dVar.n = j11;
-                ya yaVar = w5dVar.a;
-                if (yaVar != null && (hhcVar = yaVar.h3) != null && yaVar.H) {
-                    hhcVar.O(true);
-                    return;
-                }
-                return;
         }
     }
 }

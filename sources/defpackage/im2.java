@@ -1,92 +1,43 @@
 package defpackage;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class im2 implements ActionMode.Callback {
-    public final byte a;
-    public final EditTextBoldCursor b;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class im2 extends CharacterStyle {
+    public final String a;
+    public final String b;
+    public final float c;
+    public final boolean d;
 
-    public im2(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
-    }
-
-    @Override
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        vl2 vl2Var;
-        ClipboardManager clipboardManager;
-        ClipData primaryClip;
+    public im2(String str, String str2, boolean z) {
+        int length;
         int i;
-        switch (this.a) {
-            case 0:
-                jm2 jm2Var = (jm2) this.b;
-                if (menuItem.getItemId() == 16908322) {
-                    if (jm2Var.getParent() instanceof vl2) {
-                        vl2Var = (vl2) jm2Var.getParent();
-                    } else {
-                        vl2Var = null;
-                    }
-                    if (vl2Var != null && (clipboardManager = (ClipboardManager) jm2Var.getContext().getSystemService(ClipboardManager.class)) != null && (primaryClip = clipboardManager.getPrimaryClip()) != null) {
-                        String charSequence = primaryClip.getItemAt(0).getText().toString();
-                        try {
-                            i = Integer.parseInt(charSequence);
-                        } catch (Exception unused) {
-                            i = -1;
-                        }
-                        if (i > 0) {
-                            vl2Var.c(charSequence, true);
-                        }
-                    }
-                    jm2Var.m();
-                }
-                return true;
-            default:
-                return false;
+        this.d = z;
+        this.a = str;
+        this.b = str2;
+        if (str2 == null) {
+            length = 0;
+        } else {
+            length = str2.length();
         }
+        zu8 zu8Var = lm2.a;
+        if (length > 120) {
+            i = 5;
+        } else if (length > 50) {
+            i = 3;
+        } else {
+            i = 2;
+        }
+        this.c = i;
     }
 
     @Override
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                menu.add(0, 16908322, 0, 17039371);
-                return true;
-            default:
-                return true;
+    public final void updateDrawState(TextPaint textPaint) {
+        if (this.d) {
+            textPaint.setTextSize(bm.M(bna.R0 - this.c));
         }
-    }
-
-    @Override
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                if (((en9) this.b).length() != 0) {
-                    return false;
-                }
-                for (int size = menu.size() - 1; size >= 0; size--) {
-                    int itemId = menu.getItem(size).getItemId();
-                    if (itemId != 16908322 && itemId != 16908337) {
-                        menu.removeItem(itemId);
-                    }
-                }
-                return true;
-        }
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
+        textPaint.setColor(nwb.x0(null, nwb.Vc, false));
+        textPaint.setTypeface(Typeface.MONOSPACE);
+        textPaint.setUnderlineText(false);
     }
 }

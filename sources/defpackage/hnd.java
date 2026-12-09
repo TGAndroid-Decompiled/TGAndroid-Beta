@@ -1,41 +1,79 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class hnd extends c4 {
-    public static final Parcelable.Creator<hnd> CREATOR = new pmd((byte) 6);
-    public final smd a;
-    public final smd b;
+import java.util.Map;
+public final class hnd extends n3 {
+    public final Object b;
+    public int c;
+    public final lr2 d;
 
-    public hnd(smd smdVar, smd smdVar2) {
-        this.a = smdVar;
-        this.b = smdVar2;
+    public hnd(lr2 lr2Var, int i) {
+        super((byte) 1, false);
+        this.d = lr2Var;
+        Object[] objArr = lr2Var.d;
+        objArr.getClass();
+        this.b = objArr[i];
+        this.c = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        lr2 lr2Var = this.d;
+        if (i != -1 && i < lr2Var.size()) {
+            int i2 = this.c;
+            Object[] objArr = lr2Var.d;
+            objArr.getClass();
+            if (iif.a(obj, objArr[i2])) {
+                return;
+            }
         }
-        if (!(obj instanceof hnd)) {
-            return false;
-        }
-        hnd hndVar = (hnd) obj;
-        if (we1.d(this.a, hndVar.a) && we1.d(this.b, hndVar.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+        Object obj2 = lr2.w;
+        this.c = lr2Var.x(obj);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.k(parcel, 2, this.a, i);
-        u6f.k(parcel, 3, this.b, i);
-        u6f.s(parcel, r);
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override
+    public final Object getValue() {
+        lr2 lr2Var = this.d;
+        Map n = lr2Var.n();
+        if (n != null) {
+            return n.get(this.b);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        Object[] objArr = lr2Var.e;
+        objArr.getClass();
+        return objArr[i];
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        lr2 lr2Var = this.d;
+        Map n = lr2Var.n();
+        Object obj2 = this.b;
+        if (n != null) {
+            return n.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            lr2Var.put(obj2, obj);
+            return null;
+        }
+        Object[] objArr = lr2Var.e;
+        objArr.getClass();
+        Object obj3 = objArr[i];
+        int i2 = this.c;
+        Object[] objArr2 = lr2Var.e;
+        objArr2.getClass();
+        objArr2[i2] = obj;
+        return obj3;
     }
 }

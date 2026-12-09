@@ -1,29 +1,17 @@
 package defpackage;
-
-import android.content.DialogInterface;
-public final class le7 implements DialogInterface.OnCancelListener {
+public final class le7 implements Runnable {
     public final byte a;
-    public final qh7 b;
-    public final int c;
+    public final Object b;
+    public final Object c;
 
-    public le7(qh7 qh7Var, int i, byte b) {
+    public le7(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = qh7Var;
-        this.c = i;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.c;
-        qh7 qh7Var = this.b;
-        switch (b) {
-            case 0:
-                qh7Var.getConnectionsManager().cancelRequest(i, true);
-                return;
-            default:
-                qh7Var.getConnectionsManager().cancelRequest(i, true);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.le7.run():void");
     }
 }

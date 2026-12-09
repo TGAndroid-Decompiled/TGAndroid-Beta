@@ -1,45 +1,54 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class ntd {
-    public static final int a = 0;
+import java.util.Iterator;
+import java.util.Map;
+public final class ntd extends zqd {
+    public final transient dld h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    static {
-        ntd.class.getClassLoader();
+    public ntd(dld dldVar, Object[] objArr) {
+        super((byte) 1);
+        this.h = dldVar;
+        this.n = objArr;
+        this.r = true;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        return false;
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
+    @Override
+    public final int h(Object[] objArr) {
+        mqd mqdVar = this.f;
+        if (mqdVar == null) {
+            mqdVar = new jtd(this);
+            this.f = mqdVar;
         }
-        throw new BadParcelableException(to9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+        return mqdVar.h(objArr);
     }
 
-    public static void c(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
+    @Override
+    public final Iterator iterator() {
+        mqd mqdVar = this.f;
+        if (mqdVar == null) {
+            mqdVar = new jtd(this);
+            this.f = mqdVar;
         }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
+        return mqdVar.listIterator(0);
     }
 
-    public static void d(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

@@ -1,90 +1,67 @@
 package defpackage;
 
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import org.telegram.tgnet.TLRPC;
-public final class he implements td, Continuation, ch7 {
+import android.view.animation.Animation;
+public final class he implements Animation.AnimationListener {
     public final byte a;
-    public final Runnable b;
+    public final Object b;
 
-    public he(Runnable runnable, byte b) {
+    public he(Object obj, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = obj;
     }
 
     @Override
-    public final boolean b(TLRPC.TL_error tL_error) {
+    public final void onAnimationEnd(Animation animation) {
         byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 9:
-                runnable.run();
-                return true;
-            case 10:
-                runnable.run();
-                return true;
-            case 11:
-                runnable.run();
-                return true;
-            case 12:
-                runnable.run();
-                return true;
-            case 13:
-                runnable.run();
-                return true;
-            default:
-                runnable.run();
-                return true;
-        }
-    }
-
-    @Override
-    public final void r(wd wdVar, int i) {
-        byte b = this.a;
-        Runnable runnable = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                runnable.run();
+                ((je) obj).o1.setAlpha(0.0f);
                 return;
             case 1:
-                runnable.run();
+                ((tp4) obj).f.post(new ok4(this, (byte) 8));
                 return;
-            case 2:
-                runnable.run();
-                return;
-            case 3:
-                wdVar.dismiss();
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 4:
-                runnable.run();
-                return;
-            case 5:
-                runnable.run();
-                return;
-            case 6:
             default:
-                runnable.run();
-                return;
-            case 7:
-                runnable.run();
-                return;
-            case 8:
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
+                p17 p17Var = ((n17) obj).x;
+                p17Var.P = false;
+                p17Var.o();
                 return;
         }
     }
 
     @Override
-    public final Object then(Task task) {
-        this.b.run();
-        return Tasks.forResult(null);
+    public final void onAnimationRepeat(Animation animation) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onAnimationStart(Animation animation) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return;
+            case 1:
+                tp4 tp4Var = (tp4) obj;
+                tp4Var.i.setEnabled(false);
+                tp4Var.g.setVisibility(0);
+                tp4Var.h.setVisibility(0);
+                return;
+            default:
+                ((n17) obj).x.P = true;
+                return;
+        }
+    }
+
+    private final void a(Animation animation) {
+    }
+
+    private final void b(Animation animation) {
+    }
+
+    private final void c(Animation animation) {
+    }
+
+    private final void d(Animation animation) {
     }
 }

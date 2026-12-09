@@ -1,43 +1,41 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class c59 implements Parcelable {
-    c59 EF5;
-    public static final c59[] a = {new Enum("PUBLIC_KEY", 0)};
-    public static final Parcelable.Creator<c59> CREATOR = new pmd((byte) 1);
+import java.io.ByteArrayOutputStream;
+import java.util.HashMap;
+public final class c59 implements y54 {
+    public final HashMap a;
+    public final HashMap b;
 
-    public static c59 a(String str) {
-        c59[] values;
-        for (c59 c59Var : values()) {
-            c59Var.getClass();
-            if (str.equals("public-key")) {
-                return c59Var;
-            }
+    public c59() {
+        this.a = new HashMap();
+        this.b = new HashMap();
+    }
+
+    @Override
+    public final y54 a(Class cls, sy7 sy7Var) {
+        this.a.put(cls, sy7Var);
+        this.b.remove(cls);
+        return this;
+    }
+
+    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
+        HashMap hashMap = this.b;
+        HashMap hashMap2 = this.a;
+        b59 b59Var = new b59(byteArrayOutputStream, hashMap2, hashMap);
+        if (obj == null) {
+            return;
         }
-        throw new Exception(xg4.y("PublicKeyCredentialType ", str, " not supported"));
+        sy7 sy7Var = (sy7) hashMap2.get(obj.getClass());
+        if (sy7Var != null) {
+            sy7Var.a(obj, b59Var);
+            return;
+        }
+        Class<?> cls = obj.getClass();
+        throw new RuntimeException("No encoder for " + cls);
     }
 
-    public static c59 valueOf(String str) {
-        return (c59) Enum.valueOf(c59.class, str);
-    }
-
-    public static c59[] values() {
-        return (c59[]) a.clone();
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return "public-key";
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString("public-key");
+    public c59(HashMap hashMap, HashMap hashMap2) {
+        this.a = hashMap;
+        this.b = hashMap2;
     }
 }

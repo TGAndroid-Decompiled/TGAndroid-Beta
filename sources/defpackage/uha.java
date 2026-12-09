@@ -1,29 +1,33 @@
 package defpackage;
+public final class uha {
+    public final aia a;
+    public final qs b;
 
-import org.telegram.ui.SessionsActivity;
-public final class uha implements Runnable {
-    public final byte a;
-    public final SessionsActivity b;
-    public final boolean c;
-
-    public uha(SessionsActivity sessionsActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
-        this.c = z;
+    public uha(aia aiaVar, qs qsVar) {
+        this.a = aiaVar;
+        this.b = qsVar;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                sessionsActivity.p0(z);
-                return;
-            default:
-                sessionsActivity.p0(z);
-                return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof uha) {
+                uha uhaVar = (uha) obj;
+                if (!this.a.equals(uhaVar.a) || !this.b.equals(uhaVar.b)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode();
+        return this.b.hashCode() + ((hashCode + (s74.SESSION_START.hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "SessionEvent(eventType=" + s74.SESSION_START + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

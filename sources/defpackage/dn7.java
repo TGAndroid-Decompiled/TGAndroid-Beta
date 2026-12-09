@@ -1,43 +1,69 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class dn7 implements View.OnClickListener {
-    public final byte a;
-    public final in7 b;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class dn7 extends kwe implements ScheduledFuture, qd6, Future {
+    public final u2 b;
+    public final ScheduledFuture c;
 
-    public dn7(in7 in7Var, byte b) {
-        this.a = b;
-        this.b = in7Var;
+    public dn7(u2 u2Var, ScheduledFuture scheduledFuture) {
+        this.b = u2Var;
+        this.c = scheduledFuture;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        in7 in7Var = this.b;
-        switch (b) {
-            case 0:
-                hn7 hn7Var = in7Var.h2;
-                HashSet hashSet = in7Var.U1;
-                if (hashSet.size() != 0 && hn7Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    for (TLRPC.User user : in7Var.Z1.values()) {
-                        if (hashSet.contains(Long.valueOf(user.id))) {
-                            arrayList.add(Long.valueOf(user.id));
-                        }
-                    }
-                    hn7Var.a(arrayList);
-                    in7Var.dismiss();
-                    return;
-                }
-                return;
-            default:
-                in7Var.U1.clear();
-                in7Var.P1.d.b(true);
-                in7Var.W0(true, false);
-                return;
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
+    }
+
+    @Override
+    public final boolean cancel(boolean z) {
+        boolean e = e(z);
+        if (e) {
+            this.c.cancel(z);
         }
+        return e;
+    }
+
+    @Override
+    public final int compareTo(Delayed delayed) {
+        return this.c.compareTo(delayed);
+    }
+
+    @Override
+    public final Object d() {
+        return this.b;
+    }
+
+    public final boolean e(boolean z) {
+        return this.b.cancel(z);
+    }
+
+    @Override
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.c.getDelay(timeUnit);
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return this.b.isCancelled();
+    }
+
+    @Override
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

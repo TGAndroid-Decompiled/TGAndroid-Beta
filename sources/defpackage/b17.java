@@ -1,25 +1,17 @@
 package defpackage;
-
-import android.os.Bundle;
 public final class b17 {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final Bundle e;
+    public final Object a;
+    public final byte b;
 
-    public b17(a17 a17Var) {
-        Bundle bundle;
-        this.a = a17Var.a;
-        this.b = a17Var.b;
-        this.c = a17Var.c;
-        this.d = a17Var.d;
-        Bundle bundle2 = a17Var.e;
-        if (bundle2 == null) {
-            bundle = Bundle.EMPTY;
+    public b17(Object obj) {
+        this.a = obj;
+        if (obj instanceof String) {
+            this.b = (byte) 1;
+        } else if (obj instanceof b27) {
+            this.b = (byte) 2;
         } else {
-            bundle = new Bundle(bundle2);
+            mc8.i();
+            throw null;
         }
-        this.e = bundle;
     }
 }

@@ -21,10 +21,10 @@ public final class z extends FrameLayout {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        gw1 gw1Var = this.a.k4;
-        if (gw1Var != null) {
-            gw1Var.i6();
-            UndoView undoView = gw1Var.N3;
+        kw1 kw1Var = this.a.k4;
+        if (kw1Var != null) {
+            kw1Var.i6();
+            UndoView undoView = kw1Var.N3;
             if (undoView != null && undoView.getVisibility() == 0) {
                 canvas.save();
                 View view = (View) undoView.getParent();
@@ -55,10 +55,10 @@ public final class z extends FrameLayout {
                 photoViewer.R.e(false);
             }
             if (photoViewer.K0()) {
-                photoViewer.y(true);
+                photoViewer.z(true);
                 return false;
-            } else if (ty2.e().E) {
-                ty2.e().c();
+            } else if (yy2.e().E) {
+                yy2.e().c();
                 return false;
             } else {
                 PhotoViewer.r0().B(true, false);
@@ -75,7 +75,7 @@ public final class z extends FrameLayout {
 
     @Override
     public final void draw(Canvas canvas) {
-        Drawable[] drawableArr = PhotoViewer.e9;
+        Drawable[] drawableArr = PhotoViewer.f9;
         super.draw(canvas);
     }
 
@@ -139,7 +139,7 @@ public final class z extends FrameLayout {
             }
             CheckBox checkBox = photoViewer.O0;
             if (checkBox != null) {
-                checkBox.post(new k58(this, (byte) 29));
+                checkBox.post(new mk8(this, (byte) 3));
             }
         }
         if (photoViewer.T5) {
@@ -153,12 +153,12 @@ public final class z extends FrameLayout {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         PhotoViewer photoViewer = this.a;
-        if (!photoViewer.s && ul.y) {
-            int i3 = ul.q.y;
+        if (!photoViewer.s && bm.y) {
+            int i3 = bm.q.y;
             if (size2 > i3) {
                 size2 = i3;
             }
-            size2 += ul.m;
+            size2 += bm.m;
         }
         setMeasuredDimension(size, size2);
         int i4 = size2 - photoViewer.t2.bottom;

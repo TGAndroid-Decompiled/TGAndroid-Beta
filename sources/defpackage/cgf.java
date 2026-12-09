@@ -1,3 +1,3 @@
 package defpackage;
-public final class cgf extends hcd {
+public abstract class cgf {
 }

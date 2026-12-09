@@ -1,164 +1,151 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class lh5 extends e implements ut7 {
-    public kh5 a;
-    public ce9 b;
-    public j54 c;
-    public long d;
+public final class lh5 {
+    public float a;
+    public float b;
+    public float c;
     public boolean e;
-    public TLRPC.TL_chatInviteExported f;
+    public final pl0 f;
+    public final pl0 g;
     public boolean h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
+    public byte i;
+    public float d = 0.0f;
+    public float j = 0.0f;
 
-    public final void Z(boolean z) {
-        this.e = true;
-        TLRPC.TL_messages_exportChatInvite tL_messages_exportChatInvite = new TLRPC.TL_messages_exportChatInvite();
-        tL_messages_exportChatInvite.peer = getMessagesController().j1(-this.d);
-        ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_exportChatInvite, new w91((byte) 5, this, z)), this.classGuid);
-        kh5 kh5Var = this.a;
-        if (kh5Var != null) {
-            kh5Var.f();
-        }
+    public lh5(int i, int i2) {
+        pl0 pl0Var = new pl0(6);
+        this.f = pl0Var;
+        pl0 pl0Var2 = new pl0(8);
+        this.g = pl0Var2;
+        float f = i;
+        pl0Var.a = f;
+        float f2 = i2;
+        pl0Var.b = f2;
+        pl0Var2.a = f;
+        pl0Var2.b = f2;
+        pl0Var.b();
+        pl0Var2.b();
+        int i3 = nwb.fh;
+        pl0Var.d.setColor(vo2.o(nwb.x0(null, i3, false), 38));
+        pl0Var2.d.setColor(vo2.o(nwb.x0(null, i3, false), 38));
     }
 
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(svb.G6));
-        hashSet.add(Integer.valueOf(svb.B6));
-        hashSet.add(Integer.valueOf(svb.b7));
-        hashSet.add(Integer.valueOf(svb.d7));
-        hashSet.add(Integer.valueOf(svb.i6));
-        hashSet.add(Integer.valueOf(svb.t8));
-        hashSet.add(Integer.valueOf(svb.A8));
-        hashSet.add(Integer.valueOf(svb.v8));
-        hashSet.add(Integer.valueOf(svb.s8));
-        hashSet.add(Integer.valueOf(svb.d6));
-    }
-
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(fg6.M0(2131748896, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new jp2(this, (byte) 25));
-        this.a = new kh5(this, context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        j54 j54Var = new j54(context, null);
-        this.c = j54Var;
-        j54Var.b();
-        ce9 ce9Var = new ce9(context, null);
-        this.b = ce9Var;
-        ce9Var.y1();
-        this.b.setSectionsDrawBackground(true);
-        this.b.setLayoutManager(new l96(1, false));
-        this.b.setEmptyView(this.c);
-        this.b.setVerticalScrollBarEnabled(false);
-        frameLayout.addView(this.b, n0f.e(-1, -1, 51));
-        frameLayout.addView(this.c, n0f.e(-1, -1, 51));
-        this.b.setAdapter(this.a);
-        this.b.setOnItemClickListener(new hk4(this, (byte) 3));
-        return this.fragmentView;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        long j = this.d;
-        if (i == yt7.V) {
-            int intValue = ((Integer) objArr[1]).intValue();
-            if (((TLRPC.ChatFull) objArr[0]).id == j && intValue == this.classGuid) {
-                TLRPC.TL_chatInviteExported tL_chatInviteExported = (TLRPC.TL_chatInviteExported) getMessagesController().r.f(j);
-                this.f = tL_chatInviteExported;
-                if (tL_chatInviteExported == null) {
-                    Z(false);
-                    return;
+    public final void a(Canvas canvas, float f, float f2, View view) {
+        int i;
+        pl0 pl0Var = this.f;
+        Paint paint = pl0Var.d;
+        if (be6.e(512)) {
+            float f3 = (this.a * 0.4f) + 0.8f;
+            if (this.e || this.d != 0.0f) {
+                canvas.save();
+                float interpolation = t63.f.getInterpolation(this.d) * f3;
+                canvas.scale(interpolation, interpolation, f, f2);
+                if (!this.h) {
+                    byte b = this.i;
+                    float f4 = this.j;
+                    if (b != 1) {
+                        if (f4 != 1.0f) {
+                            float f5 = f4 + 0.10666667f;
+                            this.j = f5;
+                            if (f5 > 1.0f) {
+                                this.j = 1.0f;
+                            }
+                        }
+                    } else if (f4 != 0.0f) {
+                        float f6 = f4 - 0.10666667f;
+                        this.j = f6;
+                        if (f6 < 0.0f) {
+                            this.j = 0.0f;
+                        }
+                    }
+                    int x0 = nwb.x0(null, nwb.fh, false);
+                    if (this.i == 2) {
+                        i = nwb.hh;
+                    } else {
+                        i = nwb.eh;
+                    }
+                    paint.setColor(vo2.o(vo2.f(this.j, x0, nwb.x0(null, i, false)), 38));
                 }
-                this.e = false;
-                kh5 kh5Var = this.a;
-                if (kh5Var != null) {
-                    kh5Var.f();
-                }
+                pl0Var.e(this.a, 1.0f);
+                pl0Var.a(f, f2, canvas, paint);
+                float f7 = this.a;
+                pl0 pl0Var2 = this.g;
+                pl0Var2.e(f7, 1.0f);
+                pl0Var2.a(f, f2, canvas, paint);
+                canvas.restore();
+            }
+            if (this.d != 0.0f) {
+                view.invalidate();
             }
         }
     }
 
-    @Override
-    public final ce9 getListViewForSimpleGlass() {
-        return this.b;
+    public final float b() {
+        float interpolation = t63.g.getInterpolation(this.d);
+        return bh4.A(1.0f, interpolation, 1.0f, ((this.a * 0.2f) + 0.9f) * interpolation);
     }
 
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new swb(this.c, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (rwb) null, svb.h6));
-        return arrayList;
+    public final void c(double d) {
+        float f = ((float) d) / 80.0f;
+        float f2 = 0.0f;
+        if (!this.e) {
+            f = 0.0f;
+        }
+        if (f > 1.0f) {
+            f2 = 1.0f;
+        } else if (f >= 0.0f) {
+            f2 = f;
+        }
+        this.b = f2;
+        this.c = (f2 - this.a) / 200.0f;
     }
 
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        super.onFragmentCreate();
-        yt7.f(this.currentAccount).b(this, yt7.V);
-        getMessagesController().e3(this.classGuid, this.d, true);
-        this.e = true;
+    public final void d(int i) {
         this.h = true;
-        this.n = 2;
-        this.r = 3;
-        this.s = 4;
-        this.x = 6;
-        this.w = 5;
-        return true;
+        this.f.d.setColor(i);
     }
 
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        yt7.f(this.currentAccount).n(this, yt7.V);
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        kh5 kh5Var = this.a;
-        if (kh5Var != null) {
-            kh5Var.f();
+    public final void e(View view, boolean z) {
+        if (this.e != z) {
+            view.invalidate();
         }
+        this.e = z;
     }
 
-    @Override
-    public final void onThemeColorsChanged() {
-        super.onThemeColorsChanged();
-        try {
-            j54 j54Var = this.c;
-            if (j54Var != null) {
-                j54Var.setProgressBarColor(svb.x0(null, svb.h6, false));
+    public final void f() {
+        float f = this.b;
+        float f2 = this.a;
+        if (f != f2) {
+            float f3 = this.c;
+            float f4 = (16.0f * f3) + f2;
+            this.a = f4;
+            if (f3 > 0.0f) {
+                if (f4 > f) {
+                    this.a = f;
+                }
+            } else if (f4 < f) {
+                this.a = f;
             }
-        } catch (Exception e) {
-            if4.g(e, true);
         }
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+        boolean z = this.e;
+        float f5 = this.d;
+        if (z) {
+            if (f5 != 1.0f) {
+                float f6 = f5 + 0.045714285f;
+                this.d = f6;
+                if (f6 > 1.0f) {
+                    this.d = 1.0f;
+                }
+            }
+        } else if (f5 != 0.0f) {
+            float f7 = f5 - 0.045714285f;
+            this.d = f7;
+            if (f7 < 0.0f) {
+                this.d = 0.0f;
+            }
+        }
     }
 }

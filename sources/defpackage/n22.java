@@ -1,85 +1,81 @@
 package defpackage;
 
-import android.text.Editable;
+import android.content.Intent;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public final class n22 implements xf8 {
-    public boolean a;
-    public final HashMap b;
-    public final ArrayList c;
-    public final b32 d;
+import org.telegram.ui.ActionBar.e;
+public final class n22 implements b52 {
+    public final f32 a;
 
-    public n22(b32 b32Var, HashMap hashMap, ArrayList arrayList) {
-        this.d = b32Var;
-        this.b = hashMap;
-        this.c = arrayList;
+    public n22(f32 f32Var) {
+        this.a = f32Var;
     }
 
     @Override
-    public final boolean e() {
-        return true;
-    }
-
-    @Override
-    public final void q(int i, boolean z, boolean z2) {
-        String str;
-        if (!z) {
-            HashMap hashMap = this.b;
-            if (!hashMap.isEmpty() && !this.a) {
-                this.a = true;
-                ArrayList arrayList = new ArrayList();
-                int i2 = 0;
-                while (true) {
-                    ArrayList arrayList2 = this.c;
-                    if (i2 < arrayList2.size()) {
-                        Object obj = hashMap.get(arrayList2.get(i2));
-                        ?? obj2 = new Object();
-                        arrayList.add(obj2);
-                        gt6 gt6Var = (gt6) obj;
-                        String str2 = gt6Var.h;
-                        if (str2 != null) {
-                            obj2.c = str2;
-                        } else {
-                            obj2.l = gt6Var;
-                        }
-                        obj2.e = gt6Var.c;
-                        obj2.k = gt6Var.s;
-                        CharSequence charSequence = gt6Var.I;
-                        if (charSequence != null) {
-                            str = charSequence.toString();
-                        } else {
-                            str = null;
-                        }
-                        obj2.d = str;
-                        obj2.i = gt6Var.n;
-                        obj2.j = gt6Var.r;
-                        obj2.h = gt6Var.x;
-                        TLRPC.BotInlineResult botInlineResult = gt6Var.N;
-                        if (botInlineResult != null && gt6Var.H) {
-                            obj2.m = botInlineResult;
-                            obj2.n = gt6Var.O;
-                        }
-                        System.currentTimeMillis();
-                        i2++;
-                    } else {
-                        ((gw1) this.d.k1).v6(i, arrayList, z2);
-                        return;
-                    }
-                }
+    public final void A() {
+        f32 f32Var = this.a;
+        b52 b52Var = f32Var.Y0;
+        if (b52Var != null) {
+            b52Var.A();
+            return;
+        }
+        e eVar = f32Var.k1;
+        if (eVar instanceof b52) {
+            ((b52) eVar).A();
+        } else if (eVar instanceof w88) {
+            w88 w88Var = (w88) eVar;
+            try {
+                Intent intent = new Intent("android.intent.action.GET_CONTENT");
+                intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+                intent.setType("*/*");
+                w88Var.startActivityForResult(intent, 21);
+            } catch (Exception e) {
+                mf4.g(e, true);
             }
         }
     }
 
     @Override
-    public final void g() {
+    public final void T() {
+        this.a.J0(true);
     }
 
     @Override
-    public final void k(Editable editable) {
+    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        f32 f32Var = this.a;
+        b52 b52Var = f32Var.Y0;
+        if (b52Var != null) {
+            b52Var.l(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
+            return;
+        }
+        e eVar = f32Var.k1;
+        if (eVar instanceof b52) {
+            ((b52) eVar).l(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
+        } else if (eVar instanceof w88) {
+            w88 w88Var = (w88) eVar;
+            ArrayList arrayList4 = new ArrayList();
+            int size = arrayList.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                ?? obj = new Object();
+                obj.c = (String) arrayList.get(i2);
+                arrayList4.add(obj);
+            }
+            w88Var.J1(arrayList4);
+        }
     }
 
     @Override
-    public final void o() {
+    public final void n(ArrayList arrayList, boolean z, int i, long j) {
+        f32 f32Var = this.a;
+        b52 b52Var = f32Var.Y0;
+        if (b52Var != null) {
+            b52Var.n(arrayList, z, i, j);
+            return;
+        }
+        e eVar = f32Var.k1;
+        if (eVar instanceof kw1) {
+            ((kw1) eVar).n(arrayList, z, i, j);
+        } else if (eVar instanceof w88) {
+            ((w88) eVar).J1(arrayList);
+        }
     }
 }

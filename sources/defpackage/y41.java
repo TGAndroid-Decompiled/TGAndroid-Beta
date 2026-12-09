@@ -1,10 +1,13 @@
 package defpackage;
-public class y41 extends Exception {
-    public y41(java.lang.String r2, defpackage.x41 r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y41.<init>(java.lang.String, x41):void");
+public final class y41 implements pv4 {
+    public final byte a;
+
+    public y41(byte b) {
+        this.a = b;
     }
 
-    public y41(java.lang.String r2, defpackage.x41 r3, java.lang.Exception r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y41.<init>(java.lang.String, x41, java.lang.Exception):void");
+    @Override
+    public final java.lang.Object apply(java.lang.Object r36) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y41.apply(java.lang.Object):java.lang.Object");
     }
 }

@@ -1,69 +1,46 @@
 package defpackage;
 
-import org.json.JSONObject;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class fv0 implements Runnable {
-    public final byte a;
-    public final uw0 b;
-
-    public fv0(uw0 uw0Var, byte b) {
-        this.a = b;
-        this.b = uw0Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = false;
-        uw0 uw0Var = this.b;
-        switch (b) {
-            case 0:
-                yv0 yv0Var = uw0Var.c;
-                if (yv0Var != null) {
-                    yv0Var.b();
-                }
-                LaunchActivity.K();
-                return;
-            case 1:
-                if (uw0Var.T) {
-                    uw0Var.T = false;
-                    yv0 yv0Var2 = uw0Var.c;
-                    if (yv0Var2 != null) {
-                        yv0Var2.t(false);
-                    }
-                }
-                uw0Var.a();
-                uw0Var.O = false;
-                uw0Var.Q = 0L;
-                uw0Var.U = false;
-                qw0 qw0Var = uw0Var.a;
-                if (qw0Var != null) {
-                    qw0Var.onResume();
-                    uw0Var.a.reload();
-                    return;
-                }
-                return;
-            default:
-                sw0 sw0Var = uw0Var.K0;
-                wr0 wr0Var = uw0Var.l0;
-                wr0Var.getClass();
-                JSONObject jSONObject = new JSONObject();
-                try {
-                    jSONObject.put("available", wr0Var.c());
-                    if (wr0Var.c()) {
-                        jSONObject.put("access_requested", wr0Var.d);
-                        if (wr0Var.d) {
-                            if (wr0Var.e && wr0Var.a()) {
-                                z = true;
-                            }
-                            jSONObject.put("access_granted", z);
+public abstract class fv0 implements zu7, ih0, mz0 {
+    public static void l(int i, long j) {
+        TL_bots.BotInfo botInfo;
+        TLRPC.UserFull Y1 = xi7.s1(i).Y1(j);
+        if (Y1 != null && (botInfo = Y1.bot_info) != null) {
+            String str = botInfo.privacy_policy_url;
+            if (str == null && str == null) {
+                ArrayList<TLRPC.BotCommand> arrayList = botInfo.commands;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (true) {
+                    if (i2 < size) {
+                        TLRPC.BotCommand botCommand = arrayList.get(i2);
+                        i2++;
+                        if ("privacy".equals(botCommand.command)) {
+                            break;
                         }
+                    } else {
+                        str = kh6.M0(2131753084, null);
+                        break;
                     }
-                } catch (Exception e) {
-                    if4.g(e, true);
                 }
-                uw0Var.u(sw0Var, "location_checked", jSONObject);
+            }
+            if (str != null) {
+                v11.u(a.b, str);
                 return;
+            }
+            e S = LaunchActivity.S();
+            if (S == null) {
+                return;
+            }
+            if (!(S instanceof kw1) || ((kw1) S).a() != j) {
+                S.presentFragment(kw1.ga(j));
+            }
+            bm.g3(new in0(i, j, (byte) 1), 150L);
         }
     }
 }

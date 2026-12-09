@@ -1,17 +1,22 @@
 package defpackage;
-public enum tn3 {
-    d(2131745428, 2131745427, "All"),
-    EF30(2131745419, 2131745418, "Private"),
-    EF45(2131745421, 2131745420, "Groups"),
-    EF60(2131745426, 2131745425, "Channels");
-    
-    public final byte a;
-    public final int b;
-    public final int c;
 
-    tn3(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+import android.content.Context;
+public final class tn3 extends yh3 {
+    public final byte a5;
+
+    public tn3(bm3 bm3Var, Context context, boolean z, int i, iwb iwbVar) {
+        super(bm3Var, context, z, i, iwbVar);
+        this.a5 = (byte) 2;
+    }
+
+    @Override
+    public final boolean W() {
+        byte b = this.a5;
+        return false;
+    }
+
+    public tn3(byte b, Context context, boolean z) {
+        super(context, z);
+        this.a5 = b;
     }
 }

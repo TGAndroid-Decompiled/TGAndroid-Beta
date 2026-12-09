@@ -1,35 +1,272 @@
 package defpackage;
-public abstract class hq5 {
-    public static final ig9 a;
 
-    static {
-        ws5 ws5Var = ys5.b;
-        Object[] objArr = new Object[192];
-        objArr[0] = "Blues";
-        objArr[1] = "Classic Rock";
-        objArr[2] = "Country";
-        objArr[3] = "Dance";
-        objArr[4] = "Disco";
-        objArr[5] = "Funk";
-        objArr[6] = "Grunge";
-        objArr[7] = "Hip-Hop";
-        objArr[8] = "Jazz";
-        objArr[9] = "Metal";
-        objArr[10] = "New Age";
-        objArr[11] = "Oldies";
-        System.arraycopy(new String[]{"Other", "Pop", "R&B", "Rap", "Reggae", "Rock", "Techno", "Industrial", "Alternative", "Ska", "Death Metal", "Pranks", "Soundtrack", "Euro-Techno", "Ambient", "Trip-Hop", "Vocal", "Jazz+Funk", "Fusion", "Trance", "Classical", "Instrumental", "Acid", "House", "Game", "Sound Clip", "Gospel", "Noise", "AlternRock", "Bass", "Soul", "Punk", "Space", "Meditative", "Instrumental Pop", "Instrumental Rock", "Ethnic", "Gothic", "Darkwave", "Techno-Industrial", "Electronic", "Pop-Folk", "Eurodance", "Dream", "Southern Rock", "Comedy", "Cult", "Gangsta", "Top 40", "Christian Rap", "Pop/Funk", "Jungle", "Native American", "Cabaret", "New Wave", "Psychadelic", "Rave", "Showtunes", "Trailer", "Lo-Fi", "Tribal", "Acid Punk", "Acid Jazz", "Polka", "Retro", "Musical", "Rock & Roll", "Hard Rock", "Folk", "Folk-Rock", "National Folk", "Swing", "Fast Fusion", "Bebob", "Latin", "Revival", "Celtic", "Bluegrass", "Avantgarde", "Gothic Rock", "Progressive Rock", "Psychedelic Rock", "Symphonic Rock", "Slow Rock", "Big Band", "Chorus", "Easy Listening", "Acoustic", "Humour", "Speech", "Chanson", "Opera", "Chamber Music", "Sonata", "Symphony", "Booty Bass", "Primus", "Porn Groove", "Satire", "Slow Jam", "Club", "Tango", "Samba", "Folklore", "Ballad", "Power Ballad", "Rhythmic Soul", "Freestyle", "Duet", "Punk Rock", "Drum Solo", "A capella", "Euro-House", "Dance Hall", "Goa", "Drum & Bass", "Club-House", "Hardcore", "Terror", "Indie", "BritPop", "Afro-Punk", "Polsk Punk", "Beat", "Christian Gangsta Rap", "Heavy Metal", "Black Metal", "Crossover", "Contemporary Christian", "Christian Rock", "Merengue", "Salsa", "Thrash Metal", "Anime", "Jpop", "Synthpop", "Abstract", "Art Rock", "Baroque", "Bhangra", "Big beat", "Breakbeat", "Chillout", "Downtempo", "Dub", "EBM", "Eclectic", "Electro", "Electroclash", "Emo", "Experimental", "Garage", "Global", "IDM", "Illbient", "Industro-Goth", "Jam Band", "Krautrock", "Leftfield", "Lounge", "Math Rock", "New Romantic", "Nu-Breakz", "Post-Punk", "Post-Rock", "Psytrance", "Shoegaze", "Space Rock", "Trop Rock", "World Music", "Neoclassical", "Audiobook", "Audio theatre", "Neue Deutsche Welle", "Podcast", "Indie-Rock", "G-Funk", "Dubstep", "Garage Rock", "Psybient"}, 0, objArr, 12, 180);
-        i3f.a(192, objArr);
-        a = ys5.o(192, objArr);
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
+public class hq5 implements iwb {
+    public final byte a;
+    public Object b;
+    public Object c;
+
+    public hq5(iwb iwbVar) {
+        this.a = (byte) 2;
+        this.b = new SparseIntArray();
+        this.c = iwbVar;
+        a();
     }
 
-    public static String a(int i) {
-        if (i >= 0) {
-            ig9 ig9Var = a;
-            if (i < ig9Var.d) {
-                return (String) ig9Var.get(i);
-            }
-            return null;
+    @Override
+    public final boolean b() {
+        switch (this.a) {
+            case 0:
+            default:
+                return nwb.I.o();
+            case 1:
+                return true;
         }
-        return null;
+    }
+
+    @Override
+    public final void c(float f, float f2, int i, int i2) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                nwb.q(f, f2, i, i2);
+                return;
+            default:
+                iwb iwbVar = (iwb) this.c;
+                if (iwbVar == null) {
+                    nwb.q(f, f2, i, i2);
+                    return;
+                } else {
+                    iwbVar.c(f, f2, i, i2);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final ColorFilter d() {
+        switch (this.a) {
+            case 0:
+                return nwb.v3;
+            case 1:
+                PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) this.b;
+                if (porterDuffColorFilter == null) {
+                    PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
+                    this.b = porterDuffColorFilter2;
+                    return porterDuffColorFilter2;
+                }
+                return porterDuffColorFilter;
+            default:
+                iwb iwbVar = (iwb) this.c;
+                if (iwbVar == null) {
+                    return nwb.v3;
+                }
+                return iwbVar.d();
+        }
+    }
+
+    @Override
+    public final Paint e(String str) {
+        switch (this.a) {
+            case 0:
+                return nwb.U0(str);
+            case 1:
+                return ((g83) this.c).e(str);
+            default:
+                iwb iwbVar = (iwb) this.c;
+                if (iwbVar == null) {
+                    return nwb.U0(str);
+                }
+                return iwbVar.e(str);
+        }
+    }
+
+    @Override
+    public final boolean f() {
+        byte b = this.a;
+        return bna.C0;
+    }
+
+    @Override
+    public final int g(int i) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return j(i);
+            default:
+                iwb iwbVar = (iwb) this.c;
+                if (iwbVar == null) {
+                    return nwb.x0(null, i, false);
+                }
+                return iwbVar.g(i);
+        }
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return null;
+            default:
+                iwb iwbVar = (iwb) this.c;
+                if (iwbVar == null) {
+                    return nwb.Q0(str);
+                }
+                return iwbVar.getDrawable(str);
+        }
+    }
+
+    @Override
+    public final boolean h() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return false;
+            default:
+                iwb iwbVar = (iwb) this.c;
+                if (iwbVar == null) {
+                    return nwb.d1();
+                }
+                return iwbVar.h();
+        }
+    }
+
+    @Override
+    public final iwb i() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override
+    public final int j(int i) {
+        switch (this.a) {
+            case 0:
+                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                if (indexOfKey >= 0) {
+                    return sparseIntArray.valueAt(indexOfKey);
+                }
+                return nwb.v0(i);
+            case 1:
+                if (i == nwb.G8) {
+                    return -14145495;
+                }
+                if (i != nwb.E8) {
+                    if (i == nwb.h5) {
+                        return -14737633;
+                    }
+                    if (i == nwb.j5) {
+                        return -592138;
+                    }
+                    if (i == nwb.r5) {
+                        return -8553091;
+                    }
+                    if (i == nwb.zf) {
+                        return -16777216;
+                    }
+                    if (i == nwb.Cf) {
+                        return -1610612736;
+                    }
+                    if (i == nwb.Ff || i == nwb.Jf || i == nwb.Ef) {
+                        return -9539985;
+                    }
+                    if (i != nwb.G6) {
+                        int i2 = nwb.Bi;
+                        if (i == i2) {
+                            return -11754001;
+                        }
+                        if (i == nwb.i6) {
+                            return 536870911;
+                        }
+                        if (i != nwb.ui && i != nwb.ti && i != nwb.vi) {
+                            if (i == nwb.wi) {
+                                return 352321535;
+                            }
+                            if (i != nwb.Bf && i != i2) {
+                                if (i == nwb.Af) {
+                                    return 780633991;
+                                }
+                                if (i == nwb.a7) {
+                                    return -15921907;
+                                }
+                                g83 g83Var = (g83) this.c;
+                                if (g83Var != null) {
+                                    return g83Var.j(i);
+                                }
+                                return nwb.x0(null, i, false);
+                            }
+                            return -7895161;
+                        }
+                    }
+                }
+                return -1;
+            default:
+                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
+                int indexOfKey2 = sparseIntArray2.indexOfKey(i);
+                if (indexOfKey2 >= 0) {
+                    return sparseIntArray2.valueAt(indexOfKey2);
+                }
+                iwb iwbVar = (iwb) this.c;
+                if (iwbVar == null) {
+                    return nwb.x0(null, i, false);
+                }
+                return iwbVar.j(i);
+        }
+    }
+
+    @Override
+    public final void k(int i, int i2) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return;
+            default:
+                iwb iwbVar = (iwb) this.c;
+                if (iwbVar != null) {
+                    iwbVar.k(i, i2);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final int l(int i) {
+        switch (this.a) {
+            case 0:
+                return ((SparseIntArray) this.b).get(i);
+            case 1:
+                return j(i);
+            default:
+                iwb iwbVar = (iwb) this.c;
+                if (iwbVar == null) {
+                    return nwb.x0(null, i, false);
+                }
+                return iwbVar.l(i);
+        }
+    }
+
+    public hq5() {
+        this.a = (byte) 0;
+    }
+
+    public hq5(g83 g83Var) {
+        this.a = (byte) 1;
+        this.c = g83Var;
+    }
+
+    public void a() {
+    }
+
+    private final void m(int i, int i2) {
+    }
+
+    private final void n(int i, int i2) {
     }
 }

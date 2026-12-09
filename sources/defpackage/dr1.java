@@ -1,19 +1,24 @@
 package defpackage;
+public final class dr1 implements gr8 {
+    public boolean a = true;
+    public final nc9 b;
 
-import android.app.Activity;
-public final class dr1 extends km1 {
-    public final gw1 y2;
-
-    public dr1(gw1 gw1Var, nvb nvbVar, Activity activity) {
-        super(nvbVar, activity, false);
-        this.y2 = gw1Var;
+    public dr1(nc9 nc9Var) {
+        this.b = nc9Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        float y = getY();
-        gw1 gw1Var = this.y2;
-        j0(gw1Var.g1.getY() + y, gw1Var.m1.getBackgroundSizeY());
+    public final void a(float f, float f2) {
+        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        nc9 nc9Var = this.b;
+        if (i == 0 && !this.a) {
+            nc9Var.p(false);
+            this.a = true;
+        } else if (f == 1.0f && this.a) {
+            nc9Var.setAlpha(1.0f - f2);
+            if (f2 == 1.0f) {
+                this.a = false;
+            }
+        }
     }
 }

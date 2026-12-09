@@ -1,34 +1,36 @@
 package defpackage;
+
+import android.provider.Settings;
+import org.telegram.ui.LaunchActivity;
 public final class uf6 implements Runnable {
     public final byte a;
-    public final fg6 b;
-    public final int c;
+    public final wf6 b;
 
-    public uf6(fg6 fg6Var, int i, byte b) {
+    public uf6(wf6 wf6Var, byte b) {
         this.a = b;
-        this.b = fg6Var;
-        this.c = i;
+        this.b = wf6Var;
     }
 
     @Override
     public final void run() {
+        nm8 nm8Var;
+        LaunchActivity launchActivity;
         byte b = this.a;
-        int i = this.c;
-        fg6 fg6Var = this.b;
+        wf6 wf6Var = this.b;
         switch (b) {
             case 0:
-                fg6Var.P = false;
-                fg6Var.j(i);
-                return;
-            case 1:
-                fg6Var.P = false;
-                fg6Var.j(i);
-                return;
-            case 2:
-                fg6Var.Z0(i, null, true, null);
+                nm8 nm8Var2 = wf6Var.a;
+                if (nm8Var2 != null) {
+                    nm8Var2.e();
+                    return;
+                }
                 return;
             default:
-                fg6Var.Z0(i, null, true, null);
+                zkb zkbVar = wf6Var.c;
+                if (zkbVar != null && wf6Var.U() && (nm8Var = wf6Var.a) != null && nm8Var.c == 0 && (launchActivity = LaunchActivity.H1) != null && Settings.canDrawOverlays(launchActivity)) {
+                    zkbVar.S();
+                    return;
+                }
                 return;
         }
     }

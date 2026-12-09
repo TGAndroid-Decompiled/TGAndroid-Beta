@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.ViewGroup;
-public final class w7 extends zn4 {
+public final class w7 extends eo4 {
     public final byte e;
     public final ViewGroup f;
 
@@ -17,16 +17,16 @@ public final class w7 extends zn4 {
         ViewGroup viewGroup = this.f;
         switch (b) {
             case 0:
-                return mwa.a(((x7) viewGroup).getSpeed()) + "x  " + fg6.M0(2131754754, null);
+                return ixa.a(((x7) viewGroup).getSpeed()) + "x  " + kh6.M0(2131754754, null);
             case 1:
             default:
                 return super.d();
             case 2:
-                w5a w5aVar = ((x5a) viewGroup).y;
-                if (w5aVar == null) {
+                q6a q6aVar = ((r6a) viewGroup).y;
+                if (q6aVar == null) {
                     return null;
                 }
-                return w5aVar.getContentDescription();
+                return q6aVar.getContentDescription();
         }
     }
 
@@ -39,9 +39,9 @@ public final class w7 extends zn4 {
             default:
                 return super.h();
             case 2:
-                int h0 = ((x5a) this.f).y.h0();
-                if (h0 > 0) {
-                    return 1.0f / h0;
+                int i0 = ((r6a) this.f).y.i0();
+                if (i0 > 0) {
+                    return 1.0f / i0;
                 }
                 return 0.05f;
         }
@@ -78,28 +78,28 @@ public final class w7 extends zn4 {
             case 0:
                 return ((x7) viewGroup).getSpeed();
             case 1:
-                qd2 qd2Var = (qd2) viewGroup;
-                fd2 fd2Var = qd2Var.F4;
-                if (qd2Var.S5.J3()) {
-                    f = fd2Var.b;
-                    i = fd2Var.f;
-                    i2 = u5a.E;
-                } else if (k97.R4(qd2Var.S5.k)) {
-                    if (qd2Var.E4) {
-                        a6a a6aVar = qd2Var.G4;
-                        return a6aVar.a / a6aVar.g;
+                vd2 vd2Var = (vd2) viewGroup;
+                kd2 kd2Var = vd2Var.F4;
+                if (vd2Var.S5.J3()) {
+                    f = kd2Var.b;
+                    i = kd2Var.f;
+                    i2 = o6a.E;
+                } else if (pa7.R4(vd2Var.S5.k)) {
+                    if (vd2Var.E4) {
+                        u6a u6aVar = vd2Var.G4;
+                        return u6aVar.a / u6aVar.g;
                     }
-                    f = fd2Var.b;
-                    i = fd2Var.f;
-                    i2 = u5a.E;
-                } else if (qd2Var.S5.h4()) {
-                    return qd2Var.S5.b0;
+                    f = kd2Var.b;
+                    i = kd2Var.f;
+                    i2 = o6a.E;
+                } else if (vd2Var.S5.h4()) {
+                    return vd2Var.S5.b0;
                 } else {
                     return 0.0f;
                 }
                 return f / (i - i2);
             default:
-                return ((x5a) viewGroup).getProgress();
+                return ((r6a) viewGroup).getProgress();
         }
     }
 
@@ -112,45 +112,45 @@ public final class w7 extends zn4 {
                 ((x7) viewGroup).e(true, f);
                 return;
             case 1:
-                qd2 qd2Var = (qd2) viewGroup;
-                a6a a6aVar = qd2Var.G4;
-                fd2 fd2Var = qd2Var.F4;
-                if (qd2Var.S5.J3()) {
-                    fd2Var.g(f);
-                } else if (k97.R4(qd2Var.S5.k)) {
-                    if (qd2Var.E4) {
-                        a6aVar.f(false, f);
+                vd2 vd2Var = (vd2) viewGroup;
+                u6a u6aVar = vd2Var.G4;
+                kd2 kd2Var = vd2Var.F4;
+                if (vd2Var.S5.J3()) {
+                    kd2Var.g(f);
+                } else if (pa7.R4(vd2Var.S5.k)) {
+                    if (vd2Var.E4) {
+                        u6aVar.f(false, f);
                     } else {
-                        fd2Var.g(f);
+                        kd2Var.g(f);
                     }
-                } else if (qd2Var.S5.h4()) {
-                    if (qd2Var.E4) {
-                        if (a6aVar != null) {
-                            a6aVar.f(false, f);
+                } else if (vd2Var.S5.h4()) {
+                    if (vd2Var.E4) {
+                        if (u6aVar != null) {
+                            u6aVar.f(false, f);
                         }
-                    } else if (fd2Var != null) {
-                        fd2Var.g(f);
+                    } else if (kd2Var != null) {
+                        kd2Var.g(f);
                     }
-                    qd2Var.S5.b0 = f;
+                    vd2Var.S5.b0 = f;
                 } else {
                     return;
                 }
-                qd2Var.f(f);
-                qd2Var.invalidate();
+                vd2Var.f(f);
+                vd2Var.invalidate();
                 return;
             default:
-                x5a x5aVar = (x5a) viewGroup;
-                x5aVar.x = true;
-                x5aVar.setProgress(f);
-                x5aVar.f(true, f);
-                x5aVar.x = false;
+                r6a r6aVar = (r6a) viewGroup;
+                r6aVar.x = true;
+                r6aVar.setProgress(f);
+                r6aVar.f(true, f);
+                r6aVar.x = false;
                 return;
         }
     }
 
-    public w7(x5a x5aVar, boolean z) {
+    public w7(r6a r6aVar, boolean z) {
         super(z);
         this.e = (byte) 2;
-        this.f = x5aVar;
+        this.f = r6aVar;
     }
 }

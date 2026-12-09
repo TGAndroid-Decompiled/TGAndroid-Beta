@@ -1,43 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
 public final class fda implements Runnable {
     public final byte a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
-    public final ut7 f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+    public final qfa b;
+    public final TL_update.TL_updateNewMessage c;
 
-    public fda(vea veaVar, int i, TLRPC.Message message, int i2, int i3, TLRPC.Message message2, k97 k97Var, int i4) {
-        this.a = (byte) 0;
-        this.f = veaVar;
-        this.b = i;
-        this.h = message;
-        this.d = i2;
-        this.e = i3;
-        this.n = message2;
-        this.r = k97Var;
-        this.c = i4;
+    public fda(qfa qfaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
+        this.a = b;
+        this.b = qfaVar;
+        this.c = tL_updateNewMessage;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fda.run():void");
-    }
-
-    public fda(kjb kjbVar, oib oibVar, int i, int i2, ufb ufbVar, boolean z, boolean z2, Runnable runnable, byte b) {
-        this.a = b;
-        this.f = kjbVar;
-        this.h = oibVar;
-        this.b = i;
-        this.c = i2;
-        this.n = ufbVar;
-        this.d = z;
-        this.e = z2;
-        this.r = runnable;
+        byte b = this.a;
+        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
+        qfa qfaVar = this.b;
+        switch (b) {
+            case 0:
+                qfaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                return;
+            case 1:
+                qfaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                return;
+            default:
+                qfaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                return;
+        }
     }
 }

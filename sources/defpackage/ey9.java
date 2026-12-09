@@ -1,62 +1,69 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-public final class ey9 implements l35, mm0 {
-    public final RenderNode a;
-    public final am9 b;
-    public boolean c;
+import j$.util.Objects;
+import org.telegram.messenger.a;
+public final class ey9 implements Runnable {
+    public final byte a;
+    public final jy9 b;
 
-    public ey9(am9 am9Var) {
-        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
-        this.a = renderNode;
-        this.b = am9Var;
-        float max = Math.max(0.0f, ((((ul.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
-        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
-        renderNode.setPivotX(0.0f);
-        renderNode.setPivotY(0.0f);
-        renderNode.setScaleX(5.0f);
-        renderNode.setScaleY(5.0f);
+    public ey9(jy9 jy9Var, byte b) {
+        this.a = b;
+        this.b = jy9Var;
     }
 
     @Override
-    public final void B(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        if (t25.f().a && canvas.isHardwareAccelerated()) {
-            canvas.drawRenderNode(this.a);
-        } else {
-            canvas.drawColor(-14933463);
+    public final void run() {
+        iy9 iy9Var;
+        byte b = this.a;
+        jy9 jy9Var = this.b;
+        switch (b) {
+            case 0:
+                jy9Var.Q = null;
+                jy9Var.J();
+                return;
+            default:
+                boolean z = jy9Var.w;
+                if (!z) {
+                    pz9 pz9Var = jy9Var.O;
+                    if (pz9Var != null) {
+                        if (jy9Var.P) {
+                            jy9Var.P = false;
+                            g11 g11Var = pz9Var.e;
+                            Objects.requireNonNull(g11Var);
+                            pz9Var.b.post(new p01(g11Var, (byte) 7));
+                            return;
+                        }
+                        return;
+                    }
+                    jy9Var.P = false;
+                    if (!z && pz9Var == null) {
+                        if (!jy9Var.G) {
+                            jy9Var.G = true;
+                            bm.f3(new qf6(jy9Var, (byte) 3));
+                        }
+                        pz9 pz9Var2 = new pz9(jy9Var.e, jy9Var.f, jy9Var.k(), new hy9(jy9Var));
+                        jy9Var.O = pz9Var2;
+                        oz9 oz9Var = jy9Var.U;
+                        if (oz9Var != null) {
+                            iy9Var = new iy9(jy9Var, oz9Var);
+                        } else {
+                            iy9Var = null;
+                        }
+                        jy9Var.V = iy9Var;
+                        pz9Var2.l(iy9Var, null);
+                        pz9 pz9Var3 = jy9Var.O;
+                        float f = jy9Var.H;
+                        pz9Var3.getClass();
+                        pz9Var3.b.post(new fu(pz9Var3, f, (byte) 5));
+                        jy9Var.O.k(a.o());
+                        pz9 pz9Var4 = jy9Var.O;
+                        pz9Var4.getClass();
+                        pz9Var4.b.post(new gy9(pz9Var4, (byte) 3));
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        canvas.restore();
-    }
-
-    public final void a(int i, int i2) {
-        if (!this.c && i > 0 && i2 > 0 && t25.f().a) {
-            int i3 = (i + 4) / 5;
-            int i4 = (i2 + 4) / 5;
-            this.a.setPosition(0, 0, i3, i4);
-            this.c = true;
-            RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
-            try {
-                beginRecording.scale(0.2f, 0.2f);
-                this.b.j(beginRecording);
-            } finally {
-                this.a.endRecording();
-                this.c = false;
-            }
-        }
-    }
-
-    @Override
-    public final lm0 b() {
-        return new dy9(this);
-    }
-
-    @Override
-    public final void c(lm0 lm0Var) {
     }
 }

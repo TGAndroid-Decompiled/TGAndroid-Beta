@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class glf {
+public final class glf extends add implements wof {
 }

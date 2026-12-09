@@ -1,17 +1,24 @@
 package defpackage;
-public enum f41 {
-    SAVED_TO_DOWNLOADS(2131624054, 2, "Box", "Arrow"),
-    SAVED_TO_GALLERY(2131624057, 0, "Box", "Arrow", "Mask", "Arrow 2", "Splash"),
-    SAVED_TO_MUSIC(2131624059, 2, "Box", "Arrow"),
-    SAVED_TO_GIFS(2131624058, 0, "gif");
-    
-    public final int a;
-    public final String[] b;
-    public final byte c;
+public final class f41 implements Runnable {
+    public final byte a;
+    public final l31 b;
 
-    f41(int i, int i2, String... strArr) {
-        this.a = i;
-        this.c = i2;
-        this.b = strArr;
+    public f41(l31 l31Var, byte b) {
+        this.a = b;
+        this.b = l31Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        l31 l31Var = this.b;
+        switch (b) {
+            case 0:
+                l31Var.performHapticFeedback(3, 2);
+                return;
+            default:
+                l31Var.performHapticFeedback(3, 2);
+                return;
+        }
     }
 }

@@ -1,48 +1,51 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class m3a implements TextView.OnEditorActionListener {
-    public final l3a a;
-    public final int b;
-    public final TLRPC.Reaction c;
-    public final wd[] d;
-    public final View e;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import org.telegram.SQLite.SQLiteCursor;
+public final class m3a implements Runnable {
+    public final byte a;
+    public final p3a b;
 
-    public m3a(l3a l3aVar, int i, TLRPC.Reaction reaction, wd[] wdVarArr, View view) {
-        this.a = l3aVar;
-        this.b = i;
-        this.c = reaction;
-        this.d = wdVarArr;
-        this.e = view;
+    public m3a(p3a p3aVar, byte b) {
+        this.a = b;
+        this.b = p3aVar;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        p3a p3aVar = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    SQLiteCursor queryFinalized = ml7.a0(p3aVar.m).b.queryFinalized("SELECT id, date FROM hashtag_recent_v2 WHERE 1", new Object[0]);
+                    ArrayList arrayList = new ArrayList();
+                    HashMap hashMap = new HashMap();
+                    while (queryFinalized.next()) {
+                        ?? obj = new Object();
+                        obj.a = queryFinalized.stringValue(0);
+                        obj.b = queryFinalized.intValue(1);
+                        arrayList.add(obj);
+                        hashMap.put(obj.a, obj);
+                    }
+                    queryFinalized.dispose();
+                    Collections.sort(arrayList, new bs7((byte) 23));
+                    bm.f3(new zt9(p3aVar, arrayList, hashMap, (byte) 9));
+                    return;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                    return;
+                }
+            default:
+                try {
+                    ml7.a0(p3aVar.m).b.executeFast("DELETE FROM hashtag_recent_v2 WHERE 1").stepThis().dispose();
+                    return;
+                } catch (Exception e2) {
+                    mf4.g(e2, true);
+                    return;
+                }
         }
-        l3a l3aVar = this.a;
-        String obj = l3aVar.getText().toString();
-        if (obj.length() > 12) {
-            ul.B3(l3aVar);
-            return true;
-        }
-        qh7.s1(this.b).x4(wb9.d(this.c), obj);
-        wd[] wdVarArr = this.d;
-        wd wdVar = wdVarArr[0];
-        if (wdVar != null) {
-            wdVar.dismiss();
-        }
-        if (wdVarArr[0] == r3a.I) {
-            r3a.I = null;
-        }
-        View view = this.e;
-        if (view != null) {
-            view.requestFocus();
-        }
-        return true;
     }
 }

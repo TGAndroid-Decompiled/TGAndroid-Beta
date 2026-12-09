@@ -1,68 +1,28 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class x61 implements Parcelable {
-    public static final Parcelable.Creator<x61> CREATOR = new fdf((byte) 15);
-    public final yj a;
+import android.os.Build;
+import android.os.IBinder;
+import java.util.UUID;
+public abstract class x61 {
+    public static final int a;
+    public static final UUID b;
+    public static final UUID c;
+    public static final UUID d;
+    public static final UUID e;
+    public static final UUID f;
 
-    public x61(yj yjVar) {
-        this.a = yjVar;
-    }
-
-    public static x61 a(int i) {
-        ev3[] values;
-        h99 h99Var;
-        if (i == -262) {
-            h99Var = h99.RS1;
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 30) {
+            i = IBinder.getSuggestedMaxIpcSizeBytes();
         } else {
-            h99[] values2 = h99.values();
-            int length = values2.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 < length) {
-                    h99 h99Var2 = values2[i2];
-                    if (h99Var2.a == i) {
-                        h99Var = h99Var2;
-                        break;
-                    }
-                    i2++;
-                } else {
-                    for (ev3 ev3Var : ev3.values()) {
-                        if (ev3Var.a == i) {
-                            h99Var = ev3Var;
-                        }
-                    }
-                    throw new Exception(xg4.n(i, "Algorithm with COSE value ", " not supported"));
-                }
-            }
+            i = 65536;
         }
-        return new x61(h99Var);
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof x61) && this.a.a() == ((x61) obj).a.a()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    public final String toString() {
-        return xg4.y("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a.a());
+        a = i;
+        b = new UUID(0L, 0L);
+        c = new UUID(1186680826959645954L, -5988876978535335093L);
+        d = new UUID(-2129748144642739255L, 8654423357094679310L);
+        e = new UUID(-1301668207276963122L, -6645017420763422227L);
+        f = new UUID(-7348484286925749626L, -6083546864340672619L);
     }
 }

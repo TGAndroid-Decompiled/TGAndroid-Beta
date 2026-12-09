@@ -1,107 +1,55 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.PrecomputedText;
-import android.text.TextDirectionHeuristic;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import j$.util.Objects;
-public final class jq8 {
-    public final TextPaint a;
-    public final TextDirectionHeuristic b;
-    public final int c;
-    public final int d;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class jq8 extends vd2 {
+    public final byte Nd;
+    public final int Od;
+    public final int Pd;
 
-    public jq8(TextPaint textPaint, TextDirectionHeuristic textDirectionHeuristic, int i, int i2) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            new PrecomputedText.Params.Builder(textPaint).setBreakStrategy(i).setHyphenationFrequency(i2).setTextDirection(textDirectionHeuristic).build();
-        }
-        this.a = textPaint;
-        this.b = textDirectionHeuristic;
-        this.c = i;
-        this.d = i2;
+    public jq8(Context context, int i, iwb iwbVar, int i2, int i3, byte b) {
+        super(context, i, false, null, iwbVar);
+        this.Nd = b;
+        this.Od = i2;
+        this.Pd = i3;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof jq8) {
-                jq8 jq8Var = (jq8) obj;
-                int i = jq8Var.c;
-                TextPaint textPaint = jq8Var.a;
-                if (this.c == i && this.d == jq8Var.d) {
-                    TextPaint textPaint2 = this.a;
-                    if (textPaint2.getTextSize() == textPaint.getTextSize() && textPaint2.getTextScaleX() == textPaint.getTextScaleX() && textPaint2.getTextSkewX() == textPaint.getTextSkewX() && textPaint2.getLetterSpacing() == textPaint.getLetterSpacing() && TextUtils.equals(textPaint2.getFontFeatureSettings(), textPaint.getFontFeatureSettings()) && textPaint2.getFlags() == textPaint.getFlags()) {
-                        if (Build.VERSION.SDK_INT >= 24) {
-                            if (!textPaint2.getTextLocales().equals(textPaint.getTextLocales())) {
-                                return false;
-                            }
-                        } else if (!textPaint2.getTextLocale().equals(textPaint.getTextLocale())) {
-                            return false;
-                        }
-                        if (textPaint2.getTypeface() == null) {
-                            if (textPaint.getTypeface() != null) {
-                                return false;
-                            }
-                        } else if (!textPaint2.getTypeface().equals(textPaint.getTypeface())) {
-                            return false;
-                        }
-                        if (this.b == jq8Var.b) {
-                            return true;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void i1(Canvas canvas) {
+        switch (this.Nd) {
+            case 0:
+                this.U4 = 0;
+                this.V4 = this.S4.size() - 1;
+                super.i1(canvas);
+                return;
+            default:
+                this.U4 = 0;
+                this.V4 = this.S4.size() - 1;
+                super.i1(canvas);
+                return;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int i = Build.VERSION.SDK_INT;
-        TextDirectionHeuristic textDirectionHeuristic = this.b;
-        int i2 = this.d;
-        int i3 = this.c;
-        TextPaint textPaint = this.a;
-        if (i >= 24) {
-            return Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocales(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.Nd) {
+            case 0:
+                setMeasuredDimension(this.Od, this.Pd);
+                return;
+            default:
+                setMeasuredDimension(this.Od, this.Pd);
+                return;
         }
-        return Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocale(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("{");
-        StringBuilder sb2 = new StringBuilder("textSize=");
-        TextPaint textPaint = this.a;
-        sb2.append(textPaint.getTextSize());
-        sb.append(sb2.toString());
-        sb.append(", textScaleX=" + textPaint.getTextScaleX());
-        sb.append(", textSkewX=" + textPaint.getTextSkewX());
-        sb.append(", letterSpacing=" + textPaint.getLetterSpacing());
-        sb.append(", elegantTextHeight=" + textPaint.isElegantTextHeight());
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 24) {
-            sb.append(", textLocale=" + textPaint.getTextLocales());
-        } else {
-            sb.append(", textLocale=" + textPaint.getTextLocale());
-        }
-        sb.append(", typeface=" + textPaint.getTypeface());
-        if (i >= 26) {
-            sb.append(", variationSettings=" + textPaint.getFontVariationSettings());
-        }
-        sb.append(", textDir=" + this.b);
-        sb.append(", breakStrategy=" + this.c);
-        sb.append(", hyphenationFrequency=" + this.d);
-        sb.append("}");
-        return sb.toString();
+    @Override
+    public final void setPressed(boolean z) {
+        byte b = this.Nd;
     }
 
-    public jq8(PrecomputedText.Params params) {
-        this.a = params.getTextPaint();
-        this.b = params.getTextDirection();
-        this.c = params.getBreakStrategy();
-        this.d = params.getHyphenationFrequency();
+    private final void f4(boolean z) {
+    }
+
+    private final void g4(boolean z) {
     }
 }

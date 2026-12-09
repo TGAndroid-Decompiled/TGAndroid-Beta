@@ -1,168 +1,122 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.io.Closeable;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.TreeMap;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class jfb {
-    public static uo3 A;
-    public static final long[] y = {30000, 90000};
-    public static String z;
-    public final String b;
-    public final hfb c;
-    public final Runnable e;
-    public uo3 f;
-    public int g;
-    public boolean h;
-    public long l;
-    public long m;
-    public ffb n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public efb t;
-    public jd1 u;
-    public float v;
-    public vn1 w;
-    public vza x;
-    public final Set a = DesugarCollections.synchronizedSet(new HashSet());
-    public int d = -1;
-    public final TreeMap i = new TreeMap();
-    public final HashMap j = new HashMap();
-    public long k = Long.MAX_VALUE;
-    public final ArrayList s = new ArrayList();
+import org.telegram.ui.Components.r;
+public final class jfb extends m28 {
+    public final Context c;
+    public final zkb d;
+    public final g83 e;
+    public final pkb f;
 
-    public jfb(hfb hfbVar, long j, long j2, Runnable runnable) {
-        this.c = hfbVar;
-        this.e = runnable;
-        this.l = j;
-        this.m = j2;
-        String str = hfbVar.e() + "|" + j;
-        this.b = str;
-        if (str.equals(z)) {
-            this.f = A;
+    public jfb(pkb pkbVar, Context context, zkb zkbVar, g83 g83Var) {
+        this.f = pkbVar;
+        this.c = context;
+        this.d = zkbVar;
+        this.e = g83Var;
+    }
+
+    @Override
+    public final void a(wqc wqcVar, Object obj) {
+        FrameLayout frameLayout = (FrameLayout) obj;
+        wqcVar.removeView(frameLayout);
+        ie8 ie8Var = (ie8) frameLayout.getChildAt(0);
+        bm.E2(ie8Var);
+        this.f.Q0.add(ie8Var);
+    }
+
+    @Override
+    public final int b() {
+        pkb pkbVar = this.f;
+        ArrayList arrayList = pkbVar.y0;
+        if (arrayList != null) {
+            return arrayList.size();
+        }
+        return pkbVar.B0.size();
+    }
+
+    @Override
+    public final Object e(wqc wqcVar, int i) {
+        ie8 ifbVar;
+        long B0;
+        Context context = this.c;
+        pkb pkbVar = this.f;
+        kfb kfbVar = new kfb(pkbVar, context);
+        ArrayList arrayList = pkbVar.Q0;
+        boolean isEmpty = arrayList.isEmpty();
+        zkb zkbVar = this.d;
+        if (!isEmpty) {
+            ifbVar = (ie8) arrayList.remove(0);
+            ifbVar.O0.a.getImageReceiver().v0(true, true);
+            if (ifbVar.E1 != null) {
+                ifbVar.B1.y1();
+                ifbVar.B1.setAlpha(1.0f - ifbVar.D3);
+            }
+            nc9 nc9Var = ifbVar.F1;
+            if (nc9Var != null) {
+                nc9Var.k();
+            }
+            nc9 nc9Var2 = ifbVar.R2;
+            if (nc9Var2 != null) {
+                nc9Var2.k();
+            }
+            r rVar = ifbVar.j2;
+            if (rVar != null) {
+                bm.E2(rVar);
+                ifbVar.j2.m();
+                ifbVar.j2 = null;
+            }
+            ifbVar.setActive(false);
+            ifbVar.setIsVisible(false);
+            ifbVar.l2 = false;
+            ifbVar.o2.e(false, 0.0f);
+            ifbVar.L0 = null;
+            ifbVar.I2 = false;
+            ifbVar.Z();
         } else {
-            new Thread(new q40(this, j, j2, hfbVar, (byte) 16), "StoryCaptions").start();
+            ifbVar = new ifb(this, this.c, zkbVar, pkbVar.I0, this.e);
         }
-    }
-
-    public static int a(long j) {
-        return (int) (Math.max(0L, j) / 30000);
-    }
-
-    public static float[] b(defpackage.hfb r39, long r40, long r42, long[] r44, defpackage.jfb r45) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jfb.b(hfb, long, long, long[], jfb):float[]");
-    }
-
-    public static long d(int[] iArr, int i) {
-        return iArr[((i + 1) << 2) + 2] - iArr[(i << 2) + 3];
-    }
-
-    public static int g(int i, int i2, float[] fArr) {
-        int max = Math.max(0, i);
-        int min = Math.min(fArr.length, i2);
-        int max2 = Math.max(0, Math.min(fArr.length, (max + min) / 2));
-        double d = Double.MAX_VALUE;
-        while (true) {
-            int i3 = max + 1600;
-            if (i3 <= min) {
-                double d2 = 0.0d;
-                for (int i4 = max; i4 < i3; i4++) {
-                    float f = fArr[i4];
-                    d2 += f * f;
-                }
-                if (d2 < d) {
-                    max2 = max + 800;
-                    d = d2;
-                }
-                max += 800;
+        kfbVar.a = ifbVar;
+        ifbVar.setAccount(pkbVar.z0);
+        ifbVar.setDelegate(pkbVar.C0);
+        ifbVar.setLongpressed(zkbVar.a1);
+        kfbVar.setTag(Integer.valueOf(i));
+        ArrayList arrayList2 = pkbVar.y0;
+        if (arrayList2 != null) {
+            if (zkbVar.R0) {
+                i = (arrayList2.size() - 1) - i;
+            }
+            ArrayList arrayList3 = (ArrayList) arrayList2.get(i);
+            kfbVar.c = arrayList3;
+            keb kebVar = zkbVar.O0;
+            if (!(kebVar instanceof feb) && !(kebVar instanceof meb)) {
+                kfbVar.b = pkbVar.x0;
             } else {
-                return max2;
+                pa7 f = kebVar.f(((Integer) arrayList3.get(0)).intValue());
+                if (f == null) {
+                    B0 = pkbVar.x0;
+                } else {
+                    B0 = pa7.B0(f.k);
+                }
+                kfbVar.b = B0;
             }
+        } else {
+            kfbVar.c = null;
+            kfbVar.b = ((Long) pkbVar.B0.get(i)).longValue();
         }
+        kfbVar.addView(ifbVar);
+        ifbVar.requestLayout();
+        wqcVar.addView(kfbVar);
+        return kfbVar;
     }
 
-    public static float k(float[] fArr, float[] fArr2, int i, int i2) {
-        return (fArr[i2 + 1] - fArr[i]) - fArr2[i];
-    }
-
-    public final void c() {
-        int i;
-        Closeable[] closeableArr;
-        this.h = true;
-        i();
-        synchronized (this.a) {
-            closeableArr = (Closeable[]) this.a.toArray(new Closeable[0]);
-        }
-        for (Closeable closeable : closeableArr) {
-            try {
-                closeable.close();
-            } catch (Throwable unused) {
-            }
-        }
-    }
-
-    public final boolean e(int i) {
-        dfb dfbVar = (dfb) this.i.get(Integer.valueOf(i));
-        if ((dfbVar != null && dfbVar.c) || i * 30000 >= this.k) {
+    @Override
+    public final boolean f(View view, Object obj) {
+        if (view == obj) {
             return true;
         }
         return false;
-    }
-
-    public final void f() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jfb.f():void");
-    }
-
-    public final void h(long j, long j2, efb efbVar) {
-        this.t = efbVar;
-        if (this.f != null) {
-            this.l = j;
-            this.m = j2;
-            this.o = true;
-            this.r = false;
-            ArrayList arrayList = this.s;
-            if (!arrayList.isEmpty()) {
-                efbVar.b(arrayList);
-            }
-            f();
-        }
-    }
-
-    public final void i() {
-        this.g++;
-        vn1 vn1Var = this.w;
-        if (vn1Var != null) {
-            vn1Var.run();
-            this.w = null;
-        }
-        Iterator it = this.i.values().iterator();
-        while (it.hasNext()) {
-            if (!((dfb) it.next()).c) {
-                it.remove();
-            }
-        }
-        this.p = false;
-        this.o = false;
-        j();
-        this.t = null;
-    }
-
-    public final void j() {
-        vza vzaVar = this.x;
-        if (vzaVar != null) {
-            DictationAsr.e0(vzaVar);
-            this.x = null;
-            efb efbVar = this.t;
-            if (efbVar != null) {
-                efbVar.c(0L, 0L, false);
-            }
-        }
     }
 }

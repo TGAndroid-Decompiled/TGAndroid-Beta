@@ -1,135 +1,245 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class g86 implements View.OnClickListener {
-    public final byte a;
-    public final z86 b;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.Bundle;
+public abstract class g86 {
+    public static final int a = 0;
 
-    public g86(z86 z86Var, byte b) {
-        this.a = b;
-        this.b = z86Var;
+    static {
+        ou5.s("android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.DURATION", "android.media.metadata.ALBUM", "android.media.metadata.AUTHOR", "android.media.metadata.WRITER", "android.media.metadata.COMPOSER", "android.media.metadata.COMPILATION", "android.media.metadata.DATE", "android.media.metadata.YEAR", "android.media.metadata.GENRE", "android.media.metadata.TRACK_NUMBER", "android.media.metadata.NUM_TRACKS", "android.media.metadata.DISC_NUMBER", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.ART", "android.media.metadata.ART_URI", "android.media.metadata.ALBUM_ART", "android.media.metadata.ALBUM_ART_URI", "android.media.metadata.USER_RATING", "android.media.metadata.RATING", "android.media.metadata.DISPLAY_TITLE", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION", "android.media.metadata.DISPLAY_ICON", "android.media.metadata.DISPLAY_ICON_URI", "android.media.metadata.MEDIA_ID", "android.media.metadata.MEDIA_URI", "android.media.metadata.BT_FOLDER_TYPE", "android.media.metadata.ADVERTISEMENT", "android.media.metadata.DOWNLOAD_STATUS", "androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
     }
 
-    @Override
-    public final void onClick(View view) {
-        long j;
-        byte b = this.a;
-        z86 z86Var = this.b;
-        switch (b) {
+    public static long a(int i) {
+        switch (i) {
             case 0:
-                ul.g(z86Var.W0());
-                z86Var.dismiss();
-                return;
+                return 0L;
             case 1:
-                n86 n86Var = z86Var.v2;
-                if (n86Var.r) {
-                    n86Var.h.performClick();
-                    return;
-                } else {
-                    n86Var.w.performClick();
-                    return;
-                }
+                return 1L;
             case 2:
-                n86 n86Var2 = z86Var.v2;
-                if (n86Var2.r) {
-                    n86Var2.h.performClick();
-                    return;
-                } else {
-                    n86Var2.w.performClick();
-                    return;
-                }
+                return 2L;
+            case 3:
+                return 3L;
+            case 4:
+                return 4L;
+            case 5:
+                return 5L;
+            case 6:
+                return 6L;
             default:
-                z86 z86Var2 = this.b;
-                int i = z86Var2.Y1;
-                HashSet hashSet = z86Var2.p2;
-                if (z86Var2.a2) {
-                    e eVar = z86Var2.B2;
-                    if (eVar != 0) {
-                        ?? obj = new Object();
-                        obj.a = true;
-                        eVar.showAsSheet(new PremiumPreviewFragment(0, "invite_privacy"), obj);
-                    } else {
-                        return;
+                jh6.j(op9.k(i, "Unrecognized FolderType: "));
+                return 0L;
+        }
+    }
+
+    public static iz6 b(gz6 gz6Var, String str, Uri uri, long j, Bitmap bitmap) {
+        Long l;
+        cv4 cv4Var = new cv4((byte) 14);
+        cv4Var.k0("android.media.metadata.MEDIA_ID", str);
+        CharSequence charSequence = gz6Var.a;
+        Bundle bundle = gz6Var.K;
+        Integer num = gz6Var.q;
+        Uri uri2 = gz6Var.n;
+        if (charSequence != null) {
+            cv4Var.l0(charSequence, "android.media.metadata.TITLE");
+        }
+        CharSequence charSequence2 = gz6Var.e;
+        if (charSequence2 != null) {
+            cv4Var.l0(charSequence2, "android.media.metadata.DISPLAY_TITLE");
+        }
+        CharSequence charSequence3 = gz6Var.f;
+        if (charSequence3 != null) {
+            cv4Var.l0(charSequence3, "android.media.metadata.DISPLAY_SUBTITLE");
+        }
+        CharSequence charSequence4 = gz6Var.g;
+        if (charSequence4 != null) {
+            cv4Var.l0(charSequence4, "android.media.metadata.DISPLAY_DESCRIPTION");
+        }
+        CharSequence charSequence5 = gz6Var.b;
+        if (charSequence5 != null) {
+            cv4Var.l0(charSequence5, "android.media.metadata.ARTIST");
+        }
+        CharSequence charSequence6 = gz6Var.c;
+        if (charSequence6 != null) {
+            cv4Var.l0(charSequence6, "android.media.metadata.ALBUM");
+        }
+        CharSequence charSequence7 = gz6Var.d;
+        if (charSequence7 != null) {
+            cv4Var.l0(charSequence7, "android.media.metadata.ALBUM_ARTIST");
+        }
+        Integer num2 = gz6Var.u;
+        if (num2 != null) {
+            cv4Var.h0(num2.intValue(), "android.media.metadata.YEAR");
+        }
+        CharSequence charSequence8 = gz6Var.A;
+        if (charSequence8 != null) {
+            cv4Var.l0(charSequence8, "android.media.metadata.WRITER");
+        }
+        CharSequence charSequence9 = gz6Var.B;
+        if (charSequence9 != null) {
+            cv4Var.l0(charSequence9, "android.media.metadata.COMPOSER");
+        }
+        if (uri != null) {
+            cv4Var.k0("android.media.metadata.MEDIA_URI", uri.toString());
+        }
+        if (uri2 != null) {
+            cv4Var.k0("android.media.metadata.DISPLAY_ICON_URI", uri2.toString());
+            cv4Var.k0("android.media.metadata.ALBUM_ART_URI", uri2.toString());
+            cv4Var.k0("android.media.metadata.ART_URI", uri2.toString());
+        }
+        if (bitmap != null) {
+            cv4Var.g0("android.media.metadata.DISPLAY_ICON", bitmap);
+            cv4Var.g0("android.media.metadata.ALBUM_ART", bitmap);
+        }
+        if (num != null && num.intValue() != -1) {
+            cv4Var.h0(a(num.intValue()), "android.media.metadata.BT_FOLDER_TYPE");
+        }
+        if (j == -9223372036854775807L && (l = gz6Var.h) != null) {
+            j = l.longValue();
+        }
+        if (j == -9223372036854775807L) {
+            j = -1;
+        }
+        cv4Var.h0(j, "android.media.metadata.DURATION");
+        bb9 d = d(gz6Var.i);
+        if (d != null) {
+            cv4Var.j0("android.media.metadata.USER_RATING", d);
+        }
+        bb9 d2 = d(gz6Var.j);
+        if (d2 != null) {
+            cv4Var.j0("android.media.metadata.RATING", d2);
+        }
+        Integer num3 = gz6Var.J;
+        if (num3 != null) {
+            cv4Var.h0(num3.intValue(), "androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
+        }
+        if (bundle != null) {
+            for (String str2 : bundle.keySet()) {
+                Object obj = bundle.get(str2);
+                if (obj != null && !(obj instanceof CharSequence)) {
+                    if ((obj instanceof Byte) || (obj instanceof Short) || (obj instanceof Integer) || (obj instanceof Long)) {
+                        cv4Var.h0(((Number) obj).longValue(), str2);
                     }
-                } else if (i == 19 || i == 32 || z86Var2.e1()) {
-                    di1 di1Var = z86Var2.T1;
-                    if (di1Var.a) {
-                        z86Var2.v2.w.callOnClick();
-                        di1 di1Var2 = z86Var2.T1;
-                        if (di1Var2.d && di1Var2.l) {
-                            i86 i86Var = new i86(z86Var2, (byte) 1);
-                            if (di1Var2.e) {
-                                j = 300;
-                            } else {
-                                j = 0;
-                            }
-                            ul.f3(i86Var, j);
-                            return;
-                        }
-                        return;
-                    } else if (di1Var.d && ro0.k() && !z86Var2.T1.m) {
-                        bo0.i(z86Var2.R1, z86Var2);
-                        return;
-                    } else {
-                        z86Var2.dismiss();
-                        return;
-                    }
-                }
-                if (i != 11 && i != 34) {
-                    if (!hashSet.isEmpty()) {
-                        if (i == 2) {
-                            ArrayList arrayList = new ArrayList();
-                            Iterator it = hashSet.iterator();
-                            while (it.hasNext()) {
-                                z86Var2.Z1.add((TLRPC.Chat) it.next());
-                            }
-                            z86Var2.j1(arrayList);
-                            return;
-                        } else if (i == 5) {
-                            TLRPC.User X1 = qh7.s1(z86Var2.a).X1(Long.valueOf(uic.h(z86Var2.a).e()));
-                            ArrayList arrayList2 = new ArrayList();
-                            Iterator it2 = hashSet.iterator();
-                            while (it2.hasNext()) {
-                                arrayList2.add((TLRPC.Chat) it2.next());
-                            }
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, z86Var2.H0, z86Var2.getContext());
-                            String G = fg6.G(arrayList2.size(), "LeaveCommunities", new Object[0]);
-                            wd wdVar = alertDialog$Builder.a;
-                            wdVar.S = G;
-                            if (arrayList2.size() == 1) {
-                                wdVar.U = ul.U2(fg6.a0("ChannelLeaveAlertWithName", null, 2131752354, ((TLRPC.Chat) arrayList2.get(0)).title));
-                            } else {
-                                wdVar.U = ul.U2(fg6.a0("ChatsLeaveAlert", null, 2131752134, new Object[0]));
-                            }
-                            alertDialog$Builder.g(fg6.M0(2131752563, null), null);
-                            alertDialog$Builder.j(fg6.M0(2131742958, null), new gw2(z86Var2, arrayList2, X1, false, (byte) 15));
-                            wdVar.show();
-                            TextView textView = (TextView) wdVar.f(-1);
-                            if (textView != null) {
-                                qwb.X(textView, svb.q7, z86Var2.H0);
-                                return;
-                            }
-                            return;
-                        } else {
-                            return;
-                        }
-                    }
-                    return;
-                } else if (hashSet.isEmpty()) {
-                    z86Var2.dismiss();
-                    return;
                 } else {
-                    z86Var2.k1(null);
-                    return;
+                    cv4Var.l0((CharSequence) obj, str2);
                 }
+            }
+        }
+        return new iz6((Bundle) cv4Var.a);
+    }
+
+    public static za9 c(bb9 bb9Var) {
+        if (bb9Var != null) {
+            float f = bb9Var.b;
+            int i = bb9Var.a;
+            boolean z = true;
+            switch (i) {
+                case 1:
+                    if (bb9Var.b()) {
+                        if (i != 1 || f != 1.0f) {
+                            z = false;
+                        }
+                        return new il5(z);
+                    }
+                    return new il5();
+                case 2:
+                    if (bb9Var.b()) {
+                        if (i != 2 || f != 1.0f) {
+                            z = false;
+                        }
+                        return new yzb(z);
+                    }
+                    return new yzb();
+                case 3:
+                    if (bb9Var.b()) {
+                        return new p3b(3, bb9Var.a());
+                    }
+                    return new p3b(3);
+                case 4:
+                    if (bb9Var.b()) {
+                        return new p3b(4, bb9Var.a());
+                    }
+                    return new p3b(4);
+                case 5:
+                    if (bb9Var.b()) {
+                        return new p3b(5, bb9Var.a());
+                    }
+                    return new p3b(5);
+                case 6:
+                    if (bb9Var.b()) {
+                        return new oe8((i == 6 && bb9Var.b()) ? -1.0f : -1.0f);
+                    }
+                    return new oe8();
+                default:
+                    return null;
+            }
+        }
+        return null;
+    }
+
+    public static bb9 d(za9 za9Var) {
+        if (za9Var != null) {
+            int e = e(za9Var);
+            if (!za9Var.b()) {
+                switch (e) {
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                        return new bb9(e, -1.0f);
+                    default:
+                        return null;
+                }
+            }
+            float f = 0.0f;
+            switch (e) {
+                case 1:
+                    if (((il5) za9Var).c) {
+                        f = 1.0f;
+                    }
+                    return new bb9(1, f);
+                case 2:
+                    if (((yzb) za9Var).c) {
+                        f = 1.0f;
+                    }
+                    return new bb9(2, f);
+                case 3:
+                case 4:
+                case 5:
+                    return bb9.d(((p3b) za9Var).c, e);
+                case 6:
+                    return bb9.c(((oe8) za9Var).b);
+            }
+        }
+        return null;
+    }
+
+    public static int e(za9 za9Var) {
+        if (za9Var instanceof il5) {
+            return 1;
+        }
+        if (za9Var instanceof yzb) {
+            return 2;
+        }
+        if (za9Var instanceof p3b) {
+            int i = ((p3b) za9Var).b;
+            int i2 = 3;
+            if (i != 3) {
+                i2 = 4;
+                if (i != 4) {
+                    i2 = 5;
+                    if (i != 5) {
+                        return 0;
+                    }
+                }
+            }
+            return i2;
+        } else if (za9Var instanceof oe8) {
+            return 6;
+        } else {
+            return 0;
         }
     }
 }

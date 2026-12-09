@@ -1,40 +1,77 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-public final class hc4 {
-    public final View a;
-    public final Bitmap b;
-    public boolean c;
-    public final Paint d = new Paint(2);
-    public float e;
+import android.widget.HorizontalScrollView;
+public final class hc4 extends HorizontalScrollView {
+    public final byte a;
 
-    public hc4(View view, Bitmap bitmap) {
-        this.a = view;
-        this.b = bitmap;
+    public hc4(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    public static hc4 a(View view) {
-        if (view.getVisibility() == 0 && view.getAlpha() > 0.0f) {
-            int width = view.getWidth();
-            int height = view.getHeight();
-            if (width > 0 && height > 0 && width * height <= 4000000) {
-                try {
-                    Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-                    Canvas canvas = new Canvas(createBitmap);
-                    float alpha = view.getAlpha();
-                    view.setAlpha(1.0f);
-                    view.draw(canvas);
-                    view.setAlpha(alpha);
-                    return new hc4(view, createBitmap);
-                } catch (Throwable unused) {
-                    return null;
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if ((canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onInterceptTouchEvent(motionEvent)) {
+                    return true;
                 }
-            }
-            return null;
+                return false;
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
         }
-        return null;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                int mode = View.MeasureSpec.getMode(i);
+                int size = View.MeasureSpec.getSize(i);
+                if (mode == 1073741824) {
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 0), i2);
+                int measuredWidth = getMeasuredWidth();
+                if (mode == Integer.MIN_VALUE) {
+                    measuredWidth = Math.min(measuredWidth, size);
+                }
+                setMeasuredDimension(measuredWidth, getMeasuredHeight());
+                return;
+            case 2:
+                int mode2 = View.MeasureSpec.getMode(i);
+                int size2 = View.MeasureSpec.getSize(i);
+                if (mode2 == 1073741824) {
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size2, 0), i2);
+                int measuredWidth2 = getMeasuredWidth();
+                if (mode2 == Integer.MIN_VALUE) {
+                    measuredWidth2 = Math.min(measuredWidth2, size2);
+                }
+                setMeasuredDimension(measuredWidth2, getMeasuredHeight());
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if ((canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onTouchEvent(motionEvent)) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

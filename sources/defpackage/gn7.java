@@ -1,44 +1,35 @@
 package defpackage;
+public final class gn7 {
+    public final float[] a;
+    public final float[] b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final boolean f;
+    public final float[] g;
+    public final float[] h;
+    public final float[] i;
+    public final float[] j = new float[3];
 
-import android.content.Context;
-public final class gn7 extends g61 {
-    public final byte m0;
-    public final rz0 n0;
-
-    public gn7(rz0 rz0Var, Context context, nvb nvbVar, byte b) {
-        super(nvbVar, context, true);
-        this.m0 = b;
-        this.n0 = rz0Var;
+    public gn7(float[] fArr, float[] fArr2, float f, float f2, float f3) {
+        boolean z;
+        this.a = fArr;
+        this.b = fArr2;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        if (f2 > f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.f = z;
+        this.g = new float[fArr.length];
+        this.h = new float[fArr.length];
+        this.i = new float[fArr.length];
     }
 
-    @Override
-    public final float b(float f, float f2) {
-        byte b = this.m0;
-        boolean z = true;
-        rz0 rz0Var = this.n0;
-        switch (b) {
-            case 0:
-                in7 in7Var = (in7) rz0Var;
-                if (in7Var.e2 != 0.0f) {
-                    z = false;
-                }
-                in7Var.e2 = f;
-                if (z) {
-                    in7Var.f2 = new oi2(in7Var, (byte) 2);
-                    in7Var.U0(false);
-                }
-                return f;
-            default:
-                pjc pjcVar = (pjc) rz0Var;
-                if (pjcVar.j2 != 0.0f) {
-                    z = false;
-                }
-                pjcVar.j2 = f;
-                if (z) {
-                    pjcVar.k2 = new oi2(pjcVar, (byte) 4);
-                    pjcVar.Z0(false);
-                }
-                return f;
-        }
+    public final void a(int[] r43, int[] r44, float r45, defpackage.hn7 r46, boolean r47) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gn7.a(int[], int[], float, hn7, boolean):void");
     }
 }

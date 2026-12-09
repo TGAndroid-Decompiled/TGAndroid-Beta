@@ -1,14 +1,25 @@
 package defpackage;
-public final class awc {
-    public static final String b;
-    public final String a;
 
-    static {
-        String str = dkc.a;
-        b = "0";
-    }
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class awc extends CharacterStyle implements UpdateAppearance {
+    public final byte a;
 
-    public awc(String str) {
-        this.a = str;
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(dwc.L3);
+                textPaint.setAlpha((int) (alpha * 1.0f));
+                return;
+            default:
+                int alpha2 = textPaint.getAlpha();
+                textPaint.setColor(pwc.b2);
+                textPaint.setAlpha(alpha2 / 2);
+                textPaint.clearShadowLayer();
+                return;
+        }
     }
 }

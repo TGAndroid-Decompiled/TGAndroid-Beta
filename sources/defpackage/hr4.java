@@ -1,18 +1,47 @@
 package defpackage;
-public final class hr4 {
-    public final String a;
-    public final int b;
-    public final boolean c;
-    public final String d;
-    public final int e;
-    public final int f;
 
-    public hr4(String str, int i, boolean z, String str2, int i2, int i3) {
-        this.a = str;
-        this.b = i;
-        this.c = z;
-        this.d = str2;
-        this.e = i2;
-        this.f = i3;
+import android.content.Context;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Callable;
+public final class hr4 implements Callable {
+    public final byte a;
+    public final String b;
+    public final Context c;
+    public final int d;
+    public final Object e;
+
+    public hr4(String str, Context context, Object obj, int i, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = context;
+        this.e = obj;
+        this.d = i;
+    }
+
+    @Override
+    public final Object call() {
+        byte b = this.a;
+        int i = this.d;
+        Object obj = this.e;
+        Context context = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                Object[] objArr = {(er4) obj};
+                ArrayList arrayList = new ArrayList(1);
+                Object obj2 = objArr[0];
+                Objects.requireNonNull(obj2);
+                arrayList.add(obj2);
+                return kr4.b(str, context, DesugarCollections.unmodifiableList(arrayList), i);
+            default:
+                try {
+                    return kr4.b(str, context, (List) obj, i);
+                } catch (Throwable unused) {
+                    return new jr4(-3);
+                }
+        }
     }
 }

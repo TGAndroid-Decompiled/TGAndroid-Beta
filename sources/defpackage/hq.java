@@ -1,27 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.content.res.TypedArray;
 import android.util.AttributeSet;
-import android.view.View;
-import android.widget.RatingBar;
-public final class hq extends RatingBar {
-    public final fj2 a;
+import android.widget.TextView;
+public final class hq {
+    public final TextView a;
+    public final xu9 b;
 
-    public hq(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, 2130968908);
-        wyb.a(getContext(), this);
-        fj2 fj2Var = new fj2(this, (byte) 1);
-        this.a = fj2Var;
-        fj2Var.B(attributeSet, 2130968908);
+    public hq(TextView textView) {
+        this.a = textView;
+        this.b = new xu9(textView);
     }
 
-    @Override
-    public final synchronized void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        Bitmap bitmap = (Bitmap) this.a.c;
-        if (bitmap != null) {
-            setMeasuredDimension(View.resolveSizeAndState(bitmap.getWidth() * getNumStars(), i, 0), getMeasuredHeight());
+    public final void a(AttributeSet attributeSet, int i) {
+        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, da9.i, i, 0);
+        try {
+            boolean z = true;
+            if (obtainStyledAttributes.hasValue(14)) {
+                z = obtainStyledAttributes.getBoolean(14, true);
+            }
+            obtainStyledAttributes.recycle();
+            c(z);
+        } catch (Throwable th) {
+            obtainStyledAttributes.recycle();
+            throw th;
         }
+    }
+
+    public final void b(boolean z) {
+        ((kte) this.b.b).b(z);
+    }
+
+    public final void c(boolean z) {
+        ((kte) this.b.b).c(z);
     }
 }

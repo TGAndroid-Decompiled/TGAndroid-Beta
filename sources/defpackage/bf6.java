@@ -1,12 +1,12 @@
 package defpackage;
 
-import java.io.IOException;
-public interface bf6 {
-    void K0(ef6 ef6Var, long j, long j2, int i);
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class bf6 extends CharacterStyle {
+    public final float a = 0.75f;
 
-    cf6 b2(ef6 ef6Var, long j, long j2, IOException iOException, int i);
-
-    void e0(ef6 ef6Var, long j, long j2);
-
-    void w(ef6 ef6Var, long j, long j2, boolean z);
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setAlpha((int) (this.a * textPaint.getAlpha()));
+    }
 }

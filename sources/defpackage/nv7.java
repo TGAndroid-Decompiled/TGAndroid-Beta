@@ -1,19 +1,34 @@
 package defpackage;
-public final class nv7 implements Runnable {
-    public final byte a;
-    public final xv7 b;
-    public final long c;
-    public final int d;
 
-    public nv7(xv7 xv7Var, long j, int i, byte b) {
-        this.a = b;
-        this.b = xv7Var;
-        this.c = j;
-        this.d = i;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nv7.run():void");
+import android.app.Notification;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
+public abstract class nv7 {
+    public static Notification.BubbleMetadata a(ov7 ov7Var) {
+        boolean z;
+        if (ov7Var == null) {
+            return null;
+        }
+        PendingIntent pendingIntent = ov7Var.a;
+        IconCompat iconCompat = ov7Var.b;
+        iconCompat.getClass();
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder(pendingIntent, yye.a(iconCompat, null));
+        Notification.BubbleMetadata.Builder deleteIntent = builder.setDeleteIntent(null);
+        boolean z2 = true;
+        if ((ov7Var.d & 1) != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Notification.BubbleMetadata.Builder autoExpandBubble = deleteIntent.setAutoExpandBubble(z);
+        if ((ov7Var.d & 2) == 0) {
+            z2 = false;
+        }
+        autoExpandBubble.setSuppressNotification(z2);
+        int i = ov7Var.c;
+        if (i != 0) {
+            builder.setDesiredHeight(i);
+        }
+        return builder.build();
     }
 }

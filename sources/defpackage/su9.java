@@ -1,13 +1,9 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import java.nio.ByteBuffer;
+import org.telegram.tgnet.TLRPC;
 public final class su9 {
-    public final ByteBuffer a;
-    public final MediaCodec.BufferInfo b;
-
-    public su9(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        this.a = byteBuffer;
-        this.b = bufferInfo;
-    }
+    public TLRPC.Document a;
+    public String b;
+    public int c;
+    public boolean d;
 }

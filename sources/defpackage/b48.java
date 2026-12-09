@@ -1,28 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class b48 extends uw3 {
-    public final byte i2;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
+public final class b48 implements m8, clc {
+    public final y48 a;
 
-    public b48(Context context, byte b) {
-        super(context);
-        this.i2 = b;
+    public b48(y48 y48Var) {
+        this.a = y48Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.i2;
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i2) {
-            case 0:
-                return false;
-            default:
-                return super.onTouchEvent(motionEvent);
+    public final void h(KeyEvent keyEvent) {
+        y48 y48Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (y48Var = this.a).h1) != null && o8Var.isShowing()) {
+            y48Var.h1.d(true);
         }
+    }
+
+    @Override
+    public final void j(Object obj, TLRPC.Document document, Boolean bool) {
+        y48 y48Var = this.a;
+        y48Var.P1 = true;
+        p48 e0 = y48Var.e0(obj, document);
+        if (bool.booleanValue()) {
+            e0.setScale(1.5f);
+        }
+        y48Var.U(e0);
     }
 }

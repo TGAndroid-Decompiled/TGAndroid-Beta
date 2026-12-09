@@ -1,14 +1,18 @@
 package defpackage;
-public final class s49 {
-    public final jx3 a;
-    public final o0c b;
-    public final ef1 c = new ef1(64, new byte[64]);
-    public boolean d;
-    public boolean e;
-    public boolean f;
+public final class s49 extends t49 implements w26, tv4 {
+    public final void c() {
+        ((s49) getReflected()).c();
+    }
 
-    public s49(jx3 jx3Var, o0c o0cVar) {
-        this.a = jx3Var;
-        this.b = o0cVar;
+    @Override
+    public final t26 computeReflected() {
+        vg9.a.getClass();
+        return this;
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        c();
+        throw null;
     }
 }

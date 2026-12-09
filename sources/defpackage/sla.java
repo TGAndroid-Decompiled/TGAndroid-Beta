@@ -1,112 +1,77 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class sla extends Drawable {
-    public final Paint a;
-    public final d99 b;
-    public final Drawable c;
-    public final nvb d;
-    public int e;
-    public int f;
-    public int g;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class sla implements TextWatcher {
+    public final byte a;
+    public final nma b;
 
-    public sla(Context context, View view, boolean z, int i, nvb nvbVar) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.g = 255;
-        this.d = nvbVar;
-        this.e = svb.w0(svb.Wk, nvbVar);
-        this.f = svb.w0(svb.Xk, nvbVar);
-        paint.setShader(new LinearGradient(0.0f, 0.0f, ul.M(56.0f), ul.M(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-        if (z) {
-            d99 d99Var = new d99(2131624235, ul.M(42.0f), ul.M(42.0f), true, null);
-            this.b = d99Var;
-            d99Var.N(view);
-            ul.f3(new gm1(d99Var, (byte) 8), 450L);
-            this.c = null;
-            return;
-        }
-        this.b = null;
-        Drawable e = f10.e(context, i);
-        this.c = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+    public sla(nma nmaVar, byte b) {
+        this.a = b;
+        this.b = nmaVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        float f;
-        Paint paint = this.a;
-        nvb nvbVar = this.d;
-        try {
-            int w0 = svb.w0(svb.Wk, nvbVar);
-            int w02 = svb.w0(svb.Xk, nvbVar);
-            if (w0 != this.e || w02 != this.f) {
-                this.e = w0;
-                this.f = w02;
-                paint.setShader(new LinearGradient(0.0f, 0.0f, ul.M(56.0f), ul.M(56.0f), new int[]{w0, w02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-            }
-        } catch (Exception e) {
-            if4.g(e, true);
-        }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        RectF rectF = ul.P;
-        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
-        paint.setAlpha(this.g);
-        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
-        canvas.drawRoundRect(rectF, min, min, paint);
-        canvas.restore();
-        Drawable drawable = this.b;
-        if (drawable != null) {
-            f = 20.0f;
-        } else {
-            f = 15.0f;
-        }
-        int M = ul.M(f);
-        Rect rect = ul.Q;
-        rect.set(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
-        if (drawable == null) {
-            drawable = this.c;
-        }
-        if (drawable != null) {
-            drawable.setBounds(rect);
-            drawable.setAlpha(this.g);
-            drawable.draw(canvas);
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
+            case 0:
+                bm.f3(new jea(this, (byte) 3));
+                return;
+            default:
+                nma nmaVar = this.b;
+                fma fmaVar = nmaVar.B1;
+                kbb kbbVar = nmaVar.H1;
+                bu4 bu4Var = nmaVar.p2;
+                if (!TextUtils.isEmpty(bu4Var.r.getText())) {
+                    nmaVar.y0(false);
+                }
+                if (nmaVar.r2) {
+                    String obj = bu4Var.r.getText().toString();
+                    if (obj.length() != 0) {
+                        if (kbbVar != null) {
+                            kbbVar.d.setText(kh6.M0(2131747837, null));
+                        }
+                    } else if (nmaVar.w1.getAdapter() != fmaVar) {
+                        int C0 = nmaVar.C0();
+                        kbbVar.d.setText(kh6.M0(2131747837, null));
+                        kbbVar.e(false, true);
+                        nmaVar.y0(false);
+                        fmaVar.f();
+                        if (C0 > 0) {
+                            nmaVar.y1.g1(0, -C0);
+                        }
+                    }
+                    kma kmaVar = nmaVar.D1;
+                    if (kmaVar != null) {
+                        kmaVar.E(obj);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return ul.M(56.0f);
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return ul.M(56.0f);
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        this.g = i;
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,27 +1,42 @@
 package defpackage;
 
-import android.content.DialogInterface;
+import android.content.Context;
+import android.net.Uri;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.o;
-public final class cu implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final o b;
+public final class cu implements Runnable {
+    public final byte a = 0;
+    public final TLObject b;
+    public final int c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public cu(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
+    public cu(u11 u11Var, de[] deVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
+        this.e = u11Var;
+        this.f = deVarArr;
+        this.b = tLObject;
+        this.c = i;
+        this.h = uri;
+        this.n = context;
+        this.d = z;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        o oVar = this.b;
-        switch (b) {
-            case 0:
-                oVar.l0 = null;
-                return;
-            default:
-                oVar.c.e(true);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cu.run():void");
+    }
+
+    public cu(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, pa7 pa7Var, boolean z, String str) {
+        this.e = oVar;
+        this.b = tLObject;
+        this.c = i;
+        this.f = webPage;
+        this.h = pa7Var;
+        this.d = z;
+        this.n = str;
     }
 }

@@ -1,22 +1,20 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class lt5 extends c4 {
-    public static final Parcelable.Creator<lt5> CREATOR = new k41((byte) 22);
-    public final Bundle a;
+import org.telegram.tgnet.TLRPC;
+public interface lt5 {
+    void J(float f);
 
-    public lt5(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
-    }
+    void P(boolean z, boolean z2);
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = u6f.r(parcel, 20293);
-        u6f.b(parcel, 1, this.a);
-        u6f.s(parcel, r);
-    }
+    void U();
+
+    void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
+
+    boolean e();
+
+    el8 getCloseIntoObject();
+
+    String getInitialSearchString();
+
+    boolean y();
 }

@@ -1,85 +1,65 @@
 package defpackage;
-
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.HashMap;
-import java.util.Map;
 public final class g26 {
-    public final HashMap a = new HashMap();
-    public final short b;
+    public static final g26 d = new g26();
+    public final xo3 a = new xo3((byte) 14);
+    public final xsf b = vqd.a;
+    public final ev2 c = new ev2((byte) 1);
 
-    public g26(int i) {
-        this.b = i;
-    }
-
-    public static String b(int i, String str) {
-        if (str != null) {
-            str = str.trim();
-            if (str.length() > i) {
-                return str.substring(0, i);
+    public final Object a(x26 x26Var, String str) {
+        byte b;
+        x26Var.getClass();
+        pac pacVar = new pac(str);
+        Object l = new duf(this, qcd.c, pacVar, x26Var.d()).l(x26Var);
+        String str2 = (String) pacVar.f;
+        int i = pacVar.b;
+        while (i != -1 && i < str2.length()) {
+            int i2 = i + 1;
+            char charAt = str2.charAt(i);
+            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
+                pacVar.b = i2;
+                b = czd.a(charAt);
+                break;
             }
+            i = i2;
         }
-        return str;
+        pacVar.b = str2.length();
+        b = 10;
+        if (b == 10) {
+            return l;
+        }
+        pac.m(pacVar, "Expected EOF after parsing, but had " + str.charAt(pacVar.b - 1) + " instead", 0, 6);
+        throw null;
     }
 
-    public final synchronized Map a() {
-        return DesugarCollections.unmodifiableMap(new HashMap(this.a));
-    }
-
-    public final synchronized boolean c(String str, String str2) {
-        boolean equals;
-        String b = b(this.b, str);
-        if (this.a.size() >= 64 && !this.a.containsKey(b)) {
-            Log.w("FirebaseCrashlytics", "Ignored entry \"" + str + "\" when adding custom keys. Maximum allowable: 64", null);
-            return false;
-        }
-        String b2 = b(this.b, str2);
-        String str3 = (String) this.a.get(b);
-        if (str3 == null) {
-            if (b2 == null) {
-                equals = true;
+    public final String b(x26 x26Var, Object obj) {
+        char[] cArr;
+        Object removeLast;
+        x26Var.getClass();
+        il1 il1Var = new il1((byte) 1);
+        hl1 hl1Var = hl1.c;
+        synchronized (hl1Var) {
+            jt jtVar = hl1Var.a;
+            cArr = null;
+            if (jtVar.isEmpty()) {
+                removeLast = null;
             } else {
-                equals = false;
+                removeLast = jtVar.removeLast();
             }
-        } else {
-            equals = str3.equals(b2);
-        }
-        if (equals) {
-            return false;
-        }
-        HashMap hashMap = this.a;
-        if (str2 == null) {
-            b2 = "";
-        }
-        hashMap.put(b, b2);
-        return true;
-    }
-
-    public final synchronized void d(Map map) {
-        String b;
-        int i = 0;
-        for (Map.Entry entry : map.entrySet()) {
-            String str = (String) entry.getKey();
-            if (str != null) {
-                String b2 = b(this.b, str);
-                if (this.a.size() >= 64 && !this.a.containsKey(b2)) {
-                    i++;
-                } else {
-                    String str2 = (String) entry.getValue();
-                    HashMap hashMap = this.a;
-                    if (str2 == null) {
-                        b = "";
-                    } else {
-                        b = b(this.b, str2);
-                    }
-                    hashMap.put(b2, b);
-                }
-            } else {
-                throw new IllegalArgumentException("Custom attribute key must not be null.");
+            char[] cArr2 = (char[]) removeLast;
+            if (cArr2 != null) {
+                hl1Var.b -= cArr2.length;
+                cArr = cArr2;
             }
         }
-        if (i > 0) {
-            Log.w("FirebaseCrashlytics", "Ignored " + i + " entries when adding custom keys. Maximum allowable: 64", null);
+        if (cArr == null) {
+            cArr = new char[128];
+        }
+        il1Var.b = cArr;
+        try {
+            new k40(new w41(il1Var, (byte) 3), this, qcd.c, new k40[qcd.n.h()]).j(x26Var, obj);
+            return il1Var.toString();
+        } finally {
+            il1Var.b();
         }
     }
 }

@@ -1,104 +1,83 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class nqf extends AbstractList implements fsf {
-    public boolean a;
+import java.util.ListIterator;
+public final class nqf extends lic implements ListIterator {
+    public final int b;
+    public int c;
+    public final etf d;
 
-    public nqf(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public boolean add(Object obj) {
-        h();
-        return super.add(obj);
-    }
-
-    @Override
-    public boolean addAll(int i, Collection collection) {
-        h();
-        return super.addAll(i, collection);
-    }
-
-    @Override
-    public void clear() {
-        h();
-        super.clear();
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void h() {
-        if (this.a) {
+    public nqf(etf etfVar, int i) {
+        super((byte) 4);
+        int size = etfVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = etfVar;
             return;
         }
-        i8d.b();
+        hu3.g(nhf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
-        return i;
+        return false;
     }
 
     @Override
-    public abstract Object remove(int i);
-
-    @Override
-    public final boolean remove(Object obj) {
-        h();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
         }
-        remove(indexOf);
-        return true;
+        return false;
     }
 
     @Override
-    public final boolean removeAll(Collection collection) {
-        h();
-        return super.removeAll(collection);
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        pb5.o();
+        return null;
     }
 
     @Override
-    public final boolean retainAll(Collection collection) {
-        h();
-        return super.retainAll(collection);
+    public final int nextIndex() {
+        return this.c;
     }
 
     @Override
-    public boolean addAll(Collection collection) {
-        h();
-        return super.addAll(collection);
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        pb5.o();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

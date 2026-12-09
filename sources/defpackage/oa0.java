@@ -1,31 +1,26 @@
 package defpackage;
-public final class oa0 {
-    public int a;
-    public String b;
-    public String c;
-    public boolean d;
-    public byte e;
+public final class oa0 extends a23 {
+    public final String a;
 
-    public final pa0 a() {
-        String str;
-        String str2;
-        if (this.e == 3 && (str = this.b) != null && (str2 = this.c) != null) {
-            return new pa0(this.a, str, str2, this.d);
+    public oa0(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.e & 1) == 0) {
-            sb.append(" platform");
+        if (obj instanceof a23) {
+            return this.a.equals(((oa0) ((a23) obj)).a);
         }
-        if (this.b == null) {
-            sb.append(" version");
-        }
-        if (this.c == null) {
-            sb.append(" buildVersion");
-        }
-        if ((this.e & 2) == 0) {
-            sb.append(" jailbroken");
-        }
-        fpb.c(gu2.n("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return 1000003 ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return k10.k(new StringBuilder("Log{content="), this.a, "}");
     }
 }

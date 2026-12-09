@@ -1,3 +1,6 @@
 package defpackage;
-public final class vb3 extends IllegalStateException {
+public interface vb3 {
+    void a();
+
+    void b();
 }

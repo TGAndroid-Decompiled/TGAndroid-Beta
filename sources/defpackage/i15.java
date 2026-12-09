@@ -1,9 +1,6 @@
 package defpackage;
 
-import android.view.View;
-public final class i15 extends ee3 {
-    @Override
-    public final float A(View view) {
-        return 0.3f;
-    }
+import org.telegram.tgnet.TLRPC;
+public interface i15 {
+    void b(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z);
 }

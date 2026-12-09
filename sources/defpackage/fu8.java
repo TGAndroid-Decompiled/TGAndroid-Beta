@@ -1,102 +1,92 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import org.telegram.ui.PrivacyControlActivity;
-public final class fu8 extends mre {
-    public int a;
-    public final SparseIntArray b = new SparseIntArray();
-    public final SparseIntArray c = new SparseIntArray();
-    public final PrivacyControlActivity d;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class fu8 extends FrameLayout {
+    public float a;
+    public final eu8 b;
+    public final ImageReceiver c;
+    public final ImageReceiver d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public float n;
+    public TLRPC.Document r;
+    public boolean s;
+    public final ss8 w;
 
-    public fu8(PrivacyControlActivity privacyControlActivity) {
-        this.d = privacyControlActivity;
+    public fu8(ss8 ss8Var, Context context) {
+        super(context);
+        this.w = ss8Var;
+        this.f = true;
+        eu8 eu8Var = new eu8(this, context);
+        this.b = eu8Var;
+        ImageReceiver imageReceiver = new ImageReceiver(eu8Var);
+        this.c = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(eu8Var);
+        this.d = imageReceiver2;
+        imageReceiver.u0 = false;
+        imageReceiver2.u0 = false;
+        setClipChildren(false);
+        addView(eu8Var, k1f.e(-1, -2, 21));
     }
 
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
+    public final void a(boolean z, boolean z2, boolean z3) {
+        float f;
+        boolean z4 = this.e;
+        eu8 eu8Var = this.b;
+        float f2 = 0.0f;
+        if (z4 != z2) {
+            this.e = z2;
+            if (!z3) {
+                if (z2) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                this.h = f;
+            }
+            eu8Var.invalidate();
+        }
+        if (this.f != z) {
+            this.f = z;
+            if (!z3) {
+                if (z) {
+                    f2 = 1.0f;
+                }
+                this.n = f2;
+            }
+            eu8Var.invalidate();
         }
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.I();
+        this.d.I();
     }
 
     @Override
-    public final boolean b(int i, int i2) {
-        int i3 = this.b.get(i, -1);
-        if (i3 == this.c.get(i2, -1) && i3 >= 0) {
-            return true;
-        }
-        return false;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.K();
+        this.d.K();
     }
 
     @Override
-    public final int c() {
-        return this.d.t0;
-    }
-
-    @Override
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e(SparseIntArray sparseIntArray) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        sparseIntArray.clear();
-        PrivacyControlActivity privacyControlActivity = this.d;
-        f(1, privacyControlActivity.O, sparseIntArray);
-        f(2, privacyControlActivity.P, sparseIntArray);
-        i = privacyControlActivity.everybodyRow;
-        f(3, i, sparseIntArray);
-        f(4, privacyControlActivity.Q, sparseIntArray);
-        i2 = privacyControlActivity.nobodyRow;
-        f(5, i2, sparseIntArray);
-        f(6, privacyControlActivity.i0, sparseIntArray);
-        f(7, privacyControlActivity.R, sparseIntArray);
-        f(8, privacyControlActivity.T, sparseIntArray);
-        f(9, privacyControlActivity.U, sparseIntArray);
-        f(10, privacyControlActivity.V, sparseIntArray);
-        f(11, privacyControlActivity.W, sparseIntArray);
-        f(12, privacyControlActivity.X, sparseIntArray);
-        f(13, privacyControlActivity.Y, sparseIntArray);
-        f(14, privacyControlActivity.Z, sparseIntArray);
-        f(15, privacyControlActivity.a0, sparseIntArray);
-        i3 = privacyControlActivity.photoForRestRow;
-        f(16, i3, sparseIntArray);
-        i4 = privacyControlActivity.currentPhotoForRestRow;
-        f(17, i4, sparseIntArray);
-        f(18, privacyControlActivity.b0, sparseIntArray);
-        f(19, privacyControlActivity.c0, sparseIntArray);
-        f(20, privacyControlActivity.d0, sparseIntArray);
-        f(21, privacyControlActivity.e0, sparseIntArray);
-        i5 = privacyControlActivity.readRow;
-        f(22, i5, sparseIntArray);
-        f(23, privacyControlActivity.f0, sparseIntArray);
-        f(24, privacyControlActivity.g0, sparseIntArray);
-        f(25, privacyControlActivity.h0, sparseIntArray);
-        f(26, privacyControlActivity.j0, sparseIntArray);
-        i6 = privacyControlActivity.priceRow;
-        f(27, i6, sparseIntArray);
-        f(28, privacyControlActivity.l0, sparseIntArray);
-        i7 = privacyControlActivity.showGiftIconRow;
-        f(29, i7, sparseIntArray);
-        f(30, privacyControlActivity.m0, sparseIntArray);
-        i8 = privacyControlActivity.giftTypesHeaderRow;
-        f(31, i8, sparseIntArray);
-        f(32, privacyControlActivity.o0, sparseIntArray);
-        f(33, privacyControlActivity.n0, sparseIntArray);
-        f(34, privacyControlActivity.p0, sparseIntArray);
-        f(35, privacyControlActivity.q0, sparseIntArray);
-        f(36, privacyControlActivity.r0, sparseIntArray);
-        f(37, privacyControlActivity.s0, sparseIntArray);
+    public final void onMeasure(int i, int i2) {
+        int i3 = (int) (this.w.t3 * 0.6f);
+        eu8 eu8Var = this.b;
+        ViewGroup.LayoutParams layoutParams = eu8Var.getLayoutParams();
+        ViewGroup.LayoutParams layoutParams2 = eu8Var.getLayoutParams();
+        int M = i3 - bm.M(16.0f);
+        layoutParams2.height = M;
+        layoutParams.width = M;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), 1073741824));
     }
 }

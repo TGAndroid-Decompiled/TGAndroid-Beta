@@ -1,44 +1,65 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class qb8 implements mkc {
-    public final byte a;
-    public final dd8 b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+public final class qb8 extends m9a {
+    public final tb8 f2;
+    public final c9a[] g2;
+    public final ub8 h2;
 
-    public qb8(dd8 dd8Var, byte b) {
-        this.a = b;
-        this.b = dd8Var;
+    public qb8(ub8 ub8Var, e eVar, Context context, Integer num, int i, iwb iwbVar, int i2, int i3, tb8 tb8Var, c9a[] c9aVarArr) {
+        super(eVar, context, true, num, i, true, iwbVar, i2, i3);
+        this.h2 = ub8Var;
+        this.f2 = tb8Var;
+        this.g2 = c9aVarArr;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        dd8 dd8Var = this.b;
-        switch (b) {
-            case 0:
-                dd8Var.getClass();
-                dd8Var.k3 = ((Long) obj).longValue();
-                wb8 wb8Var = dd8Var.B1;
-                if (wb8Var != null) {
-                    wb8Var.Q(true);
-                    dd8Var.B1.H2();
-                }
-                dd8Var.b0(true);
-                return;
-            default:
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
-                if (tL_premium_boostsStatus == null) {
-                    dkb dkbVar = dd8Var.j0;
-                    if (dkbVar != null) {
-                        dkbVar.k1 = false;
-                        dkbVar.U();
-                        return;
-                    }
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        long longValue;
+        ub8 ub8Var = this.h2;
+        if (tL_starGiftUnique != null) {
+            if (!ub8Var.n0) {
+                TLRPC.PeerColor peerColor = tL_starGiftUnique.peer_color;
+                if (peerColor instanceof TLRPC.TL_peerColorCollectible) {
+                    ub8Var.s = (TLRPC.TL_peerColorCollectible) peerColor;
+                    ub8Var.r = null;
+                } else {
                     return;
                 }
-                dd8Var.i3 = tL_premium_boostsStatus;
-                qh7.s1(dd8Var.c2).G0().b(dd8Var.b1, tL_premium_boostsStatus, new j75(dd8Var, tL_premium_boostsStatus, (byte) 19));
-                return;
+            } else {
+                ub8Var.s = null;
+                ub8Var.r = xi7.p0(tL_starGiftUnique);
+            }
+            ub8Var.J = null;
+            ub8Var.h = -1;
+        } else {
+            if (l == null) {
+                longValue = 0;
+            } else {
+                longValue = l.longValue();
+            }
+            ub8Var.n = longValue;
+            ub8Var.r = null;
+            ub8Var.s = null;
+            ub8Var.J = null;
+        }
+        this.f2.b(true);
+        ub8Var.j(true);
+        ub8Var.i();
+        ub8Var.f(true);
+        c9a c9aVar = this.g2[0];
+        if (c9aVar != null) {
+            ub8Var.p0 = null;
+            c9aVar.dismiss();
         }
     }
 }

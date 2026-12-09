@@ -1,19 +1,55 @@
 package defpackage;
 
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class nea implements RequestDelegate {
-    public final Runnable a;
-    public final oea b;
+public final class nea implements Runnable {
+    public final qfa a;
+    public final TLRPC.TL_messages_forwardMessages b;
+    public final long c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final wn6 h;
+    public final ArrayList n;
+    public final ArrayList r;
+    public final pa7 s;
+    public final TLRPC.Peer w;
 
-    public nea(oea oeaVar, Runnable runnable) {
-        this.b = oeaVar;
-        this.a = runnable;
+    public nea(int i, long j, wn6 wn6Var, pa7 pa7Var, qfa qfaVar, ArrayList arrayList, ArrayList arrayList2, TLRPC.Peer peer, TLRPC.TL_messages_forwardMessages tL_messages_forwardMessages, boolean z, boolean z2) {
+        this.a = qfaVar;
+        this.b = tL_messages_forwardMessages;
+        this.c = j;
+        this.d = i;
+        this.e = z;
+        this.f = z2;
+        this.h = wn6Var;
+        this.n = arrayList;
+        this.r = arrayList2;
+        this.s = pa7Var;
+        this.w = peer;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        ul.e3(new et9(this, tLObject, this.a, (byte) 16));
+    public final void run() {
+        final qfa qfaVar = this.a;
+        ConnectionsManager connectionsManager = qfaVar.getConnectionsManager();
+        final int i = this.d;
+        final long j = this.c;
+        final wn6 wn6Var = this.h;
+        final pa7 pa7Var = this.s;
+        final ArrayList arrayList = this.n;
+        final ArrayList arrayList2 = this.r;
+        final TLRPC.Peer peer = this.w;
+        final TLRPC.TL_messages_forwardMessages tL_messages_forwardMessages = this.b;
+        final boolean z = this.e;
+        final boolean z2 = this.f;
+        connectionsManager.sendRequest(tL_messages_forwardMessages, new RequestDelegate() {
+            @Override
+            public final void run(org.telegram.tgnet.TLObject r33, org.telegram.tgnet.TLRPC.TL_error r34) {
+                throw new UnsupportedOperationException("Method not decompiled: defpackage.afa.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+            }
+        }, 68);
     }
 }

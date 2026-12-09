@@ -1,5 +1,8 @@
 package defpackage;
+public abstract class pje {
+    public static final int a = 0;
 
-import java.util.RandomAccess;
-public abstract class pje extends f5e implements RandomAccess {
+    static {
+        eoe eoeVar = eoe.c;
+    }
 }

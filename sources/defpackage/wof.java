@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class wof {
+
+import android.os.IInterface;
+public interface wof extends IInterface {
 }

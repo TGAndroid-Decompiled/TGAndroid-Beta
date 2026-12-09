@@ -1,28 +1,23 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import org.webrtc.JavaI420Buffer;
-import org.webrtc.YuvConverter;
-public final class oz5 implements Runnable {
-    public final byte a;
-    public final ByteBuffer b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class oz5 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public final wz5 U;
 
-    public oz5(ByteBuffer byteBuffer, byte b) {
-        this.a = b;
-        this.b = byteBuffer;
+    public oz5(wz5 wz5Var, Context context, iwb iwbVar, int i) {
+        super(2131232593, i, iwbVar, context);
+        this.U = wz5Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ByteBuffer byteBuffer = this.b;
-        switch (b) {
-            case 0:
-                JavaI420Buffer.a(byteBuffer);
-                return;
-            default:
-                YuvConverter.a(byteBuffer);
-                return;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        wz5 wz5Var = this.U;
+        if (this == wz5Var.H && (i3 = wz5Var.p0) > 0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2));
         }
+        super.onMeasure(i, i2);
     }
 }

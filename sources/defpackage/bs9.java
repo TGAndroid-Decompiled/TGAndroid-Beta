@@ -1,188 +1,235 @@
 package defpackage;
 
-import android.graphics.Point;
+import android.graphics.Canvas;
 import android.graphics.Rect;
-import java.io.File;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class bs9 extends or9 {
-    public final TL_iv.pageBlockVideo t0;
-    public final TLRPC.Document u0;
-    public final TLRPC.PhotoSize v0;
-    public final TLRPC.TL_photoStrippedSize w0;
-    public final boolean x0;
-    public final boolean y0;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import java.util.ArrayList;
+public final class bs9 extends xr9 {
+    public final at9 Z;
+    public final at9 a0;
+    public final boolean b0;
+    public final zub[] c0;
 
-    public bs9(gs9 gs9Var, Rect rect, int i, TL_iv.pageBlockVideo pageblockvideo, boolean z) {
-        super(gs9Var, rect, i, z);
-        boolean z2;
+    public bs9(bt9 bt9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2) {
+        super(bt9Var, rect, i);
+        at9 at9Var;
+        if (!TextUtils.isEmpty(spannableStringBuilder)) {
+            at9Var = new at9(bt9Var, spannableStringBuilder, this.c);
+        } else {
+            at9Var = null;
+        }
+        this.Z = at9Var;
+        at9 at9Var2 = TextUtils.isEmpty(spannableStringBuilder2) ? null : new at9(bt9Var, spannableStringBuilder2, this.c);
+        this.a0 = at9Var2;
+        this.b0 = bt9Var.H();
+        ArrayList arrayList = new ArrayList(2);
+        if (at9Var != null) {
+            arrayList.add(at9Var);
+        }
+        if (at9Var2 != null) {
+            arrayList.add(at9Var2);
+        }
+        this.c0 = (zub[]) arrayList.toArray(new zub[0]);
+    }
+
+    @Override
+    public final int J() {
+        int i;
+        Rect rect = this.b;
+        int i2 = rect.top;
+        int i3 = 0;
+        at9 at9Var = this.Z;
+        if (at9Var != null) {
+            i = at9Var.b.getHeight();
+        } else {
+            i = 0;
+        }
+        int k0 = k0() + i + i2;
+        at9 at9Var2 = this.a0;
+        if (at9Var2 != null) {
+            i3 = at9Var2.b.getHeight();
+        }
+        return k0 + i3 + rect.bottom;
+    }
+
+    @Override
+    public final int K() {
+        int i;
         int i2;
-        int i3;
-        int i4;
-        this.t0 = pageblockvideo;
-        TLRPC.Document s = gs9Var.s(pageblockvideo.video_id);
-        this.u0 = s;
-        boolean K4 = k97.K4(s);
-        this.y0 = K4;
-        int i5 = 0;
-        if (!K4 && !k97.t3(s, false)) {
-            z2 = false;
+        Rect rect = this.b;
+        at9 at9Var = this.a0;
+        if (at9Var != null) {
+            i = at9Var.q() + rect.left;
+            i2 = rect.right;
         } else {
-            z2 = true;
-        }
-        this.x0 = z2;
-        int i6 = 100;
-        if (s != null) {
-            this.v0 = df4.x(s.thumbs, 320, false, null, true);
-            this.w0 = df4.S(s.thumbs);
-            while (true) {
-                if (i5 < this.u0.attributes.size()) {
-                    TLRPC.DocumentAttribute documentAttribute = this.u0.attributes.get(i5);
-                    if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
-                        i3 = documentAttribute.w;
-                        i2 = documentAttribute.h;
-                        break;
-                    }
-                    i5++;
-                } else {
-                    i2 = 100;
-                    i3 = 100;
-                    break;
-                }
+            i = rect.left;
+            at9 at9Var2 = this.Z;
+            if (at9Var2 != null) {
+                return at9Var2.q() + i + rect.right;
             }
-            if (i3 > 0 && i2 > 0) {
-                i6 = i3;
+            i2 = rect.right;
+        }
+        return i + i2;
+    }
+
+    @Override
+    public final int L() {
+        int i = 0;
+        at9 at9Var = this.Z;
+        if (at9Var != null) {
+            i = Math.max(0, at9Var.r());
+        }
+        at9 at9Var2 = this.a0;
+        if (at9Var2 != null) {
+            i = Math.max(i, at9Var2.r());
+        }
+        Rect rect = this.b;
+        return rect.left + i + rect.right;
+    }
+
+    @Override
+    public final zub[] M() {
+        return this.c0;
+    }
+
+    @Override
+    public final void U() {
+        at9 at9Var = this.Z;
+        if (at9Var != null) {
+            at9Var.k(this.Y);
+        }
+        at9 at9Var2 = this.a0;
+        if (at9Var2 != null) {
+            at9Var2.k(this.Y);
+        }
+    }
+
+    @Override
+    public final void W() {
+        at9 at9Var = this.Z;
+        if (at9Var != null) {
+            at9Var.h(this.Y);
+        }
+        at9 at9Var2 = this.a0;
+        if (at9Var2 != null) {
+            at9Var2.h(this.Y);
+        }
+    }
+
+    @Override
+    public final void X(Canvas canvas) {
+        int i;
+        at9 at9Var = this.Z;
+        if (at9Var != null) {
+            at9Var.d(canvas, at9Var.T);
+        }
+        at9 at9Var2 = this.a0;
+        if (at9Var2 != null) {
+            canvas.save();
+            float j0 = j0();
+            if (at9Var != null) {
+                i = at9Var.b.getHeight();
             } else {
-                TLRPC.PhotoSize photoSize = this.v0;
-                if (photoSize != null) {
-                    int i7 = photoSize.w;
-                    i6 = photoSize.h;
-                    i4 = i7;
-                } else {
-                    i4 = 100;
-                }
-                int i8 = i6;
-                i6 = i4;
-                i2 = i8;
+                i = 0;
             }
+            canvas.translate(j0, k0() + i);
+            at9Var2.d(canvas, at9Var2.T);
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final boolean Z(MotionEvent motionEvent) {
+        int i;
+        Rect rect;
+        int i2;
+        at9 at9Var = this.Z;
+        if (at9Var != null) {
+            i = at9Var.b.getHeight();
         } else {
-            this.v0 = null;
-            this.w0 = null;
-            i2 = 100;
+            i = 0;
         }
-        int i9 = this.c;
-        int max = (int) ((i9 / Math.max(1, i6)) * i2);
-        Point point = ul.q;
-        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
-        if (max > max2) {
-            i9 = (int) ((max2 / Math.max(1, i2)) * i6);
-            max = max2;
+        int k0 = k0();
+        float y = motionEvent.getY();
+        int i3 = this.b.top;
+        float f = y - i3;
+        if (at9Var != null && f >= 0.0f && f < i) {
+            motionEvent.offsetLocation(0.0f, -i3);
+            boolean t = at9Var.t(motionEvent);
+            motionEvent.offsetLocation(0.0f, rect.top);
+            return t;
         }
-        this.e0 = i9;
-        this.f0 = max;
-        n0();
+        at9 at9Var2 = this.a0;
+        if (at9Var2 == null || f < i + k0) {
+            return false;
+        }
+        int j0 = j0();
+        motionEvent.offsetLocation(-j0, -i2);
+        boolean t2 = at9Var2.t(motionEvent);
+        motionEvent.offsetLocation(j0, i3 + i + k0);
+        return t2;
     }
 
     @Override
-    public final boolean j0() {
-        if (this.y0) {
-            boolean z = fma.a;
-            return wc6.e(1024);
+    public final void a0(int i, int i2, int i3) {
+        int i4;
+        this.V = i;
+        this.W = i2;
+        this.X = i3;
+        at9 at9Var = this.Z;
+        if (at9Var != null) {
+            at9Var.c = i - at9Var.f;
+            at9Var.d = i2;
+            at9Var.e = i3;
         }
-        boolean z2 = fma.a;
-        return wc6.e(2048);
-    }
-
-    @Override
-    public final void k0(boolean z) {
-        sr5 sr5Var;
-        TLRPC.Document document = this.u0;
-        if (document == null) {
-            return;
-        }
-        sr5 sr5Var2 = null;
-        TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.w0;
-        if (tL_photoStrippedSize != null) {
-            sr5Var = sr5.c(tL_photoStrippedSize, document);
-        } else {
-            sr5Var = null;
-        }
-        TLRPC.PhotoSize photoSize = this.v0;
-        if (photoSize != null) {
-            sr5Var2 = sr5.c(photoSize, document);
-        }
-        sr5 sr5Var3 = sr5Var2;
-        sr5 b = sr5.b(document);
-        ImageReceiver imageReceiver = this.a0;
-        imageReceiver.O = b;
-        gs9 gs9Var = this.a;
-        if (z && this.x0 && (j0() || this.o0)) {
-            imageReceiver.u0 = true;
-            imageReceiver.M(1);
-            imageReceiver.Y(sr5.b(document), "g", sr5Var3, null, sr5Var, "b1", null, document.size, "mp4", gs9Var.b, 1);
-            return;
-        }
-        imageReceiver.Y(null, null, sr5Var3, null, sr5Var, "b1", null, document.size, "mp4", gs9Var.b, 1);
-    }
-
-    @Override
-    public final boolean l0() {
-        TLRPC.Document document = this.u0;
-        if (document != null) {
-            if (this.x0) {
-                if (!j0() || !ss3.q(this.a.a).c(4, document.size)) {
-                    return false;
-                }
-                return true;
+        at9 at9Var2 = this.a0;
+        if (at9Var2 != null) {
+            at9Var2.c = (j0() + i) - at9Var2.f;
+            if (at9Var != null) {
+                i4 = at9Var.b.getHeight();
+            } else {
+                i4 = 0;
             }
-            return true;
+            at9Var2.d = k0() + i4 + i2;
+            at9Var2.e = i3;
         }
-        return false;
+    }
+
+    public final int j0() {
+        at9 at9Var = this.a0;
+        if (at9Var == null || !this.b0) {
+            return 0;
+        }
+        int i = this.a.C;
+        Rect rect = this.b;
+        return Math.max(0, ((i - rect.left) - rect.right) - at9Var.r());
+    }
+
+    public final int k0() {
+        if (this.Z != null && this.a0 != null) {
+            return bm.M(4.0f);
+        }
+        return 0;
     }
 
     @Override
-    public final boolean m0() {
-        TLRPC.Document document = this.u0;
-        if (document != null) {
-            gs9 gs9Var = this.a;
-            df4.H(gs9Var.a);
-            File K = df4.K(document);
-            df4.H(gs9Var.a);
-            File L = df4.L(document, null, true, true);
-            if ((K == null || !K.exists()) && (L == null || !L.exists())) {
-                return false;
+    public final void l(SpannableStringBuilder spannableStringBuilder) {
+        StaticLayout staticLayout;
+        xr9.n(spannableStringBuilder, this.Z, null);
+        at9 at9Var = this.a0;
+        if (at9Var != null && (staticLayout = at9Var.b) != null && !TextUtils.isEmpty(staticLayout.getText())) {
+            if (spannableStringBuilder.length() > 0 && spannableStringBuilder.charAt(spannableStringBuilder.length() - 1) != '\n') {
+                spannableStringBuilder.append('\n');
             }
+            spannableStringBuilder.append(staticLayout.getText());
         }
-        return true;
     }
 
     @Override
-    public final TL_iv.PageBlock o0() {
-        return this.t0;
-    }
-
-    @Override
-    public final String p0() {
-        return df4.s(null, this.u0);
-    }
-
-    @Override
-    public final boolean q0() {
-        return this.x0;
-    }
-
-    @Override
-    public final boolean r0() {
-        return this.y0;
-    }
-
-    @Override
-    public final boolean s0() {
-        TL_iv.pageBlockVideo pageblockvideo = this.t0;
-        if (pageblockvideo != null && pageblockvideo.spoiler) {
-            return true;
-        }
+    public final boolean w() {
         return false;
     }
 }

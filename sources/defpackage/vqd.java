@@ -1,12 +1,4 @@
 package defpackage;
-
-import java.io.Serializable;
-public abstract class vqd implements Serializable {
-    public Object a() {
-        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
-    }
-
-    public boolean b() {
-        return false;
-    }
+public abstract class vqd {
+    public static final xsf a = new xsf((byte) 25);
 }

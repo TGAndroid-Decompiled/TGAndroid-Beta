@@ -1,15 +1,15 @@
 package defpackage;
-public final class dce implements nx7 {
+public final class dce implements sy7 {
     public static final dce a = new Object();
 
     static {
-        pvb.y(pvb.n(lkd.class, new ijd(1)));
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
+            ty7 ty7Var = (ty7) obj2;
             throw null;
         }
         throw new ClassCastException();

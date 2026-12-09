@@ -1,72 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class hg2 extends be9 {
-    public final nvb c;
-    public ArrayList d;
-    public WeakReference e;
-    public final int h;
-    public final boolean n;
-    public final long r;
-    public int f = -1;
-    public final HashMap s = new HashMap();
-    public final HashMap w = new HashMap();
+import org.telegram.tgnet.TLRPC;
+public final class hg2 implements vyb {
+    public final ng2 a;
 
-    public hg2(int i, long j, nvb nvbVar, int i2) {
-        this.n = i2;
-        this.r = j;
-        this.c = nvbVar;
-        this.h = i;
+    public hg2(ng2 ng2Var) {
+        this.a = ng2Var;
     }
 
     @Override
-    public final boolean D(ef9 ef9Var) {
-        return false;
-    }
-
-    public final void E(int i) {
-        uyb uybVar;
-        int i2 = this.f;
-        if (i2 == i) {
-            return;
-        }
-        if (i2 >= 0) {
-            g(i2);
-            WeakReference weakReference = this.e;
-            if (weakReference == null) {
-                uybVar = null;
+    public final void C(boolean z) {
+        TLRPC.WallPaper wallPaper;
+        ng2 ng2Var = this.a;
+        kw1 kw1Var = ng2Var.q1;
+        ng2Var.C1 = !ng2Var.C1;
+        if (ng2Var.B1 != null) {
+            ng2Var.E1 = true;
+            kw1Var.w7 = true;
+            if (ng2Var.E0()) {
+                wallPaper = null;
             } else {
-                uybVar = (uyb) weakReference.get();
+                wallPaper = ng2Var.n1.g;
             }
-            if (uybVar != null) {
-                uybVar.setSelected(false);
+            TLRPC.WallPaper wallPaper2 = wallPaper;
+            r14 r14Var = ng2Var.B1.a;
+            boolean z2 = r14Var.a;
+            iw1 iw1Var = ng2Var.n1;
+            if (z2) {
+                iw1Var.r(null, wallPaper2, z, Boolean.valueOf(ng2Var.C1), false);
+            } else {
+                iw1Var.r(r14Var, wallPaper2, z, Boolean.valueOf(ng2Var.C1), false);
             }
+            kw1Var.w7 = false;
         }
-        this.f = i;
-        g(i);
     }
 
     @Override
-    public final int b() {
-        ArrayList arrayList = this.d;
-        if (arrayList == null) {
-            return 0;
-        }
-        return arrayList.size();
+    public final boolean b() {
+        return this.a.C1;
     }
 
     @Override
-    public final void t(defpackage.ef9 r19, int r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hg2.t(ef9, int):void");
-    }
-
-    @Override
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        Context context = viewGroup.getContext();
-        return new ef9(new uyb(this.h, this.n ? 1 : 0, this.c, context));
+    public final boolean s() {
+        return true;
     }
 }

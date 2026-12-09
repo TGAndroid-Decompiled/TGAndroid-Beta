@@ -1,38 +1,69 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class v2d implements View.OnClickListener {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class v2d extends EditTextBoldCursor {
+    public final gn N1;
+    public final gn O1;
+    public float P1;
+    public float Q1;
+    public final z2d R1;
 
-    public v2d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public v2d(z2d z2dVar, Context context) {
+        super(context);
+        this.R1 = z2dVar;
+        this.N1 = new gn(180L, this, t63.h);
+        this.O1 = new gn(320L, this, z2d.T);
+        this.P1 = 1.0f;
     }
 
     @Override
-    public final void onClick(View view) {
-        float f;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((dxc) obj).run();
-                return;
-            default:
-                s5d s5dVar = (s5d) obj;
-                ni2 ni2Var = s5dVar.a;
-                ni2Var.c(!ni2Var.b(), true);
-                s5dVar.c.setEnabled(s5dVar.a.b());
-                ViewPropertyAnimator animate = s5dVar.c.animate();
-                if (s5dVar.a.b()) {
-                    f = 1.0f;
-                } else {
-                    f = 0.5f;
-                }
-                animate.alpha(f).start();
-                return;
+    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
+        gradientDrawable.setCornerRadius(bm.O(1.5f));
+        int lineBaseline = getLayout().getLineBaseline(0);
+        Rect bounds = gradientDrawable.getBounds();
+        float f = lineBaseline;
+        int round = Math.round(((bounds.top - lineBaseline) * this.P1) + f);
+        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.P1) + f);
+        int i = bounds.left;
+        int width = bounds.width();
+        if (this.Q1 > 0.0f) {
+            float f2 = i;
+            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.Q1) + f2);
         }
+        gradientDrawable.setBounds(i, round, width + i, round2);
+        gradientDrawable.draw(canvas);
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v2d.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        if (i != i2) {
+            this.R1.b();
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        if (motionEvent.getActionMasked() == 0) {
+            this.R1.b();
+            if (length() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.O1.a(z);
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

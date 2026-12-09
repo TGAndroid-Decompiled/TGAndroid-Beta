@@ -1,18 +1,16 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicInteger;
-public final class fjd {
-    public final long a;
-    public long b;
-    public long c;
-    public final AtomicInteger d;
-    public final byte e;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class fjd implements IInterface {
+    public final IBinder a;
 
-    public fjd(h10 h10Var) {
-        this.e = h10Var.a;
-        long currentTimeMillis = System.currentTimeMillis();
-        this.a = currentTimeMillis;
-        this.b = currentTimeMillis;
-        this.d = new AtomicInteger(1);
+    public fjd(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

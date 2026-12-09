@@ -1,17 +1,12 @@
 package defpackage;
-public final class oue implements nx7 {
-    public static final oue a = new Object();
-
-    static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)));
+public final class oue extends aee {
+    public final void c(hwe hweVar) {
+        b();
+        ave.q((ave) this.b, (axe) hweVar.a());
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void d(r4f r4fVar) {
+        b();
+        ave.s((ave) this.b, (z4f) r4fVar.a());
     }
 }

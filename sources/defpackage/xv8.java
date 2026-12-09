@@ -1,170 +1,291 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ProfileActivity;
-public final class xv8 implements nn4, td, by7, vv8, kkc, sd9, wa4, ug5, x2b, xj7 {
-    public final byte a;
-    public final ProfileActivity b;
+import org.telegram.ui.ActionBar.e;
+public final class xv8 extends e implements zu7 {
+    public final boolean E;
+    public hf9 a;
+    public ra6 b;
+    public wv8 c;
+    public n54 d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public final boolean y;
 
-    public xv8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public xv8() {
+        super(null);
+        this.E = true;
+        this.y = true;
+    }
+
+    public final void Z(Long l, View view) {
+        boolean z;
+        boolean z2;
+        if (getParentActivity() == null) {
+            return;
+        }
+        wz5 K = wz5.K(this, view);
+        int i = 0;
+        K.Z(new ColorDrawable(nwb.x0(null, nwb.d6, false)));
+        boolean z3 = this.E;
+        if (z3) {
+            z = true;
+        } else {
+            z = false;
+        }
+        K.l(0, kh6.M0(2131743499, null), new kk8(this, l, (byte) 16), z);
+        if (!z3) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (!z3) {
+            i = 2131232425;
+        }
+        K.m(i, new lm6(this, l), kh6.M0(2131745987, null), z2, true);
+        K.j0 = 190;
+        K.c0();
+    }
+
+    public final void a0() {
+        this.e = 0;
+        this.f = -1;
+        this.n = -1;
+        this.h = -1;
+        this.x = -1;
+        if (!this.y || getMessagesController().A0 >= 0) {
+            int i = this.e;
+            int i2 = i + 1;
+            this.e = i2;
+            this.f = i;
+            boolean z = this.E;
+            if (z) {
+                this.e = i + 2;
+                this.h = i2;
+                int size = getMessagesController().z0.size();
+                if (size != 0) {
+                    if (z) {
+                        int i3 = this.e;
+                        this.e = i3 + 1;
+                        this.n = i3;
+                    }
+                    int i4 = this.e;
+                    this.r = i4;
+                    int i5 = i4 + size;
+                    this.s = i5;
+                    int i6 = i5 + 1;
+                    this.e = i6;
+                    this.w = i5;
+                    if (!z) {
+                        this.e = i5 + 2;
+                        this.x = i6;
+                    }
+                } else {
+                    this.n = -1;
+                    this.r = -1;
+                    this.s = -1;
+                    this.w = -1;
+                    this.x = -1;
+                }
+            } else {
+                throw null;
+            }
+        }
+        wv8 wv8Var = this.c;
+        if (wv8Var != null) {
+            wv8Var.f();
+        }
     }
 
     @Override
-    public final boolean d(int i, View view) {
-        RectF rectF = ProfileActivity.s7;
-        ProfileActivity profileActivity = this.b;
-        gz8 gz8Var = profileActivity.e;
-        if (gz8Var.x || gz8Var.w.isEmpty()) {
-            return false;
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(nwb.v6));
+        hashSet.add(Integer.valueOf(nwb.u6));
+        hashSet.add(Integer.valueOf(nwb.m6));
+        hashSet.add(Integer.valueOf(nwb.G6));
+        hashSet.add(Integer.valueOf(nwb.L6));
+        hashSet.add(Integer.valueOf(nwb.U7));
+        hashSet.add(Integer.valueOf(nwb.T7));
+        hashSet.add(Integer.valueOf(nwb.S7));
+        hashSet.add(Integer.valueOf(nwb.R7));
+        hashSet.add(Integer.valueOf(nwb.Q7));
+        hashSet.add(Integer.valueOf(nwb.P7));
+        hashSet.add(Integer.valueOf(nwb.O7));
+        hashSet.add(Integer.valueOf(nwb.J7));
+        hashSet.add(Integer.valueOf(nwb.b7));
+        hashSet.add(Integer.valueOf(nwb.i6));
+        hashSet.add(Integer.valueOf(nwb.t8));
+        hashSet.add(Integer.valueOf(nwb.A8));
+        hashSet.add(Integer.valueOf(nwb.v8));
+        hashSet.add(Integer.valueOf(nwb.s8));
+    }
+
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        xta xtaVar = this.simpleActionBar;
+        int i = 2;
+        boolean z = this.E;
+        if (z) {
+            xtaVar.setTitle(kh6.M0(2131753666, null));
+        } else if (z) {
+            xtaVar.setTitle(kh6.M0(2131750687, null));
+        } else {
+            xtaVar.setTitle(kh6.M0(2131748025, null));
         }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
-        String M0 = fg6.M0(2131752014, null);
-        wd wdVar = alertDialog$Builder.a;
-        wdVar.S = M0;
-        wdVar.U = fg6.M0(2131752019, null);
-        alertDialog$Builder.j(fg6.M0(2131752057, null), new xv8(profileActivity, (byte) 1));
-        alertDialog$Builder.g(fg6.M0(2131752563, null), null);
-        profileActivity.showDialog(wdVar);
-        TextView textView = (TextView) wdVar.f(-1);
-        if (textView != null) {
-            qwb.X(textView, svb.q7, null);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new vv8(this, (byte) 0));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        n54 n54Var = new n54(context, null);
+        this.d = n54Var;
+        if (z) {
+            n54Var.setText(kh6.M0(2131747909, null));
+        } else {
+            n54Var.setText(kh6.M0(2131747893, null));
+        }
+        hf9 hf9Var = new hf9(context, null);
+        this.a = hf9Var;
+        hf9Var.y1();
+        this.a.setItemSelectorColorProvider(new uv8(this));
+        this.a.setSectionsDrawBackground(true);
+        this.a.setEmptyView(this.d);
+        hf9 hf9Var2 = this.a;
+        ra6 ra6Var = new ra6(1, false);
+        this.b = ra6Var;
+        hf9Var2.setLayoutManager(ra6Var);
+        this.a.setVerticalScrollBarEnabled(false);
+        hf9 hf9Var3 = this.a;
+        wv8 wv8Var = new wv8(this, context);
+        this.c = wv8Var;
+        hf9Var3.setAdapter(wv8Var);
+        hf9 hf9Var4 = this.a;
+        if (kh6.a0) {
+            i = 1;
+        }
+        hf9Var4.setVerticalScrollbarPosition(i);
+        frameLayout.addView(this.a, k1f.c(-1.0f, -1));
+        frameLayout.addView(this.d, k1f.c(-1.0f, -1));
+        this.a.setOnItemClickListener(new lk4(this, (byte) 26));
+        this.a.setOnItemLongClickListener(new uv8(this));
+        if (z) {
+            this.a.setOnScrollListener(new no7(this, (byte) 9));
+            int i2 = getMessagesController().A0;
+            n54 n54Var2 = this.d;
+            if (i2 < 0) {
+                n54Var2.b();
+            } else {
+                n54Var2.c();
+            }
+        }
+        a0();
+        return this.fragmentView;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        hf9 hf9Var;
+        if (i == 2) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            int i3 = xi7.w5;
+            if (((intValue & 2) != 0 || (intValue & 1) != 0) && (hf9Var = this.a) != null) {
+                int childCount = hf9Var.getChildCount();
+                for (int i4 = 0; i4 < childCount; i4++) {
+                    View childAt = this.a.getChildAt(i4);
+                    if (childAt instanceof jp6) {
+                        ((jp6) childAt).d(intValue);
+                    }
+                }
+            }
+        } else if (i == dv7.i0) {
+            this.d.c();
+            a0();
+        }
+    }
+
+    @Override
+    public final hf9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        cc2 cc2Var = new cc2(this, (byte) 6);
+        arrayList.add(new nxb(this.a, 16, new Class[]{jp6.class, gp6.class, zk5.class}, (Paint) null, (Drawable[]) null, (mxb) null, nwb.d6));
+        arrayList.add(new nxb(this.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (mxb) null, nwb.c7));
+        arrayList.add(new nxb(this.d, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (mxb) null, nwb.h6));
+        arrayList.add(new nxb(this.a, 0, new Class[]{jp6.class}, new String[]{"statusColor"}, (Drawable[]) null, cc2Var, nwb.y6));
+        arrayList.add(new nxb(this.a, 0, new Class[]{jp6.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, cc2Var, nwb.n6));
+        return arrayList;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        super.onFragmentCreate();
+        dv7.f(this.currentAccount).b(this, 2);
+        if (this.E) {
+            dv7.f(this.currentAccount).b(this, dv7.i0);
         }
         return true;
     }
 
     @Override
-    public final void g(int i, ArrayList arrayList) {
-        TLRPC.ChatParticipants chatParticipants;
-        RectF rectF = ProfileActivity.s7;
-        HashSet hashSet = new HashSet();
-        ArrayList arrayList2 = new ArrayList();
-        ProfileActivity profileActivity = this.b;
-        TLRPC.ChatFull chatFull = profileActivity.v2;
-        if (chatFull != null && (chatParticipants = chatFull.participants) != null && chatParticipants.participants != null) {
-            for (int i2 = 0; i2 < profileActivity.v2.participants.participants.size(); i2++) {
-                hashSet.add(Long.valueOf(profileActivity.v2.participants.participants.get(i2).user_id));
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        dv7.f(this.currentAccount).n(this, 2);
+        if (this.E) {
+            dv7.f(this.currentAccount).n(this, dv7.i0);
+        }
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        wv8 wv8Var = this.c;
+        if (wv8Var != null) {
+            wv8Var.f();
+        }
+    }
+
+    @Override
+    public final void onThemeColorsChanged() {
+        try {
+            n54 n54Var = this.d;
+            if (n54Var != null) {
+                n54Var.setProgressBarColor(nwb.x0(null, nwb.h6, false));
             }
+        } catch (Exception e) {
+            mf4.g(e, true);
         }
-        profileActivity.getMessagesController().l(profileActivity.F2, profileActivity, arrayList, i, new yw(arrayList2, (byte) 13), new yw(profileActivity, (byte) 14), new ic8(profileActivity, arrayList2, hashSet, (byte) 12));
-    }
-
-    @Override
-    public final void i(boolean z) {
-        RectF rectF = ProfileActivity.s7;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.J1 = (byte) 0;
-        yt7 notificationCenter = profileActivity.getNotificationCenter();
-        int i = yt7.s;
-        notificationCenter.n(profileActivity, i);
-        profileActivity.getNotificationCenter().k(i, new Object[0]);
-        profileActivity.finishFragment();
-        profileActivity.getNotificationCenter().k(yt7.L2, Long.valueOf(-profileActivity.F2.id), null, profileActivity.F2, Boolean.valueOf(z));
-    }
-
-    @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        RectF rectF = ProfileActivity.s7;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.W1((Canvas) obj, profileActivity.a, (RectF) obj2, ((Float) number).floatValue(), ((Float) serializable).floatValue(), ((Float) serializable2).floatValue());
-    }
-
-    @Override
-    public final void q(int i, float f, float f2, xa4 xa4Var) {
-        RectF rectF = ProfileActivity.s7;
-        this.b.T3();
-    }
-
-    @Override
-    public final void r(wd wdVar, int i) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 1:
-                RectF rectF = ProfileActivity.s7;
-                gz8 gz8Var = profileActivity.e;
-                gz8Var.w.clear();
-                qh7.e1().edit().remove("settingsSearchRecent2").commit();
-                gz8Var.f();
-                return;
-            case 2:
-                RectF rectF2 = ProfileActivity.s7;
-                profileActivity.getClass();
-                fma.k = null;
-                fma.l = null;
-                fma.x();
-                profileActivity.getConnectionsManager().switchBackend(true);
-                return;
-            case 7:
-                RectF rectF3 = ProfileActivity.s7;
-                vw8 vw8Var = profileActivity.O;
-                if (vw8Var != null) {
-                    vw8Var.J();
-                    return;
-                }
-                return;
-            default:
-                RectF rectF4 = ProfileActivity.s7;
-                profileActivity.getMessagesController().u(profileActivity.e1);
-                if (h41.a(profileActivity)) {
-                    h41.d(profileActivity, true).j();
-                    return;
-                }
-                return;
+        try {
+            super.onThemeColorsChanged();
+        } catch (Exception e2) {
+            mf4.g(e2, true);
         }
     }
 
     @Override
-    public final boolean run() {
-        RectF rectF = ProfileActivity.s7;
-        ProfileActivity profileActivity = this.b;
-        if (profileActivity.E2 == null && !profileActivity.A2()) {
-            return false;
-        }
+    public final boolean useSimpleActionBar() {
         return true;
-    }
-
-    @Override
-    public final zad w0(View view, zad zadVar) {
-        RectF rectF = ProfileActivity.s7;
-        int i = zadVar.a.f(519).d;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.i7 = i;
-        FrameLayout frameLayout = profileActivity.y5;
-        if (frameLayout != null) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) frameLayout.getLayoutParams();
-            int i2 = profileActivity.i7 + profileActivity.h7;
-            if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
-                marginLayoutParams.bottomMargin = i2;
-                profileActivity.y5.setLayoutParams(marginLayoutParams);
-            }
-        }
-        if (profileActivity.O != null) {
-            profileActivity.E1();
-            mna mnaVar = profileActivity.O.b0;
-            if (mnaVar != null) {
-                mnaVar.setButtonOffset(profileActivity.i7 + profileActivity.h7);
-            }
-        }
-        return zad.b;
-    }
-
-    @Override
-    public final void f(TLRPC.User user) {
-    }
-
-    @Override
-    public final void J(float f, int i) {
     }
 }

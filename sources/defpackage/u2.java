@@ -10,10 +10,10 @@ import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-public abstract class u2 implements lc6 {
+public abstract class u2 implements qd6 {
     public static final boolean d;
-    public static final v66 e;
-    public static final dyd f;
+    public static final c86 e;
+    public static final wyd f;
     public static final Object h;
     public volatile Object a;
     public volatile l2 b;
@@ -29,7 +29,7 @@ public abstract class u2 implements lc6 {
             z = false;
         }
         d = z;
-        e = new v66(u2.class, (byte) 0);
+        e = new c86(u2.class, (byte) 0);
         Throwable th2 = null;
         try {
             th = null;
@@ -45,11 +45,11 @@ public abstract class u2 implements lc6 {
         }
         f = m2Var;
         if (th2 != null) {
-            v66 v66Var = e;
-            Logger a = v66Var.a();
+            c86 c86Var = e;
+            Logger a = c86Var.a();
             Level level = Level.SEVERE;
             a.log(level, "UnsafeAtomicHelper is broken!", th);
-            v66Var.a().log(level, "SafeAtomicHelper is broken!", th2);
+            c86Var.a().log(level, "SafeAtomicHelper is broken!", th2);
         }
         h = new Object();
     }
@@ -128,8 +128,8 @@ public abstract class u2 implements lc6 {
         throw cancellationException;
     }
 
-    public static java.lang.Object i(defpackage.lc6 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u2.i(lc6):java.lang.Object");
+    public static java.lang.Object i(defpackage.qd6 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u2.i(qd6):java.lang.Object");
     }
 
     public final void a(StringBuilder sb) {
@@ -220,9 +220,9 @@ public abstract class u2 implements lc6 {
                 if (!(obj instanceof n2)) {
                     break;
                 }
-                lc6 lc6Var = ((n2) obj).b;
-                if (lc6Var instanceof p2) {
-                    this = (u2) lc6Var;
+                qd6 qd6Var = ((n2) obj).b;
+                if (qd6Var instanceof p2) {
+                    this = (u2) qd6Var;
                     obj = this.a;
                     if (obj == null) {
                         z3 = true;
@@ -234,7 +234,7 @@ public abstract class u2 implements lc6 {
                     }
                     z4 = true;
                 } else {
-                    lc6Var.cancel(z);
+                    qd6Var.cancel(z);
                     break;
                 }
             } else {
@@ -333,22 +333,22 @@ public abstract class u2 implements lc6 {
         return true;
     }
 
-    public final boolean n(lc6 lc6Var) {
+    public final boolean n(qd6 qd6Var) {
         k2 k2Var;
-        lc6Var.getClass();
+        qd6Var.getClass();
         Object obj = this.a;
         if (obj == null) {
-            if (lc6Var.isDone()) {
-                if (f.b(this, null, i(lc6Var))) {
+            if (qd6Var.isDone()) {
+                if (f.b(this, null, i(qd6Var))) {
                     f(this, false);
                     return true;
                 }
                 return false;
             }
-            n2 n2Var = new n2(this, lc6Var);
+            n2 n2Var = new n2(this, qd6Var);
             if (f.b(this, null, n2Var)) {
                 try {
-                    lc6Var.b(n2Var, tq3.a);
+                    qd6Var.b(n2Var, wq3.a);
                     return true;
                 } catch (Throwable th) {
                     try {
@@ -363,7 +363,7 @@ public abstract class u2 implements lc6 {
             obj = this.a;
         }
         if (obj instanceof i2) {
-            lc6Var.cancel(((i2) obj).a);
+            qd6Var.cancel(((i2) obj).a);
         }
         return false;
     }
@@ -388,9 +388,9 @@ public abstract class u2 implements lc6 {
             if (t2Var2 != t2Var) {
                 t2 t2Var3 = new t2();
                 do {
-                    dyd dydVar = f;
-                    dydVar.f(t2Var3, t2Var2);
-                    if (dydVar.c(this, t2Var2, t2Var3)) {
+                    wyd wydVar = f;
+                    wydVar.f(t2Var3, t2Var2);
+                    if (wydVar.c(this, t2Var2, t2Var3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

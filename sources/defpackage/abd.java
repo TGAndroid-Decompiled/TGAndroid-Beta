@@ -1,81 +1,71 @@
 package defpackage;
 
-import android.view.View;
-import android.view.Window;
-public class abd extends xbf {
-    public final Window a;
-    public final cp8 b;
+import android.os.Build;
+import android.view.WindowInsets;
+import android.view.WindowInsetsAnimation;
+import android.view.WindowInsetsAnimation$Callback;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+public final class abd extends WindowInsetsAnimation$Callback {
+    public final qad a;
+    public List b;
+    public ArrayList c;
+    public final HashMap d;
 
-    public abd(Window window, cp8 cp8Var) {
-        this.a = window;
-        this.b = cp8Var;
+    public abd(qad qadVar) {
+        super(0);
+        this.d = new HashMap();
+        this.a = qadVar;
     }
 
-    @Override
-    public final void a() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i == 8) {
-                            ((sg9) this.b.b).k();
-                        }
-                    } else {
-                        f(2);
-                    }
-                } else {
-                    f(4);
-                }
+    public final dbd a(WindowInsetsAnimation windowInsetsAnimation) {
+        HashMap hashMap = this.d;
+        dbd dbdVar = (dbd) hashMap.get(windowInsetsAnimation);
+        if (dbdVar == null) {
+            dbdVar = new dbd(0, null, 0L);
+            if (Build.VERSION.SDK_INT >= 30) {
+                dbdVar.a = new bbd(windowInsetsAnimation);
             }
+            hashMap.put(windowInsetsAnimation, dbdVar);
         }
+        return dbdVar;
     }
 
-    @Override
-    public final void c(boolean z) {
-        if (z) {
-            Window window = this.a;
-            window.clearFlags(67108864);
-            window.addFlags(Integer.MIN_VALUE);
-            f(8192);
-            return;
+    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
+        this.a.b(a(windowInsetsAnimation));
+        this.d.remove(windowInsetsAnimation);
+    }
+
+    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
+        this.a.c(a(windowInsetsAnimation));
+    }
+
+    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
+        ArrayList arrayList = this.c;
+        if (arrayList == null) {
+            ArrayList arrayList2 = new ArrayList(list.size());
+            this.c = arrayList2;
+            this.b = DesugarCollections.unmodifiableList(arrayList2);
+        } else {
+            arrayList.clear();
         }
-        g(8192);
-    }
-
-    @Override
-    public final void d() {
-        this.a.getDecorView().setTag(356039078, 2);
-        g(2048);
-        f(4096);
-    }
-
-    @Override
-    public final void e() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i == 8) {
-                            ((sg9) this.b.b).m();
-                        }
-                    } else {
-                        g(2);
-                    }
-                } else {
-                    g(4);
-                    this.a.clearFlags(1024);
-                }
-            }
+        for (int size = list.size() - 1; size >= 0; size--) {
+            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
+            dbd a = a(windowInsetsAnimation);
+            a.a.d(windowInsetsAnimation.getFraction());
+            this.c.add(a);
         }
+        sbd h = sbd.h(null, windowInsets);
+        this.a.d(h, this.b);
+        return h.g();
     }
 
-    public final void f(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void g(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
+        yxa e = this.a.e(a(windowInsetsAnimation), new yxa(bounds));
+        e.getClass();
+        ef3.d();
+        return ef3.a(((yv5) e.b).d(), ((yv5) e.c).d());
     }
 }

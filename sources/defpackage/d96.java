@@ -1,173 +1,226 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.os.Looper;
+import java.lang.ref.WeakReference;
+import java.lang.reflect.Constructor;
 import java.util.ArrayList;
-public final class d96 extends sg0 {
-    @Override
-    public final c96 h(ul1 ul1Var) {
-        return new c96(ul1Var, true, null);
+import java.util.HashMap;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
+public final class d96 extends t86 {
+    public gb4 a;
+    public s86 b;
+    public final WeakReference c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public final ArrayList g;
+    public final v8b h;
+
+    public d96(b96 b96Var) {
+        new AtomicReference(null);
+        this.a = new gb4();
+        s86 s86Var = s86.b;
+        this.b = s86Var;
+        this.g = new ArrayList();
+        this.c = new WeakReference(b96Var);
+        this.h = new v8b(s86Var);
     }
 
     @Override
-    public final void k(android.graphics.Canvas r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d96.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void n(Canvas canvas) {
-        float f;
-        boolean z;
-        ArrayList arrayList;
-        int i;
-        int i2;
-        float f2;
-        ArrayList arrayList2;
-        int i3;
-        float f3;
-        float f4;
-        getMeasuredHeight();
-        getMeasuredHeight();
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        vl1 vl1Var = this.i0;
-        if (vl1Var != null) {
-            float[] fArr = vl1Var.b;
-            if (fArr.length < 2) {
-                f = 1.0f;
-            } else {
-                f = fArr[1] * this.D0;
-            }
-            int i4 = 0;
-            while (i4 < size) {
-                c96 c96Var = (c96) arrayList3.get(i4);
-                boolean z2 = c96Var.n;
-                Paint paint = c96Var.b;
-                float[] fArr2 = c96Var.l;
-                float f5 = 0.0f;
-                if (!z2 && c96Var.o == 0.0f) {
-                    arrayList = arrayList3;
-                    i = size;
-                    i2 = i4;
+    public final void a(a96 a96Var) {
+        y86 le3Var;
+        Object obj;
+        b96 b96Var;
+        r86 r86Var;
+        d("addObserver");
+        s86 s86Var = this.b;
+        s86 s86Var2 = s86.a;
+        if (s86Var != s86Var2) {
+            s86Var2 = s86.b;
+        }
+        ?? obj2 = new Object();
+        HashMap hashMap = e96.a;
+        boolean z = a96Var instanceof y86;
+        boolean z2 = a96Var instanceof uz3;
+        boolean z3 = false;
+        if (z && z2) {
+            le3Var = new le3((uz3) a96Var, (y86) a96Var, (byte) 0);
+        } else if (z2) {
+            le3Var = new le3((uz3) a96Var, null, (byte) 0);
+        } else if (z) {
+            le3Var = (y86) a96Var;
+        } else {
+            Class<?> cls = a96Var.getClass();
+            if (e96.b(cls) == 2) {
+                Object obj3 = e96.b.get(cls);
+                obj3.getClass();
+                List list = (List) obj3;
+                if (list.size() != 1) {
+                    int size = list.size();
+                    hy4[] hy4VarArr = new hy4[size];
+                    if (size <= 0) {
+                        le3Var = new de9(hy4VarArr, (byte) 1);
+                    } else {
+                        e96.a((Constructor) list.get(0), a96Var);
+                        throw null;
+                    }
                 } else {
-                    c96Var.e.reset();
-                    int length = this.i0.b.length;
-                    long[] jArr = c96Var.a.a;
-                    c96Var.f.reset();
-                    int i5 = 0;
-                    int i6 = 0;
-                    while (true) {
-                        z = sg0.B1;
-                        if (i5 >= length) {
-                            break;
-                        }
-                        int i7 = i4;
-                        long j = jArr[i5];
-                        if (j < 0) {
-                            arrayList2 = arrayList3;
-                            i3 = size;
-                            f2 = f5;
-                        } else {
-                            f2 = f5;
-                            vl1 vl1Var2 = this.i0;
-                            arrayList2 = arrayList3;
-                            float f6 = vl1Var2.b[i5] * this.D0;
-                            if (sg0.C1) {
-                                f4 = this.k0;
-                                f3 = this.l0;
-                                i3 = size;
-                            } else {
-                                i3 = size;
-                                float f7 = (float) vl1Var2.e;
-                                f3 = (float) vl1Var2.f;
-                                f4 = f7;
-                            }
-                            float f8 = (1.0f - ((((float) j) - f3) / (f4 - f3))) * this.C0;
-                            if (z) {
-                                if (i6 == 0) {
-                                    float f9 = f / 2.0f;
-                                    fArr2[i6] = f6 - f9;
-                                    fArr2[i6 + 1] = f8;
-                                    float f10 = f6 + f9;
-                                    fArr2[i6 + 2] = f10;
-                                    fArr2[i6 + 3] = f8;
-                                    int i8 = i6 + 5;
-                                    fArr2[i6 + 4] = f10;
-                                    i6 += 6;
-                                    fArr2[i8] = f8;
-                                } else if (i5 == length - 1) {
-                                    float f11 = f / 2.0f;
-                                    float f12 = f6 - f11;
-                                    fArr2[i6] = f12;
-                                    fArr2[i6 + 1] = f8;
-                                    fArr2[i6 + 2] = f12;
-                                    fArr2[i6 + 3] = f8;
-                                    float f13 = f6 + f11;
-                                    fArr2[i6 + 4] = f13;
-                                    fArr2[i6 + 5] = f8;
-                                    fArr2[i6 + 6] = f13;
-                                    fArr2[i6 + 7] = f8;
-                                    int i9 = i6 + 9;
-                                    fArr2[i6 + 8] = f13;
-                                    i6 += 10;
-                                    fArr2[i9] = f2;
-                                } else {
-                                    float f14 = f / 2.0f;
-                                    float f15 = f6 - f14;
-                                    fArr2[i6] = f15;
-                                    fArr2[i6 + 1] = f8;
-                                    fArr2[i6 + 2] = f15;
-                                    fArr2[i6 + 3] = f8;
-                                    float f16 = f6 + f14;
-                                    fArr2[i6 + 4] = f16;
-                                    fArr2[i6 + 5] = f8;
-                                    int i10 = i6 + 7;
-                                    fArr2[i6 + 6] = f16;
-                                    i6 += 8;
-                                    fArr2[i10] = f8;
-                                }
-                            } else {
-                                Path path = c96Var.e;
-                                float f17 = f6 - (f / 2.0f);
-                                if (i5 == 0) {
-                                    path.moveTo(f17, f8);
-                                } else {
-                                    path.lineTo(f17, f8);
-                                }
-                                c96Var.e.lineTo((f / 2.0f) + f6, f8);
-                            }
-                        }
-                        i5++;
-                        i4 = i7;
-                        f5 = f2;
-                        arrayList3 = arrayList2;
-                        size = i3;
-                    }
-                    arrayList = arrayList3;
-                    i = size;
-                    i2 = i4;
-                    float f18 = f5;
-                    c96Var.j = i6;
-                    if (c96Var.n || c96Var.o != f18) {
-                        paint.setAlpha((int) (c96Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr2, 0, c96Var.j, paint);
-                        } else {
-                            canvas.drawPath(c96Var.e, paint);
-                        }
-                    }
+                    e96.a((Constructor) list.get(0), a96Var);
+                    throw null;
                 }
-                i4 = i2 + 1;
-                arrayList3 = arrayList;
-                size = i;
+            } else {
+                le3Var = new le3(a96Var);
             }
+        }
+        obj2.b = le3Var;
+        obj2.a = s86Var2;
+        gb4 gb4Var = this.a;
+        i0a h = gb4Var.h(a96Var);
+        if (h != null) {
+            obj = h.b;
+        } else {
+            HashMap hashMap2 = gb4Var.e;
+            i0a i0aVar = new i0a(a96Var, obj2);
+            gb4Var.d++;
+            i0a i0aVar2 = gb4Var.b;
+            if (i0aVar2 == null) {
+                gb4Var.a = i0aVar;
+                gb4Var.b = i0aVar;
+            } else {
+                i0aVar2.c = i0aVar;
+                i0aVar.d = i0aVar2;
+                gb4Var.b = i0aVar;
+            }
+            hashMap2.put(a96Var, i0aVar);
+            obj = null;
+        }
+        if (((c96) obj) != null || (b96Var = (b96) this.c.get()) == null) {
+            return;
+        }
+        if (this.d != 0 || this.e) {
+            z3 = true;
+        }
+        s86 c = c(a96Var);
+        this.d++;
+        while (obj2.a.compareTo(c) < 0 && this.a.e.containsKey(a96Var)) {
+            s86 s86Var3 = obj2.a;
+            ArrayList arrayList = this.g;
+            arrayList.add(s86Var3);
+            p86 p86Var = r86.Companion;
+            s86 s86Var4 = obj2.a;
+            p86Var.getClass();
+            s86Var4.getClass();
+            int ordinal = s86Var4.ordinal();
+            if (ordinal != 1) {
+                if (ordinal != 2) {
+                    if (ordinal != 3) {
+                        r86Var = null;
+                    } else {
+                        r86Var = r86.ON_RESUME;
+                    }
+                } else {
+                    r86Var = r86.ON_START;
+                }
+            } else {
+                r86Var = r86.ON_CREATE;
+            }
+            if (r86Var != null) {
+                obj2.a(b96Var, r86Var);
+                arrayList.remove(arrayList.size() - 1);
+                c = c(a96Var);
+            } else {
+                pb5.p(obj2.a, "no event up from ");
+                return;
+            }
+        }
+        if (!z3) {
+            g();
+        }
+        this.d--;
+    }
+
+    @Override
+    public final void b(a96 a96Var) {
+        a96Var.getClass();
+        d("removeObserver");
+        this.a.i(a96Var);
+    }
+
+    public final s86 c(a96 a96Var) {
+        i0a i0aVar;
+        s86 s86Var;
+        HashMap hashMap = this.a.e;
+        s86 s86Var2 = null;
+        if (hashMap.containsKey(a96Var)) {
+            i0aVar = ((i0a) hashMap.get(a96Var)).d;
+        } else {
+            i0aVar = null;
+        }
+        if (i0aVar != null) {
+            s86Var = ((c96) i0aVar.b).a;
+        } else {
+            s86Var = null;
+        }
+        ArrayList arrayList = this.g;
+        if (!arrayList.isEmpty()) {
+            s86Var2 = (s86) k10.g(1, arrayList);
+        }
+        s86 s86Var3 = this.b;
+        if (s86Var == null || s86Var.compareTo(s86Var3) >= 0) {
+            s86Var = s86Var3;
+        }
+        if (s86Var2 != null && s86Var2.compareTo(s86Var) < 0) {
+            return s86Var2;
+        }
+        return s86Var;
+    }
+
+    public final void d(String str) {
+        vs.a().getClass();
+        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
+            return;
+        }
+        throw new IllegalStateException(bh4.y("Method ", str, " must be called on the main thread").toString());
+    }
+
+    public final void e(r86 r86Var) {
+        r86Var.getClass();
+        d("handleLifecycleEvent");
+        f(r86Var.a());
+    }
+
+    public final void f(s86 s86Var) {
+        s86 s86Var2 = this.b;
+        if (s86Var2 != s86Var) {
+            s86 s86Var3 = s86.b;
+            s86 s86Var4 = s86.a;
+            if (s86Var2 == s86Var3 && s86Var == s86Var4) {
+                StringBuilder sb = new StringBuilder("State must be at least CREATED to move to ");
+                sb.append(s86Var);
+                sb.append(", but was ");
+                sb.append(this.b);
+                Object obj = this.c.get();
+                sb.append(" in component ");
+                sb.append(obj);
+                throw new IllegalStateException(sb.toString().toString());
+            }
+            this.b = s86Var;
+            if (!this.e && this.d == 0) {
+                this.e = true;
+                g();
+                this.e = false;
+                if (this.b == s86Var4) {
+                    this.a = new gb4();
+                    return;
+                }
+                return;
+            }
+            this.f = true;
         }
     }
 
-    @Override
-    public final void t() {
-        this.Q0 = true;
-        super.t();
+    public final void g() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d96.g():void");
     }
 }

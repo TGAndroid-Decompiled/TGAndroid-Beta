@@ -1,134 +1,194 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.util.Set;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class vr6 implements Runnable {
-    public final byte a = 0;
-    public final MediaController b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final wb7 h;
-    public final k97 n;
-    public final k97 r;
-    public final TL_stories.StoryItem s;
-    public final Object w;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.animation.DecelerateInterpolator;
+public final class vr6 extends Drawable {
+    public mn0 A;
+    public n97 B;
+    public LinearGradient C;
+    public Matrix D;
+    public boolean E;
+    public final TextPaint a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final Paint e;
+    public final RectF f;
+    public PorterDuffColorFilter g;
+    public float h;
+    public final DecelerateInterpolator i;
+    public boolean j;
+    public float k;
+    public int l;
+    public String m;
+    public int n;
+    public float o;
+    public int p;
+    public int q;
+    public float r;
+    public float s;
+    public long t;
+    public boolean u;
+    public float v;
+    public float w;
+    public float x;
+    public float y;
+    public float z;
 
-    public vr6(MediaController mediaController, int i, int i2, long j, long j2, wb7 wb7Var, k97 k97Var, k97 k97Var2, TL_stories.StoryItem storyItem, gca gcaVar) {
-        this.b = mediaController;
-        this.c = i;
-        this.d = i2;
-        this.e = j;
-        this.f = j2;
-        this.h = wb7Var;
-        this.n = k97Var;
-        this.r = k97Var2;
-        this.s = storyItem;
-        this.w = gcaVar;
+    public vr6() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        Paint paint3 = new Paint(1);
+        this.e = paint3;
+        this.f = new RectF();
+        this.h = 1.0f;
+        this.i = new DecelerateInterpolator();
+        this.k = 400.0f;
+        this.l = -1;
+        this.o = 1.0f;
+        this.r = 1.0f;
+        paint.setColor(-1);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(bm.M(3.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint3.setColor(-1);
+        textPaint.setTypeface(bm.o());
+        textPaint.setTextSize(bm.M(13.0f));
+        textPaint.setColor(-1);
+        paint2.setColor(-1);
     }
 
-    @Override
-    public final void run() {
-        long c2;
-        String absolutePath;
-        byte b = this.a;
-        Object obj = this.w;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, (gca) obj);
-                return;
-            default:
-                tw6 tw6Var = (tw6) obj;
-                long j = this.e;
-                long j2 = this.f;
-                wb7 wb7Var = this.h;
-                k97 k97Var = this.r;
-                TL_stories.StoryItem storyItem = this.s;
-                MediaController.l0(true);
-                MediaController mediaController = this.b;
-                mediaController.C1 = (byte) 0;
-                TLRPC.TL_document tL_document = new TLRPC.TL_document();
-                mediaController.g1 = tL_document;
-                mediaController.h1 = this.c;
-                tL_document.dc_id = Integer.MIN_VALUE;
-                tL_document.id = tw6Var.e;
-                int i = this.d;
-                tL_document.user_id = uic.h(i).e();
-                TLRPC.TL_document tL_document2 = mediaController.g1;
-                tL_document2.mime_type = "audio/ogg";
-                tL_document2.file_reference = new byte[0];
-                fma.x();
-                mediaController.k1 = new File(tw6Var.a);
-                df4.A(4).mkdirs();
-                File file = mediaController.k1;
-                Set set = w70.a;
-                if (file != null && (absolutePath = file.getAbsolutePath()) != null) {
-                    w70.a.add(absolutePath);
-                }
-                byte[] bArr = null;
-                try {
-                    mediaController.e1 = true;
-                    mediaController.l1 = tw6Var.d;
-                    mediaController.m1 = tw6Var.c;
-                    mediaController.w1 = tw6Var.b;
-                    mediaController.v1 = tw6Var.f;
-                    mediaController.n1 = j;
-                    mediaController.p1 = j2;
-                    mediaController.q1 = wb7Var;
-                    k97 k97Var2 = this.n;
-                    if (k97Var2 == null) {
-                        c2 = 0;
-                    } else {
-                        c2 = k97.c2(mediaController.i1, k97Var2.k, false, false);
-                    }
-                    mediaController.o1 = c2;
-                    mediaController.i1 = i;
-                    mediaController.r1 = k97Var;
-                    mediaController.s1 = k97Var2;
-                    mediaController.t1 = storyItem;
-                    mediaController.u1 = mediaController.u1;
-                    TLRPC.TL_document tL_document3 = mediaController.g1;
-                    File file2 = mediaController.k1;
-                    if (file2.exists()) {
-                        bArr = MediaController.getWaveform(file2.getAbsolutePath());
-                    }
-                    ul.e3(new r05(mediaController, file2, tL_document3, bArr, tw6Var, (byte) 20));
-                    return;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    mediaController.g1 = null;
-                    w70.b(mediaController.k1);
-                    mediaController.k1.delete();
-                    mediaController.k1 = null;
-                    try {
-                        mediaController.f1.release();
-                        mediaController.f1 = null;
-                    } catch (Exception e2) {
-                        if4.g(e2, true);
-                    }
-                    MediaController.l0(false);
-                    ul.e3(new dd2(mediaController, i, j, (byte) 2));
-                    return;
-                }
+    public final void a(boolean z) {
+        n97 n97Var = this.B;
+        if (n97Var != null && n97Var.l() && !this.E) {
+            Rect bounds = getBounds();
+            n97 n97Var2 = this.B;
+            Shader shader = n97Var2.a;
+            Matrix matrix = n97Var2.k;
+            matrix.reset();
+            this.B.a();
+            if (z) {
+                matrix.postTranslate(-bounds.centerX(), (-this.B.r) + bounds.top);
+            } else {
+                matrix.postTranslate(0.0f, -this.B.r);
+            }
+            shader.setLocalMatrix(matrix);
         }
     }
 
-    public vr6(MediaController mediaController, int i, tw6 tw6Var, int i2, long j, long j2, wb7 wb7Var, k97 k97Var, k97 k97Var2, TL_stories.StoryItem storyItem) {
-        this.b = mediaController;
-        this.c = i;
-        this.w = tw6Var;
-        this.d = i2;
-        this.e = j;
-        this.f = j2;
-        this.h = wb7Var;
-        this.n = k97Var;
-        this.r = k97Var2;
-        this.s = storyItem;
+    public final float b() {
+        if (this.u) {
+            return this.r;
+        }
+        return 1.0f;
+    }
+
+    public final void c(int i) {
+        int i2 = (-16777216) | i;
+        this.b.setColor(i2);
+        this.d.setColor(i2);
+        this.e.setColor(i2);
+        this.a.setColor(i2);
+        this.g = new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY);
+    }
+
+    public final void d(int r8, boolean r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vr6.d(int, boolean):void");
+    }
+
+    @Override
+    public final void draw(android.graphics.Canvas r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vr6.draw(android.graphics.Canvas):void");
+    }
+
+    public final void e(boolean z, float f) {
+        if (this.w == f) {
+            return;
+        }
+        if (!z) {
+            this.x = f;
+            this.y = f;
+        } else {
+            float f2 = this.x;
+            if (f2 > f) {
+                this.x = f;
+                f2 = f;
+            }
+            this.y = f2;
+        }
+        this.w = f;
+        this.z = 0.0f;
+        invalidateSelf();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(48.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(48.0f);
+    }
+
+    @Override
+    public final int getMinimumHeight() {
+        return bm.M(48.0f);
+    }
+
+    @Override
+    public final int getMinimumWidth() {
+        return bm.M(48.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        mn0 mn0Var = this.A;
+        if (mn0Var != null) {
+            mn0Var.a.invalidate();
+        }
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        float M = (i3 - i) / bm.M(48.0f);
+        this.h = M;
+        if (M < 0.7f) {
+            this.b.setStrokeWidth(bm.M(2.0f));
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+        this.e.setColorFilter(colorFilter);
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

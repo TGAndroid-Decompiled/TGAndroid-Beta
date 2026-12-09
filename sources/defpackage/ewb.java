@@ -1,53 +1,121 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.graphics.Paint;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-public final class ewb extends View {
-    public static final int c = 0;
-    public final Paint a;
-    public int[] b;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
+import android.graphics.drawable.shapes.RoundRectShape;
+import android.util.StateSet;
+public abstract class ewb {
+    public static final int a = nwb.d6;
+    public static float[] b;
 
-    public ewb(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new int[7];
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() * 0.5f;
-        float measuredHeight = getMeasuredHeight() * 0.5f;
-        float M = ul.M(5.0f);
-        float M2 = ul.M(20.0f) - M;
-        Paint.Style style = Paint.Style.FILL;
-        Paint paint = this.a;
-        paint.setStyle(style);
-        int i = 0;
-        paint.setColor(this.b[0]);
-        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
-        double d = 0.0d;
-        while (i < 6) {
-            i++;
-            paint.setColor(this.b[i]);
-            canvas.drawCircle((((float) Math.sin(d)) * M2) + measuredWidth, measuredHeight - (((float) Math.cos(d)) * M2), M, paint);
-            d += 1.0471975511965976d;
+    public static float[] a(float... fArr) {
+        if (fArr.length == 0) {
+            return new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
         }
+        return fArr.length == 1 ? new float[]{bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0])} : fArr.length == 2 ? new float[]{bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[1]), bm.M(fArr[1]), bm.M(fArr[1]), bm.M(fArr[1])} : fArr.length == 3 ? new float[]{bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[1]), bm.M(fArr[1]), bm.M(fArr[2]), bm.M(fArr[2]), bm.M(fArr[2]), bm.M(fArr[2])} : fArr.length < 8 ? new float[]{bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[1]), bm.M(fArr[1]), bm.M(fArr[2]), bm.M(fArr[2]), bm.M(fArr[3]), bm.M(fArr[3])} : new float[]{bm.M(fArr[0]), bm.M(fArr[1]), bm.M(fArr[2]), bm.M(fArr[3]), bm.M(fArr[4]), bm.M(fArr[5]), bm.M(fArr[6]), bm.M(fArr[7])};
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setText(fg6.M0(2131751973, "ColorPickerMainColor"));
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-        accessibilityNodeInfo.setEnabled(true);
+    public static int b(int i) {
+        float f;
+        float f2;
+        float f3;
+        float[] fArr = b;
+        if (fArr == null) {
+            fArr = new float[3];
+            b = fArr;
+        }
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = b;
+        float f4 = fArr2[1];
+        if (f4 > 0.01f) {
+            if (nwb.I.o()) {
+                f2 = 0.25f;
+            } else {
+                f2 = -0.25f;
+            }
+            fArr2[1] = Math.min(1.0f, Math.max(0.0f, f4 + f2));
+            float[] fArr3 = b;
+            float f5 = fArr3[2];
+            if (nwb.I.o()) {
+                f3 = 0.05f;
+            } else {
+                f3 = -0.05f;
+            }
+            fArr3[2] = Math.min(1.0f, Math.max(0.0f, f5 + f3));
+        } else {
+            float f6 = fArr2[2];
+            if (nwb.I.o()) {
+                f = 0.1f;
+            } else {
+                f = -0.1f;
+            }
+            fArr2[2] = Math.min(1.0f, Math.max(0.0f, f6 + f));
+        }
+        return Color.HSVToColor(127, b);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ul.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(62.0f), 1073741824));
+    public static pg0 c(jx9 jx9Var, int i) {
+        ColorStateList colorStateList = new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i});
+        jx9 jx9Var2 = new jx9((byte) 1);
+        if (jx9.c == null) {
+            Paint paint = new Paint(1);
+            jx9.c = paint;
+            paint.setColor(-1);
+        }
+        jx9Var2.b = jx9.c;
+        return new RippleDrawable(colorStateList, jx9Var, jx9Var2);
+    }
+
+    public static pg0 d(int i, int i2, float... fArr) {
+        ShapeDrawable shapeDrawable;
+        ShapeDrawable shapeDrawable2;
+        if (i != 0) {
+            int i3 = 0;
+            while (true) {
+                if (i3 < Math.min(8, fArr.length)) {
+                    if (fArr[i3] > 0.0f) {
+                        ShapeDrawable shapeDrawable3 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                        shapeDrawable3.getPaint().setColor(i);
+                        shapeDrawable = shapeDrawable3;
+                        break;
+                    }
+                    i3++;
+                } else {
+                    shapeDrawable = new ColorDrawable(i);
+                    break;
+                }
+            }
+        } else {
+            shapeDrawable = null;
+        }
+        int i4 = 0;
+        while (true) {
+            if (i4 < Math.min(8, fArr.length)) {
+                if (fArr[i4] > 0.0f) {
+                    shapeDrawable2 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                    shapeDrawable2.getPaint().setColor(-1);
+                    break;
+                }
+                i4++;
+            } else {
+                shapeDrawable2 = new ShapeDrawable(new RectShape());
+                shapeDrawable2.getPaint().setColor(-1);
+                break;
+            }
+        }
+        return new RippleDrawable(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i2}), shapeDrawable, shapeDrawable2);
+    }
+
+    public static pg0 e(int i, float... fArr) {
+        return d(i, b(i), fArr);
+    }
+
+    public static pg0 f(int i, float... fArr) {
+        return e(nwb.x0(null, i, false), fArr);
     }
 }

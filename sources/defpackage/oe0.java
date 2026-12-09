@@ -1,112 +1,162 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import java.util.ArrayList;
-public final class oe0 implements Parcelable {
-    public static final Parcelable.Creator<oe0> CREATOR = new k41((byte) 4);
-    public final boolean E;
-    public final int[] a;
-    public final ArrayList b;
-    public final int[] c;
-    public final int[] d;
-    public final int e;
-    public final String f;
-    public final int h;
-    public final int n;
-    public final CharSequence r;
-    public final int s;
-    public final CharSequence w;
-    public final ArrayList x;
-    public final ArrayList y;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.animation.DecelerateInterpolator;
+public final class oe0 extends Drawable {
+    public final Paint a;
+    public boolean b;
+    public long c;
+    public float d;
+    public float e;
+    public int f;
+    public final boolean g;
+    public final DecelerateInterpolator h;
+    public int i;
+    public int j;
+    public float k;
+    public short l;
 
-    public oe0(ne0 ne0Var) {
-        String str;
-        int size = ne0Var.a.size();
-        this.a = new int[size * 6];
-        if (ne0Var.g) {
-            this.b = new ArrayList(size);
-            this.c = new int[size];
-            this.d = new int[size];
-            int i = 0;
-            for (int i2 = 0; i2 < size; i2++) {
-                fu4 fu4Var = (fu4) ne0Var.a.get(i2);
-                int i3 = i + 1;
-                this.a[i] = fu4Var.a;
-                ArrayList arrayList = this.b;
-                ks4 ks4Var = fu4Var.b;
-                if (ks4Var != null) {
-                    str = ks4Var.e;
-                } else {
-                    str = null;
-                }
-                arrayList.add(str);
-                int[] iArr = this.a;
-                iArr[i3] = fu4Var.c ? 1 : 0;
-                iArr[i + 2] = fu4Var.d;
-                iArr[i + 3] = fu4Var.e;
-                int i4 = i + 5;
-                iArr[i + 4] = fu4Var.f;
-                i += 6;
-                iArr[i4] = fu4Var.g;
-                this.c[i2] = fu4Var.h.ordinal();
-                this.d[i2] = fu4Var.i.ordinal();
-            }
-            this.e = ne0Var.f;
-            this.f = ne0Var.h;
-            this.h = ne0Var.s;
-            this.n = ne0Var.i;
-            this.r = ne0Var.j;
-            this.s = ne0Var.k;
-            this.w = ne0Var.l;
-            this.x = ne0Var.m;
-            this.y = ne0Var.n;
-            this.E = ne0Var.o;
-            return;
+    public oe0(boolean z) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.h = new DecelerateInterpolator();
+        this.i = -1;
+        this.j = -9079435;
+        this.k = 300.0f;
+        paint.setStrokeWidth(bm.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStrokeWidth(bm.M(2.0f));
+        paint2.setColor(-65536);
+        this.g = z;
+    }
+
+    public final void a(int i) {
+        this.i = i;
+        invalidateSelf();
+    }
+
+    public final void b(int i) {
+        this.j = i;
+        invalidateSelf();
+    }
+
+    public final void c(boolean z, float f) {
+        this.c = 0L;
+        float f2 = this.e;
+        if (f2 == 1.0f) {
+            this.b = true;
+        } else if (f2 == 0.0f) {
+            this.b = false;
         }
-        fpb.c("Not on back stack");
-        throw null;
+        this.c = 0L;
+        if (z) {
+            int i = (f2 > f ? 1 : (f2 == f ? 0 : -1));
+            float f3 = this.k;
+            if (i < 0) {
+                this.f = (int) (f2 * f3);
+            } else {
+                this.f = (int) ((1.0f - f2) * f3);
+            }
+            this.c = System.currentTimeMillis();
+            this.d = f;
+        } else {
+            this.e = f;
+            this.d = f;
+        }
+        invalidateSelf();
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
+    public final void draw(Canvas canvas) {
+        int i;
+        int i2;
+        if (this.e != this.d) {
+            if (this.c != 0) {
+                int currentTimeMillis = this.f + ((int) (System.currentTimeMillis() - this.c));
+                this.f = currentTimeMillis;
+                float f = currentTimeMillis;
+                float f2 = this.k;
+                if (f >= f2) {
+                    this.e = this.d;
+                } else {
+                    int i3 = (this.e > this.d ? 1 : (this.e == this.d ? 0 : -1));
+                    DecelerateInterpolator decelerateInterpolator = this.h;
+                    float f3 = f / f2;
+                    if (i3 < 0) {
+                        this.e = decelerateInterpolator.getInterpolation(f3) * this.d;
+                    } else {
+                        this.e = 1.0f - decelerateInterpolator.getInterpolation(f3);
+                    }
+                }
+            }
+            this.c = System.currentTimeMillis();
+            invalidateSelf();
+        }
+        int f4 = vo2.f(this.e, this.i, this.j);
+        Paint paint = this.a;
+        paint.setColor(f4);
+        canvas.save();
+        canvas.translate(bm.M(24.0f) / 2.0f, bm.M(24.0f) / 2.0f);
+        short s = this.l;
+        if (s != 0) {
+            canvas.rotate(s);
+        }
+        float f5 = this.e;
+        canvas.translate(-bm.M(0.66f), 0.0f);
+        float f6 = this.e;
+        boolean z = this.b;
+        if (!this.g) {
+            if (z) {
+                i2 = -225;
+            } else {
+                i2 = 135;
+            }
+            canvas.rotate(f6 * i2);
+        } else {
+            if (z) {
+                i = -180;
+            } else {
+                i = 180;
+            }
+            canvas.rotate((f6 * i) + 135.0f);
+            f5 = 1.0f;
+        }
+        float f7 = 1.0f - f5;
+        canvas.drawLine(bm.M(bm.U1(-6.75f, -8.0f, f5)), 0.0f, bm.M(8.0f) - ((paint.getStrokeWidth() / 2.0f) * f7), 0.0f, paint);
+        float M = bm.M(-0.25f);
+        float M2 = bm.M(bm.U1(7.0f, 8.0f, f5)) - ((paint.getStrokeWidth() / 4.0f) * f7);
+        float M3 = bm.M(bm.U1(-7.25f, 0.0f, f5));
+        canvas.drawLine(M3, -M, 0.0f, -M2, paint);
+        canvas.drawLine(M3, M, 0.0f, M2, paint);
+        canvas.restore();
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeIntArray(this.a);
-        parcel.writeStringList(this.b);
-        parcel.writeIntArray(this.c);
-        parcel.writeIntArray(this.d);
-        parcel.writeInt(this.e);
-        parcel.writeString(this.f);
-        parcel.writeInt(this.h);
-        parcel.writeInt(this.n);
-        TextUtils.writeToParcel(this.r, parcel, 0);
-        parcel.writeInt(this.s);
-        TextUtils.writeToParcel(this.w, parcel, 0);
-        parcel.writeStringList(this.x);
-        parcel.writeStringList(this.y);
-        parcel.writeInt(this.E ? 1 : 0);
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
     }
 
-    public oe0(Parcel parcel) {
-        this.a = parcel.createIntArray();
-        this.b = parcel.createStringArrayList();
-        this.c = parcel.createIntArray();
-        this.d = parcel.createIntArray();
-        this.e = parcel.readInt();
-        this.f = parcel.readString();
-        this.h = parcel.readInt();
-        this.n = parcel.readInt();
-        Parcelable.Creator creator = TextUtils.CHAR_SEQUENCE_CREATOR;
-        this.r = (CharSequence) creator.createFromParcel(parcel);
-        this.s = parcel.readInt();
-        this.w = (CharSequence) creator.createFromParcel(parcel);
-        this.x = parcel.createStringArrayList();
-        this.y = parcel.createStringArrayList();
-        this.E = parcel.readInt() != 0;
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

@@ -1,61 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class chd extends c45 {
-    public final bhd F;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.TimeUnit;
+public final class chd implements le8 {
+    public final BasePendingResult a;
+    public final TaskCompletionSource b;
+    public final me8 c;
 
-    public chd(Context context, Looper looper, ng4 ng4Var, bhd bhdVar, j45 j45Var, k45 k45Var) {
-        super(68, ng4Var, j45Var, k45Var, context, looper);
-        bhdVar = bhdVar == null ? bhd.c : bhdVar;
-        bec becVar = new bec((byte) 10, false);
-        becVar.b = Boolean.FALSE;
-        bhd bhdVar2 = bhd.c;
-        bhdVar.getClass();
-        becVar.b = Boolean.valueOf(bhdVar.a);
-        becVar.c = bhdVar.b;
-        becVar.c = wgd.a();
-        this.F = new bhd(becVar);
+    public chd(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, me8 me8Var) {
+        this.a = basePendingResult;
+        this.b = taskCompletionSource;
+        this.c = me8Var;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void a(Status status) {
+        if (status.b()) {
+            BasePendingResult basePendingResult = this.a;
+            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+            o5f.j("Result has already been consumed.", !basePendingResult.j);
+            try {
+                if (!basePendingResult.d.await(0L, timeUnit)) {
+                    basePendingResult.e(Status.n);
+                }
+            } catch (InterruptedException unused) {
+                basePendingResult.e(Status.f);
+            }
+            o5f.j("Result is not ready.", basePendingResult.g());
+            this.b.setResult(this.c.B(basePendingResult.j()));
+            return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
-        if (queryLocalInterface instanceof ehd) {
-            return (ehd) queryLocalInterface;
-        }
-        return new hcd(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
-    }
-
-    @Override
-    public final Bundle h() {
-        bhd bhdVar = this.F;
-        bhdVar.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putString("consumer_package", null);
-        bundle.putBoolean("force_save_dialog", bhdVar.a);
-        bundle.putString("log_session_id", bhdVar.b);
-        return bundle;
-    }
-
-    @Override
-    public final int i() {
-        return 12800000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.credentials.service.START";
+        this.b.setException(d0e.a(status));
     }
 }

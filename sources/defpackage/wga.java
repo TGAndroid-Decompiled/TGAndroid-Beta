@@ -1,6 +1,3 @@
 package defpackage;
-public final class wga {
-    public final s16 serializer() {
-        return vga.a;
-    }
+public abstract class wga implements b96 {
 }

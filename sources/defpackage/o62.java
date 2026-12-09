@@ -1,63 +1,86 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
+import android.os.Build;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class o62 implements pv2 {
+public final class o62 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final boolean c;
+    public final ChatAttachAlertPhotoLayout b;
 
-    public o62(byte b, Object obj, boolean z) {
+    public o62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = z;
+        this.b = chatAttachAlertPhotoLayout;
     }
 
     @Override
-    public final void accept(Object obj) {
-        z31 z31Var;
+    public final void run() {
         byte b = this.a;
-        boolean z = false;
-        boolean z2 = this.c;
-        Object obj2 = this.b;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj2;
-                View view = (View) obj;
-                boolean z3 = ChatAttachAlertPhotoLayout.J1;
-                if (view instanceof se8) {
-                    se8 se8Var = (se8) view;
-                    ct6 photoEntry = se8Var.getPhotoEntry();
-                    if (photoEntry != null && arrayList.contains(Integer.valueOf(photoEntry.C)) && z2) {
-                        z = true;
-                    }
-                    se8Var.setHasSpoiler(z);
-                    return;
-                }
+                boolean z = ChatAttachAlertPhotoLayout.J1;
+                chatAttachAlertPhotoLayout.N.setVisibility(8);
                 return;
             case 1:
-                ArrayList arrayList2 = (ArrayList) obj2;
-                View view2 = (View) obj;
+                boolean z2 = ChatAttachAlertPhotoLayout.J1;
+                chatAttachAlertPhotoLayout.M0(false);
+                chatAttachAlertPhotoLayout.z0 = null;
+                return;
+            case 2:
+                boolean z3 = ChatAttachAlertPhotoLayout.J1;
+                chatAttachAlertPhotoLayout.M0(false);
+                chatAttachAlertPhotoLayout.z0 = null;
+                return;
+            case 3:
                 boolean z4 = ChatAttachAlertPhotoLayout.J1;
-                if (view2 instanceof se8) {
-                    se8 se8Var2 = (se8) view2;
-                    ct6 photoEntry2 = se8Var2.getPhotoEntry();
-                    if (photoEntry2 != null && arrayList2.contains(Integer.valueOf(photoEntry2.C)) && z2) {
-                        z = true;
+                chatAttachAlertPhotoLayout.S.f();
+                return;
+            case 4:
+                boolean z5 = ChatAttachAlertPhotoLayout.J1;
+                chatAttachAlertPhotoLayout.g0();
+                return;
+            case 5:
+                boolean z6 = ChatAttachAlertPhotoLayout.J1;
+                xta xtaVar = chatAttachAlertPhotoLayout.d.h2;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout popupLayout = chatAttachAlertPhotoLayout.N.getPopupLayout();
+                gua menuOverlay = xtaVar.getMenuOverlay();
+                if (menuOverlay != null && xtaVar.c.a[0] != null && xtaVar.getTitlesAlpha() > 0.0f) {
+                    if (menuOverlay.e(xtaVar) && menuOverlay.I) {
+                        menuOverlay.a(true);
+                        return;
+                    } else {
+                        menuOverlay.f(xtaVar, null, popupLayout);
+                        return;
                     }
-                    se8Var2.setHighQuality(z);
-                    return;
                 }
+                return;
+            case 6:
+                boolean z7 = ChatAttachAlertPhotoLayout.J1;
+                f32 f32Var = chatAttachAlertPhotoLayout.d;
+                if (td.b(f32Var.k1.getParentActivity(), "android.permission.CAMERA") != 0) {
+                    try {
+                        f32Var.k1.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 18);
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                chatAttachAlertPhotoLayout.B0();
                 return;
             default:
-                Float f = (Float) obj;
-                v21 v21Var = ((q21) obj2).b.q;
-                if (v21Var != null && !z2) {
-                    v21Var.b(z31Var.e.getHeight() - f.floatValue());
+                boolean z8 = ChatAttachAlertPhotoLayout.J1;
+                try {
+                    int i = Build.VERSION.SDK_INT;
+                    f32 f32Var2 = chatAttachAlertPhotoLayout.d;
+                    if (i >= 33) {
+                        f32Var2.k1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_MEDIA_VIDEO", "android.permission.READ_MEDIA_IMAGES"}, 4);
+                    } else {
+                        f32Var2.k1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 4);
+                    }
+                    return;
+                } catch (Exception unused2) {
                     return;
                 }
-                return;
         }
     }
 }

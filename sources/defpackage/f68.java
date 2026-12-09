@@ -1,24 +1,14 @@
 package defpackage;
-public final class f68 implements bz2 {
-    public final yo1 a;
-
-    public f68(yo1 yo1Var) {
-        this.a = yo1Var;
-    }
+public final class f68 extends qg0 {
+    public static final int w = 0;
+    public byte s;
 
     @Override
-    public final oz2 getContext() {
-        return c54.a;
+    public final boolean b() {
+        return true;
     }
 
-    @Override
-    public final void resumeWith(Object obj) {
-        boolean z = obj instanceof il9;
-        yo1 yo1Var = this.a;
-        if (z) {
-            yo1Var.a(null, ((il9) obj).a);
-        } else {
-            yo1Var.a(obj, null);
-        }
+    public int getSelectedType() {
+        return this.s;
     }
 }

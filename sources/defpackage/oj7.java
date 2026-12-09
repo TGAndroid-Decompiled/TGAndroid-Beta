@@ -1,32 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLRPC;
 public final class oj7 implements Runnable {
-    public final gk7 a;
-    public final int b;
-    public final ArrayList c;
-    public final boolean d;
-    public final qm6 e;
-    public final qm6 f;
-    public final ArrayList h;
-    public final ArrayList n;
-    public final CountDownLatch r;
+    public final byte a;
+    public final ml7 b;
+    public final TLRPC.TL_chatFull c;
 
-    public oj7(gk7 gk7Var, int i, ArrayList arrayList, int i2, qm6 qm6Var, qm6 qm6Var2, ArrayList arrayList2, ArrayList arrayList3, CountDownLatch countDownLatch) {
-        this.a = gk7Var;
-        this.b = i;
-        this.c = arrayList;
-        this.d = i2;
-        this.e = qm6Var;
-        this.f = qm6Var2;
-        this.h = arrayList2;
-        this.n = arrayList3;
-        this.r = countDownLatch;
+    public oj7(ml7 ml7Var, TLRPC.TL_chatFull tL_chatFull, byte b) {
+        this.a = b;
+        this.b = ml7Var;
+        this.c = tL_chatFull;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oj7.run():void");
+        byte b = this.a;
+        TLRPC.TL_chatFull tL_chatFull = this.c;
+        ml7 ml7Var = this.b;
+        switch (b) {
+            case 0:
+                dv7 notificationCenter = ml7Var.getNotificationCenter();
+                Boolean bool = Boolean.FALSE;
+                notificationCenter.k(33, tL_chatFull, 0, bool, bool);
+                return;
+            default:
+                dv7 notificationCenter2 = ml7Var.getNotificationCenter();
+                Boolean bool2 = Boolean.FALSE;
+                notificationCenter2.k(33, tL_chatFull, 0, bool2, bool2);
+                return;
+        }
     }
 }

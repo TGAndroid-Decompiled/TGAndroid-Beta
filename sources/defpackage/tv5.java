@@ -1,17 +1,6 @@
 package defpackage;
-public final class tv5 {
-    public volatile boolean a;
-    public volatile int b;
 
-    public final int a() {
-        if (!this.a) {
-            synchronized (this) {
-                if (!this.a) {
-                    this.b = eja.a.getInt("round_video_video_bitrate", 1200000);
-                    this.a = true;
-                }
-            }
-        }
-        return this.b;
-    }
+import android.os.Bundle;
+public interface tv5 {
+    boolean e(wr3 wr3Var, int i, Bundle bundle);
 }

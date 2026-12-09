@@ -1,59 +1,40 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-public final class ugb extends be9 {
-    public final vgb c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class ugb extends FrameLayout {
+    private final Path a;
+    public final RectF b;
+    public final xgb c;
 
-    public ugb(vgb vgbVar) {
-        this.c = vgbVar;
+    public ugb(xgb xgbVar, Context context) {
+        super(context);
+        this.c = xgbVar;
+        this.a = new Path();
+        this.b = new RectF();
     }
 
     @Override
-    public final boolean D(ef9 ef9Var) {
-        if (ef9Var.f == 2) {
-            return true;
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.a);
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.rewind();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        this.a.addRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), Path.Direction.CW);
+        vgb vgbVar = this.c.f;
+        if (vgbVar != null) {
+            vgbVar.setMaxWidth(getMeasuredWidth() - bm.M(32.0f));
         }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.c.i1.size() + 2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (i == 1) {
-            return 1;
-        }
-        return 2;
-    }
-
-    @Override
-    public final void t(defpackage.ef9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ugb.t(ef9, int):void");
-    }
-
-    @Override
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        View view;
-        int M;
-        vgb vgbVar = this.c;
-        if (i != 0 && i != 1) {
-            view = new nhb(vgbVar.getContext(), vgbVar.H0);
-        } else {
-            view = new View(vgbVar.getContext());
-            if (i == 0) {
-                M = (ul.q.y + ul.m) - ul.M(306.0f);
-            } else {
-                M = ul.M(54.0f);
-            }
-            view.setLayoutParams(new qe9(-1, M));
-        }
-        return new ef9(view);
     }
 }

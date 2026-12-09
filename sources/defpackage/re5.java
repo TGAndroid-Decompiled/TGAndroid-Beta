@@ -1,56 +1,60 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class re5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final te5 b;
+import android.content.Context;
+import org.telegram.ui.LaunchActivity;
+public final class re5 extends ef5 {
+    public final byte h = 1;
+    public final gf9 n;
 
-    public re5(te5 te5Var, byte b) {
-        this.a = b;
-        this.b = te5Var;
+    public re5(fh5 fh5Var, Context context) {
+        super(context, true);
+        this.n = fh5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        float f = 0.0f;
-        int i = 0;
-        te5 te5Var = this.b;
+    public final void onAttachedToWindow() {
+        byte b = this.h;
+        gf9 gf9Var = this.n;
         switch (b) {
             case 0:
-                te5Var.F = false;
-                te5Var.invalidate();
-                return;
-            case 1:
-                se5 se5Var = te5Var.b0;
-                if (!te5Var.W) {
-                    f = 1.0f;
-                }
-                te5Var.a0 = f;
-                se5Var.setAlpha(f);
-                if (te5Var.W) {
-                    i = 8;
-                }
-                se5Var.setVisibility(i);
-                te5Var.a.invalidate();
-                return;
-            case 2:
-                super.onAnimationEnd(animator);
-                te5Var.H0 = null;
-                pe5 pe5Var = te5Var.a;
-                pe5Var.setRotationY(0.0f);
-                if (!te5Var.I0) {
-                    pe5Var.d.a();
+                super.onAttachedToWindow();
+                xe5 xe5Var = ((se5) gf9Var).N;
+                if (xe5Var.F1.getVisibility() == 0 && xe5Var.B4) {
+                    xe5Var.z0(this, true);
                     return;
                 }
                 return;
-            case 3:
-                te5Var.F = false;
-                return;
             default:
-                te5Var.F = false;
+                super.onAttachedToWindow();
+                fh5 fh5Var = (fh5) gf9Var;
+                if (fh5Var.r && getParticipant() != null) {
+                    fh5Var.E(this, true);
+                    return;
+                }
                 return;
         }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        byte b = this.h;
+        gf9 gf9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onDetachedFromWindow();
+                xe5 xe5Var = ((se5) gf9Var).N;
+                xe5 xe5Var2 = xe5.o5;
+                xe5Var.z0(this, false);
+                return;
+            default:
+                super.onDetachedFromWindow();
+                ((fh5) gf9Var).E(this, false);
+                return;
+        }
+    }
+
+    public re5(se5 se5Var, LaunchActivity launchActivity) {
+        super(launchActivity, false);
+        this.n = se5Var;
     }
 }

@@ -1,220 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.InputFilter;
-import android.util.AttributeSet;
-import android.widget.CheckBox;
-public final class ep extends CheckBox implements t0c {
-    public final gp a;
-    public final yx4 b;
-    public final hr c;
-    public aq d;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.TreeSet;
+public final class ep extends c4 {
+    public static final Parcelable.Creator<ep> CREATOR = new xed((byte) 6);
+    public final ArrayList a;
+    public final boolean b;
+    public final String c;
+    public final String d;
 
-    public ep(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, 2130968716);
-        r0c.a(context);
-        wyb.a(getContext(), this);
-        gp gpVar = new gp(this);
-        this.a = gpVar;
-        gpVar.e(attributeSet, 2130968716);
-        yx4 yx4Var = new yx4(this);
-        this.b = yx4Var;
-        yx4Var.h(attributeSet, 2130968716);
-        hr hrVar = new hr(this);
-        this.c = hrVar;
-        hrVar.f(attributeSet, 2130968716);
-        getEmojiTextViewHelper().a(attributeSet, 2130968716);
+    public ep(ArrayList arrayList, boolean z, String str, String str2) {
+        o5f.h(arrayList);
+        this.a = arrayList;
+        this.b = z;
+        this.c = str;
+        this.d = str2;
     }
 
-    private aq getEmojiTextViewHelper() {
-        aq aqVar = this.d;
-        if (aqVar == null) {
-            aq aqVar2 = new aq(this);
-            this.d = aqVar2;
-            return aqVar2;
+    public static ep b(List list, boolean z) {
+        TreeSet treeSet = new TreeSet(g07.h);
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            Collections.addAll(treeSet, ((q18) it.next()).a());
         }
-        return aqVar;
+        return new ep(new ArrayList(treeSet), z, null, null);
     }
 
-    @Override
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            yx4Var.b();
-        }
-        hr hrVar = this.c;
-        if (hrVar != null) {
-            hrVar.b();
-        }
-    }
-
-    @Override
-    public int getCompoundPaddingLeft() {
-        int compoundPaddingLeft = super.getCompoundPaddingLeft();
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            gpVar.getClass();
-        }
-        return compoundPaddingLeft;
-    }
-
-    public ColorStateList getSupportBackgroundTintList() {
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            return yx4Var.f();
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportBackgroundTintMode() {
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            return yx4Var.g();
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportButtonTintList() {
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            return (ColorStateList) gpVar.a;
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportButtonTintMode() {
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            return (PorterDuff.Mode) gpVar.b;
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportCompoundDrawablesTintList() {
-        return this.c.d();
-    }
-
-    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
-        return this.c.e();
-    }
-
-    @Override
-    public void setAllCaps(boolean z) {
-        super.setAllCaps(z);
-        getEmojiTextViewHelper().b(z);
-    }
-
-    @Override
-    public void setBackgroundDrawable(Drawable drawable) {
-        super.setBackgroundDrawable(drawable);
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            yx4Var.i();
-        }
-    }
-
-    @Override
-    public void setBackgroundResource(int i) {
-        super.setBackgroundResource(i);
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            yx4Var.j(i);
-        }
-    }
-
-    @Override
-    public void setButtonDrawable(Drawable drawable) {
-        super.setButtonDrawable(drawable);
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            if (gpVar.e) {
-                gpVar.e = false;
-                return;
+    public final boolean equals(Object obj) {
+        if (obj != null && (obj instanceof ep)) {
+            ep epVar = (ep) obj;
+            if (this.b == epVar.b && m4f.a(this.a, epVar.a) && m4f.a(this.c, epVar.c) && m4f.a(this.d, epVar.d)) {
+                return true;
             }
-            gpVar.e = true;
-            gpVar.a();
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.b), this.a, this.c, this.d});
     }
 
     @Override
-    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
-        hr hrVar = this.c;
-        if (hrVar != null) {
-            hrVar.b();
-        }
-    }
-
-    @Override
-    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
-        hr hrVar = this.c;
-        if (hrVar != null) {
-            hrVar.b();
-        }
-    }
-
-    public void setEmojiCompatEnabled(boolean z) {
-        getEmojiTextViewHelper().c(z);
-    }
-
-    @Override
-    public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((rse) getEmojiTextViewHelper().b.b).a(inputFilterArr));
-    }
-
-    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            yx4Var.p(colorStateList);
-        }
-    }
-
-    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            yx4Var.q(mode);
-        }
-    }
-
-    public void setSupportButtonTintList(ColorStateList colorStateList) {
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            gpVar.a = colorStateList;
-            gpVar.c = true;
-            gpVar.a();
-        }
-    }
-
-    public void setSupportButtonTintMode(PorterDuff.Mode mode) {
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            gpVar.b = mode;
-            gpVar.d = true;
-            gpVar.a();
-        }
-    }
-
-    @Override
-    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        hr hrVar = this.c;
-        hrVar.l(colorStateList);
-        hrVar.b();
-    }
-
-    @Override
-    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        hr hrVar = this.c;
-        hrVar.m(mode);
-        hrVar.b();
-    }
-
-    @Override
-    public void setButtonDrawable(int i) {
-        setButtonDrawable(pzd.a(getContext(), i));
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.p(parcel, 1, this.a);
+        r7f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        r7f.l(parcel, 3, this.c);
+        r7f.l(parcel, 4, this.d);
+        r7f.s(parcel, r);
     }
 }

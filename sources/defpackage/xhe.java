@@ -1,17 +1,11 @@
 package defpackage;
-public final class xhe implements nx7 {
-    public static final xhe a = new Object();
 
-    static {
-        pvb.y(pvb.p(kvd.class, new ftd(1)));
-    }
+import java.io.Serializable;
+public final class xhe extends cie implements Serializable {
+    public final byte[] b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public xhe(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
     }
 }

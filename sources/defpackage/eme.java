@@ -1,26 +1,17 @@
 package defpackage;
-public abstract class eme {
-    public static mz2 a(mz2 mz2Var, nz2 nz2Var) {
-        nz2Var.getClass();
-        if (dw5.a(mz2Var.getKey(), nz2Var)) {
-            return mz2Var;
-        }
-        return null;
+public final class eme implements sy7 {
+    public static final eme a = new Object();
+
+    static {
+        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public static oz2 b(mz2 mz2Var, nz2 nz2Var) {
-        nz2Var.getClass();
-        if (dw5.a(mz2Var.getKey(), nz2Var)) {
-            return c54.a;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return mz2Var;
-    }
-
-    public static oz2 c(mz2 mz2Var, oz2 oz2Var) {
-        oz2Var.getClass();
-        if (oz2Var == c54.a) {
-            return mz2Var;
-        }
-        return (oz2) oz2Var.fold(mz2Var, new so2((byte) 1));
+        throw new ClassCastException();
     }
 }

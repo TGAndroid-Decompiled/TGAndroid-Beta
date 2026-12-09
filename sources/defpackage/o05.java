@@ -1,49 +1,106 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
-public final class o05 implements Runnable {
-    public final byte a;
-    public final z05 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+public final class o05 extends FrameLayout {
+    public final byte a = 0;
+    public float b;
+    public final KeyEvent.Callback c;
 
-    public o05(z05 z05Var, byte b) {
-        this.a = b;
-        this.b = z05Var;
+    public o05(Context context, LinearLayout linearLayout) {
+        super(context);
+        this.b = 1.0f;
+        this.c = linearLayout;
+        addView(linearLayout);
+    }
+
+    public final void a(float f) {
+        this.b = f;
+        setAlpha(Math.max(0.0f, Math.min(1.0f, (Math.max(0.0f, Math.min(1.0f, f)) - 0.15f) / 0.7f)));
+        requestLayout();
+        invalidate();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        z05 z05Var = this.b;
-        switch (b) {
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
             case 0:
-                String str = z05Var.g2;
-                if (!TextUtils.isEmpty(str)) {
-                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
-                    tL_contacts_search.q = str;
-                    tL_contacts_search.limit = 50;
-                    z05Var.h2 = ConnectionsManager.getInstance(z05Var.a).sendRequest(tL_contacts_search, new vy3(z05Var, str, (byte) 8));
-                    return;
+                float f = this.b;
+                if (f >= 1.0f) {
+                    return super.drawChild(canvas, view, j);
                 }
-                return;
+                float max = Math.max(0.01f, f);
+                canvas.save();
+                canvas.scale(max, max, view.getLeft(), getHeight() / 2.0f);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.a) {
             case 1:
-                z05Var.dismiss();
-                return;
-            case 2:
-                z05Var.e2.O(false);
+                super.onAttachedToWindow();
+                e41.a(((qab) this.c).c, new ez(this, (byte) 19));
                 return;
             default:
-                e eVar = z05Var.n1;
-                if (eVar != 0) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    eVar.showAsSheet(new PrivacyControlActivity(11, false), obj);
-                    return;
-                }
+                super.onAttachedToWindow();
                 return;
         }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 1:
+                super.onDetachedFromWindow();
+                e41.h(((qab) this.c).c);
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                int round = Math.round(bm.M(4.0f) * this.b);
+                LinearLayout linearLayout = (LinearLayout) this.c;
+                linearLayout.layout(round, 0, linearLayout.getMeasuredWidth() + round, linearLayout.getMeasuredHeight());
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                LinearLayout linearLayout = (LinearLayout) this.c;
+                linearLayout.measure(0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+                setMeasuredDimension(Math.round((bm.M(4.0f) + linearLayout.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    public o05(qab qabVar, Context context, float f) {
+        super(context);
+        this.c = qabVar;
+        this.b = f;
     }
 }

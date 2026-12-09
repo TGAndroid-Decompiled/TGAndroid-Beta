@@ -1,33 +1,88 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class pz implements View.OnClickListener {
-    public final byte a;
-    public final Context b;
-    public final nvb c;
+import java.util.Map;
+public final class pz implements Map.Entry, Cloneable {
+    public String a;
+    public String b;
+    public qz c;
 
-    public pz(Context context, nvb nvbVar, byte b) {
-        this.a = b;
-        this.b = context;
-        this.c = nvbVar;
+    public final Object clone() {
+        try {
+            return (pz) super.clone();
+        } catch (CloneNotSupportedException e) {
+            bqb.f(e);
+            return null;
+        }
     }
 
     @Override
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                new r6b(this.b, this.c).show();
-                return;
-            case 1:
-                new r6b(this.b, this.c).show();
-                return;
-            case 2:
-                new r6b(this.b, this.c).show();
-                return;
-            default:
-                new r6b(this.b, this.c).show();
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && pz.class == obj.getClass()) {
+            pz pzVar = (pz) obj;
+            String str = this.a;
+            String str2 = pzVar.a;
+            if (str == null ? str2 != null : !str.equals(str2)) {
+                return false;
+            }
+            String str3 = this.b;
+            String str4 = pzVar.b;
+            if (str3 != null) {
+                return str3.equals(str4);
+            }
+            if (str4 == null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final Object getKey() {
+        return this.a;
+    }
+
+    @Override
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override
+    public final int hashCode() {
+        int i;
+        String str = this.a;
+        int i2 = 0;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i3 = i * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        }
+        return i3 + i2;
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        String str;
+        String str2 = (String) obj;
+        qz qzVar = this.c;
+        String str3 = this.a;
+        int h = qzVar.h(str3);
+        String str4 = "";
+        if (h != -1 && (str = qzVar.c[h]) != null) {
+            str4 = str;
+        }
+        int h2 = qzVar.h(str3);
+        if (h2 != -1) {
+            qzVar.c[h2] = str2;
+        }
+        this.b = str2;
+        return str4;
     }
 }

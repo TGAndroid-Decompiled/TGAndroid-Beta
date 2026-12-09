@@ -1,9 +1,19 @@
 package defpackage;
-public final class bt7 extends RuntimeException {
-    public Throwable a;
 
-    @Override
-    public final Throwable getCause() {
-        return this.a;
+import java.util.ArrayList;
+public final class bt7 {
+    public final int a;
+    public final boolean b;
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public int e = 1;
+    public int f = 10;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+
+    public bt7(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 }

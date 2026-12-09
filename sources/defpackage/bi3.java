@@ -1,40 +1,38 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class bi3 implements rl3, nw2 {
-    public final fi3 a;
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
+public final class bi3 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final Object b;
 
-    public bi3(fi3 fi3Var) {
-        this.a = fi3Var;
+    public bi3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean F() {
-        return false;
-    }
-
-    @Override
-    public final void b(TLRPC.User user) {
-        this.a.q0(user);
-    }
-
-    @Override
-    public final boolean s(xl3 xl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, l7c l7cVar) {
-        if (!arrayList.isEmpty()) {
-            long j = ((fk7) arrayList.get(0)).a;
-            if (ai3.D(j)) {
-                fi3 fi3Var = this.a;
-                fi3Var.q0(fi3Var.getMessagesController().X1(Long.valueOf(j)));
-                return true;
-            }
-            return true;
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                di3 di3Var = (di3) obj;
+                Dialog dialog = di3Var.w0;
+                if (dialog != null) {
+                    di3Var.onDismiss(dialog);
+                    return;
+                }
+                return;
+            default:
+                ImageView imageView = ((PhotoViewer) obj).E3;
+                if (imageView != null) {
+                    imageView.animate().alpha(0.0f).withEndAction(new o28(this, (byte) 25)).setDuration(150L).start();
+                    return;
+                }
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final boolean u(xl3 xl3Var) {
-        return false;
     }
 }

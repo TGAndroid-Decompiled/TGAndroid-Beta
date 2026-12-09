@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class flf {
+public final class flf extends add {
 }

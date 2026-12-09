@@ -1,15 +1,32 @@
 package defpackage;
-public final class goc extends g43 {
-    public final r48 b;
-    public final r48 c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public int g;
 
-    public goc(p9c p9cVar) {
-        super(p9cVar);
-        this.b = new r48(fod.a);
-        this.c = new r48(4);
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+public final class goc implements Runnable {
+    public final byte a;
+    public final VideoPlayerHolderBase b;
+    public final float c;
+
+    public goc(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
+        this.c = f;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        float f = this.c;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                videoPlayerHolderBase.lambda$setSpeed$5(f);
+                return;
+            case 1:
+                videoPlayerHolderBase.lambda$play$7(f);
+                return;
+            default:
+                videoPlayerHolderBase.lambda$setVolume$10(f);
+                return;
+        }
     }
 }

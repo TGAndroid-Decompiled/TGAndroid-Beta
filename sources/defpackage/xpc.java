@@ -1,7 +1,13 @@
 package defpackage;
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-@Retention(RetentionPolicy.RUNTIME)
-public @interface xpc {
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class xpc {
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        return view.dispatchApplyWindowInsets(windowInsets);
+    }
+
+    public static CharSequence b(View view) {
+        return view.getStateDescription();
+    }
 }

@@ -1,51 +1,70 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.HashMap;
-public final class e81 implements jkc {
-    public final f81 a;
-    public final Pair b;
-    public final Object c;
-    public final int d;
-    public final Object e;
+import j$.util.Objects;
+public final class e81 extends na {
+    public final int c;
+    public String d;
+    public String e;
+    public int f;
+    public long g;
+    public int h;
+    public boolean i;
+    public boolean j;
 
-    public e81(f81 f81Var, Pair pair, Object obj, int i, Object obj2) {
-        this.a = f81Var;
-        this.b = pair;
-        this.c = obj;
-        this.d = i;
-        this.e = obj2;
+    public e81(int i, String str) {
+        super(i, true);
+        this.c = -1;
+        this.d = str;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        Boolean bool = (Boolean) obj;
-        Long l = (Long) obj3;
-        f81 f81Var = this.a;
-        f81Var.getClass();
-        boolean booleanValue = ((Boolean) obj4).booleanValue();
-        Pair pair = this.b;
-        if (booleanValue) {
-            if (f81Var.d == null) {
-                f81Var.d = new HashMap();
+    public static e81 b(int i, long j, String str, int i2) {
+        e81 e81Var = new e81(11);
+        e81Var.f = i;
+        e81Var.d = str;
+        e81Var.g = j;
+        e81Var.h = i2;
+        e81Var.j = false;
+        return e81Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && e81.class == obj.getClass()) {
+                e81 e81Var = (e81) obj;
+                int i = this.a;
+                if (i == e81Var.a) {
+                    if (i != 9 && i != 10 && i != 8 && i != 4 && i != 2 && i != 0 && i != 13) {
+                        if (i == 3) {
+                            return Objects.equals(this.d, e81Var.d);
+                        }
+                        if (i == 1) {
+                            return Objects.equals(this.e, e81Var.e);
+                        }
+                        if (i == 11) {
+                            if (this.f != e81Var.f || this.g != e81Var.g) {
+                                return false;
+                            }
+                        } else if (i != 7 || this.c != e81Var.c) {
+                            return false;
+                        }
+                    }
+                } else {
+                    return false;
+                }
+            } else {
+                return false;
             }
-            long currentTimeMillis = System.currentTimeMillis();
-            f81Var.d.put(pair, Long.valueOf(currentTimeMillis));
-            if (f81Var instanceof qg7) {
-                f81Var.h(pair.hashCode(), currentTimeMillis);
-            }
         }
-        if (bool.booleanValue()) {
-            Object obj5 = this.c;
-            f81Var.a(pair, obj5);
-            ul.e3(new zg((Object) f81Var, (Object) pair, obj5, true, (byte) 2));
-            return;
-        }
-        if (obj2 != null) {
-            l.getClass();
-            f81Var.g(this.d, this.e, obj2);
-            f81Var.a(pair, obj2);
-        }
-        ul.e3(new zg((Object) f81Var, (Object) pair, obj2, true, (byte) 2));
+        return true;
+    }
+
+    public e81(int i, int i2) {
+        super(7, true);
+        this.c = i;
+    }
+
+    public e81(int i) {
+        super(i, true);
+        this.c = -1;
     }
 }

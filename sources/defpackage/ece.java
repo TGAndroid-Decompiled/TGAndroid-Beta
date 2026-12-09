@@ -1,17 +1,10 @@
 package defpackage;
-public final class ece implements nx7 {
-    public static final ece a = new Object();
+
+import java.util.logging.Logger;
+public abstract class ece {
+    public static final int a = 0;
 
     static {
-        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Logger.getLogger(ece.class.getName());
     }
 }

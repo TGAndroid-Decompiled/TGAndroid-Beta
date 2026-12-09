@@ -1,20 +1,30 @@
 package defpackage;
-public final class ype implements nx7 {
-    public static final ype a = new Object();
-    public static final yd4 b = new yd4("detectorOptions", f10.n(pvb.q(oxd.class, new gwd(1))));
-    public static final yd4 c = new yd4("errorCodes", f10.n(pvb.q(oxd.class, new gwd(2))));
-    public static final yd4 d = new yd4("totalInitializationMs", f10.n(pvb.q(oxd.class, new gwd(3))));
-    public static final yd4 e = new yd4("loggingInitializationMs", f10.n(pvb.q(oxd.class, new gwd(4))));
-    public static final yd4 f = new yd4("otherErrors", f10.n(pvb.q(oxd.class, new gwd(5))));
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ype extends c4 {
+    public static final Parcelable.Creator<ype> CREATOR = new mce((byte) 29);
+    public final String a;
+    public final String b;
+    public final float c;
+    public final int d;
+
+    public ype(float f, int i, String str, String str2) {
+        this.b = str2;
+        this.c = f;
+        this.a = str;
+        this.d = i;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        daf dafVar = (daf) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, dafVar.a);
-        ox7Var.a(c, dafVar.b);
-        ox7Var.a(d, null);
-        ox7Var.a(e, null);
-        ox7Var.a(f, null);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.l(parcel, 2, this.b);
+        r7f.q(parcel, 3, 4);
+        parcel.writeFloat(this.c);
+        r7f.l(parcel, 4, this.a);
+        r7f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        r7f.s(parcel, r);
     }
 }

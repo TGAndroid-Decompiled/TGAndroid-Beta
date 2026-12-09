@@ -1,6 +1,14 @@
 package defpackage;
-public abstract class xdf {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+public final class xdf implements ServiceConnection {
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
     }
 }

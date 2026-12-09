@@ -1,37 +1,59 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.view.KeyEvent;
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class n51 implements DialogInterface.OnShowListener {
-    public final byte a;
-    public final KeyEvent.Callback b;
-    public final Object c;
+import android.content.Context;
+import android.text.Editable;
+public final class n51 extends lw3 {
+    public final byte F;
+    public final p51 G;
 
-    public n51(KeyEvent.Callback callback, Object obj, byte b) {
-        this.a = b;
-        this.b = callback;
-        this.c = obj;
+    public n51(p51 p51Var, Context context, String str, int i, iwb iwbVar, byte b) {
+        super(context, str, false, false, i, iwbVar);
+        this.F = b;
+        switch (b) {
+            case 1:
+                this.G = p51Var;
+                super(context, str, true, false, i, iwbVar);
+                return;
+            default:
+                this.G = p51Var;
+                return;
+        }
     }
 
     @Override
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.c;
-        KeyEvent.Callback callback = this.b;
+    public final void a(boolean z) {
+        za zaVar;
+        za zaVar2;
+        byte b = this.F;
+        p51 p51Var = this.G;
         switch (b) {
             case 0:
-                View view = (View) callback;
-                o51 o51Var = (o51) obj;
-                if (view != null) {
-                    view.clearFocus();
+                if (z && (zaVar = p51Var.a) != null) {
+                    zaVar.C0(2);
+                    return;
                 }
-                o51Var.requestFocus();
-                ul.G3(o51Var);
                 return;
             default:
-                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((qy0) callback, (Integer) obj, dialogInterface);
+                if (z && (zaVar2 = p51Var.a) != null) {
+                    zaVar2.C0(3);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void b(Editable editable) {
+        byte b = this.F;
+        p51 p51Var = this.G;
+        switch (b) {
+            case 0:
+                p51Var.n.c(p51Var.s.getText().toString(), p51Var.w.getText().toString());
+                p51Var.g0(true);
+                return;
+            default:
+                p51Var.n.c(p51Var.s.getText().toString(), p51Var.w.getText().toString());
+                p51Var.g0(true);
                 return;
         }
     }

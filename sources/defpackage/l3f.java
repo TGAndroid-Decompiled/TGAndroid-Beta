@@ -1,24 +1,21 @@
 package defpackage;
-public enum l3f implements cxd {
-    UNKNOWN_FORMAT(0),
-    NV16(1),
-    NV21(2),
-    YV12(3),
-    YUV_420_888(7),
-    JPEG(8),
-    BITMAP(4),
-    CM_SAMPLE_BUFFER_REF(5),
-    UI_IMAGE(6),
-    CV_PIXEL_BUFFER_REF(9);
+
+import java.io.Serializable;
+public enum l3f {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(nwe.class, nwe.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
     
-    public final byte a;
+    public final Class a;
 
-    l3f(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
+    l3f(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

@@ -1,45 +1,30 @@
 package defpackage;
 
-import android.location.Location;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-public final class p45 implements OnCompleteListener {
-    public final byte a;
-    public final pv2 b;
+import j$.util.Objects;
+public final class p45 {
+    public final boolean a;
+    public final boolean b;
 
-    public p45(pv2 pv2Var, byte b) {
-        this.a = b;
-        this.b = pv2Var;
+    public p45(boolean z, boolean z2) {
+        this.a = z;
+        this.b = z2;
     }
 
-    @Override
-    public final void onComplete(Task task) {
-        byte b = this.a;
-        pv2 pv2Var = this.b;
-        switch (b) {
-            case 0:
-                if (task.getException() == null) {
-                    pv2Var.accept((Location) task.getResult());
-                    return;
-                }
-                return;
-            default:
-                try {
-                    task.getResult(to.class);
-                    pv2Var.accept(0);
-                    return;
-                } catch (to e) {
-                    int statusCode = e.getStatusCode();
-                    if (statusCode != 6) {
-                        if (statusCode == 8502) {
-                            pv2Var.accept(2);
-                            return;
-                        }
-                        return;
-                    }
-                    pv2Var.accept(1);
-                    return;
-                }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof p45)) {
+            return false;
+        }
+        p45 p45Var = (p45) obj;
+        if (this.a == p45Var.a && this.b == p45Var.b) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b));
     }
 }

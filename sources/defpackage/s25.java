@@ -1,20 +1,33 @@
 package defpackage;
+public final class s25 implements Runnable {
+    public final byte a;
+    public final u25 b;
+    public final boolean c;
 
-import android.graphics.RectF;
-import android.view.View;
-public final class s25 {
-    public final View a;
-    public final i25 b;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public final RectF e = new RectF();
-    public final RectF f = new RectF();
-    public final RectF g = new RectF();
-    public boolean h;
-    public boolean i;
+    public s25(u25 u25Var, boolean z, byte b) {
+        this.a = b;
+        this.b = u25Var;
+        this.c = z;
+    }
 
-    public s25(View view, i25 i25Var) {
-        this.a = view;
-        this.b = i25Var;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        u25 u25Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    u25Var.H.setVisibility(8);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    u25Var.w.setVisibility(8);
+                    return;
+                }
+                return;
+        }
     }
 }

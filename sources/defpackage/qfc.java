@@ -1,147 +1,97 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.net.Uri;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.nio.ByteBuffer;
-import java.nio.MappedByteBuffer;
-import java.nio.channels.FileChannel;
-import java.util.List;
-public final class qfc extends paf {
-    public static final Class a;
-    public static final Constructor b;
-    public static final Method c;
-    public static final Method d;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class qfc extends gf9 {
+    public final Context c;
+    public final TwoStepVerificationActivity d;
 
-    static {
-        Class<?> cls;
-        Method method;
-        Method method2;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            Class<?> cls2 = Integer.TYPE;
-            method2 = cls.getMethod("addFontWeightStyle", ByteBuffer.class, cls2, List.class, cls2, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e) {
-            Log.e("TypefaceCompatApi24Impl", e.getClass().getName(), e);
-            cls = null;
-            method = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
-    }
-
-    public static boolean f(Object obj, ByteBuffer byteBuffer, int i, int i2, boolean z) {
-        try {
-            return ((Boolean) c.invoke(obj, byteBuffer, Integer.valueOf(i), null, Integer.valueOf(i2), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return false;
-        }
-    }
-
-    public static Typeface g(Object obj) {
-        try {
-            Object newInstance = Array.newInstance(a, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) d.invoke(null, newInstance);
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return null;
-        }
+    public qfc(TwoStepVerificationActivity twoStepVerificationActivity, Context context) {
+        this.d = twoStepVerificationActivity;
+        this.c = context;
     }
 
     @Override
-    public final Typeface a(Context context, gr4 gr4Var, Resources resources, int i) {
-        Object obj;
-        hr4[] hr4VarArr;
-        MappedByteBuffer mappedByteBuffer;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
+    public final boolean D(ig9 ig9Var) {
+        if (ig9Var.f == 0) {
+            return true;
         }
-        if (obj != null) {
-            for (hr4 hr4Var : gr4Var.a) {
-                int i2 = hr4Var.f;
-                File c2 = qaf.c(context);
-                if (c2 != null) {
-                    try {
-                        if (qaf.a(c2, resources, i2)) {
-                            try {
-                                FileInputStream fileInputStream = new FileInputStream(c2);
-                                try {
-                                    FileChannel channel = fileInputStream.getChannel();
-                                    mappedByteBuffer = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
-                                    fileInputStream.close();
-                                } finally {
-                                    break;
-                                }
-                            } catch (IOException unused2) {
-                                mappedByteBuffer = null;
-                            }
-                            if (mappedByteBuffer != null && f(obj, mappedByteBuffer, hr4Var.e, hr4Var.b, hr4Var.c)) {
-                            }
-                        }
-                    } finally {
-                        c2.delete();
-                    }
-                }
-                mappedByteBuffer = null;
-                if (mappedByteBuffer != null) {
-                }
-            }
-            return g(obj);
-        }
-        return null;
+        return false;
     }
 
     @Override
-    public final Typeface b(Context context, kr4[] kr4VarArr, int i) {
-        Object obj;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
+    public final int b() {
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        if (!twoStepVerificationActivity.H && twoStepVerificationActivity.J != null) {
+            return twoStepVerificationActivity.U;
         }
-        if (obj != null) {
-            int i2 = 0;
-            kta ktaVar = new kta(0);
-            int length = kr4VarArr.length;
-            while (true) {
-                if (i2 < length) {
-                    kr4 kr4Var = kr4VarArr[i2];
-                    Uri uri = kr4Var.a;
-                    ByteBuffer byteBuffer = (ByteBuffer) ktaVar.get(uri);
-                    if (byteBuffer == null) {
-                        byteBuffer = qaf.d(context, uri);
-                        ktaVar.put(uri, byteBuffer);
-                    }
-                    if (byteBuffer == null || !f(obj, byteBuffer, kr4Var.b, kr4Var.c, kr4Var.d)) {
-                        break;
-                    }
-                    i2++;
+        return 0;
+    }
+
+    @Override
+    public final int d(int i) {
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        if (i != twoStepVerificationActivity.Q && i != twoStepVerificationActivity.T) {
+            return 0;
+        }
+        return 1;
+    }
+
+    @Override
+    public final void t(ig9 ig9Var, int i) {
+        int i2;
+        int i3;
+        int i4 = ig9Var.f;
+        View view = ig9Var.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        if (i4 != 0) {
+            if (i4 == 1) {
+                wtb wtbVar = (wtb) view;
+                if (i == twoStepVerificationActivity.Q) {
+                    wtbVar.setText(kh6.M0(2131745212, null));
+                    return;
+                } else if (i == twoStepVerificationActivity.T) {
+                    wtbVar.setText(kh6.M0(2131751100, null));
+                    return;
                 } else {
-                    Typeface g = g(obj);
-                    if (g != null) {
-                        return Typeface.create(g, i);
-                    }
+                    return;
                 }
             }
+            return;
         }
-        return null;
+        evb evbVar = (evb) view;
+        int i5 = nwb.G6;
+        evbVar.setTag(Integer.valueOf(i5));
+        lxb.X(evbVar.getTextView(), i5, null);
+        i2 = twoStepVerificationActivity.changePasswordRow;
+        if (i == i2) {
+            evbVar.b(kh6.M0(2131752515, null), true);
+        } else if (i != twoStepVerificationActivity.P) {
+            i3 = twoStepVerificationActivity.turnPasswordOffRow;
+            if (i == i3) {
+                evbVar.b(kh6.M0(2131743530, null), true);
+            } else if (i == twoStepVerificationActivity.S) {
+                evbVar.b(kh6.M0(2131752505, null), false);
+            } else if (i == twoStepVerificationActivity.R) {
+                evbVar.b(kh6.M0(2131745179, null), false);
+            }
+        } else {
+            evbVar.b(kh6.M0(2131745213, null), true);
+        }
+    }
+
+    @Override
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        View evbVar;
+        Context context = this.c;
+        if (i != 0) {
+            evbVar = new wtb(context);
+        } else {
+            evbVar = new evb(context);
+            lxb.h(nwb.d6, null, evbVar);
+        }
+        return new ig9(evbVar);
     }
 }

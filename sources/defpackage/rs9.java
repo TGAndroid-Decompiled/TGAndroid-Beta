@@ -1,62 +1,173 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.graphics.Rect;
 import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
-public final class rs9 implements dub {
-    public final Layout a;
-    public final int b;
-    public final int c;
-    public final ws9 d;
+import android.text.SpannableStringBuilder;
+import android.text.style.CharacterStyle;
+import android.view.MotionEvent;
+public class rs9 extends xr9 {
+    public final at9 Z;
+    public final at9[] a0;
+    public final boolean b0;
+    public int c0;
+    public int d0;
+    public int e0;
 
-    public rs9(ws9 ws9Var, Layout layout, int i, int i2) {
-        this.d = ws9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public rs9(bt9 bt9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder) {
+        super(bt9Var, rect, i);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+        this.e0 = -1;
+        Layout.Alignment alignment2 = Layout.Alignment.ALIGN_CENTER;
+        this.b0 = false;
+        at9 at9Var = new at9(bt9Var, spannableStringBuilder, this.c, alignment);
+        this.Z = at9Var;
+        this.a0 = r3;
+        at9[] at9VarArr = {at9Var};
+    }
+
+    @Override
+    public final int I() {
+        return this.c0;
+    }
+
+    @Override
+    public int J() {
+        Rect rect = this.b;
+        return this.Z.b.getHeight() + rect.top + this.c0 + this.d0 + rect.bottom;
+    }
+
+    @Override
+    public final int K() {
+        Rect rect = this.b;
+        return this.Z.q() + rect.left + rect.right;
+    }
+
+    @Override
+    public final int L() {
+        Rect rect = this.b;
+        return this.Z.r() + rect.left + rect.right;
+    }
+
+    @Override
+    public final zub[] M() {
+        return this.a0;
+    }
+
+    @Override
+    public final void U() {
+        this.Z.k(this.Y);
+    }
+
+    @Override
+    public final void W() {
+        this.Z.h(this.Y);
+    }
+
+    @Override
+    public void X(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, this.c0);
+        int j0 = j0();
+        at9 at9Var = this.Z;
+        if (j0 != 0) {
+            at9Var.c = (this.b.left + j0) - at9Var.f;
+            canvas.save();
+            canvas.translate(j0, 0.0f);
+            at9Var.d(canvas, at9Var.T);
+            canvas.restore();
+        } else {
+            at9Var.d(canvas, at9Var.T);
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final void Y(Canvas canvas, int i, float f) {
+        canvas.save();
+        canvas.translate(0.0f, this.c0);
+        int j0 = j0();
+        at9 at9Var = this.Z;
+        if (j0 != 0) {
+            at9Var.c = (this.b.left + j0) - at9Var.f;
+            canvas.save();
+            canvas.translate(j0, 0.0f);
+            at9Var.m(canvas, i, f);
+            canvas.restore();
+        } else {
+            at9Var.m(canvas, i, f);
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public boolean Z(MotionEvent motionEvent) {
+        int j0 = j0();
+        motionEvent.offsetLocation(-j0, -this.c0);
+        boolean t = this.Z.t(motionEvent);
+        motionEvent.offsetLocation(j0, this.c0);
+        return t;
     }
 
     @Override
     public final Layout a() {
-        return this.a;
+        return this.Z.b;
     }
 
     @Override
-    public final Rect c() {
-        return null;
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        TL_iv.RichText richText;
-        ql0 ql0Var = this.d.a;
-        if (ql0Var != null) {
-            TL_iv.PageBlock pageBlock = ql0Var.b;
-            if ((pageBlock instanceof TL_iv.pageBlockTable) && (richText = ((TL_iv.pageBlockTable) pageBlock).title) != null) {
-                return mt9.r(richText, null, true);
-            }
-            return "";
+    public final void a0(int i, int i2, int i3) {
+        super.a0(i, i2 + this.c0, i3);
+        int j0 = j0();
+        if (j0 != 0) {
+            at9 at9Var = this.Z;
+            at9Var.c = (i + j0) - at9Var.f;
         }
-        return "";
+    }
+
+    public final int j0() {
+        int M;
+        int r;
+        Rect rect = this.b;
+        at9 at9Var = this.Z;
+        boolean z = this.b0;
+        bt9 bt9Var = this.a;
+        if (z) {
+            M = (((bt9Var.C + bt9Var.T) - bt9Var.S) - at9Var.r()) / 2;
+            r = rect.left;
+        } else if (!bt9Var.H()) {
+            return 0;
+        } else {
+            M = (((bt9Var.C + bt9Var.T) - bm.M(14.0f)) - rect.right) - rect.left;
+            r = at9Var.r();
+        }
+        return M - r;
+    }
+
+    public final void k0(int i, int i2) {
+        this.c0 = i;
+        this.d0 = i2;
+        h0();
     }
 
     @Override
-    public final int getX() {
-        return this.b;
+    public final void l(SpannableStringBuilder spannableStringBuilder) {
+        xr9.n(spannableStringBuilder, this.Z, this.a0);
     }
 
     @Override
-    public final int getY() {
-        return this.c;
+    public final boolean v(CharacterStyle characterStyle, int i, pr9 pr9Var) {
+        at9 at9Var = this.Z;
+        if (at9Var.o(characterStyle, pr9Var)) {
+            Rect rect = this.b;
+            pr9Var.e = (j0() + rect.left) - at9Var.f;
+            pr9Var.f = i + rect.top + this.c0;
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean w() {
+        return this.b0;
     }
 }

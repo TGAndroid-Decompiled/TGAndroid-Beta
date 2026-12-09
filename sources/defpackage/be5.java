@@ -1,100 +1,37 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public abstract class be5 extends FrameLayout implements kvb {
-    public gf0 a;
-    public tta b;
-    public tta c;
-    public ImageView d;
-    public uc0 e;
-    public TLRPC.User f;
-    public Paint h;
-    public int n;
-    public boolean r;
-    public int s;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class be5 extends o8 {
+    public final xe5 p;
 
-    public final void a(int i, int i2) {
-        this.n = i;
-        ImageView imageView = this.d;
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
-        this.c.setTextColor(i2);
-        svb.H1(imageView.getDrawable(), i2 & 620756991, true);
+    public be5(xe5 xe5Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = xe5Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float M;
-        int i;
-        if (this.r) {
-            if (fg6.a0) {
-                M = 0.0f;
-            } else {
-                M = ul.M(68.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (fg6.a0) {
-                i = ul.M(68.0f);
-            } else {
-                i = 0;
-            }
-            canvas2 = canvas;
-            canvas2.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.h);
-        } else {
-            canvas2 = canvas;
+    public final void dismiss() {
+        d(true);
+        xe5 xe5Var = this.p;
+        if (xe5Var.Q4 != this) {
+            return;
         }
-        super.dispatchDraw(canvas2);
-    }
-
-    public CharSequence getName() {
-        return this.b.getText();
-    }
-
-    public TLRPC.User getUser() {
-        return this.f;
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(58.0f), 1073741824));
-    }
-
-    public void setDrawDivider(boolean z) {
-        this.r = z;
-        invalidate();
-    }
-
-    @Override
-    public final void updateColors() {
-        int x0;
-        try {
-            this.h.setColor(svb.x0(null, svb.Vg, false));
-            if (this.d != null && this.c != null && (x0 = svb.x0(null, this.n, false)) != this.s) {
-                this.s = x0;
-                a(this.n, x0);
-            }
-            invalidate();
-        } catch (Exception e) {
-            if4.g(e, true);
+        xe5Var.Q4 = null;
+        AnimatorSet animatorSet = xe5Var.P4;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            xe5Var.P4 = null;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        xe5Var.N1.X = true;
+        xe5Var.P4 = new AnimatorSet();
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(ObjectAnimator.ofInt(xe5Var.H4, so.b, 0));
+        xe5Var.P4.playTogether(arrayList);
+        xe5Var.P4.setDuration(220L);
+        xe5Var.P4.addListener(new cx4(this, (byte) 4));
+        xe5Var.P4.start();
     }
 }

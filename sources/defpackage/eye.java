@@ -1,9 +1,17 @@
 package defpackage;
+public final class eye implements sy7 {
+    public static final eye a = new Object();
 
-import android.content.Context;
-public abstract class eye {
-    public static ugd a(Context context) {
-        r4f.h(context);
-        return new ugd(context, new Object());
+    static {
+        kwb.y(kwb.p(dwd.class, new xtd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

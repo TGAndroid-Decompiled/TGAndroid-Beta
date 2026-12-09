@@ -1,23 +1,17 @@
 package defpackage;
+public final class wzd implements sy7 {
+    public static final wzd a = new Object();
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class wzd {
-    public static final z0e a = new Object();
-    public static final a1e b = new Object();
-
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) xce.l(j, obj);
-        if (list instanceof rzd) {
-            unmodifiableList = ((rzd) list).g();
-        } else if (z0e.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        xce.d(j, obj, unmodifiableList);
+    static {
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public abstract void b(zvd zvdVar, zvd zvdVar2, long j);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,106 +1,52 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-public final class a1a extends Drawable {
-    public final RectF a = new RectF();
-    public final Paint b;
-    public final TextPaint c;
-    public int d;
-    public String e;
-    public final int f;
-    public int g;
-    public final short h;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
+public final class a1a extends h2 {
+    public static final so4 f;
+    public static final so4 h;
+    public static final so4 n;
+    public List e;
 
-    public a1a(int i) {
-        String M0;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.g = 255;
-        this.h = (short) 255;
-        this.f = i;
-        to9.p(textPaint, ul.M(11.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(ul.M(1.0f));
-        if (i != 0) {
-            if (i != 2) {
-                M0 = fg6.M0(2131750801, null);
-            } else {
-                M0 = fg6.M0(2131744945, null);
-            }
-        } else {
-            M0 = fg6.M0(2131745535, null);
-        }
-        this.e = M0;
-        this.d = (int) Math.ceil(textPaint.measureText(M0));
-    }
-
-    public final void a() {
-        String M0;
-        int i = this.f;
-        if (i != 0) {
-            if (i != 2) {
-                M0 = fg6.M0(2131750801, null);
-            } else {
-                M0 = fg6.M0(2131744945, null);
-            }
-        } else {
-            M0 = fg6.M0(2131745535, null);
-        }
-        if (!M0.equals(this.e)) {
-            this.e = M0;
-            this.d = (int) Math.ceil(this.c.measureText(M0));
-        }
-    }
-
-    public final void b(int i) {
-        this.c.setColor(i);
-        this.b.setColor(i);
-        this.g = Color.alpha(i);
+    static {
+        cb4 cb4Var = new cb4(a1a.class, "SampleToChunkBox.java");
+        f = cb4Var.e(cb4Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
+        h = cb4Var.e(cb4Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
+        n = cb4Var.e(cb4Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
+        cb4Var.e(cb4Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.a;
-        rectF.set(bounds);
-        canvas.drawRoundRect(rectF, ul.M(2.0f), ul.M(2.0f), this.b);
-        canvas.drawText(this.e, rectF.left + ul.M(5.0f), rectF.top + ul.M(12.0f), this.c);
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return ul.M(16.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return ul.M(10.0f) + this.d;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        if (this.h != i) {
-            int i2 = (int) ((i / 255.0f) * this.g);
-            this.b.setAlpha(i2);
-            this.c.setAlpha(i2);
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = s4e.a(lze.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new z0a(lze.g(byteBuffer), lze.g(byteBuffer), lze.g(byteBuffer)));
         }
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (z0a z0aVar : this.e) {
+            byteBuffer.putInt((int) z0aVar.a);
+            byteBuffer.putInt((int) z0aVar.b);
+            byteBuffer.putInt((int) z0aVar.c);
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.e.size() * 12) + 8;
+    }
+
+    public final String toString() {
+        uga b = cb4.b(n, this, this);
+        gk9.a().getClass();
+        gk9.b(b);
+        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
     }
 }

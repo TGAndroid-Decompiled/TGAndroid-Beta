@@ -1,42 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public abstract class od2 extends Drawable {
-    public final Paint a;
-    public final RectF b;
-    public final Path c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class od2 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final vd2 b;
 
-    public od2() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        this.b = new RectF();
-        this.c = new Path();
-    }
-
-    public abstract void a();
-
-    @Override
-    public final void draw(Canvas canvas) {
-        a();
-        canvas.drawPath(this.c, this.a);
+    public od2(vd2 vd2Var, byte b) {
+        this.a = b;
+        this.b = vd2Var;
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vd2 vd2Var = this.b;
+        switch (b) {
+            case 0:
+                vd2Var.S5.O0 = true;
+                vd2Var.invalidate();
+                return;
+            default:
+                vd2Var.setSelectedBackgroundProgress(0.0f);
+                return;
+        }
     }
 }

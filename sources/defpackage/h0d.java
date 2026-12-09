@@ -1,36 +1,16 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class h0d implements Runnable {
-    public final byte a;
-    public final WalletEngine2 b;
-    public final fkc c;
-    public final TL_wallet.walletTransaction d;
-    public final String e;
+import android.content.Context;
+public final class h0d extends o0d {
+    public final j0d E;
 
-    public h0d(WalletEngine2 walletEngine2, fkc fkcVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = fkcVar;
-        this.d = wallettransaction;
-        this.e = str;
+    public h0d(j0d j0dVar, Context context, f0d f0dVar) {
+        super(context, f0dVar, 2);
+        this.E = j0dVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TL_wallet.walletTransaction wallettransaction = this.d;
-        fkc fkcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$32(fkcVar, wallettransaction, str);
-                return;
-            default:
-                walletEngine2.lambda$previewTonConnect$1(fkcVar, wallettransaction, str);
-                return;
-        }
+    public final void a() {
+        this.E.s = true;
     }
 }

@@ -1,45 +1,39 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.widget.Toast;
-import org.telegram.ui.ProfileActivity;
-public final class jo4 implements Runnable {
-    public final byte a;
-    public final oo4 b;
+import android.view.View;
+public final class jo4 {
+    public final vp4 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e = true;
+    public boolean f;
+    public long g;
 
-    public jo4(oo4 oo4Var, byte b) {
-        this.a = b;
-        this.b = oo4Var;
+    public jo4(vp4 vp4Var) {
+        this.a = vp4Var;
     }
 
-    @Override
-    public final void run() {
-        int i;
-        byte b = this.a;
-        oo4 oo4Var = this.b;
-        switch (b) {
-            case 0:
-                fma.J();
-                Context context = oo4Var.getContext();
-                if (fma.E0) {
-                    i = 2131751576;
-                } else {
-                    i = 2131751577;
-                }
-                Toast.makeText(context, fg6.M0(i, null), 0).show();
+    public final void a() {
+        if (this.f) {
+            boolean z = this.b;
+            vp4 vp4Var = this.a;
+            if (!z && !this.c && !this.d && this.e) {
+                View view = vp4Var.a;
+                ip4 ip4Var = vp4Var.l;
+                view.removeOnLayoutChangeListener(ip4Var);
+                vp4Var.a.addOnLayoutChangeListener(ip4Var);
+                vp4Var.c();
+                this.g = System.currentTimeMillis();
                 return;
-            case 1:
-                ProfileActivity.w3((Activity) oo4Var.getContext(), false);
+            }
+            tp4 tp4Var = vp4Var.b;
+            if (!tp4Var.e()) {
                 return;
-            default:
-                oo4Var.n = true;
-                try {
-                    oo4Var.performHapticFeedback(0);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
+            }
+            tp4Var.G = true;
+            tp4Var.x.start();
+            tp4Var.D.setEmpty();
         }
     }
 }

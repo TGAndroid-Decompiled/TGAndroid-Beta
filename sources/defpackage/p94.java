@@ -1,68 +1,167 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-public final class p94 extends LinearLayout {
-    public final ImageView a;
-    public final db6 b;
-    public final db6 c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Base64;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+public final class p94 extends c4 {
+    public static final Parcelable.Creator<p94> CREATOR = new mce((byte) 23);
+    public final String a;
+    public final byte[] b;
+    public final byte[][] c;
+    public final byte[][] d;
+    public final byte[][] e;
+    public final byte[][] f;
+    public final int[] h;
+    public final byte[][] n;
 
-    public p94(int i, nvb nvbVar, Context context) {
-        super(context);
-        float f;
-        float f2;
-        setOrientation(0);
-        if (i == 1) {
-            f = 11.0f;
-        } else {
-            f = 32.0f;
+    public p94(String str, byte[] bArr, byte[][] bArr2, byte[][] bArr3, byte[][] bArr4, byte[][] bArr5, int[] iArr, byte[][] bArr6) {
+        this.a = str;
+        this.b = bArr;
+        this.c = bArr2;
+        this.d = bArr3;
+        this.e = bArr4;
+        this.f = bArr5;
+        this.h = iArr;
+        this.n = bArr6;
+    }
+
+    public static List b(int[] iArr) {
+        if (iArr == null) {
+            return Collections.EMPTY_LIST;
         }
-        int M = ul.M(f);
-        int M2 = ul.M(i == 1 ? 11.0f : 32.0f);
-        if (i == 1) {
-            f2 = 8.0f;
-        } else {
-            f2 = 12.0f;
+        ArrayList arrayList = new ArrayList(iArr.length);
+        int length = iArr.length;
+        int i = 0;
+        while (i < length) {
+            i = bh4.g(iArr[i], i, 1, arrayList);
         }
-        setPadding(M, 0, M2, ul.M(f2));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        int i2 = svb.G6;
-        qwb.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, n0f.t(24, 24, 51, 0, 6, 16, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        db6 db6Var = new db6(context, null);
-        this.b = db6Var;
-        db6Var.setTypeface(ul.o());
-        db6Var.setTextSize(1, 14.0f);
-        qwb.X(db6Var, i2, nvbVar);
-        int i3 = svb.Xc;
-        qwb.G(db6Var, i3, nvbVar);
-        linearLayout.addView(db6Var, n0f.t(-1, -2, 7, 0, 0, 0, 3));
-        db6 db6Var2 = new db6(context, null);
-        this.c = db6Var2;
-        db6Var2.setTextSize(1, 14.0f);
-        qwb.X(db6Var2, svb.z6, nvbVar);
-        qwb.G(db6Var2, i3, nvbVar);
-        linearLayout.addView(db6Var2, n0f.r(-1, -2, 7));
-        addView(linearLayout, n0f.q(-1, -2, 1.0f, 55, 0, 0, 0, 0));
+        Collections.sort(arrayList);
+        return arrayList;
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.a.setImageResource(i);
-        this.b.setText(charSequence);
-        this.c.setText(charSequence2);
+    public static List c(byte[][] bArr) {
+        if (bArr == null) {
+            return Collections.EMPTY_LIST;
+        }
+        ArrayList arrayList = new ArrayList(bArr.length);
+        for (byte[] bArr2 : bArr) {
+            arrayList.add(Base64.encodeToString(bArr2, 3));
+        }
+        Collections.sort(arrayList);
+        return arrayList;
     }
 
-    public void setSubtitle(CharSequence charSequence) {
-        this.c.setText(charSequence);
+    public static void d(StringBuilder sb, String str, byte[][] bArr) {
+        String str2;
+        sb.append(str);
+        sb.append("=");
+        if (bArr == null) {
+            str2 = "null";
+        } else {
+            sb.append("(");
+            int length = bArr.length;
+            boolean z = true;
+            int i = 0;
+            while (i < length) {
+                byte[] bArr2 = bArr[i];
+                if (!z) {
+                    sb.append(", ");
+                }
+                sb.append("'");
+                sb.append(Base64.encodeToString(bArr2, 3));
+                sb.append("'");
+                i++;
+                z = false;
+            }
+            str2 = ")";
+        }
+        sb.append(str2);
     }
 
-    public void setTitle(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    public final boolean equals(Object obj) {
+        if (obj instanceof p94) {
+            p94 p94Var = (p94) obj;
+            if (eif.a(this.a, p94Var.a) && Arrays.equals(this.b, p94Var.b) && eif.a(c(this.c), c(p94Var.c)) && eif.a(c(this.d), c(p94Var.d)) && eif.a(c(this.e), c(p94Var.e)) && eif.a(c(this.f), c(p94Var.f)) && eif.a(b(this.h), b(p94Var.h)) && eif.a(c(this.n), c(p94Var.n))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final String toString() {
+        String sb;
+        StringBuilder l = k10.l("ExperimentTokens", "(");
+        String str = this.a;
+        if (str == null) {
+            sb = "null";
+        } else {
+            StringBuilder sb2 = new StringBuilder(String.valueOf(str).length() + 2);
+            sb2.append("'");
+            sb2.append(str);
+            sb2.append("'");
+            sb = sb2.toString();
+        }
+        l.append(sb);
+        l.append(", direct=");
+        byte[] bArr = this.b;
+        if (bArr == null) {
+            l.append("null");
+        } else {
+            l.append("'");
+            l.append(Base64.encodeToString(bArr, 3));
+            l.append("'");
+        }
+        l.append(", ");
+        d(l, "GAIA", this.c);
+        l.append(", ");
+        d(l, "PSEUDO", this.d);
+        l.append(", ");
+        d(l, "ALWAYS", this.e);
+        l.append(", ");
+        d(l, "OTHER", this.f);
+        l.append(", ");
+        l.append("weak");
+        l.append("=");
+        int[] iArr = this.h;
+        if (iArr == null) {
+            l.append("null");
+        } else {
+            l.append("(");
+            int length = iArr.length;
+            boolean z = true;
+            int i = 0;
+            while (i < length) {
+                int i2 = iArr[i];
+                if (!z) {
+                    l.append(", ");
+                }
+                l.append(i2);
+                i++;
+                z = false;
+            }
+            l.append(")");
+        }
+        l.append(", ");
+        d(l, "directs", this.n);
+        l.append(")");
+        return l.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.l(parcel, 2, this.a);
+        r7f.c(parcel, 3, this.b);
+        r7f.d(parcel, 4, this.c);
+        r7f.d(parcel, 5, this.d);
+        r7f.d(parcel, 6, this.e);
+        r7f.d(parcel, 7, this.f);
+        r7f.g(parcel, 8, this.h);
+        r7f.d(parcel, 9, this.n);
+        r7f.s(parcel, r);
     }
 }

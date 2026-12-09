@@ -1,17 +1,22 @@
 package defpackage;
-public final class w0f implements nx7 {
-    public static final w0f a = new Object();
 
-    static {
-        pvb.y(pvb.p(kvd.class, new ftd(1)));
+import android.os.Parcel;
+public abstract class w0f extends zcd implements c6f {
+    public w0f() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
         }
-        throw new ClassCastException();
+        nud.b(parcel);
+        t((sje) nud.a(parcel, sje.CREATOR));
+        return true;
     }
 }

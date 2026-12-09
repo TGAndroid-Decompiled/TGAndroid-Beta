@@ -1,85 +1,151 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-public abstract class x87 {
-    public static final char[] a;
+import java.util.ArrayList;
+public final class x87 implements x63 {
+    public static final pt2 b = new pt2(new m61(new y41((byte) 14), rq7.b), new m61(new y41((byte) 15), rq7.c));
+    public final ArrayList a = new ArrayList();
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
-    }
-
-    public static void a(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
+    @Override
+    public final long a(long j) {
+        int i = 0;
+        long j2 = -9223372036854775807L;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i >= arrayList.size()) {
+                break;
             }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                b(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                b(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            a(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
+            long j3 = ((y63) arrayList.get(i)).b;
+            long j4 = ((y63) arrayList.get(i)).d;
+            if (j < j3) {
+                if (j2 == -9223372036854775807L) {
+                    j2 = j3;
+                } else {
+                    j2 = Math.min(j2, j3);
                 }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                r61 r61Var = r61.c;
-                sb.append(p8f.a(new r61(((String) obj).getBytes(yv5.a))));
-                sb.append('\"');
-            } else if (obj instanceof r61) {
-                sb.append(": \"");
-                sb.append(p8f.a((r61) obj));
-                sb.append('\"');
-            } else if (obj instanceof hy4) {
-                sb.append(" {");
-                c((hy4) obj, sb, i + 2);
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                int i3 = i + 2;
-                b(sb, i3, "key", entry2.getKey());
-                b(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
             } else {
-                sb.append(": ");
-                sb.append(obj);
+                if (j < j4) {
+                    if (j2 == -9223372036854775807L) {
+                        j2 = j4;
+                    } else {
+                        j2 = Math.min(j2, j4);
+                    }
+                }
+                i++;
             }
         }
+        if (j2 != -9223372036854775807L) {
+            return j2;
+        }
+        return Long.MIN_VALUE;
     }
 
-    public static void c(defpackage.hy4 r21, java.lang.StringBuilder r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x87.c(hy4, java.lang.StringBuilder, int):void");
+    @Override
+    public final boolean b(y63 y63Var, long j) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        long j2 = y63Var.b;
+        if (j2 != -9223372036854775807L) {
+            z = true;
+        } else {
+            z = false;
+        }
+        p5f.f(z);
+        if (y63Var.c != -9223372036854775807L) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        p5f.f(z2);
+        if (j2 <= j && j < y63Var.d) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (j2 >= ((y63) arrayList.get(size)).b) {
+                arrayList.add(size + 1, y63Var);
+                return z3;
+            }
+        }
+        arrayList.add(0, y63Var);
+        return z3;
+    }
+
+    @Override
+    public final cu5 c(long j) {
+        ArrayList arrayList = this.a;
+        if (!arrayList.isEmpty()) {
+            if (j >= ((y63) arrayList.get(0)).b) {
+                ArrayList arrayList2 = new ArrayList();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    y63 y63Var = (y63) arrayList.get(i);
+                    if (j >= y63Var.b && j < y63Var.d) {
+                        arrayList2.add(y63Var);
+                    }
+                    if (j < y63Var.b) {
+                        break;
+                    }
+                }
+                mh9 w = cu5.w(b, arrayList2);
+                zt5 p = cu5.p();
+                for (int i2 = 0; i2 < w.d; i2++) {
+                    p.d(((y63) w.get(i2)).a);
+                }
+                return p.f();
+            }
+        }
+        au5 au5Var = cu5.b;
+        return mh9.e;
+    }
+
+    @Override
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override
+    public final long d(long j) {
+        ArrayList arrayList = this.a;
+        if (!arrayList.isEmpty()) {
+            if (j >= ((y63) arrayList.get(0)).b) {
+                long j2 = ((y63) arrayList.get(0)).b;
+                for (int i = 0; i < arrayList.size(); i++) {
+                    long j3 = ((y63) arrayList.get(i)).b;
+                    long j4 = ((y63) arrayList.get(i)).d;
+                    if (j4 <= j) {
+                        j2 = Math.max(j2, j4);
+                    } else if (j3 > j) {
+                        break;
+                    } else {
+                        j2 = Math.max(j2, j3);
+                    }
+                }
+                return j2;
+            }
+            return -9223372036854775807L;
+        }
+        return -9223372036854775807L;
+    }
+
+    @Override
+    public final void e(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i < arrayList.size()) {
+                int i2 = (j > ((y63) arrayList.get(i)).b ? 1 : (j == ((y63) arrayList.get(i)).b ? 0 : -1));
+                if (i2 > 0 && j > ((y63) arrayList.get(i)).d) {
+                    arrayList.remove(i);
+                    i--;
+                } else if (i2 < 0) {
+                    return;
+                }
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 }

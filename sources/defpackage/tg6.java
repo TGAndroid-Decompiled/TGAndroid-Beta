@@ -1,176 +1,108 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Intent;
-import android.graphics.PorterDuff;
-import android.location.Location;
-import android.net.Uri;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.messenger.a;
-public final class tg6 implements io5, yn5, td, ko5, qh0 {
-    public final byte a;
-    public final lh6 b;
+public final class tg6 extends ReplacementSpan {
+    public final int a;
+    public View b;
+    public final qg6 c;
+    public final int d;
+    public float e;
+    public float f;
+    public float h;
+    public boolean n;
+    public boolean r;
 
-    public tg6(lh6 lh6Var, byte b) {
-        this.a = b;
-        this.b = lh6Var;
+    public tg6(View view, int i, int i2, iwb iwbVar) {
+        this.e = 1.0f;
+        this.f = -1.0f;
+        this.h = 1.0f;
+        this.n = false;
+        this.b = view;
+        this.a = i;
+        this.d = i2;
+        qg6 qg6Var = new qg6(iwbVar);
+        this.c = qg6Var;
+        qg6Var.j(4.0f);
+    }
+
+    public final void a(int i, int i2) {
+        this.r = false;
+        Integer valueOf = Integer.valueOf(i);
+        qg6 qg6Var = this.c;
+        qg6Var.o = valueOf;
+        qg6Var.p = Integer.valueOf(i2);
     }
 
     @Override
-    public final boolean a(MotionEvent motionEvent, z45 z45Var) {
-        MotionEvent motionEvent2;
-        Location location;
-        byte b = this.a;
-        lh6 lh6Var = this.b;
-        switch (b) {
-            case 0:
-                lh6Var.D0();
-                if (lh6Var.K != 0.0f) {
-                    motionEvent = MotionEvent.obtain(motionEvent);
-                    motionEvent.offsetLocation(0.0f, (-lh6Var.K) / 2.0f);
-                    motionEvent2 = motionEvent;
-                } else {
-                    motionEvent2 = null;
-                }
-                boolean booleanValue = z45Var.a(motionEvent).booleanValue();
-                if (motionEvent2 != null) {
-                    motionEvent2.recycle();
-                }
-                return booleanValue;
-            default:
-                if (lh6Var.J0 == null && lh6Var.H0 == null) {
-                    if (motionEvent.getAction() == 0) {
-                        AnimatorSet animatorSet = lh6Var.s0;
-                        if (animatorSet != null) {
-                            animatorSet.cancel();
-                        }
-                        AnimatorSet animatorSet2 = new AnimatorSet();
-                        lh6Var.s0 = animatorSet2;
-                        animatorSet2.setDuration(200L);
-                        lh6Var.s0.playTogether(ObjectAnimator.ofFloat(lh6Var.U, View.TRANSLATION_Y, lh6Var.B0 - ul.M(10.0f)));
-                        lh6Var.s0.start();
-                    } else if (motionEvent.getAction() == 1) {
-                        AnimatorSet animatorSet3 = lh6Var.s0;
-                        if (animatorSet3 != null) {
-                            animatorSet3.cancel();
-                        }
-                        lh6Var.K = 0.0f;
-                        AnimatorSet animatorSet4 = new AnimatorSet();
-                        lh6Var.s0 = animatorSet4;
-                        animatorSet4.setDuration(200L);
-                        lh6Var.s0.playTogether(ObjectAnimator.ofFloat(lh6Var.U, View.TRANSLATION_Y, lh6Var.B0));
-                        lh6Var.s0.start();
-                        lh6Var.Q.H();
-                    }
-                    if (motionEvent.getAction() == 2) {
-                        if (!lh6Var.K0) {
-                            ImageView imageView = lh6Var.a;
-                            int i = svb.jj;
-                            qwb.s(imageView, i, lh6Var.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
-                            lh6Var.a.setTag(Integer.valueOf(i));
-                            lh6Var.K0 = true;
-                        }
-                        w45 w45Var = lh6Var.F;
-                        if (w45Var != null && (location = lh6Var.A0) != null) {
-                            location.setLatitude(((jo5) w45Var.d().b).a);
-                            lh6Var.A0.setLongitude(((jo5) lh6Var.F.d().b).b);
-                        }
-                        lh6Var.Q.L(lh6Var.A0);
-                    }
-                }
-                return z45Var.a(motionEvent).booleanValue();
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int alpha;
+        View view;
+        boolean z = this.n;
+        int i6 = this.a;
+        if (z && (view = this.b) != null && view.getMeasuredWidth() > 0) {
+            i6 = ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i6;
+        }
+        float f2 = this.f;
+        int i7 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
+        qg6 qg6Var = this.c;
+        if (i7 > 0) {
+            float f3 = (i3 + i5) / 2.0f;
+            int i8 = (int) f;
+            float f4 = f2 / 2.0f;
+            qg6Var.setBounds(i8, (int) (f3 - f4), i6 + i8, (int) (f4 + f3));
+        } else {
+            int i9 = (int) f;
+            float A = bh4.A(1.0f, this.e, j07.x(2.0f, i5, i3) / 2.0f, i3);
+            float f5 = this.d;
+            qg6Var.setBounds(i9, (int) (A + f5), i6 + i9, (int) (((i5 - bm.M(2.0f)) - ((1.0f - this.e) * (j07.x(2.0f, i5, i3) / 2.0f))) + f5));
+        }
+        if (this.r && paint != null) {
+            int color = paint.getColor();
+            qg6Var.f(nwb.r1(0.1f, color), nwb.r1(0.25f, color));
+        }
+        if (paint == null) {
+            alpha = 255;
+        } else {
+            alpha = paint.getAlpha();
+        }
+        qg6Var.setAlpha((int) (alpha * this.h));
+        qg6Var.draw(canvas);
+        View view2 = this.b;
+        if (view2 != null) {
+            view2.invalidate();
         }
     }
 
     @Override
-    public final void b() {
-        lh6 lh6Var = this.b;
-        lh6Var.w0 = false;
-        lh6Var.O0();
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        View view;
+        Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = (int) fontMetrics.ascent;
+            fontMetricsInt.bottom = (int) fontMetrics.bottom;
+            fontMetricsInt.descent = (int) fontMetrics.descent;
+            fontMetricsInt.leading = (int) fontMetrics.leading;
+            fontMetricsInt.top = (int) fontMetrics.top;
+        }
+        boolean z = this.r;
+        qg6 qg6Var = this.c;
+        if (z || (qg6Var.o == null && qg6Var.p == null)) {
+            this.r = true;
+            int color = paint.getColor();
+            qg6Var.f(nwb.r1(0.1f, color), nwb.r1(0.25f, color));
+        }
+        boolean z2 = this.n;
+        int i3 = this.a;
+        if (z2 && (view = this.b) != null && view.getMeasuredWidth() > 0) {
+            return ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i3;
+        }
+        return i3;
     }
 
-    @Override
-    public final void c(int i) {
-        View childAt;
-        ef9 U;
-        int M;
-        lh6 lh6Var = this.b;
-        byte b = lh6Var.N0;
-        if (i == 1) {
-            lh6Var.q0 = -1L;
-            if (lh6Var.r0) {
-                lh6Var.r0 = false;
-                lh6Var.R0();
-            }
-            if (!lh6Var.N) {
-                if ((b == 0 || b == 1) && lh6Var.R.getChildCount() > 0 && (childAt = lh6Var.R.getChildAt(0)) != null) {
-                    xu xuVar = lh6Var.R;
-                    View G = xuVar.G(childAt);
-                    if (G == null) {
-                        U = null;
-                    } else {
-                        U = xuVar.U(G);
-                    }
-                    if (U != null && U.b() == 0) {
-                        if (b == 0) {
-                            M = 0;
-                        } else {
-                            M = ul.M(66.0f);
-                        }
-                        int top = childAt.getTop();
-                        if (top < (-M)) {
-                            v26 d = lh6Var.F.d();
-                            lh6Var.I = ((lcf) a.j()).newCameraUpdateLatLngZoom((jo5) d.b, d.c);
-                            lh6Var.R.A0(0, top + M, null);
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void onLocationChanged(Location location) {
-        if (location == null) {
-            return;
-        }
-        lh6 lh6Var = this.b;
-        lh6Var.E0(location);
-        lh6Var.getLocationController().n(location, lh6Var.l0);
-        lh6Var.l0 = false;
-    }
-
-    @Override
-    public final void r(wd wdVar, int i) {
-        byte b = this.a;
-        lh6 lh6Var = this.b;
-        switch (b) {
-            case 4:
-                if (lh6Var.getParentActivity() != null) {
-                    try {
-                        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                        lh6Var.getParentActivity().startActivity(intent);
-                        return;
-                    } catch (Exception e) {
-                        if4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (lh6Var.getParentActivity() != null) {
-                    try {
-                        lh6Var.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                        return;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                return;
-        }
+    public tg6(int i, View view) {
+        this(view, i, bm.M(2.0f), null);
     }
 }

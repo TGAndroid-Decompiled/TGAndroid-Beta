@@ -1,57 +1,96 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class pb2 extends TextView {
-    public s2b a;
-    private final Path b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class pb2 extends d26 {
+    public final Context x;
+    public final tb2 y;
 
-    public pb2(Context context) {
-        super(context);
-        this.b = new Path();
+    public pb2(tb2 tb2Var, Context context, TLRPC.Chat chat, Context context2) {
+        super(context, chat);
+        this.y = tb2Var;
+        this.x = context2;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.a != null) {
-            canvas.save();
-            canvas.clipPath(this.b);
-            this.a.d(canvas);
-            canvas.restore();
-            invalidate();
+    public final boolean a(final boolean z, b26 b26Var) {
+        TLRPC.ChatFull chatFull;
+        int i;
+        String str;
+        iwb iwbVar;
+        tb2 tb2Var = this.y;
+        if (!tb2Var.W || (chatFull = tb2Var.Z) == null || (i = chatFull.invitesCount) == 0) {
+            return true;
         }
-        super.onDraw(canvas);
-    }
+        if (tb2Var.b0) {
+            if (z) {
+                str = "ApproveNewMembersEnableForLinksChannel";
+            } else {
+                str = "ApproveNewMembersDisableForLinksChannel";
+            }
+        } else if (z) {
+            str = "ApproveNewMembersEnableForLinks";
+        } else {
+            str = "ApproveNewMembersDisableForLinks";
+        }
+        Context context = this.x;
+        iwbVar = ((e) tb2Var).resourceProvider;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, iwbVar, context);
+        String M0 = kh6.M0(2131754189, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        deVar.U = bm.V2(kh6.G(i, str, new Object[0]));
+        alertDialog$Builder.j(kh6.M0(2131754191, null), new vd(this) {
+            public final pb2 b;
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        s2b s2bVar = new s2b(10);
-        this.a = s2bVar;
-        s2bVar.N = 100;
-        s2bVar.I = false;
-        s2bVar.L = true;
-        s2bVar.G = false;
-        s2bVar.J = true;
-        s2bVar.H = true;
-        s2bVar.r = (byte) 1;
-        s2bVar.w = 0.98f;
-        s2bVar.v = 0.98f;
-        s2bVar.u = 0.98f;
-        s2bVar.g = false;
-        s2bVar.o = 0.0f;
-        s2bVar.x = (short) 750;
-        s2bVar.y = (short) 750;
-        s2bVar.c();
-        RectF rectF = ul.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.a.a.set(rectF);
-        this.a.b.set(rectF);
-        this.a.f();
-        this.b.reset();
-        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void m(de deVar2, int i2) {
+                byte b = r3;
+                boolean z2 = z;
+                pb2 pb2Var = this.b;
+                switch (b) {
+                    case 0:
+                        pb2Var.setJoinRequest(z2);
+                        pb2Var.y.X = true;
+                        return;
+                    default:
+                        pb2Var.setJoinRequest(z2);
+                        pb2Var.y.X = false;
+                        return;
+                }
+            }
+        });
+        alertDialog$Builder.g(kh6.M0(2131754190, null), new vd(this) {
+            public final pb2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void m(de deVar2, int i2) {
+                byte b = r3;
+                boolean z2 = z;
+                pb2 pb2Var = this.b;
+                switch (b) {
+                    case 0:
+                        pb2Var.setJoinRequest(z2);
+                        pb2Var.y.X = true;
+                        return;
+                    default:
+                        pb2Var.setJoinRequest(z2);
+                        pb2Var.y.X = false;
+                        return;
+                }
+            }
+        });
+        tb2Var.showDialog(deVar);
+        return false;
     }
 }

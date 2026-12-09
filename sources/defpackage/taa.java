@@ -1,190 +1,148 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class taa extends h9 {
-    public final uaa c;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class taa extends qg0 {
+    public final mi2 s;
+    public TLRPC.TL_help_country w;
+    public final TextPaint x;
+    public final ku9 y;
 
-    public taa(uaa uaaVar, Context context, b83 b83Var) {
-        super(context, b83Var, false);
-        this.c = uaaVar;
+    public taa(Context context, iwb iwbVar) {
+        super(context, iwbVar);
+        int i;
+        TextPaint textPaint = new TextPaint();
+        this.x = textPaint;
+        this.y = new ku9(this, (byte) 24);
+        textPaint.setTextSize(bm.M(20.0f));
+        this.f.setVisibility(8);
+        this.c.setVisibility(8);
+        mi2 mi2Var = new mi2(21, iwbVar, context);
+        this.s = mi2Var;
+        mi2Var.b(nwb.B5, nwb.j7, nwb.C5);
+        mi2Var.setDrawUnchecked(true);
+        mi2Var.setDrawBackgroundAsArc(10);
+        addView(mi2Var);
+        mi2Var.a(false, false);
+        if (kh6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        mi2Var.setLayoutParams(k1f.d(24, 24.0f, i | 16, 13.0f, 0.0f, 14.0f, 0.0f));
     }
 
     @Override
-    public final void j(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        boolean z;
+    public final int a() {
+        return 22;
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    @Override
+    public final void c(boolean z, boolean z2) {
+        mi2 mi2Var = this.s;
+        if (mi2Var.getVisibility() == 0) {
+            mi2Var.a(z, z2);
+        }
+    }
+
+    @Override
+    public final void d() {
         int i;
+        float f;
+        float f2;
         int i2;
-        int i3;
-        int i4;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundColor(qo2.f(0.18f, -16777216, -1));
-        uaa uaaVar = this.c;
-        cba cbaVar = uaaVar.y;
-        bba bbaVar = cbaVar.F;
-        if (bbaVar != null && bbaVar.f) {
-            z = true;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        boolean z = kh6.a0;
+        int i3 = 3;
+        if (z) {
+            i = 5;
         } else {
-            z = false;
+            i = 3;
+        }
+        int i4 = i | 16;
+        if (z) {
+            f = 20.0f;
+        } else {
+            f = 52.0f;
         }
         if (z) {
-            i = 2131231929;
-        } else if (cbaVar.P.a) {
-            i = 2131231924;
+            f2 = 52.0f;
         } else {
-            i = 2131231923;
+            f2 = 20.0f;
         }
-        int i5 = i;
-        if (z) {
-            i2 = 2131744962;
+        this.d.setLayoutParams(k1f.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
+        boolean z2 = kh6.a0;
+        if (z2) {
+            i2 = 5;
         } else {
-            i2 = 2131744963;
+            i2 = 3;
         }
-        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, i5, fg6.M0(i2, null), false, cbaVar.s);
-        if (!cbaVar.P.a) {
-            c.setAlpha(0.5f);
-        }
-        c.setOnClickListener(new View.OnClickListener(this) {
-            public final taa b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                taa taaVar = this.b;
-                switch (b) {
-                    case 0:
-                        cba cbaVar2 = taaVar.c.y;
-                        qaa qaaVar = cbaVar2.P;
-                        if (!qaaVar.a) {
-                            qaa qaaVar2 = cbaVar2.N;
-                            if (qaaVar2 != null) {
-                                qaaVar.a = true;
-                                qaaVar2.a = true;
-                            } else {
-                                qaaVar.a = true;
-                            }
-                            cbaVar2.g(true);
-                            cbaVar2.e();
-                            cbaVar2.O.a(cbaVar2);
-                        }
-                        taa taaVar2 = cbaVar2.f;
-                        if (taaVar2 != null) {
-                            taaVar2.a();
-                            return;
-                        }
-                        return;
-                    default:
-                        cba cbaVar3 = taaVar.c.y;
-                        qaa qaaVar3 = cbaVar3.P;
-                        if (qaaVar3.a) {
-                            qaa qaaVar4 = cbaVar3.N;
-                            if (qaaVar4 != null) {
-                                qaaVar3.a = false;
-                                qaaVar4.a = false;
-                            } else {
-                                qaaVar3.a = false;
-                            }
-                            cbaVar3.g(true);
-                            cbaVar3.e();
-                            cbaVar3.O.a(cbaVar3);
-                        }
-                        taa taaVar3 = cbaVar3.f;
-                        if (taaVar3 != null) {
-                            taaVar3.a();
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        if (!cbaVar.P.a) {
-            i3 = 2131231927;
+        int i5 = i2 | 16;
+        if (z2) {
+            f3 = 20.0f;
         } else {
-            i3 = 2131231926;
+            f3 = 52.0f;
         }
-        c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, i3, fg6.M0(2131744961, null), false, cbaVar.s);
-        if (cbaVar.P.a) {
-            c2.setAlpha(0.5f);
-        }
-        c2.setOnClickListener(new View.OnClickListener(this) {
-            public final taa b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                taa taaVar = this.b;
-                switch (b) {
-                    case 0:
-                        cba cbaVar2 = taaVar.c.y;
-                        qaa qaaVar = cbaVar2.P;
-                        if (!qaaVar.a) {
-                            qaa qaaVar2 = cbaVar2.N;
-                            if (qaaVar2 != null) {
-                                qaaVar.a = true;
-                                qaaVar2.a = true;
-                            } else {
-                                qaaVar.a = true;
-                            }
-                            cbaVar2.g(true);
-                            cbaVar2.e();
-                            cbaVar2.O.a(cbaVar2);
-                        }
-                        taa taaVar2 = cbaVar2.f;
-                        if (taaVar2 != null) {
-                            taaVar2.a();
-                            return;
-                        }
-                        return;
-                    default:
-                        cba cbaVar3 = taaVar.c.y;
-                        qaa qaaVar3 = cbaVar3.P;
-                        if (qaaVar3.a) {
-                            qaa qaaVar4 = cbaVar3.N;
-                            if (qaaVar4 != null) {
-                                qaaVar3.a = false;
-                                qaaVar4.a = false;
-                            } else {
-                                qaaVar3.a = false;
-                            }
-                            cbaVar3.g(true);
-                            cbaVar3.e();
-                            cbaVar3.O.a(cbaVar3);
-                        }
-                        taa taaVar3 = cbaVar3.f;
-                        if (taaVar3 != null) {
-                            taaVar3.a();
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        View l8Var = new l8(svb.H8, cbaVar.s, uaaVar.getContext());
-        l8Var.setTag(2131296439, 1);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, n0f.o(-1, 8));
-        if (z) {
-            i4 = 2131744098;
+        if (z2) {
+            f4 = 52.0f;
         } else {
-            i4 = 2131744041;
+            f4 = 20.0f;
         }
-        String M0 = fg6.M0(i4, null);
-        b83 b83Var = cbaVar.s;
-        TextView textView = new TextView(actionBarPopupWindow$ActionBarPopupWindowLayout.getContext());
-        textView.setTextSize(1, 13.0f);
-        qwb.X(textView, svb.j5, b83Var);
-        textView.setPadding(ul.M(13.0f), ul.M(8.0f), ul.M(13.0f), ul.M(8.0f));
-        textView.setText(M0);
-        textView.setTag(2131296439, 1);
-        textView.setMaxWidth(ul.M(200.0f));
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(textView, n0f.o(-1, -2));
+        this.e.setLayoutParams(k1f.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
+        boolean z3 = kh6.a0;
+        if (z3) {
+            i3 = 5;
+        }
+        int i6 = i3 | 16;
+        if (z3) {
+            f5 = 15.0f;
+        } else {
+            f5 = 20.0f;
+        }
+        if (z3) {
+            f6 = 20.0f;
+        } else {
+            f6 = 15.0f;
+        }
+        this.f.setLayoutParams(k1f.d(22, 22.0f, i6, f5, 0.0f, f6, 0.0f));
+    }
+
+    public final void f() {
+        TLRPC.TL_help_country tL_help_country = this.w;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        CharSequence o = dy3.o(kh6.E0(tL_help_country.iso2), this.x.getFontMetricsInt(), 0, this.y);
+        if (o != null) {
+            spannableStringBuilder.append(o).append((CharSequence) " ");
+            spannableStringBuilder.setSpan(new saa(16), o.length(), o.length() + 1, 0);
+        } else {
+            spannableStringBuilder.append((CharSequence) " ");
+            spannableStringBuilder.setSpan(new saa(34), 0, 1, 0);
+        }
+        String i0 = kh6.i0(2131750474, tL_help_country.iso2);
+        if (TextUtils.isEmpty(i0)) {
+            i0 = tL_help_country.default_name;
+        }
+        spannableStringBuilder.append((CharSequence) i0);
+        this.d.k(spannableStringBuilder);
+    }
+
+    public TLRPC.TL_help_country getCountry() {
+        return this.w;
+    }
+
+    @Override
+    public int getFullHeight() {
+        return 44;
     }
 }

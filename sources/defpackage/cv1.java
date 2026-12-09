@@ -1,35 +1,18 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class cv1 implements Runnable {
-    public final byte a;
-    public final qv1 b;
-    public final TLRPC.Chat c;
+import android.content.Context;
+public abstract class cv1 extends hf9 implements xeb {
+    public final kw1 g3;
 
-    public cv1(qv1 qv1Var, TLRPC.Chat chat, byte b) {
-        this.a = b;
-        this.b = qv1Var;
-        this.c = chat;
+    public cv1(kw1 kw1Var, Context context, iw1 iw1Var) {
+        super(context, iw1Var);
+        this.g3 = kw1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Chat chat = this.c;
-        qv1 qv1Var = this.b;
-        switch (b) {
-            case 0:
-                h41.b0(qv1Var.a).Q(2131623990, 36, fg6.a0(null, null, 2131742336, chat.title)).k(true);
-                return;
-            case 1:
-                qv1Var.l(chat);
-                return;
-            case 2:
-                qv1Var.a(chat);
-                return;
-            default:
-                qv1Var.a.Aa(chat);
-                return;
-        }
+    public final void b(int[] iArr) {
+        kw1 kw1Var = this.g3;
+        iArr[0] = ((int) kw1Var.R9) - bm.M(4.0f);
+        iArr[1] = op9.f(3.0f, kw1Var.A0.getPaddingBottom(), kw1Var.A0.getMeasuredHeight());
     }
 }

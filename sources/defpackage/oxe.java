@@ -1,5 +1,17 @@
 package defpackage;
+public final class oxe implements sy7 {
+    public static final oxe a = new Object();
 
-import java.util.RandomAccess;
-public abstract class oxe extends qre implements a9f, RandomAccess {
+    static {
+        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,37 +1,25 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.Objects;
-public final class y9b {
-    public final int a;
-    public final long b;
-    public final Uri c;
-    public final ys5 d;
-    public final ys5 e;
+import org.telegram.tgnet.TLRPC;
+public final class y9b extends pf2 {
+    public final boolean[] d1;
+    public final hab e1;
+    public final aab f1;
 
-    public y9b(int i, long j, Uri uri, ig9 ig9Var, ig9 ig9Var2) {
-        this.a = i;
-        this.b = j;
-        this.c = uri;
-        this.d = ys5.q(ig9Var);
-        this.e = ys5.q(ig9Var2);
+    public y9b(aab aabVar, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, boolean[] zArr, hab habVar) {
+        super(j, j2, tL_chatAdminRights, null, tL_chatBannedRights, str, 0, true, z, null);
+        this.f1 = aabVar;
+        this.d1 = zArr;
+        this.e1 = habVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (!z && z2 && this.d1[0]) {
+            hab habVar = this.e1;
+            if (m41.a(habVar)) {
+                m41.C(this.f1.a.first_name, habVar).j();
+            }
         }
-        if (!(obj instanceof y9b)) {
-            return false;
-        }
-        y9b y9bVar = (y9b) obj;
-        if (this.a == y9bVar.a && this.b == y9bVar.b && Objects.equals(this.c, y9bVar.c) && Objects.equals(this.d, y9bVar.d) && Objects.equals(this.e, y9bVar.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
     }
 }

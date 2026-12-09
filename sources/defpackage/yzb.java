@@ -1,44 +1,55 @@
 package defpackage;
-public interface yzb {
-    void A0(float f, int i);
 
-    void C(long j, boolean z);
+import android.os.Bundle;
+import j$.util.Objects;
+public final class yzb extends za9 {
+    public static final String d;
+    public static final String e;
+    public final boolean b;
+    public final boolean c;
 
-    void D1(float f);
+    static {
+        String str = wkc.a;
+        d = "1";
+        e = "2";
+    }
 
-    void G0(float f);
+    public yzb() {
+        this.b = false;
+        this.c = false;
+    }
 
-    void N1(float f, int i);
+    @Override
+    public final boolean b() {
+        return this.b;
+    }
 
-    void O1(float f);
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(za9.a, 3);
+        bundle.putBoolean(d, this.b);
+        bundle.putBoolean(e, this.c);
+        return bundle;
+    }
 
-    void R1();
+    public final boolean equals(Object obj) {
+        if (obj instanceof yzb) {
+            yzb yzbVar = (yzb) obj;
+            if (this.c == yzbVar.c && this.b == yzbVar.b) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
 
-    void U();
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+    }
 
-    void W(boolean z, float f);
-
-    void Y0(long j);
-
-    void Y1(float f);
-
-    void a2(int i, long j);
-
-    void b1(boolean z);
-
-    void e(int i);
-
-    void f2(long j);
-
-    void h1(float f, int i);
-
-    void k1(float f);
-
-    void l0(float f);
-
-    void s(float f);
-
-    void u0(boolean z);
-
-    void y(float f);
+    public yzb(boolean z) {
+        this.b = true;
+        this.c = z;
+    }
 }

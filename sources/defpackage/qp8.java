@@ -1,36 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class qp8 {
-    public int a;
-    public ArrayList b;
-    public String c;
-    public final byte[] d;
-    public boolean e;
-    public int f = 10;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class qp8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final xp8 b;
 
-    public qp8(TLRPC.TL_messages_votesList tL_messages_votesList, byte[] bArr) {
-        this.a = tL_messages_votesList.count;
-        this.b = tL_messages_votesList.votes;
-        this.c = tL_messages_votesList.next_offset;
-        this.d = bArr;
+    public qp8(xp8 xp8Var, byte b) {
+        this.a = b;
+        this.b = xp8Var;
     }
 
-    public final int a() {
-        if (this.b.size() <= 15) {
-            return 0;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xp8 xp8Var = this.b;
+        switch (b) {
+            case 0:
+                xp8Var.S.setTranslationY(0.0f);
+                return;
+            case 1:
+                xp8Var.S.setTranslationY(0.0f);
+                return;
+            default:
+                xp8Var.S.setTranslationY(0.0f);
+                xp8Var.n0();
+                return;
         }
-        if (this.e) {
-            return 1;
-        }
-        return 2;
-    }
-
-    public final int b() {
-        if (this.e) {
-            return Math.min(this.f, this.b.size());
-        }
-        return this.b.size();
     }
 }

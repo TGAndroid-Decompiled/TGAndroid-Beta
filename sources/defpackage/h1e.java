@@ -1,17 +1,7 @@
 package defpackage;
-public final class h1e implements nx7 {
-    public static final h1e a = new Object();
-
-    static {
-        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)), 3)));
-    }
-
+public final class h1e extends rm7 implements qmb {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final ib4[] a() {
+        return new ib4[]{r18.c};
     }
 }

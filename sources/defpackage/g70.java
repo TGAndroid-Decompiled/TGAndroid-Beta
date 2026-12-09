@@ -1,26 +1,25 @@
 package defpackage;
-public final class g70 implements nx7 {
+public final class g70 implements sy7 {
     public static final g70 a = new Object();
-    public static final yd4 b = yd4.c("baseAddress");
-    public static final yd4 c = yd4.c("size");
-    public static final yd4 d = yd4.c("name");
-    public static final yd4 e = yd4.c("uuid");
+    public static final ce4 b = ce4.c("identifier");
+    public static final ce4 c = ce4.c("version");
+    public static final ce4 d = ce4.c("displayVersion");
+    public static final ce4 e = ce4.c("organization");
+    public static final ce4 f = ce4.c("installationUuid");
+    public static final ce4 g = ce4.c("developmentPlatform");
+    public static final ce4 h = ce4.c("developmentPlatformVersion");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        byte[] bArr;
-        m13 m13Var = (m13) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.g(b, ((aa0) m13Var).a);
-        aa0 aa0Var = (aa0) m13Var;
-        ox7Var.g(c, aa0Var.b);
-        ox7Var.a(d, aa0Var.c);
-        String str = aa0Var.d;
-        if (str != null) {
-            bArr = str.getBytes(d23.a);
-        } else {
-            bArr = null;
-        }
-        ox7Var.a(e, bArr);
+        p13 p13Var = (p13) obj;
+        ty7 ty7Var = (ty7) obj2;
+        ty7Var.a(b, ((w90) p13Var).a);
+        w90 w90Var = (w90) p13Var;
+        ty7Var.a(c, w90Var.b);
+        ty7Var.a(d, w90Var.c);
+        ty7Var.a(e, null);
+        ty7Var.a(f, w90Var.d);
+        ty7Var.a(g, w90Var.e);
+        ty7Var.a(h, w90Var.f);
     }
 }

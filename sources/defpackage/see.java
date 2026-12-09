@@ -1,18 +1,42 @@
 package defpackage;
-public enum see implements d1f {
-    FORMAT_UNKNOWN(0),
-    FORMAT_LUMINANCE(1),
-    FORMAT_RGB8(2),
-    FORMAT_MONOCHROME(3);
-    
+public final class see {
     public final byte a;
 
-    see(int i) {
-        this.a = i;
+    public static int a(long j, byte[] bArr, int i, int i2) {
+        int i3;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    byte a = qde.a(j, bArr);
+                    byte a2 = qde.a(j + 1, bArr);
+                    see seeVar = hee.a;
+                    if (i > -12 || a > -65 || a2 > -65) {
+                        return -1;
+                    }
+                    i ^= a << 8;
+                    i3 = a2 << 16;
+                } else {
+                    pb5.i();
+                    return 0;
+                }
+            } else {
+                byte a3 = qde.a(j, bArr);
+                see seeVar2 = hee.a;
+                if (i > -12 || a3 > -65) {
+                    return -1;
+                }
+                i3 = a3 << 8;
+            }
+            return i ^ i3;
+        }
+        see seeVar3 = hee.a;
+        if (i > -12) {
+            return -1;
+        }
+        return i;
     }
 
-    @Override
-    public final String toString() {
-        return "<" + see.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final boolean b(byte[] r22, int r23, int r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.see.b(byte[], int, int):boolean");
     }
 }

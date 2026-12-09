@@ -1,139 +1,99 @@
 package defpackage;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-public abstract class x76 {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b = new HashMap();
+import android.view.View;
+import android.view.Window;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.LaunchActivity;
+public final class x76 {
+    public final byte a = 0;
+    public boolean b;
+    public boolean c;
+    public final Object d;
 
-    public static void a(Constructor constructor, Object obj) {
-        try {
-            constructor.newInstance(obj).getClass();
-            throw new ClassCastException();
-        } catch (IllegalAccessException e) {
-            throw new RuntimeException(e);
-        } catch (InstantiationException e2) {
-            throw new RuntimeException(e2);
-        } catch (InvocationTargetException e3) {
-            throw new RuntimeException(e3);
+    public x76(LaunchActivity launchActivity, boolean z) {
+        this.d = new WeakReference(launchActivity);
+    }
+
+    public final void a() {
+        switch (this.a) {
+            case 0:
+                b(false);
+                this.c = true;
+                return;
+            default:
+                b(false);
+                this.c = true;
+                return;
         }
     }
 
-    public static int b(Class cls) {
-        Constructor constructor;
-        boolean z;
-        String str;
-        HashMap hashMap = a;
-        Integer num = (Integer) hashMap.get(cls);
-        if (num != null) {
-            return num.intValue();
-        }
-        int i = 1;
-        if (cls.getCanonicalName() != null) {
-            int i2 = 0;
-            ArrayList arrayList = null;
-            try {
-                Package r4 = cls.getPackage();
-                String canonicalName = cls.getCanonicalName();
-                if (r4 != null) {
-                    str = r4.getName();
-                } else {
-                    str = "";
-                }
-                str.getClass();
-                if (str.length() != 0) {
-                    canonicalName.getClass();
-                    canonicalName = canonicalName.substring(str.length() + 1);
-                }
-                canonicalName.getClass();
-                String concat = dlb.c(canonicalName, ".", "_").concat("_LifecycleAdapter");
-                if (str.length() != 0) {
-                    concat = str + '.' + concat;
-                }
-                constructor = Class.forName(concat).getDeclaredConstructor(cls);
-                if (!constructor.isAccessible()) {
-                    constructor.setAccessible(true);
-                }
-            } catch (ClassNotFoundException unused) {
-                constructor = null;
-            } catch (NoSuchMethodException e) {
-                fpb.d(e);
-                return 0;
-            }
-            HashMap hashMap2 = b;
-            if (constructor != null) {
-                hashMap2.put(cls, on2.a(constructor));
-            } else {
-                hk2 hk2Var = hk2.c;
-                HashMap hashMap3 = hk2Var.b;
-                Boolean bool = (Boolean) hashMap3.get(cls);
-                if (bool != null) {
-                    z = bool.booleanValue();
-                } else {
-                    try {
-                        Method[] declaredMethods = cls.getDeclaredMethods();
-                        int length = declaredMethods.length;
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 < length) {
-                                if (((sy7) declaredMethods[i3].getAnnotation(sy7.class)) != null) {
-                                    hk2Var.a(cls, declaredMethods);
-                                    z = true;
-                                    break;
-                                }
-                                i3++;
-                            } else {
-                                hashMap3.put(cls, Boolean.FALSE);
-                                z = false;
-                                break;
+    public final void b(boolean z) {
+        int i;
+        byte b = this.a;
+        int i2 = 8;
+        Object obj = this.d;
+        int i3 = 1;
+        boolean z2 = true;
+        switch (b) {
+            case 0:
+                if (this.b != z && !this.c) {
+                    this.b = z;
+                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
+                    if (launchActivity != null) {
+                        String str = LaunchActivity.C1;
+                        int i4 = launchActivity.B1;
+                        if (!z) {
+                            i3 = -1;
+                        }
+                        int i5 = i4 + i3;
+                        launchActivity.B1 = i5;
+                        i46 i46Var = launchActivity.v0;
+                        if (i46Var != null) {
+                            if (i5 <= 0) {
+                                i2 = 0;
                             }
+                            i46Var.setVisibility(i2);
                         }
-                    } catch (NoClassDefFoundError e2) {
-                        throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e2);
+                        launchActivity.getWindow();
+                        return;
                     }
+                    return;
                 }
-                if (!z) {
-                    Class superclass = cls.getSuperclass();
-                    if (superclass != null && t76.class.isAssignableFrom(superclass)) {
-                        superclass.getClass();
-                        if (b(superclass) != 1) {
-                            Object obj = hashMap2.get(superclass);
-                            obj.getClass();
-                            arrayList = new ArrayList((Collection) obj);
-                        }
+                return;
+            default:
+                if (this.b != z && !this.c) {
+                    this.b = z;
+                    tlc tlcVar = (tlc) obj;
+                    if (z) {
+                        i = tlcVar.b + 1;
+                        tlcVar.b = i;
+                    } else {
+                        i = tlcVar.b - 1;
+                        tlcVar.b = i;
                     }
-                    Class<?>[] interfaces = cls.getInterfaces();
-                    interfaces.getClass();
-                    int length2 = interfaces.length;
-                    while (true) {
-                        if (i2 < length2) {
-                            Class<?> cls2 = interfaces[i2];
-                            if (cls2 != null && t76.class.isAssignableFrom(cls2)) {
-                                cls2.getClass();
-                                if (b(cls2) == 1) {
-                                    break;
-                                }
-                                if (arrayList == null) {
-                                    arrayList = new ArrayList();
-                                }
-                                Object obj2 = hashMap2.get(cls2);
-                                obj2.getClass();
-                                arrayList.addAll((Collection) obj2);
+                    if (i <= 0) {
+                        z2 = false;
+                    }
+                    if (tlcVar.a != z2) {
+                        tlcVar.a = z2;
+                        Window window = (Window) ((WeakReference) ((j1c) tlcVar.c).b).get();
+                        if (window != null) {
+                            View decorView = window.getDecorView();
+                            if (!z2) {
+                                i2 = 0;
                             }
-                            i2++;
-                        } else if (arrayList != null) {
-                            hashMap2.put(cls, arrayList);
+                            decorView.setVisibility(i2);
+                            return;
                         }
+                        return;
                     }
+                    return;
                 }
-            }
-            i = 2;
+                return;
         }
-        hashMap.put(cls, Integer.valueOf(i));
-        return i;
+    }
+
+    public x76(tlc tlcVar) {
+        this.d = tlcVar;
     }
 }

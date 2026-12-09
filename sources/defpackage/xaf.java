@@ -1,13 +1,10 @@
 package defpackage;
-public abstract class xaf {
-    public static byte a(long j) {
-        boolean z;
-        if ((j >> 8) == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        u4f.d(j, "out of range: %s", z);
-        return (byte) j;
+public final class xaf {
+    public final gbf a;
+    public final etd b;
+
+    public xaf(vec vecVar) {
+        this.a = (gbf) vecVar.b;
+        this.b = (etd) vecVar.c;
     }
 }

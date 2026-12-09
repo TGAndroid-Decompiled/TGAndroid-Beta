@@ -1,85 +1,172 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.view.View;
-public final class uy5 implements Animator.AnimatorListener {
-    public final int E;
-    public final ef9 F;
-    public final yy5 G;
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final ef9 e;
-    public final byte f;
-    public final ValueAnimator h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w = false;
-    public boolean x = false;
-    public float y;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class uy5 extends gf9 {
+    public final az5 c;
 
-    public uy5(yy5 yy5Var, ef9 ef9Var, int i, float f, float f2, float f3, float f4, int i2, ef9 ef9Var2) {
-        this.G = yy5Var;
-        this.E = i2;
-        this.F = ef9Var2;
-        this.f = i;
-        this.e = ef9Var;
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat;
-        ofFloat.addUpdateListener(new ff0(this, (byte) 7));
-        ofFloat.setTarget(ef9Var.a);
-        ofFloat.addListener(this);
-        this.y = 0.0f;
+    public uy5(az5 az5Var) {
+        this.c = az5Var;
     }
 
-    public final void a(Animator animator) {
-        if (!this.x) {
-            this.e.q(true);
+    @Override
+    public final boolean D(ig9 ig9Var) {
+        int i = ig9Var.f;
+        if (i == 3 || i == 1) {
+            return true;
         }
-        this.x = true;
+        return false;
+    }
+
+    public final TLObject E(int i) {
+        az5 az5Var = this.c;
+        if (az5Var.c2 != null) {
+            TLRPC.Dialog dialog = (TLRPC.Dialog) az5Var.d2.get(i - az5Var.O1);
+            boolean D = gi3.D(dialog.id);
+            int i2 = az5Var.a;
+            if (D) {
+                return xi7.s1(i2).X1(Long.valueOf(dialog.id));
+            }
+            return xi7.s1(i2).M0(Long.valueOf(-dialog.id));
+        }
+        return (TLObject) az5Var.U1.get(i - az5Var.O1);
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        this.y = 1.0f;
+    public final int b() {
+        return this.c.S1;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        a(animator);
-        if (!this.w) {
-            int i = this.E;
-            ef9 ef9Var = this.F;
-            yy5 yy5Var = this.G;
-            if (i <= 0) {
-                yy5Var.y.a(yy5Var.I, ef9Var);
-            } else {
-                yy5Var.a.add(ef9Var.a);
-                this.n = true;
-                if (i > 0) {
-                    yy5Var.I.post(new dw4(yy5Var, this, i));
+    public final int d(int i) {
+        az5 az5Var = this.c;
+        if (i == az5Var.N1) {
+            return 1;
+        }
+        if (i == 0) {
+            return 2;
+        }
+        if (i >= az5Var.O1 && i < az5Var.P1) {
+            return 3;
+        }
+        if (i == az5Var.R1) {
+            return 4;
+        }
+        if (i == az5Var.Q1) {
+            return 5;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(ig9 ig9Var, int i) {
+        long j;
+        boolean z;
+        long j2;
+        boolean z2;
+        int i2 = ig9Var.f;
+        View view = ig9Var.a;
+        if (i2 != 2) {
+            if (i2 == 3) {
+                ni5 ni5Var = (ni5) view;
+                TLObject E = E(i);
+                Object object = ni5Var.getObject();
+                if (object instanceof TLRPC.User) {
+                    j = ((TLRPC.User) object).id;
+                } else if (object instanceof TLRPC.Chat) {
+                    j = -((TLRPC.Chat) object).id;
+                } else {
+                    j = 0;
                 }
+                az5 az5Var = this.c;
+                boolean z3 = false;
+                if (i != az5Var.P1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                ni5Var.e(E, null, null, z);
+                if (E instanceof TLRPC.User) {
+                    j2 = ((TLRPC.User) E).id;
+                } else if (E instanceof TLRPC.Chat) {
+                    j2 = -((TLRPC.Chat) E).id;
+                } else {
+                    j2 = 0;
+                }
+                if (j2 != 0) {
+                    wn6 wn6Var = az5Var.J1;
+                    if (wn6Var != null && wn6Var.h(j2) >= 0) {
+                        ni5Var.c(true, false);
+                        ni5Var.setCheckBoxEnabled(false);
+                        return;
+                    }
+                    if (az5Var.V1.h(j2) >= 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (j == j2) {
+                        z3 = true;
+                    }
+                    ni5Var.c(z2, z3);
+                    ni5Var.setCheckBoxEnabled(true);
+                    return;
+                }
+                return;
             }
-            View view = yy5Var.N;
-            View view2 = ef9Var.a;
-            if (view == view2 && view2 == view) {
-                yy5Var.N = null;
-            }
+            return;
         }
+        view.requestLayout();
     }
 
     @Override
-    public final void onAnimationRepeat(Animator animator) {
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        View wbVar;
+        gp6 gp6Var;
+        boolean z;
+        Context context = viewGroup.getContext();
+        if (i != 2) {
+            az5 az5Var = this.c;
+            if (i != 3) {
+                if (i != 4) {
+                    if (i != 5) {
+                        gp6 gp6Var2 = new gp6(context, null);
+                        gp6Var2.b(2131232213, 7, kh6.M0(2131742975, null), true);
+                        int i2 = nwb.n5;
+                        gp6Var2.a(i2, i2);
+                        gp6Var = gp6Var2;
+                    } else {
+                        bi5 bi5Var = new bi5(context, null, 0, null, (byte) 1);
+                        bi5Var.setLayoutParams(new uf9(-1, -1));
+                        bi5Var.e.setVisibility(8);
+                        nw3 nw3Var = az5Var.c2;
+                        dya dyaVar = bi5Var.d;
+                        if (nw3Var != null) {
+                            dyaVar.setText(kh6.M0(2131750684, null));
+                        } else {
+                            dyaVar.setText(kh6.M0(2131747893, null));
+                        }
+                        bi5Var.setAnimateLayoutChange(true);
+                        gp6Var = bi5Var;
+                    }
+                } else {
+                    gp6Var = new View(context);
+                }
+                return new ig9(gp6Var);
+            }
+            if (az5Var.c2 != null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            wbVar = new ni5(context, 1, 0, z);
+        } else {
+            wbVar = new wb((byte) 17, context, this);
+        }
+        gp6Var = wbVar;
+        return new ig9(gp6Var);
     }
 }

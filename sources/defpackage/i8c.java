@@ -1,66 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class i8c {
-    public final Context a;
-    public final qk7 b;
-    public final ou9 c;
-    public final ScheduledThreadPoolExecutor e;
-    public final g8c g;
-    public final ht d = new kta(0);
-    public boolean f = false;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class i8c implements ve9 {
+    public final l8c a;
 
-    public i8c(qk7 qk7Var, g8c g8cVar, ou9 ou9Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.b = qk7Var;
-        this.g = g8cVar;
-        this.c = ou9Var;
-        this.a = context;
-        this.e = scheduledThreadPoolExecutor;
+    public i8c(l8c l8cVar) {
+        this.a = l8cVar;
     }
 
-    public static boolean a() {
-        if (!Log.isLoggable("FirebaseMessaging", 3)) {
-            if (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3)) {
-                return false;
-            }
-            return true;
+    @Override
+    public final void d(int i, View view) {
+        l8c l8cVar = this.a;
+        ArrayList arrayList = l8cVar.d;
+        if (((k8c) arrayList.get(i)).a == 1) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("chat_id", -l8cVar.c);
+            bundle.putBoolean("for_select", true);
+            f8c f8cVar = new f8c(bundle);
+            f8cVar.B0 = l8cVar.e;
+            f8cVar.w = new g8c(this);
+            l8cVar.presentFragment(f8cVar);
         }
-        return true;
-    }
-
-    public final void b(t5c t5cVar) {
-        synchronized (this.d) {
-            String str = t5cVar.c;
-            if (!this.d.containsKey(str)) {
-                return;
-            }
-            ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
-            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setResult(null);
-            }
-            if (arrayDeque.isEmpty()) {
-                this.d.remove(str);
+        if (((k8c) arrayList.get(i)).a == 2) {
+            TLRPC.TL_forumTopic tL_forumTopic = ((k8c) arrayList.get(i)).c;
+            Bundle bundle2 = new Bundle();
+            bundle2.putLong("dialog_id", l8cVar.c);
+            bundle2.putLong("topic_id", tL_forumTopic.id);
+            bundle2.putBoolean("exception", false);
+            k39 k39Var = new k39(bundle2, null);
+            k39Var.s = new h8c(this, tL_forumTopic);
+            l8cVar.presentFragment(k39Var);
+        }
+        if (((k8c) arrayList.get(i)).a == 4) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(l8cVar.getParentActivity());
+            String M0 = kh6.M0(2131747579, null);
+            de deVar = alertDialog$Builder.a;
+            deVar.S = M0;
+            deVar.U = kh6.M0(2131747580, null);
+            alertDialog$Builder.j(kh6.M0(2131751556, null), new g8c(this));
+            alertDialog$Builder.g(kh6.M0(2131752563, null), null);
+            l8cVar.showDialog(deVar);
+            TextView textView = (TextView) deVar.d(-1);
+            if (textView != null) {
+                lxb.X(textView, nwb.q7, null);
             }
         }
-    }
-
-    public final synchronized void c(boolean z) {
-        this.f = z;
-    }
-
-    public final boolean d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i8c.d():boolean");
-    }
-
-    public final void e(long j) {
-        this.e.schedule(new k8c(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
-        c(true);
     }
 }

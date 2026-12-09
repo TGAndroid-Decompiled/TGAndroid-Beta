@@ -1,17 +1,14 @@
 package defpackage;
-public final class q8f implements nx7 {
+public final class q8f implements sy7 {
     public static final q8f a = new Object();
-
-    static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(3)), 4)), 5)));
-    }
+    public static final ce4 b = new ce4("errorCode", k10.n(kwb.p(dwd.class, new xtd(1))));
+    public static final ce4 c = new ce4("subjectSegmenterOptions", k10.n(kwb.p(dwd.class, new xtd(2))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        tof tofVar = (tof) obj;
+        ty7 ty7Var = (ty7) obj2;
+        ty7Var.a(b, tofVar.a);
+        ty7Var.a(c, tofVar.b);
     }
 }

@@ -1,220 +1,321 @@
 package defpackage;
 
+import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.content.res.ColorStateList;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.text.InputFilter;
+import android.os.Build;
+import android.text.Editable;
+import android.text.method.KeyListener;
+import android.text.method.NumberKeyListener;
 import android.util.AttributeSet;
-import android.widget.RadioButton;
-public final class gq extends RadioButton implements t0c {
-    public final gp a;
-    public final yx4 b;
-    public final hr c;
-    public aq d;
+import android.util.Log;
+import android.view.ActionMode;
+import android.view.DragEvent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.view.textclassifier.TextClassifier;
+import android.widget.EditText;
+public final class gq extends EditText implements yz7, o1c {
+    public final cy4 a;
+    public final or b;
+    public final gr c;
+    public final jvb d;
+    public final i37 e;
+    public fq f;
 
     public gq(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, 2130968907);
-        r0c.a(context);
-        wyb.a(getContext(), this);
-        gp gpVar = new gp(this);
-        this.a = gpVar;
-        gpVar.e(attributeSet, 2130968907);
-        yx4 yx4Var = new yx4(this);
-        this.b = yx4Var;
-        yx4Var.h(attributeSet, 2130968907);
-        hr hrVar = new hr(this);
-        this.c = hrVar;
-        hrVar.f(attributeSet, 2130968907);
-        getEmojiTextViewHelper().a(attributeSet, 2130968907);
+        super(context, attributeSet, 2130968776);
+        m1c.a(context);
+        qzb.a(getContext(), this);
+        cy4 cy4Var = new cy4(this);
+        this.a = cy4Var;
+        cy4Var.h(attributeSet, 2130968776);
+        or orVar = new or(this);
+        this.b = orVar;
+        orVar.f(attributeSet, 2130968776);
+        orVar.b();
+        ?? obj = new Object();
+        obj.a = this;
+        this.c = obj;
+        this.d = new Object();
+        i37 i37Var = new i37(this, (byte) 4);
+        this.e = i37Var;
+        i37Var.I(attributeSet, 2130968776);
+        KeyListener keyListener = getKeyListener();
+        if (!(keyListener instanceof NumberKeyListener)) {
+            boolean isFocusable = isFocusable();
+            boolean isClickable = isClickable();
+            boolean isLongClickable = isLongClickable();
+            int inputType = getInputType();
+            KeyListener G = i37Var.G(keyListener);
+            if (G != keyListener) {
+                super.setKeyListener(G);
+                setRawInputType(inputType);
+                setFocusable(isFocusable);
+                setClickable(isClickable);
+                setLongClickable(isLongClickable);
+            }
+        }
     }
 
-    private aq getEmojiTextViewHelper() {
-        aq aqVar = this.d;
-        if (aqVar == null) {
-            aq aqVar2 = new aq(this);
-            this.d = aqVar2;
-            return aqVar2;
+    private fq getSuperCaller() {
+        fq fqVar = this.f;
+        if (fqVar == null) {
+            fq fqVar2 = new fq(this);
+            this.f = fqVar2;
+            return fqVar2;
         }
-        return aqVar;
+        return fqVar;
+    }
+
+    @Override
+    public final iy2 a(iy2 iy2Var) {
+        this.d.getClass();
+        return jvb.a(this, iy2Var);
     }
 
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            yx4Var.b();
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            cy4Var.b();
         }
-        hr hrVar = this.c;
-        if (hrVar != null) {
-            hrVar.b();
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.b();
         }
     }
 
     @Override
-    public int getCompoundPaddingLeft() {
-        int compoundPaddingLeft = super.getCompoundPaddingLeft();
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            gpVar.getClass();
-        }
-        return compoundPaddingLeft;
+    public ActionMode.Callback getCustomSelectionActionModeCallback() {
+        return r9f.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            return yx4Var.f();
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            return cy4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            return yx4Var.g();
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportButtonTintList() {
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            return (ColorStateList) gpVar.a;
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportButtonTintMode() {
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            return (PorterDuff.Mode) gpVar.b;
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            return cy4Var.g();
         }
         return null;
     }
 
     public ColorStateList getSupportCompoundDrawablesTintList() {
-        return this.c.d();
+        return this.b.d();
     }
 
     public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
-        return this.c.e();
+        return this.b.e();
     }
 
     @Override
-    public void setAllCaps(boolean z) {
-        super.setAllCaps(z);
-        getEmojiTextViewHelper().b(z);
+    public Editable getText() {
+        if (Build.VERSION.SDK_INT >= 28) {
+            return super.getText();
+        }
+        return getEditableText();
+    }
+
+    @Override
+    public TextClassifier getTextClassifier() {
+        gr grVar;
+        if (Build.VERSION.SDK_INT < 28 && (grVar = this.c) != null) {
+            TextClassifier textClassifier = grVar.b;
+            if (textClassifier == null) {
+                return fr.a(grVar.a);
+            }
+            return textClassifier;
+        }
+        return super.getTextClassifier();
+    }
+
+    @Override
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        String[] g;
+        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+        this.b.getClass();
+        or.h(editorInfo, onCreateInputConnection, this);
+        h0e.a(editorInfo, onCreateInputConnection, this);
+        if (onCreateInputConnection != null && Build.VERSION.SDK_INT <= 30 && (g = aqc.g(this)) != null) {
+            gx3.b(editorInfo, g);
+            onCreateInputConnection = eze.a(onCreateInputConnection, editorInfo, new c35(this, (byte) 13));
+        }
+        return this.e.J(onCreateInputConnection, editorInfo);
+    }
+
+    @Override
+    public final boolean onDragEvent(DragEvent dragEvent) {
+        Activity activity;
+        int i = Build.VERSION.SDK_INT;
+        boolean z = false;
+        if (i < 31 && i >= 24 && dragEvent.getLocalState() == null && aqc.g(this) != null) {
+            Context context = getContext();
+            while (true) {
+                if (context instanceof ContextWrapper) {
+                    if (context instanceof Activity) {
+                        activity = (Activity) context;
+                        break;
+                    }
+                    context = ((ContextWrapper) context).getBaseContext();
+                } else {
+                    activity = null;
+                    break;
+                }
+            }
+            if (activity == null) {
+                Log.i("ReceiveContent", "Can't handle drop: no activity: view=" + this);
+            } else if (dragEvent.getAction() != 1 && dragEvent.getAction() == 3) {
+                z = pq.a(dragEvent, this, activity);
+            }
+        }
+        if (z) {
+            return true;
+        }
+        return super.onDragEvent(dragEvent);
+    }
+
+    @Override
+    public final boolean onTextContextMenuItem(int i) {
+        ClipData primaryClip;
+        ey2 ey2Var;
+        int i2;
+        int i3 = Build.VERSION.SDK_INT;
+        if (i3 < 31 && aqc.g(this) != null && (i == 16908322 || i == 16908337)) {
+            ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService("clipboard");
+            if (clipboardManager == null) {
+                primaryClip = null;
+            } else {
+                primaryClip = clipboardManager.getPrimaryClip();
+            }
+            if (primaryClip != null && primaryClip.getItemCount() > 0) {
+                if (i3 >= 31) {
+                    ey2Var = new dy2(primaryClip, 1);
+                } else {
+                    fy2 fy2Var = new fy2();
+                    fy2Var.b = primaryClip;
+                    fy2Var.c = (byte) 1;
+                    ey2Var = fy2Var;
+                }
+                if (i == 16908322) {
+                    i2 = 0;
+                } else {
+                    i2 = 1;
+                }
+                ey2Var.d(i2);
+                aqc.j(this, ey2Var.build());
+            }
+            return true;
+        }
+        return super.onTextContextMenuItem(i);
     }
 
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            yx4Var.i();
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            cy4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            yx4Var.j(i);
-        }
-    }
-
-    @Override
-    public void setButtonDrawable(Drawable drawable) {
-        super.setButtonDrawable(drawable);
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            if (gpVar.e) {
-                gpVar.e = false;
-                return;
-            }
-            gpVar.e = true;
-            gpVar.a();
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            cy4Var.j(i);
         }
     }
 
     @Override
     public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
-        hr hrVar = this.c;
-        if (hrVar != null) {
-            hrVar.b();
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.b();
         }
     }
 
     @Override
     public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
-        hr hrVar = this.c;
-        if (hrVar != null) {
-            hrVar.b();
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.b();
         }
     }
 
+    @Override
+    public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
+        super.setCustomSelectionActionModeCallback(r9f.e(callback, this));
+    }
+
     public void setEmojiCompatEnabled(boolean z) {
-        getEmojiTextViewHelper().c(z);
+        this.e.Q(z);
     }
 
     @Override
-    public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((rse) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+    public void setKeyListener(KeyListener keyListener) {
+        super.setKeyListener(this.e.G(keyListener));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            yx4Var.p(colorStateList);
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            cy4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        yx4 yx4Var = this.b;
-        if (yx4Var != null) {
-            yx4Var.q(mode);
-        }
-    }
-
-    public void setSupportButtonTintList(ColorStateList colorStateList) {
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            gpVar.a = colorStateList;
-            gpVar.c = true;
-            gpVar.a();
-        }
-    }
-
-    public void setSupportButtonTintMode(PorterDuff.Mode mode) {
-        gp gpVar = this.a;
-        if (gpVar != null) {
-            gpVar.b = mode;
-            gpVar.d = true;
-            gpVar.a();
+        cy4 cy4Var = this.a;
+        if (cy4Var != null) {
+            cy4Var.q(mode);
         }
     }
 
     @Override
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        hr hrVar = this.c;
-        hrVar.l(colorStateList);
-        hrVar.b();
+        or orVar = this.b;
+        orVar.l(colorStateList);
+        orVar.b();
     }
 
     @Override
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        hr hrVar = this.c;
-        hrVar.m(mode);
-        hrVar.b();
+        or orVar = this.b;
+        orVar.m(mode);
+        orVar.b();
     }
 
     @Override
-    public void setButtonDrawable(int i) {
-        setButtonDrawable(pzd.a(getContext(), i));
+    public final void setTextAppearance(Context context, int i) {
+        super.setTextAppearance(context, i);
+        or orVar = this.b;
+        if (orVar != null) {
+            orVar.g(context, i);
+        }
+    }
+
+    @Override
+    public void setTextClassifier(TextClassifier textClassifier) {
+        gr grVar;
+        if (Build.VERSION.SDK_INT < 28 && (grVar = this.c) != null) {
+            grVar.b = textClassifier;
+        } else {
+            super.setTextClassifier(textClassifier);
+        }
     }
 }

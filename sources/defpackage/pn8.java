@@ -1,45 +1,58 @@
 package defpackage;
+
+import java.util.Locale;
 public final class pn8 {
-    public final double a;
-    public final double b;
-    public final double c;
-    public boolean d;
+    public static final pn8 d = new pn8(1.0f);
+    public static final String e;
+    public static final String f;
+    public final float a;
+    public final float b;
+    public final int c;
 
-    public pn8(double d, double d2, double d3, int i) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
-        this.d = true;
+    static {
+        String str = wkc.a;
+        e = "0";
+        f = "1";
     }
 
-    public final float a(pn8 pn8Var) {
-        return (float) Math.sqrt(Math.pow(this.c - pn8Var.c, 2.0d) + Math.pow(this.b - pn8Var.b, 2.0d) + Math.pow(this.a - pn8Var.a, 2.0d));
-    }
-
-    public final pn8 b(pn8 pn8Var) {
-        return new pn8((this.a + pn8Var.a) * 0.5d, (this.b + pn8Var.b) * 0.5d, (this.c + pn8Var.c) * 0.5d);
+    public pn8(float f2, float f3) {
+        boolean z;
+        if (f2 > 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        p5f.f(z);
+        p5f.f(f3 > 0.0f);
+        this.a = f2;
+        this.b = f3;
+        this.c = Math.round(f2 * 1000.0f);
     }
 
     public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (obj == this) {
+        if (this == obj) {
             return true;
         }
-        if (!(obj instanceof pn8)) {
-            return false;
+        if (obj != null && pn8.class == obj.getClass()) {
+            pn8 pn8Var = (pn8) obj;
+            if (this.a == pn8Var.a && this.b == pn8Var.b) {
+                return true;
+            }
         }
-        pn8 pn8Var = (pn8) obj;
-        if (this.a != pn8Var.a || this.b != pn8Var.b || this.c != pn8Var.c) {
-            return false;
-        }
-        return true;
+        return false;
     }
 
-    public pn8(double d, double d2, double d3) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
+    }
+
+    public final String toString() {
+        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
+        String str = wkc.a;
+        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
+    }
+
+    public pn8(float f2) {
+        this(f2, 1.0f);
     }
 }

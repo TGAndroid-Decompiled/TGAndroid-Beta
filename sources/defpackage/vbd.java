@@ -1,75 +1,76 @@
 package defpackage;
-public abstract class vbd extends ct2 {
-    public final uh0 k;
 
-    public vbd(uh0 uh0Var) {
-        this.k = uh0Var;
-    }
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsetsController;
+public class vbd extends scf {
+    public final WindowInsetsController a;
+    public final Window b;
 
-    public void A(uzb uzbVar) {
-        n(new tm6(uzbVar, (byte) 0));
-    }
-
-    public void B() {
-        y(null, this.k);
-    }
-
-    @Override
-    public boolean a(tx6 tx6Var) {
-        return this.k.a(tx6Var);
+    public vbd(Window window, sm9 sm9Var) {
+        this.a = window.getInsetsController();
+        this.b = window;
     }
 
     @Override
-    public uzb h() {
-        return this.k.h();
+    public final void a() {
+        this.a.hide(519);
     }
 
     @Override
-    public final tx6 i() {
-        return this.k.i();
+    public boolean b() {
+        this.a.setSystemBarsAppearance(0, 0);
+        if ((this.a.getSystemBarsAppearance() & 16) == 0) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public boolean j() {
-        return this.k.j();
+    public boolean c() {
+        this.a.setSystemBarsAppearance(0, 0);
+        if ((this.a.getSystemBarsAppearance() & 8) == 0) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final void m(nac nacVar) {
-        this.j = dkc.q(null);
-        B();
+    public final void d() {
+        i(16);
+        this.a.setSystemBarsAppearance(0, 16);
     }
 
     @Override
-    public void t(tx6 tx6Var) {
-        this.k.t(tx6Var);
+    public final void e(boolean z) {
+        if (z) {
+            h(8192);
+            this.a.setSystemBarsAppearance(8, 8);
+            return;
+        }
+        i(8192);
+        this.a.setSystemBarsAppearance(0, 8);
     }
 
     @Override
-    public final j47 u(Integer num, j47 j47Var) {
-        Void r1 = (Void) num;
-        return z(j47Var);
+    public void f() {
+        this.b.getDecorView().setTag(356039078, 2);
+        i(2048);
+        h(4096);
     }
 
     @Override
-    public final long v(long j, Integer num) {
-        Void r3 = (Void) num;
-        return j;
+    public final void g() {
+        this.a.show(519);
     }
 
-    @Override
-    public final int w(int i, Integer num) {
-        Void r2 = (Void) num;
-        return i;
+    public final void h(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
     }
 
-    @Override
-    public final void x(Integer num, uh0 uh0Var, uzb uzbVar) {
-        Void r1 = (Void) num;
-        A(uzbVar);
-    }
-
-    public j47 z(j47 j47Var) {
-        return j47Var;
+    public final void i(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

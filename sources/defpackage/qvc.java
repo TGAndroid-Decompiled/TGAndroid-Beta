@@ -1,14 +1,21 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class qvc {
-    public final ArrayList a = new ArrayList();
-    public long b;
-    public float c;
-    public float d;
-    public String e;
-    public String f;
-    public int g;
-    public boolean h;
-    public String i;
+import android.graphics.Canvas;
+import android.view.View;
+public final class qvc extends View {
+    public gwa a;
+    public boolean b;
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        gwa gwaVar;
+        if (!this.b && (gwaVar = this.a) != null) {
+            gwaVar.b(canvas, this);
+        }
+    }
+
+    public void setState(boolean z) {
+        this.b = z;
+        invalidate();
+    }
 }

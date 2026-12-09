@@ -1,42 +1,23 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-public final class xh1 implements Runnable {
-    public final byte a;
-    public final ai1 b;
+import android.content.Context;
+public final class xh1 extends zk5 {
+    public final ic6 r;
 
-    public xh1(ai1 ai1Var, byte b) {
-        this.a = b;
-        this.b = ai1Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ai1 ai1Var = this.b;
-        switch (b) {
-            case 0:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                ai1Var.a(countDownLatch, null);
-                ai1Var.b(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                }
-                ul.e3(new xh1(ai1Var, (byte) 3));
-                return;
-            case 1:
-                ai1Var.H = false;
-                ai1Var.d(true);
-                return;
-            case 2:
-                ai1Var.H = false;
-                ai1Var.d(true);
-                return;
-            default:
-                ai1Var.H = false;
-                ai1Var.d(true);
-                return;
+    public xh1(Context context, iwb iwbVar) {
+        super(context, iwbVar);
+        int i;
+        ic6 ic6Var = new ic6(context, iwbVar);
+        this.r = ic6Var;
+        ic6Var.setTextSize(1, 14.0f);
+        lxb.X(ic6Var, nwb.z6, iwbVar);
+        lxb.G(ic6Var, nwb.L6, iwbVar);
+        ic6Var.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
+        if (kh6.a0) {
+            i = 3;
+        } else {
+            i = 5;
         }
+        addView(ic6Var, k1f.d(-2, -2.0f, i | 48, 10.0f, 14.0f, 10.0f, 0.0f));
     }
 }

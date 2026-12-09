@@ -1,12 +1,13 @@
 package defpackage;
-public interface ug3 {
-    void a(isb isbVar, isb isbVar2, int i);
+public final class ug3 extends je3 {
+    public final wg3 F;
 
-    char b();
+    public ug3(wg3 wg3Var) {
+        this.F = wg3Var;
+    }
 
-    int c();
-
-    int d(tg3 tg3Var, tg3 tg3Var2);
-
-    char e();
+    @Override
+    public final void P(ig9 ig9Var) {
+        this.F.b.invalidate();
+    }
 }

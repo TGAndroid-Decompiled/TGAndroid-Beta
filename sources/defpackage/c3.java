@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
-public final class c3 extends kia {
+public final class c3 extends fja {
     public final byte b;
     public final AbstractMap c;
 
@@ -50,7 +50,7 @@ public final class c3 extends kia {
             } catch (ClassCastException | NullPointerException unused) {
                 obj2 = null;
             }
-            if (n3f.a(obj2, entry.getValue())) {
+            if (i4f.a(obj2, entry.getValue())) {
                 if (obj2 != null || i().containsKey(key)) {
                     return true;
                 }
@@ -68,7 +68,7 @@ public final class c3 extends kia {
             case 0:
                 return (e3) abstractMap;
             default:
-                return (jp6) abstractMap;
+                return (qq6) abstractMap;
         }
     }
 
@@ -85,11 +85,11 @@ public final class c3 extends kia {
             case 0:
                 return new d3((e3) abstractMap);
             default:
-                jp6 jp6Var = (jp6) abstractMap;
-                Iterator it = jp6Var.a.entrySet().iterator();
-                ip6 ip6Var = jp6Var.b;
-                ip6Var.getClass();
-                return new az5(it, new gp6(ip6Var));
+                qq6 qq6Var = (qq6) abstractMap;
+                Iterator it = qq6Var.a.entrySet().iterator();
+                pq6 pq6Var = qq6Var.b;
+                pq6Var.getClass();
+                return new e06(it, new nq6(pq6Var));
         }
     }
 
@@ -110,9 +110,9 @@ public final class c3 extends kia {
                 }
                 Map.Entry entry = (Map.Entry) obj;
                 Objects.requireNonNull(entry);
-                yn7 yn7Var = (yn7) ((e3) this.c).e;
+                fp7 fp7Var = (fp7) ((e3) this.c).e;
                 Object key = entry.getKey();
-                Map map = yn7Var.e;
+                Map map = fp7Var.e;
                 map.getClass();
                 try {
                     obj2 = map.remove(key);
@@ -123,7 +123,7 @@ public final class c3 extends kia {
                 if (collection != null) {
                     int size = collection.size();
                     collection.clear();
-                    yn7Var.f -= size;
+                    fp7Var.f -= size;
                 }
                 return true;
             default:
@@ -151,7 +151,7 @@ public final class c3 extends kia {
             collection.getClass();
             return super.retainAll(collection);
         } catch (UnsupportedOperationException unused) {
-            HashSet hashSet = new HashSet(o1f.a(collection.size()));
+            HashSet hashSet = new HashSet(j2f.a(collection.size()));
             for (Object obj : collection) {
                 if (this.contains(obj) && (obj instanceof Map.Entry)) {
                     hashSet.add(((Map.Entry) obj).getKey());

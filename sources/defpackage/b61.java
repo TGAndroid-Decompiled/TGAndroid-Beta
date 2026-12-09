@@ -1,3 +1,5 @@
 package defpackage;
-public interface b61 {
+
+import android.widget.LinearLayout;
+public final class b61 extends LinearLayout {
 }

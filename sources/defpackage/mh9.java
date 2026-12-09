@@ -1,42 +1,54 @@
 package defpackage;
 
-import android.os.Looper;
-public final class mh9 implements Runnable {
-    public final byte a;
-    public final nh9 b;
+import j$.util.Objects;
+public final class mh9 extends cu5 {
+    public static final mh9 e = new mh9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    public mh9(nh9 nh9Var, byte b) {
-        this.a = b;
-        this.b = nh9Var;
+    public mh9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        nh9 nh9Var = this.b;
-        switch (b) {
-            case 0:
-                q97 q97Var = nh9Var.x;
-                mh9 mh9Var = nh9Var.s;
-                if (mh9Var != null) {
-                    nh9Var.cancelRunnable(mh9Var);
-                    nh9Var.s = null;
-                }
-                nh9Var.cancelRunnable(q97Var);
-                nh9Var.postRunnable(q97Var);
-                return;
-            case 1:
-                nh9Var.finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    return;
-                }
-                return;
-            default:
-                nh9Var.s = null;
-                nh9Var.x.run();
-                return;
-        }
+    public final Object get(int i) {
+        p5f.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override
+    public final Object[] j() {
+        return this.c;
+    }
+
+    @Override
+    public final int k() {
+        return this.d;
+    }
+
+    @Override
+    public final int l() {
+        return 0;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

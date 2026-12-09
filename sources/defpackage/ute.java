@@ -1,17 +1,21 @@
 package defpackage;
-public final class ute implements nx7 {
-    public static final ute a = new Object();
 
-    static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+import java.lang.reflect.Method;
+public abstract class ute {
+    public static void a(Throwable th, Throwable th2) {
+        th.getClass();
+        th2.getClass();
+        if (th != th2) {
+            Integer num = i06.a;
+            if (num != null && num.intValue() < 19) {
+                Method method = gn8.a;
+                if (method != null) {
+                    method.invoke(th, th2);
+                    return;
+                }
+                return;
+            }
+            th.addSuppressed(th2);
         }
-        throw new ClassCastException();
     }
 }

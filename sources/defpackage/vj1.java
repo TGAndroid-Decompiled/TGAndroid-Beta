@@ -1,90 +1,146 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.ConnectionsManager;
-public final class vj1 implements Runnable {
-    public final byte a;
-    public final pk1 b;
-    public final int c;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public final class vj1 extends mg0 {
+    public yt5 i;
+    public yt5 j;
 
-    public vj1(pk1 pk1Var, int i, byte b) {
-        this.a = b;
-        this.b = pk1Var;
-        this.c = i;
+    @Override
+    public final void d(ByteBuffer byteBuffer) {
+        int i;
+        boolean z;
+        int i2;
+        int i3;
+        yt5 yt5Var = this.j;
+        yt5Var.getClass();
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
+        while (position < limit) {
+            for (int i4 = 0; i4 < yt5Var.b; i4++) {
+                int u = (wkc.u(this.b.c) * yt5Var.b(i4)) + position;
+                int i5 = this.b.c;
+                if (i5 != 2) {
+                    if (i5 != 3) {
+                        if (i5 != 4) {
+                            if (i5 != 21) {
+                                if (i5 != 22) {
+                                    if (i5 != 268435456) {
+                                        if (i5 != 1342177280) {
+                                            if (i5 != 1610612736) {
+                                                if (i5 != 1879048192) {
+                                                    if (i5 != 1895825408) {
+                                                        if (i5 != 1912602624) {
+                                                            c9d.g(this.b.c, "Unexpected encoding: ");
+                                                            return;
+                                                        }
+                                                    }
+                                                }
+                                                l.putDouble(byteBuffer.getDouble(u));
+                                            }
+                                        }
+                                    }
+                                }
+                                l.putInt(byteBuffer.getInt(u));
+                            }
+                            ByteOrder order = byteBuffer.order();
+                            ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+                            if (order == byteOrder) {
+                                i = u;
+                            } else {
+                                i = u + 2;
+                            }
+                            byte b = byteBuffer.get(i);
+                            byte b2 = byteBuffer.get(u + 1);
+                            if (byteBuffer.order() == byteOrder) {
+                                u += 2;
+                            }
+                            int i6 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(u) << 8) & 65280)) >> 8;
+                            boolean z2 = true;
+                            if (((-16777216) & i6) != 0 && (i6 & (-8388608)) != -8388608) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            p5f.h(z, "Value out of range of 24-bit integer: %s", Integer.toHexString(i6));
+                            if (l.remaining() < 3) {
+                                z2 = false;
+                            }
+                            p5f.f(z2);
+                            if (l.order() == byteOrder) {
+                                i2 = (i6 & 16711680) >> 16;
+                            } else {
+                                i2 = i6 & 255;
+                            }
+                            byte b3 = (byte) i2;
+                            byte b4 = (byte) ((65280 & i6) >> 8);
+                            if (l.order() == byteOrder) {
+                                i3 = i6 & 255;
+                            } else {
+                                i3 = (i6 & 16711680) >> 16;
+                            }
+                            l.put(b3).put(b4).put((byte) i3);
+                        }
+                        l.putFloat(byteBuffer.getFloat(u));
+                    } else {
+                        l.put(byteBuffer.get(u));
+                    }
+                }
+                l.putShort(byteBuffer.getShort(u));
+            }
+            position += this.b.d;
+        }
+        byteBuffer.position(limit);
+        l.flip();
     }
 
     @Override
-    public final void run() {
-        long f;
+    public final t30 h(t30 t30Var) {
         boolean z;
-        String H;
-        byte b = this.a;
-        int i = this.c;
-        pk1 pk1Var = this.b;
-        switch (b) {
-            case 0:
-                q11.u(pk1Var.getContext(), fg6.M0(i, null));
-                return;
-            case 1:
-                vj1 vj1Var = pk1Var.f1;
-                bu0 bu0Var = pk1Var.O0;
-                z31.e();
-                if (pk1Var.D0.amount < qh7.s1(i).n4.B2.f()) {
-                    pk1Var.M0 = true;
-                    f = pk1Var.D0.amount;
-                    pk1Var.N0 = f;
-                } else {
-                    pk1Var.M0 = false;
-                    f = qh7.s1(i).n4.B2.f();
-                    pk1Var.N0 = f;
-                }
-                pk1Var.L0 = true;
-                bu0Var.setText(Long.toString(f));
-                bu0Var.setSelection(bu0Var.getText().length());
-                pk1Var.L0 = false;
-                ul.r(vj1Var);
-                vj1Var.run();
-                return;
-            default:
-                vj1 vj1Var2 = pk1Var.f1;
-                int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
-                ek1 ek1Var = pk1Var.G0;
-                if (pk1Var.N0 <= 0 && pk1Var.B0 <= currentTime) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                ek1Var.setEnabled(z);
-                if (currentTime < pk1Var.B0) {
-                    ek1Var.i(fg6.M0(2131748111, null), true, true);
-                    if (pk1Var.e1 == null) {
-                        pk1Var.e1 = new SpannableStringBuilder("l");
-                        ro2 ro2Var = new ro2(2131231983, 0);
-                        ro2Var.n = 1;
-                        pk1Var.e1.setSpan(ro2Var, 0, 1, 33);
-                    }
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    spannableStringBuilder.append((CharSequence) pk1Var.e1).append((CharSequence) eu0.x0(pk1Var.B0 - currentTime));
-                    ek1Var.g(spannableStringBuilder, true);
-                    z31 z31Var = pk1Var.P0;
-                    if (z31Var != null) {
-                        d31 d31Var = z31Var.e;
-                        if ((d31Var instanceof g31) && d31Var.isAttachedToWindow()) {
-                            to9.r(null, null, 2131752926, new Object[]{eu0.x0(pk1Var.B0 - currentTime)}, ((g31) pk1Var.P0.e).b);
-                        }
-                    }
-                    ul.r(vj1Var2);
-                    ul.f3(vj1Var2, 1000L);
-                    return;
-                }
-                ek1Var.g(null, true);
-                if (pk1Var.M0) {
-                    H = fg6.M0(2131748112, null);
-                } else {
-                    H = fg6.H(' ', "MonetizationStarsWithdraw", (int) pk1Var.N0);
-                }
-                ek1Var.i(c7b.Z0(false, H, pk1Var.H0), true, true);
-                return;
+        boolean z2;
+        int i = t30Var.c;
+        yt5 yt5Var = this.i;
+        if (yt5Var == null) {
+            return t30.e;
         }
+        int i2 = t30Var.b;
+        if (wkc.N(i)) {
+            int i3 = yt5Var.b;
+            if (i2 != i3) {
+                z = true;
+            } else {
+                z = false;
+            }
+            for (int i4 = 0; i4 < i3; i4++) {
+                int b = yt5Var.b(i4);
+                if (b < i2) {
+                    if (b != i4) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    z |= z2;
+                } else {
+                    throw new w30("Channel map (" + yt5Var + ") trying to access non-existent input channel.", t30Var);
+                }
+            }
+            if (z) {
+                return new t30(t30Var.a, i3, i);
+            }
+            return t30.e;
+        }
+        throw new w30(t30Var);
+    }
+
+    @Override
+    public final void i() {
+        this.j = this.i;
+    }
+
+    @Override
+    public final void k() {
+        this.j = null;
+        this.i = null;
     }
 }

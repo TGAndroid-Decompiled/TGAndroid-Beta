@@ -1,4 +1,4 @@
 package defpackage;
-public interface ycd {
-    Object a();
+public final class ycd extends k55 {
+    public static final ui0 l = new ui0("fpnvsdk", "InternalFpnvClient");
 }

@@ -1,17 +1,10 @@
 package defpackage;
-public final class b8e implements nx7 {
-    public static final b8e a = new Object();
+public final class b8e {
+    public final swd a;
+    public final c8e b;
 
-    static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public b8e(swd swdVar, String str, Object[] objArr) {
+        this.a = swdVar;
+        this.b = new c8e(swdVar.getClass(), str, objArr);
     }
 }

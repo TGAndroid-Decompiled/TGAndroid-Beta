@@ -1,12 +1,8 @@
 package defpackage;
 
-import java.io.IOException;
-public final class owe extends IOException {
-    public owe(java.lang.String r3, java.lang.IndexOutOfBoundsException r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.owe.<init>(java.lang.String, java.lang.IndexOutOfBoundsException):void");
-    }
+import android.view.View;
+public abstract class owe {
+    public abstract View b(int i);
 
-    public owe(IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
-    }
+    public abstract boolean c();
 }

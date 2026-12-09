@@ -1,19 +1,19 @@
 package defpackage;
-public final class tg3 {
-    public final isb a;
-    public final char b;
-    public final boolean c;
-    public final boolean d;
-    public tg3 e;
-    public tg3 f;
-    public int g = 1;
-    public int h = 1;
 
-    public tg3(isb isbVar, char c, boolean z, boolean z2, tg3 tg3Var) {
-        this.a = isbVar;
-        this.b = c;
-        this.c = z;
-        this.d = z2;
-        this.e = tg3Var;
+import android.view.View;
+public final class tg3 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public tg3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    @Override
+    public final void onClick(android.view.View r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tg3.onClick(android.view.View):void");
     }
 }

@@ -1,29 +1,57 @@
 package defpackage;
 
-import java.lang.reflect.InvocationTargetException;
-import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
-public abstract class q7d {
-    public static final s7d a;
+import org.telegram.tgnet.ConnectionsManager;
+public final class q7d implements Runnable {
+    public final byte a;
+    public final t7d b;
+    public final s7d c;
 
-    static {
-        s7d ll2Var;
-        try {
-            ll2Var = new he9((WebViewProviderFactoryBoundaryInterface) tz0.a(WebViewProviderFactoryBoundaryInterface.class, rbf.a()), (byte) 20);
-        } catch (ClassNotFoundException unused) {
-            ll2Var = new ll2((byte) 2);
-        } catch (IllegalAccessException e) {
-            e = e;
-            fpb.d(e);
-            return;
-        } catch (NoSuchMethodException e2) {
-            e = e2;
-            fpb.d(e);
-            return;
-        } catch (InvocationTargetException e3) {
-            e = e3;
-            fpb.d(e);
-            return;
+    public q7d(t7d t7dVar, s7d s7dVar, byte b) {
+        this.a = b;
+        this.b = t7dVar;
+        this.c = s7dVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        s7d s7dVar = this.c;
+        t7d t7dVar = this.b;
+        switch (b) {
+            case 0:
+                if (((s7d) t7dVar.b) == s7dVar) {
+                    t7dVar.c = null;
+                    t7dVar.g(s7dVar);
+                    return;
+                }
+                return;
+            case 1:
+                if (((s7d) t7dVar.b) == s7dVar) {
+                    q7d q7dVar = (q7d) t7dVar.c;
+                    if (q7dVar != null) {
+                        bm.r(q7dVar);
+                        t7dVar.c = null;
+                    }
+                    int i = s7dVar.d;
+                    if (i == 0) {
+                        t7dVar.g(s7dVar);
+                        return;
+                    }
+                    q7d q7dVar2 = new q7d(t7dVar, s7dVar, (byte) 2);
+                    t7dVar.d = q7dVar2;
+                    bm.g3(q7dVar2, 20000L);
+                    nv2 nv2Var = s7dVar.a;
+                    ((ConnectionsManager) nv2Var.b).checkWebProxyInternal(s7dVar.b, i, new r7d(t7dVar, s7dVar));
+                    return;
+                }
+                return;
+            default:
+                if (((s7d) t7dVar.b) == s7dVar) {
+                    t7dVar.d = null;
+                    t7dVar.g(s7dVar);
+                    return;
+                }
+                return;
         }
-        a = ll2Var;
     }
 }

@@ -1,38 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class u12 extends FrameLayout {
-    private final Path a;
-    public final uo3 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class u12 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final e22 c;
 
-    public u12(Context context) {
-        super(context);
-        this.a = new Path();
-        this.b = new uo3((byte) 8);
+    public u12(e22 e22Var, boolean z, byte b) {
+        this.a = b;
+        this.c = e22Var;
+        this.b = z;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float M = ul.M(20.0f);
-        RectF rectF = ul.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth(), getAlpha() * getHeight());
-        canvas.clipPath(this.a);
-        canvas.saveLayerAlpha(rectF, 255, 31);
-        super.dispatchDraw(canvas);
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), ul.M(6.0f) + getPaddingTop());
-        uo3 uo3Var = this.b;
-        uo3Var.r(canvas, rectF, 1, 1.0f);
-        rectF.set(getPaddingLeft(), (getHeight() - getPaddingBottom()) - ul.M(6.0f), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        uo3Var.r(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
+    public final void onAnimationEnd(Animator animator) {
+        int M;
+        byte b = this.a;
+        boolean z = this.b;
+        e22 e22Var = this.c;
+        switch (b) {
+            case 0:
+                f32 f32Var = e22Var.e;
+                if (!z) {
+                    f32Var.I2.setVisibility(8);
+                    M = 0;
+                } else {
+                    f32Var.B2.setVisibility(8);
+                    M = bm.M(36.0f);
+                }
+                for (int i = 0; i < f32Var.G1.size(); i++) {
+                    ((a42) f32Var.G1.valueAt(i)).setMeasureOffsetY(M);
+                }
+                if (e22Var.a == animator) {
+                    e22Var.a = null;
+                    return;
+                }
+                return;
+            default:
+                f32 f32Var2 = e22Var.e;
+                f32Var2.F2 = z;
+                if (!z) {
+                    f32Var2.G2.setVisibility(8);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                f32 f32Var = this.c.e;
+                if (this.b) {
+                    f32Var.I2.setAlpha(0.0f);
+                    f32Var.I2.setVisibility(0);
+                    int M = bm.M(36.0f);
+                    for (int i = 0; i < f32Var.G1.size(); i++) {
+                        ((a42) f32Var.G1.valueAt(i)).setMeasureOffsetY(M);
+                    }
+                    return;
+                }
+                f32Var.B2.setAlpha(0.0f);
+                f32Var.B2.setVisibility(0);
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 }

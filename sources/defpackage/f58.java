@@ -1,46 +1,29 @@
 package defpackage;
-
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-public final class f58 implements ActionMode.Callback {
+public final class f58 implements Runnable {
     public final byte a;
+    public final i58 b;
 
-    @Override
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        byte b = this.a;
-        return false;
+    public f58(i58 i58Var, byte b) {
+        this.a = b;
+        this.b = i58Var;
     }
 
     @Override
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+    public final void run() {
         byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
-    }
-
-    private final void c(ActionMode actionMode) {
-    }
-
-    private final void d(ActionMode actionMode) {
-    }
-
-    private final void e(ActionMode actionMode) {
+        i58 i58Var = this.b;
+        switch (b) {
+            case 0:
+                i58Var.c = null;
+                tm4 tm4Var = i58Var.a;
+                if (tm4Var != null) {
+                    tm4Var.O();
+                    return;
+                }
+                return;
+            default:
+                i58Var.b();
+                return;
+        }
     }
 }

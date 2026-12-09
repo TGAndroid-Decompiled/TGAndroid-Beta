@@ -1,17 +1,19 @@
 package defpackage;
-public final class s5e implements nx7 {
-    public static final s5e a = new Object();
-
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)));
+public abstract class s5e {
+    public static void a(Object obj, Object obj2) {
+        if (obj != null) {
+            if (obj2 != null) {
+                return;
+            }
+            throw new NullPointerException("null value in entry: " + obj + "=null");
+        }
+        throw new NullPointerException("null key in entry: null=" + obj2);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+    public static void b(int i, String str) {
+        if (i >= 0) {
+            return;
         }
-        throw new ClassCastException();
+        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
     }
 }

@@ -1,10 +1,5 @@
 package defpackage;
-
-import java.util.ArrayList;
-public interface tod {
-    ArrayList a(su5 su5Var);
-
-    void zzb();
-
-    void zzc();
+public abstract class tod {
+    public static final an7 a = new an7(null, null, null);
+    public static an7 b;
 }

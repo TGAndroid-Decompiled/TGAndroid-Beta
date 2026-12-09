@@ -1,33 +1,30 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public final class kl implements Interpolator {
-    public final double a;
-    public final double b;
-    public final double c;
-    public final double d;
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
+public final class kl implements PixelCopy.OnPixelCopyFinishedListener {
+    public final byte a;
+    public final Object b;
 
-    public kl(double d, double d2, double d3, double d4) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
-        this.d = d4;
+    public kl(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final float getInterpolation(float f) {
-        double exp;
-        double d = this.a;
-        int i = (d > 1.0d ? 1 : (d == 1.0d ? 0 : -1));
-        double d2 = this.d;
-        double d3 = this.b;
-        if (i < 0) {
-            double exp2 = Math.exp((-f) * d * d3);
-            double d4 = this.c * f;
-            exp = ((Math.sin(d4) * d2) + (Math.cos(d4) * 1.0d)) * exp2;
-        } else {
-            exp = Math.exp((-f) * d3) * ((d2 * f) + 1.0d);
+    public final void onPixelCopyFinished(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((CountDownLatch) obj).countDown();
+                return;
+            case 1:
+                ((CountDownLatch) obj).countDown();
+                return;
+            default:
+                ((Runnable) obj).run();
+                return;
         }
-        return (float) (1.0d - exp);
     }
 }

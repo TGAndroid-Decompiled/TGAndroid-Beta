@@ -2,12 +2,12 @@ package org.telegram.ui;
 
 import android.app.Activity;
 import android.view.MotionEvent;
-public final class k extends cqc {
-    public final hw x0;
+public final class k extends wqc {
+    public final mw x0;
 
-    public k(hw hwVar, Activity activity) {
+    public k(mw mwVar, Activity activity) {
         super(activity);
-        this.x0 = hwVar;
+        this.x0 = mwVar;
     }
 
     @Override

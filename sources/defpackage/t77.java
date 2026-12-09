@@ -1,151 +1,148 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class t77 implements r63 {
-    public static final kt2 b = new kt2(new h61(new t41((byte) 14), jp7.b), new h61(new t41((byte) 15), jp7.c));
-    public final ArrayList a = new ArrayList();
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+public final class t77 extends hf9 {
+    public boolean g3;
+    public boolean h3;
+    public int i3;
+    public int j3;
+    public final u77 k3;
 
-    @Override
-    public final long a(long j) {
-        int i = 0;
-        long j2 = -9223372036854775807L;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            long j3 = ((s63) arrayList.get(i)).b;
-            long j4 = ((s63) arrayList.get(i)).d;
-            if (j < j3) {
-                if (j2 == -9223372036854775807L) {
-                    j2 = j3;
-                } else {
-                    j2 = Math.min(j2, j3);
-                }
-            } else {
-                if (j < j4) {
-                    if (j2 == -9223372036854775807L) {
-                        j2 = j4;
-                    } else {
-                        j2 = Math.min(j2, j4);
-                    }
-                }
-                i++;
-            }
-        }
-        if (j2 != -9223372036854775807L) {
-            return j2;
-        }
-        return Long.MIN_VALUE;
+    public t77(u77 u77Var, Context context, iwb iwbVar) {
+        super(context, iwbVar);
+        this.k3 = u77Var;
+        setOnScrollListener(new qq2(this, (byte) 26));
+        i(new s77(this));
     }
 
     @Override
-    public final boolean b(s63 s63Var, long j) {
+    public final void o0(int i) {
+        u77 u77Var = this.k3;
+        u77Var.invalidate();
+        u77Var.b();
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         boolean z;
-        boolean z2;
-        boolean z3;
-        long j2 = s63Var.b;
-        if (j2 != -9223372036854775807L) {
-            z = true;
-        } else {
-            z = false;
-        }
-        u4f.f(z);
-        if (s63Var.c != -9223372036854775807L) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        u4f.f(z2);
-        if (j2 <= j && j < s63Var.d) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (j2 >= ((s63) arrayList.get(size)).b) {
-                arrayList.add(size + 1, s63Var);
-                return z3;
-            }
-        }
-        arrayList.add(0, s63Var);
-        return z3;
-    }
-
-    @Override
-    public final ys5 c(long j) {
-        ArrayList arrayList = this.a;
-        if (!arrayList.isEmpty()) {
-            if (j >= ((s63) arrayList.get(0)).b) {
-                ArrayList arrayList2 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    s63 s63Var = (s63) arrayList.get(i);
-                    if (j >= s63Var.b && j < s63Var.d) {
-                        arrayList2.add(s63Var);
-                    }
-                    if (j < s63Var.b) {
-                        break;
-                    }
-                }
-                ig9 w = ys5.w(b, arrayList2);
-                vs5 p = ys5.p();
-                for (int i2 = 0; i2 < w.d; i2++) {
-                    p.d(((s63) w.get(i2)).a);
-                }
-                return p.f();
-            }
-        }
-        ws5 ws5Var = ys5.b;
-        return ig9.e;
-    }
-
-    @Override
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override
-    public final long d(long j) {
-        ArrayList arrayList = this.a;
-        if (!arrayList.isEmpty()) {
-            if (j >= ((s63) arrayList.get(0)).b) {
-                long j2 = ((s63) arrayList.get(0)).b;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    long j3 = ((s63) arrayList.get(i)).b;
-                    long j4 = ((s63) arrayList.get(i)).d;
-                    if (j4 <= j) {
-                        j2 = Math.max(j2, j4);
-                    } else if (j3 > j) {
-                        break;
-                    } else {
-                        j2 = Math.max(j2, j3);
-                    }
-                }
-                return j2;
-            }
-            return -9223372036854775807L;
-        }
-        return -9223372036854775807L;
-    }
-
-    @Override
-    public final void e(long j) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i < arrayList.size()) {
-                int i2 = (j > ((s63) arrayList.get(i)).b ? 1 : (j == ((s63) arrayList.get(i)).b ? 0 : -1));
-                if (i2 > 0 && j > ((s63) arrayList.get(i)).d) {
-                    arrayList.remove(i);
-                    i--;
-                } else if (i2 < 0) {
-                    return;
-                }
-                i++;
+        u77 u77Var = this.k3;
+        k77 k77Var = u77Var.f;
+        l28 l28Var = u77Var.e;
+        boolean z2 = u77Var.c.t;
+        boolean z3 = this.h3;
+        if (!z2 ? z3 || l28Var == null || l28Var.e == null || !l28Var.f || motionEvent.getY() >= l28Var.e.getBottom() : z3 || l28Var == null || l28Var.e == null || !l28Var.f || motionEvent.getY() <= l28Var.e.getTop()) {
+            if (!this.g3 && yy2.e().h(motionEvent, u77Var.b, null, this.o2)) {
+                z = true;
             } else {
-                return;
+                z = false;
+            }
+            if (((k77Var.N() && motionEvent.getAction() == 0) || motionEvent.getAction() == 2) && k77Var.N()) {
+                if (k77Var.o0 == null) {
+                    t24 t24Var = new t24(k77Var, k77Var.f, k77Var.n, k77Var.r, (byte) 1);
+                    k77Var.o0 = t24Var;
+                    t24Var.a();
+                }
+                k77Var.o0.b();
+            }
+            if (super.onInterceptTouchEvent(motionEvent) || z) {
+                return true;
             }
         }
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M0;
+        int i5;
+        int i6;
+        int i7 = i3 - i;
+        int i8 = i4 - i2;
+        u77 u77Var = this.k3;
+        boolean g = u77Var.g();
+        ra6 currentLayoutManager = u77Var.getCurrentLayoutManager();
+        if (g) {
+            M0 = currentLayoutManager.K0();
+        } else {
+            M0 = currentLayoutManager.M0();
+        }
+        View m = currentLayoutManager.m(M0);
+        if (m != null) {
+            int top = m.getTop();
+            if (g) {
+                i6 = 0;
+            } else {
+                i6 = this.j3 - i8;
+            }
+            i5 = top - i6;
+        } else {
+            i5 = 0;
+        }
+        super.onLayout(z, i, i2, i3, i4);
+        if (u77Var.J) {
+            u77Var.I = true;
+            currentLayoutManager.g1(0, 100000);
+            super.onLayout(false, i, i2, i3, i4);
+            u77Var.I = false;
+            u77Var.J = false;
+        } else if (M0 != -1 && i7 == this.i3 && i8 - this.j3 != 0) {
+            u77Var.I = true;
+            currentLayoutManager.h1(M0, i5, false);
+            super.onLayout(false, i, i2, i3, i4);
+            u77Var.I = false;
+        }
+        this.j3 = i8;
+        this.i3 = i7;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        u77 u77Var = this.k3;
+        l28 l28Var = u77Var.e;
+        if (l28Var != null) {
+            l28Var.d = Integer.valueOf(size);
+            wb wbVar = l28Var.e;
+            if (wbVar != null) {
+                wbVar.requestLayout();
+            }
+        }
+        float min = (int) Math.min(bm.M(126.0f), bm.q.y * 0.22f);
+        u77Var.w = min;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size + ((int) min), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        u77 u77Var = this.k3;
+        l28 l28Var = u77Var.e;
+        boolean z = u77Var.c.t;
+        boolean z2 = this.h3;
+        if (z) {
+            if (!z2 && l28Var != null && l28Var.e != null && l28Var.f && motionEvent.getY() > l28Var.e.getTop()) {
+                return false;
+            }
+        } else if (!z2 && l28Var != null && l28Var.e != null && l28Var.f && motionEvent.getY() < l28Var.e.getBottom()) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.k3.I) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        u77 u77Var = this.k3;
+        u77Var.invalidate();
+        u77Var.b();
     }
 }

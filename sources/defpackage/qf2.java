@@ -1,46 +1,33 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class qf2 extends ib9 {
-    public float n1;
-    public long o1;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public final class qf2 implements gr8 {
+    public final byte a;
+    public final ViewGroup b;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        long min = Math.min(16L, System.currentTimeMillis() - this.o1);
-        this.o1 = System.currentTimeMillis();
-        RectF rectF = ul.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.saveLayerAlpha(rectF, (int) (this.n1 * 255.0f), 31);
-        super.draw(canvas);
-        canvas.restore();
-        if (!isEnabled()) {
-            float f = this.n1;
-            if (f != 0.0f) {
-                this.n1 = iq1.w((float) min, 150.0f, f, 0.0f);
-                invalidate();
-                if (this.n1 == 0.0f) {
-                    setVisibility(8);
-                    return;
-                }
-                return;
-            }
-        }
-        if (isEnabled()) {
-            float f2 = this.n1;
-            if (f2 != 1.0f) {
-                this.n1 = ez6.z((float) min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        }
+    public qf2(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.b = viewGroup;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 8 && this.n1 != 0.0f) {
-            this.n1 = 0.0f;
+    public final void a(float f, float f2) {
+        byte b = this.a;
+        ViewGroup viewGroup = this.b;
+        switch (b) {
+            case 0:
+                rf2 rf2Var = (rf2) viewGroup;
+                FrameLayout frameLayout = rf2Var.c;
+                if (frameLayout != null) {
+                    frameLayout.setAlpha(1.0f - f2);
+                }
+                rf2Var.f = f2;
+                rf2Var.b();
+                return;
+            default:
+                ((gua) viewGroup).invalidate();
+                return;
         }
     }
 }

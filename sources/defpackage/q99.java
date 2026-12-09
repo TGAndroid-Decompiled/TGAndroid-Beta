@@ -1,27 +1,91 @@
 package defpackage;
-public final class q99 implements Runnable {
-    public final byte a;
-    public final mp0 b;
-    public final g99 c;
 
-    public q99(mp0 mp0Var, g99 g99Var, byte b) {
-        this.a = b;
-        this.b = mp0Var;
-        this.c = g99Var;
+import android.app.Activity;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+public final class q99 extends View {
+    public final HashMap a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final int d;
+
+    public q99(Activity activity) {
+        super(activity);
+        this.a = new HashMap();
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = njc.t0;
+    }
+
+    public static String b(vd2 vd2Var) {
+        pa7 messageObject = vd2Var.getMessageObject();
+        if (messageObject == null) {
+            return null;
+        }
+        return messageObject.x0() + "_" + messageObject.f1();
+    }
+
+    public final boolean a() {
+        for (Map.Entry entry : this.a.entrySet()) {
+            if (!((p99) entry.getValue()).P) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        g99 g99Var = this.c;
-        mp0 mp0Var = this.b;
-        switch (b) {
-            case 0:
-                ul.e3(new q99(mp0Var, g99Var, (byte) 1));
-                return;
-            default:
-                mp0Var.removeView(g99Var);
-                return;
+    public final void invalidateDrawable(Drawable drawable) {
+        super.invalidateDrawable(drawable);
+        if (drawable instanceof p99) {
+            invalidate();
+        }
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        HashMap hashMap = this.a;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            ((p99) entry.getValue()).e();
+        }
+        hashMap.clear();
+        this.b.clear();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        HashMap hashMap = this.a;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            ((p99) entry.getValue()).draw(canvas);
+        }
+        ArrayList arrayList = this.b;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                p99 p99Var = (p99) hashMap.remove((String) obj);
+                if (p99Var != null) {
+                    p99Var.e();
+                }
+            }
+            arrayList.clear();
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        for (Map.Entry entry : this.a.entrySet()) {
+            ((p99) entry.getValue()).setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
         }
     }
 }

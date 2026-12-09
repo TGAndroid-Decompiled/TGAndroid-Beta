@@ -1,96 +1,26 @@
 package defpackage;
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
-public final class dt extends AbstractSet {
-    public final byte a;
-    public final Map b;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class dt implements ddb {
+    public final View a;
+    public final TLRPC.StickerSetCovered b;
+    public final ft c;
 
-    public dt(Map map, byte b) {
-        this.a = b;
-        this.b = map;
+    public dt(ft ftVar, View view, TLRPC.StickerSetCovered stickerSetCovered) {
+        this.c = ftVar;
+        this.a = view;
+        this.b = stickerSetCovered;
     }
 
     @Override
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                if (!contains(entry)) {
-                    ((bva) this.b).put((Comparable) entry.getKey(), entry.getValue());
-                    return true;
-                }
-                return false;
-            default:
-                return super.add(obj);
+    public final void a() {
+        f49 f49Var = ((ct) this.a).f;
+        if (f49Var != null) {
+            f49Var.a(true, true);
         }
-    }
-
-    @Override
-    public final void clear() {
-        switch (this.a) {
-            case 1:
-                ((bva) this.b).clear();
-                return;
-            default:
-                super.clear();
-                return;
-        }
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        switch (this.a) {
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                Object obj2 = ((bva) this.b).get(entry.getKey());
-                Object value = entry.getValue();
-                if (obj2 != value && (obj2 == null || !obj2.equals(value))) {
-                    return false;
-                }
-                return true;
-            default:
-                return super.contains(obj);
-        }
-    }
-
-    @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        Map map = this.b;
-        switch (b) {
-            case 0:
-                return new gt((ht) map);
-            default:
-                return new dva((bva) map);
-        }
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        switch (this.a) {
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                if (contains(entry)) {
-                    ((bva) this.b).remove(entry.getKey());
-                    return true;
-                }
-                return false;
-            default:
-                return super.remove(obj);
-        }
-    }
-
-    @Override
-    public final int size() {
-        byte b = this.a;
-        Map map = this.b;
-        switch (b) {
-            case 0:
-                return ((ht) map).c;
-            default:
-                return ((bva) map).size();
-        }
+        wn6 wn6Var = this.c.a;
+        TLRPC.StickerSetCovered stickerSetCovered = this.b;
+        wn6Var.k(stickerSetCovered.set.id, stickerSetCovered);
     }
 }

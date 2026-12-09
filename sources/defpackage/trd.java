@@ -1,60 +1,14 @@
 package defpackage;
+public abstract class trd {
+    public static final ib4 a;
+    public static final ib4[] b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class trd extends c4 implements Parcelable {
-    public static final Parcelable.Creator<trd> CREATOR = new pmd((byte) 25);
-    public final String a;
-    public final String b;
-    public final String c;
-
-    public trd(String str, String str2, String str3) {
-        r4f.h(str);
-        this.a = str;
-        r4f.h(str2);
-        this.b = str2;
-        r4f.h(str3);
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof trd)) {
-            return false;
-        }
-        trd trdVar = (trd) obj;
-        if (this.a.equals(trdVar.a) && o3f.a(trdVar.b, this.b) && o3f.a(trdVar.c, this.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        String str = this.a;
-        int i = 0;
-        for (char c : str.toCharArray()) {
-            i += c;
-        }
-        String trim = str.trim();
-        int length = trim.length();
-        if (length > 25) {
-            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
-        }
-        return f10.k(pvb.l("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.l(parcel, 2, this.a);
-        u6f.l(parcel, 3, this.b);
-        u6f.l(parcel, 4, this.c);
-        u6f.s(parcel, r);
+    static {
+        ib4 ib4Var = new ib4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
+        ib4 ib4Var2 = new ib4("fpnv_get_consent_screen_intent", -1, 1L, true);
+        ib4 ib4Var3 = new ib4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
+        ib4 ib4Var4 = new ib4("fpnv_get_verification_support_info", -1, 1L, true);
+        a = ib4Var4;
+        b = new ib4[]{ib4Var, ib4Var2, ib4Var3, ib4Var4, new ib4("fpnv_test_sessions", -1, 1L, true), new ib4("fpnv_verify_phone_number", -1, 1L, true)};
     }
 }

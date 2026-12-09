@@ -1,202 +1,181 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Set;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-public final class yb7 implements Runnable {
-    public final byte a;
-    public final qh7 b;
-    public final TLObject c;
+public final class yb7 extends FrameLayout implements zu7, fwb {
+    public static final vb7 n;
+    public static final vb7 r;
+    public final int a;
+    public final lf0 b;
+    public final qua c;
+    public final TextView d;
+    public final zc0 e;
+    public final nab f;
+    public TLObject h;
 
-    public yb7(qh7 qh7Var, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = qh7Var;
-        this.c = tLObject;
+    static {
+        int i = nwb.y6;
+        n = new vb7(2131232244, i);
+        r = new vb7(2131231947, i);
+    }
+
+    public yb7(Context context) {
+        super(context);
+        int i;
+        this.a = njc.t0;
+        this.e = new zc0((iwb) null);
+        lf0 lf0Var = new lf0(context);
+        this.b = lf0Var;
+        lf0Var.setRoundRadius(bm.M(18.0f));
+        qua quaVar = new qua(context);
+        this.c = quaVar;
+        quaVar.setTextSize(16);
+        quaVar.setEllipsizeByGradient(!kh6.a0);
+        quaVar.setImportantForAccessibility(2);
+        lxb.W(quaVar, nwb.E8, null);
+        if (kh6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        quaVar.setGravity(i);
+        this.f = new nab(this);
+        quaVar.setDrawablePadding(bm.M(3.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 13.0f);
+        textView.setLines(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setImportantForAccessibility(2);
+        lxb.X(textView, nwb.y6, null);
+        textView.setGravity(kh6.a0 ? 5 : 3);
+        if (kh6.a0) {
+            addView(lf0Var, k1f.d(34, 34.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+            addView(quaVar, k1f.d(-2, -2.0f, 53, 8.0f, 5.33f, 55.0f, 0.0f));
+            addView(textView, k1f.d(-2, -2.0f, 53, 13.0f, 19.0f, 55.0f, 0.0f));
+            return;
+        }
+        addView(lf0Var, k1f.d(34, 34.0f, 19, 10.0f, 0.0f, 0.0f, 0.0f));
+        addView(quaVar, k1f.d(-2, -2.0f, 51, 55.0f, 5.33f, 8.0f, 0.0f));
+        addView(textView, k1f.d(-2, -2.0f, 51, 55.0f, 19.0f, 13.0f, 0.0f));
+    }
+
+    public final void a(TLObject tLObject, int i, boolean z) {
+        vb7 vb7Var;
+        this.h = tLObject;
+        om a = this.f.a(tLObject, nwb.x0(null, nwb.z9, false), false);
+        qua quaVar = this.c;
+        quaVar.i(a);
+        if (tLObject != null) {
+            zc0 zc0Var = this.e;
+            zc0Var.o(tLObject);
+            this.b.n(ws5.m(this.a, 1, tLObject), "50_50", zc0Var, tLObject);
+            quaVar.l(sx2.o(tLObject), false);
+        }
+        TextView textView = this.d;
+        if (i <= 0) {
+            textView.setVisibility(8);
+            quaVar.setTranslationY(bm.M(9.0f));
+            return;
+        }
+        if (z) {
+            vb7Var = r;
+        } else {
+            vb7Var = n;
+        }
+        textView.setText(TextUtils.concat(vb7Var.a(getContext(), null), kh6.O(i)));
+        textView.setVisibility(0);
+        quaVar.setTranslationY(0.0f);
     }
 
     @Override
-    public final void run() {
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(nwb.z9));
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TLRPC.User user;
+        if (i == dv7.r5) {
+            TLRPC.User user2 = (TLRPC.User) objArr[0];
+            TLObject tLObject = this.h;
+            if (tLObject instanceof TLRPC.User) {
+                user = (TLRPC.User) tLObject;
+            } else {
+                user = null;
+            }
+            if (user != null && user2 != null && user.id == user2.id) {
+                this.h = user2;
+                this.c.i(this.f.a(user2, nwb.x0(null, nwb.z9, false), true));
+            }
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.a.a();
+        dv7.f(this.a).b(this, dv7.r5);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.a.b();
+        dv7.f(this.a).n(this, dv7.r5);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        String a0 = kh6.a0("AccDescrPersonHasSeen", null, 2131754807, this.c.getText());
+        TextView textView = this.d;
+        if (textView.getVisibility() == 0) {
+            StringBuilder l = k10.l(a0, " ");
+            l.append((Object) textView.getText());
+            a0 = l.toString();
+        }
+        accessibilityNodeInfo.setText(a0);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
         boolean z;
-        Set set;
-        boolean z2;
-        boolean z3;
-        byte b = this.a;
-        boolean z4 = true;
-        qh7 qh7Var = this.b;
-        TLObject tLObject = this.c;
-        switch (b) {
-            case 0:
-                qh7Var.n2 = false;
-                SharedPreferences.Editor edit = qh7Var.Z3.edit();
-                edit.putBoolean("EnableContactJoined", tLObject instanceof TLRPC.TL_boolFalse);
-                edit.commit();
-                qh7Var.getUserConfig().U = true;
-                qh7Var.getUserConfig().u(false);
-                return;
-            case 1:
-                qh7Var.M0 = false;
-                ArrayList arrayList = qh7Var.O0;
-                arrayList.clear();
-                if (tLObject instanceof Vector) {
-                    arrayList.addAll(((Vector) tLObject).objects);
+        nab nabVar = this.f;
+        if (nabVar != null) {
+            try {
+                om omVar = nabVar.a;
+                if (omVar != null) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-                qh7Var.getNotificationCenter().k(190, new Object[0]);
-                return;
-            case 2:
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit2 = qh7Var.Z3.edit();
-                    if (tL_reactionsNotifySettings.messages_notify_from != null) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    edit2.putBoolean("EnableReactionsMessages", z);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom = tL_reactionsNotifySettings.messages_notify_from;
-                    if (reactionNotificationsFrom != null) {
-                        edit2.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    if (tL_reactionsNotifySettings.stories_notify_from == null) {
-                        z4 = false;
-                    }
-                    edit2.putBoolean("EnableReactionsStories", z4);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom2 = tL_reactionsNotifySettings.stories_notify_from;
-                    if (reactionNotificationsFrom2 != null) {
-                        edit2.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom2 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit2.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings.show_previews);
-                    qh7Var.getNotificationsController().h0.a(tL_reactionsNotifySettings.sound, edit2, 0L, 0L, 4);
-                    edit2.apply();
-                    qh7Var.getNotificationCenter().k(45, new Object[0]);
-                    return;
-                }
-                return;
-            case 3:
-                if (tLObject instanceof TL_account.contentSettings) {
-                    qh7Var.g5 = (TL_account.contentSettings) tLObject;
-                    qh7Var.f5 = System.currentTimeMillis();
-                }
-                qh7Var.d5 = false;
-                TL_account.contentSettings contentsettings = qh7Var.g5;
-                if (contentsettings != null && (set = qh7Var.N3) != null) {
-                    if (contentsettings.sensitive_enabled) {
-                        set.add("sensitive");
-                    } else {
-                        set.remove("sensitive");
-                    }
-                    SharedPreferences sharedPreferences = qh7Var.a4;
-                    if (sharedPreferences != null) {
-                        sharedPreferences.edit().putStringSet("ignoreRestrictionReasons", qh7Var.N3).apply();
-                    }
-                }
-                ArrayList arrayList2 = qh7Var.e5;
-                if (arrayList2 != null) {
-                    int size = arrayList2.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList2.get(i);
-                        i++;
-                        ((mkc) obj).a(qh7Var.g5);
-                    }
-                    qh7Var.e5.clear();
-                    qh7Var.e5 = null;
-                }
-                qh7Var.getNotificationCenter().k(248, new Object[0]);
-                return;
-            case 4:
-                TLRPC.TL_help_recentMeUrls tL_help_recentMeUrls = (TLRPC.TL_help_recentMeUrls) tLObject;
-                qh7Var.k4(tL_help_recentMeUrls.users, false);
-                qh7Var.d4(tL_help_recentMeUrls.chats, false);
-                ArrayList arrayList3 = qh7Var.s;
-                arrayList3.clear();
-                arrayList3.addAll(tL_help_recentMeUrls.urls);
-                qh7Var.getNotificationCenter().k(3, new Object[0]);
-                return;
-            case 5:
-                qh7Var.m2--;
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings2 = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit3 = qh7Var.Z3.edit();
-                    if (tL_reactionsNotifySettings2.messages_notify_from != null) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    edit3.putBoolean("EnableReactionsMessages", z2);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom3 = tL_reactionsNotifySettings2.messages_notify_from;
-                    if (reactionNotificationsFrom3 != null) {
-                        edit3.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom3 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    if (tL_reactionsNotifySettings2.stories_notify_from != null) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    edit3.putBoolean("EnableReactionsStories", z3);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom4 = tL_reactionsNotifySettings2.stories_notify_from;
-                    if (reactionNotificationsFrom4 != null) {
-                        edit3.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom4 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit3.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings2.show_previews);
-                    qh7Var.getNotificationsController().h0.a(tL_reactionsNotifySettings2.sound, edit3, 0L, 0L, 4);
-                    edit3.apply();
-                }
-                if (qh7Var.m2 == 0) {
-                    qh7Var.getUserConfig().T = true;
-                    qh7Var.getUserConfig().u(false);
-                    return;
-                }
-                return;
-            case 6:
-                if (tLObject instanceof Vector) {
-                    Vector vector = (Vector) tLObject;
-                    int size2 = vector.objects.size();
-                    int i2 = 0;
-                    while (true) {
-                        qh7 qh7Var2 = this.b;
-                        if (i2 < size2) {
-                            TLRPC.DialogPeer dialogPeer = (TLRPC.DialogPeer) vector.objects.get(i2);
-                            if (dialogPeer instanceof TLRPC.TL_dialogPeer) {
-                                TLRPC.Peer peer = ((TLRPC.TL_dialogPeer) dialogPeer).peer;
-                                long j = peer.user_id;
-                                if (j == 0) {
-                                    long j2 = peer.chat_id;
-                                    if (j2 != 0) {
-                                        j = -j2;
-                                    } else {
-                                        j = -peer.channel_id;
-                                    }
-                                }
-                                long j3 = j;
-                                qh7Var2.getMessagesStorage().I1(j3, true);
-                                TLRPC.Dialog dialog = (TLRPC.Dialog) qh7Var2.T.f(j3);
-                                if (dialog != null && !dialog.unread_mark) {
-                                    dialog.unread_mark = true;
-                                    if (dialog.unread_count == 0) {
-                                        qh7Var2.p2(j3, 0L, null);
-                                    }
-                                }
-                            }
-                            i2++;
-                        } else {
-                            qh7Var2.getUserConfig().x = true;
-                            qh7Var2.getUserConfig().u(false);
-                            qh7Var2.getNotificationCenter().k(2, 256);
-                            qh7Var2.Y1 = false;
-                            return;
+                if (z) {
+                    int x0 = nwb.x0(null, nwb.z9, false);
+                    Integer num = omVar.G;
+                    if (num != null && num.intValue() != x0) {
+                        omVar.k(Integer.valueOf(x0));
+                        qua quaVar = this.c;
+                        if (quaVar != null) {
+                            quaVar.invalidate();
                         }
                     }
-                } else {
-                    return;
                 }
-                break;
-            default:
-                qh7Var.Z3((TLRPC.Updates) tLObject, false);
-                return;
+            } catch (Exception e) {
+                mf4.g(e, true);
+            }
         }
     }
 }

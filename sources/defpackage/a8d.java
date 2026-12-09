@@ -1,11 +1,32 @@
 package defpackage;
-public final class a8d {
-    public static final ena c = new ena((byte) 17);
-    public final b8d a;
-    public final int b;
 
-    public a8d(b8d b8dVar, int i) {
-        this.a = b8dVar;
-        this.b = i;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public class a8d {
+    public final String a;
+    public final LinkedHashMap b;
+
+    public a8d(String str) {
+        if (w9f.a(str)) {
+            this.a = str;
+            this.b = new LinkedHashMap();
+            return;
+        }
+        jh6.j("'name' is not a valid token.");
+        throw null;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(this.a);
+        for (Map.Entry entry : this.b.entrySet()) {
+            sb.append("; ");
+            sb.append((String) entry.getKey());
+            String str = (String) entry.getValue();
+            if (str != null && str.length() != 0) {
+                sb.append("=");
+                sb.append(str);
+            }
+        }
+        return sb.toString();
     }
 }

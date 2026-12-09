@@ -1,22 +1,40 @@
 package defpackage;
-public final class skb implements s16 {
-    public static final skb a = new Object();
-    public static final lt8 b = new lt8("kotlin.String", kt8.f);
 
-    @Override
-    public final void b(f40 f40Var, Object obj) {
-        String str = (String) obj;
-        str.getClass();
-        f40Var.k(str);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class skb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ikb b;
+
+    public skb(ikb ikbVar, byte b) {
+        this.a = b;
+        this.b = ikbVar;
     }
 
     @Override
-    public final Object c(ktf ktfVar) {
-        return ktfVar.m();
-    }
-
-    @Override
-    public final tfa d() {
-        return b;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ikb ikbVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                zkb zkbVar = ikbVar.b;
+                nm9 nm9Var = zkbVar.u1;
+                if (nm9Var != null) {
+                    nm9Var.b();
+                    zkbVar.w.removeView(zkbVar.u1);
+                }
+                zkbVar.u1 = null;
+                zkbVar.U();
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                nm9 nm9Var2 = ikbVar.b.u1;
+                if (nm9Var2 != null) {
+                    nm9Var2.a(true);
+                    return;
+                }
+                return;
+        }
     }
 }

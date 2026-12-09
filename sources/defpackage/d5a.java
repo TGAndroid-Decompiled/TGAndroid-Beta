@@ -1,63 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.transition.Fade;
-import android.transition.TransitionValues;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.SecretMediaViewer;
-public final class d5a extends Fade {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final SecretMediaViewer d;
+import android.app.Activity;
+public final class d5a extends zn3 {
+    public final bm3 J0;
+    public final Activity K0;
+    public final il3 L0;
 
-    public d5a(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
-        super(1);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = secretMediaViewer;
-                this.b = z;
-                this.c = z2;
-                super(2);
-                return;
-            default:
-                this.d = secretMediaViewer;
-                this.b = z;
-                this.c = z2;
-                return;
-        }
+    public d5a(il3 il3Var, Activity activity, bm3 bm3Var, int i, int i2, je3 je3Var, boolean z, bm3 bm3Var2, Activity activity2) {
+        super(activity, bm3Var, i, i2, je3Var, z);
+        this.L0 = il3Var;
+        this.J0 = bm3Var2;
+        this.K0 = activity2;
     }
 
     @Override
-    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 0:
-                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-                if (this.b && !this.c && view == this.d.Y) {
-                    onAppear.addListener(new g59(this, (byte) 10));
-                    ((ObjectAnimator) onAppear).addUpdateListener(new n49(this, (byte) 21));
-                }
-                return onAppear;
-            default:
-                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+    public final void f() {
+        t3a t3aVar;
+        int i = this.C0;
+        super.f();
+        il3 il3Var = this.L0;
+        if (!il3Var.L0 && (t3aVar = il3Var.b0) != null) {
+            t3aVar.z0(0);
+            il3Var.L0 = true;
         }
-    }
-
-    @Override
-    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 1:
-                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-                if (!this.b && this.c && view == this.d.Y) {
-                    onDisappear.addListener(new g59(this, (byte) 11));
-                    ((ObjectAnimator) onDisappear).addUpdateListener(new n49(this, (byte) 22));
-                }
-                return onDisappear;
-            default:
-                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+        if (b() != 0 || i == 0 || this.E0 > 0) {
+            return;
         }
+        il3Var.c0.e(false, false);
     }
 }

@@ -1,42 +1,100 @@
 package defpackage;
 
-import android.graphics.RectF;
 import android.view.View;
-import org.telegram.ui.ProfileActivity;
 public final class xe implements View.OnClickListener {
     public final byte a;
-    public final ni2[] b;
+    public final boolean[] b;
 
-    public xe(ni2[] ni2VarArr, byte b) {
+    public xe(boolean[] zArr, byte b) {
         this.a = b;
-        this.b = ni2VarArr;
+        this.b = zArr;
     }
 
     @Override
     public final void onClick(View view) {
         byte b = this.a;
-        ni2[] ni2VarArr = this.b;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                Integer num = (Integer) view.getTag();
-                ni2VarArr[num.intValue()].c(!ni2VarArr[num.intValue()].b(), true);
+                boolean z = !zArr[0];
+                zArr[0] = z;
+                ((ri2) view).c(z, true);
                 return;
             case 1:
-                Integer num2 = (Integer) view.getTag();
-                ni2VarArr[num2.intValue()].c(!ni2VarArr[num2.intValue()].b(), true);
+                boolean z2 = !zArr[0];
+                zArr[0] = z2;
+                ((ri2) view).c(z2, true);
                 return;
             case 2:
-                Integer num3 = (Integer) view.getTag();
-                ni2VarArr[num3.intValue()].c(!ni2VarArr[num3.intValue()].b(), true);
+                boolean z3 = !zArr[0];
+                zArr[0] = z3;
+                ((ri2) view).c(z3, true);
                 return;
             case 3:
-                ni2 ni2Var = ni2VarArr[0];
-                ni2Var.c(!ni2Var.b(), true);
+                boolean z4 = !zArr[0];
+                zArr[0] = z4;
+                ((ri2) view).c(z4, true);
+                return;
+            case 4:
+                boolean z5 = !zArr[0];
+                zArr[0] = z5;
+                ((ri2) view).c(z5, true);
+                return;
+            case 5:
+                boolean z6 = !zArr[0];
+                zArr[0] = z6;
+                ((ri2) view).c(z6, true);
+                return;
+            case 6:
+                boolean z7 = !zArr[0];
+                zArr[0] = z7;
+                ((ri2) view).c(z7, true);
+                return;
+            case 7:
+                boolean z8 = !zArr[1];
+                zArr[1] = z8;
+                ((ri2) view).c(z8, true);
+                return;
+            case 8:
+                boolean z9 = !zArr[0];
+                zArr[0] = z9;
+                ((ri2) view).c(z9, true);
+                return;
+            case 9:
+                boolean z10 = !zArr[0];
+                zArr[0] = z10;
+                ((ri2) view).c(z10, true);
+                return;
+            case 10:
+                boolean z11 = !zArr[0];
+                zArr[0] = z11;
+                ((ri2) view).c(z11, true);
+                return;
+            case 11:
+                if (view.isEnabled()) {
+                    boolean z12 = !zArr[0];
+                    zArr[0] = z12;
+                    ((ri2) view).c(z12, true);
+                    return;
+                }
+                return;
+            case 12:
+                boolean z13 = !zArr[0];
+                zArr[0] = z13;
+                ((ri2) view).c(z13, true);
+                return;
+            case 13:
+                if (view.isEnabled()) {
+                    boolean z14 = !zArr[0];
+                    zArr[0] = z14;
+                    ((ri2) view).c(z14, true);
+                    return;
+                }
                 return;
             default:
-                RectF rectF = ProfileActivity.s7;
-                ni2 ni2Var2 = ni2VarArr[0];
-                ni2Var2.c(!ni2Var2.b(), true);
+                boolean z15 = !zArr[0];
+                zArr[0] = z15;
+                ((ri2) view).c(z15, true);
                 return;
         }
     }

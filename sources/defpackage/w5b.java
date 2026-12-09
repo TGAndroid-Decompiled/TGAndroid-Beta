@@ -1,40 +1,46 @@
 package defpackage;
-
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class w5b implements View.OnClickListener {
+public final class w5b implements ab4, ysa {
     public final byte a;
-    public final p6b b;
+    public final y7b b;
 
-    public w5b(p6b p6bVar, byte b) {
+    public w5b(y7b y7bVar, byte b) {
         this.a = b;
-        this.b = p6bVar;
+        this.b = y7bVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        e Q;
-        e Q2;
+    public final void D(float f, int i) {
         byte b = this.a;
-        p6b p6bVar = this.b;
+    }
+
+    @Override
+    public final int b() {
+        return this.b.b0;
+    }
+
+    @Override
+    public final void t(int i, float f, float f2, bb4 bb4Var) {
+        byte b = this.a;
+        y7b y7bVar = this.b;
         switch (b) {
             case 0:
-                if (p6bVar.e > 0 && (Q = LaunchActivity.Q()) != 0) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    Q.showAsSheet(new c7b(), obj);
-                    return;
-                }
+                y7bVar.s1();
+                return;
+            case 1:
+                y7bVar.s1();
                 return;
             default:
-                if (p6bVar.e > 0 && (Q2 = LaunchActivity.Q()) != 0) {
-                    ?? obj2 = new Object();
-                    obj2.a = true;
-                    Q2.showAsSheet(new c7b(), obj2);
-                    return;
-                }
+                y7bVar.X.setAlpha(f);
                 return;
         }
+    }
+
+    private final void a(float f, int i) {
+    }
+
+    private final void c(float f, int i) {
+    }
+
+    private final void d(float f, int i) {
     }
 }

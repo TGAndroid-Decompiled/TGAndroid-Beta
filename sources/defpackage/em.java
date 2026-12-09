@@ -1,56 +1,103 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class em implements Runnable {
-    public final byte a;
-    public final fm b;
-    public final ArrayList c;
-    public final TLObject d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Picture;
+import android.text.TextUtils;
+public abstract class em extends dc6 implements ab4 {
+    public final bb4 R0;
+    public Picture S0;
+    public float T0;
+    public int U0;
+    public Paint V0;
 
-    public em(fm fmVar, ArrayList arrayList, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = fmVar;
-        this.c = arrayList;
-        this.d = tLObject;
+    public em(Context context) {
+        super(context);
+        this.R0 = new bb4(0, this, t63.h, 320L, 1.0f);
+        this.U0 = 0;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.d;
-        ArrayList arrayList = this.c;
-        fm fmVar = this.b;
-        switch (b) {
-            case 0:
-                ul.e3(new em(fmVar, arrayList, tLObject, (byte) 1));
-                return;
-            default:
-                int i = fmVar.e;
-                HashSet hashSet = new HashSet(arrayList);
-                if (tLObject instanceof Vector) {
-                    ArrayList arrayList2 = ((Vector) tLObject).objects;
-                    gk7.a0(i).a.b(new bm(fmVar, arrayList2, (byte) 1));
-                    fmVar.d(arrayList2);
-                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                        if (arrayList2.get(i2) instanceof TLRPC.Document) {
-                            hashSet.remove(Long.valueOf(((TLRPC.Document) arrayList2.get(i2)).id));
-                        }
-                    }
-                    if (!hashSet.isEmpty()) {
-                        ArrayList<Long> arrayList3 = new ArrayList<>(hashSet);
-                        TLRPC.TL_messages_getCustomEmojiDocuments tL_messages_getCustomEmojiDocuments = new TLRPC.TL_messages_getCustomEmojiDocuments();
-                        tL_messages_getCustomEmojiDocuments.document_id = arrayList3;
-                        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCustomEmojiDocuments, new dm(fmVar, arrayList3, (byte) 0));
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void D(float f, int i) {
+        if (f == 1.0f) {
+            if (this.S0 != null) {
+                this.S0 = null;
+                super.setLayerType(this.U0, this.V0);
+            }
+            invalidate();
+        }
+    }
+
+    @Override
+    public int getLayerType() {
+        return this.U0;
+    }
+
+    public final void n(Canvas canvas, float f, float f2) {
+        if (f >= 1.0f && f2 == 0.0f) {
+            super.onDraw(canvas);
+            return;
+        }
+        canvas.save();
+        canvas.translate(0.0f, f2);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (f * 255.0f));
+        super.onDraw(canvas);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    public final boolean o(CharSequence charSequence, boolean z) {
+        CharSequence text = getText();
+        if (TextUtils.equals(text, charSequence)) {
+            return l(charSequence, false);
+        }
+        bb4 bb4Var = this.R0;
+        if (z && isAttachedToWindow() && isLaidOut() && getVisibility() == 0 && getAlpha() > 0.0f && getWidth() > 0 && getHeight() > 0 && !TextUtils.isEmpty(text)) {
+            Picture picture = new Picture();
+            n(picture.beginRecording(getWidth(), getHeight()), 1.0f, 0.0f);
+            picture.endRecording();
+            bb4Var.c(0.0f);
+            this.S0 = picture;
+            this.T0 = getTranslationX();
+            super.setLayerType(0, null);
+            bb4Var.a(1.0f);
+        } else {
+            bb4Var.c(1.0f);
+            if (this.S0 != null) {
+                this.S0 = null;
+                super.setLayerType(this.U0, this.V0);
+            }
+            invalidate();
+        }
+        invalidate();
+        return l(charSequence, false);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.S0 == null) {
+            super.onDraw(canvas);
+            return;
+        }
+        float f = this.R0.f;
+        int M = bm.M(6.0f);
+        canvas.save();
+        canvas.translate(this.T0 - getTranslationX(), (-M) * f);
+        float f2 = 1.0f - f;
+        canvas.saveLayerAlpha(0.0f, 0.0f, this.S0.getWidth(), this.S0.getHeight(), (int) (255.0f * f2));
+        canvas.drawPicture(this.S0);
+        canvas.restore();
+        canvas.restore();
+        n(canvas, f, M * f2);
+    }
+
+    @Override
+    public final void setLayerType(int i, Paint paint) {
+        this.U0 = i;
+        this.V0 = paint;
+        if (this.S0 == null) {
+            super.setLayerType(i, paint);
         }
     }
 }

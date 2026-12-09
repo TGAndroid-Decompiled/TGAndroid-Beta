@@ -1,17 +1,11 @@
 package defpackage;
-public final class j2e implements nx7 {
-    public static final j2e a = new Object();
-
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)));
+public abstract class j2e {
+    public void b() {
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public void c(pk0 pk0Var) {
+    }
+
+    public void a(int i, CharSequence charSequence) {
     }
 }

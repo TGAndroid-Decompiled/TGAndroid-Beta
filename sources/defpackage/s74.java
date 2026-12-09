@@ -1,30 +1,16 @@
 package defpackage;
+public enum s74 implements dy7 {
+    EVENT_TYPE_UNKNOWN(0),
+    SESSION_START(1);
+    
+    public final boolean a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class s74 extends c4 {
-    public static final Parcelable.Creator<s74> CREATOR = new mtd((byte) 19);
-    public String a;
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof s74) {
-            return o3f.a(this.a, ((s74) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    s74(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.l(parcel, 1, this.a);
-        u6f.s(parcel, r);
+    public final int a() {
+        return this.a ? 1 : 0;
     }
 }

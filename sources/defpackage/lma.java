@@ -1,103 +1,171 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.content.Context;
 import android.view.View;
-import java.util.HashSet;
-import java.util.Random;
-public final class lma extends View implements kvb {
-    public Random a;
-    public Paint b;
-    public Paint c;
-    public Paint d;
-    public Paint e;
-    public float f;
-    public float h;
-    public float n;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+public final class lma extends gf9 {
+    public final Context c;
+    public boolean d;
+    public boolean e;
+    public ArrayList f;
+    public final nma h;
+
+    public lma(nma nmaVar, Context context) {
+        this.h = nmaVar;
+        this.c = context;
+    }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        Paint paint = this.c;
-        Paint paint2 = this.b;
-        super.onDraw(canvas);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
-        float f3 = 3.0f;
-        int measuredWidth = (getMeasuredWidth() / 2) - ul.M(3.0f);
-        int M = ul.M(1.0f) + ((ul.M(1.0f) + measuredWidth) * 7);
-        n63 n63Var = n63.g;
-        float f4 = this.f;
-        if (f4 > 0.4f) {
-            f = (f4 - 0.4f) / 0.6f;
+    public final boolean D(ig9 ig9Var) {
+        if (ig9Var.f != 1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final TLRPC.TL_forumTopic E(int i) {
+        int i2 = i - 1;
+        if (this.d) {
+            i2 = i - 2;
+        }
+        ArrayList arrayList = this.f;
+        if (arrayList != null && i2 >= 0 && i2 < arrayList.size()) {
+            return (TLRPC.TL_forumTopic) this.f.get(i2);
+        }
+        return null;
+    }
+
+    @Override
+    public final int b() {
+        int i;
+        ArrayList arrayList = this.f;
+        if (arrayList != null) {
+            i = arrayList.size() + 1;
         } else {
-            f = 0.0f;
+            i = 0;
         }
-        float interpolation = n63Var.getInterpolation(f);
-        float f5 = (this.n * interpolation) + ((1.0f - interpolation) * this.h);
-        canvas.save();
-        canvas.translate(0.0f, (-to9.f(4.0f, getMeasuredHeight(), M)) * f5);
-        int i = 0;
-        for (int i2 = 7; i < i2; i2 = 7) {
-            int M2 = ((ul.M(1.0f) + measuredWidth) * i) + ul.M(f3);
-            RectF rectF = ul.P;
-            float f6 = M2;
-            float f7 = M2 + measuredWidth;
-            rectF.set(0.0f, f6, measuredWidth, f7);
-            canvas.drawRoundRect(rectF, ul.M(2.0f), ul.M(2.0f), paint2);
-            rectF.set(ul.M(1.0f) + measuredWidth, f6, to9.w(1.0f, measuredWidth, measuredWidth), f7);
-            canvas.drawRoundRect(rectF, ul.M(2.0f), ul.M(2.0f), paint2);
-            i++;
-            f3 = f3;
+        return i + (this.d ? 1 : 0);
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 1;
         }
-        float f8 = f3;
-        canvas.restore();
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), ul.M(4.0f), this.d);
-        canvas.translate(0.0f, getMeasuredHeight() - ul.M(4.0f));
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), ul.M(4.0f), this.e);
-        canvas.restore();
-        float measuredHeight = ((getMeasuredHeight() - ul.M(21.0f)) * f5) + ul.M(f8);
-        RectF rectF2 = ul.P;
-        rectF2.set(getMeasuredWidth() - ul.M(f8), measuredHeight, getMeasuredWidth(), ul.M(15.0f) + measuredHeight);
-        canvas.drawRoundRect(rectF2, ul.M(1.5f), ul.M(1.5f), paint);
-        float centerY = rectF2.centerY();
-        float M3 = ul.M(0.5f) + measuredWidth;
-        rectF2.set(M3 - ul.M(8.0f), centerY - ul.M(f8), M3 + ul.M(8.0f), centerY + ul.M(f8));
-        canvas.drawRoundRect(rectF2, ul.M(f8), ul.M(f8), paint);
-        float f9 = this.f + 0.016f;
-        this.f = f9;
-        if (f9 > 1.0f) {
-            this.h = this.n;
-            float abs = Math.abs(this.a.nextInt() % 1001) / 1000.0f;
-            this.n = abs;
-            if (abs > this.h) {
-                f2 = abs + 0.3f;
-                this.n = f2;
-            } else {
-                f2 = abs - 0.3f;
-                this.n = f2;
+        return 0;
+    }
+
+    @Override
+    public final void t(ig9 ig9Var, int i) {
+        boolean z;
+        long j;
+        int M;
+        if (ig9Var.f == 0) {
+            wma wmaVar = (wma) ig9Var.a;
+            if (i == 1 && this.d) {
+                wmaVar.setAsNewBotForumTopic(this.e);
+            } else if (this.f != null) {
+                TLRPC.TL_forumTopic E = E(i);
+                nma nmaVar = this.h;
+                TLRPC.Dialog dialog = nmaVar.t2;
+                if (E != null && nmaVar.L1.h(E.id) >= 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                oma omaVar = wmaVar.b;
+                int i2 = wmaVar.f;
+                lf0 lf0Var = wmaVar.a;
+                TextView textView = wmaVar.c;
+                if (dialog != null) {
+                    TLRPC.Chat M0 = xi7.s1(i2).M0(Long.valueOf(-dialog.id));
+                    String str = "";
+                    if (dialog.id > 0) {
+                        textView.setText(E.title);
+                        j = 0;
+                    } else if (M0 != null) {
+                        if (M0.monoforum) {
+                            j = 0;
+                            textView.setText(xi7.s1(i2).A1(gi3.n(E.from_id), false));
+                        } else {
+                            j = 0;
+                            textView.setText(E.title);
+                        }
+                    } else {
+                        j = 0;
+                        textView.setText("");
+                    }
+                    if (we2.p0(M0)) {
+                        lf0Var.setAnimatedEmojiDrawable(null);
+                        lf0Var.setImageDrawable(null);
+                        long n = gi3.n(E.from_id);
+                        if (gi3.D(n)) {
+                            TLRPC.User X1 = xi7.s1(i2).X1(Long.valueOf(n));
+                            lxb.X(textView, nwb.j5, wmaVar.h);
+                            omaVar.q(X1);
+                            if (X1 != null) {
+                                textView.setText(sx2.m(0, X1.first_name, X1.last_name));
+                            } else {
+                                textView.setText("");
+                            }
+                            lf0Var.g(X1, omaVar);
+                            lf0Var.setRoundRadius(bm.M(28.0f));
+                        } else {
+                            TLRPC.Chat M02 = xi7.s1(i2).M0(Long.valueOf(n));
+                            if (M02 != null) {
+                                textView.setText(M02.title);
+                            } else {
+                                textView.setText("");
+                            }
+                            omaVar.p(M02);
+                            lf0Var.g(M0, omaVar);
+                        }
+                    } else if (E.icon_emoji_id != j) {
+                        lf0Var.setImageDrawable(null);
+                        lf0Var.setAnimatedEmojiDrawable(new qm(13, njc.t0, E.icon_emoji_id));
+                    } else {
+                        lf0Var.setAnimatedEmojiDrawable(null);
+                        yr4 yr4Var = new yr4(E.icon_color);
+                        l86 l86Var = new l86(1, null);
+                        String upperCase = E.title.trim().toUpperCase();
+                        if (upperCase.length() >= 1) {
+                            str = upperCase.substring(0, 1);
+                        }
+                        l86Var.a(str);
+                        l86Var.i = 1.8f;
+                        zo2 zo2Var = new zo2(yr4Var, l86Var, 0, 0);
+                        zo2Var.x = true;
+                        lf0Var.setImageDrawable(zo2Var);
+                    }
+                    if (M0 != null && M0.forum && !z) {
+                        M = bm.M(16.0f);
+                    } else {
+                        M = bm.M(28.0f);
+                    }
+                    lf0Var.setRoundRadius(M);
+                    wmaVar.d = dialog.id;
+                    wmaVar.e = E.id;
+                }
             }
-            this.n = Math.max(0.0f, Math.min(1.0f, f2));
-            this.f = 0.0f;
-        }
-        invalidate();
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            Paint paint = this.b;
-            int i = svb.gg;
-            paint.setColor(qo2.o(svb.x0(null, i, false), 76));
-            this.c.setColor(svb.x0(null, i, false));
-            invalidate();
-        } catch (Exception e) {
-            if4.g(e, true);
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        View view;
+        Context context = this.c;
+        if (i != 0 && i != 2) {
+            view = new View(context);
+            view.setLayoutParams(new uf9(-1, a.getCurrentActionBarHeight()));
+        } else {
+            wma wmaVar = new wma(context, this.h.H0);
+            wmaVar.setLayoutParams(new uf9(-1, bm.M(100.0f)));
+            view = wmaVar;
+        }
+        return new ig9(view);
     }
 }

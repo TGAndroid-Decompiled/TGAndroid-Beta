@@ -1,23 +1,16 @@
 package defpackage;
 
-import android.content.Context;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class fz1 extends kb7 {
-    public final kvc E0;
-    public final ChatActivityEnterView F0;
+public final class fz1 implements View.OnKeyListener {
+    public final ChatActivityEnterView a;
 
-    public fz1(ChatActivityEnterView chatActivityEnterView, Context context, nvb nvbVar, kvc kvcVar) {
-        super(context, nvbVar);
-        this.F0 = chatActivityEnterView;
-        this.E0 = kvcVar;
+    public fz1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
     @Override
-    public final void m(long j) {
-        this.F0.setEffectId(j);
-        kvc kvcVar = this.E0;
-        if (kvcVar != null) {
-            kvcVar.invalidate();
-        }
+    public final boolean onKey(android.view.View r5, int r6, android.view.KeyEvent r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fz1.onKey(android.view.View, int, android.view.KeyEvent):boolean");
     }
 }

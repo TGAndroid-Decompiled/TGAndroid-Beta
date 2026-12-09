@@ -1,60 +1,38 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public abstract class i25 extends Drawable {
-    public final Rect a = new Rect();
-    public k35 b = t25.f();
-    public int c = 255;
-    public float d;
-    public float e;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class i25 implements glc {
+    public final byte a;
+    public final e b;
 
-    public abstract void a();
-
-    public void b(Rect rect) {
-        rect.set(getBounds());
+    public i25(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
-
-    public int c() {
-        return 0;
-    }
-
-    public int d() {
-        return 0;
-    }
-
-    public abstract boolean e();
-
-    public abstract void f(int i);
-
-    public abstract void g(k35 k35Var);
 
     @Override
-    public final int getAlpha() {
-        return this.c;
-    }
-
-    public final void i(float f, float f2) {
-        if (this.d == f && this.e == f2) {
-            return;
+    public final void a(Object obj) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                ?? obj2 = new Object();
+                obj2.a = true;
+                eVar.showAsSheet((e) obj, obj2);
+                return;
+            default:
+                Long l = (Long) obj;
+                if (!eVar.isFinished) {
+                    if (l != null && l.longValue() != Long.MAX_VALUE) {
+                        eVar.presentFragment(ProfileActivity.a3(l.longValue()), true);
+                        return;
+                    } else {
+                        bm.f3(new lm6((byte) 18));
+                        return;
+                    }
+                }
+                return;
         }
-        this.d = f;
-        this.e = f2;
-        h();
-    }
-
-    public abstract boolean j();
-
-    @Override
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            f(i);
-        }
-    }
-
-    public abstract void updateColors();
-
-    public void h() {
     }
 }

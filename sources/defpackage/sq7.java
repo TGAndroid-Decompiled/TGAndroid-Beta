@@ -1,92 +1,106 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.HashSet;
+import android.widget.FrameLayout;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class sq7 implements mkc {
-    public final byte a;
-    public final rr7 b;
+public final class sq7 extends FrameLayout {
+    public final gn a;
+    public final Paint b;
+    private final Path c;
+    public float d;
+    public final uq7 e;
 
-    public sq7(rr7 rr7Var, byte b) {
-        this.a = b;
-        this.b = rr7Var;
+    public sq7(uq7 uq7Var, Context context) {
+        super(context);
+        this.e = uq7Var;
+        this.a = new gn(250L, this, t63.h);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Path();
+        setWillNotDraw(false);
+        paint.setColor(nwb.w0(nwb.h5, uq7Var.H0));
     }
 
     @Override
-    public final void a(Object obj) {
-        mr7 mr7Var;
-        byte b = this.a;
-        rr7 rr7Var = this.b;
-        switch (b) {
-            case 0:
-                if (((Boolean) obj).booleanValue() && !rr7Var.h) {
-                    ul.f3(new rq7(rr7Var, (byte) 5), 420L);
-                    return;
-                }
-                return;
-            case 1:
-                if (((Boolean) obj).booleanValue() && !rr7Var.h) {
-                    ul.f3(new rq7(rr7Var, (byte) 5), 420L);
-                    rr7Var.q1(1, true);
-                    return;
-                }
-                return;
-            case 2:
-                Integer num = (Integer) obj;
-                num.getClass();
-                HashSet hashSet = rr7Var.d;
-                if (!rr7Var.f) {
-                    if (!hashSet.remove(num)) {
-                        hashSet.add(num);
-                    }
-                    rr7Var.V1(rr7Var.b[0]);
-                    rr7Var.W1(true);
-                    return;
-                }
-                return;
-            case 3:
-                rr7Var.m1((String) obj);
-                return;
-            case 4:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-                if (tL_error != null && "HIDDEN_CHANNELS_LIMIT".equals(tL_error.text) && !rr7Var.h) {
-                    gu2.u(null, 2131747981, h41.b0(rr7Var), 2131624012, 36);
-                    return;
-                }
-                return;
-            case 5:
-                rr7Var.getClass();
-                Integer z = Utilities.z((String) obj);
-                HashSet hashSet2 = rr7Var.j0;
-                if (!hashSet2.remove(z)) {
-                    hashSet2.add(z);
-                }
-                rr7Var.V1(rr7Var.b[1]);
-                rr7Var.W1(true);
-                return;
-            case 6:
-                TLRPC.Message message = (TLRPC.Message) obj;
-                if (!rr7Var.h && (mr7Var = rr7Var.b[0].g) != null) {
-                    for (int i = 0; i < mr7Var.getChildCount(); i++) {
-                        View childAt = mr7Var.getChildAt(i);
-                        if (childAt instanceof mc4) {
-                            mc4 mc4Var = (mc4) childAt;
-                            if (mc4Var.getMessage() != null && mc4Var.getMessage().k == message) {
-                                mc4Var.D(true);
-                            }
-                        }
-                    }
-                    return;
-                }
-                return;
-            default:
-                HashSet hashSet3 = rr7Var.r0;
-                hashSet3.clear();
-                hashSet3.addAll((HashSet) obj);
-                rr7Var.V1(rr7Var.b[0]);
-                rr7Var.W1(true);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        int w0;
+        float f;
+        uq7 uq7Var = this.e;
+        Integer num = uq7Var.l1;
+        if (num != null) {
+            w0 = num.intValue();
+        } else {
+            w0 = nwb.w0(nwb.h5, uq7Var.H0);
         }
+        Paint paint = this.b;
+        paint.setColor(w0);
+        View[] viewPages = uq7Var.h1.getViewPages();
+        float f2 = 0.0f;
+        this.d = 0.0f;
+        for (View view : viewPages) {
+            if (view != null) {
+                float i = Utilities.i(1.0f - Math.abs(view.getTranslationX() / Math.max(1, view.getMeasuredWidth())), 1.0f, 0.0f);
+                float f3 = this.d;
+                if (view instanceof tq7) {
+                    tq7 tq7Var = (tq7) view;
+                    f = Math.max(0.0f, tq7Var.getHeight() - tq7Var.a.getMeasuredHeight());
+                } else {
+                    f = 0.0f;
+                }
+                this.d = (f * i) + f3;
+                view.getVisibility();
+            }
+        }
+        if (this.d <= bm.m) {
+            f2 = 1.0f;
+        }
+        float e = this.a.e(false, f2);
+        float max = Math.max(bm.m, this.d) - (bm.m * e);
+        this.d = max;
+        RectF rectF = bm.P;
+        rectF.set(uq7Var.s0, max, getWidth() - uq7Var.s0, bm.M(8.0f) + getHeight());
+        float X1 = bm.X1(e, bm.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, X1, X1, paint);
+        if (uq7Var.E != null) {
+            uq7Var.E.setTranslationY(Math.max((uq7Var.b.getY() + this.d) + uq7Var.r0, uq7Var.E.getHeight() + (bm.M(56.0f) + bm.m)) - uq7Var.E.getBottom());
+        }
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, X1, X1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.d) {
+            this.e.dismiss();
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        uq7 uq7Var = this.e;
+        FrameLayout frameLayout = uq7Var.k1;
+        if (frameLayout != null) {
+            frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), 0);
+            i3 = uq7Var.k1.getMeasuredHeight();
+        } else {
+            i3 = 0;
+        }
+        uq7Var.h1.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - i3), 1073741824));
+        setMeasuredDimension(size, size2);
     }
 }

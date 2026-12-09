@@ -1,27 +1,29 @@
 package defpackage;
-public enum f4c extends m4c {
+public enum f4c extends g5c {
     public f4c() {
-        super("AfterDoctypeSystemIdentifier", 64);
+        super("Comment", 46);
     }
 
     @Override
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        char d = pl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            h2c h2cVar = m4c.a;
-            if (d != '>') {
-                if (d != 65535) {
-                    w1cVar.m(this);
-                    w1cVar.c = m4c.D0;
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        g2c g2cVar = q2cVar.n;
+        char i = ul1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != 65535) {
+                    g2cVar.e.append(ul1Var.g('-', 0));
                     return;
                 }
-                w1cVar.l(this);
-                w1cVar.j();
-                w1cVar.c = h2cVar;
+                q2cVar.l(this);
+                q2cVar.i();
+                q2cVar.c = g5c.a;
                 return;
             }
-            w1cVar.j();
-            w1cVar.c = h2cVar;
+            q2cVar.a(g5c.l0);
+            return;
         }
+        q2cVar.m(this);
+        ul1Var.a();
+        g2cVar.e.append((char) 65533);
     }
 }

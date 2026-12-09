@@ -1,50 +1,50 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.SurfaceView;
+import android.animation.AnimatorSet;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.ImageView;
 import org.telegram.ui.PhotoViewer;
-public final class ni8 extends AnimatorListenerAdapter {
-    public final byte a;
+public final class ni8 implements Runnable {
+    public final PhotoViewer a;
     public final View b;
-    public final PhotoViewer c;
+    public final rj8 c;
+    public final float d;
+    public final float e;
+    public final AnimatorSet f;
 
-    public ni8(PhotoViewer photoViewer, View view, byte b) {
-        this.a = b;
-        this.c = photoViewer;
+    public ni8(PhotoViewer photoViewer, View view, rj8 rj8Var, float f, float f2, AnimatorSet animatorSet) {
+        this.a = photoViewer;
         this.b = view;
+        this.c = rj8Var;
+        this.d = f;
+        this.e = f2;
+        this.f = animatorSet;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
+    public final void run() {
+        Drawable[] drawableArr = PhotoViewer.f9;
         View view = this.b;
-        PhotoViewer photoViewer = this.c;
-        switch (b) {
-            case 0:
-                photoViewer.B3 = false;
-                photoViewer.i4.run();
-                ul.f3(new b58(this, view, (byte) 23), 100L);
-                return;
-            default:
-                photoViewer.B3 = false;
-                view.setOutlineProvider(null);
-                ImageView imageView = photoViewer.x3;
-                if (imageView != null) {
-                    imageView.setOutlineProvider(null);
-                }
-                rj8 rj8Var = photoViewer.F2;
-                if (rj8Var != null) {
-                    rj8Var.setOutlineProvider(null);
-                }
-                SurfaceView surfaceView = photoViewer.D2;
-                if (surfaceView != null) {
-                    surfaceView.setVisibility(0);
-                    return;
-                }
-                return;
+        rj8 rj8Var = this.c;
+        view.setOutlineProvider(rj8Var);
+        view.setClipToOutline(true);
+        PhotoViewer photoViewer = this.a;
+        photoViewer.x3.setOutlineProvider(rj8Var);
+        photoViewer.x3.setClipToOutline(true);
+        yk8 yk8Var = photoViewer.F2;
+        if (yk8Var != null) {
+            yk8Var.setOutlineProvider(rj8Var);
+            photoViewer.F2.setClipToOutline(true);
         }
+        photoViewer.x3.setTranslationY(this.d);
+        float f = this.e;
+        view.setTranslationY(f);
+        yk8 yk8Var2 = photoViewer.F2;
+        if (yk8Var2 != null) {
+            yk8Var2.setTranslationY(f);
+        }
+        photoViewer.X5 = 0.0f;
+        photoViewer.f0.invalidate();
+        this.f.start();
     }
 }

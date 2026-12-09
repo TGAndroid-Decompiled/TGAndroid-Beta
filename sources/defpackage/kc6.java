@@ -1,130 +1,88 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.animation.AccelerateInterpolator;
-import android.view.animation.AnimationUtils;
-public final class kc6 implements View.OnTouchListener {
-    public static final int H = ViewConfiguration.getTapTimeout();
-    public boolean E;
-    public boolean F;
-    public final cu3 G;
-    public final s80 a;
-    public final AccelerateInterpolator b;
-    public final cu3 c;
-    public p1 d;
-    public final float[] e;
-    public final float[] f;
-    public final int h;
-    public final float[] n;
-    public final float[] r;
-    public final float[] s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+public final class kc6 extends q64 {
+    public final Paint n;
+    private Path r;
 
-    public kc6(cu3 cu3Var) {
-        ?? obj = new Object();
-        obj.d = Long.MIN_VALUE;
-        obj.f = -1L;
-        obj.e = 0L;
-        this.a = obj;
-        this.b = new AccelerateInterpolator();
-        float[] fArr = {0.0f, 0.0f};
-        this.e = fArr;
-        float[] fArr2 = {Float.MAX_VALUE, Float.MAX_VALUE};
-        this.f = fArr2;
-        float[] fArr3 = {0.0f, 0.0f};
-        this.n = fArr3;
-        float[] fArr4 = {0.0f, 0.0f};
-        this.r = fArr4;
-        float[] fArr5 = {Float.MAX_VALUE, Float.MAX_VALUE};
-        this.s = fArr5;
-        this.c = cu3Var;
-        float f = Resources.getSystem().getDisplayMetrics().density;
-        float f2 = ((int) ((1575.0f * f) + 0.5f)) / 1000.0f;
-        fArr5[0] = f2;
-        fArr5[1] = f2;
-        float f3 = ((int) ((f * 315.0f) + 0.5f)) / 1000.0f;
-        fArr4[0] = f3;
-        fArr4[1] = f3;
-        fArr2[0] = Float.MAX_VALUE;
-        fArr2[1] = Float.MAX_VALUE;
-        fArr[0] = 0.2f;
-        fArr[1] = 0.2f;
-        fArr3[0] = 0.001f;
-        fArr3[1] = 0.001f;
-        this.h = H;
-        obj.a = (short) 500;
-        obj.b = (short) 500;
-        this.G = cu3Var;
-    }
-
-    public static float b(float f, float f2, float f3) {
-        if (f > f3) {
-            return f3;
-        }
-        if (f < f2) {
-            return f2;
-        }
-        return f;
-    }
-
-    public final float a(float r4, float r5, float r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kc6.a(float, float, float, int):float");
-    }
-
-    public final float c(float f, float f2) {
-        if (f2 != 0.0f && f < f2) {
-            if (f >= 0.0f) {
-                return 1.0f - (f / f2);
-            }
-            if (this.E) {
-                return 1.0f;
-            }
-        }
-        return 0.0f;
-    }
-
-    public final void d() {
-        short s = 0;
-        if (this.x) {
-            this.E = false;
-            return;
-        }
-        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
-        s80 s80Var = this.a;
-        int i = (int) (currentAnimationTimeMillis - s80Var.d);
-        short s2 = s80Var.b;
-        if (i > s2) {
-            s = s2;
-        } else if (i >= 0) {
-            s = i;
-        }
-        s80Var.h = s;
-        s80Var.g = s80Var.a(currentAnimationTimeMillis);
-        s80Var.f = currentAnimationTimeMillis;
-    }
-
-    public final boolean e() {
-        cu3 cu3Var;
-        int count;
-        float f = this.a.c;
-        int abs = (int) (f / Math.abs(f));
-        if (abs != 0 && (count = (cu3Var = this.G).getCount()) != 0) {
-            int childCount = cu3Var.getChildCount();
-            int firstVisiblePosition = cu3Var.getFirstVisiblePosition();
-            int i = firstVisiblePosition + childCount;
-            if (abs <= 0 ? !(abs >= 0 || (firstVisiblePosition <= 0 && cu3Var.getChildAt(0).getTop() >= 0)) : !(i >= count && cu3Var.getChildAt(childCount - 1).getBottom() <= cu3Var.getHeight())) {
-                return true;
-            }
-        }
-        return false;
+    public kc6(lc6 lc6Var, Context context) {
+        super(lc6Var, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
-    public final boolean onTouch(android.view.View r8, android.view.MotionEvent r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kc6.onTouch(android.view.View, android.view.MotionEvent):boolean");
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
+        }
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        float O = bm.O(5.66f);
+        float M = bm.M(2.0f) + O + bm.M(15.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = bm.P;
+        float f2 = M + measuredWidth;
+        float f3 = M + measuredHeight;
+        rectF.set(M, M, f2, f3);
+        float M2 = bm.M(12.0f);
+        float min = Math.min(M2, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M2, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M + f7;
+        rectF.set(M, M, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float f12 = M + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M, f12, M, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (bm.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M, f11, (O + bm.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

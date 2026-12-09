@@ -1,59 +1,80 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class ovb extends Drawable {
-    public final float[] b;
-    private Path a = new Path();
-    public boolean c = true;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+import java.util.concurrent.CountDownLatch;
+import org.webrtc.Logging;
+import org.webrtc.ThreadUtils;
+import org.webrtc.VideoFrame;
+public final class ovb extends isc implements TextureView.SurfaceTextureListener {
+    public pvb M;
+    public final Object N;
+    public boolean O;
+    public boolean P;
+    public int Q;
+    public int R;
+    public int S;
 
-    public ovb(float f, float f2, float f3, float f4) {
-        this.b = r0;
-        float M = ul.M(f);
-        float M2 = ul.M(f2);
-        float M3 = ul.M(f3);
-        float M4 = ul.M(f4);
-        float[] fArr = {M, M, M2, M2, M3, M3, M4, M4};
+    public ovb(String str) {
+        super(str);
+        this.N = new Object();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.c) {
-            this.c = false;
-            this.a.reset();
-            RectF rectF = ul.P;
-            rectF.set(getBounds());
-            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
+    public final void g(float f) {
+        boolean z;
+        synchronized (this.N) {
+            if (f == 0.0f) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.O = z;
         }
-        canvas.drawPath(this.a, svb.z);
+        super.g(f);
     }
 
     @Override
-    public final int getOpacity() {
-        return 0;
+    public final void onFrame(VideoFrame videoFrame) {
+        synchronized (this.N) {
+            if (!this.O) {
+                if (this.Q != videoFrame.getRotatedWidth() || this.R != videoFrame.getRotatedHeight() || this.S != videoFrame.getRotation()) {
+                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
+                    pvb pvbVar = this.M;
+                    if (pvbVar != null) {
+                        pvbVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
+                    }
+                    this.Q = videoFrame.getRotatedWidth();
+                    this.R = videoFrame.getRotatedHeight();
+                    this.S = videoFrame.getRotation();
+                }
+            }
+        }
+        super.onFrame(videoFrame);
     }
 
     @Override
-    public final void onBoundsChange(Rect rect) {
-        this.c = true;
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        a(surfaceTexture, false);
     }
 
     @Override
-    public final void setAlpha(int i) {
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ThreadUtils.checkIsOnMainThread();
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        f(new wp3(countDownLatch, (byte) 1), false);
+        ThreadUtils.awaitUninterruptibly(countDownLatch);
+        return true;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
     }
 
-    public ovb(float f, float f2) {
-        this.b = r0;
-        float M = ul.M(f);
-        float M2 = ul.M(f2);
-        float[] fArr = {M, M, M, M, M2, M2, M2, M2};
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

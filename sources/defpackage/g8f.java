@@ -1,17 +1,17 @@
 package defpackage;
+public final class g8f implements sy7 {
+    public static final g8f a = new Object();
 
-import java.io.Serializable;
-public abstract class g8f {
-    public static dnb a(dnb dnbVar) {
-        if (!(dnbVar instanceof fnb)) {
-            if (dnbVar instanceof enb) {
-                return dnbVar;
-            }
-            if (dnbVar instanceof Serializable) {
-                return new enb(dnbVar);
-            }
-            return new fnb(dnbVar);
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
         }
-        return dnbVar;
+        throw new ClassCastException();
     }
 }

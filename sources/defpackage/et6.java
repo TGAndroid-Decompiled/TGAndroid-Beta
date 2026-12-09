@@ -1,32 +1,70 @@
 package defpackage;
 
-import android.graphics.PointF;
-public final class et6 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public int h;
-    public int i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public int n;
-    public float o;
-    public yx4 p = new yx4();
-    public float q;
-    public PointF r;
-    public float s;
-    public float t;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+public final class et6 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final de c;
 
-    public final boolean a() {
-        if (Math.abs(this.a) < 0.1f && Math.abs(this.b) < 0.1f && Math.abs(this.c) < 0.1f && Math.abs(this.d) < 0.1f && Math.abs(this.e) < 0.1f && Math.abs(this.f) < 0.1f && Math.abs(this.g) < 0.1f && this.h == 0 && this.i == 0 && Math.abs(this.j) < 0.1f && Math.abs(this.k) < 0.1f && Math.abs(this.l) < 0.1f && Math.abs(this.m) < 0.1f && this.n == 0 && Math.abs(this.o) < 0.1f) {
-            return true;
+    public et6(de deVar, boolean[] zArr, byte b) {
+        this.a = b;
+        this.c = deVar;
+        this.b = zArr;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean[] zArr = this.b;
+        de deVar = this.c;
+        switch (b) {
+            case 0:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                if (!zArr[0]) {
+                    deVar.show();
+                    return;
+                }
+                return;
+            case 1:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
+                if (!zArr[0]) {
+                    deVar.show();
+                    return;
+                }
+                return;
+            case 2:
+                ConcurrentHashMap concurrentHashMap3 = MediaController.W1;
+                try {
+                    if (deVar.isShowing()) {
+                        deVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    return;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                    return;
+                }
+            default:
+                ConcurrentHashMap concurrentHashMap4 = MediaController.W1;
+                try {
+                    if (deVar.isShowing()) {
+                        deVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    return;
+                } catch (Exception e2) {
+                    mf4.g(e2, true);
+                    return;
+                }
         }
-        return false;
+    }
+
+    public et6(boolean[] zArr, de deVar, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = deVar;
     }
 }

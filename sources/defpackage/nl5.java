@@ -1,16 +1,167 @@
 package defpackage;
-public final class nl5 {
-    public final long a;
-    public final boolean b;
-    public final long c;
-    public final long d;
-    public final boolean e;
 
-    public nl5(long j, boolean z, long j2, long j3, boolean z2) {
-        this.a = j;
-        this.b = z;
-        this.c = j2;
-        this.d = j3;
-        this.e = z2;
+import java.util.Collections;
+import java.util.List;
+public final class nl5 {
+    public final List a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
+    public final float l;
+    public final int m;
+    public final String n;
+    public final uga o;
+
+    public nl5(List list, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, float f, int i11, String str, uga ugaVar) {
+        this.a = list;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
+        this.j = i9;
+        this.k = i10;
+        this.l = f;
+        this.m = i11;
+        this.n = str;
+        this.o = ugaVar;
+    }
+
+    public static nl5 a(z58 z58Var, boolean z, uga ugaVar) {
+        String str;
+        boolean z2;
+        List singletonList;
+        o40 h;
+        int i;
+        int i2 = 4;
+        try {
+            if (z) {
+                z58Var.O(4);
+            } else {
+                z58Var.O(21);
+            }
+            int A = z58Var.A() & 3;
+            int A2 = z58Var.A();
+            int i3 = z58Var.b;
+            int i4 = 0;
+            int i5 = 0;
+            int i6 = 0;
+            while (true) {
+                z2 = true;
+                if (i5 >= A2) {
+                    break;
+                }
+                z58Var.O(1);
+                int H = z58Var.H();
+                for (int i7 = 0; i7 < H; i7++) {
+                    int H2 = z58Var.H();
+                    i6 += H2 + 4;
+                    z58Var.O(H2);
+                }
+                i5++;
+            }
+            z58Var.N(i3);
+            byte[] bArr = new byte[i6];
+            uga ugaVar2 = ugaVar;
+            int i8 = -1;
+            int i9 = -1;
+            int i10 = -1;
+            int i11 = -1;
+            int i12 = -1;
+            int i13 = -1;
+            int i14 = -1;
+            int i15 = -1;
+            int i16 = -1;
+            int i17 = -1;
+            float f = 1.0f;
+            String str2 = null;
+            int i18 = 0;
+            int i19 = 0;
+            while (i18 < A2) {
+                int A3 = z58Var.A() & 63;
+                int H3 = z58Var.H();
+                int i20 = i4;
+                uga ugaVar3 = ugaVar2;
+                while (i20 < H3) {
+                    boolean z3 = z2;
+                    int H4 = z58Var.H();
+                    int i21 = A;
+                    System.arraycopy(yod.a, i4, bArr, i19, i2);
+                    int i22 = i19 + 4;
+                    System.arraycopy(z58Var.a, z58Var.b, bArr, i22, H4);
+                    if (A3 == 32 && i20 == 0) {
+                        ugaVar3 = yod.j(i22, i22 + H4, bArr);
+                    } else {
+                        if (A3 == 33 && i20 == 0) {
+                            dq7 i23 = yod.i(bArr, i22, i22 + H4, ugaVar3);
+                            i8 = i23.a + 1;
+                            i9 = i23.g;
+                            int i24 = i23.h;
+                            i11 = i23.c + 8;
+                            i12 = i23.d + 8;
+                            int i25 = i23.k;
+                            i10 = i24;
+                            int i26 = i23.l;
+                            int i27 = i23.m;
+                            float f2 = i23.i;
+                            int i28 = i23.j;
+                            aq7 aq7Var = i23.b;
+                            if (aq7Var != null) {
+                                i = i28;
+                                str2 = rm2.a(aq7Var.a, aq7Var.c, aq7Var.d, aq7Var.f, aq7Var.b, aq7Var.e);
+                            } else {
+                                i = i28;
+                            }
+                            i17 = i;
+                            f = f2;
+                            i15 = i27;
+                            i14 = i26;
+                            i13 = i25;
+                        } else if (A3 == 39 && i20 == 0 && (h = yod.h(i22, i22 + H4, bArr)) != null && ugaVar3 != null) {
+                            i4 = 0;
+                            if (h.a == ((zp7) ((cu5) ugaVar3.b).get(0)).b) {
+                                i16 = 4;
+                            } else {
+                                i16 = 5;
+                            }
+                        }
+                        i4 = 0;
+                    }
+                    i19 = i22 + H4;
+                    z58Var.O(H4);
+                    i20++;
+                    z2 = z3;
+                    A = i21;
+                    i2 = 4;
+                }
+                i18++;
+                ugaVar2 = ugaVar3;
+                i2 = 4;
+            }
+            int i29 = A;
+            if (i6 == 0) {
+                singletonList = Collections.EMPTY_LIST;
+            } else {
+                singletonList = Collections.singletonList(bArr);
+            }
+            return new nl5(singletonList, i29 + 1, i8, i9, i10, i11, i12, i13, i14, i15, i16, f, i17, str2, ugaVar2);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            if (z) {
+                str = "L-HEVC config";
+            } else {
+                str = "HEVC config";
+            }
+            throw c68.a("Error parsing".concat(str), e);
+        }
     }
 }

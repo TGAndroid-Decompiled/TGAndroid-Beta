@@ -1,56 +1,85 @@
 package defpackage;
-public final class ca7 extends uc2 {
-    public int W;
-    public Runnable X;
-    public final ga7 Y;
 
-    public ca7(ga7 ga7Var, xu xuVar, nvb nvbVar) {
-        super(null, xuVar, nvbVar);
-        this.Y = ga7Var;
-        this.W = -1;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+public abstract class ca7 {
+    public static final char[] a;
+
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    @Override
-    public final void N() {
-        super.N();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            ul.r(runnable);
-        }
-        ba7 ba7Var = new ba7(this, (byte) 0);
-        this.X = ba7Var;
-        ul.e3(ba7Var);
-        ga7 ga7Var = this.Y;
-        if (ga7Var.W) {
-            ga7Var.W = false;
-            ul.e3(new ba7(this, (byte) 1));
+    public static void a(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
+            }
+            sb.append(a, 0, i2);
+            i -= i2;
         }
     }
 
-    @Override
-    public final void V() {
-        ma7 ma7Var = this.Y.d0;
-        ul.r(ma7Var.E);
-        ma7Var.E.run();
-        if (this.W == -1) {
-            this.W = yt7.f(ma7Var.x).p(null, this.W, false);
-        }
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            ul.r(runnable);
-            this.X = null;
+    public static void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                b(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                b(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            a(i, sb);
+            if (!str.isEmpty()) {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(Character.toLowerCase(str.charAt(0)));
+                for (int i2 = 1; i2 < str.length(); i2++) {
+                    char charAt = str.charAt(i2);
+                    if (Character.isUpperCase(charAt)) {
+                        sb2.append("_");
+                    }
+                    sb2.append(Character.toLowerCase(charAt));
+                }
+                str = sb2.toString();
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                w61 w61Var = w61.c;
+                sb.append(m9f.a(new w61(((String) obj).getBytes(cx5.a))));
+                sb.append('\"');
+            } else if (obj instanceof w61) {
+                sb.append(": \"");
+                sb.append(m9f.a((w61) obj));
+                sb.append('\"');
+            } else if (obj instanceof ly4) {
+                sb.append(" {");
+                c((ly4) obj, sb, i + 2);
+                sb.append("\n");
+                a(i, sb);
+                sb.append("}");
+            } else if (obj instanceof Map.Entry) {
+                sb.append(" {");
+                Map.Entry entry2 = (Map.Entry) obj;
+                int i3 = i + 2;
+                b(sb, i3, "key", entry2.getKey());
+                b(sb, i3, "value", entry2.getValue());
+                sb.append("\n");
+                a(i, sb);
+                sb.append("}");
+            } else {
+                sb.append(": ");
+                sb.append(obj);
+            }
         }
     }
 
-    @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            ul.r(runnable);
-        }
-        ba7 ba7Var = new ba7(this, (byte) 2);
-        this.X = ba7Var;
-        ul.e3(ba7Var);
+    public static void c(defpackage.ly4 r21, java.lang.StringBuilder r22, int r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ca7.c(ly4, java.lang.StringBuilder, int):void");
     }
 }

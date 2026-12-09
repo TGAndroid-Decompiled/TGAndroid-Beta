@@ -1,74 +1,93 @@
 package defpackage;
 
-import android.net.Uri;
 import android.os.Bundle;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
-public final class q56 implements ak7 {
-    public final LaunchActivity a;
-    public final int b;
-    public final xl3 c;
-    public final boolean d;
-    public final ArrayList e;
-    public final Uri f;
-    public final wd h;
+public final class q56 implements vl3 {
+    public final byte a = 0;
+    public final LaunchActivity b;
+    public final TLRPC.User c;
+    public final String d;
+    public final int e;
 
-    public q56(LaunchActivity launchActivity, int i, xl3 xl3Var, boolean z, ArrayList arrayList, Uri uri, wd wdVar) {
-        this.a = launchActivity;
-        this.b = i;
-        this.c = xl3Var;
-        this.d = z;
-        this.e = arrayList;
-        this.f = uri;
-        this.h = wdVar;
+    public q56(LaunchActivity launchActivity, String str, int i, TLRPC.User user) {
+        this.b = launchActivity;
+        this.d = str;
+        this.e = i;
+        this.c = user;
     }
 
     @Override
-    public final void run(long j) {
-        boolean z;
-        wd wdVar = this.h;
-        String str = LaunchActivity.C1;
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        LaunchActivity launchActivity = this.a;
-        boolean z2 = false;
-        if (i != 0) {
-            Bundle k = gu2.k("scrollToTopOnResume", true);
-            if (!ul.Q1()) {
-                yt7.f(this.b).k(yt7.s, new Object[0]);
-            }
-            if (ai3.D(j)) {
-                k.putLong("user_id", j);
-            } else {
-                k.putLong("chat_id", -j);
-            }
-            gw1 gw1Var = new gw1(k);
-            gw1Var.Q9 = true;
-            fp5 N = launchActivity.N();
-            xl3 xl3Var = this.c;
-            if (xl3Var == null && !this.d) {
-                z = false;
-            } else {
-                z = true;
-            }
-            if (xl3Var == null) {
-                z2 = true;
-            }
-            ((ActionBarLayout) N).U(gw1Var, z, z2);
-        } else {
-            ArrayList arrayList = this.e;
-            launchActivity.X = arrayList;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                launchActivity.X = arrayList;
-            }
-            arrayList.add(0, this.f);
-            launchActivity.j0(true);
+    public final boolean G() {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override
+    public final boolean r(bm3 bm3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, f8c f8cVar) {
+        byte b = this.a;
+        int i3 = this.e;
+        String str = this.d;
+        TLRPC.User user = this.c;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str2 = LaunchActivity.C1;
+                long j = ((ll7) arrayList.get(0)).a;
+                TLRPC.TL_inputMediaGame tL_inputMediaGame = new TLRPC.TL_inputMediaGame();
+                TLRPC.TL_inputGameShortName tL_inputGameShortName = new TLRPC.TL_inputGameShortName();
+                tL_inputMediaGame.id = tL_inputGameShortName;
+                tL_inputGameShortName.short_name = str;
+                tL_inputGameShortName.bot_id = xi7.s1(i3).q1(user);
+                qfa.B(i3).o0(xi7.s1(i3).j1(j), tL_inputMediaGame, 0L, 0L);
+                Bundle k = lu2.k("scrollToTopOnResume", true);
+                if (gi3.B(j)) {
+                    k.putInt("enc_id", (int) (j & 4294967295L));
+                } else if (gi3.D(j)) {
+                    k.putLong("user_id", j);
+                } else {
+                    k.putLong("chat_id", -j);
+                }
+                if (xi7.s1(i3).C(k, bm3Var, null, null)) {
+                    dv7.f(i3).k(4, new Object[0]);
+                    ((ActionBarLayout) launchActivity.N()).U(new kw1(k), true, false);
+                }
+                return true;
+            default:
+                String str3 = LaunchActivity.C1;
+                long j2 = ((ll7) arrayList.get(0)).a;
+                Bundle k2 = lu2.k("scrollToTopOnResume", true);
+                if (gi3.B(j2)) {
+                    k2.putInt("enc_id", (int) (j2 & 4294967295L));
+                } else if (gi3.D(j2)) {
+                    k2.putLong("user_id", j2);
+                } else {
+                    k2.putLong("chat_id", -j2);
+                }
+                k2.putString("attach_bot", bkc.p(user));
+                if (str != null) {
+                    k2.putString("attach_bot_start_command", str);
+                }
+                if (xi7.s1(i3).C(k2, bm3Var, null, null)) {
+                    dv7.f(i3).k(4, new Object[0]);
+                    ((ActionBarLayout) launchActivity.N()).U(new kw1(k2), true, false);
+                }
+                return true;
         }
-        try {
-            wdVar.dismiss();
-        } catch (Exception e) {
-            if4.g(e, true);
-        }
+    }
+
+    @Override
+    public final boolean u(bm3 bm3Var) {
+        byte b = this.a;
+        return false;
+    }
+
+    public q56(LaunchActivity launchActivity, TLRPC.User user, String str, int i) {
+        this.b = launchActivity;
+        this.c = user;
+        this.d = str;
+        this.e = i;
     }
 }

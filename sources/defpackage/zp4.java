@@ -1,6 +1,6 @@
 package defpackage;
-public final class zp4 extends cz2 {
-    public of9 a;
+public final class zp4 extends hz2 {
+    public Throwable a;
     public Object b;
     public int c;
 
@@ -8,6 +8,6 @@ public final class zp4 extends cz2 {
     public final Object invokeSuspend(Object obj) {
         this.b = obj;
         this.c |= Integer.MIN_VALUE;
-        return kve.a(null, null, this);
+        return xve.a(null, null, null, this);
     }
 }

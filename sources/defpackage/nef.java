@@ -1,70 +1,93 @@
 package defpackage;
-public enum nef {
-    DEVELOPER_FEATURE_FLAG_UNKNOWN(0),
-    CAF_CAST_BUTTON(1),
-    CAF_EXPANDED_CONTROLLER(2),
-    CAF_MINI_CONTROLLER(3),
-    CAF_CONTAINER_CONTROLLER(4),
-    CAST_CONTEXT(5),
-    IMAGE_CACHE(6),
-    IMAGE_PICKER(7),
-    AD_BREAK_PARSER(8),
-    UI_STYLE(9),
-    HARDWARE_VOLUME_BUTTON(10),
-    NON_CAST_DEVICE_PROVIDER(11),
-    PAUSE_CONTROLLER(12),
-    SEEK_CONTROLLER(13),
-    STREAM_VOLUME(14),
-    UI_MEDIA_CONTROLLER(15),
-    PLAYBACK_RATE_CONTROLLER(16),
-    PRECACHE(17),
-    INSTRUCTIONS_VIEW(18),
-    OPTION_SUSPEND_SESSIONS_WHEN_BACKGROUNDED(19),
-    OPTION_STOP_RECEIVER_APPLICATION_WHEN_ENDING_SESSION(20),
-    OPTION_DISABLE_DISCOVERY_AUTOSTART(21),
-    OPTION_DISABLE_ANALYTICS_LOGGING(22),
-    OPTION_PHYSICAL_VOLUME_BUTTONS_WILL_CONTROL_DEVICE_VOLUME(23),
-    CAF_EXPANDED_CONTROLLER_HIDE_STREAM_POSITION_CONTROLS_FOR_LIVE_CONTENT(24),
-    CAF_EXPANDED_CONTROLLER_WITH_LIVE_CONTENT(25),
-    REMOTE_MEDIA_CLIENT_LOAD_MEDIA_WITH_OPTIONS(26),
-    REMOTE_MEDIA_CLIENT_QUEUE_LOAD_ITEMS_WITH_OPTIONS(27),
-    REMOTE_MEDIA_CLIENT_LOAD_MEDIA_WITH_LOAD_REQUEST_DATA(28),
-    LAUNCH_OPTION_ANDROID_RECEIVER_COMPATIBLE(29),
-    CAST_CONTEXT_SET_LAUNCH_CREDENTIALS_DATA(30),
-    START_DISCOVERY_AFTER_FIRST_TAP_ON_CAST_BUTTON(31),
-    CAST_UNAVAILABLE_BUTTON_VISIBLE(32),
-    CAST_DEFAULT_MEDIA_ROUTER_DIALOG(33),
-    CAST_CUSTOM_MEDIA_ROUTER_DIALOG(34),
-    CAST_OUTPUT_SWITCHER_ENABLED(35),
-    CAST_TRANSFER_TO_LOCAL_ENABLED(36),
-    CAST_BUTTON_IS_TRIGGERED_DEFAULT_CAST_DIALOG_FALSE(37),
-    CAST_BUTTON_DELEGATE(38),
-    CAST_BUTTON_DELEGATE_PRESENT_LNA_PERMISSION_CUSTOM_DIALOG(39),
-    CAST_BUTTON_DELEGATE_PRESENT_CAST_STATE_CUSTOM_DIALOG(40),
-    CAST_TRANSFER_TO_LOCAL_USED(41),
-    MEDIA_REQUEST_ITEM_MAP_HLS_SEGMENT_FORMAT_TO_STRING(42),
-    MEDIA_REQUEST_ITEM_MAP_HLS_SEGMENT_FORMAT_STRING_TO_ENUM(43),
-    HLS_SEGMENT_MAP_HLS_SEGMENT_FORMAT_TO_STRING(44),
-    HLS_SEGMENT_MAP_HLS_SEGMENT_FORMAT_STRING_TO_ENUM(45),
-    HLS_VIDEO_SEGMENT_MAP_HLS_VIDEO_SEGMENT_FORMAT_TO_STRING(46),
-    HLS_VIDEO_SEGMENT_MAP_HLS_VIDEO_SEGMENT_FORMAT_STRING_TO_ENUM(47),
-    CAST_SLIDER_SET_AD_BLOCK_POSITIONS(48),
-    CAF_NOTIFICATION_SERVICE(49),
-    HARDWARE_VOLUME_BUTTON_PRESS(50),
-    CAST_SDK_DEFAULT_DEVICE_DIALOG(51),
-    CAST_SDK_CUSTOM_DEVICE_DIALOG(52),
-    PERSISTENT_CAST_BUTTON_DISCOVERY_DISABLED_WITH_CONFLICT_TYPES(53),
-    CAST_DEVICE_DIALOG_FACTORY_INSTANTIATED(54),
-    CAF_MEDIA_NOTIFICATION_PROXY(55);
-    
-    public final byte a;
+public abstract class nef {
+    public static final xef a;
 
-    nef(int i) {
-        this.a = i;
+    static {
+        xef xefVar;
+        if (fef.e && fef.d && !ese.a()) {
+            xefVar = new xef((byte) 1);
+        } else {
+            xefVar = new xef((byte) 0);
+        }
+        a = xefVar;
     }
 
-    @Override
-    public final String toString() {
-        return Integer.toString(this.a);
+    public static int a(String str) {
+        int length = str.length();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < length && str.charAt(i2) < 128) {
+            i2++;
+        }
+        int i3 = length;
+        while (true) {
+            if (i2 >= length) {
+                break;
+            }
+            char charAt = str.charAt(i2);
+            if (charAt < 2048) {
+                i3 += (127 - charAt) >>> 31;
+                i2++;
+            } else {
+                int length2 = str.length();
+                while (i2 < length2) {
+                    char charAt2 = str.charAt(i2);
+                    if (charAt2 < 2048) {
+                        i += (127 - charAt2) >>> 31;
+                    } else {
+                        i += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i2) >= 65536) {
+                                i2++;
+                            } else {
+                                throw new vef(i2, length2);
+                            }
+                        }
+                    }
+                    i2++;
+                }
+                i3 += i;
+            }
+        }
+        if (i3 >= length) {
+            return i3;
+        }
+        StringBuilder sb = new StringBuilder(54);
+        sb.append("UTF-8 length does not fit in int: ");
+        sb.append(i3 + 4294967296L);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static int b(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 != 0) {
+            if (i5 != 1) {
+                if (i5 == 2) {
+                    int i6 = bArr[i];
+                    int i7 = bArr[i + 1];
+                    if (i4 > -12 || i6 > -65 || i7 > -65) {
+                        return -1;
+                    }
+                    i4 ^= i6 << 8;
+                    i3 = i7 << 16;
+                } else {
+                    pb5.i();
+                    return 0;
+                }
+            } else {
+                int i8 = bArr[i];
+                if (i4 > -12 || i8 > -65) {
+                    return -1;
+                }
+                i3 = i8 << 8;
+            }
+            return i4 ^ i3;
+        } else if (i4 > -12) {
+            return -1;
+        } else {
+            return i4;
+        }
     }
 }

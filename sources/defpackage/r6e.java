@@ -1,17 +1,15 @@
 package defpackage;
-public final class r6e implements nx7 {
-    public static final r6e a = new Object();
+public abstract class r6e {
+    public static final k6e a;
+    public static final k6e b;
 
     static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+        k6e k6eVar = null;
+        try {
+            k6eVar = (k6e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = k6eVar;
+        b = new Object();
     }
 }

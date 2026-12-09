@@ -33,21 +33,21 @@ public final class m7 extends FrameLayout {
             LinearLayout linearLayout = new LinearLayout(context);
             linearLayout.setOrientation(1);
             linearLayout.setGravity(16);
-            linearLayout.addView(textView, n0f.o(-2, -2));
+            linearLayout.addView(textView, k1f.o(-2, -2));
             TextView textView2 = new TextView(context);
             SpannableStringBuilder append = new SpannableStringBuilder(str).append((CharSequence) " >");
-            append.setSpan(new gp3(), append.length() - 1, append.length(), 33);
+            append.setSpan(new jp3(), append.length() - 1, append.length(), 33);
             textView2.setText(append);
             textView2.setTextSize(1, 13.0f);
-            textView2.setTextColor(svb.r1(0.55f, i));
+            textView2.setTextColor(nwb.r1(0.55f, i));
             textView2.setSingleLine(true);
-            linearLayout.addView(textView2, n0f.k(0.0f, 1.0f, 0.0f, 0.0f, -2, -2));
-            addView(linearLayout, n0f.d(-2, -1.0f, 3, 18.0f, 0.0f, 44.0f, 0.0f));
+            linearLayout.addView(textView2, k1f.k(0.0f, 1.0f, 0.0f, 0.0f, -2, -2));
+            addView(linearLayout, k1f.d(-2, -1.0f, 3, 18.0f, 0.0f, 44.0f, 0.0f));
         } else {
-            addView(textView, n0f.d(-2, -1.0f, 3, 18.0f, 0.0f, 44.0f, 0.0f));
+            addView(textView, k1f.d(-2, -1.0f, 3, 18.0f, 0.0f, 44.0f, 0.0f));
         }
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(ul.O(1.75f));
+        paint.setStrokeWidth(bm.O(1.75f));
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
         paint.setColor(i);
@@ -61,9 +61,9 @@ public final class m7 extends FrameLayout {
                 super.dispatchDraw(canvas);
                 float height = getHeight() / 2.0f;
                 if (this.b) {
-                    float width = getWidth() - ul.M(26.0f);
-                    canvas.drawLine(width - ul.M(5.0f), height, width - ul.M(1.5f), height + ul.M(3.5f), paint);
-                    canvas.drawLine(width - ul.M(1.5f), ul.M(3.5f) + height, width + ul.M(5.5f), height - ul.M(4.0f), paint);
+                    float width = getWidth() - bm.M(26.0f);
+                    canvas.drawLine(width - bm.M(5.0f), height, width - bm.M(1.5f), height + bm.M(3.5f), paint);
+                    canvas.drawLine(width - bm.M(1.5f), bm.M(3.5f) + height, width + bm.M(5.5f), height - bm.M(4.0f), paint);
                     return;
                 }
                 return;
@@ -75,23 +75,23 @@ public final class m7 extends FrameLayout {
 
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        fp5 fp5Var;
-        fp5 fp5Var2;
+        jq5 jq5Var;
+        jq5 jq5Var2;
         int i;
         switch (this.a) {
             case 3:
                 boolean drawChild = super.drawChild(canvas, view, j);
-                jyb jybVar = (jyb) this.c;
-                if (view == jybVar.u0) {
-                    fp5Var = ((e) jybVar).parentLayout;
-                    if (fp5Var != null) {
-                        fp5Var2 = ((e) jybVar).parentLayout;
-                        if (jybVar.u0.getVisibility() == 0) {
-                            i = (int) (jybVar.u0.getTranslationY() + jybVar.u0.getMeasuredHeight());
+                dzb dzbVar = (dzb) this.c;
+                if (view == dzbVar.u0) {
+                    jq5Var = ((e) dzbVar).parentLayout;
+                    if (jq5Var != null) {
+                        jq5Var2 = ((e) dzbVar).parentLayout;
+                        if (dzbVar.u0.getVisibility() == 0) {
+                            i = (int) (dzbVar.u0.getTranslationY() + dzbVar.u0.getMeasuredHeight());
                         } else {
                             i = 0;
                         }
-                        ((ActionBarLayout) fp5Var2).o(canvas, i);
+                        ((ActionBarLayout) jq5Var2).o(canvas, i);
                     }
                 }
                 return drawChild;
@@ -121,8 +121,8 @@ public final class m7 extends FrameLayout {
                 t7 t7Var = (t7) this.c;
                 super.onLayout(z, i, i2, i3, i4);
                 int i5 = 0;
-                if (!fg6.a0 && t7Var.h.getVisibility() == 0) {
-                    i5 = ul.M(4.0f) + t7Var.h.getMeasuredWidth();
+                if (!kh6.a0 && t7Var.h.getVisibility() == 0) {
+                    i5 = bm.M(4.0f) + t7Var.h.getMeasuredWidth();
                 }
                 if (t7Var.f.getVisibility() == 0) {
                     i5 += t7Var.f.getMeasuredWidth();

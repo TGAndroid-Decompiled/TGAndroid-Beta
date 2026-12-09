@@ -1,14 +1,22 @@
 package defpackage;
+public final class t2a {
+    public static final t2a a;
+    public static final t2a b;
+    public static final t2a[] c;
 
-import java.util.ArrayList;
-public interface t2a {
-    qm6 C0();
+    static {
+        ?? r0 = new Enum("LINE", 0);
+        a = r0;
+        ?? r1 = new Enum("TAB", 1);
+        b = r1;
+        c = new t2a[]{r0, r1};
+    }
 
-    qm6 V0();
+    public static t2a valueOf(String str) {
+        return (t2a) Enum.valueOf(t2a.class, str);
+    }
 
-    void W1(ArrayList arrayList);
-
-    void p(int i);
-
-    boolean s1(int i);
+    public static t2a[] values() {
+        return (t2a[]) c.clone();
+    }
 }

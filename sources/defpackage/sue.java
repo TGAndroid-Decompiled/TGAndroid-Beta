@@ -1,19 +1,17 @@
 package defpackage;
+public final class sue implements sy7 {
+    public static final sue a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class sue extends c4 {
-    public static final Parcelable.Creator<sue> CREATOR = new tue((byte) 6);
-    public final byte[] a;
-
-    public sue(byte[] bArr) {
-        this.a = bArr;
+    static {
+        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.c(parcel, 2, this.a);
-        u6f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

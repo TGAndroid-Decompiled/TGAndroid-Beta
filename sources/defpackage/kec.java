@@ -1,93 +1,43 @@
 package defpackage;
 
-import android.text.Layout;
-public final class kec {
-    public String a;
-    public int b;
-    public boolean c;
-    public int d;
-    public boolean e;
-    public float k;
-    public String l;
-    public Layout.Alignment o;
-    public Layout.Alignment p;
-    public xsb r;
-    public String t;
-    public String u;
-    public String v;
-    public int f = -1;
-    public int g = -1;
-    public int h = -1;
-    public int i = -1;
-    public int j = -1;
-    public int m = -1;
-    public int n = -1;
-    public int q = -1;
-    public float s = Float.MAX_VALUE;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class kec implements ddb {
+    public final TLRPC.InputStickerSet a;
+    public final pec b;
 
-    public final void a(kec kecVar) {
-        int i;
-        Layout.Alignment alignment;
-        Layout.Alignment alignment2;
-        String str;
-        if (kecVar != null) {
-            if (!this.c && kecVar.c) {
-                this.b = kecVar.b;
-                this.c = true;
+    public kec(pec pecVar, TLRPC.InputStickerSet inputStickerSet) {
+        this.b = pecVar;
+        this.a = inputStickerSet;
+    }
+
+    @Override
+    public final void a() {
+        pec pecVar = this.b;
+        mf9 adapter = pecVar.n.getAdapter();
+        oec oecVar = pecVar.s;
+        TLRPC.InputStickerSet inputStickerSet = this.a;
+        int i = 0;
+        if (adapter == oecVar) {
+            while (i < oecVar.e.size()) {
+                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) oecVar.e.get(i);
+                if (stickerSetCovered.set.id == inputStickerSet.id) {
+                    oecVar.F(stickerSetCovered, null);
+                    return;
+                }
+                i++;
             }
-            if (this.h == -1) {
-                this.h = kecVar.h;
+            return;
+        }
+        mdb mdbVar = pecVar.w;
+        ArrayList arrayList = mdbVar.F;
+        while (i < arrayList.size()) {
+            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
+            if (stickerSetCovered2.set.id == inputStickerSet.id) {
+                mdbVar.F(stickerSetCovered2, null);
+                return;
             }
-            if (this.i == -1) {
-                this.i = kecVar.i;
-            }
-            if (this.a == null && (str = kecVar.a) != null) {
-                this.a = str;
-            }
-            if (this.f == -1) {
-                this.f = kecVar.f;
-            }
-            if (this.g == -1) {
-                this.g = kecVar.g;
-            }
-            if (this.n == -1) {
-                this.n = kecVar.n;
-            }
-            if (this.o == null && (alignment2 = kecVar.o) != null) {
-                this.o = alignment2;
-            }
-            if (this.p == null && (alignment = kecVar.p) != null) {
-                this.p = alignment;
-            }
-            if (this.q == -1) {
-                this.q = kecVar.q;
-            }
-            if (this.j == -1) {
-                this.j = kecVar.j;
-                this.k = kecVar.k;
-            }
-            if (this.r == null) {
-                this.r = kecVar.r;
-            }
-            if (this.s == Float.MAX_VALUE) {
-                this.s = kecVar.s;
-            }
-            if (this.t == null) {
-                this.t = kecVar.t;
-            }
-            if (this.u == null) {
-                this.u = kecVar.u;
-            }
-            if (this.v == null) {
-                this.v = kecVar.v;
-            }
-            if (!this.e && kecVar.e) {
-                this.d = kecVar.d;
-                this.e = true;
-            }
-            if (this.m == -1 && (i = kecVar.m) != -1) {
-                this.m = i;
-            }
+            i++;
         }
     }
 }

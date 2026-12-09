@@ -1,193 +1,78 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.StickersActivity;
-public final class rn9 implements x34 {
-    public final yn9 a;
+public final class rn9 extends rgc {
+    public static final int b = 0;
 
-    public rn9(yn9 yn9Var) {
-        this.a = yn9Var;
+    static {
+        rgc.h(new rgc());
     }
 
     @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final void j(int i) {
-        en9 focusedEditTextOrNull;
-        boolean z = false;
-        yn9 yn9Var = this.a;
-        if (i != 0 && (focusedEditTextOrNull = yn9Var.Q.getFocusedEditTextOrNull()) != null) {
-            yn9Var.S0 = focusedEditTextOrNull;
-            yn9Var.T0 = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
-        }
-        if (i != 0) {
-            z = true;
-        }
-        yn9Var.D0 = z;
-        yn9Var.b0(z);
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        en9 t0 = this.a.t0();
-        if (t0 == null || t0.length() == 0) {
-            return false;
-        }
-        t0.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override
-    public final void m(String str) {
-        yn9 yn9Var = this.a;
-        en9 t0 = yn9Var.t0();
-        if (t0 != null) {
-            int u0 = yn9Var.u0(t0);
-            try {
-                CharSequence m = yx3.m(str, t0.getPaint().getFontMetricsInt(), false, null, 0);
-                t0.setText(t0.getText().insert(u0, m));
-                int length = u0 + m.length();
-                t0.setSelection(length, length);
-                if (t0 == yn9Var.S0) {
-                    yn9Var.T0 = length;
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        pa7 pa7Var;
+        i67 i67Var;
+        sn9 sn9Var = (sn9) view;
+        vl0 vl0Var = (vl0) sgcVar.H;
+        sn9Var.a = vl0Var;
+        sn9Var.T = (eq9) sgcVar.I;
+        sn9Var.N = kh6.a0;
+        sn9Var.c(vl0Var);
+        sn9Var.G.b();
+        TLRPC.Document i = sn9Var.i();
+        if (sn9Var.V != i) {
+            sn9Var.V = i;
+            if (i == null) {
+                pa7Var = null;
+            } else {
+                TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                tL_message.out = true;
+                tL_message.id = -Long.valueOf(i.id).hashCode();
+                tL_message.peer_id = new TLRPC.TL_peerUser();
+                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                tL_message.from_id = tL_peerUser;
+                TLRPC.Peer peer = tL_message.peer_id;
+                int i2 = sn9Var.n;
+                long e = njc.h(i2).e();
+                peer.user_id = e;
+                tL_peerUser.user_id = e;
+                tL_message.date = (int) (System.currentTimeMillis() / 1000);
+                tL_message.message = "";
+                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+                tL_message.media = tL_messageMediaDocument;
+                tL_messageMediaDocument.flags |= 3;
+                tL_messageMediaDocument.document = i;
+                tL_message.flags |= 768;
+                vl0 vl0Var2 = sn9Var.a;
+                if (vl0Var2 != null && (i67Var = vl0Var2.g) != null && !TextUtils.isEmpty(i67Var.e)) {
+                    tL_message.attachPath = sn9Var.a.g.e;
                 }
-            } catch (Exception unused) {
+                pa7Var = new pa7(i2, tL_message, false, true);
             }
+            sn9Var.U = pa7Var;
         }
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-        this.a.presentFragment(new StickersActivity(5, arrayList));
-    }
-
-    @Override
-    public final void v() {
-        this.a.presentFragment(new StickersActivity(0, null));
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        um umVar;
-        yn9 yn9Var = this.a;
-        en9 t0 = yn9Var.t0();
-        if (t0 != null) {
-            int u0 = yn9Var.u0(t0);
-            try {
-                if (str == null) {
-                    str = "😀";
-                }
-                SpannableString spannableString = new SpannableString(str);
-                if (document != null) {
-                    umVar = new um(document, t0.getPaint().getFontMetricsInt());
-                } else {
-                    umVar = new um(j, t0.getPaint().getFontMetricsInt());
-                }
-                umVar.cacheType = jm.f();
-                spannableString.setSpan(umVar, 0, spannableString.length(), 33);
-                t0.setText(t0.getText().insert(u0, spannableString));
-                int length = u0 + spannableString.length();
-                t0.setSelection(length, length);
-                if (t0 == yn9Var.S0) {
-                    yn9Var.T0 = length;
-                }
-            } catch (Exception unused) {
-            }
+        sn9Var.g(i);
+        sn9Var.l();
+        if (sn9Var.O) {
+            sn9Var.n(false);
         }
+        sn9Var.requestLayout();
+        sn9Var.invalidate();
     }
 
     @Override
-    public final boolean z() {
-        return this.a.D0;
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        sn9 sn9Var = new sn9(i, iwbVar, context);
+        sn9Var.setBackground(new po9(nwb.w0(nwb.d6, iwbVar)));
+        sn9Var.a0 = true;
+        return sn9Var;
     }
 
     @Override
-    public final void n() {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void g(vdc vdcVar) {
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, g97 g97Var, boolean z, int i) {
+    public final boolean f() {
+        return false;
     }
 }

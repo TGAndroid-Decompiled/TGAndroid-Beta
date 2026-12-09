@@ -1,17 +1,6 @@
 package defpackage;
-public final class rxe implements nx7 {
-    public static final rxe a = new Object();
-
-    static {
-        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class rxe {
+    public static boolean a(defpackage.md3 r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rxe.a(md3, boolean):boolean");
     }
 }

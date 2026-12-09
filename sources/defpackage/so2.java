@@ -1,69 +1,58 @@
 package defpackage;
-public final class so2 implements ov4 {
-    public final byte a;
 
-    public so2(byte b) {
-        this.a = b;
-    }
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class so2 extends LinearLayout {
+    public final qo2 a;
+    public final qo2 b;
+    public final qo2 c;
+    public final EditTextBoldCursor d;
+    public boolean e;
+    public final to2 f;
 
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        to2 to2Var;
-        switch (this.a) {
-            case 0:
-                String str = (String) obj;
-                mz2 mz2Var = (mz2) obj2;
-                str.getClass();
-                mz2Var.getClass();
-                if (str.length() == 0) {
-                    return mz2Var.toString();
-                }
-                return str + ", " + mz2Var;
-            case 1:
-                oz2 oz2Var = (oz2) obj;
-                mz2 mz2Var2 = (mz2) obj2;
-                oz2Var.getClass();
-                mz2Var2.getClass();
-                oz2 minusKey = oz2Var.minusKey(mz2Var2.getKey());
-                c54 c54Var = c54.a;
-                if (minusKey != c54Var) {
-                    ll2 ll2Var = ll2.b;
-                    rz2 rz2Var = (rz2) minusKey.get(ll2Var);
-                    if (rz2Var == null) {
-                        to2Var = new to2(mz2Var2, minusKey);
-                    } else {
-                        oz2 minusKey2 = minusKey.minusKey(ll2Var);
-                        if (minusKey2 == c54Var) {
-                            return new to2(rz2Var, mz2Var2);
-                        }
-                        to2Var = new to2(rz2Var, new to2(mz2Var2, minusKey2));
-                    }
-                    return to2Var;
-                }
-                return mz2Var2;
-            case 2:
-                mz2 mz2Var3 = (mz2) obj2;
-                return Boolean.valueOf(((Boolean) obj).booleanValue());
-            case 3:
-                return ((oz2) obj).plus((mz2) obj2);
-            case 4:
-                return ((oz2) obj).plus((mz2) obj2);
-            case 5:
-                mz2 mz2Var4 = (mz2) obj2;
-                return Integer.valueOf(((Integer) obj).intValue() + 1);
-            case 6:
-                mz2 mz2Var5 = (mz2) obj2;
-                return obj;
-            case 7:
-                if (obj == null) {
-                    mz2 mz2Var6 = (mz2) obj2;
-                    return null;
-                }
-                lec.d();
-                return null;
-            default:
-                mz2 mz2Var7 = (mz2) obj2;
-                return (zyb) obj;
-        }
+    public so2(to2 to2Var, Context context) {
+        super(context);
+        this.f = to2Var;
+        setOrientation(1);
+        setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
+        qo2 qo2Var = new qo2(to2Var, context);
+        this.a = qo2Var;
+        qo2Var.a(0);
+        addView(qo2Var, k1f.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
+        qo2 qo2Var2 = new qo2(to2Var, context);
+        this.b = qo2Var2;
+        qo2Var2.a(1);
+        addView(qo2Var2, k1f.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
+        qo2 qo2Var3 = new qo2(to2Var, context);
+        this.c = qo2Var3;
+        qo2Var3.a(2);
+        addView(qo2Var3, k1f.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setGravity(21);
+        addView(linearLayout, k1f.c(64.0f, -1));
+        TextView textView = new TextView(context);
+        textView.setTextColor(-1711276033);
+        textView.setTextSize(1, 16.0f);
+        textView.setText(kh6.M0(2131747331, null).toUpperCase());
+        textView.setTypeface(bm.o());
+        linearLayout.addView(textView, k1f.k(0.0f, 0.0f, 8.0f, 0.0f, -2, -2));
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.d = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setBackground(nwb.b0(bm.M(10.0f), 436207615));
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setTextColor(-1);
+        editTextBoldCursor.setGravity(17);
+        editTextBoldCursor.setSingleLine();
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setImeActionLabel(kh6.M0(2131751312, null), 6);
+        editTextBoldCursor.setTypeface(bm.o());
+        editTextBoldCursor.addTextChangedListener(new ro2(this));
+        editTextBoldCursor.setOnFocusChangeListener(new cu0(this, (byte) 3));
+        editTextBoldCursor.setOnEditorActionListener(new gi((byte) 3));
+        linearLayout.addView(editTextBoldCursor, k1f.o(72, 36));
     }
 }

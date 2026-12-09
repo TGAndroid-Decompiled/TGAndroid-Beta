@@ -1,49 +1,29 @@
 package defpackage;
+public final class lv5 implements Runnable {
+    public final byte a;
+    public final ov5 b;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
-public abstract class lv5 extends FrameLayout {
-    public static final int e = 0;
-    public gv5 a;
-    public kv5 b;
-    public jv5 c;
-    public boolean d;
-
-    public abstract View getButtonsLayout();
-
-    public abstract iv5 getCameraContainer();
-
-    public abstract RectF getCameraRect();
-
-    public abstract View getMuteImageView();
-
-    public abstract Paint getPaint();
-
-    public abstract TextureView getTextureView();
-
-    public final void setAnimationCallback(gv5 gv5Var) {
-        this.a = gv5Var;
+    public lv5(ov5 ov5Var, byte b) {
+        this.a = b;
+        this.b = ov5Var;
     }
 
-    public abstract void setInternalPadding(int i);
-
-    public abstract void setIsMessageTransition(boolean z);
-
-    public final void setRecordingUiFrameCallback(jv5 jv5Var) {
-        this.c = jv5Var;
-        if (jv5Var != null) {
-            boolean z = this.d;
-            ts1 ts1Var = ((gw1) ((v35) jv5Var).b).a0;
-            if (ts1Var != null) {
-                ts1Var.setRoundVideoUiFrameClockActive(z);
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ov5 ov5Var = this.b;
+        switch (b) {
+            case 0:
+                e21 e21Var = ov5Var.A;
+                if (e21Var != null) {
+                    ov5Var.a.g(e21Var);
+                    ov5Var.A = null;
+                    return;
+                }
+                return;
+            default:
+                ov5Var.a(null, true, null);
+                return;
         }
-    }
-
-    public final void setTrimCallback(kv5 kv5Var) {
-        this.b = kv5Var;
     }
 }

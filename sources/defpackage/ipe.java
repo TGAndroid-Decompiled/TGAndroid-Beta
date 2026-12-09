@@ -1,14 +1,17 @@
 package defpackage;
+public final class ipe implements sy7 {
+    public static final ipe a = new Object();
 
-import java.util.concurrent.Executor;
-public final class ipe {
-    public static final ipe d = new ipe(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public ipe c;
+    static {
+        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
 
-    public ipe(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,50 +1,46 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.util.Log;
 public abstract class nbf {
-    public static int a(int i) {
-        int i2 = 0;
-        while (i > 0) {
-            i2++;
-            i >>>= 1;
+    public static boolean a(Context context, int i) {
+        if (b(i, context, "com.google.android.gms")) {
+            try {
+                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
+                j65 a = j65.a(context);
+                if (packageInfo != null) {
+                    if (!j65.b(packageInfo, false)) {
+                        if (j65.b(packageInfo, true)) {
+                            if (!f65.b(a.a)) {
+                                Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
+                                return false;
+                            }
+                        }
+                    }
+                    return true;
+                }
+            } catch (PackageManager.NameNotFoundException unused) {
+                if (Log.isLoggable("UidVerifier", 3)) {
+                    Log.d("UidVerifier", "Package manager can't find google play services package, defaulting to false");
+                }
+            }
         }
-        return i2;
+        return false;
     }
 
-    public static n59 b(r48 r48Var, boolean z, boolean z2) {
-        if (z) {
-            c(3, r48Var, false);
-        }
-        r48Var.y((int) r48Var.r(), StandardCharsets.UTF_8);
-        long r = r48Var.r();
-        String[] strArr = new String[(int) r];
-        for (int i = 0; i < r; i++) {
-            strArr[i] = r48Var.y((int) r48Var.r(), StandardCharsets.UTF_8);
-        }
-        if (z2 && (r48Var.A() & 1) == 0) {
-            throw u48.a("framing bit expected to be set", null);
-        }
-        return new n59(strArr, (byte) 23);
-    }
-
-    public static boolean c(int i, r48 r48Var, boolean z) {
-        if (r48Var.a() < 7) {
-            if (!z) {
-                throw u48.a("too short header: " + r48Var.a(), null);
+    public static boolean b(int i, Context context, String str) {
+        try {
+            AppOpsManager appOpsManager = (AppOpsManager) ncd.a(context).a.getSystemService("appops");
+            if (appOpsManager != null) {
+                appOpsManager.checkPackage(i, str);
+                return true;
             }
+            throw new NullPointerException("context.getSystemService(Context.APP_OPS_SERVICE) is null");
+        } catch (SecurityException unused) {
             return false;
-        } else if (r48Var.A() != i) {
-            if (!z) {
-                throw u48.a("expected header type " + Integer.toHexString(i), null);
-            }
-            return false;
-        } else if (r48Var.A() == 118 && r48Var.A() == 111 && r48Var.A() == 114 && r48Var.A() == 98 && r48Var.A() == 105 && r48Var.A() == 115) {
-            return true;
-        } else {
-            if (z) {
-                return false;
-            }
-            throw u48.a("expected characters 'vorbis'", null);
         }
     }
 }

@@ -1,37 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class fs5 extends qj8 {
-    public final ArrayList a;
-    public final is5 b;
+import android.os.SystemClock;
+public final class fs5 {
+    public final int a;
+    public final vs5 b;
 
-    public fs5(is5 is5Var, ArrayList arrayList) {
-        this.b = is5Var;
-        this.a = arrayList;
+    public fs5(vs5 vs5Var, int i) {
+        this.b = vs5Var;
+        this.a = i;
     }
 
-    @Override
-    public final void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2) {
-        this.b.s((ct6) this.a.get(0));
-    }
-
-    @Override
-    public final xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        hs5 hs5Var = this.b.b;
-        if (hs5Var == null) {
-            return null;
+    public final void a(yg4 yg4Var, final String str, final long j, final long j2, final boolean z) {
+        this.b.u.put(str, new long[]{j, j2});
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j3 = yg4Var.S;
+        if (j3 != 0 && j3 >= elapsedRealtime - 100 && j != j2) {
+            return;
         }
-        return hs5Var.getCloseIntoObject();
-    }
-
-    @Override
-    public final boolean T() {
-        return false;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
+        yg4Var.S = elapsedRealtime;
+        final int i = this.a;
+        bm.f3(new Runnable() {
+            @Override
+            public final void run() {
+                dv7.f(i).k(dv7.Y1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
+            }
+        });
     }
 }

@@ -1,28 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import j$.util.Objects;
+import java.util.Arrays;
 public final class jqf {
-    public static final amd b = amd.c(1, new Object[]{"optional-module-barcode", "com.google.android.gms.vision.barcode"}, null);
-    public final String a;
+    public final Boolean a;
+    public final Boolean b;
+    public final Boolean c;
+    public final Boolean d;
+    public final Boolean e;
 
-    public jqf(Context context, uqa uqaVar) {
-        context.getPackageName();
-        cp2.a(context);
-        synchronized (grf.class) {
-            if (grf.b == null) {
-                grf.b = new grf((byte) 0);
-            }
+    public jqf(ao2 ao2Var) {
+        this.a = (Boolean) ao2Var.b;
+        this.b = (Boolean) ao2Var.c;
+        this.c = (Boolean) ao2Var.d;
+        this.d = (Boolean) ao2Var.e;
+        this.e = (Boolean) ao2Var.f;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        this.a = "common";
-        in6.u0();
-        in6.G0(new pl7(this, (byte) 8));
-        in6.u0();
-        Objects.requireNonNull(uqaVar);
-        in6.G0(new laf(uqaVar, (byte) 3));
-        amd amdVar = b;
-        if (amdVar.containsKey("common")) {
-            dv3.d(context, (String) amdVar.get("common"), false);
+        if (!(obj instanceof jqf)) {
+            return false;
         }
+        jqf jqfVar = (jqf) obj;
+        if (m4f.a(this.a, jqfVar.a) && m4f.a(this.b, jqfVar.b) && m4f.a(this.c, jqfVar.c) && m4f.a(this.d, jqfVar.d) && m4f.a(this.e, jqfVar.e)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
     }
 }

@@ -1,3 +1,10 @@
 package defpackage;
-public final class x59 extends ef9 {
+
+import android.graphics.Canvas;
+public final class x59 extends k6a {
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        invalidate();
+    }
 }

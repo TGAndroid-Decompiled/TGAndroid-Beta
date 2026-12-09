@@ -1,71 +1,48 @@
 package defpackage;
-public final class u90 extends l13 {
-    public final int a;
-    public final String b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public final boolean f;
-    public final int g;
-    public final String h;
-    public final String i;
 
-    public u90(int i, String str, int i2, long j, long j2, boolean z, int i3, String str2, String str3) {
-        this.a = i;
-        this.b = str;
-        this.c = i2;
-        this.d = j;
-        this.e = j2;
-        this.f = z;
-        this.g = i3;
-        this.h = str2;
-        this.i = str3;
-    }
+import java.util.List;
+public final class u90 {
+    public String a;
+    public String b;
+    public String c;
+    public long d;
+    public Long e;
+    public boolean f;
+    public w90 g;
+    public va0 h;
+    public ua0 i;
+    public z90 j;
+    public List k;
+    public int l;
+    public byte m;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final v90 a() {
+        String str;
+        String str2;
+        w90 w90Var;
+        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (w90Var = this.g) != null) {
+            return new v90(str, str2, this.c, this.d, this.e, this.f, w90Var, this.h, this.i, this.j, this.k, this.l);
         }
-        if (obj instanceof l13) {
-            u90 u90Var = (u90) ((l13) obj);
-            if (this.a == u90Var.a && this.b.equals(u90Var.b) && this.c == u90Var.c && this.d == u90Var.d && this.e == u90Var.e && this.f == u90Var.f && this.g == u90Var.g && this.h.equals(u90Var.h) && this.i.equals(u90Var.i)) {
-                return true;
-            }
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" generator");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        long j = this.d;
-        long j2 = this.e;
-        int hashCode = (((((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        if (this.f) {
-            i = 1231;
-        } else {
-            i = 1237;
+        if (this.b == null) {
+            sb.append(" identifier");
         }
-        return ((((((hashCode ^ i) * 1000003) ^ this.g) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Device{arch=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(this.b);
-        sb.append(", cores=");
-        sb.append(this.c);
-        sb.append(", ram=");
-        sb.append(this.d);
-        sb.append(", diskSpace=");
-        sb.append(this.e);
-        sb.append(", simulator=");
-        sb.append(this.f);
-        sb.append(", state=");
-        sb.append(this.g);
-        sb.append(", manufacturer=");
-        sb.append(this.h);
-        sb.append(", modelClass=");
-        return f10.k(sb, this.i, "}");
+        if ((this.m & 1) == 0) {
+            sb.append(" startedAt");
+        }
+        if ((this.m & 2) == 0) {
+            sb.append(" crashed");
+        }
+        if (this.g == null) {
+            sb.append(" app");
+        }
+        if ((this.m & 4) == 0) {
+            sb.append(" generatorType");
+        }
+        bqb.d(lu2.n("Missing required properties:", sb));
+        return null;
     }
 }

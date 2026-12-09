@@ -1,9 +1,7 @@
 package defpackage;
-public abstract class jyd {
-    public static final byte a(char c) {
-        if (c < '~') {
-            return el1.b[c];
-        }
-        return (byte) 0;
-    }
+
+import java.util.List;
+import java.util.RandomAccess;
+public interface jyd extends List, RandomAccess {
+    jyd f(int i);
 }

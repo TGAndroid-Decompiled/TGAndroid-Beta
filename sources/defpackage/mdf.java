@@ -1,126 +1,184 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import sun.misc.Unsafe;
-public abstract class mdf {
-    public static final Unsafe a;
-    public static final Class b;
-    public static final yhc c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
+import java.io.IOException;
+import java.util.Arrays;
+public final class mdf {
+    public static final mdf f = new mdf(0, new int[0], new Object[0], false);
+    public int a;
+    public int[] b;
+    public Object[] c;
+    public int d = -1;
+    public boolean e;
 
-    static {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mdf.<clinit>():void");
+    public mdf(int i, int[] iArr, Object[] objArr, boolean z) {
+        this.a = i;
+        this.b = iArr;
+        this.c = objArr;
+        this.e = z;
     }
 
-    public static byte a(long j, byte[] bArr) {
-        return c.j(f + j, bArr);
+    public static mdf b() {
+        return new mdf(0, new int[8], new Object[8], true);
     }
 
-    public static int b(long j, Object obj) {
-        return c.a.getInt(obj, j);
-    }
-
-    public static void c(long j, Object obj, int i) {
-        c.a.putInt(obj, j, i);
-    }
-
-    public static void d(long j, Object obj, Object obj2) {
-        c.a.putObject(obj, j, obj2);
-    }
-
-    public static void e(byte[] bArr, long j, byte b2) {
-        c.l(f + j, bArr, b2);
-    }
-
-    public static int f(Class cls) {
-        if (e) {
-            return c.a.arrayBaseOffset(cls);
+    public final void a(int i, Object obj) {
+        int i2;
+        if (this.e) {
+            int i3 = this.a;
+            int[] iArr = this.b;
+            if (i3 == iArr.length) {
+                if (i3 < 4) {
+                    i2 = 8;
+                } else {
+                    i2 = i3 >> 1;
+                }
+                int i4 = i3 + i2;
+                this.b = Arrays.copyOf(iArr, i4);
+                this.c = Arrays.copyOf(this.c, i4);
+            }
+            int[] iArr2 = this.b;
+            int i5 = this.a;
+            iArr2[i5] = i;
+            this.c[i5] = obj;
+            this.a = i5 + 1;
+            return;
         }
-        return -1;
+        c9d.b();
     }
 
-    public static long g(long j, Object obj) {
-        return c.a.getLong(obj, j);
-    }
-
-    public static void h(long j, Object obj, byte b2) {
-        long j2 = (-4) & j;
-        int b3 = b(j2, obj);
-        int i = ((~((int) j)) & 3) << 3;
-        c(j2, obj, (b3 & (~(255 << i))) | ((b2 & 255) << i));
-    }
-
-    public static void i(Class cls) {
-        if (e) {
-            c.a.arrayIndexScale(cls);
+    public final void c(zxe zxeVar) {
+        if (this.a != 0) {
+            zxeVar.getClass();
+            gxe gxeVar = (gxe) zxeVar.a;
+            for (int i = 0; i < this.a; i++) {
+                int i2 = this.b[i];
+                Object obj = this.c[i];
+                int i3 = i2 >>> 3;
+                int i4 = i2 & 7;
+                if (i4 != 0) {
+                    if (i4 != 1) {
+                        if (i4 != 2) {
+                            if (i4 != 3) {
+                                if (i4 == 5) {
+                                    int intValue = ((Integer) obj).intValue();
+                                    gxeVar.c(i3, 5);
+                                    gxeVar.l(intValue);
+                                } else {
+                                    bqb.f(new IOException("Protocol message tag had invalid wire type."));
+                                    return;
+                                }
+                            } else {
+                                gxeVar.c(i3, 3);
+                                ((mdf) obj).c(zxeVar);
+                                gxeVar.c(i3, 4);
+                            }
+                        } else {
+                            zxeVar.b(i3, (nwe) obj);
+                        }
+                    } else {
+                        long longValue = ((Long) obj).longValue();
+                        gxeVar.c(i3, 1);
+                        gxeVar.j(longValue);
+                    }
+                } else {
+                    long longValue2 = ((Long) obj).longValue();
+                    gxeVar.c(i3, 0);
+                    gxeVar.d(longValue2);
+                }
+            }
         }
     }
 
-    public static void j(Object obj, long j, byte b2) {
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        c(j2, obj, (b(j2, obj) & (~(255 << i))) | ((b2 & 255) << i));
+    public final int d() {
+        int n;
+        int i = this.d;
+        if (i != -1) {
+            return i;
+        }
+        int i2 = 0;
+        for (int i3 = 0; i3 < this.a; i3++) {
+            int i4 = this.b[i3];
+            int i5 = i4 >>> 3;
+            int i6 = i4 & 7;
+            if (i6 != 0) {
+                if (i6 != 1) {
+                    if (i6 != 2) {
+                        if (i6 != 3) {
+                            if (i6 == 5) {
+                                ((Integer) this.c[i3]).getClass();
+                                n = gxe.v(i5);
+                            } else {
+                                zma.k(new IOException("Protocol message tag had invalid wire type."));
+                                return 0;
+                            }
+                        } else {
+                            i2 = ((mdf) this.c[i3]).d() + (gxe.m(i5) << 1) + i2;
+                        }
+                    } else {
+                        n = gxe.i(i5, (nwe) this.c[i3]);
+                    }
+                } else {
+                    ((Long) this.c[i3]).getClass();
+                    n = gxe.r(i5);
+                }
+            } else {
+                n = gxe.n(i5, ((Long) this.c[i3]).longValue());
+            }
+            i2 = n + i2;
+        }
+        this.d = i2;
+        return i2;
     }
 
-    public static boolean k(Class cls) {
-        if (!lre.a()) {
-            return false;
-        }
-        try {
-            Class cls2 = b;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
-        } catch (Throwable unused) {
+        }
+        if (obj == null || !(obj instanceof mdf)) {
             return false;
         }
-    }
-
-    public static Object l(Object obj, long j) {
-        return c.a.getObject(obj, j);
-    }
-
-    public static Field m() {
-        Field field;
-        Field field2;
-        if (lre.a()) {
-            try {
-                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
-            } catch (Throwable unused) {
-                field2 = null;
+        mdf mdfVar = (mdf) obj;
+        int i = this.a;
+        if (i == mdfVar.a) {
+            int[] iArr = this.b;
+            int[] iArr2 = mdfVar.b;
+            int i2 = 0;
+            while (true) {
+                if (i2 < i) {
+                    if (iArr[i2] != iArr2[i2]) {
+                        break;
+                    }
+                    i2++;
+                } else {
+                    Object[] objArr = this.c;
+                    Object[] objArr2 = mdfVar.c;
+                    int i3 = this.a;
+                    for (int i4 = 0; i4 < i3; i4++) {
+                        if (objArr[i4].equals(objArr2[i4])) {
+                        }
+                    }
+                    return true;
+                }
             }
-            if (field2 != null) {
-                return field2;
-            }
         }
-        try {
-            field = Buffer.class.getDeclaredField("address");
-        } catch (Throwable unused2) {
-            field = null;
-        }
-        if (field == null || field.getType() != Long.TYPE) {
-            return null;
-        }
-        return field;
+        return false;
     }
 
-    public static byte n(long j, Object obj) {
-        return (byte) (b((-4) & j, obj) >>> ((int) (((~j) & 3) << 3)));
-    }
-
-    public static byte o(long j, Object obj) {
-        return (byte) (b((-4) & j, obj) >>> ((int) ((j & 3) << 3)));
+    public final int hashCode() {
+        int i = this.a;
+        int i2 = (i + 527) * 31;
+        int[] iArr = this.b;
+        int i3 = 17;
+        int i4 = 17;
+        for (int i5 = 0; i5 < i; i5++) {
+            i4 = (i4 * 31) + iArr[i5];
+        }
+        int i6 = (i2 + i4) * 31;
+        Object[] objArr = this.c;
+        int i7 = this.a;
+        for (int i8 = 0; i8 < i7; i8++) {
+            i3 = (i3 * 31) + objArr[i8].hashCode();
+        }
+        return i6 + i3;
     }
 }

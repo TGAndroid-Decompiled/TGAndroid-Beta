@@ -1,70 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class mb9 extends FrameLayout {
-    public final hm a;
-    public final nb9 b;
+import org.telegram.tgnet.TLObject;
+public final class mb9 implements Runnable {
+    public final byte a;
+    public final vb9 b;
+    public final TLObject c;
 
-    public mb9(nb9 nb9Var, Context context) {
-        super(context);
-        this.b = nb9Var;
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 16.0f);
-        qwb.X(textView, svb.G6, nb9Var.getResourceProvider());
-        textView.setText(fg6.M0(2131751308, null));
-        addView(textView, n0f.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
-        this.a = new hm(ul.M(24.0f), this);
+    public mb9(vb9 vb9Var, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = vb9Var;
+        this.c = tLObject;
     }
 
-    public final void a(boolean z) {
-        nb9 nb9Var = this.b;
-        String S = yw6.d0(nb9.c0(nb9Var)).S();
-        hm hmVar = this.a;
-        if (S != null && S.startsWith("animated_")) {
-            try {
-                hmVar.j(Long.parseLong(S.substring(9)), z);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.c;
+        vb9 vb9Var = this.b;
+        switch (b) {
+            case 0:
+                dv7.f(vb9Var.b).d(new mb9(vb9Var, tLObject, (byte) 1));
                 return;
-            } catch (Exception unused) {
-            }
+            default:
+                vb9Var.b(tLObject);
+                return;
         }
-        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) yw6.d0(nb9.d0(nb9Var)).r.get(S);
-        if (tL_availableReaction != null) {
-            hmVar.i(tL_availableReaction.static_icon, z);
-        }
-    }
-
-    public final void b() {
-        int width = getWidth();
-        hm hmVar = this.a;
-        hmVar.setBounds((width - hmVar.s) - ul.M(21.0f), (getHeight() - hmVar.s) / 2, getWidth() - ul.M(21.0f), (getHeight() + hmVar.s) / 2);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        b();
-        this.a.draw(canvas);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(50.0f), 1073741824));
     }
 }

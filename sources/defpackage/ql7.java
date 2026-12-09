@@ -1,37 +1,28 @@
 package defpackage;
+public final class ql7 {
+    public final long a;
+    public final String b;
+    public final String c;
+    public final ol7 d;
+    public final String e;
+    public final String f;
+    public final byte g;
+    public final int h;
+    public final String i;
+    public final String j;
+    public final String k;
 
-import android.util.Log;
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class ql7 extends FutureTask {
-    public final gy a;
-
-    public ql7(gy gyVar, pl7 pl7Var) {
-        super(pl7Var);
-        this.a = gyVar;
-    }
-
-    @Override
-    public final void done() {
-        gy gyVar = this.a;
-        AtomicBoolean atomicBoolean = gyVar.d;
-        try {
-            Object obj = get();
-            if (!atomicBoolean.get()) {
-                gyVar.b(obj);
-            }
-        } catch (InterruptedException e) {
-            Log.w("AsyncTask", e);
-        } catch (CancellationException unused) {
-            if (!atomicBoolean.get()) {
-                gyVar.b(null);
-            }
-        } catch (ExecutionException e2) {
-            lec.g("An error occurred while executing doInBackground()", e2.getCause());
-        } catch (Throwable th) {
-            lec.g("An error occurred while executing doInBackground()", th);
-        }
+    public ql7(long j, String str, String str2, ol7 ol7Var, String str3, String str4, int i, int i2, String str5, String str6, String str7) {
+        this.a = j;
+        this.b = str;
+        this.c = str2;
+        this.d = ol7Var;
+        this.e = str3;
+        this.f = str4;
+        this.g = i;
+        this.h = i2;
+        this.i = str5;
+        this.j = str6;
+        this.k = str7;
     }
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public interface xv4 {
-    z31 a(h41 h41Var);
+public interface xv4 extends uv4 {
 }

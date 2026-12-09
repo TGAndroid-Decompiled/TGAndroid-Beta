@@ -1,57 +1,61 @@
 package defpackage;
-public final class sb0 {
-    public final String a;
+public final class sb0 extends wu9 {
     public final String b;
     public final String c;
     public final String d;
-    public final byte e;
-    public final fj2 f;
+    public final String e;
+    public final long f;
 
-    public sb0(String str, String str2, String str3, String str4, int i, fj2 fj2Var) {
+    public sb0(String str, String str2, String str3, String str4, long j) {
         if (str != null) {
-            this.a = str;
+            this.b = str;
             if (str2 != null) {
-                this.b = str2;
-                if (str3 != null) {
-                    this.c = str3;
-                    if (str4 != null) {
-                        this.d = str4;
-                        this.e = i;
-                        this.f = fj2Var;
-                        return;
-                    }
-                    i8d.i("Null installUuid");
-                    throw null;
+                this.c = str2;
+                this.d = str3;
+                if (str4 != null) {
+                    this.e = str4;
+                    this.f = j;
+                    return;
                 }
-                i8d.i("Null versionName");
+                c9d.i("Null variantId");
                 throw null;
             }
-            i8d.i("Null versionCode");
+            c9d.i("Null parameterKey");
             throw null;
         }
-        i8d.i("Null appIdentifier");
+        c9d.i("Null rolloutId");
         throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof sb0) {
-            sb0 sb0Var = (sb0) obj;
-            if (this.a.equals(sb0Var.a) && this.b.equals(sb0Var.b) && this.c.equals(sb0Var.c) && this.d.equals(sb0Var.d) && this.e == sb0Var.e && this.f == sb0Var.f) {
-                return true;
+        if (obj != this) {
+            if (obj instanceof wu9) {
+                sb0 sb0Var = (sb0) ((wu9) obj);
+                if (this.b.equals(sb0Var.b) && this.c.equals(sb0Var.c) && this.d.equals(sb0Var.d) && this.e.equals(sb0Var.e) && this.f == sb0Var.f) {
+                    return true;
+                }
+                return false;
             }
             return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return ((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e) * 1000003) ^ this.f.hashCode();
+        long j = this.f;
+        return ((((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        return "AppData{appIdentifier=" + this.a + ", versionCode=" + this.b + ", versionName=" + this.c + ", installUuid=" + this.d + ", deliveryMechanism=" + ((int) this.e) + ", developmentPlatformProvider=" + this.f + "}";
+        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutId=");
+        sb.append(this.b);
+        sb.append(", parameterKey=");
+        sb.append(this.c);
+        sb.append(", parameterValue=");
+        sb.append(this.d);
+        sb.append(", variantId=");
+        sb.append(this.e);
+        sb.append(", templateVersion=");
+        return j07.p(sb, this.f, "}");
     }
 }

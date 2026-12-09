@@ -1,32 +1,53 @@
 package defpackage;
-public final class wo7 {
-    public final int a;
-    public final to7 b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final float i;
-    public final int j;
-    public final int k;
-    public final int l;
-    public final int m;
 
-    public wo7(int i, to7 to7Var, int i2, int i3, int i4, int i5, int i6, int i7, float f, int i8, int i9, int i10, int i11) {
-        this.a = i;
-        this.b = to7Var;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.i = f;
-        this.j = i8;
-        this.k = i9;
-        this.l = i10;
-        this.m = i11;
-        this.g = i6;
-        this.h = i7;
+import androidx.datastore.core.NativeSharedCounter;
+public final class wo7 extends lob implements tv4 {
+    public final byte a;
+    public final ap7 b;
+
+    public wo7(ap7 ap7Var, gz2 gz2Var, byte b) {
+        super(2, gz2Var);
+        this.a = b;
+        this.b = ap7Var;
+    }
+
+    @Override
+    public final gz2 create(Object obj, gz2 gz2Var) {
+        byte b = this.a;
+        ap7 ap7Var = this.b;
+        switch (b) {
+            case 0:
+                return new wo7(ap7Var, gz2Var, (byte) 0);
+            default:
+                return new wo7(ap7Var, gz2Var, (byte) 1);
+        }
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        whc whcVar = whc.a;
+        b03 b03Var = (b03) obj;
+        gz2 gz2Var = (gz2) obj2;
+        switch (b) {
+            case 0:
+                return ((wo7) create(b03Var, gz2Var)).invokeSuspend(whcVar);
+            default:
+                return ((wo7) create(b03Var, gz2Var)).invokeSuspend(whcVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        NativeSharedCounter nativeSharedCounter = cna.b;
+        ap7 ap7Var = this.b;
+        f7f.b(obj);
+        switch (b) {
+            case 0:
+                return new Integer(nativeSharedCounter.nativeGetCounterValue(((cna) ap7Var.i.getValue()).a));
+            default:
+                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((cna) ap7Var.i.getValue()).a));
+        }
     }
 }

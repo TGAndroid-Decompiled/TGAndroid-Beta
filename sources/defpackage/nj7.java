@@ -1,125 +1,147 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
 import java.util.Locale;
 import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.SQLite.SQLiteException;
 import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
 public final class nj7 implements Runnable {
     public final byte a;
-    public final gk7 b;
-    public final long c;
-    public final ArrayList d;
+    public final ml7 b;
+    public final int c;
+    public final long d;
 
-    public nj7(gk7 gk7Var, long j, ArrayList arrayList, byte b) {
+    public nj7(ml7 ml7Var, int i, long j, byte b) {
         this.a = b;
-        this.b = gk7Var;
-        this.c = j;
-        this.d = arrayList;
-    }
-
-    private final void a() {
-        gk7 gk7Var = this.b;
-        ArrayList arrayList = this.d;
-        long j = this.c;
-        try {
-            String join = TextUtils.join(", ", arrayList);
-            SQLiteDatabase sQLiteDatabase = gk7Var.b;
-            Locale locale = Locale.US;
-            sQLiteDatabase.executeFast("DELETE FROM topics WHERE did = " + j + " AND topic_id IN (" + join + ")").stepThis().dispose();
-            try {
-                SQLiteDatabase sQLiteDatabase2 = gk7Var.b;
-                sQLiteDatabase2.executeFast("DELETE FROM messages_v2 WHERE uid = " + j + " AND mid IN (SELECT mid FROM messages_topics WHERE uid = " + j + " AND topic_id IN (" + join + "))").stepThis().dispose();
-            } catch (SQLiteException e) {
-                e.printStackTrace();
-            }
-            SQLiteDatabase sQLiteDatabase3 = gk7Var.b;
-            Locale locale2 = Locale.US;
-            sQLiteDatabase3.executeFast("DELETE FROM messages_topics WHERE uid = " + j + " AND topic_id IN (" + join + ")").stepThis().dispose();
-        } catch (SQLiteException e2) {
-            e2.printStackTrace();
-        }
-    }
-
-    private final void b() {
-        Exception exc;
-        Throwable th;
-        SQLitePreparedStatement executeFast;
-        gk7 gk7Var = this.b;
-        long j = this.c;
-        ArrayList arrayList = this.d;
-        long j2 = -j;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        try {
-            try {
-                gk7Var.b.executeFast("DELETE FROM channel_users_v2 WHERE did = " + j2).stepThis().dispose();
-                gk7Var.b.beginTransaction();
-                executeFast = gk7Var.b.executeFast("REPLACE INTO channel_users_v2 VALUES(?, ?, ?, ?)");
-            } catch (Throwable th2) {
-                th = th2;
-            }
-        } catch (Exception e) {
-            exc = e;
-        }
-        try {
-            int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-            for (int i = 0; i < arrayList.size(); i++) {
-                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) arrayList.get(i);
-                executeFast.requery();
-                executeFast.bindLong(1, j2);
-                executeFast.bindLong(2, k97.C1(channelParticipant.peer));
-                executeFast.bindInteger(3, currentTimeMillis);
-                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(channelParticipant.getObjectSize());
-                channelParticipant.serializeToStream(nativeByteBuffer);
-                executeFast.bindByteBuffer(4, nativeByteBuffer);
-                executeFast.step();
-                nativeByteBuffer.reuse();
-                currentTimeMillis--;
-            }
-            executeFast.dispose();
-            gk7Var.b.commitTransaction();
-            gk7Var.F0(j, true, null, false, true, 0);
-            SQLiteDatabase sQLiteDatabase = gk7Var.b;
-            if (sQLiteDatabase != null) {
-                sQLiteDatabase.commitTransaction();
-            }
-        } catch (Exception e2) {
-            exc = e2;
-            sQLitePreparedStatement = executeFast;
-            gk7Var.p(exc, true);
-            SQLiteDatabase sQLiteDatabase2 = gk7Var.b;
-            if (sQLiteDatabase2 != null) {
-                sQLiteDatabase2.commitTransaction();
-            }
-            if (sQLitePreparedStatement != null) {
-                sQLitePreparedStatement.dispose();
-            }
-        } catch (Throwable th3) {
-            th = th3;
-            sQLitePreparedStatement = executeFast;
-            SQLiteDatabase sQLiteDatabase3 = gk7Var.b;
-            if (sQLiteDatabase3 != null) {
-                sQLiteDatabase3.commitTransaction();
-            }
-            if (sQLitePreparedStatement != null) {
-                sQLitePreparedStatement.dispose();
-            }
-            throw th;
-        }
+        this.b = ml7Var;
+        this.c = i;
+        this.d = j;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nj7.run():void");
-    }
-
-    public nj7(gk7 gk7Var, ArrayList arrayList, long j, byte b) {
-        this.a = b;
-        this.b = gk7Var;
-        this.d = arrayList;
-        this.c = j;
+        byte b = this.a;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        long j = this.d;
+        int i = this.c;
+        ml7 ml7Var = this.b;
+        try {
+            try {
+                try {
+                    switch (b) {
+                        case 0:
+                            ml7Var.A0(i, j);
+                            return;
+                        case 1:
+                            try {
+                                SQLiteDatabase sQLiteDatabase = ml7Var.b;
+                                Locale locale = Locale.US;
+                                sQLiteDatabase.executeFast("UPDATE dialogs SET ttl_period = " + i + " WHERE did = " + j).stepThis().dispose();
+                                return;
+                            } catch (SQLiteException e) {
+                                ml7Var.p(e, true);
+                                return;
+                            }
+                        case 2:
+                            try {
+                                sQLitePreparedStatement = ml7Var.b.executeFast("UPDATE chat_settings_v2 SET links = ? WHERE uid = ?");
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                                return;
+                            } catch (Exception e2) {
+                                ml7Var.p(e2, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        case 3:
+                            try {
+                                sQLitePreparedStatement = ml7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                                return;
+                            } catch (Exception e3) {
+                                ml7Var.p(e3, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        case 4:
+                            ml7Var.getClass();
+                            try {
+                                SQLiteDatabase sQLiteDatabase2 = ml7Var.b;
+                                Locale locale2 = Locale.US;
+                                sQLiteDatabase2.executeFast("UPDATE messages_v2 SET mention = 1, read_state = read_state & ~2 WHERE mid = " + i + " AND uid = " + j).stepThis().dispose();
+                                return;
+                            } catch (Exception e4) {
+                                ml7Var.p(e4, true);
+                                return;
+                            }
+                        case 5:
+                            try {
+                                SQLitePreparedStatement executeFast = ml7Var.b.executeFast("UPDATE dialogs SET pts = ? WHERE did = ?");
+                                executeFast.bindInteger(1, i);
+                                executeFast.bindLong(2, -j);
+                                executeFast.step();
+                                executeFast.dispose();
+                                return;
+                            } catch (Exception e5) {
+                                ml7Var.p(e5, true);
+                                return;
+                            }
+                        case 6:
+                            try {
+                                SQLiteDatabase sQLiteDatabase3 = ml7Var.b;
+                                Locale locale3 = Locale.US;
+                                sQLiteDatabase3.executeFast("DELETE FROM download_queue WHERE uid = " + j + " AND type = " + i).stepThis().dispose();
+                                return;
+                            } catch (Exception e6) {
+                                ml7Var.p(e6, true);
+                                return;
+                            }
+                        default:
+                            try {
+                                sQLitePreparedStatement = ml7Var.b.executeFast("UPDATE chat_settings_v2 SET online = ? WHERE uid = ?");
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                                return;
+                            } catch (Exception e7) {
+                                ml7Var.p(e7, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                    }
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
+                }
+            } catch (Throwable th2) {
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
+                }
+                throw th2;
+            }
+        } catch (Throwable th3) {
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th3;
+        }
     }
 }

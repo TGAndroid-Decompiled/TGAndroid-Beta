@@ -1,13 +1,29 @@
 package defpackage;
-public final class z73 extends wd {
+
+import android.os.StrictMode;
+import java.util.Locale;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicLong;
+public final class z73 implements ThreadFactory {
+    public static final ThreadFactory e = Executors.defaultThreadFactory();
+    public final AtomicLong a = new AtomicLong();
+    public final String b;
+    public final byte c;
+    public final StrictMode.ThreadPolicy d;
+
+    public z73(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
+        this.b = str;
+        this.c = i;
+        this.d = threadPolicy;
+    }
+
     @Override
-    public final int h(int i) {
-        if (i == svb.h5) {
-            return -14277082;
-        }
-        if (i != svb.j5 && i != svb.H5 && i != svb.A5) {
-            return svb.w0(i, this.P0);
-        }
-        return -1;
+    public final Thread newThread(Runnable runnable) {
+        Thread newThread = e.newThread(new ix2(this, runnable, (byte) 24));
+        Locale locale = Locale.ROOT;
+        long andIncrement = this.a.getAndIncrement();
+        newThread.setName(this.b + " Thread #" + andIncrement);
+        return newThread;
     }
 }

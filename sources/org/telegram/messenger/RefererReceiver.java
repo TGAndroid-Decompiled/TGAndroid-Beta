@@ -7,7 +7,7 @@ public class RefererReceiver extends BroadcastReceiver {
     @Override
     public final void onReceive(Context context, Intent intent) {
         try {
-            qh7 s1 = qh7.s1(uic.t0);
+            xi7 s1 = xi7.s1(njc.t0);
             String string = intent.getExtras().getString("referrer");
             if (string != null) {
                 s1.w3 = string;

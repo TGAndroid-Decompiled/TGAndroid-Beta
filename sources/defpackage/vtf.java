@@ -1,18 +1,30 @@
 package defpackage;
-public interface vtf {
-    void a(Object obj);
+public final class vtf implements ytf {
+    public final ytf[] a;
 
-    boolean b(xrf xrfVar, xrf xrfVar2);
+    public vtf(ytf... ytfVarArr) {
+        this.a = ytfVarArr;
+    }
 
-    void c(Object obj, crd crdVar);
+    @Override
+    public final nuf zzb(Class cls) {
+        for (int i = 0; i < 2; i++) {
+            ytf ytfVar = this.a[i];
+            if (ytfVar.zzc(cls)) {
+                return ytfVar.zzb(cls);
+            }
+        }
+        ffc.f("No factory is available for message type: ".concat(cls.getName()));
+        return null;
+    }
 
-    void d(Object obj, Object obj2);
-
-    int e(xrf xrfVar);
-
-    int f(xrf xrfVar);
-
-    boolean g(Object obj);
-
-    xrf zzc();
+    @Override
+    public final boolean zzc(Class cls) {
+        for (int i = 0; i < 2; i++) {
+            if (this.a[i].zzc(cls)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

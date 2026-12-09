@@ -1,15 +1,11 @@
 package defpackage;
+
+import android.graphics.Bitmap;
+import android.graphics.Paint;
 public final class n89 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public int i;
-    public dub j;
-    public float k;
-    public float l;
+    public om a;
+    public long b;
+    public Bitmap c;
+    public Paint d;
+    public int e;
 }

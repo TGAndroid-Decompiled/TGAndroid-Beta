@@ -1,63 +1,29 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-public final class c7e extends jnd {
-    public static final c7e c;
-    public final ArrayList b;
-
-    static {
-        c7e c7eVar = new c7e(new ArrayList(10));
-        c = c7eVar;
-        c7eVar.a = false;
-    }
-
-    public c7e(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        h();
-        this.b.add(i, obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final qxd f(int i) {
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            ArrayList arrayList2 = new ArrayList(i);
-            arrayList2.addAll(arrayList);
-            return new c7e(arrayList2);
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class c7e extends add implements uje {
+    public final y0e Z(uy7 uy7Var, m0f m0fVar) {
+        y0e addVar;
+        Parcel R = R();
+        int i = rud.a;
+        R.writeStrongBinder(uy7Var);
+        R.writeInt(1);
+        m0fVar.writeToParcel(R, 0);
+        Parcel T = T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            addVar = 0;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
+            if (queryLocalInterface instanceof y0e) {
+                addVar = (y0e) queryLocalInterface;
+            } else {
+                addVar = new add(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
+            }
         }
-        hb8.i();
-        return null;
-    }
-
-    @Override
-    public final Object get(int i) {
-        return this.b.get(i);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        h();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        return remove;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        h();
-        Object obj2 = this.b.set(i, obj);
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
+        T.recycle();
+        return addVar;
     }
 }

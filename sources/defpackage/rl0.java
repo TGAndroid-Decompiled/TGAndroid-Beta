@@ -1,21 +1,10 @@
 package defpackage;
-
-import android.view.View;
-import java.util.ArrayList;
 public final class rl0 {
-    public boolean a;
-    public int b;
-    public int c;
-    public final Object d;
+    public final byte[] a;
+    public final byte[] b;
 
-    public rl0(View view, ArrayList arrayList, fxa fxaVar) {
-        this.d = new ad3(view.getContext(), new exa(this, view, arrayList, fxaVar));
-    }
-
-    public rl0(y1... y1VarArr) {
-        this.b = -1;
-        this.c = -1;
-        this.a = false;
-        this.d = y1VarArr;
+    public rl0(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
     }
 }

@@ -1,28 +1,70 @@
 package defpackage;
 
-import java.util.Comparator;
-public abstract class kr2 {
-    public static final ir2 a = new Object();
-    public static final jr2 b = new jr2(-1);
-    public static final jr2 c = new jr2(1);
+import j$.util.Objects;
+import java.util.Map;
+public final class kr2 extends n3 {
+    public final Object b;
+    public int c;
+    public final lr2 d;
 
-    public kr2 a(int i, int i2) {
-        return ir2.f(Integer.compare(i, i2));
+    public kr2(lr2 lr2Var, int i) {
+        super((byte) 0, false);
+        this.d = lr2Var;
+        Object obj = lr2.w;
+        this.b = lr2Var.g(i);
+        this.c = i;
     }
 
-    public kr2 b(Object obj, Object obj2, Comparator comparator) {
-        return ir2.f(comparator.compare(obj, obj2));
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        lr2 lr2Var = this.d;
+        if (i != -1 && i < lr2Var.size() && i4f.a(obj, lr2Var.g(this.c))) {
+            return;
+        }
+        Object obj2 = lr2.w;
+        this.c = lr2Var.f(obj);
     }
 
-    public kr2 c(boolean z, boolean z2) {
-        return ir2.f(Boolean.compare(z, z2));
+    @Override
+    public final Object getKey() {
+        return this.b;
     }
 
-    public kr2 d(boolean z, boolean z2) {
-        return ir2.f(Boolean.compare(z2, z));
+    @Override
+    public final Object getValue() {
+        lr2 lr2Var = this.d;
+        Map d = lr2Var.d();
+        if (d != null) {
+            return d.get(this.b);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        return lr2Var.l(i);
     }
 
-    public int e() {
-        return 0;
+    @Override
+    public final Object setValue(Object obj) {
+        lr2 lr2Var = this.d;
+        Map d = lr2Var.d();
+        Object obj2 = this.b;
+        if (d != null) {
+            return d.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            lr2Var.put(obj2, obj);
+            return null;
+        }
+        Object l = lr2Var.l(i);
+        int i2 = this.c;
+        Object[] objArr = lr2Var.e;
+        Objects.requireNonNull(objArr);
+        objArr[i2] = obj;
+        return l;
     }
 }

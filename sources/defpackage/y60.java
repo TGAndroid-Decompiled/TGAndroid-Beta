@@ -1,14 +1,17 @@
 package defpackage;
-public final class y60 implements nx7 {
+public final class y60 implements sy7 {
     public static final y60 a = new Object();
-    public static final yd4 b = yd4.c("filename");
-    public static final yd4 c = yd4.c("contents");
+    public static final ce4 b = ce4.c("arch");
+    public static final ce4 c = ce4.c("libraryName");
+    public static final ce4 d = ce4.c("buildId");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        f13 f13Var = (f13) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, ((m90) f13Var).a);
-        ox7Var.a(c, ((m90) f13Var).b);
+        h13 h13Var = (h13) obj;
+        ty7 ty7Var = (ty7) obj2;
+        ty7Var.a(b, ((o90) h13Var).a);
+        o90 o90Var = (o90) h13Var;
+        ty7Var.a(c, o90Var.b);
+        ty7Var.a(d, o90Var.c);
     }
 }

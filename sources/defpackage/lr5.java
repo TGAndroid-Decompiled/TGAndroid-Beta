@@ -1,35 +1,35 @@
 package defpackage;
+public abstract class lr5 {
+    public static final mh9 a;
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class lr5 implements Runnable {
-    public final byte a;
-    public final mr5 b;
-    public final long c;
-    public final long d;
-
-    public lr5(mr5 mr5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = mr5Var;
-        this.c = j;
-        this.d = j2;
+    static {
+        au5 au5Var = cu5.b;
+        Object[] objArr = new Object[192];
+        objArr[0] = "Blues";
+        objArr[1] = "Classic Rock";
+        objArr[2] = "Country";
+        objArr[3] = "Dance";
+        objArr[4] = "Disco";
+        objArr[5] = "Funk";
+        objArr[6] = "Grunge";
+        objArr[7] = "Hip-Hop";
+        objArr[8] = "Jazz";
+        objArr[9] = "Metal";
+        objArr[10] = "New Age";
+        objArr[11] = "Oldies";
+        System.arraycopy(new String[]{"Other", "Pop", "R&B", "Rap", "Reggae", "Rock", "Techno", "Industrial", "Alternative", "Ska", "Death Metal", "Pranks", "Soundtrack", "Euro-Techno", "Ambient", "Trip-Hop", "Vocal", "Jazz+Funk", "Fusion", "Trance", "Classical", "Instrumental", "Acid", "House", "Game", "Sound Clip", "Gospel", "Noise", "AlternRock", "Bass", "Soul", "Punk", "Space", "Meditative", "Instrumental Pop", "Instrumental Rock", "Ethnic", "Gothic", "Darkwave", "Techno-Industrial", "Electronic", "Pop-Folk", "Eurodance", "Dream", "Southern Rock", "Comedy", "Cult", "Gangsta", "Top 40", "Christian Rap", "Pop/Funk", "Jungle", "Native American", "Cabaret", "New Wave", "Psychadelic", "Rave", "Showtunes", "Trailer", "Lo-Fi", "Tribal", "Acid Punk", "Acid Jazz", "Polka", "Retro", "Musical", "Rock & Roll", "Hard Rock", "Folk", "Folk-Rock", "National Folk", "Swing", "Fast Fusion", "Bebob", "Latin", "Revival", "Celtic", "Bluegrass", "Avantgarde", "Gothic Rock", "Progressive Rock", "Psychedelic Rock", "Symphonic Rock", "Slow Rock", "Big Band", "Chorus", "Easy Listening", "Acoustic", "Humour", "Speech", "Chanson", "Opera", "Chamber Music", "Sonata", "Symphony", "Booty Bass", "Primus", "Porn Groove", "Satire", "Slow Jam", "Club", "Tango", "Samba", "Folklore", "Ballad", "Power Ballad", "Rhythmic Soul", "Freestyle", "Duet", "Punk Rock", "Drum Solo", "A capella", "Euro-House", "Dance Hall", "Goa", "Drum & Bass", "Club-House", "Hardcore", "Terror", "Indie", "BritPop", "Afro-Punk", "Polsk Punk", "Beat", "Christian Gangsta Rap", "Heavy Metal", "Black Metal", "Crossover", "Contemporary Christian", "Christian Rock", "Merengue", "Salsa", "Thrash Metal", "Anime", "Jpop", "Synthpop", "Abstract", "Art Rock", "Baroque", "Bhangra", "Big beat", "Breakbeat", "Chillout", "Downtempo", "Dub", "EBM", "Eclectic", "Electro", "Electroclash", "Emo", "Experimental", "Garage", "Global", "IDM", "Illbient", "Industro-Goth", "Jam Band", "Krautrock", "Leftfield", "Lounge", "Math Rock", "New Romantic", "Nu-Breakz", "Post-Punk", "Post-Rock", "Psytrance", "Shoegaze", "Space Rock", "Trop Rock", "World Music", "Neoclassical", "Audiobook", "Audio theatre", "Neue Deutsche Welle", "Podcast", "Indie-Rock", "G-Funk", "Dubstep", "Garage Rock", "Psybient"}, 0, objArr, 12, 180);
+        e4f.a(192, objArr);
+        a = cu5.o(192, objArr);
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                mr5 mr5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = mr5Var.h.u;
-                String str = mr5Var.a.e;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                ul.e3(new lr5(mr5Var, j, j2, (byte) 1));
-                return;
-            default:
-                fr5 fr5Var = this.b.a;
-                yt7.f(fr5Var.o).k(144, fr5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
-                return;
+    public static String a(int i) {
+        if (i >= 0) {
+            mh9 mh9Var = a;
+            if (i < mh9Var.d) {
+                return (String) mh9Var.get(i);
+            }
+            return null;
         }
+        return null;
     }
 }

@@ -1,19 +1,37 @@
 package defpackage;
 public abstract class qcf {
-    public static String a(int i) {
-        if (i != 100) {
-            if (i != 102) {
-                if (i != 104) {
-                    if (i == 105) {
-                        return "PASSIVE";
-                    }
-                    hb8.i();
-                    return null;
-                }
-                return "LOW_POWER";
+    public static int a(int i) {
+        if (i != 1) {
+            if (i == 2) {
+                return 1;
             }
-            return "BALANCED_POWER_ACCURACY";
+            if (i == 4) {
+                return 2;
+            }
+            if (i != 8) {
+                if (i == 16) {
+                    return 4;
+                }
+                if (i != 32) {
+                    if (i != 64) {
+                        if (i != 128) {
+                            if (i == 256) {
+                                return 8;
+                            }
+                            if (i == 512) {
+                                return 9;
+                            }
+                            jh6.j(op9.k(i, "type needs to be >= FIRST and <= LAST, type="));
+                            return 0;
+                        }
+                        return 7;
+                    }
+                    return 6;
+                }
+                return 5;
+            }
+            return 3;
         }
-        return "HIGH_ACCURACY";
+        return 0;
     }
 }

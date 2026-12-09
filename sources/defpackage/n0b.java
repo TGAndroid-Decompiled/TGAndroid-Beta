@@ -1,105 +1,36 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class n0b implements RequestDelegate {
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class n0b implements Runnable {
     public final byte a;
-    public final m2b b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public n0b(m2b m2bVar, byte b) {
-        this.a = b;
-        this.b = m2bVar;
+    public n0b(h3b h3bVar, Runnable runnable, u11 u11Var, TwoStepVerificationActivity twoStepVerificationActivity) {
+        this.a = (byte) 2;
+        this.b = runnable;
+        this.c = u11Var;
+        this.d = twoStepVerificationActivity;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final m2b m2bVar = this.b;
-        switch (b) {
-            case 0:
-                m2bVar.getClass();
-                ul.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        m2b m2bVar2 = m2bVar;
-                        switch (b2) {
-                            case 0:
-                                yya yyaVar = m2bVar2.o3;
-                                m2bVar2.l3 = false;
-                                if (tLObject2 instanceof TLRPC.PaymentForm) {
-                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
-                                    qh7.s1(m2bVar2.a).k4(paymentForm.users, false);
-                                    m2bVar2.m3 = paymentForm;
-                                    ul.r(yyaVar);
-                                    ul.e3(yyaVar);
-                                    return;
-                                }
-                                z31 Z = m2bVar2.j().Z(tL_error2);
-                                Z.u = true;
-                                Z.j();
-                                return;
-                            default:
-                                m2bVar2.l3 = false;
-                                if (tLObject2 instanceof TLRPC.PaymentForm) {
-                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
-                                    qh7.s1(m2bVar2.a).k4(paymentForm2.users, false);
-                                    m2bVar2.m3 = paymentForm2;
-                                    m2bVar2.Z1();
-                                    return;
-                                }
-                                z31 Z2 = m2bVar2.j().Z(tL_error2);
-                                Z2.u = true;
-                                Z2.j();
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                ul.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        m2b m2bVar2 = m2bVar;
-                        switch (b2) {
-                            case 0:
-                                yya yyaVar = m2bVar2.o3;
-                                m2bVar2.l3 = false;
-                                if (tLObject2 instanceof TLRPC.PaymentForm) {
-                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
-                                    qh7.s1(m2bVar2.a).k4(paymentForm.users, false);
-                                    m2bVar2.m3 = paymentForm;
-                                    ul.r(yyaVar);
-                                    ul.e3(yyaVar);
-                                    return;
-                                }
-                                z31 Z = m2bVar2.j().Z(tL_error2);
-                                Z.u = true;
-                                Z.j();
-                                return;
-                            default:
-                                m2bVar2.l3 = false;
-                                if (tLObject2 instanceof TLRPC.PaymentForm) {
-                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
-                                    qh7.s1(m2bVar2.a).k4(paymentForm2.users, false);
-                                    m2bVar2.m3 = paymentForm2;
-                                    m2bVar2.Z1();
-                                    return;
-                                }
-                                z31 Z2 = m2bVar2.j().Z(tL_error2);
-                                Z2.u = true;
-                                Z2.j();
-                                return;
-                        }
-                    }
-                });
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n0b.run():void");
+    }
+
+    public n0b(h3b h3bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, String str) {
+        this.a = (byte) 5;
+        this.b = h3bVar;
+        this.d = tL_starGiftUnique;
+        this.c = str;
+    }
+
+    public n0b(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

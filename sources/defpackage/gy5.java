@@ -1,69 +1,23 @@
 package defpackage;
 
-import android.view.View;
-public final class gy5 implements View.OnClickListener {
-    public final byte a;
-    public final sy5 b;
-    public final Runnable c;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import org.telegram.ui.ActionBar.e;
+public final class gy5 extends cb6 {
+    public final ky5 N;
 
-    public gy5(sy5 sy5Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = sy5Var;
-        this.c = runnable;
+    public gy5(ky5 ky5Var, Context context, e eVar, vy0 vy0Var, boolean z) {
+        super(context, eVar, vy0Var, false, z);
+        this.N = ky5Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        sy5 sy5Var = this.b;
-        switch (b) {
-            case 0:
-                runnable.run();
-                if (sy5Var.Q) {
-                    sy5Var.v();
-                    return;
-                }
-                return;
-            case 1:
-                sy5Var.v();
-                runnable.run();
-                return;
-            case 2:
-                if (runnable != null) {
-                    int i = -sy5Var.R;
-                    sy5Var.R = i;
-                    ul.C3(i, view, null);
-                    by0.APP_ERROR.a();
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 3:
-                runnable.run();
-                if (sy5Var.Q) {
-                    sy5Var.v();
-                    return;
-                }
-                return;
-            case 4:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (sy5Var.Q) {
-                    sy5Var.v();
-                    return;
-                }
-                return;
-            default:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (sy5Var.Q) {
-                    sy5Var.v();
-                    return;
-                }
-                return;
-        }
+    public final void e(SpannableStringBuilder spannableStringBuilder) {
+        py5 py5Var = this.N.c;
+        my0 my0Var = py5Var.c;
+        int i = py5.d2;
+        e41 Q = new m41(my0Var, py5Var.H0).Q(2131624029, 36, spannableStringBuilder);
+        Q.s = false;
+        Q.k(true);
     }
 }

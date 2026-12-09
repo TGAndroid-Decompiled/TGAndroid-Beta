@@ -1,10 +1,4 @@
 package defpackage;
-public final class bk {
-    public final byte[] a;
-    public final int b;
-
-    public bk(int i, byte[] bArr) {
-        this.a = bArr;
-        this.b = i;
-    }
+public interface bk {
+    void A(int i, int i2, boolean z);
 }

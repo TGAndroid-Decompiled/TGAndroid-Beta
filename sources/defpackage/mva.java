@@ -1,91 +1,257 @@
 package defpackage;
 
-import java.io.IOException;
-import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import javax.net.SocketFactory;
-public final class mva extends Thread {
-    public final zfa a;
-    public final SocketFactory b;
-    public final InetSocketAddress c;
-    public final short d;
-    public final rd e;
-    public final rd f;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Rect;
+import android.os.Build;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+public final class mva extends FrameLayout implements fwb {
+    public final iwb a;
+    public final io b;
+    public final io c;
+    public final io d;
+    public final k01 e;
+    public int f;
+    public int h;
+    public glc n;
+    public lva r;
+    public CharSequence s;
+    public float w;
+    public float x;
+    public ValueAnimator y;
 
-    public mva(zfa zfaVar, SocketFactory socketFactory, InetSocketAddress inetSocketAddress, int i, rd rdVar, rd rdVar2) {
-        this.a = zfaVar;
-        this.b = socketFactory;
-        this.c = inetSocketAddress;
-        this.d = i;
-        this.e = rdVar;
-        this.f = rdVar2;
+    public mva(Context context, iwb iwbVar) {
+        super(context);
+        this.h = Integer.MIN_VALUE;
+        this.x = -1.0f;
+        this.a = iwbVar;
+        io ioVar = new io(context, true, true, true);
+        this.b = ioVar;
+        t63 t63Var = t63.h;
+        ioVar.b(0.3f, 220L, t63Var);
+        ioVar.setTextSize(bm.M(13.0f));
+        int i = nwb.y6;
+        lxb.U(ioVar, i, iwbVar);
+        ioVar.setGravity(3);
+        ioVar.setEmojiCacheType(19);
+        ioVar.setEmojiColor(-1);
+        ioVar.setImportantForAccessibility(2);
+        addView(ioVar, k1f.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        io ioVar2 = new io(context, false, true, true);
+        this.c = ioVar2;
+        ioVar2.b(0.3f, 220L, t63Var);
+        ioVar2.setTextSize(bm.M(13.0f));
+        ioVar2.setGravity(17);
+        lxb.U(ioVar2, nwb.I6, iwbVar);
+        ioVar2.setEmojiColor(-1);
+        ioVar2.setEmojiCacheType(19);
+        ioVar2.setImportantForAccessibility(2);
+        addView(ioVar2, k1f.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        io ioVar3 = new io(context, true, true, true);
+        this.d = ioVar3;
+        ioVar3.b(0.3f, 220L, t63Var);
+        ioVar3.setTextSize(bm.M(13.0f));
+        ioVar3.setGravity(5);
+        ioVar3.setTextColor(nwb.w0(i, iwbVar));
+        ioVar3.setEmojiColor(-1);
+        ioVar3.setEmojiCacheType(19);
+        ioVar3.setImportantForAccessibility(2);
+        addView(ioVar3, k1f.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        k01 k01Var = new k01(context, false, iwbVar, (byte) 2);
+        this.e = k01Var;
+        k01Var.setReportChanges(true);
+        k01Var.setDelegate(new wl8(this, (byte) 19));
+        addView(k01Var, k1f.d(-1, 38.0f, 55, 6.0f, 30.0f, 6.0f, 0.0f));
     }
 
-    public final void a(Exception exc) {
-        boolean z;
-        synchronized (this.a) {
-            if (((CountDownLatch) this.f.c).getCount() == 0) {
-                z = true;
-            } else {
-                z = false;
+    public static int[] a(int[] iArr, int i) {
+        boolean z = false;
+        int i2 = 0;
+        for (int i3 : iArr) {
+            if (i3 <= i) {
+                i2++;
+                if (i3 == i) {
+                    z = true;
+                }
             }
-            if (z) {
-                return;
-            }
-            this.a.H(exc);
-            ((CountDownLatch) this.f.c).countDown();
         }
+        if (!z) {
+            i2++;
+        }
+        if (i2 == iArr.length) {
+            return iArr;
+        }
+        int[] iArr2 = new int[i2];
+        int i4 = 0;
+        for (int i5 : iArr) {
+            if (i5 <= i) {
+                iArr2[i4] = i5;
+                i4++;
+            }
+        }
+        if (!z) {
+            iArr2[i4] = i;
+        }
+        return iArr2;
     }
 
-    public final void b(Socket socket) {
-        boolean z;
-        synchronized (this.a) {
-            if (((CountDownLatch) this.f.c).getCount() == 0) {
-                z = true;
+    public final float b(int i) {
+        int i2;
+        lva lvaVar = this.r;
+        if (lvaVar.c != null) {
+            int i3 = 1;
+            while (true) {
+                lva lvaVar2 = this.r;
+                int[] iArr = lvaVar2.c;
+                if (i3 < iArr.length) {
+                    int i4 = iArr[i3 - 1];
+                    int i5 = iArr[i3];
+                    if (i >= i4 && i <= i5) {
+                        return (1.0f / (iArr.length - 1)) * ((Math.round(((i - i4) / (i5 - i4)) * lvaVar2.d) / this.r.d) + i2);
+                    }
+                    i3++;
+                } else {
+                    lvaVar = lvaVar2;
+                    break;
+                }
+            }
+        }
+        return Utilities.l((i - lvaVar.b()) / (this.r.a() - this.r.b()));
+    }
+
+    public final int c(int i) {
+        if (this.r.c != null) {
+            int i2 = 1;
+            while (true) {
+                int[] iArr = this.r.c;
+                if (i2 >= iArr.length) {
+                    break;
+                }
+                int i3 = i2 - 1;
+                int i4 = iArr[i3];
+                int i5 = iArr[i2];
+                if (i >= i4 && i <= i5) {
+                    return i3;
+                }
+                i2++;
+            }
+        }
+        return i;
+    }
+
+    public final void d(int i, lva lvaVar, glc glcVar) {
+        this.f = i;
+        this.r = lvaVar;
+        this.n = glcVar;
+        this.e.e(false, b(i));
+        e(i, false);
+    }
+
+    public final void e(int i, boolean z) {
+        int i2;
+        float f;
+        lva lvaVar = this.r;
+        if (lvaVar != null && lvaVar.e != null) {
+            io ioVar = this.b;
+            ioVar.a();
+            io ioVar2 = this.d;
+            ioVar2.a();
+            io ioVar3 = this.c;
+            ioVar3.a();
+            ioVar3.c((CharSequence) this.r.e.g(0, Integer.valueOf(i)), z, true);
+            ioVar.c((CharSequence) this.r.e.g(-1, Integer.valueOf(this.r.b())), z, true);
+            ioVar2.c((CharSequence) this.r.e.g(1, Integer.valueOf(this.r.a())), z, true);
+            if (i >= this.r.a()) {
+                i2 = nwb.I6;
             } else {
-                z = false;
+                i2 = nwb.y6;
             }
-            if (z) {
-                return;
+            ioVar2.c.v(nwb.w0(i2, this.a), z);
+            ioVar2.invalidate();
+            if (i >= this.r.a()) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
             }
-            this.a.J(this, socket);
-            ((CountDownLatch) this.f.c).countDown();
+            if (Math.abs(this.x - f) >= 0.01f) {
+                ValueAnimator valueAnimator = this.y;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.y = null;
+                }
+                this.x = f;
+                if (z) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, f);
+                    this.y = ofFloat;
+                    ofFloat.addUpdateListener(new y8a(this, (byte) 13));
+                    this.y.addListener(new v7(this, f, (byte) 7));
+                    this.y.setDuration(240L);
+                    this.y.start();
+                    return;
+                }
+                ColorMatrix colorMatrix = new ColorMatrix();
+                this.w = f;
+                colorMatrix.setSaturation(f);
+                if (nwb.I.o()) {
+                    bm.h(colorMatrix, (1.0f - this.w) * (-0.3f));
+                }
+                ioVar2.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
+            }
         }
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        Socket socket = null;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(75.0f), 1073741824));
+        if (Build.VERSION.SDK_INT >= 29) {
+            setSystemGestureExclusionRects(Arrays.asList(new Rect(0, 0, bm.M(80.0f), getMeasuredHeight()), new Rect(getMeasuredWidth() - bm.M(80.0f), 0, getMeasuredWidth(), getMeasuredHeight())));
+        }
+    }
+
+    public void setLabel(CharSequence charSequence) {
+        this.s = charSequence;
+    }
+
+    public void setMinValueAllowed(int i) {
+        this.h = i;
+        if (this.f < i) {
+            this.f = i;
+        }
+        if (this.r == null) {
+            return;
+        }
+        this.e.setMinProgress(b(i));
+        e(this.f, false);
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        io ioVar;
+        int i;
         try {
-            rd rdVar = this.e;
-            if (rdVar != null) {
-                ((CountDownLatch) rdVar.c).await(rdVar.b, TimeUnit.MILLISECONDS);
-            }
-            zfa zfaVar = this.a;
-            synchronized (zfaVar) {
-                if (((Socket) zfaVar.c) != null) {
-                    z = true;
+            lva lvaVar = this.r;
+            if (lvaVar != null && (ioVar = this.d) != null) {
+                if (this.f >= lvaVar.a()) {
+                    i = nwb.I6;
                 } else {
-                    z = false;
+                    i = nwb.y6;
                 }
-            }
-            if (!z) {
-                socket = this.b.createSocket();
-                int i = cz9.a;
-                socket.connect(this.c, this.d);
-                b(socket);
+                ioVar.c.v(nwb.w0(i, this.a), false);
+                ioVar.invalidate();
             }
         } catch (Exception e) {
-            a(e);
-            if (socket != null) {
-                try {
-                    socket.close();
-                } catch (IOException unused) {
-                }
-            }
+            mf4.g(e, true);
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

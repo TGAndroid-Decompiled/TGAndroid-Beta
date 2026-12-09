@@ -1,6 +1,6 @@
 package defpackage;
-
-import java.util.ArrayList;
-public interface stb extends aub {
-    void j(ArrayList arrayList);
+public abstract class stb {
+    public static final w41 a = new w41((pl2) null, false);
+    public static final w41 b = new w41((pl2) null, true);
+    public static final w41 c = new w41(pl2.d, false);
 }

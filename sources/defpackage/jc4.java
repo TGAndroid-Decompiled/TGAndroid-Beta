@@ -1,23 +1,54 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.style.LineHeightSpan;
-public final class jc4 implements LineHeightSpan {
-    public final int a;
-    public final int b;
+import android.content.Context;
+import android.view.View;
+import j$.util.Objects;
+import java.util.ArrayList;
+public final class jc4 extends rgc {
+    public static final int b = 0;
 
-    public jc4(Paint.FontMetricsInt fontMetricsInt, int i) {
-        this.a = fontMetricsInt.ascent - i;
-        this.b = fontMetricsInt.top - i;
+    static {
+        rgc.h(new rgc());
     }
 
     @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (i4 == i3) {
-            return;
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        mc4 mc4Var;
+        qc4 qc4Var = (qc4) view;
+        qc4Var.b0 = z;
+        if (gicVar instanceof mc4) {
+            mc4Var = (mc4) gicVar;
+        } else {
+            mc4Var = null;
         }
-        int i5 = this.a;
-        fontMetricsInt.ascent = i5;
-        fontMetricsInt.top = Math.min(this.b, i5);
+        qc4Var.setHost(mc4Var);
+        if (qc4Var.J0 != 0.0f) {
+            qc4Var.J0 = 0.0f;
+            qc4Var.invalidate();
+        }
+        qc4Var.setScrimHidden(false);
+        qc4Var.x((pa7) sgcVar.H, (ArrayList) sgcVar.I);
+        qc4Var.invalidate();
+    }
+
+    @Override
+    public final boolean c(sgc sgcVar, sgc sgcVar2) {
+        if (sgcVar.H == sgcVar2.H && Objects.equals(sgcVar.I, sgcVar2.I) && sgcVar.j == sgcVar2.j) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        return new qc4(i, iwbVar, context);
+    }
+
+    @Override
+    public final boolean e(sgc sgcVar, sgc sgcVar2) {
+        if (sgcVar.d == sgcVar2.d && sgcVar.C == sgcVar2.C) {
+            return true;
+        }
+        return false;
     }
 }

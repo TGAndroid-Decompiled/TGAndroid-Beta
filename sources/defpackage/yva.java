@@ -1,138 +1,219 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class yva implements Cloneable {
-    public int[] a;
-    public Object[] b;
-    public int c;
+import java.util.AbstractMap;
+import java.util.AbstractSet;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.TreeMap;
+public final class yva extends AbstractMap {
+    public static final int f = 0;
+    public List a;
+    public Map b;
+    public boolean c;
+    public volatile kt d;
+    public Map e;
 
-    public yva() {
+    public static yva g() {
+        ?? abstractMap = new AbstractMap();
+        abstractMap.a = Collections.EMPTY_LIST;
+        Map map = Collections.EMPTY_MAP;
+        abstractMap.b = map;
+        abstractMap.e = map;
+        return abstractMap;
+    }
+
+    public final int b(Comparable comparable) {
         int i;
-        int i2 = 4;
-        while (true) {
-            i = 40;
-            if (i2 >= 32) {
-                break;
-            }
-            int i3 = (1 << i2) - 12;
-            if (40 <= i3) {
-                i = i3;
-                break;
-            }
-            i2++;
-        }
-        int i4 = i / 4;
-        this.a = new int[i4];
-        this.b = new Object[i4];
-    }
-
-    public final void a(int i, Object obj) {
-        int i2 = this.c;
-        if (i2 != 0 && i <= this.a[i2 - 1]) {
-            c(i, obj);
-            return;
-        }
-        if (i2 >= this.a.length) {
-            int i3 = (i2 + 1) << 2;
-            int i4 = 4;
-            while (true) {
-                if (i4 >= 32) {
-                    break;
-                }
-                int i5 = (1 << i4) - 12;
-                if (i3 <= i5) {
-                    i3 = i5;
-                    break;
-                }
-                i4++;
-            }
-            int i6 = i3 / 4;
-            this.a = Arrays.copyOf(this.a, i6);
-            this.b = Arrays.copyOf(this.b, i6);
-        }
-        this.a[i2] = i;
-        this.b[i2] = obj;
-        this.c = i2 + 1;
-    }
-
-    public final yva clone() {
-        Object clone = super.clone();
-        clone.getClass();
-        yva yvaVar = (yva) clone;
-        yvaVar.a = (int[]) this.a.clone();
-        yvaVar.b = (Object[]) this.b.clone();
-        return yvaVar;
-    }
-
-    public final void c(int i, Object obj) {
-        int a = ws3.a(this.c, i, this.a);
-        if (a >= 0) {
-            this.b[a] = obj;
-            return;
-        }
-        int i2 = ~a;
-        int i3 = this.c;
-        if (i2 < i3) {
-            Object[] objArr = this.b;
-            if (objArr[i2] == kqd.a) {
-                this.a[i2] = i;
-                objArr[i2] = obj;
-                return;
+        int size = this.a.size();
+        int i2 = size - 1;
+        if (i2 >= 0) {
+            int compareTo = comparable.compareTo(((zva) this.a.get(i2)).a);
+            if (compareTo > 0) {
+                i = size + 1;
+                return -i;
+            } else if (compareTo == 0) {
+                return i2;
             }
         }
-        if (i3 >= this.a.length) {
-            int i4 = (i3 + 1) << 2;
-            int i5 = 4;
-            while (true) {
-                if (i5 >= 32) {
-                    break;
-                }
-                int i6 = (1 << i5) - 12;
-                if (i4 <= i6) {
-                    i4 = i6;
-                    break;
-                }
-                i5++;
-            }
-            int i7 = i4 / 4;
-            this.a = Arrays.copyOf(this.a, i7);
-            this.b = Arrays.copyOf(this.b, i7);
-        }
-        int i8 = this.c;
-        if (i8 - i2 != 0) {
-            int[] iArr = this.a;
-            int i9 = i2 + 1;
-            lt.b(i9, i2, i8, iArr, iArr);
-            Object[] objArr2 = this.b;
-            lt.c(i9, i2, this.c, objArr2, objArr2);
-        }
-        this.a[i2] = i;
-        this.b[i2] = obj;
-        this.c++;
-    }
-
-    public final String toString() {
-        int i = this.c;
-        if (i <= 0) {
-            return "{}";
-        }
-        StringBuilder sb = new StringBuilder(i * 28);
-        sb.append('{');
-        int i2 = this.c;
-        for (int i3 = 0; i3 < i2; i3++) {
-            if (i3 > 0) {
-                sb.append(", ");
-            }
-            sb.append(this.a[i3]);
-            sb.append('=');
-            Object obj = this.b[i3];
-            if (obj != this) {
-                sb.append(obj);
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) / 2;
+            int compareTo2 = comparable.compareTo(((zva) this.a.get(i4)).a);
+            if (compareTo2 < 0) {
+                i2 = i4 - 1;
+            } else if (compareTo2 > 0) {
+                i3 = i4 + 1;
             } else {
-                sb.append("(this Map)");
+                return i4;
             }
         }
-        sb.append('}');
-        return sb.toString();
+        i = i3 + 1;
+        return -i;
+    }
+
+    public final void c() {
+        if (!this.c) {
+            return;
+        }
+        c9d.b();
+    }
+
+    @Override
+    public final void clear() {
+        c();
+        if (!this.a.isEmpty()) {
+            this.a.clear();
+        }
+        if (!this.b.isEmpty()) {
+            this.b.clear();
+        }
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        if (b(comparable) < 0 && !this.b.containsKey(comparable)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final Map.Entry d(int i) {
+        return (Map.Entry) this.a.get(i);
+    }
+
+    public final Set e() {
+        if (this.b.isEmpty()) {
+            return Collections.EMPTY_SET;
+        }
+        return this.b.entrySet();
+    }
+
+    @Override
+    public final Set entrySet() {
+        if (this.d == null) {
+            this.d = new kt(this, (byte) 1);
+        }
+        return this.d;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (!(obj instanceof yva)) {
+                return super.equals(obj);
+            }
+            yva yvaVar = (yva) obj;
+            int size = size();
+            if (size == yvaVar.size()) {
+                int size2 = this.a.size();
+                if (size2 != yvaVar.a.size()) {
+                    return ((AbstractSet) entrySet()).equals(yvaVar.entrySet());
+                }
+                for (int i = 0; i < size2; i++) {
+                    if (d(i).equals(yvaVar.d(i))) {
+                    }
+                }
+                if (size2 != size) {
+                    return this.b.equals(yvaVar.b);
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final SortedMap f() {
+        c();
+        if (this.b.isEmpty() && !(this.b instanceof TreeMap)) {
+            TreeMap treeMap = new TreeMap();
+            this.b = treeMap;
+            this.e = treeMap.descendingMap();
+        }
+        return (SortedMap) this.b;
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        if (b >= 0) {
+            return ((zva) this.a.get(b)).b;
+        }
+        return this.b.get(comparable);
+    }
+
+    @Override
+    public final Object put(Comparable comparable, Object obj) {
+        c();
+        int b = b(comparable);
+        if (b >= 0) {
+            return ((zva) this.a.get(b)).setValue(obj);
+        }
+        c();
+        if (this.a.isEmpty() && !(this.a instanceof ArrayList)) {
+            this.a = new ArrayList(16);
+        }
+        int i = -(b + 1);
+        if (i >= 16) {
+            return f().put(comparable, obj);
+        }
+        if (this.a.size() == 16) {
+            zva zvaVar = (zva) this.a.remove(15);
+            f().put(zvaVar.a, zvaVar.b);
+        }
+        this.a.add(i, new zva(this, comparable, obj));
+        return null;
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = this.a.size();
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += ((zva) this.a.get(i2)).hashCode();
+        }
+        if (this.b.size() > 0) {
+            return this.b.hashCode() + i;
+        }
+        return i;
+    }
+
+    public final Object i(int i) {
+        c();
+        Object obj = ((zva) this.a.remove(i)).b;
+        if (!this.b.isEmpty()) {
+            Iterator it = f().entrySet().iterator();
+            List list = this.a;
+            Map.Entry entry = (Map.Entry) it.next();
+            list.add(new zva(this, (Comparable) entry.getKey(), entry.getValue()));
+            it.remove();
+        }
+        return obj;
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        c();
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        if (b >= 0) {
+            return i(b);
+        }
+        if (this.b.isEmpty()) {
+            return null;
+        }
+        return this.b.remove(comparable);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size() + this.a.size();
     }
 }

@@ -1,32 +1,39 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class qjc extends c4 {
-    public static final Parcelable.Creator<qjc> CREATOR = new pmd((byte) 20);
-    public final boolean a;
+import android.content.Context;
+import android.text.Editable;
+import org.telegram.ui.UserInfoActivity;
+public final class qjc extends lw3 {
+    public final byte F;
+    public final UserInfoActivity G;
 
-    public qjc(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof qjc) || this.a != ((qjc) obj).a) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    public qjc(UserInfoActivity userInfoActivity, Context context, String str, int i, iwb iwbVar) {
+        super(context, str, true, false, i, iwbVar);
+        this.F = (byte) 2;
+        this.G = userInfoActivity;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u6f.s(parcel, r);
+    public final void b(Editable editable) {
+        byte b = this.F;
+        UserInfoActivity userInfoActivity = this.G;
+        switch (b) {
+            case 0:
+                userInfoActivity.f0(true);
+                return;
+            case 1:
+                userInfoActivity.f0(true);
+                return;
+            default:
+                userInfoActivity.f0(true);
+                userInfoActivity.j0();
+                return;
+        }
+    }
+
+    public qjc(UserInfoActivity userInfoActivity, Context context, String str, iwb iwbVar, byte b) {
+        super(context, str, false, false, -1, iwbVar);
+        this.F = b;
+        this.G = userInfoActivity;
     }
 }

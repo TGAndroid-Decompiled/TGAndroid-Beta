@@ -1,54 +1,37 @@
 package defpackage;
 
 import android.content.Context;
-public final class jb7 extends qd2 {
-    public int Nd;
-    public int Od;
-    public int Pd;
-    public final kb7 Qd;
+public final class jb7 extends vd2 {
+    public final is Nd;
 
-    public jb7(kb7 kb7Var, Context context, int i, nvb nvbVar) {
-        super(context, i, true, null, nvbVar);
-        this.Qd = kb7Var;
-        this.Nd = Integer.MAX_VALUE;
-        this.Od = Integer.MAX_VALUE;
-        this.Pd = -1;
+    public jb7(is isVar, Context context, int i, j37 j37Var, iwb iwbVar) {
+        super(context, i, false, j37Var, iwbVar);
+        this.Nd = isVar;
     }
 
     @Override
-    public final zwa W2() {
-        return zwa.d(1, this, this.Qd.F);
-    }
-
-    @Override
-    public final boolean isPressed() {
-        return false;
+    public final void invalidate() {
+        super.invalidate();
+        ((lb7) this.Nd.d).f.invalidate();
     }
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int f1;
         super.onLayout(z, i, i2, i3, i4);
-        if (this.xb.x0 && i2 != 0 && this.Nd != Integer.MAX_VALUE && i4 != 0 && this.Od != Integer.MAX_VALUE) {
-            int i5 = this.Pd;
-            int i6 = 0;
-            if (getMessageObject() == null) {
-                f1 = 0;
-            } else {
-                f1 = getMessageObject().f1();
-            }
-            if (i5 == f1) {
-                if (!this.Qd.A0) {
-                    setTranslationY(-(i2 - this.Nd));
-                    animate().translationY(0.0f).setDuration(320L).setInterpolator(n63.h).start();
-                }
-                this.Nd = getTop();
-                this.Od = getBottom();
-                if (getMessageObject() != null) {
-                    i6 = getMessageObject().f1();
-                }
-                this.Pd = i6;
-            }
-        }
+        int i5 = lb7.e0;
+        ((lb7) this.Nd.d).h(this);
+    }
+
+    @Override
+    public final void w3(pa7 pa7Var, ka7 ka7Var, boolean z, boolean z2, boolean z3, boolean z4) {
+        super.w3(pa7Var, ka7Var, z, z2, z3, z4);
+        int i = lb7.e0;
+        ((lb7) this.Nd.d).h(this);
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        super.invalidate(i, i2, i3, i4);
+        ((lb7) this.Nd.d).f.invalidate();
     }
 }

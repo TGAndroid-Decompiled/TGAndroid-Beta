@@ -1,14 +1,19 @@
 package defpackage;
-
-import android.graphics.RectF;
 public final class ja7 {
-    public final byte a;
-    public final hsb b;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-
-    public ja7(int i, String str) {
-        this.a = i;
-        this.b = new hsb(str, 14.0f, ul.o());
-    }
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public vd2 m;
+    public float n;
+    public boolean o;
+    public boolean p;
 }

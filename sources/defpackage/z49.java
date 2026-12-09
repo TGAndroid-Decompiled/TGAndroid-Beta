@@ -1,52 +1,76 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class z49 extends c4 {
-    public static final Parcelable.Creator<z49> CREATOR = new yhd((byte) 28);
-    public final c59 a;
-    public final x61 b;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class z49 {
+    public static final z49 c = new z49();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final fid a = new fid((byte) 1);
 
-    public z49(String str, int i) {
-        r4f.h(str);
-        try {
-            this.a = c59.a(str);
-            try {
-                this.b = x61.a(i);
-            } catch (w61 e) {
-                throw new IllegalArgumentException(e);
+    public final c2a a(Class cls) {
+        boolean z;
+        fa4 fa4Var;
+        c2a w;
+        Class cls2;
+        cx5.a(cls, "messageType");
+        ConcurrentHashMap concurrentHashMap = this.b;
+        c2a c2aVar = (c2a) concurrentHashMap.get(cls);
+        if (c2aVar == null) {
+            Class cls3 = f2a.a;
+            fa4 fa4Var2 = null;
+            if (!ly4.class.isAssignableFrom(cls) && (cls2 = f2a.a) != null && !cls2.isAssignableFrom(cls)) {
+                jh6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+                return null;
             }
-        } catch (b59 e2) {
-            throw new IllegalArgumentException(e2);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof z49) {
-            z49 z49Var = (z49) obj;
-            if (this.a.equals(z49Var.a) && this.b.equals(z49Var.b)) {
-                return true;
+            cb9 a = ((bq6) this.a.b).a(cls);
+            if ((a.d & 2) == 2) {
+                z = true;
+            } else {
+                z = false;
             }
-            return false;
+            if (z) {
+                if (ly4.class.isAssignableFrom(cls)) {
+                    w = new qc7(f2a.c, ga4.a, a.a);
+                } else {
+                    jic jicVar = f2a.b;
+                    fa4 fa4Var3 = ga4.b;
+                    if (fa4Var3 != null) {
+                        w = new qc7(jicVar, fa4Var3, a.a);
+                    } else {
+                        bqb.d("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                }
+            } else if (ly4.class.isAssignableFrom(cls)) {
+                tr7 tr7Var = ur7.b;
+                ad6 ad6Var = bd6.b;
+                jic jicVar2 = f2a.c;
+                if (js8.F(a.a()) != 1) {
+                    fa4Var2 = ga4.a;
+                }
+                w = ub7.w(a, tr7Var, ad6Var, jicVar2, fa4Var2, gq6.b);
+            } else {
+                tr7 tr7Var2 = ur7.a;
+                ad6 ad6Var2 = bd6.a;
+                jic jicVar3 = f2a.b;
+                if (js8.F(a.a()) != 1) {
+                    fa4 fa4Var4 = ga4.b;
+                    if (fa4Var4 != null) {
+                        fa4Var = fa4Var4;
+                    } else {
+                        bqb.d("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                } else {
+                    fa4Var = null;
+                }
+                w = ub7.w(a, tr7Var2, ad6Var2, jicVar3, fa4Var, gq6.a);
+            }
+            c2a c2aVar2 = (c2a) concurrentHashMap.putIfAbsent(cls, w);
+            if (c2aVar2 != null) {
+                return c2aVar2;
+            }
+            return w;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        return f10.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        this.a.getClass();
-        u6f.l(parcel, 2, "public-key");
-        u6f.i(parcel, 3, Integer.valueOf(this.b.a.a()));
-        u6f.s(parcel, r);
+        return c2aVar;
     }
 }

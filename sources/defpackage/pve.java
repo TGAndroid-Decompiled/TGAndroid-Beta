@@ -1,11 +1,10 @@
 package defpackage;
-public final class pve {
-    public static final u9 a;
+public final class pve extends zcd {
+    public final wpe b;
 
-    static {
-        int i = qvd.r;
-        Object[] objArr = yyd.F;
-        new c0e("FIDO");
-        a = new u9(Boolean.FALSE);
+    public pve(wpe wpeVar) {
+        super((byte) 5, false);
+        this.b = wpeVar;
+        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
     }
 }

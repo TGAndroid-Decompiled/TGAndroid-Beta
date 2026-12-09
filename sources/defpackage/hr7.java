@@ -1,66 +1,60 @@
 package defpackage;
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
-public final class hr7 extends ue9 {
-    public final int a;
-    public final mr7 b;
-    public final nr7 c;
-    public final rr7 d;
+import android.util.SparseArray;
+public final class hr7 {
+    public static final SparseArray a;
+    public static final hr7[] b;
+    hr7 EF0;
 
-    public hr7(rr7 rr7Var, int i, mr7 mr7Var, nr7 nr7Var) {
-        this.d = rr7Var;
-        this.a = i;
-        this.b = mr7Var;
-        this.c = nr7Var;
+    static {
+        Enum r0 = new Enum("MOBILE", 0);
+        Enum r1 = new Enum("WIFI", 1);
+        Enum r3 = new Enum("MOBILE_MMS", 2);
+        Enum r5 = new Enum("MOBILE_SUPL", 3);
+        Enum r7 = new Enum("MOBILE_DUN", 4);
+        Enum r9 = new Enum("MOBILE_HIPRI", 5);
+        Enum r11 = new Enum("WIMAX", 6);
+        Enum r13 = new Enum("BLUETOOTH", 7);
+        Enum r15 = new Enum("DUMMY", 8);
+        Enum r14 = new Enum("ETHERNET", 9);
+        Enum r12 = new Enum("MOBILE_FOTA", 10);
+        Enum r10 = new Enum("MOBILE_IMS", 11);
+        Enum r8 = new Enum("MOBILE_CBS", 12);
+        Enum r6 = new Enum("WIFI_P2P", 13);
+        Enum r4 = new Enum("MOBILE_IA", 14);
+        Enum r2 = new Enum("MOBILE_EMERGENCY", 15);
+        Enum r62 = new Enum("PROXY", 16);
+        Enum r42 = new Enum("VPN", 17);
+        Enum r22 = new Enum("NONE", 18);
+        b = new hr7[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r14, r12, r10, r8, r6, r4, r2, r62, r42, r22};
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, r0);
+        sparseArray.put(1, r1);
+        sparseArray.put(2, r3);
+        sparseArray.put(3, r5);
+        sparseArray.put(4, r7);
+        sparseArray.put(5, r9);
+        sparseArray.put(6, r11);
+        sparseArray.put(7, r13);
+        sparseArray.put(8, r15);
+        sparseArray.put(9, r14);
+        sparseArray.put(10, r12);
+        sparseArray.put(11, r10);
+        sparseArray.put(12, r8);
+        sparseArray.put(13, r6);
+        sparseArray.put(14, r4);
+        sparseArray.put(15, r2);
+        sparseArray.put(16, r62);
+        sparseArray.put(17, r42);
+        sparseArray.put(-1, r22);
     }
 
-    @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            rr7 rr7Var = this.d;
-            jr7[] jr7VarArr = rr7Var.Y;
-            int i2 = this.a;
-            jr7VarArr[i2] = null;
-            if (i2 != 2) {
-                if (rr7Var.N && TextUtils.isEmpty(rr7Var.R)) {
-                    rr7Var.v0();
-                }
-            } else if (rr7Var.getParentActivity() != null) {
-                ul.v1(rr7Var.getParentActivity().getCurrentFocus());
-            }
-        }
+    public static hr7 valueOf(String str) {
+        return (hr7) Enum.valueOf(hr7.class, str);
     }
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        rr7 rr7Var = this.d;
-        uk5 uk5Var = rr7Var.z0;
-        if (uk5Var != null) {
-            uk5Var.invalidate();
-        }
-        int i3 = this.a;
-        if (i3 != 2) {
-            rr7Var.b2();
-            rr7Var.S1(i3);
-            rr7Var.Y1(i3, true);
-        }
-        nr7 nr7Var = this.c;
-        if (i2 >= 0) {
-            mr7 mr7Var = this.b;
-            if (mr7Var.g3.M0() >= mr7Var.h3.E.size() - 5 && !nr7Var.v) {
-                rr7Var.q1(i3, false);
-            }
-        }
-        if (i3 == 1) {
-            rr7Var.r1(nr7Var);
-        }
-        if (rr7Var.U0()) {
-            return;
-        }
-        rr7Var.T1(i3);
-        rr7Var.a2(i3);
-        rr7Var.A1(i3);
-        rr7Var.y1(i3);
+    public static hr7[] values() {
+        return (hr7[]) b.clone();
     }
 }

@@ -1,25 +1,17 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class tj7 implements Runnable {
-    public final gk7 a;
-    public final String b;
+    public final byte a;
+    public final ml7 b;
     public final long c;
-    public final TLRPC.Reaction d;
-    public final short e;
-    public final int f;
-    public final boolean h;
-    public final jkc n;
+    public final long d;
+    public final String e;
 
-    public tj7(gk7 gk7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, jkc jkcVar) {
-        this.a = gk7Var;
-        this.b = str;
+    public tj7(ml7 ml7Var, long j, long j2, String str, byte b) {
+        this.a = b;
+        this.b = ml7Var;
         this.c = j;
-        this.d = reaction;
-        this.e = i;
-        this.f = i2;
-        this.h = z;
-        this.n = jkcVar;
+        this.d = j2;
+        this.e = str;
     }
 
     @Override

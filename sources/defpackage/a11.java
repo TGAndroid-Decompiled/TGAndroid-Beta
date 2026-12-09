@@ -1,16 +1,16 @@
 package defpackage;
 public final class a11 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final byte[] d;
-    public final int e;
+    public long a;
+    public long b;
+    public int c;
+    public int d;
+    public Object e;
 
-    public a11(String str, int i, int i2, byte[] bArr, int i3) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = bArr;
-        this.e = i3;
+    public a11(c11 c11Var, long j, int i) {
+        this.a = c11Var.a;
+        this.b = j;
+        this.c = i;
+        this.d = c11Var.e;
+        this.e = c11Var;
     }
 }

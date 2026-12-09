@@ -1,45 +1,25 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class lxc implements mkc {
+import java.util.Arrays;
+public final class lxc implements wo {
     public final byte a;
-    public final g61 b;
-    public final qy0 c;
-    public final nvb d;
 
-    public lxc(g61 g61Var, qy0 qy0Var, nvb nvbVar, byte b) {
-        this.a = b;
-        this.b = g61Var;
-        this.c = qy0Var;
-        this.d = nvbVar;
+    public lxc(m10 m10Var) {
+        this.a = m10Var.a;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        nvb nvbVar = this.d;
-        qy0 qy0Var = this.c;
-        g61 g61Var = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                g61Var.setLoading(false);
-                if (!TextUtils.isEmpty(str)) {
-                    new h41(qy0Var.E, nvbVar).f0(str, false);
-                    return;
-                } else {
-                    qy0Var.dismiss();
-                    return;
-                }
-            default:
-                g61Var.setLoading(false);
-                if (str != null) {
-                    new h41(qy0Var.E, nvbVar).f0(str, false);
-                    return;
-                } else {
-                    qy0Var.dismiss();
-                    return;
-                }
+    public final boolean equals(Object obj) {
+        if ((obj instanceof lxc) && m4f.a(Integer.valueOf(this.a), Integer.valueOf(((lxc) obj).a)) && m4f.a(1, 1) && m4f.a(null, null)) {
+            Boolean bool = Boolean.TRUE;
+            if (m4f.a(bool, bool)) {
+                return true;
+            }
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

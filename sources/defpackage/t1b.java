@@ -1,12 +1,6 @@
 package defpackage;
-public abstract class t1b {
-    public String a;
-    public int b;
 
-    public boolean b() {
-        return true;
-    }
-
-    public void a() {
-    }
+import org.telegram.tgnet.tl.TL_stars;
+public interface t1b {
+    void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z);
 }

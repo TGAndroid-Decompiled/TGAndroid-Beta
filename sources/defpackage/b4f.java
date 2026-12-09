@@ -1,31 +1,18 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.List;
+import com.google.android.gms.cast.framework.media.internal.ResourceProvider;
+import java.lang.reflect.InvocationTargetException;
+import java.util.Map;
 public abstract class b4f {
-    public static final l4f a = new Object();
-    public static final z4f b = new Object();
-
-    public abstract void a(p0f p0fVar, p0f p0fVar2, long j);
-
-    public void b(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) mdf.l(obj, j);
-        if (list instanceof g4f) {
-            unmodifiableList = ((g4f) list).zze();
-        } else if (!l4f.c.isAssignableFrom(list.getClass())) {
-            if ((list instanceof a9f) && (list instanceof m2f)) {
-                m2f m2fVar = (m2f) list;
-                if (m2fVar.zza()) {
-                    m2fVar.zzb();
-                    return;
-                }
-                return;
+    public static int a(String str) {
+        try {
+            Map map = ResourceProvider.a;
+            Integer num = (Integer) ResourceProvider.class.getMethod("findResourceByName", String.class).invoke(null, str);
+            if (num != null) {
+                return num.intValue();
             }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        } else {
-            return;
+        } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
         }
-        mdf.d(j, obj, unmodifiableList);
+        return 0;
     }
 }

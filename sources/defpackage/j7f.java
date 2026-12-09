@@ -1,68 +1,9 @@
 package defpackage;
-
-import java.util.Arrays;
-import java.util.Set;
-import java.util.SortedSet;
 public abstract class j7f {
-    public static boolean a(Set set, Object obj) {
-        if (set != obj) {
-            if (obj instanceof Set) {
-                Set set2 = (Set) obj;
-                try {
-                    if (set.size() == set2.size()) {
-                        if (set.containsAll(set2)) {
-                            return true;
-                        }
-                        return false;
-                    }
-                    return false;
-                } catch (ClassCastException | NullPointerException unused) {
-                    return false;
-                }
-            }
+    public static boolean a(char c) {
+        if (c != ' ' && c != '\t' && c != '\n' && c != '\r' && c != '\f') {
             return false;
         }
         return true;
-    }
-
-    public static iia b(Set set, lq8 lq8Var) {
-        if (set instanceof SortedSet) {
-            SortedSet sortedSet = (SortedSet) set;
-            if (sortedSet instanceof iia) {
-                iia iiaVar = (iia) sortedSet;
-                lq8 lq8Var2 = iiaVar.b;
-                lq8Var2.getClass();
-                return new iia((SortedSet) iiaVar.a, new mq8(Arrays.asList(lq8Var2, lq8Var)));
-            }
-            return new iia(sortedSet, lq8Var);
-        } else if (set instanceof iia) {
-            iia iiaVar2 = (iia) set;
-            lq8 lq8Var3 = iiaVar2.b;
-            lq8Var3.getClass();
-            return new iia(iiaVar2.a, new mq8(Arrays.asList(lq8Var3, lq8Var)));
-        } else {
-            set.getClass();
-            return new iia(set, lq8Var);
-        }
-    }
-
-    public static int c(Set set) {
-        int i;
-        int i2 = 0;
-        for (Object obj : set) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 = ~(~(i2 + i));
-        }
-        return i2;
-    }
-
-    public static hia d(kt5 kt5Var, kt5 kt5Var2) {
-        u4f.l(kt5Var, "set1");
-        u4f.l(kt5Var2, "set2");
-        return new hia(kt5Var, kt5Var2);
     }
 }

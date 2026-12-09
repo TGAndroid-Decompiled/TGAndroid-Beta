@@ -1,4 +1,3 @@
 package defpackage;
-public interface re8 {
-    void c(se8 se8Var);
+public final class re8 extends e60 {
 }

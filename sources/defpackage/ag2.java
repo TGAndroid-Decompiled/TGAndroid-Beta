@@ -1,115 +1,72 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.text.Editable;
-import java.io.File;
-import java.io.FileOutputStream;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ag2 implements v22 {
-    public final b32 a;
-    public final TL_stories.TL_premium_boostsStatus b;
-    public final nvb c;
-    public final bu9 d;
-    public final long e;
-    public final hi1 f;
-    public final dj1 h;
+public final class ag2 implements mxb {
+    public boolean a = false;
+    public final ng2 b;
 
-    public ag2(b32 b32Var, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, nvb nvbVar, bu9 bu9Var, long j, hi1 hi1Var, dj1 dj1Var) {
-        this.a = b32Var;
-        this.b = tL_premium_boostsStatus;
-        this.c = nvbVar;
-        this.d = bu9Var;
-        this.e = j;
-        this.f = hi1Var;
-        this.h = dj1Var;
+    public ag2(ng2 ng2Var) {
+        this.b = ng2Var;
     }
 
     @Override
-    public final void C0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        b32 b32Var = this.a;
-        try {
-            HashMap<Object, Object> selectedPhotos = b32Var.p1.getSelectedPhotos();
-            if (!selectedPhotos.isEmpty()) {
-                ct6 ct6Var = (ct6) selectedPhotos.values().iterator().next();
-                String str = ct6Var.h;
-                if (str == null) {
-                    str = ct6Var.I;
-                }
-                if (str != null) {
-                    File A = df4.A(4);
-                    File file = new File(A, Utilities.b.nextInt() + ".jpg");
-                    Point d1 = ul.d1();
-                    Bitmap H = rr5.H(str, null, (float) d1.x, (float) d1.y, true);
-                    H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-                    zf2 zf2Var = new zf2(new l4d(file, file, ""), H, false, (byte) 0);
-                    zf2Var.X1 = this.b;
-                    zf2Var.a.a = this.c;
-                    zf2Var.r1 = this.d;
-                    zf2Var.H1 = false;
-                    zf2Var.G1 = false;
-                    zf2Var.p1 = 0.2f;
-                    zf2Var.h1(this.e);
-                    zf2Var.K1 = new yf2(b32Var, this.f, (byte) 0);
-                    ?? obj = new Object();
-                    obj.a = true;
-                    obj.e = true;
-                    this.h.showAsSheet(zf2Var, obj);
-                    b32Var.dismiss();
+    public final void a(float f) {
+        ArrayList arrayList;
+        ng2 ng2Var = this.b;
+        lg2 lg2Var = ng2Var.m1;
+        if (f == 0.0f && !this.a) {
+            if (lg2Var != null && (arrayList = lg2Var.d) != null) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((mg2) obj).c = ng2Var.C1 ? 1 : 0;
                 }
             }
-        } catch (Throwable th) {
-            if4.g(th, true);
+            if (!ng2Var.E1) {
+                for (int i2 = 0; i2 < lg2Var.b(); i2++) {
+                    ((mg2) lg2Var.d.get(i2)).getClass();
+                }
+            }
+            this.a = true;
         }
+        ia9 ia9Var = ng2Var.u1;
+        int i3 = nwb.Di;
+        int w0 = nwb.w0(i3, ng2Var.H0);
+        ng2Var.Z1 = w0;
+        ia9Var.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
+        ng2Var.t0(nwb.w0(nwb.a7, ng2Var.H0));
+        if (ng2Var.E1) {
+            for (int i4 = 0; i4 < lg2Var.b(); i4++) {
+                ((mg2) lg2Var.d.get(i4)).getClass();
+            }
+        }
+        if (f == 1.0f && this.a) {
+            ng2Var.E1 = false;
+            this.a = false;
+        }
+        ng2Var.O0();
+        pu puVar = ng2Var.O1;
+        if (puVar != null) {
+            int M = bm.M(0.0f);
+            int w02 = nwb.w0(nwb.d6, ng2Var.H0);
+            int o = vo2.o(nwb.w0(i3, ng2Var.H0), 76);
+            puVar.setBackground(nwb.i0(M, M, M, M, w02, o, o));
+        }
+        io ioVar = ng2Var.P1;
+        if (ioVar != null) {
+            ioVar.setTextColor(nwb.w0(i3, ng2Var.H0));
+        }
+        int w03 = nwb.w0(nwb.h5, ng2Var.H0);
+        ng2Var.a2 = w03;
+        ng2Var.o0(w03);
     }
 
     @Override
-    public final boolean I0() {
-        System.currentTimeMillis();
-        return true;
-    }
-
-    @Override
-    public final void h0(Object obj) {
-        zf2 zf2Var = new zf2(obj, null, true, (byte) 1);
-        zf2Var.X1 = this.b;
-        zf2Var.a.a = this.c;
-        zf2Var.r1 = this.d;
-        zf2Var.h1(this.e);
-        zf2Var.K1 = new yf2(this.a, this.f, (byte) 1);
-        ?? obj2 = new Object();
-        obj2.a = true;
-        obj2.e = true;
-        this.h.showAsSheet(zf2Var, obj2);
-    }
-
-    @Override
-    public final void n(p1 p1Var) {
-        p1Var.run();
-    }
-
-    @Override
-    public final boolean x() {
-        return false;
-    }
-
-    @Override
-    public final void Q() {
-    }
-
-    @Override
-    public final void e0() {
-    }
-
-    @Override
-    public final void y0(TLRPC.User user) {
-    }
-
-    @Override
-    public final void o0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    public final void b() {
+        this.b.C0();
     }
 }

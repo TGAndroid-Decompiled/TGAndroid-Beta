@@ -1,11 +1,17 @@
 package defpackage;
+public final class pr5 extends h55 {
+    @Override
+    public final ib4[] f() {
+        return nsd.c;
+    }
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class pr5 {
-    public TLRPC.Document a;
-    public String b;
-    public ArrayList c;
-    public ArrayList d;
-    public boolean e;
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
+    }
 }

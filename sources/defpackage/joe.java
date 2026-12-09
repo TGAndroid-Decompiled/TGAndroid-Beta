@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class joe {
-    public static String a(int i) {
-        return xg4.n(i, "activity with result code: ", " indicating not RESULT_OK");
+public final class joe implements sy7 {
+    public static final joe a = new Object();
+
+    static {
+        kwb.y(kwb.p(dwd.class, new xtd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

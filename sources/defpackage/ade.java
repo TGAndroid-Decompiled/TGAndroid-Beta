@@ -1,17 +1,49 @@
 package defpackage;
-public final class ade implements nx7 {
-    public static final ade a = new Object();
 
-    static {
-        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)), 3)));
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public final class ade extends AbstractList implements k0e, RandomAccess {
+    public final zzd a;
+
+    public ade(zzd zzdVar) {
+        this.a = zzdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final List c() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override
+    public final Object get(int i) {
+        return (String) this.a.get(i);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        cqd cqdVar = new cqd((byte) 2);
+        cqdVar.b = this.a.iterator();
+        return cqdVar;
+    }
+
+    @Override
+    public final ListIterator listIterator(int i) {
+        bde bdeVar = new bde((byte) 0);
+        bdeVar.b = this.a.listIterator(i);
+        return bdeVar;
+    }
+
+    @Override
+    public final int size() {
+        return this.a.size();
+    }
+
+    @Override
+    public final k0e g() {
+        return this;
     }
 }

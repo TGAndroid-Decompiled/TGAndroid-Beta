@@ -1,16 +1,9 @@
 package defpackage;
 
-import android.os.Build;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
 public abstract class i0e {
-    public static final int a;
-
-    static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
-        }
-        a = i;
+    public static Drawable a(Context context, int i) {
+        return rl9.d().g(context, i);
     }
 }

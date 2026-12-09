@@ -1,6 +1,17 @@
 package defpackage;
-public final class cef extends IllegalArgumentException {
-    public cef(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cef.<init>(int, int):void");
+public final class cef extends sic {
+    @Override
+    public final void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    @Override
+    public final void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    @Override
+    public final void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
     }
 }

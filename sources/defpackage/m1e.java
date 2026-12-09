@@ -1,21 +1,16 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-public final class m1e {
-    public static final wvd b = new wvd((byte) 1);
-    public final a2e a;
-
-    public m1e() {
-        s3e s3eVar;
-        try {
-            s3eVar = (s3e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            s3eVar = b;
+import android.os.IBinder;
+import android.os.IInterface;
+public abstract class m1e extends cpd implements x6e {
+    public static x6e asInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        s3e[] s3eVarArr = {wvd.b, s3eVar};
-        ?? obj = new Object();
-        obj.a = s3eVarArr;
-        Charset charset = iwd.a;
-        this.a = obj;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
+        if (queryLocalInterface instanceof x6e) {
+            return (x6e) queryLocalInterface;
+        }
+        return new evd(iBinder);
     }
 }

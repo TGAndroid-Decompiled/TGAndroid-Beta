@@ -1,25 +1,21 @@
 package defpackage;
+public final class rua extends m2c {
+    public final short c;
+    public final short d;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class rua extends FrameLayout {
-    public final nua a;
-    public final View b;
-
-    public rua(Context context, nvb nvbVar) {
-        super(context);
-        View view = new View(context);
-        this.b = view;
-        addView(view, n0f.o(-1, -1));
-        qwb.h(svb.h5, nvbVar, view);
-        nua nuaVar = new nua(context, nvbVar);
-        this.a = nuaVar;
-        addView(nuaVar, n0f.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
-        qwb.Z(this, getContext(), 2131231237, svb.b7);
+    public rua(m2c m2cVar, int i, int i2) {
+        super(m2cVar);
+        this.c = (short) i;
+        this.d = (short) i2;
     }
 
-    public void setCallBack(mua muaVar) {
-        this.a.setCallback(muaVar);
+    @Override
+    public final void a(zk0 zk0Var, byte[] bArr) {
+        zk0Var.b(this.c, this.d);
+    }
+
+    public final String toString() {
+        short s = this.d;
+        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
     }
 }

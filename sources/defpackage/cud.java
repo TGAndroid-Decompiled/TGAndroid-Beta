@@ -1,18 +1,19 @@
 package defpackage;
+public final class cud extends dld {
+    public final transient Object[] e;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class cud {
-    public static final int a = 0;
-
-    static {
-        cud.class.getClassLoader();
+    public cud(Object[] objArr) {
+        super((byte) 2);
+        this.e = objArr;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cud.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return 1;
     }
 }

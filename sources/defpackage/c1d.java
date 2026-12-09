@@ -1,28 +1,37 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Wallet.WalletEngine2;
 public final class c1d implements Runnable {
-    public final byte a;
-    public final d1d b;
+    public final byte a = 1;
+    public final WalletEngine2 b;
+    public final glc c;
+    public final String d;
 
-    public c1d(d1d d1dVar, byte b) {
-        this.a = b;
-        this.b = d1dVar;
+    public c1d(WalletEngine2 walletEngine2, glc glcVar, String str) {
+        this.b = walletEngine2;
+        this.c = glcVar;
+        this.d = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        d1d d1dVar = this.b;
+        String str = this.d;
+        glc glcVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, d1dVar.getResourceProvider(), d1dVar.getParentActivity());
-                alertDialog$Builder.a.U = fg6.M0(2131742717, null);
-                f10.u(null, 2131747506, alertDialog$Builder, null);
+                walletEngine2.lambda$getTransactionByHash$42(str, glcVar);
                 return;
             default:
-                d1dVar.d0();
+                walletEngine2.lambda$previewSignMessage$10(glcVar, str);
                 return;
         }
+    }
+
+    public c1d(WalletEngine2 walletEngine2, String str, glc glcVar) {
+        this.b = walletEngine2;
+        this.d = str;
+        this.c = glcVar;
     }
 }

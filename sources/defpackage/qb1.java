@@ -1,12 +1,32 @@
 package defpackage;
-public interface qb1 {
-    void C(String str);
+public final class qb1 implements cv3 {
+    public final byte a;
+    public final wb1 b;
 
-    boolean L(String str, jb1 jb1Var);
+    public qb1(wb1 wb1Var, byte b) {
+        this.a = b;
+        this.b = wb1Var;
+    }
 
-    String c0();
-
-    void onDismiss();
-
-    void w0(ym7 ym7Var);
+    @Override
+    public final void a(fya fyaVar, float f, float f2) {
+        float f3;
+        byte b = this.a;
+        wb1 wb1Var = this.b;
+        switch (b) {
+            case 0:
+                if (wb1Var.P) {
+                    f3 = f / 500.0f;
+                } else {
+                    f3 = 1.0f - (f / 500.0f);
+                }
+                wb1Var.d0 = f3;
+                wb1Var.fragmentView.invalidate();
+                return;
+            default:
+                wb1Var.G = f / 500.0f;
+                wb1Var.fragmentView.invalidate();
+                return;
+        }
+    }
 }

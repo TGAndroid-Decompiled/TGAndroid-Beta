@@ -1,256 +1,216 @@
 package defpackage;
 
-import android.util.Log;
-import java.io.BufferedWriter;
-import java.io.Closeable;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.OutputStreamWriter;
-import java.nio.charset.Charset;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class nk7 {
-    public static final Charset b = Charset.forName("UTF-8");
-    public final ng4 a;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
+public final class nk7 implements Runnable {
+    public final byte a;
+    public final ml7 b;
+    public final long c;
 
-    public nk7(ng4 ng4Var) {
-        this.a = ng4Var;
+    public nk7(ml7 ml7Var, long j, byte b) {
+        this.a = b;
+        this.b = ml7Var;
+        this.c = j;
     }
 
-    public static HashMap a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        HashMap hashMap = new HashMap();
-        Iterator<String> keys = jSONObject.keys();
-        while (keys.hasNext()) {
-            String next = keys.next();
-            String str2 = null;
-            if (!jSONObject.isNull(next)) {
-                str2 = jSONObject.optString(next, null);
-            }
-            hashMap.put(next, str2);
-        }
-        return hashMap;
-    }
-
-    public static ArrayList b(String str) {
-        JSONArray jSONArray = new JSONObject(str).getJSONArray("rolloutsState");
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < jSONArray.length(); i++) {
-            String string = jSONArray.getString(i);
-            try {
-                arrayList.add(au9.a(string));
-            } catch (Exception e) {
-                Log.w("FirebaseCrashlytics", "Failed de-serializing rollouts state. " + string, e);
-            }
-        }
-        return arrayList;
-    }
-
-    public static String e(List list) {
-        HashMap hashMap = new HashMap();
-        JSONArray jSONArray = new JSONArray();
-        for (int i = 0; i < list.size(); i++) {
-            try {
-                jSONArray.put(new JSONObject(au9.a.z(list.get(i))));
-            } catch (JSONException e) {
-                Log.w("FirebaseCrashlytics", "Exception parsing rollout assignment!", e);
-            }
-        }
-        hashMap.put("rolloutsState", jSONArray);
-        return new JSONObject(hashMap).toString();
-    }
-
-    public static void f(File file) {
-        if (file.exists() && file.delete()) {
-            Log.i("FirebaseCrashlytics", "Deleted corrupt file: " + file.getAbsolutePath(), null);
-        }
-    }
-
-    public static void g(File file, String str) {
-        if (file.exists() && file.delete()) {
-            Log.i("FirebaseCrashlytics", xg4.q("Deleted corrupt file: ", file.getAbsolutePath(), "\nReason: ", str), null);
-        }
-    }
-
-    public final Map c(String str, boolean z) {
-        File b2;
-        FileInputStream fileInputStream;
-        Exception e;
-        ng4 ng4Var = this.a;
-        if (z) {
-            b2 = ng4Var.b(str, "internal-keys");
-        } else {
-            b2 = ng4Var.b(str, "keys");
-        }
-        if (b2.exists() && b2.length() != 0) {
-            FileInputStream fileInputStream2 = null;
-            try {
-                fileInputStream = new FileInputStream(b2);
+    @Override
+    public final void run() {
+        SQLiteCursor sQLiteCursor;
+        SQLiteCursor sQLiteCursor2;
+        wn6 wn6Var;
+        xi7 messagesController;
+        byte b = this.a;
+        SQLiteCursor sQLiteCursor3 = null;
+        long j = this.c;
+        ml7 ml7Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    SQLiteDatabase sQLiteDatabase = ml7Var.b;
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM topics WHERE did = " + j).stepThis().dispose();
+                    return;
+                } catch (SQLiteException e) {
+                    e.printStackTrace();
+                    return;
+                }
+            case 1:
+                ml7 ml7Var2 = this.b;
                 try {
                     try {
-                        HashMap a = a(dp2.l(fileInputStream));
-                        dp2.b(fileInputStream, "Failed to close user metadata file.");
-                        return a;
-                    } catch (Exception e2) {
-                        e = e2;
-                        Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
-                        f(b2);
-                        dp2.b(fileInputStream, "Failed to close user metadata file.");
-                        return Collections.EMPTY_MAP;
+                        long e2 = ml7Var2.getUserConfig().e();
+                        SQLiteDatabase sQLiteDatabase2 = ml7Var2.b;
+                        Long valueOf = Long.valueOf(e2);
+                        Long valueOf2 = Long.valueOf(j);
+                        Object[] objArr = new Object[2];
+                        try {
+                            objArr[0] = valueOf;
+                            objArr[1] = valueOf2;
+                            SQLiteCursor queryFinalized = sQLiteDatabase2.queryFinalized("SELECT mid FROM messages_topics WHERE uid = ? AND topic_id = ?", objArr);
+                            try {
+                                ArrayList arrayList = new ArrayList();
+                                while (queryFinalized.next()) {
+                                    arrayList.add(Integer.valueOf(queryFinalized.intValue(0)));
+                                }
+                                queryFinalized.dispose();
+                                SQLiteCursor queryFinalized2 = ml7Var2.b.queryFinalized("SELECT mid, data FROM messages_v2 WHERE uid = ?", Long.valueOf(e2));
+                                while (queryFinalized2.next()) {
+                                    int intValue = queryFinalized2.intValue(0);
+                                    if (!arrayList.contains(Integer.valueOf(intValue))) {
+                                        NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(1);
+                                        if (pa7.R1(e2, TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false)) == j) {
+                                            arrayList.add(Integer.valueOf(intValue));
+                                        }
+                                        byteBufferValue.reuse();
+                                    }
+                                }
+                                queryFinalized2.dispose();
+                                if (!arrayList.isEmpty()) {
+                                    ml7Var2.R0(0, 0, e2, arrayList, true);
+                                    ml7Var2.U1(e2, -e2, arrayList, null);
+                                    try {
+                                        uk7 uk7Var = new uk7(ml7Var2, e2, arrayList, (byte) 9);
+                                        ml7Var2 = ml7Var2;
+                                        bm.f3(uk7Var);
+                                        return;
+                                    } catch (Exception e3) {
+                                        e = e3;
+                                        ml7Var2 = ml7Var2;
+                                        ml7Var2.p(e, true);
+                                        if (sQLiteCursor3 != null) {
+                                            sQLiteCursor3.dispose();
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                }
+                                return;
+                            } catch (Exception e4) {
+                                e = e4;
+                                sQLiteCursor3 = sQLiteCursor2;
+                            } catch (Throwable th) {
+                                th = th;
+                                sQLiteCursor3 = sQLiteCursor;
+                                if (sQLiteCursor3 != null) {
+                                    sQLiteCursor3.dispose();
+                                }
+                                throw th;
+                            }
+                        } catch (Exception e5) {
+                            e = e5;
+                        } catch (Throwable th2) {
+                            th = th2;
+                        }
+                    } catch (Throwable th3) {
+                        th = th3;
                     }
-                } catch (Throwable th) {
-                    th = th;
-                    fileInputStream2 = fileInputStream;
-                    dp2.b(fileInputStream2, "Failed to close user metadata file.");
+                } catch (Exception e6) {
+                    e = e6;
+                }
+            case 2:
+                try {
+                    SQLiteDatabase sQLiteDatabase3 = ml7Var.b;
+                    sQLiteDatabase3.executeFast("DELETE FROM story_pushes WHERE uid = " + j).stepThis().dispose();
+                    return;
+                } catch (Exception e7) {
+                    ml7Var.p(e7, true);
+                    return;
+                }
+            case 3:
+                try {
+                    SQLiteDatabase sQLiteDatabase4 = ml7Var.b;
+                    sQLiteDatabase4.executeFast("DELETE FROM wallpapers2 WHERE uid = " + j).stepThis().dispose();
+                    return;
+                } catch (Exception e8) {
+                    ml7Var.p(e8, true);
+                    return;
+                }
+            case 4:
+                try {
+                    SQLiteDatabase sQLiteDatabase5 = ml7Var.b;
+                    sQLiteDatabase5.executeFast("DELETE FROM media_counts_v2 WHERE uid = " + j).stepThis().dispose();
+                    return;
+                } catch (Exception e9) {
+                    ml7Var.p(e9, true);
+                    return;
+                }
+            case 5:
+                try {
+                    SQLiteDatabase sQLiteDatabase6 = ml7Var.b;
+                    sQLiteDatabase6.executeFast("DELETE FROM pending_tasks WHERE id = " + j).stepThis().dispose();
+                    return;
+                } catch (Exception e10) {
+                    ml7Var.p(e10, true);
+                    return;
+                }
+            case 6:
+                long j2 = this.c;
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase7 = ml7Var.b;
+                        SQLiteCursor queryFinalized3 = sQLiteDatabase7.queryFinalized("SELECT uid, data FROM channel_admins_v3 WHERE did = " + j2, new Object[0]);
+                        try {
+                            wn6Var = new wn6();
+                            while (queryFinalized3.next()) {
+                                NativeByteBuffer byteBufferValue2 = queryFinalized3.byteBufferValue(1);
+                                if (byteBufferValue2 != null) {
+                                    TLRPC.ChannelParticipant TLdeserialize = TLRPC.ChannelParticipant.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
+                                    byteBufferValue2.reuse();
+                                    if (TLdeserialize != null) {
+                                        wn6Var.k(queryFinalized3.longValue(0), TLdeserialize);
+                                    }
+                                }
+                            }
+                            queryFinalized3.dispose();
+                            messagesController = ml7Var.getMessagesController();
+                            messagesController.getClass();
+                        } catch (Exception e11) {
+                            e = e11;
+                            sQLiteCursor3 = queryFinalized3;
+                        } catch (Throwable th4) {
+                            th = th4;
+                            sQLiteCursor3 = queryFinalized3;
+                        }
+                    } catch (Exception e12) {
+                        e = e12;
+                    }
+                } catch (Throwable th5) {
+                    th = th5;
+                }
+                try {
+                    bm.f3(new s71((Object) messagesController, j2, (Object) wn6Var, true, (byte) 5));
+                    return;
+                } catch (Exception e13) {
+                    e = e13;
+                    ml7Var.p(e, true);
+                    if (sQLiteCursor3 != null) {
+                        sQLiteCursor3.dispose();
+                        return;
+                    }
+                    return;
+                } catch (Throwable th6) {
+                    th = th6;
+                    if (sQLiteCursor3 != null) {
+                        sQLiteCursor3.dispose();
+                    }
                     throw th;
                 }
-            } catch (Exception e3) {
-                fileInputStream = null;
-                e = e3;
-            } catch (Throwable th2) {
-                th = th2;
-                dp2.b(fileInputStream2, "Failed to close user metadata file.");
-                throw th;
-            }
-        } else {
-            g(b2, "The file has a length of zero for session: " + str);
-            return Collections.EMPTY_MAP;
-        }
-    }
-
-    public final String d(String str) {
-        FileInputStream fileInputStream;
-        String str2;
-        File b2 = this.a.b(str, "user-data");
-        Closeable closeable = null;
-        if (b2.exists()) {
-            ?? r2 = (b2.length() > 0L ? 1 : (b2.length() == 0L ? 0 : -1));
-            try {
-                if (r2 != 0) {
-                    try {
-                        fileInputStream = new FileInputStream(b2);
-                        try {
-                            JSONObject jSONObject = new JSONObject(dp2.l(fileInputStream));
-                            if (!jSONObject.isNull("userId")) {
-                                str2 = jSONObject.optString("userId", null);
-                            } else {
-                                str2 = null;
-                            }
-                            String str3 = "Loaded userId " + str2 + " for session " + str;
-                            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                                Log.d("FirebaseCrashlytics", str3, null);
-                            }
-                            dp2.b(fileInputStream, "Failed to close user metadata file.");
-                            return str2;
-                        } catch (Exception e) {
-                            e = e;
-                            Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
-                            f(b2);
-                            dp2.b(fileInputStream, "Failed to close user metadata file.");
-                            return null;
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                        fileInputStream = null;
-                    } catch (Throwable th) {
-                        th = th;
-                        dp2.b(closeable, "Failed to close user metadata file.");
-                        throw th;
-                    }
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                closeable = r2;
-            }
-        }
-        String i = f10.i("No userId set for session ", str);
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", i, null);
-        }
-        f(b2);
-        return null;
-    }
-
-    public final void h(String str, Map map, boolean z) {
-        File b2;
-        BufferedWriter bufferedWriter;
-        Exception e;
-        ng4 ng4Var = this.a;
-        if (z) {
-            b2 = ng4Var.b(str, "internal-keys");
-        } else {
-            b2 = ng4Var.b(str, "keys");
-        }
-        BufferedWriter bufferedWriter2 = null;
-        try {
-            String jSONObject = new JSONObject(map).toString();
-            bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
-            try {
+            default:
                 try {
-                    bufferedWriter.write(jSONObject);
-                    bufferedWriter.flush();
-                } catch (Exception e2) {
-                    e = e2;
-                    Log.w("FirebaseCrashlytics", "Error serializing key/value metadata.", e);
-                    f(b2);
-                    dp2.b(bufferedWriter, "Failed to close key/value metadata file.");
+                    SQLiteDatabase sQLiteDatabase8 = ml7Var.b;
+                    sQLiteDatabase8.executeFast("DELETE FROM dialog_photos WHERE uid = " + j).stepThis().dispose();
+                    SQLiteDatabase sQLiteDatabase9 = ml7Var.b;
+                    sQLiteDatabase9.executeFast("DELETE FROM dialog_photos_count WHERE uid = " + j).stepThis().dispose();
+                    return;
+                } catch (Exception e14) {
+                    ml7Var.p(e14, true);
+                    return;
                 }
-            } catch (Throwable th) {
-                th = th;
-                bufferedWriter2 = bufferedWriter;
-                dp2.b(bufferedWriter2, "Failed to close key/value metadata file.");
-                throw th;
-            }
-        } catch (Exception e3) {
-            bufferedWriter = null;
-            e = e3;
-        } catch (Throwable th2) {
-            th = th2;
-            dp2.b(bufferedWriter2, "Failed to close key/value metadata file.");
-            throw th;
-        }
-        dp2.b(bufferedWriter, "Failed to close key/value metadata file.");
-    }
-
-    public final void i(String str, String str2) {
-        String obj;
-        BufferedWriter bufferedWriter;
-        File b2 = this.a.b(str, "user-data");
-        BufferedWriter bufferedWriter2 = null;
-        try {
-            try {
-                JSONObject jSONObject = new JSONObject();
-                jSONObject.put("userId", str2);
-                obj = jSONObject.toString();
-                bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (Exception e) {
-            e = e;
-        }
-        try {
-            bufferedWriter.write(obj);
-            bufferedWriter.flush();
-            dp2.b(bufferedWriter, "Failed to close user metadata file.");
-        } catch (Exception e2) {
-            e = e2;
-            bufferedWriter2 = bufferedWriter;
-            Log.w("FirebaseCrashlytics", "Error serializing user metadata.", e);
-            dp2.b(bufferedWriter2, "Failed to close user metadata file.");
-        } catch (Throwable th2) {
-            th = th2;
-            bufferedWriter2 = bufferedWriter;
-            dp2.b(bufferedWriter2, "Failed to close user metadata file.");
-            throw th;
         }
     }
 }

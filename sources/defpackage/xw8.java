@@ -1,135 +1,115 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class xw8 extends ce9 implements beb {
-    public final ProfileActivity g3;
-    public VelocityTracker h3;
-    public final ProfileActivity i3;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public final class xw8 {
+    public final String a;
+    public final JSONObject b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final ArrayList h;
+    public final ArrayList i;
 
-    public xw8(ProfileActivity profileActivity, Context context, nvb nvbVar) {
-        super(context, nvbVar);
-        this.i3 = profileActivity;
-        this.g3 = profileActivity;
+    public xw8(String str) {
+        ArrayList arrayList;
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject;
+        String optString = jSONObject.optString("productId");
+        this.c = optString;
+        String optString2 = jSONObject.optString("type");
+        this.d = optString2;
+        if (!TextUtils.isEmpty(optString)) {
+            if (!TextUtils.isEmpty(optString2)) {
+                this.e = jSONObject.optString("title");
+                jSONObject.optString("name");
+                jSONObject.optString("description");
+                jSONObject.optString("packageDisplayName");
+                jSONObject.optString("iconUrl");
+                this.f = jSONObject.optString("skuDetailsToken");
+                this.g = jSONObject.optString("serializedDocid");
+                JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
+                if (optJSONArray != null) {
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i = 0; i < optJSONArray.length(); i++) {
+                        arrayList2.add(new ww8(optJSONArray.getJSONObject(i)));
+                    }
+                    this.h = arrayList2;
+                } else {
+                    if (!optString2.equals("subs") && !optString2.equals("play_pass_subs")) {
+                        arrayList = null;
+                    } else {
+                        arrayList = new ArrayList();
+                    }
+                    this.h = arrayList;
+                }
+                JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
+                JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
+                ArrayList arrayList3 = new ArrayList();
+                if (optJSONArray2 != null) {
+                    for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                        arrayList3.add(new uw8(optJSONArray2.getJSONObject(i2)));
+                    }
+                    this.i = arrayList3;
+                    return;
+                } else if (optJSONObject != null) {
+                    arrayList3.add(new uw8(optJSONObject));
+                    this.i = arrayList3;
+                    return;
+                } else {
+                    this.i = null;
+                    return;
+                }
+            }
+            jh6.j("Product type cannot be empty.");
+            throw null;
+        }
+        jh6.j("Product id cannot be empty.");
+        throw null;
     }
 
-    @Override
-    public final boolean K0(View view) {
-        if (view != this.i3.O) {
+    public final uw8 a() {
+        ArrayList arrayList = this.i;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            return (uw8) arrayList.get(0);
+        }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean M0(View view, float f, float f2) {
-        return !(view instanceof t1);
-    }
-
-    @Override
-    public final void b(int[] iArr) {
-        a aVar;
-        aVar = ((e) this.g3).actionBar;
-        iArr[0] = aVar.getMeasuredHeight();
-        iArr[1] = getMeasuredHeight() - getPaddingBottom();
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        View view = this.i3.fragmentView;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        vw8 vw8Var = this.i3.O;
-        if (vw8Var != null && vw8Var.r0()) {
+        if (!(obj instanceof xw8)) {
             return false;
         }
-        return super.onInterceptTouchEvent(motionEvent);
+        return TextUtils.equals(this.a, ((xw8) obj).a);
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        RectF rectF = ProfileActivity.s7;
-        this.i3.T3();
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
-        View m;
-        a aVar;
-        int i;
-        int d2;
-        int action = motionEvent.getAction();
-        ProfileActivity profileActivity = this.i3;
-        if (action == 0) {
-            VelocityTracker velocityTracker2 = this.h3;
-            if (velocityTracker2 == null) {
-                this.h3 = VelocityTracker.obtain();
-            } else {
-                velocityTracker2.clear();
-            }
-            this.h3.addMovement(motionEvent);
-        } else if (action == 2) {
-            VelocityTracker velocityTracker3 = this.h3;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-                this.h3.computeCurrentVelocity(1000);
-                profileActivity.j2 = this.h3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            }
-        } else if ((action == 1 || action == 3) && (velocityTracker = this.h3) != null) {
-            if (action == 1) {
-                velocityTracker.addMovement(motionEvent);
-                this.h3.computeCurrentVelocity(1000);
-                profileActivity.j2 = this.h3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            }
-            this.h3.recycle();
-            this.h3 = null;
-        }
-        boolean onTouchEvent = super.onTouchEvent(motionEvent);
-        if (action == 2) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight();
-            aVar = ((e) profileActivity).actionBar;
-            if (aVar.getOccupyStatusBar()) {
-                i = ul.m;
-            } else {
-                i = 0;
-            }
-            int i2 = currentActionBarHeight + i;
-            if (profileActivity.o2 && !profileActivity.J0) {
-                d2 = profileActivity.n2();
-            } else {
-                i2 = profileActivity.a.getMeasuredWidth();
-                d2 = profileActivity.d2();
-            }
-            if (profileActivity.Q1 >= (d2 + i2) - 1.0f) {
-                profileActivity.k3(true);
-                onTouchEvent = false;
-            }
-        }
-        if ((action == 1 || action == 3) && (m = profileActivity.c.m(0)) != null) {
-            if (profileActivity.O1) {
-                profileActivity.O1 = false;
-                profileActivity.a.P0 = true;
-            }
-            profileActivity.K3(m, profileActivity.j2);
-        }
-        return onTouchEvent;
-    }
-
-    @Override
-    public final void v0(View view, View view2) {
+    public final String toString() {
+        String obj = this.b.toString();
+        String valueOf = String.valueOf(this.h);
+        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
+        j07.u(sb, this.a, "', parsedJson=", obj, ", productId='");
+        sb.append(this.c);
+        sb.append("', productType='");
+        sb.append(this.d);
+        sb.append("', title='");
+        sb.append(this.e);
+        sb.append("', productDetailsToken='");
+        sb.append(this.f);
+        sb.append("', subscriptionOfferDetails=");
+        sb.append(valueOf);
+        sb.append("}");
+        return sb.toString();
     }
 }

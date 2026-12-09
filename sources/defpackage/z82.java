@@ -1,70 +1,110 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class z82 implements Runnable {
-    public final byte a;
-    public final o92 b;
-    public final ql0 c;
+public final class z82 extends cf9 {
+    public final ArrayList r;
+    public final int s;
+    public final Context w;
+    public final c92 x;
 
-    public z82(o92 o92Var, ql0 ql0Var, byte b) {
-        this.a = b;
-        this.b = o92Var;
-        this.c = ql0Var;
+    public z82(c92 c92Var, Context context) {
+        this.x = c92Var;
+        ArrayList arrayList = new ArrayList();
+        this.r = arrayList;
+        int i = njc.t0;
+        this.s = i;
+        this.w = context;
+        arrayList.addAll(i99.f(i).e());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ql0 ql0Var = this.c;
-        o92 o92Var = this.b;
-        switch (b) {
-            case 0:
-                op9 op9Var = o92Var.K;
-                View J1 = op9Var.J1(ql0Var);
-                if (J1 instanceof fq9) {
-                    ((fq9) J1).g(ql0Var, op9Var.getMapDelegate());
-                    return;
-                } else {
-                    op9Var.h3.O(false);
-                    return;
-                }
-            case 1:
-                o92Var.K.g5(ql0Var, 0);
-                return;
-            case 2:
-                o92Var.K.g5(ql0Var, 1);
-                return;
-            case 3:
-                o92Var.K.g5(ql0Var, 2);
-                return;
-            case 4:
-                o92Var.K.g5(ql0Var, 3);
-                return;
-            case 5:
-                o92Var.K.f5(ql0Var, new TL_iv.pageBlockParagraph());
-                return;
-            case 6:
-                op9 op9Var2 = o92Var.K;
-                ArrayList arrayList = op9.B4;
-                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                pageblockblockquote.caption = new TL_iv.textEmpty();
-                op9Var2.e5(this.c, pageblockblockquote, 0, 0, false, false);
-                return;
-            case 7:
-                op9 op9Var3 = o92Var.K;
-                ArrayList arrayList2 = op9.B4;
-                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
-                pageblockpullquote.caption = new TL_iv.textEmpty();
-                op9Var3.e5(this.c, pageblockpullquote, 0, 0, false, false);
-                return;
-            case 8:
-                o92Var.K.f5(ql0Var, new TL_iv.pageBlockPreformatted());
-                return;
-            default:
-                o92Var.K.f5(ql0Var, new TL_iv.pageBlockFooter());
-                return;
+    public final String F(int i) {
+        return null;
+    }
+
+    @Override
+    public final void G(hf9 hf9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    @Override
+    public final int M(int i) {
+        if (i != 0 && i != 2) {
+            return this.r.size();
         }
+        return 1;
+    }
+
+    @Override
+    public final Object O(int i, int i2) {
+        if (i != 0 && i2 >= 0) {
+            ArrayList arrayList = this.r;
+            if (i2 < arrayList.size()) {
+                return arrayList.get(i2);
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public final View T(int i, View view) {
+        return null;
+    }
+
+    @Override
+    public final boolean V(int i, int i2, ig9 ig9Var) {
+        if (i != 0 && i != 2 && i2 < this.r.size()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void W(int i, int i2, ig9 ig9Var) {
+        if (ig9Var.f == 0) {
+            d99 d99Var = (d99) ig9Var.a;
+            Object O = O(i, i2);
+            boolean z = true;
+            if (i == 1 && i2 == M(i) - 1) {
+                z = false;
+            }
+            if (O instanceof h99) {
+                h99 h99Var = (h99) O;
+                d99Var.a(h99Var, null, z);
+                d99Var.d.a(this.x.N.contains(Integer.valueOf(h99Var.a)), false);
+            }
+        }
+    }
+
+    @Override
+    public final void f() {
+        ArrayList arrayList = this.r;
+        arrayList.clear();
+        arrayList.addAll(i99.f(this.s).e());
+        X(false);
+        this.x.d0();
+    }
+
+    @Override
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        View d99Var;
+        Context context = this.w;
+        if (i != 0) {
+            if (i != 1) {
+                d99Var = new View(context);
+                d99Var.setTag(-33024);
+            } else {
+                d99Var = new View(context);
+                d99Var.setLayoutParams(new uf9(-1, bm.M(56.0f)));
+                d99Var.setTag(-33024);
+            }
+        } else {
+            d99Var = new d99(this.x.c, context, false);
+        }
+        return new ig9(d99Var);
     }
 }

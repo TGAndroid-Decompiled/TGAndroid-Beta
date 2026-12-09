@@ -1,17 +1,13 @@
 package defpackage;
-public final class vje implements nx7 {
-    public static final vje a = new Object();
+public final class vje {
+    public final Throwable a;
 
     static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)));
+        new vje(new j2("Failure occurred while trying to finish a future.", (byte) 3));
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public vje(Throwable th) {
+        boolean z = uif.d;
+        this.a = th;
     }
 }

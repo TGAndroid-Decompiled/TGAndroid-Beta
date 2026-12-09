@@ -1,28 +1,28 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class avc extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class avc implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final cvc b;
+    public final bvc b;
 
-    public avc(cvc cvcVar, byte b) {
+    public avc(bvc bvcVar, byte b) {
         this.a = b;
-        this.b = cvcVar;
+        this.b = bvcVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        cvc cvcVar = this.b;
+        bvc bvcVar = this.b;
         switch (b) {
             case 0:
-                cvcVar.r = 0;
-                cvcVar.invalidate();
+                bvcVar.getClass();
+                bvcVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bvcVar.a(bvcVar.S, bvcVar.T);
                 return;
             default:
-                cvcVar.s = 0;
-                cvcVar.invalidate();
+                bvcVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bvcVar.invalidate();
                 return;
         }
     }

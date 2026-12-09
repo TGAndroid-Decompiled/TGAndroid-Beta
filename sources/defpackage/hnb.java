@@ -1,37 +1,25 @@
 package defpackage;
 
-import android.app.AlertDialog;
-import android.app.Dialog;
 import android.content.Context;
-import android.content.DialogInterface;
-public class hnb extends xh3 {
-    public AlertDialog B0;
-    public DialogInterface.OnCancelListener C0;
-    public AlertDialog D0;
+public final class hnb extends zk5 {
+    public final io r;
 
-    @Override
-    public final Dialog P() {
-        AlertDialog alertDialog = this.B0;
-        if (alertDialog == null) {
-            this.s0 = false;
-            AlertDialog alertDialog2 = this.D0;
-            if (alertDialog2 == null) {
-                Context n = n();
-                r4f.h(n);
-                AlertDialog create = new AlertDialog.Builder(n).create();
-                this.D0 = create;
-                return create;
-            }
-            return alertDialog2;
+    public hnb(Context context, iwb iwbVar) {
+        super(context, iwbVar);
+        int i;
+        io ioVar = new io(context, true, true, true);
+        this.r = ioVar;
+        ioVar.b(0.45f, 240L, t63.h);
+        if (kh6.a0) {
+            i = 3;
+        } else {
+            i = 5;
         }
-        return alertDialog;
-    }
-
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.C0;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
-        }
+        ioVar.setGravity(i);
+        ioVar.setTextSize(bm.M(15.0f));
+        ioVar.setTypeface(bm.o());
+        lxb.U(ioVar, nwb.L6, iwbVar);
+        addView(ioVar, k1f.d(-2, 24.0f, (kh6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
+        lxb.h(nwb.h5, iwbVar, this);
     }
 }

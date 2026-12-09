@@ -39,7 +39,7 @@ public abstract class p7 {
     public void i() {
     }
 
-    public void j(xk4 xk4Var) {
+    public void j(bl4 bl4Var) {
     }
 
     public void k(EditTextBoldCursor editTextBoldCursor) {

@@ -1,175 +1,62 @@
 package defpackage;
 
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class fo6 implements RequestDelegate {
-    public final byte a;
-    public final to6 b;
-    public final TLRPC.TL_chatInviteExported c;
-
-    public fo6(to6 to6Var, TLRPC.TL_chatInviteExported tL_chatInviteExported, byte b) {
-        this.a = b;
-        this.b = to6Var;
-        this.c = tL_chatInviteExported;
-    }
+public final class fo6 extends c4 {
+    public static final Parcelable.Creator<fo6> CREATOR = new ydf((byte) 20);
+    public ArrayList E;
+    public String F;
+    public String G;
+    public ArrayList H;
+    public boolean I;
+    public ArrayList J;
+    public ArrayList K;
+    public ArrayList L;
+    public do6 M;
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
+    public String n;
+    public String r;
+    public String s;
+    public int w;
+    public ArrayList x;
+    public d0c y;
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                final to6 to6Var = this.b;
-                to6Var.getClass();
-                final TLRPC.TL_chatInviteExported tL_chatInviteExported = this.c;
-                ul.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b = r5;
-                        TLRPC.TL_chatInviteExported tL_chatInviteExported2 = tL_chatInviteExported;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        to6 to6Var2 = to6Var;
-                        switch (b) {
-                            case 0:
-                                to6Var2.getClass();
-                                if (tL_error2 == null) {
-                                    TLRPC.TL_chatInviteExported tL_chatInviteExported3 = (TLRPC.TL_chatInviteExported) tLObject2;
-                                    to6Var2.e = tL_chatInviteExported3;
-                                    TLRPC.ChatFull chatFull = to6Var2.d;
-                                    if (chatFull != null) {
-                                        chatFull.exported_invite = tL_chatInviteExported3;
-                                    }
-                                    if (to6Var2.getParentActivity() != null) {
-                                        tL_chatInviteExported2.revoked = true;
-                                        lo6 l0 = to6Var2.l0();
-                                        to6Var2.k0.add(0, tL_chatInviteExported2);
-                                        to6Var2.n0(l0);
-                                        gu2.u(null, 2131748864, h41.b0(to6Var2), 2131624081, 36);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            default:
-                                ArrayList arrayList = to6Var2.j0;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_messages_exportedChatInviteReplaced) {
-                                        TLRPC.TL_messages_exportedChatInviteReplaced tL_messages_exportedChatInviteReplaced = (TLRPC.TL_messages_exportedChatInviteReplaced) tLObject2;
-                                        if (!to6Var2.p0) {
-                                            to6Var2.e = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite;
-                                        }
-                                        tL_chatInviteExported2.revoked = true;
-                                        lo6 l02 = to6Var2.l0();
-                                        if (to6Var2.p0 && to6Var2.f == uic.h(to6Var2.getAccountInstance().a).e()) {
-                                            arrayList.remove(tL_chatInviteExported2);
-                                            arrayList.add(0, (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite);
-                                        } else if (to6Var2.e != null) {
-                                            to6Var2.e = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite;
-                                        }
-                                        to6Var2.k0.add(0, tL_chatInviteExported2);
-                                        to6Var2.n0(l02);
-                                    } else {
-                                        to6Var2.t0.b(tL_chatInviteExported2, tLObject2);
-                                        TLRPC.ChatFull chatFull2 = to6Var2.d;
-                                        if (chatFull2 != null) {
-                                            int i = chatFull2.invitesCount - 1;
-                                            chatFull2.invitesCount = i;
-                                            if (i < 0) {
-                                                chatFull2.invitesCount = 0;
-                                            }
-                                            to6Var2.getMessagesStorage().y1(to6Var2.d.invitesCount, to6Var2.n);
-                                        }
-                                    }
-                                    if (to6Var2.getParentActivity() != null) {
-                                        gu2.u(null, 2131748864, h41.b0(to6Var2), 2131624081, 36);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 1:
-                final to6 to6Var2 = this.b;
-                final TLRPC.TL_chatInviteExported tL_chatInviteExported2 = this.c;
-                ul.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b = r5;
-                        TLRPC.TL_chatInviteExported tL_chatInviteExported22 = tL_chatInviteExported2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        to6 to6Var22 = to6Var2;
-                        switch (b) {
-                            case 0:
-                                to6Var22.getClass();
-                                if (tL_error2 == null) {
-                                    TLRPC.TL_chatInviteExported tL_chatInviteExported3 = (TLRPC.TL_chatInviteExported) tLObject2;
-                                    to6Var22.e = tL_chatInviteExported3;
-                                    TLRPC.ChatFull chatFull = to6Var22.d;
-                                    if (chatFull != null) {
-                                        chatFull.exported_invite = tL_chatInviteExported3;
-                                    }
-                                    if (to6Var22.getParentActivity() != null) {
-                                        tL_chatInviteExported22.revoked = true;
-                                        lo6 l0 = to6Var22.l0();
-                                        to6Var22.k0.add(0, tL_chatInviteExported22);
-                                        to6Var22.n0(l0);
-                                        gu2.u(null, 2131748864, h41.b0(to6Var22), 2131624081, 36);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            default:
-                                ArrayList arrayList = to6Var22.j0;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_messages_exportedChatInviteReplaced) {
-                                        TLRPC.TL_messages_exportedChatInviteReplaced tL_messages_exportedChatInviteReplaced = (TLRPC.TL_messages_exportedChatInviteReplaced) tLObject2;
-                                        if (!to6Var22.p0) {
-                                            to6Var22.e = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite;
-                                        }
-                                        tL_chatInviteExported22.revoked = true;
-                                        lo6 l02 = to6Var22.l0();
-                                        if (to6Var22.p0 && to6Var22.f == uic.h(to6Var22.getAccountInstance().a).e()) {
-                                            arrayList.remove(tL_chatInviteExported22);
-                                            arrayList.add(0, (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite);
-                                        } else if (to6Var22.e != null) {
-                                            to6Var22.e = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite;
-                                        }
-                                        to6Var22.k0.add(0, tL_chatInviteExported22);
-                                        to6Var22.n0(l02);
-                                    } else {
-                                        to6Var22.t0.b(tL_chatInviteExported22, tLObject2);
-                                        TLRPC.ChatFull chatFull2 = to6Var22.d;
-                                        if (chatFull2 != null) {
-                                            int i = chatFull2.invitesCount - 1;
-                                            chatFull2.invitesCount = i;
-                                            if (i < 0) {
-                                                chatFull2.invitesCount = 0;
-                                            }
-                                            to6Var22.getMessagesStorage().y1(to6Var22.d.invitesCount, to6Var22.n);
-                                        }
-                                    }
-                                    if (to6Var22.getParentActivity() != null) {
-                                        gu2.u(null, 2131748864, h41.b0(to6Var22), 2131624081, 36);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                to6 to6Var3 = this.b;
-                to6Var3.getClass();
-                ul.e3(new ql6(to6Var3, tL_error, this.c, (byte) 2));
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.l(parcel, 2, this.a);
+        r7f.l(parcel, 3, this.b);
+        r7f.l(parcel, 4, this.c);
+        r7f.l(parcel, 5, this.d);
+        r7f.l(parcel, 6, this.e);
+        r7f.l(parcel, 7, this.f);
+        r7f.l(parcel, 8, this.h);
+        r7f.l(parcel, 9, this.n);
+        r7f.l(parcel, 10, this.r);
+        r7f.l(parcel, 11, this.s);
+        int i2 = this.w;
+        r7f.q(parcel, 12, 4);
+        parcel.writeInt(i2);
+        r7f.p(parcel, 13, this.x);
+        r7f.k(parcel, 14, this.y, i);
+        r7f.p(parcel, 15, this.E);
+        r7f.l(parcel, 16, this.F);
+        r7f.l(parcel, 17, this.G);
+        r7f.p(parcel, 18, this.H);
+        boolean z = this.I;
+        r7f.q(parcel, 19, 4);
+        parcel.writeInt(z ? 1 : 0);
+        r7f.p(parcel, 20, this.J);
+        r7f.p(parcel, 21, this.K);
+        r7f.p(parcel, 22, this.L);
+        r7f.k(parcel, 23, this.M, i);
+        r7f.s(parcel, r);
     }
 }

@@ -1,12 +1,14 @@
 package defpackage;
-public final class z7d {
-    public final p63 a;
-    public final long b;
-    public final long c;
+public class z7d extends Exception {
+    public final int a;
 
-    public z7d(p63 p63Var, long j, long j2) {
-        this.a = p63Var;
-        this.b = j;
-        this.c = j2;
+    public z7d(int i, String str) {
+        super(str);
+        this.a = i;
+    }
+
+    public z7d(int i, String str, Throwable th) {
+        super(str, th);
+        this.a = i;
     }
 }

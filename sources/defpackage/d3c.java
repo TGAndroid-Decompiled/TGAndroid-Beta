@@ -1,31 +1,16 @@
 package defpackage;
-public enum d3c extends m4c {
+public enum d3c extends g5c {
     public d3c() {
-        super("Rcdata", 2);
+        super("ScriptDataEscapeStartDash", 20);
     }
 
     @Override
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        char i = pl1Var.i();
-        if (i != 0) {
-            if (i != '&') {
-                if (i != '<') {
-                    if (i != 65535) {
-                        w1cVar.h(pl1Var.g('&', '<', 0));
-                        return;
-                    } else {
-                        w1cVar.g(new o1c());
-                        return;
-                    }
-                }
-                w1cVar.a(m4c.s);
-                return;
-            }
-            w1cVar.a(m4c.d);
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        if (ul1Var.m('-')) {
+            q2cVar.f('-');
+            q2cVar.a(g5c.N);
             return;
         }
-        w1cVar.m(this);
-        pl1Var.a();
-        w1cVar.f((char) 65533);
+        q2cVar.c = g5c.f;
     }
 }

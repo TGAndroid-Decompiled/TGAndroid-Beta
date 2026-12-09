@@ -1,13 +1,26 @@
 package defpackage;
-public final class a95 extends g2e {
-    public final g61 a;
 
-    public a95(g61 g61Var) {
-        this.a = g61Var;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+public final class a95 extends BiometricPrompt$AuthenticationCallback {
+    public final c95 a;
+
+    public a95(c95 c95Var) {
+        this.a = c95Var;
     }
 
-    @Override
-    public final boolean b() {
-        return !this.a.R;
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        c95 c95Var = this.a;
+        if (c95Var.f() && !c95Var.f) {
+            if (i != 10 && i != 5) {
+                c95Var.a();
+            } else {
+                c95Var.c("AUTH_CANCELED");
+            }
+        }
+    }
+
+    public final void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
+        this.a.c(null);
     }
 }

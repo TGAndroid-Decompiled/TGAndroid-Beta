@@ -1,13 +1,10 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class jd3 {
-    public static final ThreadLocal b = new ThreadLocal();
-    public final TextPaint a;
-
-    public jd3() {
-        TextPaint textPaint = new TextPaint();
-        this.a = textPaint;
-        textPaint.setTextSize(10.0f);
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+public final class jd3 extends yje {
+    @Override
+    public final Signature[] j(PackageManager packageManager, String str) {
+        return packageManager.getPackageInfo(str, 64).signatures;
     }
 }

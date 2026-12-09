@@ -1,80 +1,66 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class f78 implements Runnable {
-    public final byte a;
-    public final h78 b;
-    public final TLRPC.TL_error c;
-    public final TLObject d;
+public final class f78 extends rgc {
+    public static final int b = 0;
 
-    public f78(h78 h78Var, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 0;
-        this.b = h78Var;
-        this.d = tLObject;
-        this.c = tL_error;
+    static {
+        rgc.h(new rgc());
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                h78 h78Var = this.b;
-                TLObject tLObject = this.d;
-                TLRPC.TL_error tL_error = this.c;
-                r78 r78Var = h78Var.e;
-                if (tLObject instanceof Vector) {
-                    r78Var.E = new TL_account.authorizationForm();
-                    Vector vector = (Vector) tLObject;
-                    int size = vector.objects.size();
-                    for (int i = 0; i < size; i++) {
-                        r78Var.E.values.add((TLRPC.TL_secureValue) vector.objects.get(i));
-                    }
-                    h78Var.a();
-                    return;
-                }
-                if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                    xj.u0(r78Var.getParentActivity(), fg6.M0(2131743417, null), true);
-                } else {
-                    r78Var.P1(fg6.M0(2131689472, null), tL_error.text);
-                }
-                r78Var.Q1(true, false);
-                return;
-            case 1:
-                h78 h78Var2 = this.b;
-                TLRPC.TL_error tL_error2 = this.c;
-                TLObject tLObject2 = this.d;
-                if (tL_error2 == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject2;
-                    h78Var2.e.K = password;
-                    TwoStepVerificationActivity.f0(password);
-                    h78Var2.b();
-                    return;
-                }
-                return;
-            default:
-                h78 h78Var3 = this.b;
-                TLRPC.TL_error tL_error3 = this.c;
-                TLObject tLObject3 = this.d;
-                if (tL_error3 == null) {
-                    TL_account.Password password2 = (TL_account.Password) tLObject3;
-                    h78Var3.e.K = password2;
-                    TwoStepVerificationActivity.f0(password2);
-                    Utilities.e.b(new ci7(h78Var3, h78Var3.b, h78Var3.d, (byte) 25));
-                    return;
-                }
-                return;
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        g78 g78Var = (g78) view;
+        TL_account.Passkey passkey = (TL_account.Passkey) sgcVar.H;
+        View.OnClickListener onClickListener = sgcVar.E;
+        iwb iwbVar = g78Var.d;
+        FrameLayout frameLayout = g78Var.e;
+        lf0 lf0Var = g78Var.f;
+        g78Var.w = passkey.id;
+        long j = passkey.software_emoji_id;
+        if (j != 0) {
+            lf0Var.setAnimatedEmojiDrawable(qm.m(g78Var.c, j, null, 3));
+            frameLayout.setBackground(null);
+            lf0Var.setColorFilter(null);
+            g78Var.a = false;
+            lf0Var.setScaleX(1.0f);
+            lf0Var.setScaleY(1.0f);
+        } else {
+            int M = bm.M(4.0f);
+            int i = nwb.G6;
+            lxb.B(frameLayout, nwb.b0(M, nwb.r1(0.04f, nwb.w0(i, iwbVar))), lxb.K(0.04f, i), iwbVar);
+            g78Var.a();
+            lf0Var.setImageResource(2131232042);
+            lf0Var.setScaleX(0.666f);
+            lf0Var.setScaleY(0.666f);
+            lf0Var.setAnimatedEmojiDrawable(null);
         }
+        boolean isEmpty = TextUtils.isEmpty(passkey.name);
+        TextView textView = g78Var.h;
+        if (isEmpty) {
+            textView.setText(kh6.M0(2131747294, null));
+        } else {
+            textView.setText(passkey.name);
+        }
+        int i2 = passkey.last_usage_date;
+        TextView textView2 = g78Var.n;
+        if (i2 != 0) {
+            textView2.setText(kh6.a0(null, null, 2131747300, kh6.x(i2, false)));
+        } else {
+            textView2.setText(kh6.a0(null, null, 2131747313, kh6.x(passkey.date, false)));
+        }
+        g78Var.r.setOnClickListener(onClickListener);
+        g78Var.s = z;
+        g78Var.setWillNotDraw(!z);
     }
 
-    public f78(h78 h78Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = h78Var;
-        this.c = tL_error;
-        this.d = tLObject;
+    @Override
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        return new g78(i, iwbVar, context);
     }
 }

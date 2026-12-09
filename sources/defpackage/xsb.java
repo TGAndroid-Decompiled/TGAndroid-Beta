@@ -1,19 +1,25 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class xsb {
-    public static final Pattern d = Pattern.compile("\\s+");
-    public static final kt5 e = kt5.p(2, "auto", "none");
-    public static final kt5 f = kt5.p(3, "dot", "sesame", "circle");
-    public static final kt5 g = kt5.p(2, "filled", "open");
-    public static final kt5 h = kt5.p(3, "after", "before", "outside");
-    public final int a;
-    public final byte b;
-    public final int c;
+import java.util.Arrays;
+public final class xsb implements wo {
+    public static final xsb b = new xsb(null);
+    public final String a;
 
-    public xsb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public xsb(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof xsb)) {
+            return false;
+        }
+        return m4f.a(this.a, ((xsb) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 }

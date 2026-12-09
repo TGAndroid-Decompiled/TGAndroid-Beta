@@ -1,20 +1,26 @@
 package defpackage;
-public final class bq6 extends uzb {
-    public final tx6 e;
+public final class bq6 implements ba7 {
+    public ba7[] a;
 
-    public bq6(tx6 tx6Var) {
-        this.e = tx6Var;
+    @Override
+    public final cb9 a(Class cls) {
+        ba7[] ba7VarArr;
+        for (ba7 ba7Var : this.a) {
+            if (ba7Var.b(cls)) {
+                return ba7Var.a(cls);
+            }
+        }
+        ffc.f("No factory is available for message type: ".concat(cls.getName()));
+        return null;
     }
 
     @Override
-    public final tzb m(int i, tzb tzbVar, long j) {
-        tzbVar.b(tzb.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
-        tzbVar.j = true;
-        return tzbVar;
-    }
-
-    @Override
-    public final int o() {
-        return 1;
+    public final boolean b(Class cls) {
+        for (ba7 ba7Var : this.a) {
+            if (ba7Var.b(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

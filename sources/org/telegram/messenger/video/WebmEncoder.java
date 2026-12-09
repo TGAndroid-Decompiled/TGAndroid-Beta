@@ -29,14 +29,14 @@ public class WebmEncoder {
         private final Paint clearPaint;
         private final Path clipPath;
         private final int fps;
-        private final ArrayList<jmc> mediaEntities;
+        private final ArrayList<enc> mediaEntities;
         Path path;
         private final Bitmap photo;
         Paint textColorPaint;
         Paint xRefPaint;
 
         public FrameDrawer(MediaCodecVideoConvertor.ConvertVideoParams convertVideoParams) {
-            ArrayList<jmc> arrayList = new ArrayList<>();
+            ArrayList<enc> arrayList = new ArrayList<>();
             this.mediaEntities = arrayList;
             this.clearPaint = new Paint(1);
             this.bitmapPaint = new Paint(5);
@@ -52,26 +52,26 @@ public class WebmEncoder {
             arrayList.addAll(convertVideoParams.mediaEntities);
             int size = arrayList.size();
             for (int i3 = 0; i3 < size; i3++) {
-                jmc jmcVar = this.mediaEntities.get(i3);
-                byte b = jmcVar.a;
+                enc encVar = this.mediaEntities.get(i3);
+                byte b = encVar.a;
                 if (b != 0 && b != 2 && b != 5) {
                     if (b == 1) {
-                        initTextEntity(jmcVar);
+                        initTextEntity(encVar);
                     }
                 } else {
-                    initStickerEntity(jmcVar);
+                    initStickerEntity(encVar);
                 }
             }
             this.clearPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
         }
 
-        private void applyRoundRadius(jmc jmcVar, Bitmap bitmap, int i) {
-            if (bitmap != null && jmcVar != null) {
-                if (jmcVar.s != 0.0f || i != 0) {
-                    if (jmcVar.M == null) {
-                        jmcVar.M = new Canvas(bitmap);
+        private void applyRoundRadius(enc encVar, Bitmap bitmap, int i) {
+            if (bitmap != null && encVar != null) {
+                if (encVar.s != 0.0f || i != 0) {
+                    if (encVar.M == null) {
+                        encVar.M = new Canvas(bitmap);
                     }
-                    if (jmcVar.s != 0.0f) {
+                    if (encVar.s != 0.0f) {
                         if (this.path == null) {
                             this.path = new Path();
                         }
@@ -81,11 +81,11 @@ public class WebmEncoder {
                             paint.setColor(-16777216);
                             this.xRefPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
                         }
-                        float min = Math.min(bitmap.getWidth(), bitmap.getHeight()) * jmcVar.s;
+                        float min = Math.min(bitmap.getWidth(), bitmap.getHeight()) * encVar.s;
                         this.path.rewind();
                         this.path.addRoundRect(new RectF(0.0f, 0.0f, bitmap.getWidth(), bitmap.getHeight()), min, min, Path.Direction.CCW);
                         this.path.toggleInverseFillType();
-                        jmcVar.M.drawPath(this.path, this.xRefPaint);
+                        encVar.M.drawPath(this.path, this.xRefPaint);
                     }
                     if (i != 0) {
                         if (this.textColorPaint == null) {
@@ -94,67 +94,67 @@ public class WebmEncoder {
                             paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
                         }
                         this.textColorPaint.setColor(i);
-                        jmcVar.M.drawRect(0.0f, 0.0f, bitmap.getWidth(), bitmap.getHeight(), this.textColorPaint);
+                        encVar.M.drawRect(0.0f, 0.0f, bitmap.getWidth(), bitmap.getHeight(), this.textColorPaint);
                     }
                 }
             }
         }
 
-        private void drawEntity(Canvas canvas, jmc jmcVar, int i, long j) {
+        private void drawEntity(Canvas canvas, enc encVar, int i, long j) {
             FrameDrawer frameDrawer;
             Canvas canvas2;
             long j2;
-            jmc jmcVar2;
-            ym ymVar;
+            enc encVar2;
+            fn fnVar;
             Bitmap bitmap;
-            RLottieNative rLottieNative = jmcVar.D;
+            RLottieNative rLottieNative = encVar.D;
             int i2 = 0;
             if (rLottieNative != null) {
-                Bitmap bitmap2 = jmcVar.G;
-                if (bitmap2 != null && jmcVar.Y > 0 && jmcVar.Z > 0) {
-                    rLottieNative.c((int) jmcVar.E, bitmap2, true);
-                    Bitmap bitmap3 = jmcVar.G;
-                    if ((jmcVar.b & 8) == 0) {
+                Bitmap bitmap2 = encVar.G;
+                if (bitmap2 != null && encVar.Y > 0 && encVar.Z > 0) {
+                    rLottieNative.c((int) encVar.E, bitmap2, true);
+                    Bitmap bitmap3 = encVar.G;
+                    if ((encVar.b & 8) == 0) {
                         i = 0;
                     }
-                    applyRoundRadius(jmcVar, bitmap3, i);
-                    canvas.drawBitmap(jmcVar.G, jmcVar.H, this.bitmapPaint);
-                    float f = jmcVar.E + jmcVar.F;
-                    jmcVar.E = f;
-                    if (f >= jmcVar.D.a[0]) {
-                        jmcVar.E = 0.0f;
+                    applyRoundRadius(encVar, bitmap3, i);
+                    canvas.drawBitmap(encVar.G, encVar.H, this.bitmapPaint);
+                    float f = encVar.E + encVar.F;
+                    encVar.E = f;
+                    if (f >= encVar.D.a[0]) {
+                        encVar.E = 0.0f;
                     }
                 }
-            } else if (jmcVar.K != null) {
-                float f2 = jmcVar.E;
+            } else if (encVar.K != null) {
+                float f2 = encVar.E;
                 int i3 = (int) f2;
-                float f3 = f2 + jmcVar.F;
-                jmcVar.E = f3;
+                float f3 = f2 + encVar.F;
+                encVar.E = f3;
                 int i4 = (int) f3;
                 while (true) {
-                    ymVar = jmcVar.K;
+                    fnVar = encVar.K;
                     if (i3 == i4) {
                         break;
                     }
-                    ymVar.r(true);
+                    fnVar.r(true);
                     i4--;
                 }
-                vm vmVar = ymVar.w;
-                if (vmVar != null) {
-                    bitmap = vmVar.b;
+                cn cnVar = fnVar.w;
+                if (cnVar != null) {
+                    bitmap = cnVar.b;
                 } else {
                     bitmap = null;
                 }
                 if (bitmap != null) {
-                    canvas.drawBitmap(bitmap, jmcVar.H, this.bitmapPaint);
+                    canvas.drawBitmap(bitmap, encVar.H, this.bitmapPaint);
                 }
             } else {
-                canvas.drawBitmap(jmcVar.G, jmcVar.H, this.bitmapPaint);
-                ArrayList arrayList = jmcVar.k;
+                canvas.drawBitmap(encVar.G, encVar.H, this.bitmapPaint);
+                ArrayList arrayList = encVar.k;
                 if (arrayList != null && !arrayList.isEmpty()) {
-                    while (i2 < jmcVar.k.size()) {
-                        imc imcVar = (imc) jmcVar.k.get(i2);
-                        if (imcVar == null || (jmcVar2 = imcVar.b) == null) {
+                    while (i2 < encVar.k.size()) {
+                        dnc dncVar = (dnc) encVar.k.get(i2);
+                        if (dncVar == null || (encVar2 = dncVar.b) == null) {
                             frameDrawer = this;
                             canvas2 = canvas;
                             j2 = j;
@@ -162,7 +162,7 @@ public class WebmEncoder {
                             frameDrawer = this;
                             canvas2 = canvas;
                             j2 = j;
-                            frameDrawer.drawEntity(canvas2, jmcVar2, jmcVar.l, j2);
+                            frameDrawer.drawEntity(canvas2, encVar2, encVar.l, j2);
                         }
                         i2++;
                         this = frameDrawer;
@@ -173,174 +173,174 @@ public class WebmEncoder {
             }
         }
 
-        public void initStickerEntity(jmc jmcVar) {
+        public void initStickerEntity(enc encVar) {
             float f;
-            int i = (int) (jmcVar.f * this.W);
-            jmcVar.Y = i;
-            int i2 = (int) (jmcVar.g * this.H);
-            jmcVar.Z = i2;
+            int i = (int) (encVar.f * this.W);
+            encVar.Y = i;
+            int i2 = (int) (encVar.g * this.H);
+            encVar.Z = i2;
             int i3 = 512;
             if (i > 512) {
                 i2 = (int) ((i2 / i) * 512.0f);
-                jmcVar.Z = i2;
-                jmcVar.Y = 512;
+                encVar.Z = i2;
+                encVar.Y = 512;
                 i = 512;
             }
             if (i2 > 512) {
                 i = (int) ((i / i2) * 512.0f);
-                jmcVar.Y = i;
-                jmcVar.Z = 512;
+                encVar.Y = i;
+                encVar.Z = 512;
             } else {
                 i3 = i2;
             }
-            byte b = jmcVar.b;
+            byte b = encVar.b;
             if ((b & 1) != 0) {
                 if (i > 0 && i3 > 0) {
-                    jmcVar.G = Bitmap.createBitmap(i, i3, Bitmap.Config.ARGB_8888);
-                    RLottieNative a = RLottieNative.a(jmcVar.j, null, null, null, 0, null);
-                    jmcVar.D = a;
+                    encVar.G = Bitmap.createBitmap(i, i3, Bitmap.Config.ARGB_8888);
+                    RLottieNative a = RLottieNative.a(encVar.j, null, null, null, 0, null);
+                    encVar.D = a;
                     if (a != null) {
                         f = a.a[1] / this.fps;
                     } else {
                         f = 0.0f;
                     }
-                    jmcVar.F = f;
+                    encVar.F = f;
                 } else {
                     return;
                 }
             } else if ((b & 4) != 0) {
-                jmcVar.L = false;
-                ym ymVar = new ym(new File(jmcVar.j), true, 0L, 0, null, null, null, 0L, uic.t0, true, 512, 512, null, 0, true);
-                jmcVar.K = ymVar;
-                jmcVar.F = ymVar.d[5] / this.fps;
-                jmcVar.E = 1.0f;
-                ymVar.r(true);
+                encVar.L = false;
+                fn fnVar = new fn(new File(encVar.j), true, 0L, 0, null, null, null, 0L, njc.t0, true, 512, 512, null, 0, true);
+                encVar.K = fnVar;
+                encVar.F = fnVar.d[5] / this.fps;
+                encVar.E = 1.0f;
+                fnVar.r(true);
             } else {
-                String str = jmcVar.j;
-                if (!TextUtils.isEmpty(jmcVar.t) && (jmcVar.b & 16) != 0) {
-                    str = jmcVar.t;
+                String str = encVar.j;
+                if (!TextUtils.isEmpty(encVar.t) && (encVar.b & 16) != 0) {
+                    str = encVar.t;
                 }
                 BitmapFactory.Options options = new BitmapFactory.Options();
-                if (jmcVar.a == 2) {
+                if (encVar.a == 2) {
                     options.inMutable = true;
                 }
                 Bitmap decodeFile = BitmapFactory.decodeFile(str, options);
-                jmcVar.G = decodeFile;
-                if (jmcVar.a == 2 && decodeFile != null) {
-                    jmcVar.s = ul.M(12.0f) / Math.min(jmcVar.q, jmcVar.r);
-                    Pair O0 = ul.O0(jmcVar.j);
-                    jmcVar.e = (float) (jmcVar.e - Math.toRadians(((Integer) O0.first).intValue()));
+                encVar.G = decodeFile;
+                if (encVar.a == 2 && decodeFile != null) {
+                    encVar.s = bm.M(12.0f) / Math.min(encVar.q, encVar.r);
+                    Pair O0 = bm.O0(encVar.j);
+                    encVar.e = (float) (encVar.e - Math.toRadians(((Integer) O0.first).intValue()));
                     if ((((Integer) O0.first).intValue() / 90) % 2 == 1) {
-                        float f2 = jmcVar.c;
-                        float f3 = jmcVar.f;
+                        float f2 = encVar.c;
+                        float f3 = encVar.f;
                         float f4 = (f3 / 2.0f) + f2;
-                        float f5 = jmcVar.d;
-                        float f6 = jmcVar.g;
+                        float f5 = encVar.d;
+                        float f6 = encVar.g;
                         float f7 = (f6 / 2.0f) + f5;
                         float f8 = this.W;
                         float f9 = this.H;
                         float f10 = (f3 * f8) / f9;
                         float f11 = (f6 * f9) / f8;
-                        jmcVar.f = f11;
-                        jmcVar.g = f10;
-                        jmcVar.c = f4 - (f11 / 2.0f);
-                        jmcVar.d = f7 - (f10 / 2.0f);
+                        encVar.f = f11;
+                        encVar.g = f10;
+                        encVar.c = f4 - (f11 / 2.0f);
+                        encVar.d = f7 - (f10 / 2.0f);
                     }
-                    applyRoundRadius(jmcVar, jmcVar.G, 0);
+                    applyRoundRadius(encVar, encVar.G, 0);
                 } else if (decodeFile != null) {
-                    float width = decodeFile.getWidth() / jmcVar.G.getHeight();
+                    float width = decodeFile.getWidth() / encVar.G.getHeight();
                     if (width > 1.0f) {
-                        float f12 = jmcVar.g;
+                        float f12 = encVar.g;
                         float f13 = f12 / width;
-                        jmcVar.d = iq1.y(f12, f13, 2.0f, jmcVar.d);
-                        jmcVar.g = f13;
+                        encVar.d = nq1.y(f12, f13, 2.0f, encVar.d);
+                        encVar.g = f13;
                     } else if (width < 1.0f) {
-                        float f14 = jmcVar.f;
+                        float f14 = encVar.f;
                         float f15 = width * f14;
-                        jmcVar.c = iq1.y(f14, f15, 2.0f, jmcVar.c);
-                        jmcVar.f = f15;
+                        encVar.c = nq1.y(f14, f15, 2.0f, encVar.c);
+                        encVar.f = f15;
                     }
                 }
             }
-            setupMatrix(jmcVar);
+            setupMatrix(encVar);
         }
 
-        private void initTextEntity(final jmc jmcVar) {
+        private void initTextEntity(final enc encVar) {
             int i;
             int i2;
             int i3;
-            vx3[] vx3VarArr;
+            ay3[] ay3VarArr;
             Typeface b;
-            final uw3 uw3Var = new uw3(org.telegram.messenger.a.b);
-            uw3Var.getPaint().setAntiAlias(true);
-            uw3Var.H = false;
-            uw3Var.setBackgroundColor(0);
-            uw3Var.setPadding(ul.M(7.0f), ul.M(7.0f), ul.M(7.0f), ul.M(7.0f));
-            i28 i28Var = jmcVar.n;
-            if (i28Var != null && (b = i28Var.b()) != null) {
-                uw3Var.setTypeface(b);
+            final yw3 yw3Var = new yw3(org.telegram.messenger.a.b);
+            yw3Var.getPaint().setAntiAlias(true);
+            yw3Var.H = false;
+            yw3Var.setBackgroundColor(0);
+            yw3Var.setPadding(bm.M(7.0f), bm.M(7.0f), bm.M(7.0f), bm.M(7.0f));
+            o38 o38Var = encVar.n;
+            if (o38Var != null && (b = o38Var.b()) != null) {
+                yw3Var.setTypeface(b);
             }
-            uw3Var.setTextSize(0, jmcVar.m);
-            SpannableString spannableString = new SpannableString(jmcVar.j);
-            ArrayList arrayList = jmcVar.k;
+            yw3Var.setTextSize(0, encVar.m);
+            SpannableString spannableString = new SpannableString(encVar.j);
+            ArrayList arrayList = encVar.k;
             int size = arrayList.size();
             int i4 = 0;
             while (i4 < size) {
                 int i5 = i4 + 1;
-                final imc imcVar = (imc) arrayList.get(i4);
-                if (imcVar.a != null) {
-                    jmc jmcVar2 = new jmc();
-                    imcVar.b = jmcVar2;
-                    jmcVar2.j = imcVar.a;
-                    jmcVar2.b = imcVar.c;
-                    um umVar = new um(0L, 1.0f, uw3Var.getPaint().getFontMetricsInt()) {
+                final dnc dncVar = (dnc) arrayList.get(i4);
+                if (dncVar.a != null) {
+                    enc encVar2 = new enc();
+                    dncVar.b = encVar2;
+                    encVar2.j = dncVar.a;
+                    encVar2.b = dncVar.c;
+                    bn bnVar = new bn(0L, 1.0f, yw3Var.getPaint().getFontMetricsInt()) {
                         @Override
                         public void draw(Canvas canvas, CharSequence charSequence, int i6, int i7, float f, int i8, int i9, int i10, Paint paint) {
                             super.draw(canvas, charSequence, i6, i7, f, i8, i9, i10, paint);
-                            jmc jmcVar3 = jmcVar;
-                            float paddingLeft = ((((this.measuredSize / 2.0f) + (uw3Var.getPaddingLeft() + f)) / jmcVar3.q) * jmcVar3.f) + jmcVar.c;
-                            float f2 = jmcVar3.d;
-                            jmc jmcVar4 = jmcVar;
-                            float f3 = jmcVar4.g;
-                            float paddingTop = (((((i10 - i8) / 2.0f) + (uw3Var.getPaddingTop() + i8)) / jmcVar4.r) * f3) + f2;
-                            if (jmcVar4.e != 0.0f) {
-                                float f4 = (jmcVar4.f / 2.0f) + jmcVar4.c;
-                                float f5 = (f3 / 2.0f) + jmcVar4.d;
+                            enc encVar3 = encVar;
+                            float paddingLeft = ((((this.measuredSize / 2.0f) + (yw3Var.getPaddingLeft() + f)) / encVar3.q) * encVar3.f) + encVar.c;
+                            float f2 = encVar3.d;
+                            enc encVar4 = encVar;
+                            float f3 = encVar4.g;
+                            float paddingTop = (((((i10 - i8) / 2.0f) + (yw3Var.getPaddingTop() + i8)) / encVar4.r) * f3) + f2;
+                            if (encVar4.e != 0.0f) {
+                                float f4 = (encVar4.f / 2.0f) + encVar4.c;
+                                float f5 = (f3 / 2.0f) + encVar4.d;
                                 float f6 = FrameDrawer.this.W / FrameDrawer.this.H;
                                 double d = paddingLeft - f4;
                                 double d2 = (paddingTop - f5) / f6;
-                                paddingLeft = ((float) ((Math.cos(-jmcVar.e) * d) - (Math.sin(-jmcVar.e) * d2))) + f4;
-                                paddingTop = (((float) er8.d(-jmcVar.e, d2, Math.sin(-jmcVar.e) * d)) * f6) + f5;
+                                paddingLeft = ((float) ((Math.cos(-encVar.e) * d) - (Math.sin(-encVar.e) * d2))) + f4;
+                                paddingTop = (((float) js8.d(-encVar.e, d2, Math.sin(-encVar.e) * d)) * f6) + f5;
                             }
-                            jmc jmcVar5 = imcVar.b;
+                            enc encVar5 = dncVar.b;
                             float f7 = this.measuredSize;
-                            jmc jmcVar6 = jmcVar;
-                            float f8 = (f7 / jmcVar6.q) * jmcVar6.f;
-                            jmcVar5.f = f8;
-                            float f9 = (f7 / jmcVar6.r) * jmcVar6.g;
-                            jmcVar5.g = f9;
-                            jmcVar5.c = paddingLeft - (f8 / 2.0f);
-                            jmcVar5.d = paddingTop - (f9 / 2.0f);
-                            jmcVar5.e = jmcVar6.e;
-                            if (jmcVar5.G == null) {
-                                FrameDrawer.this.initStickerEntity(jmcVar5);
+                            enc encVar6 = encVar;
+                            float f8 = (f7 / encVar6.q) * encVar6.f;
+                            encVar5.f = f8;
+                            float f9 = (f7 / encVar6.r) * encVar6.g;
+                            encVar5.g = f9;
+                            encVar5.c = paddingLeft - (f8 / 2.0f);
+                            encVar5.d = paddingTop - (f9 / 2.0f);
+                            encVar5.e = encVar6.e;
+                            if (encVar5.G == null) {
+                                FrameDrawer.this.initStickerEntity(encVar5);
                             }
                         }
                     };
-                    int i6 = imcVar.offset;
-                    spannableString.setSpan(umVar, i6, imcVar.length + i6, 33);
+                    int i6 = dncVar.offset;
+                    spannableString.setSpan(bnVar, i6, dncVar.length + i6, 33);
                 }
                 i4 = i5;
             }
-            CharSequence m = yx3.m(spannableString, uw3Var.getPaint().getFontMetricsInt(), false, null, 0);
-            if ((m instanceof Spanned) && (vx3VarArr = (vx3[]) ((Spanned) m).getSpans(0, m.length(), vx3.class)) != null) {
-                for (vx3 vx3Var : vx3VarArr) {
-                    vx3Var.b = 0.85f;
+            CharSequence m = dy3.m(spannableString, yw3Var.getPaint().getFontMetricsInt(), false, null, 0);
+            if ((m instanceof Spanned) && (ay3VarArr = (ay3[]) ((Spanned) m).getSpans(0, m.length(), ay3.class)) != null) {
+                for (ay3 ay3Var : ay3VarArr) {
+                    ay3Var.b = 0.85f;
                 }
             }
-            uw3Var.setText(m);
-            uw3Var.setTextColor(jmcVar.l);
-            int i7 = jmcVar.p;
+            yw3Var.setText(m);
+            yw3Var.setTextColor(encVar.l);
+            int i7 = encVar.p;
             if (i7 != 1) {
                 if (i7 != 2) {
                     i = 19;
@@ -350,10 +350,10 @@ public class WebmEncoder {
             } else {
                 i = 17;
             }
-            uw3Var.setGravity(i);
-            int i8 = jmcVar.p;
+            yw3Var.setGravity(i);
+            int i8 = encVar.p;
             if (i8 != 1) {
-                boolean z = fg6.a0;
+                boolean z = kh6.a0;
                 if (i8 == 2 ? z : !z) {
                     i2 = 2;
                 } else {
@@ -362,63 +362,63 @@ public class WebmEncoder {
             } else {
                 i2 = 4;
             }
-            uw3Var.setTextAlignment(i2);
-            uw3Var.setHorizontallyScrolling(false);
-            uw3Var.setImeOptions(268435456);
-            uw3Var.setFocusableInTouchMode(true);
-            uw3Var.setInputType(uw3Var.getInputType() | 16384);
-            setBreakStrategy(uw3Var);
-            byte b2 = jmcVar.b;
+            yw3Var.setTextAlignment(i2);
+            yw3Var.setHorizontallyScrolling(false);
+            yw3Var.setImeOptions(268435456);
+            yw3Var.setFocusableInTouchMode(true);
+            yw3Var.setInputType(yw3Var.getInputType() | 16384);
+            setBreakStrategy(yw3Var);
+            byte b2 = encVar.b;
             int i9 = -1;
             if (b2 == 0) {
-                uw3Var.setFrameColor(jmcVar.l);
-                if (ul.B(jmcVar.l) >= 0.721f) {
+                yw3Var.setFrameColor(encVar.l);
+                if (bm.B(encVar.l) >= 0.721f) {
                     i9 = -16777216;
                 }
-                uw3Var.setTextColor(i9);
+                yw3Var.setTextColor(i9);
             } else if (b2 == 1) {
-                if (ul.B(jmcVar.l) >= 0.25f) {
+                if (bm.B(encVar.l) >= 0.25f) {
                     i3 = -1728053248;
                 } else {
                     i3 = -1711276033;
                 }
-                uw3Var.setFrameColor(i3);
-                uw3Var.setTextColor(jmcVar.l);
+                yw3Var.setFrameColor(i3);
+                yw3Var.setTextColor(encVar.l);
             } else if (b2 == 2) {
-                if (ul.B(jmcVar.l) >= 0.25f) {
+                if (bm.B(encVar.l) >= 0.25f) {
                     i9 = -16777216;
                 }
-                uw3Var.setFrameColor(i9);
-                uw3Var.setTextColor(jmcVar.l);
+                yw3Var.setFrameColor(i9);
+                yw3Var.setTextColor(encVar.l);
             } else if (b2 == 3) {
-                uw3Var.setFrameColor(0);
-                uw3Var.setTextColor(jmcVar.l);
+                yw3Var.setFrameColor(0);
+                yw3Var.setTextColor(encVar.l);
             }
-            uw3Var.measure(View.MeasureSpec.makeMeasureSpec(jmcVar.q, 1073741824), View.MeasureSpec.makeMeasureSpec(jmcVar.r, 1073741824));
-            uw3Var.layout(0, 0, jmcVar.q, jmcVar.r);
-            jmcVar.G = Bitmap.createBitmap(jmcVar.q, jmcVar.r, Bitmap.Config.ARGB_8888);
-            uw3Var.draw(new Canvas(jmcVar.G));
-            setupMatrix(jmcVar);
+            yw3Var.measure(View.MeasureSpec.makeMeasureSpec(encVar.q, 1073741824), View.MeasureSpec.makeMeasureSpec(encVar.r, 1073741824));
+            yw3Var.layout(0, 0, encVar.q, encVar.r);
+            encVar.G = Bitmap.createBitmap(encVar.q, encVar.r, Bitmap.Config.ARGB_8888);
+            yw3Var.draw(new Canvas(encVar.G));
+            setupMatrix(encVar);
         }
 
-        private void setupMatrix(jmc jmcVar) {
-            ym ymVar;
+        private void setupMatrix(enc encVar) {
+            fn fnVar;
             Matrix matrix = new Matrix();
-            jmcVar.H = matrix;
-            Bitmap bitmap = jmcVar.G;
-            if (bitmap == null && (ymVar = jmcVar.K) != null) {
-                vm vmVar = ymVar.w;
-                bitmap = vmVar != null ? vmVar.b : null;
+            encVar.H = matrix;
+            Bitmap bitmap = encVar.G;
+            if (bitmap == null && (fnVar = encVar.K) != null) {
+                cn cnVar = fnVar.w;
+                bitmap = cnVar != null ? cnVar.b : null;
             }
             if (bitmap != null) {
                 matrix.postScale(1.0f / bitmap.getWidth(), 1.0f / bitmap.getHeight());
             }
-            if (jmcVar.a != 1 && (jmcVar.b & 2) != 0) {
-                jmcVar.H.postScale(-1.0f, 1.0f, 0.5f, 0.5f);
+            if (encVar.a != 1 && (encVar.b & 2) != 0) {
+                encVar.H.postScale(-1.0f, 1.0f, 0.5f, 0.5f);
             }
-            jmcVar.H.postScale(jmcVar.f * this.W, jmcVar.g * this.H);
-            jmcVar.H.postTranslate(jmcVar.c * this.W, jmcVar.d * this.H);
-            jmcVar.H.postRotate((float) (((-jmcVar.e) / 3.141592653589793d) * 180.0d), ((jmcVar.f / 2.0f) + jmcVar.c) * this.W, ((jmcVar.g / 2.0f) + jmcVar.d) * this.H);
+            encVar.H.postScale(encVar.f * this.W, encVar.g * this.H);
+            encVar.H.postTranslate(encVar.c * this.W, encVar.d * this.H);
+            encVar.H.postRotate((float) (((-encVar.e) / 3.141592653589793d) * 180.0d), ((encVar.f / 2.0f) + encVar.c) * this.W, ((encVar.g / 2.0f) + encVar.d) * this.H);
         }
 
         public void draw(Canvas canvas, int i) {
@@ -432,14 +432,14 @@ public class WebmEncoder {
             long j = (1000000000 / this.fps) * i;
             int size = this.mediaEntities.size();
             for (int i2 = 0; i2 < size; i2++) {
-                jmc jmcVar = this.mediaEntities.get(i2);
-                drawEntity(canvas, jmcVar, jmcVar.l, j);
+                enc encVar = this.mediaEntities.get(i2);
+                drawEntity(canvas, encVar, encVar.l, j);
             }
             canvas.restore();
         }
 
-        public void setBreakStrategy(uw3 uw3Var) {
-            uw3Var.setBreakStrategy(0);
+        public void setBreakStrategy(yw3 yw3Var) {
+            yw3Var.setBreakStrategy(0);
         }
     }
 

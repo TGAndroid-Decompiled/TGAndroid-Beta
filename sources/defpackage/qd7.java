@@ -4,153 +4,114 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 public final class qd7 implements Runnable {
     public final byte a;
-    public final qh7 b;
-    public final long c;
+    public final xi7 b;
+    public final ArrayList c;
     public final long d;
-    public final int e;
-    public final ArrayList f;
 
-    public qd7(qh7 qh7Var, long j, int i, long j2, ArrayList arrayList, byte b) {
+    public qd7(xi7 xi7Var, long j, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = qh7Var;
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = arrayList;
+        this.b = xi7Var;
+        this.d = j;
+        this.c = arrayList;
     }
 
     @Override
     public final void run() {
+        int i;
+        long j;
+        long j2;
         byte b = this.a;
-        ArrayList arrayList = this.f;
-        qh7 qh7Var = this.b;
+        long j3 = this.d;
+        ArrayList arrayList = this.c;
+        xi7 xi7Var = this.b;
         switch (b) {
             case 0:
-                long j = this.c;
-                int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                long j2 = this.d;
-                int i2 = this.e;
-                if (i == 0) {
-                    TLRPC.Dialog dialog = (TLRPC.Dialog) qh7Var.T.f(j2);
-                    if (dialog == null) {
-                        qh7Var.getMessagesStorage().T1(j2, i2, true, false);
-                        return;
-                    }
-                    int i3 = dialog.unread_poll_votes_count + i2;
-                    dialog.unread_poll_votes_count = i3;
-                    if (i3 < 0) {
-                        dialog.unread_poll_votes_count = 0;
-                    }
-                    qh7Var.getMessagesStorage().k2(dialog.unread_poll_votes_count, j2, 0L, false);
-                    qh7Var.getNotificationCenter().k(308, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(dialog.unread_poll_votes_count), arrayList);
-                    return;
-                }
-                int B = qh7Var.getMessagesController().j4.B(i2, j2, j, true);
-                if (B >= 0) {
-                    qh7Var.getMessagesStorage().k2(B, j2, j, true);
-                    qh7Var.getNotificationCenter().k(308, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(B), arrayList);
-                    return;
-                }
+                ml7 messagesStorage = xi7Var.getMessagesStorage();
+                long j4 = this.d;
+                ArrayList arrayList2 = this.c;
+                xi7Var.getMessagesStorage().U1(j4, -j4, arrayList2, messagesStorage.Q0(j4, arrayList2, false, true, 0, 0));
                 return;
             case 1:
-                long j3 = this.c;
-                int i4 = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
-                long j4 = this.d;
-                int i5 = this.e;
-                if (i4 == 0) {
-                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) qh7Var.T.f(j4);
-                    if (dialog2 == null) {
-                        qh7Var.getMessagesStorage().T1(j4, i5, true, true);
-                        return;
-                    }
-                    int i6 = dialog2.unread_reactions_count + i5;
-                    dialog2.unread_reactions_count = i6;
-                    if (i6 < 0) {
-                        dialog2.unread_reactions_count = 0;
-                    }
-                    qh7Var.getMessagesStorage().l2(dialog2.unread_reactions_count, j4, 0L, false);
-                    if (qh7Var.v2(j4) || qh7Var.B2(j4) || j4 > 0) {
-                        qh7Var.getNotificationCenter().k(307, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(dialog2.unread_reactions_count), arrayList);
-                        return;
+                xi7Var.getNotificationCenter().k(7, arrayList, Long.valueOf(j3), Boolean.FALSE);
+                if (j3 == 0) {
+                    int size = arrayList.size();
+                    for (int i2 = 0; i2 < size; i2++) {
+                        pa7 pa7Var = (pa7) xi7Var.X.get(((Integer) arrayList.get(i2)).intValue());
+                        if (pa7Var != null) {
+                            pa7Var.Z = true;
+                        }
                     }
                     return;
                 }
-                int C = qh7Var.getMessagesController().j4.C(i5, j4, j3, true);
-                if (C >= 0) {
-                    qh7Var.getMessagesStorage().l2(C, j4, j3, true);
-                    if (qh7Var.v2(j4) || qh7Var.B2(j4) || j4 > 0) {
-                        qh7Var.getNotificationCenter().k(307, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(C), arrayList);
-                        return;
+                ArrayList arrayList3 = (ArrayList) xi7Var.U.f(-j3);
+                if (arrayList3 != null) {
+                    for (int i3 = 0; i3 < arrayList3.size(); i3++) {
+                        pa7 pa7Var2 = (pa7) arrayList3.get(i3);
+                        int size2 = arrayList.size();
+                        int i4 = 0;
+                        while (true) {
+                            if (i4 >= size2) {
+                                break;
+                            } else if (pa7Var2.f1() == ((Integer) arrayList.get(i4)).intValue()) {
+                                pa7Var2.Z = true;
+                            } else {
+                                i4++;
+                            }
+                        }
                     }
                     return;
                 }
                 return;
             case 2:
-                l6c l6cVar = qh7Var.getMessagesController().j4;
-                int i7 = this.e;
-                long j5 = this.c;
-                long j6 = this.d;
-                l6cVar.B(i7, j5, j6, false);
-                qh7Var.getMessagesStorage().k2(i7, j5, j6, false);
-                qh7Var.getNotificationCenter().k(308, Long.valueOf(j5), Long.valueOf(j6), Integer.valueOf(i7), arrayList);
+                if (arrayList != null) {
+                    xi7Var.getClass();
+                    for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) arrayList.get(i5);
+                        xi7 messagesController = xi7Var.getMessagesController();
+                        int i6 = tL_forumTopic.top_message;
+                        TLRPC.Message message = tL_forumTopic.topMessage;
+                        if (message != null) {
+                            i = message.date;
+                        } else {
+                            i = 0;
+                        }
+                        long j5 = this.d;
+                        if (xi7Var.B2(j5)) {
+                            j = gi3.n(tL_forumTopic.from_id);
+                        } else {
+                            j = tL_forumTopic.id;
+                        }
+                        messagesController.r3(j5, i6, 0, i, false, j, 0, true, 0);
+                        ml7 messagesStorage2 = xi7Var.getMessagesStorage();
+                        long j6 = -j5;
+                        if (xi7Var.B2(j5)) {
+                            j2 = gi3.n(tL_forumTopic.from_id);
+                        } else {
+                            j2 = tL_forumTopic.id;
+                        }
+                        messagesStorage2.g2(tL_forumTopic.top_message, 0, j6, j2);
+                    }
+                }
+                xi7Var.getMessagesStorage().a.b(new kg7(xi7Var, (byte) 3));
                 return;
             case 3:
-                qm6 qm6Var = qh7Var.T;
-                long j7 = this.c;
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) qm6Var.f(j7);
-                int i8 = this.e;
-                if (dialog3 == null) {
-                    qh7Var.getMessagesStorage().T1(j7, i8, false, true);
-                    return;
-                }
-                dialog3.unread_reactions_count = i8;
-                gk7 messagesStorage = qh7Var.getMessagesStorage();
-                long j8 = this.d;
-                messagesStorage.l2(i8, j7, j8, false);
-                qh7Var.getNotificationCenter().k(307, Long.valueOf(j7), Long.valueOf(j8), Integer.valueOf(i8), arrayList);
+                xi7Var.A5(0, -j3, arrayList);
+                xi7Var.getNotificationCenter().k(3, new Object[0]);
                 return;
             case 4:
-                qm6 qm6Var2 = qh7Var.T;
-                long j9 = this.c;
-                TLRPC.Dialog dialog4 = (TLRPC.Dialog) qm6Var2.f(j9);
-                int i9 = this.e;
-                if (dialog4 == null) {
-                    qh7Var.getMessagesStorage().T1(j9, i9, false, false);
-                    return;
-                }
-                dialog4.unread_poll_votes_count = i9;
-                gk7 messagesStorage2 = qh7Var.getMessagesStorage();
-                long j10 = this.d;
-                messagesStorage2.k2(i9, j9, j10, false);
-                qh7Var.getNotificationCenter().k(308, Long.valueOf(j9), Long.valueOf(j10), Integer.valueOf(i9), arrayList);
-                return;
-            case 5:
-                l6c l6cVar2 = qh7Var.getMessagesController().j4;
-                int i10 = this.e;
-                long j11 = this.c;
-                long j12 = this.d;
-                l6cVar2.C(i10, j11, j12, false);
-                qh7Var.getMessagesStorage().l2(i10, j11, j12, false);
-                qh7Var.getNotificationCenter().k(307, Long.valueOf(j11), Long.valueOf(j12), Integer.valueOf(i10), arrayList);
+                bm.f3(new qd7(this.b, this.d, this.c, (byte) 5));
                 return;
             default:
-                l6c l6cVar3 = qh7Var.getMessagesController().j4;
-                int i11 = this.e;
-                long j13 = this.c;
-                long j14 = this.d;
-                l6cVar3.C(i11, j13, j14, false);
-                qh7Var.getMessagesStorage().l2(i11, j13, j14, false);
-                qh7Var.getNotificationCenter().k(307, Long.valueOf(j13), Long.valueOf(j14), Integer.valueOf(i11), arrayList);
+                xi7Var.A5(0, j3, arrayList);
+                xi7Var.getNotificationCenter().k(3, new Object[0]);
                 return;
         }
     }
 
-    public qd7(qh7 qh7Var, long j, long j2, int i, ArrayList arrayList, byte b) {
+    public qd7(xi7 xi7Var, ArrayList arrayList, long j, byte b) {
         this.a = b;
-        this.b = qh7Var;
-        this.c = j;
-        this.d = j2;
-        this.e = i;
-        this.f = arrayList;
+        this.b = xi7Var;
+        this.c = arrayList;
+        this.d = j;
     }
 }

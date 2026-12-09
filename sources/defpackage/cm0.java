@@ -1,121 +1,142 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
-import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 public final class cm0 extends Drawable {
-    public final bm0 b;
-    public Bitmap c;
-    public Canvas d;
-    public int e;
-    public float f;
-    public int g;
-    public int h;
-    public final Paint a = new Paint(2);
-    public int i = 255;
+    public final byte a;
+    public final Drawable b;
+    public int c;
+    public int d;
 
-    public cm0(bm0 bm0Var) {
-        this.b = bm0Var;
-    }
-
-    public final void a() {
-        Bitmap bitmap = this.c;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.c = null;
-        }
-    }
-
-    public final void b(int i, int i2, float f, int i3) {
-        int i4 = i3 << 1;
-        int i5 = (int) ((i + i4) / f);
-        int i6 = (int) ((i2 + i4) / f);
-        Bitmap bitmap = this.c;
-        if (bitmap != null && bitmap.getWidth() == i5 && this.c.getHeight() == i6) {
-            this.c.eraseColor(0);
-        } else {
-            Bitmap bitmap2 = this.c;
-            if (bitmap2 != null) {
-                bitmap2.recycle();
-            }
-            this.c = Bitmap.createBitmap(i5, i6, Bitmap.Config.ARGB_8888);
-            this.d = new Canvas(this.c);
-        }
-        this.f = f;
-        this.e = i3;
-        this.d.save();
-        float f2 = i3 / f;
-        this.d.translate(f2, f2);
-        float f3 = 1.0f / f;
-        this.d.scale(f3, f3);
-        this.b.m(this.d, 255);
-        Utilities.stackBlurBitmap(this.c, (int) f2);
-        this.d.restore();
+    public cm0() {
+        this.a = (byte) 1;
+        this.d = 255;
+        this.b = k10.e(a.b, 2131232723);
     }
 
     @Override
     public final void draw(Canvas canvas) {
-        int i = this.i;
-        bm0 bm0Var = this.b;
-        if (i == 255) {
-            canvas.save();
-            canvas.translate(this.g, this.h);
-            bm0Var.m(canvas, 255);
-            canvas.restore();
-        } else if (i != 0) {
-            double d = i / 255.0d;
-            double d2 = d / ((1.0d - d) * 6.0d);
-            double d3 = 1.0d + d2;
-            double sqrt = ((-d3) + Math.sqrt((d3 * d3) - (((-d2) * 4.0d) * (-d)))) / ((-2.0d) * d2);
-            int b = t1f.b((int) (d2 * sqrt * 255.0d), 0, 255);
-            int b2 = t1f.b((int) (sqrt * 255.0d), 0, 255);
-            if (b2 > 0 && this.c != null) {
-                Paint paint = this.a;
-                paint.setAlpha(b2);
+        byte b = this.a;
+        Drawable drawable = this.b;
+        switch (b) {
+            case 0:
+                drawable.draw(canvas);
+                return;
+            default:
+                float exactCenterX = getBounds().exactCenterX();
+                float exactCenterY = getBounds().exactCenterY();
+                int x0 = nwb.x0(null, nwb.G6, false);
+                int x02 = nwb.x0(null, nwb.d6, false);
+                if (this.c != x02) {
+                    this.c = x02;
+                    drawable.setColorFilter(new PorterDuffColorFilter(x02, PorterDuff.Mode.SRC_IN));
+                }
+                canvas.drawCircle(exactCenterX, exactCenterY, bm.M(7.6666665f), nwb.l0(vo2.o(x02, this.d)));
+                canvas.drawCircle(exactCenterX, exactCenterY, bm.M(6.6666665f), nwb.l0(vo2.o(x0, this.d)));
+                mt3.d(drawable, exactCenterX, exactCenterY, 17);
+                canvas.translate(0.0f, bm.M(0.66f));
                 canvas.save();
-                int i2 = this.g;
-                int i3 = this.e;
-                canvas.translate(i2 - i3, this.h - i3);
-                float f = this.f;
-                canvas.scale(f, f);
-                canvas.drawBitmap(this.c, 0.0f, 0.0f, paint);
+                canvas.rotate(90.0f, exactCenterX, exactCenterY);
+                mt3.b(canvas, drawable, 0.8f);
                 canvas.restore();
-            }
-            if (b > 0) {
-                canvas.save();
-                canvas.translate(this.g, this.h);
-                bm0Var.m(canvas, b);
-                canvas.restore();
-            }
+                return;
         }
     }
 
     @Override
     public final int getAlpha() {
-        return this.i;
+        switch (this.a) {
+            case 0:
+                return this.b.getAlpha();
+            default:
+                return this.d;
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 1:
+                return bm.M(13.333333f);
+            default:
+                return super.getIntrinsicHeight();
+        }
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 1:
+                return bm.M(13.333333f);
+            default:
+                return super.getIntrinsicWidth();
+        }
     }
 
     @Override
     public final int getOpacity() {
-        return 0;
+        switch (this.a) {
+            case 0:
+                return this.b.getOpacity();
+            default:
+                return -3;
+        }
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        switch (this.a) {
+            case 0:
+                super.onBoundsChange(rect);
+                int width = rect.width();
+                int i = this.c;
+                int i2 = (width - i) / 2;
+                int height = rect.height();
+                int i3 = this.d;
+                int i4 = (height - i3) / 2;
+                this.b.setBounds(i2, i4, i + i2, i3 + i4);
+                return;
+            default:
+                super.onBoundsChange(rect);
+                return;
+        }
     }
 
     @Override
     public final void setAlpha(int i) {
-        this.i = i;
-    }
-
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        this.g = i;
-        this.h = i2;
-        super.setBounds(i, i2, i3, i4);
+        byte b = this.a;
+        Drawable drawable = this.b;
+        switch (b) {
+            case 0:
+                drawable.setAlpha(i);
+                return;
+            default:
+                this.d = i;
+                drawable.setAlpha(i);
+                return;
+        }
     }
 
     @Override
     public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    public cm0(int i, int i2, Drawable drawable) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.d = i2;
+        this.b = drawable;
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
     }
 }

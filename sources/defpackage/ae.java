@@ -1,67 +1,63 @@
 package defpackage;
 
-import android.view.animation.Animation;
-public final class ae implements Animation.AnimationListener {
-    public final byte a;
-    public final Object b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import java.util.HashSet;
+public final class ae extends Drawable implements fwb {
+    public final la9 a;
+    public final GradientDrawable b;
+    public final int c;
+    public final int d;
+    public final iwb e;
 
-    public ae(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ae(la9 la9Var, int i, int i2, int i3, iwb iwbVar) {
+        this.a = la9Var;
+        this.c = i2;
+        this.d = i3;
+        this.e = iwbVar;
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        this.b = gradientDrawable;
+        gradientDrawable.setColor(i);
+        gradientDrawable.setCornerRadius(bm.M(128.0f));
     }
 
     @Override
-    public final void onAnimationEnd(Animation animation) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((ce) obj).w1.setAlpha(0.0f);
-                return;
-            case 1:
-                ((np4) obj).f.post(new sk4(this, (byte) 6));
-                return;
-            default:
-                k07 k07Var = ((i07) obj).x;
-                k07Var.P = false;
-                k07Var.o();
-                return;
+    public final void draw(Canvas canvas) {
+        la9 la9Var = this.a;
+        int width = la9Var.getWidth();
+        int i = this.c;
+        GradientDrawable gradientDrawable = this.b;
+        gradientDrawable.setBounds((int) ((width - i) / 2.0f), (int) ((la9Var.getHeight() - i) / 2.0f), (int) ((la9Var.getWidth() + i) / 2.0f), (int) ((la9Var.getHeight() + i) / 2.0f));
+        gradientDrawable.draw(canvas);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return this.b.getOpacity();
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = this.d;
+        if (i >= 0) {
+            this.b.setColor(nwb.w0(i, this.e));
+            invalidateSelf();
         }
     }
 
     @Override
-    public final void onAnimationRepeat(Animation animation) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onAnimationStart(Animation animation) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return;
-            case 1:
-                np4 np4Var = (np4) obj;
-                np4Var.i.setEnabled(false);
-                np4Var.g.setVisibility(0);
-                np4Var.h.setVisibility(0);
-                return;
-            default:
-                ((i07) obj).x.P = true;
-                return;
-        }
-    }
-
-    private final void a(Animation animation) {
-    }
-
-    private final void b(Animation animation) {
-    }
-
-    private final void c(Animation animation) {
-    }
-
-    private final void d(Animation animation) {
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,136 +1,136 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.os.SystemClock;
+import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLRPC;
-public final class rn1 implements oa9 {
+import org.telegram.ui.LaunchActivity;
+public final class rn1 implements Runnable {
     public final byte a;
-    public final gw1 b;
-    public final boolean c;
-    public final k97 d;
+    public final kw1 b;
+    public final pa7 c;
 
-    public rn1(gw1 gw1Var, boolean z, k97 k97Var, byte b) {
+    public rn1(kw1 kw1Var, pa7 pa7Var, byte b) {
         this.a = b;
-        this.b = gw1Var;
-        this.c = z;
-        this.d = k97Var;
+        this.b = kw1Var;
+        this.c = pa7Var;
     }
 
     @Override
-    public final void h(long j, TLRPC.MessagePeerReaction messagePeerReaction) {
+    public final void run() {
+        TLRPC.WebPage webPage;
+        int i;
+        int i2;
+        int i3;
+        boolean z;
         byte b = this.a;
-        k97 k97Var = this.d;
-        boolean z = this.c;
+        int i4 = 1;
+        kw1 kw1Var = this.b;
+        pa7 pa7Var = this.c;
         switch (b) {
             case 0:
-                final gw1 gw1Var = this.b;
-                gw1Var.getClass();
-                if (messagePeerReaction != null && messagePeerReaction.reaction != null && j != gw1Var.getUserConfig().e() && z) {
-                    final ArrayList arrayList = new ArrayList(1);
-                    arrayList.add(k97Var);
-                    TLObject b2 = gw1Var.getMessagesController().b2(j);
-                    final ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(b2);
-                    final TLRPC.ChannelParticipant[] channelParticipantArr = new TLRPC.ChannelParticipant[1];
-                    TLRPC.TL_channels_getParticipant tL_channels_getParticipant = new TLRPC.TL_channels_getParticipant();
-                    tL_channels_getParticipant.channel = qh7.i1(gw1Var.e);
-                    tL_channels_getParticipant.participant = qh7.k1(b2);
-                    gw1Var.getConnectionsManager().sendRequestTyped(tL_channels_getParticipant, new sc((byte) 0), new fkc() {
-                        @Override
-                        public final void a(Object obj, Object obj2) {
-                            switch (r5) {
-                                case 0:
-                                    TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant = (TLRPC.TL_channels_channelParticipant) obj;
-                                    TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                                    gw1 gw1Var2 = gw1Var;
-                                    TLRPC.ChannelParticipant[] channelParticipantArr2 = channelParticipantArr;
-                                    if (tL_channels_channelParticipant != null) {
-                                        gw1Var2.getMessagesController().k4(tL_channels_channelParticipant.users, false);
-                                        gw1Var2.getMessagesController().d4(tL_channels_channelParticipant.chats, false);
-                                        channelParticipantArr2[0] = tL_channels_channelParticipant.participant;
-                                    } else {
-                                        gw1Var2.getClass();
-                                    }
-                                    int i = gw1Var2.g4;
-                                    uc ucVar = new uc((byte) 10);
-                                    new rg3(gw1Var2, gw1Var2.e, arrayList, arrayList2, channelParticipantArr2, gw1Var2.d7, (int) gw1Var2.c(), i, true, ucVar).show();
-                                    return;
-                                default:
-                                    TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant2 = (TLRPC.TL_channels_channelParticipant) obj;
-                                    TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                                    gw1 gw1Var3 = gw1Var;
-                                    TLRPC.ChannelParticipant[] channelParticipantArr3 = channelParticipantArr;
-                                    if (tL_channels_channelParticipant2 != null) {
-                                        gw1Var3.getMessagesController().k4(tL_channels_channelParticipant2.users, false);
-                                        gw1Var3.getMessagesController().d4(tL_channels_channelParticipant2.chats, false);
-                                        channelParticipantArr3[0] = tL_channels_channelParticipant2.participant;
-                                    }
-                                    int i2 = gw1Var3.g4;
-                                    uc ucVar2 = new uc((byte) 10);
-                                    new rg3(gw1Var3, gw1Var3.e, arrayList, arrayList2, channelParticipantArr3, gw1Var3.d7, (int) gw1Var3.c(), i2, true, ucVar2).show();
-                                    return;
-                            }
+                pa7 pa7Var2 = this.c;
+                TLRPC.MessageMedia messageMedia = pa7Var2.k.media;
+                if (messageMedia != null && (webPage = messageMedia.webpage) != null && webPage.cached_page != null) {
+                    c12 c12Var = kw1Var.c4;
+                    if (c12Var != null) {
+                        String str = webPage.url;
+                        wd4 wd4Var = c12Var.n;
+                        long uptimeMillis = SystemClock.uptimeMillis();
+                        if (str == null || !str.equals(wd4Var.a) || uptimeMillis - wd4Var.b >= 1000) {
+                            wd4Var.a = str;
+                            wd4Var.b = uptimeMillis;
+                            c12Var.a(pa7Var2, "open_iv", null, null, false);
                         }
-                    });
-                    gw1Var.M5(true);
-                    return;
-                }
-                return;
-            default:
-                if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
-                    final gw1 gw1Var2 = this.b;
-                    if (j != gw1Var2.getUserConfig().e() && z) {
-                        final ArrayList arrayList3 = new ArrayList(1);
-                        arrayList3.add(k97Var);
-                        TLObject b22 = gw1Var2.getMessagesController().b2(j);
-                        final ArrayList arrayList4 = new ArrayList(1);
-                        arrayList4.add(b22);
-                        final TLRPC.ChannelParticipant[] channelParticipantArr2 = new TLRPC.ChannelParticipant[1];
-                        TLRPC.TL_channels_getParticipant tL_channels_getParticipant2 = new TLRPC.TL_channels_getParticipant();
-                        tL_channels_getParticipant2.channel = qh7.i1(gw1Var2.e);
-                        tL_channels_getParticipant2.participant = qh7.k1(b22);
-                        gw1Var2.getConnectionsManager().sendRequestTyped(tL_channels_getParticipant2, new sc((byte) 0), new fkc() {
-                            @Override
-                            public final void a(Object obj, Object obj2) {
-                                switch (r5) {
-                                    case 0:
-                                        TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant = (TLRPC.TL_channels_channelParticipant) obj;
-                                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                                        gw1 gw1Var22 = gw1Var2;
-                                        TLRPC.ChannelParticipant[] channelParticipantArr22 = channelParticipantArr2;
-                                        if (tL_channels_channelParticipant != null) {
-                                            gw1Var22.getMessagesController().k4(tL_channels_channelParticipant.users, false);
-                                            gw1Var22.getMessagesController().d4(tL_channels_channelParticipant.chats, false);
-                                            channelParticipantArr22[0] = tL_channels_channelParticipant.participant;
-                                        } else {
-                                            gw1Var22.getClass();
-                                        }
-                                        int i = gw1Var22.g4;
-                                        uc ucVar = new uc((byte) 10);
-                                        new rg3(gw1Var22, gw1Var22.e, arrayList3, arrayList4, channelParticipantArr22, gw1Var22.d7, (int) gw1Var22.c(), i, true, ucVar).show();
-                                        return;
-                                    default:
-                                        TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant2 = (TLRPC.TL_channels_channelParticipant) obj;
-                                        TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                                        gw1 gw1Var3 = gw1Var2;
-                                        TLRPC.ChannelParticipant[] channelParticipantArr3 = channelParticipantArr2;
-                                        if (tL_channels_channelParticipant2 != null) {
-                                            gw1Var3.getMessagesController().k4(tL_channels_channelParticipant2.users, false);
-                                            gw1Var3.getMessagesController().d4(tL_channels_channelParticipant2.chats, false);
-                                            channelParticipantArr3[0] = tL_channels_channelParticipant2.participant;
-                                        }
-                                        int i2 = gw1Var3.g4;
-                                        uc ucVar2 = new uc((byte) 10);
-                                        new rg3(gw1Var3, gw1Var3.e, arrayList3, arrayList4, channelParticipantArr3, gw1Var3.d7, (int) gw1Var3.c(), i2, true, ucVar2).show();
-                                        return;
-                                }
-                            }
-                        });
-                        gw1Var2.M5(true);
+                    }
+                    LaunchActivity launchActivity = LaunchActivity.H1;
+                    if (launchActivity == null || launchActivity.O() == null || LaunchActivity.H1.O().k(pa7Var2) == null) {
+                        kw1Var.createArticleViewer(false).L(pa7Var2, null, null, null);
                         return;
                     }
                     return;
                 }
+                return;
+            case 1:
+                kw1 kw1Var2 = this.b;
+                kw1Var2.getClass();
+                kw1Var2.tb(pa7Var.f1(), 0, true, 0, true, 0, null, null, new so1(kw1Var2, (byte) 0));
+                if (kw1Var2.z6.isEmpty()) {
+                    kw1Var2.oc(false);
+                    return;
+                }
+                return;
+            case 2:
+                kw1Var.getMessagesController().M3(kw1Var.e, kw1Var.f, pa7Var.f1(), true, false, false);
+                kw1Var.P3 = null;
+                return;
+            case 3:
+                if (pa7.L4(pa7Var.k)) {
+                    kw1Var.wa(null, pa7Var);
+                    return;
+                } else {
+                    MediaController.z().V(pa7Var);
+                    return;
+                }
+            case 4:
+                int O1 = pa7Var.O1();
+                TLRPC.Message message = pa7Var.k;
+                int i5 = message.id;
+                long B0 = pa7.B0(message);
+                kw1 kw1Var3 = this.b;
+                if (B0 == kw1Var3.d7) {
+                    i = 1;
+                } else {
+                    i = 0;
+                }
+                kw1Var3.tb(O1, i5, true, i, false, 0, null, ((TLRPC.TL_messageActionPollAppendAnswer) pa7Var.k.action).answer.option, null);
+                return;
+            case 5:
+                int O12 = pa7Var.O1();
+                TLRPC.Message message2 = pa7Var.k;
+                int i6 = message2.id;
+                long B02 = pa7.B0(message2);
+                kw1 kw1Var4 = this.b;
+                if (B02 == kw1Var4.d7) {
+                    i2 = 1;
+                } else {
+                    i2 = 0;
+                }
+                kw1Var4.tb(O12, i6, true, i2, false, 0, null, null, null);
+                return;
+            case 6:
+                int O13 = pa7Var.O1();
+                TLRPC.Message message3 = pa7Var.k;
+                int i7 = message3.id;
+                long B03 = pa7.B0(message3);
+                kw1 kw1Var5 = this.b;
+                if (B03 != kw1Var5.d7) {
+                    i4 = 0;
+                }
+                kw1Var5.k(O13, i7, true, i4, false, 0);
+                return;
+            case 7:
+                TLRPC.Message message4 = pa7Var.k;
+                int i8 = message4.ttl;
+                if (i8 != Integer.MAX_VALUE) {
+                    i3 = i8;
+                    z = true;
+                } else {
+                    i3 = 0;
+                    z = false;
+                }
+                message4.destroyTime = kw1Var.getConnectionsManager().getCurrentTime() + i3;
+                pa7Var.k.destroyTimeMillis = kw1Var.getConnectionsManager().getCurrentTimeMillis() + (i3 * 1000);
+                if (kw1Var.h != null) {
+                    kw1Var.getMessagesController().x3(kw1Var.l6, i3, pa7Var.k.random_id);
+                    return;
+                } else {
+                    kw1Var.getMessagesController().y3(kw1Var.l6, pa7Var.f1(), null, i3, 0L, z);
+                    return;
+                }
+            default:
+                m41.b0(kw1Var).c(kh6.M0(2131754481, null)).j();
+                kw1Var.ab(pa7Var);
+                kw1Var.cb(pa7Var);
                 return;
         }
     }

@@ -1,62 +1,47 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class jx4 extends AbstractList implements RandomAccess {
-    public final sw4[] a;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+public final class jx4 extends View {
+    public int a;
     public final mx4 b;
 
-    public jx4(sw4[] sw4VarArr, mx4 mx4Var) {
-        this.a = sw4VarArr;
+    public jx4(mx4 mx4Var, Context context) {
+        super(context);
         this.b = mx4Var;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object get(int i) {
-        return this.b.a(this.a[i]);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        sw4 sw4Var;
-        if (obj instanceof ct6) {
-            sw4Var = this.b.b((ct6) obj);
-        } else {
-            sw4Var = null;
-        }
-        if (sw4Var != null) {
-            g23 g23Var = sw4.k;
-            sw4[] sw4VarArr = this.a;
-            int binarySearch = Arrays.binarySearch(sw4VarArr, sw4Var, g23Var);
-            if (binarySearch >= 0 && sw4VarArr[binarySearch] == sw4Var) {
-                return binarySearch;
-            }
-            for (int i = 0; i < sw4VarArr.length; i++) {
-                if (sw4VarArr[i].a == sw4Var.a) {
-                    return i;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        mx4 mx4Var = this.b;
+        is0 is0Var = mx4Var.e;
+        ArrayList arrayList = mx4Var.c0;
+        int size = View.MeasureSpec.getSize(i);
+        int i5 = this.a;
+        if (i5 == -1) {
+            if (mx4Var.f0 == mx4.m0) {
+                i3 = arrayList.size();
+            } else {
+                List list = mx4Var.g0;
+                if (list != null) {
+                    int size2 = list.size() + (mx4Var.d0 ? 1 : 0);
+                    if (mx4Var.e0) {
+                        i4 = arrayList.size();
+                    } else {
+                        i4 = 0;
+                    }
+                    i3 = i4 + size2;
+                } else {
+                    i3 = 0;
                 }
             }
-            return -1;
+            setMeasuredDimension(size, Math.max(0, (bm.q.y - bm.M(62.0f)) - (((int) (((int) (size / is0Var.J)) * mx4Var.P)) * ((int) Math.ceil(i3 / is0Var.J)))));
+            return;
         }
-        return -1;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        return indexOf(obj);
-    }
-
-    @Override
-    public final int size() {
-        return this.a.length;
+        setMeasuredDimension(size, i5);
     }
 }

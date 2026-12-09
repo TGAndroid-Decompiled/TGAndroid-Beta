@@ -1,29 +1,28 @@
 package defpackage;
 
-import android.graphics.Outline;
+import android.content.Context;
 import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class du9 extends ViewOutlineProvider {
-    public final byte a = 1;
-    public float b;
+public final class du9 extends rgc {
+    public static final int b = 0;
 
-    public du9(int i) {
-        this.b = i;
+    static {
+        rgc.h(new rgc());
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        switch (this.a) {
-            case 0:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), ul.O(this.b));
-                return;
-            default:
-                outline.setRoundRect(view.getPaddingLeft(), view.getPaddingTop(), view.getMeasuredWidth() - view.getPaddingRight(), view.getMeasuredHeight() - view.getPaddingBottom(), this.b);
-                return;
-        }
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        ((fu9) view).d((vl0) sgcVar.H, (cu9) sgcVar.I, sgcVar.s);
     }
 
-    public du9(float f) {
-        this.b = f;
+    @Override
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        fu9 fu9Var = new fu9(context, iwbVar);
+        fu9Var.setBackground(new po9(nwb.w0(nwb.d6, iwbVar)));
+        return fu9Var;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

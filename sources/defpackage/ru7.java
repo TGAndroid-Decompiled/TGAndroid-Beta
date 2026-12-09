@@ -1,14 +1,8 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.Person;
-import android.os.Parcelable;
-public abstract class ru7 {
-    public static Parcelable a(Person person) {
-        return person;
-    }
+import java.util.List;
+public interface ru7 {
+    void a(int i);
 
-    public static Notification.MessagingStyle.Message b(CharSequence charSequence, long j, Person person) {
-        return new Notification.MessagingStyle.Message(charSequence, j, person);
-    }
+    List b();
 }

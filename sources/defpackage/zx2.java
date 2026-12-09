@@ -1,13 +1,3 @@
 package defpackage;
-
-import android.net.Uri;
-import android.os.Bundle;
-public interface zx2 {
-    dy2 build();
-
-    void c(Uri uri);
-
-    void d(int i);
-
-    void setExtras(Bundle bundle);
+public final class zx2 extends t93 {
 }

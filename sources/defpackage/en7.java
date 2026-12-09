@@ -1,27 +1,24 @@
 package defpackage;
+public final class en7 extends q2 implements Runnable {
+    public final Runnable n;
 
-import android.content.Context;
-public final class en7 extends z9a {
-    public final byte n;
-
-    public en7(Context context, nvb nvbVar, byte b) {
-        super(context, nvbVar);
-        this.n = b;
+    public en7(Runnable runnable) {
+        runnable.getClass();
+        this.n = runnable;
     }
 
     @Override
-    public final int getHeaderHeight() {
-        switch (this.n) {
-            case 0:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return ul.M(48.0f);
-                }
-                return ul.M(54.0f);
-            default:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return ul.M(48.0f);
-                }
-                return ul.M(54.0f);
+    public final String j() {
+        return "task=[" + this.n + "]";
+    }
+
+    @Override
+    public final void run() {
+        try {
+            this.n.run();
+        } catch (Throwable th) {
+            m(th);
+            throw th;
         }
     }
 }

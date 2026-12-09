@@ -1,21 +1,31 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class kk2 extends c4 {
-    public static final Parcelable.Creator<kk2> CREATOR = new k41((byte) 6);
-    public final boolean a;
+import java.lang.reflect.Method;
+public final class kk2 {
+    public final byte a;
+    public final Method b;
 
-    public kk2(boolean z) {
-        this.a = z;
+    public kk2(int i, Method method) {
+        this.a = i;
+        this.b = method;
+        method.setAccessible(true);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u6f.s(parcel, r);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof kk2) {
+                kk2 kk2Var = (kk2) obj;
+                if (this.a == kk2Var.a && this.b.getName().equals(kk2Var.b.getName())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.b.getName().hashCode() + (this.a * 31);
     }
 }

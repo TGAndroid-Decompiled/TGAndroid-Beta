@@ -1,108 +1,175 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-public final class t32 extends GestureDetector.SimpleOnGestureListener {
+import android.view.View;
+import com.google.firebase.components.ComponentRegistrar;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.util.List;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.CheckBoxBase;
+import org.telegram.utils.code.highlight.PrismaHighlighter;
+public final class t32 implements lua, mua, py4, px4, vd, alc, o93, flc, us2 {
     public final byte a;
-    public final int b;
-    public final ViewGroup c;
 
-    public t32(ViewGroup viewGroup, int i, byte b) {
+    public t32(byte b) {
         this.a = b;
-        this.c = viewGroup;
-        this.b = i;
+    }
+
+    public static cm2 a() {
+        InputStream open = a.b.getAssets().open("grammars.dat");
+        try {
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            byte[] bArr = new byte[8192];
+            while (true) {
+                int read = open.read(bArr);
+                if (read != -1) {
+                    byteArrayOutputStream.write(bArr, 0, read);
+                } else {
+                    byte[] byteArray = byteArrayOutputStream.toByteArray();
+                    byteArrayOutputStream.close();
+                    open.close();
+                    return new cm2(new PrismaHighlighter(byteArray));
+                }
+            }
+        } catch (Throwable th) {
+            if (open != null) {
+                try {
+                    open.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+            }
+            throw th;
+        }
+    }
+
+    public static void c(Object obj, String str) {
+        throw new IllegalArgumentException(str + obj);
+    }
+
+    public static void f(String str, Object obj, Object obj2, Object obj3) {
+        throw new IllegalArgumentException(str + obj + obj2 + obj3);
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
+    public final void b(Object obj, float f) {
         switch (this.a) {
             case 1:
-                n73 n73Var = (n73) this.c;
-                k73 k73Var = n73Var.r;
-                if (n73Var.n) {
-                    n73Var.removeCallbacks(k73Var);
+                ((u32) obj).setLoadProgress(f);
+                return;
+            case 3:
+                ((z32) obj).setSwipeOffsetY(f);
+                return;
+            case 18:
+                nm2 nm2Var = (nm2) obj;
+                nm2Var.N1 = f;
+                if (nm2Var.getParent() != null) {
+                    ((View) nm2Var.getParent()).invalidate();
+                    return;
                 }
-                n73Var.n = true;
-                n73Var.postDelayed(k73Var, 200L);
-                n73Var.h.run();
-                return true;
-            case 2:
-                return true;
+                return;
+            case 20:
+                nm2 nm2Var2 = (nm2) obj;
+                nm2Var2.O1 = f;
+                if (nm2Var2.getParent() != null) {
+                    ((View) nm2Var2.getParent()).invalidate();
+                    return;
+                }
+                return;
+            case 22:
+                nm2 nm2Var3 = (nm2) obj;
+                nm2Var3.P1 = f;
+                if (nm2Var3.getParent() != null) {
+                    ((View) nm2Var3.getParent()).invalidate();
+                    return;
+                }
+                return;
             default:
-                return super.onDown(motionEvent);
+                nm2 nm2Var4 = (nm2) obj;
+                nm2Var4.Q1 = f;
+                if (nm2Var4.getParent() != null) {
+                    ((View) nm2Var4.getParent()).invalidate();
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        qw0 qw0Var;
-        byte b = this.a;
-        ViewGroup viewGroup = this.c;
-        switch (b) {
-            case 0:
-                v32 v32Var = (v32) viewGroup;
-                if (v32Var.d || !v32Var.N) {
-                    return false;
-                }
-                if (v32Var.K && !v32Var.M) {
-                    return false;
-                }
-                if (v32Var.O && !v32Var.b(false)) {
-                    return false;
-                }
-                float x = motionEvent.getX();
-                float y = motionEvent.getY();
-                float x2 = motionEvent2.getX();
-                float y2 = motionEvent2.getY();
-                Typeface typeface = ul.a;
-                float f3 = x2 - x;
-                float f4 = y2 - y;
-                float sqrt = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-                float eventTime = (float) (motionEvent2.getEventTime() - motionEvent.getEventTime());
-                if (f2 >= ul.M(650.0f) && ((sqrt > ul.M(200.0f) || eventTime > 250.0f) && ((qw0Var = v32Var.y) == null || qw0Var.getScrollY() == 0))) {
-                    v32Var.x = true;
-                    float f5 = v32Var.r;
-                    int i = v32Var.I;
-                    if (f5 < i && !v32Var.K) {
-                        v32Var.d(0.0f);
-                    } else if (v32Var.K && v32Var.M && (v32Var.R == (-v32Var.f) + v32Var.e || (f5 <= (-i) && f2 < ul.M(1200.0f)))) {
-                        v32Var.d((-v32Var.f) + v32Var.e);
-                    } else {
-                        u32 u32Var = v32Var.G;
-                        if (u32Var != null) {
-                            u32Var.e(false);
-                        }
-                    }
-                } else if (f2 > -700.0f) {
-                    return false;
-                } else {
-                    float f6 = v32Var.r;
-                    float f7 = (-v32Var.f) + v32Var.e;
-                    if (f6 <= f7) {
-                        return false;
-                    }
-                    v32Var.x = true;
-                    v32Var.d(f7);
-                }
-                return true;
-            case 1:
-            default:
-                return super.onFling(motionEvent, motionEvent2, f, f2);
-            case 2:
-                cq8 cq8Var = (cq8) viewGroup;
-                if (!cq8Var.f && !cq8Var.h && f >= 600.0f) {
-                    cq8Var.e = false;
-                    cq8Var.h = false;
-                    cq8Var.a(0.0f, f / 6000.0f);
-                }
+    public final q93 createDataSource() {
+        return new iy(a.b);
+    }
+
+    @Override
+    public final boolean d(hu6 hu6Var) {
+        switch (this.a) {
+            case 5:
                 return false;
+            default:
+                return ChatAttachAlertPhotoLayout.L1.containsValue(hu6Var);
         }
     }
 
     @Override
-    public final boolean onScroll(android.view.MotionEvent r17, android.view.MotionEvent r18, float r19, float r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t32.onScroll(android.view.MotionEvent, android.view.MotionEvent, float, float):boolean");
+    public final List e(ComponentRegistrar componentRegistrar) {
+        return componentRegistrar.getComponents();
+    }
+
+    @Override
+    public final Object g(Integer num, Object obj) {
+        Integer num2 = (Integer) obj;
+        if (num.intValue() == 0) {
+            return kh6.H(',', "Stars", num2.intValue());
+        }
+        return String.valueOf(num2);
+    }
+
+    @Override
+    public final float get(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((u32) obj).c;
+            case 2:
+                return ((z32) obj).getSwipeOffsetY();
+            case 17:
+                return ((nm2) obj).N1;
+            case 19:
+                return ((nm2) obj).O1;
+            case 21:
+                return ((nm2) obj).P1;
+            default:
+                return ((nm2) obj).Q1;
+        }
+    }
+
+    @Override
+    public final Object h(Object obj) {
+        Void r1 = (Void) obj;
+        switch (this.a) {
+            case 4:
+                nua nuaVar = z32.c0;
+                return Boolean.FALSE;
+            default:
+                return CheckBoxBase.I;
+        }
+    }
+
+    @Override
+    public final Boolean j(sgc sgcVar, View view, Integer num, Float f, Float f2) {
+        byte b = this.a;
+        return Boolean.FALSE;
+    }
+
+    @Override
+    public final void m(de deVar, int i) {
+        switch (this.a) {
+            case 6:
+                deVar.dismiss();
+                return;
+            default:
+                deVar.dismiss();
+                return;
+        }
     }
 }

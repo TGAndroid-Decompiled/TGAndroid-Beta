@@ -1,42 +1,11 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class d0e extends c45 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+import com.google.android.gms.common.api.Status;
+public abstract class d0e {
+    public static ap a(Status status) {
+        if (status.c != null) {
+            return new ap(status);
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
-        if (queryLocalInterface instanceof f6e) {
-            return (f6e) queryLocalInterface;
-        }
-        return new f6e(iBinder);
-    }
-
-    @Override
-    public final eb4[] f() {
-        return jxd.b;
-    }
-
-    @Override
-    public final int i() {
-        return 261200000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cloudmessaging.service.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        return new ap(status);
     }
 }

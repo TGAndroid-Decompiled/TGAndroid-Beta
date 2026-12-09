@@ -1,3 +1,3 @@
 package defpackage;
-public interface zn5 {
+public abstract class zn5 extends yn5 {
 }

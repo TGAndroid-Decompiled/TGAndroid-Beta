@@ -1,71 +1,41 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class u2b extends u99 {
-    public static final String d;
-    public static final String e;
-    public final int b;
-    public final float c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class u2b extends Drawable {
+    public final float a;
+    public final Paint b;
 
-    static {
-        String str = dkc.a;
-        d = "1";
-        e = "2";
-    }
-
-    public u2b(int i, float f) {
-        boolean z;
-        boolean z2 = false;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        u4f.e("maxStars must be a positive integer", z);
-        if (f >= 0.0f && f <= i) {
-            z2 = true;
-        }
-        u4f.e("starRating is out of range [0, maxStars]", z2);
-        this.b = i;
-        this.c = f;
+    public u2b(float f, int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.a = f;
+        paint.setColor(i);
     }
 
     @Override
-    public final boolean b() {
-        if (this.c != -1.0f) {
-            return true;
-        }
-        return false;
+    public final void draw(Canvas canvas) {
+        RectF rectF = bm.P;
+        rectF.set(getBounds());
+        Paint paint = this.b;
+        float f = this.a;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        bm.Q(canvas, rectF, f);
     }
 
     @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(u99.a, 2);
-        bundle.putInt(d, this.b);
-        bundle.putFloat(e, this.c);
-        return bundle;
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof u2b)) {
-            return false;
-        }
-        u2b u2bVar = (u2b) obj;
-        if (this.b != u2bVar.b || this.c != u2bVar.c) {
-            return false;
-        }
-        return true;
+    @Override
+    public final void setAlpha(int i) {
     }
 
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
-    }
-
-    public u2b(int i) {
-        u4f.e("maxStars must be a positive integer", i > 0);
-        this.b = i;
-        this.c = -1.0f;
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

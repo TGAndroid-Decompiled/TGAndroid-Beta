@@ -1,157 +1,110 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.RecordingCanvas;
 import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.graphics.RenderNode;
+import android.util.SparseArray;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-public final class ji9 extends FrameLayout {
-    public final zm a;
-    public float b;
-    private final Path c;
-    public Boolean d;
-    public final oi9 e;
+import org.telegram.ui.ActionBar.e;
+public final class ji9 {
+    public final RenderNode a;
+    public final w41 b;
+    public final enb c = new Object();
+    public long d = 0;
+    public int e;
+    public int f;
 
-    public ji9(oi9 oi9Var, Context context) {
-        super(context);
-        this.e = oi9Var;
-        this.a = new zm(250L, this, n63.h);
-        this.c = new Path();
+    public ji9(RenderNode renderNode, w41 w41Var) {
+        this.a = renderNode;
+        this.b = w41Var;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
+    public final void a() {
+        long j;
         boolean z;
-        boolean z2;
-        boolean z3;
-        hhc hhcVar;
-        View[] viewArr;
-        yfc G;
-        oi9 oi9Var = this.e;
-        View[] viewPages = oi9Var.h1.getViewPages();
-        float f2 = 0.0f;
-        this.b = 0.0f;
-        int length = viewPages.length;
+        RecordingCanvas recordingCanvas;
+        v45 B;
+        v45 B2;
+        int width = this.a.getWidth();
+        int height = this.a.getHeight();
+        enb enbVar = this.c;
+        enbVar.a = 0L;
         int i = 0;
-        while (i < length) {
-            View view = viewPages[i];
-            if (view == null) {
-                viewArr = viewPages;
-            } else {
-                ni9 ni9Var = (ni9) view;
-                FrameLayout frameLayout = ni9Var.e;
-                mhc mhcVar = ni9Var.f;
-                float i2 = Utilities.i(1.0f - Math.abs(ni9Var.getTranslationX() / ni9Var.getMeasuredWidth()), 1.0f, f2);
-                float f3 = this.b;
-                float paddingTop = frameLayout.getPaddingTop();
-                int i3 = 0;
-                while (true) {
-                    int childCount = mhcVar.getChildCount();
-                    hhcVar = mhcVar.h3;
-                    if (i3 >= childCount) {
-                        break;
-                    }
-                    View childAt = mhcVar.getChildAt(i3);
-                    mhcVar.g3.getClass();
-                    int G2 = pe9.G(childAt);
-                    View[] viewArr2 = viewPages;
-                    if (G2 >= 0 && G2 < hhcVar.E.size() && (G = hhcVar.G(G2)) != null && G.a == 28) {
-                        paddingTop = childAt.getY() + frameLayout.getPaddingTop();
-                    }
-                    i3++;
-                    viewPages = viewArr2;
+        enbVar.b = false;
+        w41 w41Var = this.b;
+        boolean z2 = w41Var.b;
+        cp6 cp6Var = (cp6) w41Var.c;
+        int themedColor = cp6Var.getThemedColor(nwb.d6);
+        RectF rectF = cp6Var.Z;
+        enbVar.a(themedColor);
+        enbVar.b(bna.f());
+        SparseArray sparseArray = cp6Var.a;
+        int size = sparseArray.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            e eVar = ((xqc) sparseArray.valueAt(i2)).a;
+            View view = eVar.fragmentView;
+            if (view != null && prc.c(view, cp6Var.b, rectF) && rectF.right > 0.0f && rectF.left < cp6Var.fragmentView.getMeasuredWidth()) {
+                bp6 bp6Var = (bp6) eVar;
+                if (z2) {
+                    B2 = bp6Var.j();
+                } else {
+                    B2 = bp6Var.B();
                 }
-                viewArr = viewPages;
-                this.b = (paddingTop * i2) + f3;
-                if (ni9Var.getVisibility() == 0) {
-                    mp0 mp0Var = ni9Var.h;
-                    float f4 = -mp0Var.getHeight();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= mhcVar.getChildCount()) {
-                            break;
-                        }
-                        View childAt2 = mhcVar.getChildAt(i4);
-                        mhcVar.g3.getClass();
-                        if (hhcVar.G(pe9.G(childAt2)).a == 28) {
-                            f4 = childAt2.getY() + frameLayout.getPaddingTop();
-                            break;
-                        }
-                        i4++;
-                    }
-                    mp0Var.setTranslationY(Math.max(ul.m, f4));
+                if (B2 != null) {
+                    enbVar.c(rectF.left);
+                    enbVar.c(rectF.top);
+                    enbVar.a(eVar.getClassGuid());
                 }
             }
-            i++;
-            viewPages = viewArr;
-            f2 = 0.0f;
         }
-        if (this.b <= ul.m) {
-            f = 1.0f;
+        if (enbVar.b) {
+            j = -1;
         } else {
-            f = 0.0f;
+            j = enbVar.a;
         }
-        float e = this.a.e(false, f);
-        float f5 = ul.m;
-        float f6 = f5 * e;
-        float max = Math.max(f5, this.b) - (ul.m * e);
-        this.b = max;
-        RectF rectF = ul.P;
-        rectF.set(oi9Var.s0, max, getWidth() - oi9Var.s0, ul.M(8.0f) + getHeight());
-        float W1 = ul.W1(e, ul.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, W1, W1, oi9Var.i1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, W1, W1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-        if (f6 > ul.m / 2.0f) {
-            z = true;
-        } else {
+        if (this.a.hasDisplayList() && width == this.e && height == this.f && j == this.d && j != -1) {
             z = false;
-        }
-        Boolean bool = this.d;
-        if (bool != null && bool.booleanValue() == z) {
-            return;
-        }
-        if (ul.B(svb.w0(svb.h5, oi9Var.H0)) > 0.721f) {
-            z2 = true;
         } else {
-            z2 = false;
+            z = true;
         }
-        if (ul.B(svb.v(svb.w0(svb.s8, oi9Var.H0), 855638016)) > 0.721f) {
-            z3 = true;
-        } else {
-            z3 = false;
+        this.e = width;
+        this.f = height;
+        this.d = j;
+        if (z) {
+            RecordingCanvas beginRecording = this.a.beginRecording();
+            View view2 = cp6Var.fragmentView;
+            SparseArray sparseArray2 = cp6Var.a;
+            RectF rectF2 = cp6Var.Z;
+            int measuredWidth = view2.getMeasuredWidth();
+            int measuredHeight = cp6Var.fragmentView.getMeasuredHeight();
+            beginRecording.drawColor(cp6Var.getThemedColor(nwb.d6));
+            int size2 = sparseArray2.size();
+            while (i < size2) {
+                e eVar2 = ((xqc) sparseArray2.valueAt(i)).a;
+                View view3 = eVar2.fragmentView;
+                if (view3 != null && prc.c(view3, cp6Var.b, rectF2) && rectF2.right > 0.0f && rectF2.left < cp6Var.fragmentView.getMeasuredWidth()) {
+                    bp6 bp6Var2 = (bp6) eVar2;
+                    if (z2) {
+                        B = bp6Var2.j();
+                    } else {
+                        B = bp6Var2.B();
+                    }
+                    v45 v45Var = B;
+                    if (v45Var != null) {
+                        beginRecording.save();
+                        beginRecording.translate(rectF2.left, rectF2.top);
+                        recordingCanvas = beginRecording;
+                        v45Var.J(0.0f, 0.0f, measuredWidth, measuredHeight, recordingCanvas);
+                        recordingCanvas.restore();
+                        i++;
+                        beginRecording = recordingCanvas;
+                    }
+                }
+                recordingCanvas = beginRecording;
+                i++;
+                beginRecording = recordingCanvas;
+            }
+            this.a.endRecording();
         }
-        this.d = Boolean.valueOf(z);
-        if (!z) {
-            z2 = z3;
-        }
-        ul.p3(oi9Var.getWindow(), z2);
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.b) {
-            this.e.dismiss();
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
     }
 }

@@ -1,156 +1,42 @@
 package defpackage;
 
-import java.io.FilterInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-public class m61 extends FilterInputStream {
-    public final byte a = 1;
-    public long b;
-    public long c;
+import java.io.Serializable;
+import java.util.Arrays;
+public final class m61 extends w18 implements Serializable {
+    public final pv4 a;
+    public final w18 b;
 
-    public m61(InputStream inputStream) {
-        super(inputStream);
-        this.c = -1L;
-        this.b = 1048577L;
+    public m61(pv4 pv4Var, w18 w18Var) {
+        this.a = pv4Var;
+        this.b = w18Var;
     }
 
-    private final synchronized void a(int i) {
-        ((FilterInputStream) this).in.mark(i);
-        this.c = this.b;
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        pv4 pv4Var = this.a;
+        return this.b.compare(pv4Var.apply(obj), pv4Var.apply(obj2));
     }
 
-    private final synchronized void b(int i) {
-        this.c = this.b;
-        super.mark(i);
-    }
-
-    private final synchronized void c() {
-        if (((FilterInputStream) this).in.markSupported()) {
-            if (this.c != -1) {
-                ((FilterInputStream) this).in.reset();
-                this.b = this.c;
-            } else {
-                throw new IOException("Mark not set");
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof m61) {
+                m61 m61Var = (m61) obj;
+                if (this.a.equals(m61Var.a) && this.b.equals(m61Var.b)) {
+                    return true;
+                }
+                return false;
             }
-        } else {
-            throw new IOException("Mark not supported");
+            return false;
         }
+        return true;
     }
 
-    private final synchronized void d() {
-        super.reset();
-        this.b = this.c;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    @Override
-    public final int available() {
-        switch (this.a) {
-            case 0:
-                return (int) Math.min(((FilterInputStream) this).in.available(), this.b);
-            default:
-                return super.available();
-        }
-    }
-
-    @Override
-    public final synchronized void mark(int i) {
-        switch (this.a) {
-            case 0:
-                a(i);
-                return;
-            default:
-                b(i);
-                return;
-        }
-    }
-
-    @Override
-    public int read(byte[] bArr, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                long j = this.b;
-                if (j == 0) {
-                    return -1;
-                }
-                int read = ((FilterInputStream) this).in.read(bArr, i, (int) Math.min(i2, j));
-                if (read != -1) {
-                    this.b -= read;
-                }
-                return read;
-            default:
-                long j2 = this.b;
-                int read2 = super.read(bArr, i, i2);
-                if (read2 > 0) {
-                    this.b = j2 + read2;
-                }
-                return read2;
-        }
-    }
-
-    @Override
-    public final synchronized void reset() {
-        switch (this.a) {
-            case 0:
-                c();
-                return;
-            default:
-                d();
-                return;
-        }
-    }
-
-    @Override
-    public long skip(long j) {
-        switch (this.a) {
-            case 0:
-                long skip = ((FilterInputStream) this).in.skip(Math.min(j, this.b));
-                this.b -= skip;
-                return skip;
-            default:
-                long j2 = this.b;
-                long skip2 = super.skip(j);
-                this.b = j2 + skip2;
-                return skip2;
-        }
-    }
-
-    public m61(InputStream inputStream, long j) {
-        super(inputStream);
-        this.b = j;
-    }
-
-    public m61(FilterInputStream filterInputStream) {
-        this(filterInputStream, 0L);
-    }
-
-    @Override
-    public int read() {
-        switch (this.a) {
-            case 0:
-                if (this.b != 0) {
-                    int read = ((FilterInputStream) this).in.read();
-                    if (read != -1) {
-                        this.b--;
-                    }
-                    return read;
-                }
-                return -1;
-            default:
-                int read2 = super.read();
-                if (read2 >= 0) {
-                    this.b++;
-                }
-                return read2;
-        }
-    }
-
-    @Override
-    public final int read(byte[] bArr) {
-        switch (this.a) {
-            case 1:
-                return read(bArr, 0, bArr.length);
-            default:
-                return super.read(bArr);
-        }
+    public final String toString() {
+        return this.b + ".onResultOf(" + this.a + ")";
     }
 }

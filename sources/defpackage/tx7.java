@@ -1,179 +1,48 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class tx7 {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final int f;
-    public final int g;
-    public final boolean h;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class tx7 extends FrameLayout {
+    public TextView a;
+    public RadioButton b;
+    public mi2 c;
+    public boolean d;
+    public sx7 e;
 
-    public tx7(sx7 sx7Var) {
-        boolean z;
-        boolean z2;
-        boolean e;
-        boolean z3;
-        boolean z4;
-        byte b;
-        byte b2;
-        byte b3;
-        byte b4 = sx7Var.a;
-        ByteBuffer byteBuffer = sx7Var.b;
-        boolean z5 = true;
-        if (b4 == 1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        u4f.f(z);
-        int remaining = byteBuffer.remaining();
-        byte[] bArr = new byte[remaining];
-        byteBuffer.asReadOnlyBuffer().get(bArr);
-        ef1 ef1Var = new ef1(remaining, bArr);
-        this.g = ef1Var.f(3);
-        ef1Var.m();
-        boolean e2 = ef1Var.e();
-        this.a = e2;
-        if (e2) {
-            ef1Var.f(5);
-            this.b = false;
-            this.h = false;
-        } else {
-            if (ef1Var.e()) {
-                ef1Var.n(64);
-                if (ef1Var.e()) {
-                    int i = 0;
-                    while (!ef1Var.e()) {
-                        i++;
-                    }
-                    if (i < 32) {
-                        ef1Var.n(i);
-                    }
-                }
-                boolean e3 = ef1Var.e();
-                this.b = e3;
-                if (e3) {
-                    ef1Var.n(47);
-                }
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        if (this.d) {
+            float f2 = 60.0f;
+            if (kh6.a0) {
+                f = 0.0f;
             } else {
-                this.b = false;
+                f = 60.0f;
             }
-            this.h = ef1Var.e();
-            int f = ef1Var.f(5);
-            for (int i2 = 0; i2 <= f; i2++) {
-                ef1Var.n(12);
-                if (i2 == 0) {
-                    if (ef1Var.f(5) > 7) {
-                        ef1Var.e();
-                    }
-                } else if (ef1Var.f(5) > 7) {
-                    ef1Var.m();
-                }
-                if (this.b) {
-                    ef1Var.m();
-                }
-                if (this.h && ef1Var.e()) {
-                    if (i2 == 0) {
-                        ef1Var.f(4);
-                    } else {
-                        ef1Var.n(4);
-                    }
-                }
+            float M = bm.M(f);
+            float height = getHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (!kh6.a0) {
+                f2 = 0.0f;
             }
+            canvas.drawLine(M, height, measuredWidth - bm.M(f2), getHeight() - 1, nwb.j0);
         }
-        int f2 = ef1Var.f(4);
-        int f3 = ef1Var.f(4);
-        ef1Var.n(f2 + 1);
-        ef1Var.n(f3 + 1);
-        if (!this.a) {
-            z2 = ef1Var.e();
-            this.c = z2;
-        } else {
-            this.c = false;
-            z2 = false;
-        }
-        if (z2) {
-            ef1Var.n(4);
-            ef1Var.n(3);
-        }
-        ef1Var.n(3);
-        if (this.a) {
-            this.e = true;
-            this.d = true;
-            this.f = 0;
-        } else {
-            ef1Var.n(4);
-            boolean e4 = ef1Var.e();
-            if (e4) {
-                ef1Var.n(2);
-            }
-            if (ef1Var.e()) {
-                this.d = true;
-                e = true;
-            } else {
-                e = ef1Var.e();
-                this.d = e;
-            }
-            if (e) {
-                if (ef1Var.e()) {
-                    this.e = true;
-                } else {
-                    this.e = ef1Var.e();
-                }
-            } else {
-                this.e = true;
-            }
-            if (e4) {
-                this.f = ef1Var.f(3) + 1;
-            } else {
-                this.f = 0;
-            }
-        }
-        ef1Var.n(3);
-        boolean e5 = ef1Var.e();
-        if (this.g == 2 && e5) {
-            z3 = ef1Var.e();
-        } else {
-            z3 = false;
-        }
-        if (this.g != 1) {
-            z4 = ef1Var.e();
-        } else {
-            z4 = false;
-        }
-        if (ef1Var.e()) {
-            b2 = (byte) ef1Var.f(8);
-            b3 = (byte) ef1Var.f(8);
-            b = (byte) ef1Var.f(8);
-        } else {
-            b = 0;
-            b2 = 0;
-            b3 = 0;
-        }
-        if (z4) {
-            ef1Var.m();
-        } else if (b2 != 1 || b3 != 13 || b != 0) {
-            ef1Var.m();
-            int i3 = this.g;
-            if (i3 == 0) {
-                r1 = true;
-            } else if (i3 == 1) {
-                z5 = false;
-            } else if (z3) {
-                boolean e6 = ef1Var.e();
-                z5 = e6 ? ef1Var.e() : false;
-                r1 = e6;
-            } else {
-                z5 = false;
-                r1 = true;
-            }
-            if (r1 && z5) {
-                ef1Var.f(2);
-            }
-        }
-        ef1Var.m();
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.b.f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), 1073741824));
     }
 }

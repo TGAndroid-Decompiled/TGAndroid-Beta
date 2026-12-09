@@ -1,23 +1,17 @@
 package defpackage;
+public final class c4e implements sy7 {
+    public static final c4e a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class c4e extends c4 {
-    public static final Parcelable.Creator<c4e> CREATOR = new u2e((byte) 3);
-    public final int a;
-    public final uld b;
-
-    public c4e(int i, uld uldVar) {
-        this.a = i;
-        this.b = uldVar;
+    static {
+        kwb.y(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, kwb.r(kwb.n(eld.class, new bkd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u6f.k(parcel, 3, this.b, i);
-        u6f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

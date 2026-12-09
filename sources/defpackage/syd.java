@@ -1,50 +1,12 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class syd extends bvd {
-    public static final syd w = new syd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
-
-    public syd(int i, Object[] objArr) {
-        super((byte) 4);
-        this.r = objArr;
-        this.s = i;
+import java.io.IOException;
+public final class syd extends IOException {
+    public static syd a() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 
-    @Override
-    public final Object get(int i) {
-        vdf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int q() {
-        return this.s;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.r;
+    public static syd b() {
+        return new IOException("Failed to parse the message.");
     }
 }

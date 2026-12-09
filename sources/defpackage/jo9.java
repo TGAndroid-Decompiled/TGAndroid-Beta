@@ -1,167 +1,84 @@
 package defpackage;
 
-import android.view.View;
-public final class jo9 implements Runnable {
-    public final byte a;
-    public final op9 b;
-    public final ql0 c;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class jo9 implements z22 {
+    public final f32 a;
+    public final so9 b;
 
-    public jo9(op9 op9Var, ql0 ql0Var, byte b) {
-        this.a = b;
-        this.b = op9Var;
-        this.c = ql0Var;
+    public jo9(so9 so9Var, f32 f32Var) {
+        this.b = so9Var;
+        this.a = f32Var;
     }
 
     @Override
-    public final void run() {
-        int i;
-        byte b = this.a;
-        ql0 ql0Var = this.c;
-        op9 op9Var = this.b;
-        switch (b) {
-            case 0:
-                op9Var.g3(ql0Var);
-                return;
-            case 1:
-                View J1 = op9Var.J1(ql0Var);
-                if (J1 instanceof kt9) {
-                    kt9 kt9Var = (kt9) J1;
-                    kt9Var.A();
-                    kt9Var.getEditText().setSelection(0);
-                    return;
+    public final void l(p1 p1Var) {
+        dv7.f(this.b.getCurrentAccount()).d(p1Var);
+    }
+
+    @Override
+    public final boolean w() {
+        return false;
+    }
+
+    @Override
+    public final void x0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        f32 f32Var = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = f32Var.p1;
+        so9 so9Var = this.b;
+        if (i == 7 || i == 8) {
+            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
+            jq9 jq9Var = so9Var.Q;
+            vl0 vl0Var = jq9Var.k4;
+            jq9Var.k4 = null;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= selectedPhotosOrder.size()) {
+                    break;
                 }
-                return;
-            case 2:
-                op9Var.g3(ql0Var);
-                return;
-            case 3:
-                op9Var.f3(ql0Var, true);
-                return;
-            case 4:
-                op9Var.f3(ql0Var, false);
-                return;
-            case 5:
-                op9Var.f3(ql0Var, true);
-                return;
-            case 6:
-                op9Var.g3(ql0Var);
-                return;
-            case 7:
-                op9Var.e3(ql0Var, false);
-                return;
-            case 8:
-                op9Var.e3(ql0Var, true);
-                return;
-            case 9:
-                op9Var.e3(ql0Var, true);
-                return;
-            case 10:
-                op9Var.g3(ql0Var);
-                return;
-            case 11:
-                op9Var.f3(ql0Var, false);
-                return;
-            case 12:
-                op9Var.e3(ql0Var, true);
-                return;
-            case 13:
-                View J12 = op9Var.J1(ql0Var);
-                if (J12 instanceof stb) {
-                    op9Var.w3.a0(0, 0, (stb) J12);
-                    return;
-                }
-                return;
-            case 14:
-                View J13 = op9Var.J1(ql0Var);
-                if (J13 instanceof stb) {
-                    if (J13 instanceof kt9) {
-                        i = ((kt9) J13).getEditText().length();
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                if (obj instanceof hu6) {
+                    jq9 jq9Var2 = so9Var.Q;
+                    if (vl0Var != null) {
+                        jq9Var2.W1(vl0Var, (hu6) obj);
                     } else {
-                        i = 0;
+                        jq9Var2.h2((hu6) obj);
                     }
-                    op9Var.w3.a0(0, i, (stb) J13);
-                    return;
-                }
-                return;
-            case 15:
-                op9Var.i3(ql0Var);
-                return;
-            case 16:
-                op9Var.g3(ql0Var);
-                return;
-            case 17:
-                View J14 = op9Var.J1(ql0Var);
-                if (J14 instanceof kt9) {
-                    kt9 kt9Var2 = (kt9) J14;
-                    kt9Var2.A();
-                    kt9Var2.getEditText().setSelection(kt9Var2.getEditText().length());
-                    return;
-                } else if (J14 instanceof ws9) {
-                    ws9 ws9Var = (ws9) J14;
-                    if (ws9Var.getGrid().getChildCount() > 0) {
-                        View childAt = ws9Var.getGrid().getChildAt(0);
-                        if (childAt instanceof zs9) {
-                            ((zs9) childAt).a.P();
-                            return;
-                        }
-                        return;
-                    }
-                    return;
                 } else {
-                    return;
+                    i4++;
                 }
-            case 18:
-                op9Var.h3(ql0Var);
-                return;
-            case 19:
-                View J15 = op9Var.J1(ql0Var);
-                if (J15 instanceof sm9) {
-                    ((sm9) J15).d.P();
-                    return;
-                }
-                return;
-            case 20:
-                op9Var.h3(ql0Var);
-                return;
-            case 21:
-                View J16 = op9Var.J1(ql0Var);
-                if (J16 instanceof kt9) {
-                    kt9 kt9Var3 = (kt9) J16;
-                    kt9Var3.A();
-                    kt9Var3.getEditText().setSelection(0);
-                    return;
-                }
-                return;
-            case 22:
-                op9Var.k5(ql0Var, "");
-                return;
-            case 23:
-                op9Var.h3(ql0Var);
-                return;
-            case 24:
-                View J17 = op9Var.J1(ql0Var);
-                if (J17 instanceof kt9) {
-                    kt9 kt9Var4 = (kt9) J17;
-                    kt9Var4.A();
-                    kt9Var4.getEditText().setSelection(0);
-                    return;
-                }
-                return;
-            case 25:
-                op9Var.g3(ql0Var);
-                return;
-            case 26:
-                op9Var.g3(ql0Var);
-                return;
-            case 27:
-                op9Var.g3(ql0Var);
-                return;
-            case 28:
-                op9Var.g3(ql0Var);
-                return;
-            default:
-                op9Var.g3(ql0Var);
-                return;
+            }
         }
+        so9Var.Q.k4 = null;
+        f32Var.W(true);
+    }
+
+    @Override
+    public final boolean z0() {
+        return false;
+    }
+
+    @Override
+    public final void H() {
+    }
+
+    @Override
+    public final void I() {
+    }
+
+    @Override
+    public final void K(Object obj) {
+    }
+
+    @Override
+    public final void i0(TLRPC.User user) {
+    }
+
+    @Override
+    public final void a0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

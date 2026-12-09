@@ -1,121 +1,89 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.os.Process;
-import android.os.WorkSource;
-import android.util.Log;
-import java.lang.reflect.Method;
-public abstract class tbd {
-    public static final Method a;
-    public static final Method b;
-    public static final Method c;
-    public static final Method d;
-    public static Boolean e;
+import android.view.View;
+import android.view.Window;
+public class tbd extends scf {
+    public final Window a;
+    public final sm9 b;
 
-    static {
-        Method method;
-        Method method2;
-        Method method3;
-        Method method4;
-        Class<?> cls = Integer.TYPE;
-        Process.myUid();
-        try {
-            method = WorkSource.class.getMethod("add", cls);
-        } catch (Exception unused) {
-            method = null;
-        }
-        a = method;
-        try {
-            method2 = WorkSource.class.getMethod("add", cls, String.class);
-        } catch (Exception unused2) {
-            method2 = null;
-        }
-        b = method2;
-        try {
-            method3 = WorkSource.class.getMethod("size", null);
-        } catch (Exception unused3) {
-            method3 = null;
-        }
-        c = method3;
-        try {
-            WorkSource.class.getMethod("get", cls);
-        } catch (Exception unused4) {
-        }
-        try {
-            WorkSource.class.getMethod("getName", cls);
-        } catch (Exception unused5) {
-        }
-        if (Build.VERSION.SDK_INT >= 28) {
-            try {
-                WorkSource.class.getMethod("createWorkChain", null);
-            } catch (Exception e2) {
-                Log.w("WorkSourceUtil", "Missing WorkChain API createWorkChain", e2);
-            }
-        }
-        if (Build.VERSION.SDK_INT >= 28) {
-            try {
-                Class.forName("android.os.WorkSource$WorkChain").getMethod("addNode", cls, String.class);
-            } catch (Exception e3) {
-                Log.w("WorkSourceUtil", "Missing WorkChain class", e3);
-            }
-        }
-        if (Build.VERSION.SDK_INT >= 28) {
-            try {
-                method4 = WorkSource.class.getMethod("isEmpty", null);
-                try {
-                    method4.setAccessible(true);
-                } catch (Exception unused6) {
+    public tbd(Window window, sm9 sm9Var) {
+        this.a = window;
+        this.b = sm9Var;
+    }
+
+    @Override
+    public final void a() {
+        for (int i = 1; i <= 512; i <<= 1) {
+            if ((519 & i) != 0) {
+                if (i != 1) {
+                    if (i != 2) {
+                        if (i == 8) {
+                            ((dk9) this.b.b).l();
+                        }
+                    } else {
+                        h(2);
+                    }
+                } else {
+                    h(4);
                 }
-            } catch (Exception unused7) {
-            }
-            d = method4;
-            e = null;
-        }
-        method4 = null;
-        d = method4;
-        e = null;
-    }
-
-    public static void a(WorkSource workSource, int i, String str) {
-        Method method = b;
-        if (method != null) {
-            if (str == null) {
-                str = "";
-            }
-            try {
-                method.invoke(workSource, Integer.valueOf(i), str);
-                return;
-            } catch (Exception e2) {
-                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e2);
-                return;
-            }
-        }
-        Method method2 = a;
-        if (method2 != null) {
-            try {
-                method2.invoke(workSource, Integer.valueOf(i));
-            } catch (Exception e3) {
-                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e3);
             }
         }
     }
 
-    public static synchronized boolean b(Context context) {
-        synchronized (tbd.class) {
-            Boolean bool = e;
-            if (bool != null) {
-                return bool.booleanValue();
-            }
-            boolean z = false;
-            if (context == null) {
-                return false;
-            }
-            if (js.b(context, "android.permission.UPDATE_DEVICE_STATS") == 0) {
-                z = true;
-            }
-            e = Boolean.valueOf(z);
-            return z;
+    @Override
+    public final boolean c() {
+        if ((this.a.getDecorView().getSystemUiVisibility() & 8192) != 0) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final void e(boolean z) {
+        if (z) {
+            Window window = this.a;
+            window.clearFlags(67108864);
+            window.addFlags(Integer.MIN_VALUE);
+            h(8192);
+            return;
+        }
+        i(8192);
+    }
+
+    @Override
+    public final void f() {
+        this.a.getDecorView().setTag(356039078, 2);
+        i(2048);
+        h(4096);
+    }
+
+    @Override
+    public final void g() {
+        for (int i = 1; i <= 512; i <<= 1) {
+            if ((519 & i) != 0) {
+                if (i != 1) {
+                    if (i != 2) {
+                        if (i == 8) {
+                            ((dk9) this.b.b).p();
+                        }
+                    } else {
+                        i(2);
+                    }
+                } else {
+                    i(4);
+                    this.a.clearFlags(1024);
+                }
+            }
+        }
+    }
+
+    public final void h(int i) {
+        View decorView = this.a.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
+    }
+
+    public final void i(int i) {
+        View decorView = this.a.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

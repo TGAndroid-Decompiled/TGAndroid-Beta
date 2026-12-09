@@ -1,37 +1,74 @@
 package defpackage;
+public final class gsb {
+    public static final gsb d;
+    public static final gsb e;
+    public static final gsb f;
+    public static final gsb g;
+    public static final gsb h;
+    public static final gsb i;
+    public final float[] a;
+    public final float[] b;
+    public final float[] c;
 
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class gsb extends FrameLayout {
-    public TextView a;
-    public fsb b;
-    public TLRPC.TL_help_termsOfService c;
-    public int d;
-
-    public final void a() {
-        fsb fsbVar = this.b;
-        int i = this.d;
-        d66 d66Var = (d66) fsbVar;
-        d66Var.getClass();
-        uic.h(i).a0 = null;
-        uic.h(i).u(false);
-        LaunchActivity launchActivity = d66Var.a;
-        ArrayList arrayList = launchActivity.e0;
-        if (!arrayList.isEmpty()) {
-            ((e) f10.g(1, arrayList)).onResume();
-        }
-        launchActivity.B0.animate().alpha(0.0f).setDuration(150L).setInterpolator(ul.G).withEndAction(new dd5(d66Var, (byte) 27)).start();
-        TLRPC.TL_help_acceptTermsOfService tL_help_acceptTermsOfService = new TLRPC.TL_help_acceptTermsOfService();
-        tL_help_acceptTermsOfService.id = this.c.id;
-        ConnectionsManager.getInstance(this.d).sendRequest(tL_help_acceptTermsOfService, new sg2((byte) 0));
+    static {
+        gsb gsbVar = new gsb();
+        d = gsbVar;
+        float[] fArr = gsbVar.b;
+        fArr[0] = 0.55f;
+        fArr[1] = 0.74f;
+        float[] fArr2 = gsbVar.a;
+        fArr2[0] = 0.35f;
+        fArr2[1] = 1.0f;
+        gsb gsbVar2 = new gsb();
+        e = gsbVar2;
+        float[] fArr3 = gsbVar2.b;
+        fArr3[0] = 0.3f;
+        fArr3[1] = 0.5f;
+        fArr3[2] = 0.7f;
+        float[] fArr4 = gsbVar2.a;
+        fArr4[0] = 0.35f;
+        fArr4[1] = 1.0f;
+        gsb gsbVar3 = new gsb();
+        f = gsbVar3;
+        float[] fArr5 = gsbVar3.b;
+        fArr5[1] = 0.26f;
+        fArr5[2] = 0.45f;
+        float[] fArr6 = gsbVar3.a;
+        fArr6[0] = 0.35f;
+        fArr6[1] = 1.0f;
+        gsb gsbVar4 = new gsb();
+        g = gsbVar4;
+        float[] fArr7 = gsbVar4.b;
+        fArr7[0] = 0.55f;
+        fArr7[1] = 0.74f;
+        float[] fArr8 = gsbVar4.a;
+        fArr8[1] = 0.3f;
+        fArr8[2] = 0.4f;
+        gsb gsbVar5 = new gsb();
+        h = gsbVar5;
+        float[] fArr9 = gsbVar5.b;
+        fArr9[0] = 0.3f;
+        fArr9[1] = 0.5f;
+        fArr9[2] = 0.7f;
+        float[] fArr10 = gsbVar5.a;
+        fArr10[1] = 0.3f;
+        fArr10[2] = 0.4f;
+        gsb gsbVar6 = new gsb();
+        i = gsbVar6;
+        float[] fArr11 = gsbVar6.b;
+        fArr11[1] = 0.26f;
+        fArr11[2] = 0.45f;
+        float[] fArr12 = gsbVar6.a;
+        fArr12[1] = 0.3f;
+        fArr12[2] = 0.4f;
     }
 
-    public void setDelegate(fsb fsbVar) {
-        this.b = fsbVar;
+    public gsb() {
+        this.a = r1;
+        this.b = r2;
+        this.c = r0;
+        float[] fArr = {0.0f, 0.5f, 1.0f};
+        float[] fArr2 = {0.0f, 0.5f, 1.0f};
+        float[] fArr3 = {0.24f, 0.52f, 0.24f};
     }
 }

@@ -1,70 +1,26 @@
 package defpackage;
+public final class dfc {
+    public final String a;
+    public final float b;
+    public final float c;
+    public final int d;
+    public final int e;
+    public final float f;
+    public final float g;
+    public final int h;
+    public final float i;
+    public final int j;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class dfc implements RequestDelegate {
-    public final byte a;
-    public final lfc b;
-
-    public dfc(lfc lfcVar, byte b) {
-        this.a = b;
-        this.b = lfcVar;
-    }
-
-    @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final lfc lfcVar = this.b;
-        switch (b) {
-            case 0:
-                ul.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        lfc lfcVar2 = lfcVar;
-                        switch (b2) {
-                            case 0:
-                                lfcVar2.p0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                lfcVar2.q0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 1:
-                ul.e3(new gfc(lfcVar, tL_error, (byte) 0));
-                return;
-            case 2:
-                ul.e3(new gfc(lfcVar, tL_error, (byte) 1));
-                return;
-            case 3:
-                ul.e3(new gfc(lfcVar, tL_error, (byte) 2));
-                return;
-            default:
-                lfcVar.getClass();
-                ul.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        lfc lfcVar2 = lfcVar;
-                        switch (b2) {
-                            case 0:
-                                lfcVar2.p0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                lfcVar2.q0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
-        }
+    public dfc(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
+        this.a = str;
+        this.b = f;
+        this.c = f2;
+        this.d = i;
+        this.e = i2;
+        this.f = f3;
+        this.g = f4;
+        this.h = i3;
+        this.i = f5;
+        this.j = i4;
     }
 }

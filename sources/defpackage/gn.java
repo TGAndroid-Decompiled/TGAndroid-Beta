@@ -1,90 +1,207 @@
 package defpackage;
 
-import android.graphics.RectF;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.animation.Interpolator;
 public final class gn {
-    public final String a;
-    public final Class b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final RectF f;
-    public final boolean g;
-    public final float h;
-    public final float i;
-    public float j;
+    public View a;
+    public final Runnable b;
+    public float c;
+    public float d;
+    public boolean e;
+    public short f;
+    public long g;
+    public final Interpolator h;
+    public boolean i;
+    public long j;
     public float k;
-    public float l;
-    public float m;
-    public long n;
-    public long o;
-    public long p;
-    public en[] q;
 
-    public gn(String str, Class cls, int i, int i2, int i3, RectF rectF, boolean z) {
-        this.a = str;
-        this.b = cls;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = rectF;
-        this.g = z;
-        float f = 0.0f + rectF.left;
-        this.h = f;
-        float f2 = rectF.top;
-        this.i = f2;
-        this.j = f;
-        this.k = f2;
-        this.l = 1.0f;
-        this.m = 1.0f;
+    public gn(float f, View view, long j, long j2, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        t63 t63Var = t63.f;
+        this.a = view;
+        this.d = f;
+        this.c = f;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = interpolator;
+        this.e = false;
     }
 
-    public final boolean a(long j) {
-        if (this.q != null) {
-            if (j >= this.p) {
-                return false;
-            }
-            return true;
-        }
-        long j2 = this.o;
-        if (j2 <= 0 || j >= this.n + j2) {
-            return false;
-        }
-        return true;
-    }
-
-    public final float b(long j) {
+    public final void a(boolean z) {
         float f;
-        float f2;
-        if (this.q != null) {
-            long j2 = this.p;
-            long j3 = this.n;
-            long j4 = j2 - j3;
-            if (j4 <= 0) {
-                return 1.0f;
-            }
-            if (j <= j3) {
-                return 0.0f;
-            }
-            if (j >= j2) {
-                return 1.0f;
-            }
-            f = (float) (j - j3);
-            f2 = (float) j4;
+        if (z) {
+            f = 1.0f;
         } else {
-            long j5 = this.o;
-            if (j5 <= 0) {
-                return 1.0f;
-            }
-            long j6 = this.n;
-            if (j <= j6) {
-                return 0.0f;
-            }
-            if (j >= j6 + j5) {
-                return 1.0f;
-            }
-            f = (float) (j - j6);
-            f2 = (float) j5;
+            f = 0.0f;
         }
-        return f / f2;
+        e(true, f);
+    }
+
+    public final float b() {
+        if (!this.i) {
+            return 0.0f;
+        }
+        return r2f.a(((float) ((SystemClock.elapsedRealtime() - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
+    }
+
+    public final float c() {
+        if (this.i) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            float a = r2f.a(((float) ((elapsedRealtime - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
+            if (elapsedRealtime - this.j >= this.f) {
+                float f = this.k;
+                float f2 = this.d;
+                Interpolator interpolator = this.h;
+                if (interpolator == null) {
+                    this.c = bm.U1(f, f2, a);
+                } else {
+                    this.c = bm.U1(f, f2, interpolator.getInterpolation(a));
+                }
+            }
+            if (a >= 1.0f) {
+                this.i = false;
+            } else {
+                View view = this.a;
+                if (view != null) {
+                    view.invalidate();
+                }
+                Runnable runnable = this.b;
+                if (runnable != null) {
+                    runnable.run();
+                }
+            }
+        }
+        return this.c;
+    }
+
+    public final float d(boolean z) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        return e(false, f);
+    }
+
+    public final float e(boolean z, float f) {
+        if (!z && this.g > 0 && !this.e) {
+            if (Math.abs(this.d - f) > 1.0E-4f) {
+                this.i = true;
+                this.d = f;
+                this.k = this.c;
+                this.j = SystemClock.elapsedRealtime();
+            }
+        } else {
+            this.d = f;
+            this.c = f;
+            this.i = false;
+            this.e = false;
+        }
+        return c();
+    }
+
+    public final float f(boolean z, boolean z2) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        return e(z2, f);
+    }
+
+    public gn(long j, long j2, t63 t63Var) {
+        this.f = (short) 0;
+        this.g = 200L;
+        t63 t63Var2 = t63.f;
+        this.a = null;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = t63Var;
+        this.e = true;
+    }
+
+    public gn(View view) {
+        this.f = (short) 0;
+        this.g = 200L;
+        this.h = t63.f;
+        this.a = view;
+        this.e = true;
+    }
+
+    public gn(long j, View view, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        t63 t63Var = t63.f;
+        this.a = view;
+        this.g = j;
+        this.h = interpolator;
+        this.e = true;
+    }
+
+    public gn(View view, long j, long j2, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        t63 t63Var = t63.f;
+        this.a = view;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = interpolator;
+        this.e = true;
+    }
+
+    public gn(Runnable runnable) {
+        this.f = (short) 0;
+        this.g = 200L;
+        this.h = t63.f;
+        this.b = runnable;
+        this.e = true;
+    }
+
+    public gn(Runnable runnable, long j, t63 t63Var) {
+        this.f = (short) 0;
+        this.g = 200L;
+        t63 t63Var2 = t63.f;
+        this.b = runnable;
+        this.g = j;
+        this.h = t63Var;
+        this.e = true;
+    }
+
+    public gn(Runnable runnable, long j, t63 t63Var, int i) {
+        this.f = (short) 0;
+        this.g = 200L;
+        t63 t63Var2 = t63.f;
+        this.b = runnable;
+        this.f = (short) 0;
+        this.g = j;
+        this.h = t63Var;
+        this.e = true;
+    }
+
+    public gn(long j, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        t63 t63Var = t63.f;
+        this.a = null;
+        this.g = j;
+        this.h = interpolator;
+        this.e = true;
+    }
+
+    public gn(float f, Runnable runnable, long j, long j2, t63 t63Var) {
+        this.f = (short) 0;
+        this.g = 200L;
+        t63 t63Var2 = t63.f;
+        this.b = runnable;
+        this.d = f;
+        this.c = f;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = t63Var;
+        this.e = false;
     }
 }

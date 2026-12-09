@@ -1,48 +1,53 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class ik5 {
-    public final TextPaint a;
-    public final float b;
-    public final HashMap c;
-    public final RectF d;
-    public final RectF e;
-    public final Paint f;
-    public final ArrayList g;
-    public final float h;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class ik5 implements elc, flc {
+    public final jk5 a;
 
-    public ik5() {
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = 1.0f;
-        this.c = new HashMap();
-        this.d = new RectF();
-        this.e = new RectF();
-        Paint paint = new Paint();
-        this.f = paint;
-        this.g = new ArrayList();
-        this.h = 1000.0f / ul.r;
-        textPaint.setTypeface(ul.o());
-        textPaint.setColor(-1);
-        int o = fma.o();
-        if (o != 0) {
-            if (o != 1) {
-                f = 0.75f;
-                this.b = 0.75f;
-            } else {
-                f = 0.5f;
-                this.b = 0.5f;
-            }
-        } else {
-            f = 0.25f;
-            this.b = 0.25f;
+    public ik5(jk5 jk5Var) {
+        this.a = jk5Var;
+    }
+
+    @Override
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        int i = ((sgc) obj).d;
+        jk5 jk5Var = this.a;
+        if (i == 0) {
+            qk5 a = qk5.a(jk5Var.a);
+            a.f.clear();
+            a.d();
+            jk5Var.f.O(true);
+            return;
         }
-        textPaint.setTextSize(ul.M(f * 24.0f));
-        paint.setColor(-1);
+        glc glcVar = jk5Var.h;
+        if (glcVar != null) {
+            glcVar.a((String) jk5Var.c.get(i - 1));
+        }
+    }
+
+    @Override
+    public final Boolean j(sgc sgcVar, View view, Integer num, Float f, Float f2) {
+        int i = sgcVar.d;
+        boolean z = false;
+        if (i != 0) {
+            jk5 jk5Var = this.a;
+            String str = (String) jk5Var.c.get(i - 1);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, jk5Var.b, jk5Var.getContext());
+            String M0 = kh6.M0(2131752012, null);
+            de deVar = alertDialog$Builder.a;
+            deVar.S = M0;
+            deVar.U = kh6.a0(null, null, 2131752010, str);
+            alertDialog$Builder.j(kh6.M0(2131752013, null), new g64(jk5Var, str, (byte) 8));
+            alertDialog$Builder.g(kh6.M0(2131752563, null), null);
+            deVar.show();
+            z = true;
+        }
+        return Boolean.valueOf(z);
     }
 }

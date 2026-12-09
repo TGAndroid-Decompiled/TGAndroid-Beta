@@ -1,17 +1,24 @@
 package defpackage;
-public final class dqe implements nx7 {
-    public static final dqe a = new Object();
 
-    static {
-        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class dqe extends c4 {
+    public static final Parcelable.Creator<dqe> CREATOR = new mve((byte) 1);
+    public final int a;
+    public final boolean b;
+
+    public dqe(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        r7f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        r7f.s(parcel, r);
     }
 }

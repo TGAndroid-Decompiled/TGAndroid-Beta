@@ -1,22 +1,28 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class qp6 extends fu5 {
-    public static final Pattern e = Pattern.compile("\\$([^\\s\\$][^\\$]*?)(?<!\\s)\\$(?![0-9])");
+import android.view.View;
+public final class qp6 implements Runnable {
+    public final aq6 a;
 
-    @Override
-    public final pn6 b() {
-        String a = a(e);
-        if (a == null) {
-            return null;
-        }
-        ?? pn6Var = new pn6();
-        pn6Var.g = gu2.m(1, 1, a);
-        return pn6Var;
+    public qp6(aq6 aq6Var) {
+        this.a = aq6Var;
     }
 
     @Override
-    public final char c() {
-        return '$';
+    public final void run() {
+        aq6 aq6Var = this.a;
+        if (aq6Var.b == null) {
+            return;
+        }
+        for (int i = 0; i < aq6Var.b.getChildCount(); i++) {
+            View childAt = aq6Var.b.getChildAt(i);
+            if (childAt instanceof xp6) {
+                xp6 xp6Var = (xp6) childAt;
+                if (xp6Var.J) {
+                    xp6Var.b(xp6Var.n, xp6Var.r);
+                }
+            }
+        }
+        bm.g3(this, 500L);
     }
 }

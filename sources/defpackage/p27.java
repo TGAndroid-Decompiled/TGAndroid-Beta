@@ -1,31 +1,49 @@
 package defpackage;
-public final class p27 implements d37 {
-    public final byte a;
-    public final e37 b;
-    public final long c;
 
-    public p27(e37 e37Var, long j, byte b) {
-        this.a = b;
-        this.b = e37Var;
-        this.c = j;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class p27 {
+    public final j47 a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final o27 e;
+    public final Bundle f;
+
+    public p27(j47 j47Var, int i, int i2, boolean z, o27 o27Var, Bundle bundle) {
+        this.a = j47Var;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+        this.e = o27Var;
+        this.f = bundle;
     }
 
-    @Override
-    public final void a(l17 l17Var) {
-        byte b = this.a;
-        long j = this.c;
-        e37 e37Var = this.b;
-        switch (b) {
-            case 0:
-                m27 m27Var = e37Var.j;
-                m27Var.t();
-                m27Var.t.W((int) j);
-                return;
-            default:
-                m27 m27Var2 = e37Var.j;
-                m27Var2.t();
-                m27Var2.t.f(j);
-                return;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof p27)) {
+            return false;
         }
+        if (this == obj) {
+            return true;
+        }
+        p27 p27Var = (p27) obj;
+        o27 o27Var = p27Var.e;
+        o27 o27Var2 = this.e;
+        if (o27Var2 == null && o27Var == null) {
+            return this.a.equals(p27Var.a);
+        }
+        return Objects.equals(o27Var2, o27Var);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.e, this.a);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ControllerInfo {pkg=");
+        j47 j47Var = this.a;
+        sb.append(j47Var.a.a);
+        sb.append(", uid=");
+        return op9.l(sb, j47Var.a.c, "}");
     }
 }

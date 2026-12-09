@@ -3,9 +3,11 @@ package defpackage;
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Paint;
+import android.content.res.ColorStateList;
+import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.ShapeDrawable;
 import android.text.TextUtils;
 import android.util.Property;
 import android.view.View;
@@ -15,332 +17,519 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class lb4 extends FrameLayout implements kvb {
-    public int E;
-    public int F;
-    public CharSequence G;
-    public int H;
-    public float I;
-    public final nvb J;
-    public boolean K;
-    public int L;
-    public int M;
-    public final boolean a;
-    public final TextView b;
+public final class lb4 extends FrameLayout implements zu7, fwb {
+    public boolean E;
+    public Long F;
+    public boolean G;
+    public Drawable H;
+    public boolean a;
+    public final int b;
     public final TextView c;
-    public final u29 d;
-    public final TextView e;
-    public TLRPC.StickerSetCovered f;
-    public AnimatorSet h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+    public final TextView d;
+    public final lf0 e;
+    public final f49 f;
+    public final TextView h;
+    public final ps8 n;
+    public AnimatorSet r;
+    public TLRPC.StickerSetCovered s;
     public boolean w;
-    public final int x;
-    public final Paint y;
+    public boolean x;
+    public boolean y;
 
-    public lb4(int i, nvb nvbVar, Context context, boolean z, boolean z2) {
+    public lb4(Context context, iwb iwbVar) {
         super(context);
-        ViewGroup.LayoutParams d;
-        ViewGroup.LayoutParams d2;
-        ViewGroup.LayoutParams d3;
-        ViewGroup.LayoutParams d4;
-        this.x = uic.t0;
-        this.y = new Paint(1);
-        this.a = z2;
-        this.J = nvbVar;
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        this.a = nwb.I.o();
+        this.b = njc.t0;
         TextView textView = new TextView(context);
-        this.b = textView;
-        xg4.w(textView, svb.Kf, nvbVar, 1, 17.0f);
+        this.c = textView;
+        lxb.X(textView, nwb.G6, null);
+        js8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        textView.setSingleLine(true);
-        if (z) {
-            d = n0f.i(-2.0f, -2.0f, 8388659, i, 8.0f, 40.0f, 0.0f);
+        if (kh6.a0) {
+            i = 5;
         } else {
-            d = n0f.d(-2, -2.0f, 51, i, 8.0f, 40.0f, 0.0f);
+            i = 3;
         }
-        addView(textView, d);
+        textView.setGravity(i);
+        boolean z = kh6.a0;
+        if (z) {
+            i2 = 5;
+            f = 22.0f;
+        } else {
+            i2 = 3;
+            f = 71.0f;
+        }
+        if (z) {
+            f2 = 71.0f;
+        } else {
+            f2 = 22.0f;
+        }
+        addView(textView, k1f.d(-2, -2.0f, i2, f, 10.0f, f2, 0.0f));
         TextView textView2 = new TextView(context);
-        this.c = textView2;
-        qwb.X(textView2, svb.Of, nvbVar);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setEllipsize(truncateAt);
+        this.d = textView2;
+        lxb.X(textView2, nwb.z6, null);
+        js8.w(textView2, 1, 13.0f, 1, 1);
         textView2.setSingleLine(true);
-        if (z) {
-            d2 = n0f.i(-2.0f, -2.0f, 8388659, i, 30.0f, 100.0f, 0.0f);
+        textView2.setEllipsize(truncateAt);
+        if (kh6.a0) {
+            i3 = 5;
         } else {
-            d2 = n0f.d(-2, -2.0f, 51, i, 30.0f, 100.0f, 0.0f);
+            i3 = 3;
         }
-        addView(textView2, d2);
+        textView2.setGravity(i3);
+        boolean z2 = kh6.a0;
         if (z2) {
-            u29 u29Var = new u29(context);
-            this.d = u29Var;
-            qwb.X(u29Var, svb.Hi, nvbVar);
-            u29Var.setText(fg6.M0(2131754479, null));
-            if (z) {
-                d3 = n0f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f);
-            } else {
-                d3 = n0f.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f);
-            }
-            addView(u29Var, d3);
-            TextView textView3 = new TextView(context);
-            this.e = textView3;
-            textView3.setGravity(17);
-            xg4.w(textView3, svb.Gi, nvbVar, 1, 14.0f);
-            textView3.setText(fg6.M0(2131744454, null));
-            if (z) {
-                d4 = n0f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f);
-            } else {
-                d4 = n0f.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f);
-            }
-            addView(textView3, d4);
+            f3 = 100.0f;
+            i4 = 5;
+        } else {
+            i4 = 3;
+            f3 = 71.0f;
         }
-        setWillNotDraw(false);
+        if (z2) {
+            f4 = 71.0f;
+        } else {
+            f4 = 100.0f;
+        }
+        addView(textView2, k1f.d(-2, -2.0f, i4, f3, 35.0f, f4, 0.0f));
+        lf0 lf0Var = new lf0(context);
+        this.e = lf0Var;
+        lf0Var.setAspectFit(true);
+        lf0Var.setLayerNum(1);
+        boolean z3 = kh6.a0;
+        int i5 = (z3 ? 5 : 3) | 48;
+        if (z3) {
+            f5 = 0.0f;
+        } else {
+            f5 = 12.0f;
+        }
+        if (z3) {
+            f6 = 12.0f;
+        } else {
+            f6 = 0.0f;
+        }
+        addView(lf0Var, k1f.d(48, 48.0f, i5, f5, 8.0f, f6, 0.0f));
+        f49 f49Var = new f49(context);
+        this.f = f49Var;
+        f49Var.setText(kh6.M0(2131754479, null));
+        lxb.X(f49Var, nwb.Hi, null);
+        addView(f49Var, k1f.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.h = textView3;
+        textView3.setGravity(17);
+        bh4.w(textView3, nwb.Gi, null, 1, 14.0f);
+        textView3.setText(kh6.M0(2131744445, null));
+        addView(textView3, k1f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
+        ps8 ps8Var = new ps8(bm.M(4.0f), iwbVar, context, false);
+        this.n = ps8Var;
+        ps8Var.setIcon(2131624313);
+        ps8Var.b(kh6.M0(2131743464, null), new g20(this, (byte) 5), false);
+        ps8Var.setVisibility(8);
+        try {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) ps8Var.getIconView().getLayoutParams();
+            marginLayoutParams.leftMargin = bm.M(1.0f);
+            marginLayoutParams.topMargin = bm.M(1.0f);
+            int M = bm.M(20.0f);
+            marginLayoutParams.height = M;
+            marginLayoutParams.width = M;
+            ((ViewGroup.MarginLayoutParams) ps8Var.getTextView().getLayoutParams()).leftMargin = bm.M(3.0f);
+            ps8Var.getChildAt(0).setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
+        } catch (Exception unused) {
+        }
+        addView(this.n, k1f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 10.0f, 0.0f));
         updateColors();
     }
 
-    public static void a(ArrayList arrayList, rwb rwbVar) {
-        arrayList.add(new swb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, rwbVar, svb.Ci));
-        arrayList.add(new swb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, rwbVar, svb.Di));
-        arrayList.add(new swb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, rwbVar, svb.Fi));
-        arrayList.add(new swb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, rwbVar, svb.q6));
-        arrayList.add(new swb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, rwbVar, svb.Of));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(svb.d7));
-        hashSet.add(Integer.valueOf(svb.Ii));
-    }
-
-    public final void b(boolean z, boolean z2) {
-        if (this.a) {
-            this.d.a(z, z2);
-        }
-    }
-
-    public final void c(TLRPC.StickerSetCovered stickerSetCovered, boolean z, boolean z2, int i, int i2, boolean z3) {
+    public final void a(TLRPC.StickerSetCovered stickerSetCovered, boolean z, boolean z2, boolean z3) {
+        String str;
+        TLRPC.Document document;
+        TLRPC.Document document2;
+        TLRPC.StickerSetCovered stickerSetCovered2;
         boolean z4;
+        boolean z5;
         float f;
         float f2;
         float f3;
         float f4;
         float f5;
         float f6;
-        AnimatorSet animatorSet = this.h;
+        float f7;
+        float f8;
+        ws5 k;
+        TLRPC.StickerSet stickerSet;
+        ArrayList<TLRPC.Document> arrayList;
+        AnimatorSet animatorSet = this.r;
         if (animatorSet != null) {
             animatorSet.cancel();
-            this.h = null;
+            this.r = null;
         }
-        float f7 = 0.0f;
-        if (this.f != stickerSetCovered) {
-            if (z) {
-                f6 = 1.0f;
+        this.y = z;
+        this.s = stickerSetCovered;
+        setWillNotDraw(!z);
+        String str2 = this.s.set.title;
+        TextView textView = this.c;
+        textView.setText(str2);
+        textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
+        TLRPC.StickerSet stickerSet2 = stickerSetCovered.set;
+        if (stickerSet2.emojis) {
+            str = "EmojiCount";
+        } else {
+            str = "Stickers";
+        }
+        this.d.setText(kh6.G(stickerSet2.count, str, new Object[0]));
+        boolean z6 = stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered;
+        int i = this.b;
+        if (z6 && (stickerSet = stickerSetCovered.set) != null) {
+            this.F = Long.valueOf(stickerSet.id);
+            if (!this.E) {
+                dv7.f(i).b(this, dv7.D0);
+                this.E = true;
+            }
+            TLRPC.TL_messages_stickerSet m0 = dy6.d0(i).m0(dy6.b0(stickerSetCovered.set), Integer.valueOf(stickerSetCovered.set.hash), false, false, null);
+            if (m0 != null && (arrayList = m0.documents) != null && !arrayList.isEmpty()) {
+                document = m0.documents.get(0);
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= m0.documents.size()) {
+                        break;
+                    } else if (m0.documents.get(i2).id == stickerSetCovered.set.thumb_document_id) {
+                        document = m0.documents.get(i2);
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+            }
+            document = null;
+        } else {
+            document = stickerSetCovered.cover;
+            if (document == null) {
+                if (!stickerSetCovered.covers.isEmpty()) {
+                    document = stickerSetCovered.covers.get(0);
+                    if (stickerSetCovered.set != null) {
+                        for (int i3 = 0; i3 < stickerSetCovered.covers.size(); i3++) {
+                            if (stickerSetCovered.covers.get(i3).id == stickerSetCovered.set.thumb_document_id) {
+                                document2 = stickerSetCovered.covers.get(i3);
+                                document = document2;
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
+                        TLRPC.TL_stickerSetFullCovered tL_stickerSetFullCovered = (TLRPC.TL_stickerSetFullCovered) stickerSetCovered;
+                        if (!tL_stickerSetFullCovered.documents.isEmpty()) {
+                            ArrayList<TLRPC.Document> arrayList2 = tL_stickerSetFullCovered.documents;
+                            document = arrayList2.get(0);
+                            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+                                if (arrayList2.get(i4).id == stickerSetCovered.set.thumb_document_id) {
+                                    document2 = arrayList2.get(i4);
+                                    document = document2;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    document = null;
+                }
+            }
+        }
+        lf0 lf0Var = this.e;
+        if (document != null) {
+            if (pa7.p(document)) {
+                TLObject x = hf4.x(stickerSetCovered.set.thumbs, 90, false, null, false);
+                if (x == null) {
+                    x = document;
+                }
+                tob d = vr3.d(stickerSetCovered.set.thumbs, nwb.a7, 1.0f, false);
+                boolean z7 = x instanceof TLRPC.Document;
+                if (z7) {
+                    k = ws5.c(hf4.x(document.thumbs, 90, false, null, false), document);
+                } else {
+                    k = ws5.k((TLRPC.PhotoSize) x, document, stickerSetCovered.set.thumb_version);
+                }
+                ws5 ws5Var = k;
+                if (z7 && (pa7.L2(document, true) || pa7.N4(document))) {
+                    if (d != null) {
+                        lf0Var.q(ws5.b(document), "50_50", d, stickerSetCovered);
+                    } else {
+                        lf0Var.j(ws5.b(document), "50_50", ws5Var, null, 0, stickerSetCovered);
+                    }
+                } else if (ws5Var != null && ws5Var.p == 1) {
+                    lf0Var.o(ws5Var, "50_50", "tgs", d, stickerSetCovered);
+                } else {
+                    lf0Var.o(ws5Var, "50_50", "webp", d, stickerSetCovered);
+                }
             } else {
+                TLRPC.PhotoSize x2 = hf4.x(document.thumbs, 90, false, null, false);
+                if (x2 != null) {
+                    lf0Var.o(ws5.c(x2, document), "50_50", "webp", null, stickerSetCovered);
+                } else {
+                    lf0Var.o(ws5.b(document), "50_50", "webp", null, stickerSetCovered);
+                }
+            }
+            stickerSetCovered2 = stickerSetCovered;
+        } else {
+            stickerSetCovered2 = stickerSetCovered;
+            lf0Var.o(null, null, "webp", null, stickerSetCovered2);
+        }
+        f49 f49Var = this.f;
+        f49Var.setVisibility(0);
+        this.G = z2;
+        if (!z2 && !dy6.d0(i).D0(stickerSetCovered2.set.id, true)) {
+            z4 = false;
+        } else {
+            z4 = true;
+        }
+        this.w = z4;
+        if (!njc.h(i).p() && pa7.U3(stickerSetCovered2)) {
+            z5 = true;
+        } else {
+            z5 = false;
+        }
+        this.x = z5;
+        ps8 ps8Var = this.n;
+        TextView textView2 = this.h;
+        if (z3) {
+            if (z5) {
+                ps8Var.setVisibility(0);
+                textView2.setVisibility(0);
+                f49Var.setVisibility(0);
+            } else {
+                ps8Var.setVisibility(0);
+                if (this.w) {
+                    textView2.setVisibility(0);
+                } else {
+                    f49Var.setVisibility(0);
+                }
+            }
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            this.r = animatorSet2;
+            animatorSet2.setDuration(250L);
+            AnimatorSet animatorSet3 = this.r;
+            if (this.w && !this.x) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            float[] fArr = {f};
+            Property property = View.ALPHA;
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textView2, property, fArr);
+            if (this.w && !this.x) {
+                f2 = 1.0f;
+            } else {
+                f2 = 0.0f;
+            }
+            float[] fArr2 = {f2};
+            Property property2 = View.SCALE_X;
+            ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textView2, property2, fArr2);
+            if (this.w && !this.x) {
+                f3 = 1.0f;
+            } else {
+                f3 = 0.0f;
+            }
+            float[] fArr3 = {f3};
+            Property property3 = View.SCALE_Y;
+            ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textView2, property3, fArr3);
+            if (!this.w && !this.x) {
+                f4 = 1.0f;
+            } else {
+                f4 = 0.0f;
+            }
+            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(f49Var, property, f4);
+            if (!this.w && !this.x) {
+                f5 = 1.0f;
+            } else {
+                f5 = 0.0f;
+            }
+            ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(f49Var, property2, f5);
+            if (!this.x) {
                 f6 = 0.0f;
+            } else {
+                f6 = 1.0f;
             }
-            this.I = f6;
-            invalidate();
-        }
-        this.f = stickerSetCovered;
-        this.E = i;
-        this.F = i2;
-        TextView textView = this.b;
-        if (i2 != 0) {
-            if (i2 != 0) {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.f.set.title);
-                try {
-                    lr4 lr4Var = new lr4(svb.q6, this.J);
-                    int i3 = this.E;
-                    spannableStringBuilder.setSpan(lr4Var, i3, this.F + i3, 33);
-                } catch (Exception unused) {
-                }
-                textView.setText(spannableStringBuilder);
+            ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(ps8Var, property3, f6);
+            if (!this.x) {
+                f7 = 0.0f;
+            } else {
+                f7 = 1.0f;
             }
+            ObjectAnimator ofFloat7 = ObjectAnimator.ofFloat(ps8Var, property2, f7);
+            if (!this.x) {
+                f8 = 0.0f;
+            } else {
+                f8 = 1.0f;
+            }
+            animatorSet3.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4, ofFloat5, ofFloat6, ofFloat7, ObjectAnimator.ofFloat(ps8Var, property3, f8));
+            this.r.addListener(new jb4(this));
+            this.r.setInterpolator(new OvershootInterpolator(1.02f));
+            this.r.start();
+        } else if (z5) {
+            ps8Var.setVisibility(0);
+            ps8Var.setAlpha(1.0f);
+            ps8Var.setScaleX(1.0f);
+            ps8Var.setScaleY(1.0f);
+            f49Var.setVisibility(4);
+            f49Var.setAlpha(0.0f);
+            f49Var.setScaleX(0.0f);
+            f49Var.setScaleY(0.0f);
+            textView2.setVisibility(4);
+            textView2.setAlpha(0.0f);
+            textView2.setScaleX(0.0f);
+            textView2.setScaleY(0.0f);
         } else {
-            textView.setText(stickerSetCovered.set.title);
-        }
-        TLRPC.StickerSet stickerSet = stickerSetCovered.set;
-        boolean z5 = stickerSet.emojis;
-        int i4 = stickerSet.count;
-        TextView textView2 = this.c;
-        if (z5) {
-            textView2.setText(fg6.G(i4, "EmojiCount", new Object[0]));
-        } else {
-            textView2.setText(fg6.G(i4, "Stickers", new Object[0]));
-        }
-        this.w = z;
-        if (this.a) {
-            boolean z6 = this.s;
-            u29 u29Var = this.d;
-            if (z6) {
-                u29Var.setVisibility(0);
-                if (!z3 && !yw6.d0(this.x).D0(stickerSetCovered.set.id, true)) {
-                    z4 = false;
-                } else {
-                    z4 = true;
-                }
-                this.r = z4;
-                TextView textView3 = this.e;
-                if (z2) {
-                    if (z4) {
-                        textView3.setVisibility(0);
-                    } else {
-                        u29Var.setVisibility(0);
-                    }
-                    AnimatorSet animatorSet2 = new AnimatorSet();
-                    this.h = animatorSet2;
-                    animatorSet2.setDuration(250L);
-                    AnimatorSet animatorSet3 = this.h;
-                    if (this.r) {
-                        f = 1.0f;
-                    } else {
-                        f = 0.0f;
-                    }
-                    float[] fArr = {f};
-                    Property property = View.ALPHA;
-                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textView3, property, fArr);
-                    if (this.r) {
-                        f2 = 1.0f;
-                    } else {
-                        f2 = 0.0f;
-                    }
-                    float[] fArr2 = {f2};
-                    Property property2 = View.SCALE_X;
-                    ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textView3, property2, fArr2);
-                    if (this.r) {
-                        f3 = 1.0f;
-                    } else {
-                        f3 = 0.0f;
-                    }
-                    float[] fArr3 = {f3};
-                    Property property3 = View.SCALE_Y;
-                    ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textView3, property3, fArr3);
-                    if (this.r) {
-                        f4 = 0.0f;
-                    } else {
-                        f4 = 1.0f;
-                    }
-                    ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(u29Var, property, f4);
-                    if (this.r) {
-                        f5 = 0.0f;
-                    } else {
-                        f5 = 1.0f;
-                    }
-                    ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(u29Var, property2, f5);
-                    if (!this.r) {
-                        f7 = 1.0f;
-                    }
-                    animatorSet3.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4, ofFloat5, ObjectAnimator.ofFloat(u29Var, property3, f7));
-                    this.h.addListener(new jb4(this));
-                    this.h.setInterpolator(new OvershootInterpolator(1.02f));
-                    this.h.start();
-                    return;
-                } else if (z4) {
-                    textView3.setVisibility(0);
-                    textView3.setAlpha(1.0f);
-                    textView3.setScaleX(1.0f);
-                    textView3.setScaleY(1.0f);
-                    u29Var.setVisibility(4);
-                    u29Var.setAlpha(0.0f);
-                    u29Var.setScaleX(0.0f);
-                    u29Var.setScaleY(0.0f);
-                    return;
-                } else {
-                    u29Var.setVisibility(0);
-                    u29Var.setAlpha(1.0f);
-                    u29Var.setScaleX(1.0f);
-                    u29Var.setScaleY(1.0f);
-                    textView3.setVisibility(4);
-                    textView3.setAlpha(0.0f);
-                    textView3.setScaleX(0.0f);
-                    textView3.setScaleY(0.0f);
-                    return;
-                }
+            ps8Var.setVisibility(8);
+            ps8Var.setAlpha(0.0f);
+            ps8Var.setScaleX(0.0f);
+            ps8Var.setScaleY(0.0f);
+            if (this.w) {
+                textView2.setVisibility(0);
+                textView2.setAlpha(1.0f);
+                textView2.setScaleX(1.0f);
+                textView2.setScaleY(1.0f);
+                f49Var.setVisibility(4);
+                f49Var.setAlpha(0.0f);
+                f49Var.setScaleX(0.0f);
+                f49Var.setScaleY(0.0f);
+                return;
             }
-            u29Var.setVisibility(8);
+            f49Var.setVisibility(0);
+            f49Var.setAlpha(1.0f);
+            f49Var.setScaleX(1.0f);
+            f49Var.setScaleY(1.0f);
+            textView2.setVisibility(4);
+            textView2.setAlpha(0.0f);
+            textView2.setScaleX(0.0f);
+            textView2.setScaleY(0.0f);
         }
-    }
-
-    public final void d(int i, CharSequence charSequence) {
-        this.G = charSequence;
-        this.H = i;
-        nvb nvbVar = this.J;
-        if (charSequence != null) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.G);
-            try {
-                spannableStringBuilder.setSpan(new lr4(svb.q6, nvbVar), 0, this.H, 33);
-                spannableStringBuilder.setSpan(new lr4(svb.Of, nvbVar), this.H, this.G.length(), 33);
-            } catch (Exception unused) {
-            }
-            this.c.setText(spannableStringBuilder);
-        }
-    }
-
-    public TLRPC.StickerSetCovered getStickerSet() {
-        return this.f;
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lb4.onDraw(android.graphics.Canvas):void");
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(nwb.Ci));
+        hashSet.add(Integer.valueOf(nwb.Di));
+        hashSet.add(Integer.valueOf(nwb.d7));
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == dv7.D0) {
+            long longValue = ((Long) objArr[0]).longValue();
+            Long l = this.F;
+            if (l != null && l.longValue() == longValue) {
+                this.F = null;
+                TLRPC.TL_stickerSetNoCovered tL_stickerSetNoCovered = new TLRPC.TL_stickerSetNoCovered();
+                tL_stickerSetNoCovered.set = ((TLRPC.TL_messages_stickerSet) objArr[1]).set;
+                a(tL_stickerSetNoCovered, this.y, this.G, true);
+            }
+        }
+    }
+
+    public lf0 getImageView() {
+        return this.e;
+    }
+
+    public TLRPC.StickerSetCovered getStickerSet() {
+        return this.s;
+    }
+
+    public TextView getTextView() {
+        return this.c;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.E) {
+            dv7.f(this.b).n(this, dv7.D0);
+            this.E = false;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.y) {
+            if (kh6.a0) {
+                M = 0.0f;
+            } else {
+                M = bm.M(71.0f);
+            }
+            float f = M;
+            float height = getHeight() - 1;
+            int width = getWidth();
+            if (kh6.a0) {
+                i = bm.M(71.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, height, width - i, getHeight() - 1, nwb.j0);
+        }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(60.0f), 1073741824));
-        if (this.a) {
-            int measuredWidth = this.d.getMeasuredWidth();
-            TextView textView = this.e;
-            int measuredWidth2 = textView.getMeasuredWidth();
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-            if (measuredWidth2 < measuredWidth) {
-                layoutParams.rightMargin = er8.g(measuredWidth, measuredWidth2, 2, ul.M(14.0f));
-            } else {
-                layoutParams.rightMargin = ul.M(14.0f);
-            }
-            measureChildWithMargins(this.b, i, measuredWidth, i2, 0);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(64.0f) + (this.y ? 1 : 0), 1073741824));
+        int measuredWidth = this.f.getMeasuredWidth();
+        TextView textView = this.h;
+        int measuredWidth2 = textView.getMeasuredWidth();
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        if (measuredWidth2 < measuredWidth) {
+            layoutParams.rightMargin = js8.g(measuredWidth, measuredWidth2, 2, bm.M(14.0f));
+        } else {
+            layoutParams.rightMargin = bm.M(14.0f);
         }
+        measureChildWithMargins(this.c, i, measuredWidth, i2, 0);
     }
 
     public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        if (this.a) {
-            this.s = true;
-            this.d.setOnClickListener(onClickListener);
-            this.e.setOnClickListener(onClickListener);
-        }
-    }
-
-    public void setNeedDivider(boolean z) {
-        this.n = z;
+        this.f.setOnClickListener(onClickListener);
+        this.h.setOnClickListener(onClickListener);
     }
 
     @Override
     public final void updateColors() {
-        u29 u29Var;
-        if (this.a && (u29Var = this.d) != null) {
-            int i = svb.Ci;
-            nvb nvbVar = this.J;
-            u29Var.setProgressColor(svb.w0(i, nvbVar));
-            int w0 = svb.w0(svb.Di, nvbVar);
-            int w02 = svb.w0(svb.Fi, nvbVar);
-            if (!this.K || this.L != w0 || this.M != w02) {
-                this.K = true;
-                this.L = w0;
-                this.M = w02;
-                u29Var.setBackground(jvb.e(w0, 14.0f));
+        f49 f49Var = this.f;
+        if (f49Var != null) {
+            f49Var.setProgressColor(nwb.x0(null, nwb.Ci, false));
+            try {
+                Drawable background = f49Var.getBackground();
+                if (background != null && background == this.H && (background instanceof RippleDrawable)) {
+                    RippleDrawable rippleDrawable = (RippleDrawable) background;
+                    if (rippleDrawable.getNumberOfLayers() > 0 && rippleDrawable.getId(0) != 16908334 && (rippleDrawable.getDrawable(0) instanceof ShapeDrawable)) {
+                        int x0 = nwb.x0(null, nwb.Di, false);
+                        ShapeDrawable shapeDrawable = (ShapeDrawable) rippleDrawable.getDrawable(0);
+                        if (shapeDrawable.getPaint().getColor() == x0 && this.a == nwb.I.o()) {
+                            return;
+                        }
+                        this.a = nwb.I.o();
+                        shapeDrawable.getPaint().setColor(x0);
+                        rippleDrawable.setColor(ColorStateList.valueOf(ewb.b(x0)));
+                        rippleDrawable.invalidateSelf();
+                        return;
+                    }
+                }
+            } catch (Exception e) {
+                mf4.g(e, true);
             }
-            u29Var.invalidate();
-        }
-        TextView textView = this.b;
-        if (textView != null) {
-            textView.invalidate();
-        }
-        TextView textView2 = this.c;
-        if (textView2 != null) {
-            textView2.invalidate();
+            int x02 = nwb.x0(null, nwb.Di, false);
+            nwb.x0(null, nwb.Fi, false);
+            f49Var.setBackground(ewb.e(x02, 14.0f));
+            this.H = f49Var.getBackground();
         }
     }
 }

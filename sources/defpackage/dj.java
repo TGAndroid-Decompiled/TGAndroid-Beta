@@ -1,7 +1,10 @@
 package defpackage;
-public final class dj extends ww7 {
+
+import android.widget.Button;
+import android.widget.TextView;
+public final class dj extends TextView {
     @Override
-    public final CharSequence d(int i) {
-        return fg6.G(i, "Minutes", new Object[0]);
+    public final CharSequence getAccessibilityClassName() {
+        return Button.class.getName();
     }
 }

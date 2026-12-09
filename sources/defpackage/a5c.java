@@ -1,18 +1,22 @@
 package defpackage;
-
-import android.view.ViewGroup;
-public final class a5c extends ViewGroup.MarginLayoutParams {
-    public int a;
-    public byte b;
-
-    public a5c(a5c a5cVar) {
-        super((ViewGroup.MarginLayoutParams) a5cVar);
-        this.a = 0;
-        this.a = a5cVar.a;
+public enum a5c extends g5c {
+    public a5c() {
+        super("BogusDoctype", 65);
     }
 
-    public a5c(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.a = 0;
+    @Override
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        char d = ul1Var.d();
+        b3c b3cVar = g5c.a;
+        if (d != '>') {
+            if (d != 65535) {
+                return;
+            }
+            q2cVar.j();
+            q2cVar.c = b3cVar;
+            return;
+        }
+        q2cVar.j();
+        q2cVar.c = b3cVar;
     }
 }

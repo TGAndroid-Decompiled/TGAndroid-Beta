@@ -55,7 +55,7 @@ public class RTCStats {
     }
 
     public String toString() {
-        StringBuilder r = xg4.r("{ timestampUs: ");
+        StringBuilder r = bh4.r("{ timestampUs: ");
         r.append(this.timestampUs);
         r.append(", type: ");
         r.append(this.type);

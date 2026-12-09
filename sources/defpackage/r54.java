@@ -1,43 +1,24 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class r54 {
-    public final v54 a;
-    public final byte[] b;
+import android.content.Context;
+import android.view.View;
+public final class r54 extends rgc {
+    public static final int b = 0;
 
-    public r54(v54 v54Var, byte[] bArr) {
-        if (v54Var != null) {
-            if (bArr != null) {
-                this.a = v54Var;
-                this.b = bArr;
-                return;
-            }
-            i8d.i("bytes is null");
-            throw null;
-        }
-        i8d.i("encoding is null");
-        throw null;
+    static {
+        rgc.h(new rgc());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof r54)) {
-            return false;
-        }
-        r54 r54Var = (r54) obj;
-        if (!this.a.equals(r54Var.a)) {
-            return false;
-        }
-        return Arrays.equals(this.b, r54Var.b);
+    @Override
+    public final void b(View view, sgc sgcVar, boolean z, bic bicVar, gic gicVar) {
+        s54 s54Var = (s54) view;
+        s54Var.n = (glc) sgcVar.H;
+        s54Var.r = sgcVar;
+        s54Var.b(sgcVar.A, false);
     }
 
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
-    }
-
-    public final String toString() {
-        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
+    @Override
+    public final View d(Context context, hf9 hf9Var, int i, iwb iwbVar) {
+        return new s54(context, iwbVar);
     }
 }

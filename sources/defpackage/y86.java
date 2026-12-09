@@ -1,9 +1,4 @@
 package defpackage;
-public final class y86 {
-    public int a;
-    public String b;
-    public String c;
-    public String d;
-    public int e;
-    public int f;
+public interface y86 extends a96 {
+    void b(b96 b96Var, r86 r86Var);
 }

@@ -1,24 +1,21 @@
 package defpackage;
+public final class qkc implements Runnable {
+    public final byte a;
+    public final rkc b;
+    public final String c;
+    public final boolean d;
+    public final boolean e;
 
-import android.text.TextUtils;
-import java.util.regex.Pattern;
-public final class qkc {
-    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
-    public static qkc c;
-    public final fje a;
-
-    public qkc(fje fjeVar) {
-        this.a = fjeVar;
+    public qkc(rkc rkcVar, String str, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = rkcVar;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
     }
 
-    public final boolean a(lb0 lb0Var) {
-        if (!TextUtils.isEmpty(lb0Var.c)) {
-            this.a.getClass();
-            if (lb0Var.f + lb0Var.e < (System.currentTimeMillis() / 1000) + 3600) {
-                return true;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qkc.run():void");
     }
 }

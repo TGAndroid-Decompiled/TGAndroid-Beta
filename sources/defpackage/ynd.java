@@ -1,6 +1,5 @@
 package defpackage;
-public final class ynd {
-    public int a;
-    public long b;
-    public Object c;
+
+import android.os.IInterface;
+public interface ynd extends IInterface {
 }

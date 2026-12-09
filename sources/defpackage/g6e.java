@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class g6e {
-    public static final so a = new so("AppDataSearch.LIGHTWEIGHT_API", new aw5((byte) 15), new Object());
+public final class g6e implements sy7 {
+    public static final g6e a = new Object();
+
+    static {
+        kwb.y(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, kwb.s(kwb.o(gmd.class, new zkd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

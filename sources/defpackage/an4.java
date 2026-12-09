@@ -1,12 +1,19 @@
 package defpackage;
-public final class an4 extends ar {
-    public static final an4 e;
+public final class an4 {
+    public byte a;
+    public byte b;
+    public byte c;
+    public byte d;
+    public byte e;
+    public byte f;
+    public float g;
+    public float h;
+    public short i;
+    public float j;
+    public float k;
+    public final bn4 l;
 
-    static {
-        int[] iArr = new int[32];
-        for (int i = 0; i < 32; i++) {
-            iArr[i] = 5;
-        }
-        e = new ar(iArr);
+    public an4(bn4 bn4Var) {
+        this.l = bn4Var;
     }
 }

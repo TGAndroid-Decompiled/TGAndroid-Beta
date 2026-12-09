@@ -1,24 +1,26 @@
 package defpackage;
-public final class u7d extends d6 {
-    public final w7d a;
+public final class u7d implements Runnable {
+    public final byte a;
+    public final x7d b;
 
-    public u7d(w7d w7dVar) {
-        this.a = w7dVar;
+    public u7d(x7d x7dVar, byte b) {
+        this.a = b;
+        this.b = x7dVar;
+    }
+
+    private final void a() {
+        x7d x7dVar = this.b;
+        x7dVar.g();
+        synchronized (x7dVar.a) {
+            if (x7dVar.u) {
+                return;
+            }
+            bm.g3(new u7d(x7dVar, (byte) 2), 1000L);
+        }
     }
 
     @Override
-    public final void b(int i) {
-        w7d w7dVar = this.a;
-        k97 k97Var = w7dVar.n;
-        if (i == -1) {
-            w7dVar.finishFragment();
-        } else if (i == 1) {
-            if (k97Var != null) {
-                k97Var.k.with_my_score = false;
-                w7dVar.showDialog(qla.B0(w7dVar.getParentActivity(), k97Var, null, false, w7dVar.h));
-            }
-        } else if (i == 2) {
-            w7d.a0(w7dVar.d, k97Var, w7dVar.getParentActivity(), w7dVar.r, w7dVar.e);
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u7d.run():void");
     }
 }

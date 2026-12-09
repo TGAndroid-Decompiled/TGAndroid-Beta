@@ -1,14 +1,84 @@
 package defpackage;
-public abstract class frd {
-    public static final eb4 a;
-    public static final eb4 b;
-    public static final eb4[] c;
 
-    static {
-        eb4 eb4Var = new eb4("CLIENT_TELEMETRY", 1L);
-        a = eb4Var;
-        eb4 eb4Var2 = new eb4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
-        b = eb4Var2;
-        c = new eb4[]{eb4Var, eb4Var2};
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
+public final class frd {
+    public final lod a;
+    public boolean b;
+    public long c;
+    public long d;
+
+    public frd(lod lodVar) {
+        if (lodVar != null) {
+            this.a = lodVar;
+        } else {
+            c9d.i("ticker");
+            throw null;
+        }
+    }
+
+    public final void a() {
+        if (!this.b) {
+            this.b = true;
+            this.d = this.a.a();
+            return;
+        }
+        bqb.d("This stopwatch is already running.");
+    }
+
+    public final String toString() {
+        long j;
+        TimeUnit timeUnit;
+        String str;
+        if (this.b) {
+            j = (this.a.a() - this.d) + this.c;
+        } else {
+            j = this.c;
+        }
+        int i = ((j / 86400000000000L) > 0L ? 1 : ((j / 86400000000000L) == 0L ? 0 : -1));
+        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
+        if (i > 0) {
+            timeUnit = TimeUnit.DAYS;
+        } else if (j / 3600000000000L > 0) {
+            timeUnit = TimeUnit.HOURS;
+        } else if (j / 60000000000L > 0) {
+            timeUnit = TimeUnit.MINUTES;
+        } else if (j / 1000000000 > 0) {
+            timeUnit = TimeUnit.SECONDS;
+        } else if (j / 1000000 > 0) {
+            timeUnit = TimeUnit.MILLISECONDS;
+        } else if (j / 1000 > 0) {
+            timeUnit = TimeUnit.MICROSECONDS;
+        } else {
+            timeUnit = timeUnit2;
+        }
+        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(j / timeUnit2.convert(1L, timeUnit)));
+        switch (ard.a[timeUnit.ordinal()]) {
+            case 1:
+                str = "ns";
+                break;
+            case 2:
+                str = "μs";
+                break;
+            case 3:
+                str = "ms";
+                break;
+            case 4:
+                str = "s";
+                break;
+            case 5:
+                str = "min";
+                break;
+            case 6:
+                str = "h";
+                break;
+            case 7:
+                str = "d";
+                break;
+            default:
+                pb5.i();
+                return null;
+        }
+        return bh4.y(format, " ", str);
     }
 }

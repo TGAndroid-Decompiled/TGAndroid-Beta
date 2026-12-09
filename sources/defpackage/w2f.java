@@ -1,17 +1,18 @@
 package defpackage;
-public final class w2f implements nx7 {
-    public static final w2f a = new Object();
 
-    static {
-        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 4)), 5)), 6)));
+import android.media.MediaFormat;
+import java.nio.ByteBuffer;
+import java.util.List;
+public abstract class w2f {
+    public static void a(MediaFormat mediaFormat, String str, int i) {
+        if (i != -1) {
+            mediaFormat.setInteger(str, i);
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
+    public static void b(MediaFormat mediaFormat, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            mediaFormat.setByteBuffer(op9.k(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
         }
-        throw new ClassCastException();
     }
 }

@@ -1,96 +1,296 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public final class rr2 {
-    public final Object a;
-    public final xb1 b;
-    public final qv4 c;
-    public final Object d;
-    public final Throwable e;
+import android.content.res.Resources;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public abstract class rr2 extends Drawable {
+    public final byte a;
+    public Object b;
 
-    public rr2(java.lang.Object r3, defpackage.xb1 r4, defpackage.qv4 r5, java.util.concurrent.CancellationException r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rr2.<init>(java.lang.Object, xb1, qv4, java.util.concurrent.CancellationException, int):void");
+    public rr2(View view) {
+        this.a = (byte) 0;
+        this.b = new Paint(1);
+        if (view != null) {
+            view.addOnAttachStateChangeListener(new id(this, (byte) 7));
+            if (view.isAttachedToWindow()) {
+                view.post(new ab2(this, (byte) 12));
+            }
+        }
     }
 
-    public static rr2 a(rr2 rr2Var, xb1 xb1Var, CancellationException cancellationException, int i) {
-        Object obj = rr2Var.a;
-        if ((i & 2) != 0) {
-            xb1Var = rr2Var.b;
+    @Override
+    public void applyTheme(Resources.Theme theme) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    drawable.applyTheme(theme);
+                    return;
+                }
+                return;
+            default:
+                super.applyTheme(theme);
+                return;
         }
-        xb1 xb1Var2 = xb1Var;
-        qv4 qv4Var = rr2Var.c;
-        Object obj2 = rr2Var.d;
-        CancellationException cancellationException2 = cancellationException;
-        if ((i & 16) != 0) {
-            cancellationException2 = rr2Var.e;
-        }
-        return new rr2(obj, xb1Var2, qv4Var, obj2, cancellationException2);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void clearColorFilter() {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    drawable.clearColorFilter();
+                    return;
+                } else {
+                    super.clearColorFilter();
+                    return;
+                }
+            default:
+                super.clearColorFilter();
+                return;
         }
-        if (!(obj instanceof rr2)) {
-            return false;
-        }
-        rr2 rr2Var = (rr2) obj;
-        if (dw5.a(this.a, rr2Var.a) && dw5.a(this.b, rr2Var.b) && dw5.a(this.c, rr2Var.c) && dw5.a(this.d, rr2Var.d) && dw5.a(this.e, rr2Var.e)) {
-            return true;
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4;
-        int i = 0;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+    @Override
+    public final Drawable getCurrent() {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    return drawable.getCurrent();
+                }
+                return super.getCurrent();
+            default:
+                return super.getCurrent();
         }
-        int i2 = hashCode * 31;
-        xb1 xb1Var = this.b;
-        if (xb1Var == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = xb1Var.hashCode();
-        }
-        int i3 = (i2 + hashCode2) * 31;
-        qv4 qv4Var = this.c;
-        if (qv4Var == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = qv4Var.hashCode();
-        }
-        int i4 = (i3 + hashCode3) * 31;
-        Object obj2 = this.d;
-        if (obj2 == null) {
-            hashCode4 = 0;
-        } else {
-            hashCode4 = obj2.hashCode();
-        }
-        int i5 = (i4 + hashCode4) * 31;
-        Throwable th = this.e;
-        if (th != null) {
-            i = th.hashCode();
-        }
-        return i5 + i;
     }
 
-    public final String toString() {
-        return "CompletedContinuation(result=" + this.a + ", cancelHandler=" + this.b + ", onCancellation=" + this.c + ", idempotentResume=" + this.d + ", cancelCause=" + this.e + ')';
+    @Override
+    public final int getMinimumHeight() {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    return drawable.getMinimumHeight();
+                }
+                return super.getMinimumHeight();
+            default:
+                return super.getMinimumHeight();
+        }
     }
 
-    public rr2(Object obj, xb1 xb1Var, qv4 qv4Var, Object obj2, Throwable th) {
-        this.a = obj;
-        this.b = xb1Var;
-        this.c = qv4Var;
-        this.d = obj2;
-        this.e = th;
+    @Override
+    public final int getMinimumWidth() {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    return drawable.getMinimumWidth();
+                }
+                return super.getMinimumWidth();
+            default:
+                return super.getMinimumWidth();
+        }
+    }
+
+    @Override
+    public int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final boolean getPadding(Rect rect) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    return drawable.getPadding(rect);
+                }
+                return super.getPadding(rect);
+            default:
+                return super.getPadding(rect);
+        }
+    }
+
+    @Override
+    public final int[] getState() {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    return drawable.getState();
+                }
+                return super.getState();
+            default:
+                return super.getState();
+        }
+    }
+
+    @Override
+    public final Region getTransparentRegion() {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    return drawable.getTransparentRegion();
+                }
+                return super.getTransparentRegion();
+            default:
+                return super.getTransparentRegion();
+        }
+    }
+
+    @Override
+    public final void jumpToCurrentState() {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    drawable.jumpToCurrentState();
+                    return;
+                }
+                return;
+            default:
+                super.jumpToCurrentState();
+                return;
+        }
+    }
+
+    @Override
+    public boolean onLevelChange(int i) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    return drawable.setLevel(i);
+                }
+                return super.onLevelChange(i);
+            default:
+                return super.onLevelChange(i);
+        }
+    }
+
+    @Override
+    public void setAlpha(int i) {
+        ((Paint) this.b).setAlpha(i);
+    }
+
+    @Override
+    public final void setChangingConfigurations(int i) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    drawable.setChangingConfigurations(i);
+                    return;
+                } else {
+                    super.setChangingConfigurations(i);
+                    return;
+                }
+            default:
+                super.setChangingConfigurations(i);
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(int i, PorterDuff.Mode mode) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    drawable.setColorFilter(i, mode);
+                    return;
+                } else {
+                    super.setColorFilter(i, mode);
+                    return;
+                }
+            default:
+                super.setColorFilter(i, mode);
+                return;
+        }
+    }
+
+    @Override
+    public final void setFilterBitmap(boolean z) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    drawable.setFilterBitmap(z);
+                    return;
+                }
+                return;
+            default:
+                super.setFilterBitmap(z);
+                return;
+        }
+    }
+
+    @Override
+    public final void setHotspot(float f, float f2) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    drawable.setHotspot(f, f2);
+                    return;
+                }
+                return;
+            default:
+                super.setHotspot(f, f2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    drawable.setHotspotBounds(i, i2, i3, i4);
+                    return;
+                }
+                return;
+            default:
+                super.setHotspotBounds(i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean setState(int[] iArr) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    return drawable.setState(iArr);
+                }
+                return super.setState(iArr);
+            default:
+                return super.setState(iArr);
+        }
+    }
+
+    public void a() {
+    }
+
+    public void b() {
+    }
+
+    @Override
+    public void setColorFilter(ColorFilter colorFilter) {
+        ((Paint) this.b).setColorFilter(colorFilter);
+    }
+
+    public rr2() {
+        this.a = (byte) 1;
     }
 }

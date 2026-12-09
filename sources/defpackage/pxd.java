@@ -1,13 +1,71 @@
 package defpackage;
-public abstract class pxd {
-    public static final eb4 a;
-    public static final eb4[] b;
+public final class pxd extends dff {
+    @Override
+    public final jxd a(p2e p2eVar) {
+        jxd jxdVar;
+        jxd jxdVar2 = jxd.d;
+        synchronized (p2eVar) {
+            jxdVar = p2eVar.b;
+            if (jxdVar != jxdVar2) {
+                p2eVar.b = jxdVar2;
+            }
+        }
+        return jxdVar;
+    }
 
-    static {
-        eb4 eb4Var = new eb4("wallet", 1L);
-        eb4 eb4Var2 = new eb4("wallet_biometric_auth_keys", 1L);
-        eb4 eb4Var3 = new eb4("wallet_payment_dynamic_update", 2L);
-        a = eb4Var3;
-        b = new eb4[]{eb4Var, eb4Var2, eb4Var3, new eb4("wallet_1p_initialize_buyflow", 1L), new eb4("wallet_warm_up_ui_process", 1L), new eb4("wallet_get_setup_wizard_intent", 4L), new eb4("wallet_get_payment_card_recognition_intent", 1L)};
+    @Override
+    public final rxd b(p2e p2eVar) {
+        rxd rxdVar;
+        rxd rxdVar2 = rxd.c;
+        synchronized (p2eVar) {
+            rxdVar = p2eVar.c;
+            if (rxdVar != rxdVar2) {
+                p2eVar.c = rxdVar2;
+            }
+        }
+        return rxdVar;
+    }
+
+    @Override
+    public final void c(rxd rxdVar, rxd rxdVar2) {
+        rxdVar.b = rxdVar2;
+    }
+
+    @Override
+    public final void d(rxd rxdVar, Thread thread) {
+        rxdVar.a = thread;
+    }
+
+    @Override
+    public final boolean e(p2e p2eVar, jxd jxdVar, jxd jxdVar2) {
+        synchronized (p2eVar) {
+            if (p2eVar.b == jxdVar) {
+                p2eVar.b = jxdVar2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    @Override
+    public final boolean f(xxd xxdVar, Object obj, Object obj2) {
+        synchronized (xxdVar) {
+            if (xxdVar.a == obj) {
+                xxdVar.a = obj2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    @Override
+    public final boolean g(xxd xxdVar, rxd rxdVar, rxd rxdVar2) {
+        synchronized (xxdVar) {
+            if (xxdVar.c == rxdVar) {
+                xxdVar.c = rxdVar2;
+                return true;
+            }
+            return false;
+        }
     }
 }

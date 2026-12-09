@@ -1,418 +1,194 @@
 package defpackage;
 
 import android.app.Activity;
-import android.app.Dialog;
+import android.app.AlertDialog;
+import android.app.DialogFragment;
+import android.app.FragmentManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.util.Pair;
-import android.util.SparseIntArray;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public abstract class l55 extends e {
-    public gs0 E;
-    public int F;
-    public l96 G;
-    public boolean H;
-    public boolean I;
-    public int J;
-    public int K;
-    public final Paint L;
-    public int M;
-    public boolean N;
-    public int O;
-    public int P;
-    public int Q;
-    public int R;
-    public final i55 a;
-    public final i55 b;
-    public ce9 c;
-    public Drawable d;
-    public t2b e;
-    public boolean f;
-    public boolean h;
-    public float n;
-    public int r;
-    public k55 s;
-    public float w;
-    public final Canvas x;
-    public float y;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.res.Resources;
+import android.util.Log;
+import android.util.TypedValue;
+import com.google.android.gms.common.api.GoogleApiActivity;
+public final class l55 extends m55 {
+    public static final Object d = new Object();
+    public static final l55 e = new Object();
+    public ae4 c;
 
-    public l55() {
-        super(null);
-        int i = svb.Ek;
-        int i2 = svb.Fk;
-        int i3 = svb.Gk;
-        int i4 = svb.Hk;
-        this.a = new i55(i, i2, i3, i4, null, (byte) 0);
-        i55 i55Var = new i55(i, i2, i3, i4, null, (byte) 1);
-        this.b = i55Var;
-        this.x = new Canvas(Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888));
-        this.F = -1;
-        this.H = true;
-        this.L = new Paint();
-        i55Var.n = true;
-        this.Q = -1;
-    }
-
-    @Override
-    public View createView(Context context) {
-        int i;
-        this.hasOwnBackground = true;
-        Rect rect = new Rect();
-        Drawable mutate = context.getDrawable(2131232752).mutate();
-        this.d = mutate;
-        int themedColor = getThemedColor(svb.h5);
-        this.P = themedColor;
-        mutate.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-        this.d.getPadding(rect);
-        fp5 fp5Var = this.parentLayout;
-        if (fp5Var != null && ((ActionBarLayout) fp5Var).T0) {
-            i = 0;
-        } else {
-            i = ul.m;
+    public static AlertDialog e(Activity activity, int i, pgd pgdVar, DialogInterface.OnCancelListener onCancelListener) {
+        AlertDialog.Builder builder = null;
+        if (i == 0) {
+            return null;
         }
-        this.J = i;
-        this.s = new k55(this, getParentActivity());
-        if (this.simpleActionBar == null) {
-            fp5 fp5Var2 = this.parentLayout;
-            if (fp5Var2 != null && ((ActionBarLayout) fp5Var2).T0) {
-                this.actionBar.setOccupyStatusBar(false);
-            }
-            this.actionBar.setAddToContainer(false);
+        TypedValue typedValue = new TypedValue();
+        activity.getTheme().resolveAttribute(16843529, typedValue, true);
+        if ("Theme.Dialog.Alert".equals(activity.getResources().getResourceEntryName(typedValue.resourceId))) {
+            builder = new AlertDialog.Builder(activity, 5);
         }
-        this.c = new ce9(context, null);
-        l96 l0 = l0(context);
-        this.G = l0;
-        this.c.setLayoutManager(l0);
-        l96 l96Var = this.G;
-        if (l96Var instanceof ah4) {
-            ((ah4) l96Var).R = true;
+        if (builder == null) {
+            builder = new AlertDialog.Builder(activity);
         }
-        ie9 k0 = k0();
-        this.c.setAdapter(k0);
-        boolean z = k0 instanceof hhc;
-        ce9 ce9Var = this.c;
-        if (z) {
-            d32 d32Var = new d32(this, (byte) 2);
-            int M = ul.M(12.0f);
-            float M2 = ul.M(16.0f);
-            ce9Var.getClass();
-            SparseIntArray sparseIntArray = new SparseIntArray();
-            Pair pair = new Pair(new r(ce9Var, d32Var, sparseIntArray, (byte) 3), new d32(sparseIntArray, (byte) 7));
-            ce9Var.A1((nkc) pair.first, (nkc) pair.second, M, M2, true);
-        } else {
-            ce9Var.setSections(true);
+        builder.setMessage(lgd.b(activity, i));
+        builder.setOnCancelListener(onCancelListener);
+        String c = lgd.c(activity, i);
+        if (c != null) {
+            builder.setPositiveButton(c, pgdVar);
         }
-        this.c.setClipToPadding(false);
-        this.c.j(new lq2(this, (byte) 16));
-        this.E = new gs0(context);
-        k55 k55Var = this.s;
-        t2b m0 = m0();
-        this.e = m0;
-        k55Var.addView(m0, n0f.c(-2.0f, -1));
-        this.s.addView(this.E, n0f.c(-2.0f, -1));
-        i0();
-        this.s.addView(p0());
-        this.fragmentView = this.s;
-        jp2 jp2Var = new jp2(this, (byte) 21);
-        ata ataVar = this.simpleActionBar;
-        if (ataVar != null) {
-            ataVar.setBackground(null);
-            this.simpleActionBar.setBackButtonImage(2131231246);
-            this.simpleActionBar.setActionBarMenuOnItemClick(jp2Var);
-            this.simpleActionBar.setForceSkipTouches(true);
-        } else {
-            this.actionBar.setBackground(null);
-            this.actionBar.setCastShadows(false);
-            this.actionBar.setBackButtonImage(2131231246);
-            this.actionBar.setActionBarMenuOnItemClick(jp2Var);
-            this.actionBar.setForceSkipTouches(true);
+        String a = lgd.a(activity, i);
+        if (a != null) {
+            builder.setTitle(a);
         }
-        x0();
-        return this.fragmentView;
+        Log.w("GoogleApiAvailability", op9.k(i, "Creating dialog for Google Play services availability issue. ConnectionResult="), new IllegalArgumentException());
+        return builder.create();
     }
 
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        return r7f.a(new x10(this, (byte) 7), svb.Ak, svb.Bk, svb.Ck, svb.Dk, svb.Ek, svb.Fk, svb.Gk, svb.Hk, svb.Ik, svb.Kk, svb.Lk, svb.Jk, svb.Ok);
-    }
-
-    public void h0() {
-        ce9 ce9Var = this.c;
-        if (ce9Var != null && this.G != null && this.Q >= 0) {
-            int i = this.R;
-            ce9Var.L(0);
-            this.G.g1(this.Q, i);
-            this.Q = -1;
-        }
-    }
-
-    public void i0() {
-        this.s.addView(this.c, n0f.c(-1.0f, -1));
-    }
-
-    @Override
-    public final boolean isActionBarCrossfadeEnabled() {
-        return false;
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        if (this.N && !svb.I.o()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return true;
-    }
-
-    public final void j0(String str, CharSequence charSequence, FrameLayout frameLayout, lp0 lp0Var) {
-        gs0 gs0Var = this.E;
-        FrameLayout frameLayout2 = (FrameLayout) gs0Var.e;
-        ((TextView) gs0Var.b).setText(str);
-        db6 db6Var = (db6) gs0Var.c;
-        db6Var.setText(charSequence);
-        db6Var.setMaxWidth(uk5.a(db6Var.getText(), db6Var.getPaint()));
-        FrameLayout frameLayout3 = (FrameLayout) gs0Var.d;
-        if (frameLayout != null) {
-            frameLayout3.removeAllViews();
-            frameLayout3.addView(frameLayout, n0f.e(-1, -2, 1));
-            frameLayout3.setClickable(frameLayout.isClickable());
-        } else {
-            frameLayout3.setClickable(false);
-        }
-        if (lp0Var != null) {
-            frameLayout2.removeAllViews();
-            frameLayout2.addView(lp0Var, n0f.e(-1, -2, 1));
-            frameLayout2.setClickable(lp0Var.isClickable());
-        } else {
-            frameLayout2.setClickable(false);
-        }
-        gs0Var.requestLayout();
-    }
-
-    public abstract ie9 k0();
-
-    public l96 l0(Context context) {
-        if (this.H) {
-            return new ah4((ul.M(68.0f) + this.J) - ul.M(16.0f), this.c);
-        }
-        return new l96();
-    }
-
-    public t2b m0() {
-        return new xb(getParentActivity(), (byte) 3);
-    }
-
-    public boolean n0() {
-        return !(this instanceof c7b);
-    }
-
-    public View o0(Context context) {
-        vb vbVar = new vb((byte) 14, (Activity) context, this);
-        vbVar.setTag(-33024);
-        return vbVar;
-    }
-
-    @Override
-    public final void onDialogDismiss(Dialog dialog) {
-        super.onDialogDismiss(dialog);
-        y0(false);
-    }
-
-    @Override
-    public void onInsets(int i, int i2, int i3, int i4) {
-        this.c.setPadding(0, 0, 0, i4);
-    }
-
-    @Override
-    public void onPause() {
-        super.onPause();
-        t2b t2bVar = this.e;
-        if (t2bVar != null) {
-            t2bVar.setPaused(true);
-        }
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        this.e.setPaused(false);
-    }
-
-    @Override
-    public final void onThemeColorsChanged() {
-        super.onThemeColorsChanged();
+    public static void h(Activity activity, AlertDialog alertDialog, String str, DialogInterface.OnCancelListener onCancelListener) {
         try {
-            int themedColor = getThemedColor(svb.h5);
-            Drawable drawable = this.d;
-            if (drawable != null && themedColor != this.P) {
-                this.P = themedColor;
-                drawable.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+            if (activity instanceof ts4) {
+                vt4 t = ((ts4) activity).t();
+                dob dobVar = new dob();
+                o5f.i(alertDialog, "Cannot display null dialog");
+                alertDialog.setOnCancelListener(null);
+                alertDialog.setOnDismissListener(null);
+                dobVar.B0 = alertDialog;
+                dobVar.C0 = onCancelListener;
+                dobVar.y0 = false;
+                dobVar.z0 = true;
+                t.getClass();
+                se0 se0Var = new se0(t);
+                se0Var.o = true;
+                se0Var.f(0, dobVar, str);
+                se0Var.e(false, true);
+                return;
             }
-            t2b t2bVar = this.e;
-            if (t2bVar != null && t2bVar.a != null && this.s != null) {
-                x0();
-            }
-        } catch (Exception e) {
-            if4.g(e, true);
+        } catch (NoClassDefFoundError unused) {
         }
-    }
-
-    public final FrameLayout p0() {
-        ata ataVar = this.simpleActionBar;
-        if (ataVar != null) {
-            return ataVar;
-        }
-        return this.actionBar;
-    }
-
-    public float q0() {
-        return 0.0f;
-    }
-
-    public View r0() {
-        return this.c;
+        FragmentManager fragmentManager = activity.getFragmentManager();
+        ?? dialogFragment = new DialogFragment();
+        o5f.i(alertDialog, "Cannot display null dialog");
+        alertDialog.setOnCancelListener(null);
+        alertDialog.setOnDismissListener(null);
+        dialogFragment.a = alertDialog;
+        dialogFragment.b = onCancelListener;
+        dialogFragment.show(fragmentManager, str);
     }
 
     @Override
-    public final Dialog showDialog(Dialog dialog) {
-        boolean z;
-        Dialog showDialog = super.showDialog(dialog);
-        if (showDialog != null) {
-            z = true;
+    public final Intent a(int i, Context context, String str) {
+        return super.a(i, context, str);
+    }
+
+    @Override
+    public final int b(Context context) {
+        return super.c(context, m55.a);
+    }
+
+    public final void d(GoogleApiActivity googleApiActivity, int i, GoogleApiActivity googleApiActivity2) {
+        AlertDialog e2 = e(googleApiActivity, i, new pgd(super.a(i, googleApiActivity, "d"), googleApiActivity, (byte) 0), googleApiActivity2);
+        if (e2 == null) {
+            return;
+        }
+        h(googleApiActivity, e2, "GooglePlayServicesErrorDialog", googleApiActivity2);
+    }
+
+    public final void f(Activity activity, z86 z86Var, int i, DialogInterface.OnCancelListener onCancelListener) {
+        AlertDialog e2 = e(activity, i, new pgd(super.a(i, activity, "d"), z86Var, (byte) 1), onCancelListener);
+        if (e2 == null) {
+            return;
+        }
+        h(activity, e2, "GooglePlayServicesErrorDialog", onCancelListener);
+    }
+
+    public final void g(Context context, int i, PendingIntent pendingIntent) {
+        String a;
+        String e2;
+        int i2;
+        Log.w("GoogleApiAvailability", bh4.n(i, "GMS core API Availability. ConnectionResult=", ", tag=null"), new IllegalArgumentException());
+        if (i == 18) {
+            new hgd(this, context).sendEmptyMessageDelayed(1, 120000L);
+        } else if (pendingIntent == null) {
+            if (i == 6) {
+                Log.w("GoogleApiAvailability", "Missing resolution for ConnectionResult.RESOLUTION_REQUIRED. Call GoogleApiAvailability#showErrorNotification(Context, ConnectionResult) instead.");
+            }
         } else {
-            z = false;
-        }
-        y0(z);
-        return showDialog;
-    }
-
-    public void u0() {
-        View view;
-        int i;
-        ce9 ce9Var = this.c;
-        if (ce9Var != null && ce9Var.getChildCount() > 0) {
-            int i2 = 0;
-            while (true) {
-                if (i2 < this.c.getChildCount()) {
-                    view = this.c.getChildAt(i2);
-                    this.c.getClass();
-                    i = RecyclerView.S(view);
-                    if (i >= 0 && view.getTop() < Integer.MAX_VALUE) {
-                        view.getTop();
-                        break;
-                    }
-                    i2++;
+            if (i == 6) {
+                a = lgd.f(context, "common_google_play_services_resolution_required_title");
+            } else {
+                a = lgd.a(context, i);
+            }
+            if (a == null) {
+                a = context.getResources().getString(2131689566);
+            }
+            if (i != 6 && i != 19) {
+                e2 = lgd.b(context, i);
+            } else {
+                e2 = lgd.e(context, "common_google_play_services_resolution_required_text", lgd.d(context));
+            }
+            Resources resources = context.getResources();
+            Object systemService = context.getSystemService("notification");
+            o5f.h(systemService);
+            NotificationManager notificationManager = (NotificationManager) systemService;
+            qv7 qv7Var = new qv7(context, null);
+            qv7Var.t = true;
+            qv7Var.f(16, true);
+            qv7Var.e = qv7.c(a);
+            lv7 lv7Var = new lv7((byte) 0);
+            lv7Var.f = qv7.c(e2);
+            qv7Var.i(lv7Var);
+            PackageManager packageManager = context.getPackageManager();
+            Boolean bool = nre.a;
+            if (bool == null) {
+                bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+                nre.a = bool;
+            }
+            int i3 = 17301642;
+            if (bool.booleanValue()) {
+                int i4 = context.getApplicationInfo().icon;
+                if (i4 != 0) {
+                    i3 = i4;
+                }
+                qv7Var.F.icon = i3;
+                qv7Var.j = 2;
+                if (nre.a(context)) {
+                    qv7Var.a(2131231014, pendingIntent, resources.getString(2131689574));
                 } else {
-                    view = null;
-                    i = -1;
-                    break;
+                    qv7Var.g = pendingIntent;
                 }
+            } else {
+                qv7Var.F.icon = 17301642;
+                qv7Var.k(resources.getString(2131689566));
+                qv7Var.F.when = System.currentTimeMillis();
+                qv7Var.g = pendingIntent;
+                qv7Var.d(e2);
             }
-            if (view != null) {
-                this.Q = i;
-                this.R = view.getTop();
-            }
-        }
-    }
-
-    public final Paint v0(float f, float f2) {
-        int measuredWidth = this.s.getMeasuredWidth();
-        int measuredHeight = this.s.getMeasuredHeight();
-        i55 i55Var = this.b;
-        i55Var.d(0, (-f) - ((this.s.getMeasuredWidth() * 0.1f) * this.n), 0, measuredWidth, -f2, measuredHeight);
-        return i55Var.f;
-    }
-
-    public final void w0() {
-        if (this.s.getMeasuredWidth() != 0 && this.s.getMeasuredHeight() != 0 && this.E != null) {
-            int measuredWidth = this.s.getMeasuredWidth();
-            int measuredHeight = this.s.getMeasuredHeight();
-            i55 i55Var = this.a;
-            i55Var.d(0, 0.0f, 0, measuredWidth, 0.0f, measuredHeight);
-            Canvas canvas = this.x;
-            canvas.save();
-            canvas.scale(100.0f / this.s.getMeasuredWidth(), 100.0f / this.s.getMeasuredHeight());
-            canvas.drawRect(0.0f, 0.0f, this.s.getMeasuredWidth(), this.s.getMeasuredHeight(), i55Var.f);
-            canvas.restore();
-        }
-    }
-
-    public final void x0() {
-        if (this.E != null) {
-            if (this.actionBar != null || this.simpleActionBar != null) {
-                this.L.setColor(getThemedColor(svb.h5));
-                if (this.actionBar != null) {
-                    int x0 = svb.x0(null, svb.Ik, false);
-                    if (x0 != this.O) {
-                        this.O = x0;
-                        this.actionBar.L(x0, false);
-                    }
-                    int o = qo2.o(x0, 60);
-                    a aVar = this.actionBar;
-                    if (aVar.q0 != o) {
-                        aVar.K(o, false);
-                    }
+            if (j5f.a()) {
+                o5f.k(j5f.a());
+                synchronized (d) {
                 }
-                this.e.a.g();
-                gs0 gs0Var = this.E;
-                if (gs0Var != null) {
-                    boolean z = this.N;
-                    TextView textView = (TextView) gs0Var.b;
-                    if (z) {
-                        int i = svb.G6;
-                        textView.setTextColor(svb.x0(null, i, false));
-                        ((db6) this.E.c).setTextColor(svb.x0(null, i, false));
-                        ((db6) this.E.c).setLinkTextColor(svb.x0(null, svb.Xc, false));
-                    } else {
-                        int i2 = svb.Ik;
-                        textView.setTextColor(svb.x0(null, i2, false));
-                        ((db6) this.E.c).setTextColor(svb.x0(null, i2, false));
-                        ((db6) this.E.c).setLinkTextColor(svb.x0(null, svb.Xc, false));
-                    }
+                NotificationChannel notificationChannel = notificationManager.getNotificationChannel("com.google.android.gms.availability");
+                String string = context.getResources().getString(2131689565);
+                if (notificationChannel == null) {
+                    notificationManager.createNotificationChannel(new NotificationChannel("com.google.android.gms.availability", string, 4));
+                } else if (!string.contentEquals(notificationChannel.getName())) {
+                    notificationChannel.setName(string);
+                    notificationManager.createNotificationChannel(notificationChannel);
                 }
-                w0();
+                qv7Var.y = "com.google.android.gms.availability";
             }
+            Notification b = qv7Var.b();
+            if (i != 1 && i != 2 && i != 3) {
+                i2 = 39789;
+            } else {
+                f65.a.set(false);
+                i2 = 10436;
+            }
+            notificationManager.notify(i2, b);
         }
-    }
-
-    public final void y0(boolean z) {
-        if (z != this.f) {
-            this.f = z;
-            this.e.setPaused(z);
-            this.s.invalidate();
-        }
-    }
-
-    public boolean z0() {
-        return this instanceof c7b;
-    }
-
-    public void s0(boolean z) {
-    }
-
-    public void t0(float f) {
     }
 }

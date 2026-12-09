@@ -1,22 +1,18 @@
 package defpackage;
-public final class cw9 {
-    public static final cw9 a;
-    public static final cw9 b;
-    public static final cw9[] c;
 
-    static {
-        ?? r0 = new Enum("FRONT", 0);
-        a = r0;
-        ?? r1 = new Enum("BACK", 1);
-        b = r1;
-        c = new cw9[]{r0, r1};
-    }
+import android.opengl.GLES20;
+public final class cw9 extends aw9 {
+    public final int e;
+    public final int f;
+    public final int g;
 
-    public static cw9 valueOf(String str) {
-        return (cw9) Enum.valueOf(cw9.class, str);
-    }
-
-    public static cw9[] values() {
-        return (cw9[]) c.clone();
+    public cw9() {
+        super("#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nuniform samplerExternalOES sTexture;\nuniform sampler2D hTexture;\nuniform vec2 sampleStepX;\nuniform vec2 sampleStepY;\nuniform float historyWeight;\nvoid main() {\n    vec3 current = texture2D(sTexture, vTextureCoord).rgb * 0.25;\n    current += (texture2D(sTexture, vTextureCoord + sampleStepX).rgb\n            + texture2D(sTexture, vTextureCoord - sampleStepX).rgb\n            + texture2D(sTexture, vTextureCoord + sampleStepY).rgb\n            + texture2D(sTexture, vTextureCoord - sampleStepY).rgb) * 0.125;\n    current += (texture2D(sTexture, vTextureCoord + sampleStepX + sampleStepY).rgb\n            + texture2D(sTexture, vTextureCoord + sampleStepX - sampleStepY).rgb\n            + texture2D(sTexture, vTextureCoord - sampleStepX + sampleStepY).rgb\n            + texture2D(sTexture, vTextureCoord - sampleStepX - sampleStepY).rgb) * 0.0625;\n    vec3 history = texture2D(hTexture, vScreenTextureCoord).rgb;\n    float difference = dot(abs(current - history), vec3(0.333333));\n    float motion = smoothstep(0.035, 0.18, difference);\n    float weight = mix(historyWeight, historyWeight * 0.65, motion);\n    gl_FragColor = vec4(mix(current, history, weight), 1.0);\n}\n", (byte) 0);
+        int glGetUniformLocation = GLES20.glGetUniformLocation(this.a, "hTexture");
+        this.e = GLES20.glGetUniformLocation(this.a, "sampleStepX");
+        this.f = GLES20.glGetUniformLocation(this.a, "sampleStepY");
+        this.g = GLES20.glGetUniformLocation(this.a, "historyWeight");
+        GLES20.glUseProgram(this.a);
+        GLES20.glUniform1i(glGetUniformLocation, 1);
     }
 }

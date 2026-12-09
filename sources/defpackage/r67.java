@@ -1,114 +1,76 @@
 package defpackage;
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import androidx.appcompat.view.menu.ListMenuItemView;
-import java.util.ArrayList;
-public final class r67 extends BaseAdapter {
-    public final u67 a;
-    public int b = -1;
-    public boolean c;
-    public final boolean d;
-    public final LayoutInflater e;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class r67 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
     public final int f;
+    public final KeyEvent.Callback g;
 
-    public r67(u67 u67Var, LayoutInflater layoutInflater, boolean z, int i) {
-        this.d = z;
-        this.e = layoutInflater;
-        this.a = u67Var;
+    public r67(KeyEvent.Callback callback, float f, float f2, float f3, float f4, int i, byte b) {
+        this.a = b;
+        this.g = callback;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
         this.f = i;
-        a();
     }
 
-    public final void a() {
-        u67 u67Var = this.a;
-        y67 y67Var = u67Var.v;
-        if (y67Var != null) {
-            u67Var.i();
-            ArrayList arrayList = u67Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((y67) arrayList.get(i)) == y67Var) {
-                    this.b = i;
-                    return;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.f;
+        float f = this.e;
+        float f2 = this.d;
+        float f3 = this.c;
+        float f4 = this.b;
+        KeyEvent.Callback callback = this.g;
+        switch (b) {
+            case 0:
+                w67 w67Var = (w67) callback;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                w67Var.y = floatValue;
+                float A = bh4.A(1.0f, f4, floatValue, f4);
+                v67 v67Var = w67Var.E;
+                v67Var.setScaleX(A);
+                v67Var.setScaleY(A);
+                v67Var.setTranslationX((1.0f - w67Var.y) * f3);
+                v67Var.setTranslationY((1.0f - w67Var.y) * f2);
+                int i2 = (int) ((1.0f - w67Var.y) * f);
+                w67Var.h.N(i2, i2);
+                float a = r2f.a((w67Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
+                w67Var.c.setAlpha((int) (a * 255.0f));
+                w67Var.d.setAlpha(a);
+                w67Var.e.setAlpha(a);
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = w67Var.f;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((1.0f - w67Var.y) * i);
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(a);
+                BitmapDrawable bitmapDrawable = w67Var.x;
+                if (bitmapDrawable != null) {
+                    bitmapDrawable.setAlpha((int) (w67Var.y * 255.0f));
                 }
-            }
+                w67Var.n.setAlpha(a);
+                return;
+            default:
+                z2d z2dVar = (z2d) callback;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                t63 t63Var = t63.h;
+                float interpolation = t63Var.getInterpolation(floatValue2);
+                float interpolation2 = t63Var.getInterpolation(Math.min(1.0f, (floatValue2 * 320.0f) / 120.0f));
+                z2dVar.d.setAlpha(((f3 - f4) * interpolation2) + f4);
+                z2dVar.f.setAlpha(((f - f2) * interpolation2) + f2);
+                FrameLayout frameLayout = z2dVar.e;
+                frameLayout.getLayoutParams().width = Math.round(((z2dVar.E - i) * interpolation) + i);
+                frameLayout.requestLayout();
+                return;
         }
-        this.b = -1;
-    }
-
-    @Override
-    public final y67 getItem(int i) {
-        ArrayList l;
-        boolean z = this.d;
-        u67 u67Var = this.a;
-        if (z) {
-            u67Var.i();
-            l = u67Var.j;
-        } else {
-            l = u67Var.l();
-        }
-        int i2 = this.b;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (y67) l.get(i);
-    }
-
-    @Override
-    public final int getCount() {
-        ArrayList l;
-        boolean z = this.d;
-        u67 u67Var = this.a;
-        if (z) {
-            u67Var.i();
-            l = u67Var.j;
-        } else {
-            l = u67Var.l();
-        }
-        if (this.b < 0) {
-            return l.size();
-        }
-        return l.size() - 1;
-    }
-
-    @Override
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        int i2;
-        boolean z = false;
-        if (view == null) {
-            view = this.e.inflate(this.f, viewGroup, false);
-        }
-        int i3 = getItem(i).b;
-        int i4 = i - 1;
-        if (i4 >= 0) {
-            i2 = getItem(i4).b;
-        } else {
-            i2 = i3;
-        }
-        ListMenuItemView listMenuItemView = (ListMenuItemView) view;
-        if (this.a.m() && i3 != i2) {
-            z = true;
-        }
-        listMenuItemView.setGroupDividerEnabled(z);
-        q77 q77Var = (q77) view;
-        if (this.c) {
-            listMenuItemView.setForceShowIcon(true);
-        }
-        q77Var.a(getItem(i));
-        return view;
-    }
-
-    @Override
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
     }
 }

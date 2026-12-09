@@ -1,151 +1,109 @@
 package defpackage;
+public abstract class vmd {
+    public static final int[] a = {4, 6, 6, 8, 8, 8, 8, 8, 8, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12};
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import com.google.android.gms.cast.CastDevice;
-import java.util.ArrayList;
-public final class vmd extends s07 {
-    public static final zi6 b = new zi6("MediaRouterCallback", null);
-    public final pld a;
-
-    public vmd(pld pldVar) {
-        r4f.h(pldVar);
-        this.a = pldVar;
-    }
-
-    @Override
-    public final void d(x07 x07Var) {
-        try {
-            pld pldVar = this.a;
-            String str = x07Var.c;
-            Bundle bundle = x07Var.s;
-            Parcel R = pldVar.R();
-            R.writeString(str);
-            ntd.c(R, bundle);
-            pldVar.V(R, 1);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "onRouteAdded", pld.class.getSimpleName());
-        }
-    }
-
-    @Override
-    public final void e(x07 x07Var) {
-        try {
-            pld pldVar = this.a;
-            String str = x07Var.c;
-            Bundle bundle = x07Var.s;
-            Parcel R = pldVar.R();
-            R.writeString(str);
-            ntd.c(R, bundle);
-            pldVar.V(R, 2);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "onRouteChanged", pld.class.getSimpleName());
-        }
-    }
-
-    @Override
-    public final void f(x07 x07Var) {
-        try {
-            pld pldVar = this.a;
-            String str = x07Var.c;
-            Bundle bundle = x07Var.s;
-            Parcel R = pldVar.R();
-            R.writeString(str);
-            ntd.c(R, bundle);
-            pldVar.V(R, 3);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "onRouteRemoved", pld.class.getSimpleName());
-        }
-    }
-
-    @Override
-    public final void h(z07 z07Var, x07 x07Var, int i) {
-        CastDevice b2;
-        String str;
-        CastDevice b3;
-        pld pldVar = this.a;
-        Integer valueOf = Integer.valueOf(i);
-        String str2 = x07Var.c;
-        zi6 zi6Var = b;
-        Log.i(zi6Var.a, zi6Var.d("onRouteSelected with reason = %d, routeId = %s", valueOf, str2));
-        if (x07Var.l != 1) {
-            return;
-        }
-        if (str2 != null) {
-            try {
-                if (str2.endsWith("-groupRoute") && (b2 = CastDevice.b(x07Var.s)) != null) {
-                    String str3 = b2.a;
-                    if (str3.startsWith("__cast_nearby__")) {
-                        str3 = str3.substring(16);
-                    }
-                    z07.b();
-                    ArrayList arrayList = z07.c().j;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        x07 x07Var2 = (x07) obj;
-                        str = x07Var2.c;
-                        if (str != null && !str.endsWith("-groupRoute") && (b3 = CastDevice.b(x07Var2.s)) != null) {
-                            String str4 = b3.a;
-                            if (str4.startsWith("__cast_nearby__")) {
-                                str4 = str4.substring(16);
-                            }
-                            if (TextUtils.equals(str4, str3)) {
-                                zi6Var.b("routeId is changed from %s to %s", str2, str);
-                                break;
-                            }
-                        }
-                    }
+    public static void a(al0 al0Var, int i, int i2) {
+        for (int i3 = 0; i3 < i2; i3 += 2) {
+            int i4 = i - i3;
+            int i5 = i4;
+            while (true) {
+                int i6 = i + i3;
+                if (i5 <= i6) {
+                    al0Var.c(i5, i4);
+                    al0Var.c(i5, i6);
+                    al0Var.c(i4, i5);
+                    al0Var.c(i6, i5);
+                    i5++;
                 }
-            } catch (RemoteException e) {
-                zi6Var.a(e, "Unable to call %s on %s.", "onRouteSelected", pld.class.getSimpleName());
-                return;
             }
         }
-        str = str2;
-        Parcel T = pldVar.T(pldVar.R(), 7);
-        int readInt = T.readInt();
-        T.recycle();
-        Bundle bundle = x07Var.s;
-        if (readInt >= 220400000) {
-            Parcel R = pldVar.R();
-            R.writeString(str);
-            R.writeString(str2);
-            ntd.c(R, bundle);
-            pldVar.V(R, 8);
-            return;
-        }
-        Parcel R2 = pldVar.R();
-        R2.writeString(str);
-        ntd.c(R2, bundle);
-        pldVar.V(R2, 4);
+        int i7 = i - i2;
+        al0Var.c(i7, i7);
+        int i8 = i7 + 1;
+        al0Var.c(i8, i7);
+        al0Var.c(i7, i8);
+        int i9 = i + i2;
+        al0Var.c(i9, i7);
+        al0Var.c(i9, i8);
+        al0Var.c(i9, i9 - 1);
     }
 
-    @Override
-    public final void j(z07 z07Var, x07 x07Var, int i) {
-        Integer valueOf = Integer.valueOf(i);
-        String str = x07Var.c;
-        zi6 zi6Var = b;
-        Log.i(zi6Var.a, zi6Var.d("onRouteUnselected with reason = %d, routeId = %s", valueOf, str));
-        if (x07Var.l != 1) {
-            zi6Var.b("skip route unselection for non-cast route", new Object[0]);
-            return;
+    public static zk0 b(zk0 zk0Var, int i, int i2) {
+        ny4 ny4Var;
+        int i3;
+        int i4 = zk0Var.b / i2;
+        if (i2 != 4) {
+            if (i2 != 6) {
+                if (i2 != 8) {
+                    if (i2 != 10) {
+                        if (i2 == 12) {
+                            ny4Var = ny4.h;
+                        } else {
+                            jh6.j(op9.k(i2, "Unsupported word size "));
+                            return null;
+                        }
+                    } else {
+                        ny4Var = ny4.i;
+                    }
+                } else {
+                    ny4Var = ny4.m;
+                }
+            } else {
+                ny4Var = ny4.j;
+            }
+        } else {
+            ny4Var = ny4.k;
         }
-        try {
-            pld pldVar = this.a;
-            Bundle bundle = x07Var.s;
-            Parcel R = pldVar.R();
-            R.writeString(str);
-            ntd.c(R, bundle);
-            R.writeInt(i);
-            pldVar.V(R, 6);
-        } catch (RemoteException e) {
-            zi6Var.a(e, "Unable to call %s on %s.", "onRouteUnselected", pld.class.getSimpleName());
+        dq4 dq4Var = new dq4(ny4Var);
+        int i5 = i / i2;
+        int[] iArr = new int[i5];
+        int i6 = zk0Var.b / i2;
+        for (int i7 = 0; i7 < i6; i7++) {
+            int i8 = 0;
+            for (int i9 = 0; i9 < i2; i9++) {
+                if (zk0Var.d((i7 * i2) + i9)) {
+                    i3 = 1 << ((i2 - i9) - 1);
+                } else {
+                    i3 = 0;
+                }
+                i8 |= i3;
+            }
+            iArr[i7] = i8;
         }
+        dq4Var.g(iArr, i5 - i4);
+        zk0 zk0Var2 = new zk0();
+        zk0Var2.b(0, i % i2);
+        for (int i10 = 0; i10 < i5; i10++) {
+            zk0Var2.b(iArr[i10], i2);
+        }
+        return zk0Var2;
+    }
+
+    public static zk0 c(zk0 zk0Var, int i) {
+        zk0 zk0Var2 = new zk0();
+        int i2 = zk0Var.b;
+        int i3 = (1 << i) - 2;
+        int i4 = 0;
+        while (i4 < i2) {
+            int i5 = 0;
+            for (int i6 = 0; i6 < i; i6++) {
+                int i7 = i4 + i6;
+                if (i7 >= i2 || zk0Var.d(i7)) {
+                    i5 |= 1 << ((i - 1) - i6);
+                }
+            }
+            int i8 = i5 & i3;
+            if (i8 == i3) {
+                zk0Var2.b(i8, i);
+            } else if (i8 == 0) {
+                zk0Var2.b(i5 | 1, i);
+            } else {
+                zk0Var2.b(i5, i);
+                i4 += i;
+            }
+            i4--;
+            i4 += i;
+        }
+        return zk0Var2;
     }
 }

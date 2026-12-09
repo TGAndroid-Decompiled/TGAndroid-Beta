@@ -1,15 +1,6 @@
 package defpackage;
+public interface pr {
+    void s(int i);
 
-import android.text.StaticLayout;
-import android.widget.TextView;
-public final class pr extends or {
-    @Override
-    public void a(StaticLayout.Builder builder, TextView textView) {
-        builder.setTextDirection(textView.getTextDirectionHeuristic());
-    }
-
-    @Override
-    public boolean b(TextView textView) {
-        return textView.isHorizontallyScrollable();
-    }
+    void v(int i);
 }

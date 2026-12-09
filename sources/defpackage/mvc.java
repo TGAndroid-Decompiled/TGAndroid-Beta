@@ -1,104 +1,120 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-public final class mvc implements mkc {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class mvc extends AnimatorListenerAdapter {
     public final byte a;
-    public final svc b;
+    public final Object b;
 
-    public mvc(svc svcVar, byte b) {
+    public mvc(Object obj, byte b) {
         this.a = b;
-        this.b = svcVar;
+        this.b = obj;
     }
 
     @Override
-    public final void a(Object obj) {
-        vvc vvcVar;
-        String str;
-        int I0;
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        int i2;
         byte b = this.a;
-        svc svcVar = this.b;
+        int i3 = 4;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                String str2 = (String) obj;
-                if (svcVar.c == 3 && (vvcVar = svcVar.h) != null) {
-                    vvcVar.setBusy(false);
-                    if (str2 != null && !str2.trim().isEmpty()) {
-                        svcVar.n = str2;
-                        svcVar.h.r(str2);
+                ovc ovcVar = (ovc) obj;
+                AnimatorSet animatorSet = ovcVar.R;
+                ovcVar.K = false;
+                ovcVar.U.e = false;
+                if (ovcVar.V && animatorSet != null) {
+                    animatorSet.cancel();
+                    animatorSet.start();
+                }
+                ovcVar.c();
+                return;
+            case 1:
+                ((wvc) obj).e.setVisibility(8);
+                return;
+            case 2:
+                ((txc) obj).f();
+                return;
+            case 3:
+                ozc ozcVar = (ozc) obj;
+                if (ozcVar.S0 == animator) {
+                    ozcVar.S0 = null;
+                    return;
+                }
+                return;
+            case 4:
+                mzc mzcVar = (mzc) obj;
+                mzcVar.n = false;
+                mzcVar.r = null;
+                mzcVar.c.setLayerType(0, null);
+                return;
+            case 5:
+                vzc vzcVar = (vzc) obj;
+                vzcVar.O = 0.0f;
+                vzcVar.P = 0.0f;
+                vzcVar.c0 = null;
+                return;
+            case 6:
+                v0d v0dVar = (v0d) obj;
+                v0dVar.J = null;
+                v0dVar.j0 = 1.0f;
+                v0dVar.i0 = 0.0f;
+                v0dVar.h0 = 0.0f;
+                v0dVar.b();
+                return;
+            case 7:
+                i2d i2dVar = (i2d) obj;
+                EditTextBoldCursor editTextBoldCursor = i2dVar.b;
+                if (i2dVar.s == animator) {
+                    i2dVar.s = null;
+                    View view = i2dVar.a;
+                    if (i2dVar.E) {
+                        i = 4;
+                    } else {
+                        i = 0;
+                    }
+                    view.setVisibility(i);
+                    if (i2dVar.E) {
+                        i3 = 0;
+                    }
+                    editTextBoldCursor.setVisibility(i3);
+                    if (i2dVar.E && !i2dVar.F) {
+                        editTextBoldCursor.requestFocus();
+                        bm.H3(editTextBoldCursor);
                         return;
                     }
                     return;
                 }
                 return;
-            default:
-                if (!svcVar.n.trim().isEmpty()) {
-                    c cVar = svcVar.b;
-                    String trim = svcVar.n.trim();
-                    if (!trim.isEmpty() && svcVar.h != null) {
-                        ul.r(svcVar.m0);
-                        ul.r(svcVar.l0);
-                        Drawable drawable = null;
-                        if (kbf.a == svcVar) {
-                            kbf.a = null;
-                        }
-                        jq3 jq3Var = svcVar.f;
-                        if (jq3Var != null) {
-                            jq3Var.c();
-                            svcVar.f = null;
-                        }
-                        zo3 zo3Var = svcVar.d;
-                        if (zo3Var != null) {
-                            zo3Var.d();
-                            svcVar.d = null;
-                        }
-                        svcVar.e = null;
-                        svcVar.c = (byte) 3;
-                        if4.b("VoiceLive: review: voice paused, restyling " + trim.length() + " chars");
-                        svcVar.h.setListening(false);
-                        cVar.e();
-                        if (svcVar.H == null) {
-                            svcVar.H = trim;
-                        }
-                        vvc vvcVar2 = svcVar.h;
-                        boolean z = obj instanceof fo3;
-                        if (z) {
-                            str = ((fo3) obj).a();
-                        } else {
-                            str = null;
-                        }
-                        vvcVar2.setStyleLabel(str);
-                        vvc vvcVar3 = svcVar.h;
-                        ChatActivityEnterView chatActivityEnterView = cVar.a;
-                        if (z) {
-                            fo3 fo3Var = (fo3) obj;
-                            long j = fo3Var.b;
-                            if (j != 0) {
-                                drawable = jm.m(chatActivityEnterView.R, j, null, 2);
-                            } else if (fo3Var.d) {
-                                drawable = new rc(chatActivityEnterView.getContext());
-                                if (svb.I.o()) {
-                                    I0 = -1;
-                                } else {
-                                    int i = svb.G6;
-                                    int i2 = ChatActivityEnterView.W7;
-                                    I0 = chatActivityEnterView.I0(i);
-                                }
-                                drawable.setColorFilter(new PorterDuffColorFilter(I0, PorterDuff.Mode.SRC_IN));
-                            }
-                        }
-                        vvcVar3.setStyleIcon(drawable);
-                        svcVar.h.setReview(true);
-                        svcVar.h.setBusy(true);
-                        cVar.f(obj, svcVar.H, new mvc(svcVar, (byte) 0));
-                        ul.f3(svcVar.I, 400L);
-                        return;
-                    }
-                    return;
+            case 8:
+                z2d z2dVar = (z2d) obj;
+                z2dVar.n = null;
+                v0d v0dVar2 = z2dVar.d;
+                if (z2dVar.x) {
+                    i2 = 4;
+                } else {
+                    i2 = 0;
                 }
+                v0dVar2.setVisibility(i2);
+                TextView textView = z2dVar.f;
+                if (z2dVar.y) {
+                    i3 = 0;
+                }
+                textView.setVisibility(i3);
+                return;
+            case 9:
+                ((p7d) obj).f0 = null;
+                return;
+            case 10:
+                ((q8d) ((pv) obj).b).c.setVisibility(4);
+                return;
+            default:
+                ((wcd) obj).L = null;
                 return;
         }
     }

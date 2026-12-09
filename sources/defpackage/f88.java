@@ -1,57 +1,71 @@
 package defpackage;
 
-import android.graphics.Path;
-import java.util.ArrayList;
-public final class f88 {
-    private Path a = new Path();
-    public float b = -1.0f;
-    public final ArrayList c = new ArrayList();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class f88 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final w88 c;
 
-    public final void a(String str, float f) {
-        try {
-            ?? obj = new Object();
-            obj.a = new ArrayList();
-            obj.b = f * 1.0f;
-            String[] split = str.split(" ");
-            int i = 0;
-            while (i < split.length) {
-                char charAt = split[i].charAt(0);
-                if (charAt != 'C') {
-                    if (charAt != 'L') {
-                        if (charAt == 'M') {
-                            ?? obj2 = new Object();
-                            obj2.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                            i += 2;
-                            obj2.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                            obj.a.add(obj2);
-                        }
-                    } else {
-                        ?? obj3 = new Object();
-                        obj3.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                        i += 2;
-                        obj3.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                        obj.a.add(obj3);
-                    }
-                } else {
-                    ?? obj4 = new Object();
-                    obj4.c = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    obj4.d = (Float.parseFloat(split[i + 2]) - 28.0f) * 0.293f;
-                    obj4.e = (Float.parseFloat(split[i + 3]) - 26.0f) * 0.293f;
-                    obj4.f = (Float.parseFloat(split[i + 4]) - 28.0f) * 0.293f;
-                    obj4.a = (Float.parseFloat(split[i + 5]) - 26.0f) * 0.293f;
-                    i += 6;
-                    obj4.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    obj.a.add(obj4);
+    public f88(w88 w88Var, boolean z, byte b) {
+        this.a = b;
+        this.c = w88Var;
+        this.b = z;
+    }
+
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        w88 w88Var = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = w88Var.N;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    w88Var.N = null;
+                    return;
                 }
-                i++;
-            }
-            this.c.add(obj);
-        } catch (Exception e) {
-            if4.g(e, true);
+                return;
+            default:
+                AnimatorSet animatorSet2 = w88Var.N;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    w88Var.N = null;
+                    return;
+                }
+                return;
         }
     }
 
-    public final void b(android.graphics.Canvas r20, android.graphics.Paint r21, float r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f88.b(android.graphics.Canvas, android.graphics.Paint, float):void");
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        w88 w88Var = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = w88Var.N;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        w88Var.O.setVisibility(4);
+                        return;
+                    } else {
+                        w88Var.M.getContentView().setVisibility(4);
+                        return;
+                    }
+                }
+                return;
+            default:
+                AnimatorSet animatorSet2 = w88Var.N;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        w88Var.Q.setVisibility(4);
+                        return;
+                    } else {
+                        w88Var.P.setVisibility(4);
+                        return;
+                    }
+                }
+                return;
+        }
     }
 }

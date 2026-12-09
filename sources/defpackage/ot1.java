@@ -1,13 +1,8 @@
 package defpackage;
-public final class ot1 implements zj7 {
-    public final gw1 a;
+public final class ot1 {
+    public final kw1 a;
 
-    public ot1(gw1 gw1Var) {
-        this.a = gw1Var;
-    }
-
-    @Override
-    public final void a(int i) {
-        this.a.l8(i);
+    public ot1(kw1 kw1Var) {
+        this.a = kw1Var;
     }
 }

@@ -1,86 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewGroup;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public class rn3 extends be9 {
-    public final Context c;
-    public final int d;
-    public final boolean e;
-    public final boolean f;
-    public final nvb h;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class rn3 implements xn3, xe9 {
+    public final zn3 a;
 
-    public rn3(int i, nvb nvbVar, Context context, boolean z, boolean z2) {
-        this.e = z;
-        this.c = context;
-        this.d = i;
-        this.f = z2;
-        this.h = nvbVar;
+    public rn3(zn3 zn3Var) {
+        this.a = zn3Var;
     }
 
     @Override
-    public final boolean D(ef9 ef9Var) {
-        return true;
+    public final void a(wn6 wn6Var, ArrayList arrayList) {
+        zn3 zn3Var = this.a;
+        int i = zn3Var.t0;
+        zn3Var.u0 = arrayList;
+        zn3Var.y0 = wn6Var;
+        for (int i2 = 0; i2 < zn3Var.u0.size(); i2++) {
+            yn3 yn3Var = (yn3) zn3Var.u0.get(i2);
+            TLObject tLObject = yn3Var.a;
+            if (tLObject instanceof TLRPC.User) {
+                xi7.s1(i).j4((TLRPC.User) yn3Var.a, true, false);
+            } else if (tLObject instanceof TLRPC.Chat) {
+                xi7.s1(i).b4((TLRPC.Chat) yn3Var.a, true);
+            } else if (tLObject instanceof TLRPC.EncryptedChat) {
+                xi7.s1(i).g4((TLRPC.EncryptedChat) yn3Var.a, true);
+            }
+        }
+        zn3Var.G(null);
+        zn3Var.f();
     }
 
     @Override
-    public final int b() {
-        return yw6.d0(this.d).j1.size();
-    }
-
-    @Override
-    public void t(ef9 ef9Var, int i) {
-        TLRPC.Chat chat;
-        String str;
-        ok5 ok5Var = (ok5) ef9Var.a;
-        int i2 = this.d;
-        TLRPC.TL_topPeer tL_topPeer = (TLRPC.TL_topPeer) yw6.d0(i2).j1.get(i);
-        new TLRPC.TL_dialog();
-        TLRPC.Peer peer = tL_topPeer.peer;
-        long j = peer.user_id;
-        TLRPC.User user = null;
-        if (j != 0) {
-            user = qh7.s1(i2).X1(Long.valueOf(tL_topPeer.peer.user_id));
-            chat = null;
-        } else {
-            long j2 = peer.channel_id;
-            if (j2 != 0) {
-                j = -j2;
-                chat = qh7.s1(i2).M0(Long.valueOf(tL_topPeer.peer.channel_id));
-            } else {
-                long j3 = peer.chat_id;
-                if (j3 != 0) {
-                    j = -j3;
-                    chat = qh7.s1(i2).M0(Long.valueOf(tL_topPeer.peer.chat_id));
-                } else {
-                    j = 0;
-                    chat = null;
+    public final boolean d(int i, View view) {
+        TLRPC.User X1;
+        kl3 kl3Var = this.a.V;
+        if (kl3Var != null) {
+            Long l = (Long) view.getTag();
+            long longValue = l.longValue();
+            bm3 bm3Var = kl3Var.a;
+            if (bm3Var.getParentActivity() != null && (X1 = bm3Var.getMessagesController().X1(l)) != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(bm3Var.getParentActivity());
+                String M0 = kh6.M0(2131752192, null);
+                de deVar = alertDialog$Builder.a;
+                deVar.S = M0;
+                deVar.U = bm.V2(kh6.a0("ChatHintsDeleteAlert", null, 2131752193, sx2.m(0, X1.first_name, X1.last_name)));
+                alertDialog$Builder.j(kh6.M0(2131744445, null), new q12(kl3Var, longValue, (byte) 2));
+                alertDialog$Builder.g(kh6.M0(2131752563, null), null);
+                bm3Var.showDialog(deVar);
+                TextView textView = (TextView) deVar.d(-1);
+                if (textView != null) {
+                    lxb.X(textView, nwb.q7, bm3Var.getResourceProvider());
                 }
             }
         }
-        ok5Var.setTag(Long.valueOf(j));
-        if (user != null) {
-            str = ijc.k(user, true);
-        } else if (chat != null) {
-            if (chat.monoforum) {
-                str = vr4.j(i2, chat, false);
-            } else {
-                str = chat.title;
-            }
-        } else {
-            str = "";
-        }
-        ok5Var.a(j, true, str);
-    }
-
-    @Override
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        ok5 ok5Var = new ok5(this.h, this.c, this.e);
-        if (this.f && !ok5Var.y) {
-            ok5Var.y = true;
-            yt7.f(ok5Var.h).h(ok5Var, yt7.l3, new cm3(ok5Var, (byte) 17));
-        }
-        ok5Var.setLayoutParams(new qe9(ul.M(80.0f), ul.M(86.0f)));
-        return new ef9(ok5Var);
+        return true;
     }
 }

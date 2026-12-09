@@ -1,31 +1,39 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class xf2 implements ValueAnimator.AnimatorUpdateListener {
-    public boolean a = false;
-    public final nyb b;
-    public final float c;
-    public final boolean d;
-    public final jg2 e;
+import org.telegram.tgnet.tl.TL_stories;
+public final class xf2 implements glc {
+    public final byte a;
+    public final ng2 b;
 
-    public xf2(jg2 jg2Var, nyb nybVar, float f, boolean z) {
-        this.e = jg2Var;
-        this.b = nybVar;
-        this.c = f;
-        this.d = z;
+    public xf2(ng2 ng2Var, byte b) {
+        this.a = b;
+        this.b = ng2Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        jg2 jg2Var = this.e;
-        jg2Var.H1 = floatValue;
-        if (!this.d) {
-            floatValue = 1.0f - floatValue;
-        }
-        this.b.setRadius(this.c * floatValue);
-        if (!this.a && jg2Var.H1 > 0.5f) {
-            this.a = true;
+    public final void a(Object obj) {
+        byte b = this.a;
+        ng2 ng2Var = this.b;
+        switch (b) {
+            case 0:
+                ng2Var.U1 = (TL_stories.TL_premium_boostsStatus) obj;
+                ng2Var.T1 = true;
+                ng2Var.P0(true);
+                ng2Var.S1 = false;
+                return;
+            default:
+                hi1 hi1Var = (hi1) obj;
+                if (ng2Var.getContext() != null) {
+                    kw1 kw1Var = ng2Var.q1;
+                    fa6 fa6Var = new fa6(22, ng2Var.a, ng2Var.H0, ng2Var.getContext(), kw1Var);
+                    fa6Var.m1(hi1Var);
+                    fa6Var.l1(ng2Var.U1, true);
+                    fa6Var.n1(ng2Var.q1.a());
+                    fa6Var.H2 = new wf2(ng2Var, (byte) 2);
+                    fa6Var.show();
+                    return;
+                }
+                return;
         }
     }
 }

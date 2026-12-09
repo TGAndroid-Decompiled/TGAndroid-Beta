@@ -1,141 +1,131 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Outline;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.os.Build;
-public final class jm0 extends z1e {
-    public final float a = ul.O(0.55f);
-    public final Outline b = new Outline();
-    public final Rect c = new Rect();
-    public final RenderNode d;
-    public final RenderNode e;
-    public final Paint f;
-    public kb6 g;
-    public boolean h;
-    public boolean i;
-    public final RectF j;
-    public final lm0 k;
+public class jm0 implements im0 {
+    public final iwb a;
+    public final int b;
+    public final float c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
 
-    public jm0(lm0 lm0Var) {
-        this.k = lm0Var;
-        RenderNode renderNode = new RenderNode("BlurredNode");
-        this.d = renderNode;
-        this.e = new RenderNode("BlurredFill");
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.h = true;
-        this.i = true;
-        this.j = new RectF();
-        renderNode.setClipToOutline(true);
-        renderNode.setClipToBounds(true);
-        paint.setColor(0);
+    public jm0(iwb iwbVar, int i, float f) {
+        this.n = -1;
+        this.r = lxb.b;
+        this.a = iwbVar;
+        this.b = i;
+        this.c = f;
+        d();
     }
 
     @Override
+    public int C0() {
+        a();
+        if (b() && Color.alpha(nwb.w0(this.n, this.a)) != 0) {
+            return 0;
+        }
+        return this.h;
+    }
+
+    @Override
+    public int E1() {
+        a();
+        if (b()) {
+            return nwb.w0(nwb.xa, this.a);
+        }
+        return this.e;
+    }
+
+    @Override
+    public final float G0() {
+        if (b()) {
+            return bm.O(1.0f);
+        }
+        return -1.0f;
+    }
+
+    @Override
+    public final float I0() {
+        if (b()) {
+            return bm.O(2.25f);
+        }
+        return -1.0f;
+    }
+
+    @Override
+    public int U() {
+        a();
+        if (b() && Color.alpha(nwb.w0(this.n, this.a)) != 0) {
+            return 0;
+        }
+        return this.f;
+    }
+
+    @Override
+    public int Z1() {
+        a();
+        return this.d;
+    }
+
     public final void a() {
-        this.d.discardDisplayList();
-        this.e.discardDisplayList();
-        this.h = true;
+        if (this.r != lxb.b) {
+            d();
+        }
     }
 
-    @Override
-    public final void b(Canvas canvas, l35 l35Var) {
-        lm0 lm0Var = this.k;
-        km0 km0Var = lm0Var.T;
-        if (!this.d.hasDisplayList() || this.h) {
-            e();
+    public final boolean b() {
+        if (this.n >= 0 && nwb.i1(this.a)) {
+            return true;
         }
-        int r1 = svb.r1(this.d.getAlpha() * lm0Var.Z, lm0Var.x);
-        int alpha = Color.alpha(r1);
-        Paint paint = this.f;
-        if (alpha != 0) {
-            paint.setShadowLayer(lm0Var.W, lm0Var.X, lm0Var.Y, r1);
-            km0Var.d(canvas, paint, lm0Var.V);
-        }
-        int r12 = svb.r1(this.d.getAlpha() * lm0Var.Z, lm0Var.G);
-        if (Color.alpha(r12) != 0) {
-            paint.setShadowLayer(this.a, 0.0f, 0.0f, r12);
-            km0Var.d(canvas, paint, lm0Var.V);
-        }
-        Rect rect = km0Var.m;
-        canvas.save();
-        if (km0Var.e()) {
-            canvas.clipPath(km0Var.k);
-        }
-        canvas.translate(rect.left, rect.top);
-        canvas.drawRenderNode(this.d);
-        canvas.restore();
+        return false;
     }
 
-    public final boolean c() {
-        return this.d.hasDisplayList();
+    public boolean c() {
+        if (bm.B(nwb.w0(this.b, this.a)) < 0.721f) {
+            return true;
+        }
+        return false;
     }
 
     public final void d() {
-        km0 km0Var = this.k.T;
-        Rect rect = km0Var.m;
-        int width = rect.width();
-        int height = rect.height();
-        Rect rect2 = this.c;
-        boolean z = false;
-        rect2.set(0, 0, width, height);
-        float[] fArr = km0Var.b;
-        Outline outline = this.b;
-        lm0.l(outline, rect2, fArr);
-        outline.setAlpha(1.0f);
-        if (!rect.isEmpty()) {
-            this.e.setPosition(0, 0, rect.width(), rect.height());
-            this.d.setPosition(0, 0, rect.width(), rect.height());
-            this.d.setOutline(outline);
-            RenderNode renderNode = this.d;
-            if (this.i && !km0Var.e()) {
-                z = true;
-            }
-            renderNode.setClipToOutline(z);
-            this.h = true;
+        this.r = lxb.b;
+        this.d = nwb.r1(this.c, nwb.w0(this.b, this.a));
+        if (c()) {
+            this.f = 687865855;
+            this.h = 352321535;
+            this.e = 0;
+            return;
         }
+        this.f = -1;
+        this.h = -1;
+        this.e = 536870912;
     }
 
-    public final void e() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jm0.e():void");
+    @Override
+    public final int p0() {
+        if (b()) {
+            return nwb.w0(this.n, this.a);
+        }
+        return 0;
     }
 
-    public final void f(float f) {
-        this.d.setAlpha(f);
+    @Override
+    public final float q1() {
+        return bm.O(0.6f);
     }
 
-    public final void g(boolean z) {
-        boolean z2;
-        this.i = z;
-        RenderNode renderNode = this.d;
-        if (z && !this.k.T.e()) {
-            z2 = true;
-        } else {
-            z2 = false;
+    @Override
+    public final int r1() {
+        if (b()) {
+            return nwb.w0(nwb.ya, this.a);
         }
-        renderNode.setClipToOutline(z2);
+        return 0;
     }
 
-    public final void h(boolean z) {
-        boolean z2;
-        if (this.g != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z != z2 && Build.VERSION.SDK_INT >= 33) {
-            if (z) {
-                this.g = new kb6(this.e);
-            } else {
-                this.g = null;
-                this.e.setRenderEffect(null);
-            }
-            this.h = true;
-        }
+    public jm0(int i, iwb iwbVar) {
+        this(iwbVar, i, be6.e(262144) ? 0.85f : 0.76f);
     }
 }

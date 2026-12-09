@@ -1,57 +1,132 @@
 package defpackage;
-public final class ka6 implements Runnable {
-    public final byte a;
-    public final sa6 b;
-    public final String c;
 
-    public ka6(sa6 sa6Var, String str, byte b) {
-        this.a = b;
-        this.b = sa6Var;
-        this.c = str;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.ArrayList;
+public final class ka6 extends xg0 {
+    @Override
+    public final ia6 h(zl1 zl1Var) {
+        return new ia6(zl1Var, false, null);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        sa6 sa6Var = this.b;
-        switch (b) {
-            case 0:
-                if ("disable".equalsIgnoreCase(str)) {
-                    sa6Var.x("disablePasscodeRow");
+    public final void k(android.graphics.Canvas r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ka6.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void n(Canvas canvas) {
+        boolean z;
+        ArrayList arrayList;
+        int i;
+        float f;
+        ArrayList arrayList2;
+        int i2;
+        float f2;
+        float f3;
+        getMeasuredHeight();
+        getMeasuredHeight();
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        if (this.i0 != null) {
+            int i3 = 0;
+            while (i3 < size) {
+                ia6 ia6Var = (ia6) arrayList3.get(i3);
+                boolean z2 = ia6Var.n;
+                float[] fArr = ia6Var.l;
+                Paint paint = ia6Var.b;
+                float f4 = 0.0f;
+                if (!z2 && ia6Var.o == 0.0f) {
+                    arrayList = arrayList3;
+                    i = size;
+                } else {
+                    ia6Var.e.reset();
+                    int length = this.i0.b.length;
+                    long[] jArr = ia6Var.a.a;
+                    ia6Var.f.reset();
+                    int i4 = 0;
+                    int i5 = 0;
+                    while (true) {
+                        z = xg0.B1;
+                        if (i4 >= length) {
+                            break;
+                        }
+                        float f5 = f4;
+                        long[] jArr2 = jArr;
+                        long j = jArr2[i4];
+                        if (j < 0) {
+                            arrayList2 = arrayList3;
+                            i2 = size;
+                            f = f5;
+                        } else {
+                            f = f5;
+                            am1 am1Var = this.i0;
+                            arrayList2 = arrayList3;
+                            float f6 = am1Var.b[i4] * this.D0;
+                            if (xg0.C1) {
+                                f3 = this.k0;
+                                f2 = this.l0;
+                                i2 = size;
+                            } else {
+                                i2 = size;
+                                float f7 = (float) am1Var.e;
+                                f2 = (float) am1Var.f;
+                                f3 = f7;
+                            }
+                            float f8 = (1.0f - ((((float) j) - f2) / (f3 - f2))) * this.C0;
+                            if (z) {
+                                int i6 = i5 + 1;
+                                if (i5 == 0) {
+                                    fArr[i5] = f6;
+                                    i5 += 2;
+                                    fArr[i6] = f8;
+                                } else {
+                                    fArr[i5] = f6;
+                                    fArr[i6] = f8;
+                                    int i7 = i5 + 3;
+                                    fArr[i5 + 2] = f6;
+                                    i5 += 4;
+                                    fArr[i7] = f8;
+                                }
+                            } else {
+                                Path path = ia6Var.e;
+                                if (i4 == 0) {
+                                    path.moveTo(f6, f8);
+                                } else {
+                                    path.lineTo(f6, f8);
+                                }
+                            }
+                        }
+                        i4++;
+                        jArr = jArr2;
+                        f4 = f;
+                        arrayList3 = arrayList2;
+                        size = i2;
+                    }
+                    arrayList = arrayList3;
+                    i = size;
+                    float f9 = f4;
+                    ia6Var.j = i5;
+                    if (ia6Var.n || ia6Var.o != f9) {
+                        paint.setAlpha((int) (ia6Var.o * 255.0f));
+                        if (z) {
+                            canvas.drawLines(fArr, 0, ia6Var.j, paint);
+                        } else {
+                            canvas.drawPath(ia6Var.e, paint);
+                        }
+                    }
                 }
-                if ("change".equalsIgnoreCase(str)) {
-                    sa6Var.x("changePasscodeRow");
-                }
-                if ("auto-lock".equalsIgnoreCase(str)) {
-                    sa6Var.x("autoLockRow");
-                }
-                if ("fingerprint".equalsIgnoreCase(str)) {
-                    sa6Var.x("fingerprintRow");
-                    return;
-                }
-                return;
-            case 1:
-                sa6Var.w(str);
-                return;
-            case 2:
-                if ("disable".equalsIgnoreCase(str)) {
-                    sa6Var.x("turnPasswordOffRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    sa6Var.x("changePasswordRow");
-                }
-                if ("change-email".equalsIgnoreCase(str)) {
-                    sa6Var.x("emailRow");
-                    return;
-                }
-                return;
-            default:
-                if (sa6Var.a()) {
-                    sa6Var.w(str);
-                    return;
-                }
-                return;
+                i3++;
+                arrayList3 = arrayList;
+                size = i;
+            }
         }
+    }
+
+    @Override
+    public final void t() {
+        this.Q0 = true;
+        super.t();
     }
 }

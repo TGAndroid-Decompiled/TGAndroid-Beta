@@ -1,11 +1,45 @@
 package defpackage;
+
+import android.os.Build;
 public abstract class q1e {
-    public void b() {
+    public static int a(rk0 rk0Var, qk0 qk0Var) {
+        byte b = rk0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (qk0Var != null) {
+            return 15;
+        }
+        return 255;
     }
 
-    public void c(kk0 kk0Var) {
+    public static boolean b(int i) {
+        if ((i & 32768) != 0) {
+            return true;
+        }
+        return false;
     }
 
-    public void a(int i, CharSequence charSequence) {
+    public static boolean c(int i) {
+        if (i != 15 && i != 255) {
+            if (i != 32768) {
+                if (i != 32783) {
+                    if (i != 33023 && i != 0) {
+                        return false;
+                    }
+                    return true;
+                }
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 28 && i2 <= 29) {
+                    return false;
+                }
+                return true;
+            } else if (Build.VERSION.SDK_INT < 30) {
+                return false;
+            } else {
+                return true;
+            }
+        }
+        return true;
     }
 }

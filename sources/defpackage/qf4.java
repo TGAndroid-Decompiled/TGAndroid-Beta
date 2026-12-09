@@ -1,42 +1,23 @@
 package defpackage;
+public final class qf4 implements Runnable {
+    public final tf4 a;
+    public final long b;
+    public final int c;
+    public final byte d;
+    public final String e;
+    public final boolean f;
 
-import android.net.Uri;
-import androidx.core.content.FileProvider;
-import java.io.File;
-import java.io.IOException;
-import java.util.HashMap;
-public final class qf4 {
-    public final String a;
-    public final HashMap b = new HashMap();
-
-    public qf4(String str) {
-        this.a = str;
+    public qf4(tf4 tf4Var, long j, int i, int i2, String str, int i3) {
+        this.a = tf4Var;
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+        this.e = str;
+        this.f = i3;
     }
 
-    public final File a(Uri uri) {
-        String encodedPath = uri.getEncodedPath();
-        int indexOf = encodedPath.indexOf(47, 1);
-        if (indexOf != -1) {
-            String decode = Uri.decode(encodedPath.substring(1, indexOf));
-            String decode2 = Uri.decode(encodedPath.substring(indexOf + 1));
-            File file = (File) this.b.get(decode);
-            if (file != null) {
-                File file2 = new File(file, decode2);
-                try {
-                    File canonicalFile = file2.getCanonicalFile();
-                    if (FileProvider.e(canonicalFile.getPath()).startsWith(FileProvider.e(file.getPath()).concat("/"))) {
-                        return canonicalFile;
-                    }
-                    throw new SecurityException("Resolved path jumped beyond configured root");
-                } catch (IOException unused) {
-                    eg6.h(file2, "Failed to resolve canonical path for ");
-                    return null;
-                }
-            }
-            eg6.h(uri, "Unable to find configured root for ");
-            return null;
-        }
-        eg6.h(uri, "Unable to find path from root: ");
-        return null;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qf4.run():void");
     }
 }

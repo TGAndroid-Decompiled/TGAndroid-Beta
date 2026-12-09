@@ -1,35 +1,42 @@
 package defpackage;
-public final class xwe extends ffe {
-    private static final xwe zzb;
 
-    static {
-        ?? ffeVar = new ffe();
-        zzb = ffeVar;
-        ffe.k(xwe.class, ffeVar);
-    }
-
-    public static xwe n() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new hde(zzb);
-                }
-                return new ffe();
-            }
-            return new xne(zzb, "\u0004\u0000", null);
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import java.util.Locale;
+public abstract class xwe {
+    public static boolean a(LinearLayout linearLayout, MotionEvent motionEvent, int i) {
+        float f = i;
+        if (motionEvent.getX() >= f && motionEvent.getY() >= f && motionEvent.getX() <= linearLayout.getWidth() - i && motionEvent.getY() <= linearLayout.getHeight() - i) {
+            return true;
         }
-        return (byte) 1;
+        return false;
+    }
+
+    public static boolean b(String str, String str2) {
+        String lowerCase;
+        if (!TextUtils.isEmpty(str2)) {
+            if (str != null) {
+                Locale locale = Locale.ROOT;
+                String lowerCase2 = str.toLowerCase(locale);
+                if (str2 == null) {
+                    lowerCase = "";
+                } else {
+                    lowerCase = str2.toLowerCase(locale);
+                }
+                String trim = lowerCase.trim();
+                if (!trim.isEmpty()) {
+                    for (int i = 0; i < lowerCase2.length(); i++) {
+                        if ((i == 0 || Character.isWhitespace(lowerCase2.charAt(i - 1))) && lowerCase2.startsWith(trim, i)) {
+                            return true;
+                        }
+                    }
+                } else {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return true;
     }
 }

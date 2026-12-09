@@ -1,37 +1,39 @@
 package defpackage;
 
-import java.lang.reflect.Method;
-public abstract class zl8 {
-    public static final Method a;
+import android.view.View;
+public final class zl8 implements View.OnClickListener {
+    public final byte a;
+    public final am8 b;
+    public final Runnable c;
 
-    static {
-        Method method;
-        Method[] methods = Throwable.class.getMethods();
-        methods.getClass();
-        int length = methods.length;
-        int i = 0;
-        while (true) {
-            method = null;
-            if (i >= length) {
-                break;
-            }
-            Method method2 = methods[i];
-            if (dw5.a(method2.getName(), "addSuppressed")) {
-                Class<?>[] parameterTypes = method2.getParameterTypes();
-                parameterTypes.getClass();
-                if (parameterTypes.length == 1) {
-                    method = parameterTypes[0];
+    public zl8(am8 am8Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = am8Var;
+        this.c = runnable;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        am8 am8Var = this.b;
+        switch (b) {
+            case 0:
+                gua guaVar = am8Var.d;
+                if (guaVar.I) {
+                    am8Var.I = runnable;
+                    guaVar.a(true);
+                    return;
                 }
-                if (dw5.a(method, Throwable.class)) {
-                    method = method2;
-                    break;
+                return;
+            default:
+                gua guaVar2 = am8Var.d;
+                if (guaVar2.I) {
+                    am8Var.I = runnable;
+                    guaVar2.a(true);
+                    return;
                 }
-            }
-            i++;
-        }
-        a = method;
-        int length2 = methods.length;
-        for (int i2 = 0; i2 < length2 && !dw5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+                return;
         }
     }
 }

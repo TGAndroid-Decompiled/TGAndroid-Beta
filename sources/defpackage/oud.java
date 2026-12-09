@@ -1,58 +1,38 @@
 package defpackage;
-public final class oud extends bvd {
-    public final transient bvd r;
 
-    public oud(bvd bvdVar) {
-        super((byte) 4);
-        this.r = bvdVar;
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class oud {
+    public static final int a = 0;
+
+    static {
+        oud.class.getClassLoader();
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override
-    public final Object get(int i) {
-        bvd bvdVar = this.r;
-        vdf.a(i, bvdVar.size());
-        return bvdVar.get((bvdVar.size() - 1) - i);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        bvd bvdVar = this.r;
-        int lastIndexOf = bvdVar.lastIndexOf(obj);
-        if (lastIndexOf < 0) {
-            return -1;
+    public static void a(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
         }
-        return (bvdVar.size() - 1) - lastIndexOf;
+        throw new BadParcelableException(op9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 
-    @Override
-    public final int lastIndexOf(Object obj) {
-        bvd bvdVar = this.r;
-        int indexOf = bvdVar.indexOf(obj);
-        if (indexOf < 0) {
-            return -1;
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
         }
-        return (bvdVar.size() - 1) - indexOf;
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 
-    @Override
-    public final int size() {
-        return this.r.size();
-    }
-
-    @Override
-    public final bvd y() {
-        return this.r;
-    }
-
-    @Override
-    public final bvd subList(int i, int i2) {
-        bvd bvdVar = this.r;
-        vdf.b(i, i2, bvdVar.size());
-        return bvdVar.subList(bvdVar.size() - i2, bvdVar.size() - i).y();
+    public static void c(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
+        }
     }
 }

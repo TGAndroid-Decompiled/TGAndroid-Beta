@@ -1,3 +1,3 @@
 package defpackage;
-public interface e64 {
+public abstract class e64 {
 }

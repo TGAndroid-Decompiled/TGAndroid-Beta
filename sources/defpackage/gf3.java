@@ -1,15 +1,38 @@
 package defpackage;
-public final class gf3 implements lq8 {
-    public final rf3 a;
-    public final mf3 b;
 
-    public gf3(rf3 rf3Var, mf3 mf3Var) {
-        this.a = rf3Var;
-        this.b = mf3Var;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
+public final class gf3 implements ThreadFactory {
+    public final byte a;
+    public final Object b;
+
+    public gf3() {
+        this.a = (byte) 0;
+        this.b = new AtomicInteger(0);
     }
 
     @Override
-    public final boolean apply(java.lang.Object r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gf3.apply(java.lang.Object):boolean");
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Thread thread = new Thread(runnable);
+                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
+                return thread;
+            case 1:
+                Thread newThread = Executors.defaultThreadFactory().newThread(new a84(runnable, (byte) 0));
+                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
+                return newThread;
+            default:
+                return ((ThreadFactory) obj).newThread(new m0a(runnable, (byte) 4));
+        }
+    }
+
+    public gf3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

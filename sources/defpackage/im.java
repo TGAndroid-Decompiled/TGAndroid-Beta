@@ -1,63 +1,19 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-public class im extends Drawable {
-    public final Drawable a;
-    public final int b;
-    public final int c;
-    public int d = 255;
+import java.util.ArrayList;
+public final class im implements Runnable {
+    public final byte a;
+    public final mm b;
+    public final ArrayList c;
 
-    public im(int i, int i2, Drawable drawable) {
-        this.a = drawable;
-        this.b = i;
-        this.c = i2;
+    public im(mm mmVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = mmVar;
+        this.c = arrayList;
     }
 
     @Override
-    public void draw(Canvas canvas) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-            drawable.setAlpha(this.d);
-            drawable.draw(canvas);
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.c;
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.b;
-    }
-
-    @Override
-    public final int getOpacity() {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            return drawable.getOpacity();
-        }
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i;
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setAlpha(i);
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setColorFilter(colorFilter);
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.im.run():void");
     }
 }

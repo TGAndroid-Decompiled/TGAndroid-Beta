@@ -1,31 +1,71 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import org.telegram.ui.ActionBar.e;
-public final class yb8 extends q67 {
-    public final dd8 W;
+import android.text.style.ReplacementSpan;
+public final class yb8 extends ReplacementSpan {
+    public final byte a;
+    public int b;
+    public final Object c;
 
-    public yb8(dd8 dd8Var, Context context, long j, e eVar, b83 b83Var) {
-        super(context, j, 0L, eVar, b83Var);
-        this.W = dd8Var;
+    public yb8(int i) {
+        this.a = (byte) 1;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.b = i;
+        paint.setColor(nwb.r1(0.3f, nwb.x0(null, nwb.ee, false)));
+    }
+
+    public final void a(int i) {
+        vb8 vb8Var = (vb8) this.c;
+        if (vb8Var != null) {
+            vb8Var.a = i / 2.0f;
+            vb8Var.d();
+            this.b = i;
+        }
     }
 
     @Override
-    public final void f(Canvas canvas, Rect rect, float f) {
-        dd8 dd8Var = this.W;
-        wp wpVar = dd8Var.p1;
-        wpVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
-        RectF rectF = ul.P;
-        rectF.set(rect);
-        rectF.offset(0.0f, 0.0f);
-        canvas.drawRoundRect(rectF, f, f, (Paint) wpVar.a);
-        canvas.drawRoundRect(rectF, f, f, dd8Var.N1);
-        if (rectF.top < getMeasuredHeight() - 1) {
-            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, dd8Var.b0.e("paintDivider"));
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                vb8 vb8Var = (vb8) obj;
+                if (vb8Var != null) {
+                    int i6 = (i3 + i5) / 2;
+                    int i7 = this.b;
+                    vb8Var.setBounds((int) (bm.M(3.0f) + f), i6 - this.b, (int) (f + bm.M(5.0f) + i7), i6 + i7);
+                    vb8Var.draw(canvas);
+                    return;
+                }
+                return;
+            default:
+                float M = ((i3 + i5) / 2.0f) + bm.M(1.33f);
+                RectF rectF = bm.P;
+                float M2 = bm.M(6.66f) / 2.0f;
+                rectF.set(f, M - M2, this.b + f, M + M2);
+                Paint paint2 = (Paint) obj;
+                paint2.setColor(nwb.r1(0.3f, nwb.x0(null, nwb.ee, false)));
+                canvas.drawRoundRect(rectF, M2, M2, paint2);
+                return;
         }
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return bm.M(3.0f) + bm.M(3.0f) + this.b;
+            default:
+                return this.b;
+        }
+    }
+
+    public yb8(boolean z, int i, int i2) {
+        this.a = (byte) 0;
+        this.b = bm.M(21.0f);
+        this.c = z ? vb8.c(i, i2) : vb8.a(i, i2);
     }
 }

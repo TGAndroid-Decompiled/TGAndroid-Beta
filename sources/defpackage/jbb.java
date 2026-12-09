@@ -1,20 +1,30 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class jbb extends CharacterStyle implements UpdateAppearance {
-    public final int a;
-    public final nvb b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class jbb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final kbb b;
 
-    public jbb(int i, nvb nvbVar) {
-        this.a = i;
-        this.b = nvbVar;
+    public jbb(kbb kbbVar, byte b) {
+        this.a = b;
+        this.b = kbbVar;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(svb.w0(this.a, this.b));
-        textPaint.setUnderlineText(true);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        kbb kbbVar = this.b;
+        switch (b) {
+            case 0:
+                kbbVar.s.setVisibility(8);
+                return;
+            case 1:
+                kbbVar.s.setVisibility(8);
+                return;
+            default:
+                kbbVar.s.setVisibility(8);
+                return;
+        }
     }
 }

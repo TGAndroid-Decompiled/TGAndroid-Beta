@@ -1,112 +1,85 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.NativeByteBuffer;
-public final class of8 {
-    public float a = 0.0f;
-    public float b = 25.0f;
-    public float c = 50.0f;
-    public float d = 75.0f;
-    public float e = 100.0f;
-    public float[] f;
+import android.content.Context;
+import android.view.View;
+public final class of8 extends hva {
+    public int T;
+    public boolean U;
+    public final qf8 V;
 
-    public final float[] a() {
-        float f = this.a;
-        float f2 = this.e;
-        char c = 2;
-        int i = 5;
-        char c2 = '\f';
-        char c3 = '\r';
-        float[] fArr = {-0.001f, f / 100.0f, 0.0f, f / 100.0f, 0.25f, this.b / 100.0f, 0.5f, this.c / 100.0f, 0.75f, this.d / 100.0f, 1.0f, f2 / 100.0f, 1.001f, f2 / 100.0f};
-        int i2 = 100;
-        ArrayList arrayList = new ArrayList(100);
-        ArrayList arrayList2 = new ArrayList(100);
-        arrayList2.add(Float.valueOf(fArr[0]));
-        arrayList2.add(Float.valueOf(fArr[1]));
-        int i3 = 1;
-        while (i3 < i) {
-            int i4 = (i3 - 1) << 1;
-            float f3 = fArr[i4];
-            float f4 = fArr[i4 + 1];
-            int i5 = i3 << 1;
-            float f5 = fArr[i5];
-            float f6 = fArr[i5 + 1];
-            int i6 = i3 + 1;
-            int i7 = i6 << 1;
-            char c4 = c;
-            float f7 = fArr[i7];
-            char c5 = c2;
-            float f8 = fArr[i7 + 1];
-            int i8 = (i3 + 2) << 1;
-            float f9 = fArr[i8];
-            float f10 = fArr[i8 + 1];
-            char c6 = c3;
-            int i9 = 1;
-            while (i9 < i2) {
-                float f11 = i9 * 0.01f;
-                float f12 = f11 * f11;
-                float f13 = f12 * f11;
-                float A = ((((((f5 * 3.0f) - f3) - (f7 * 3.0f)) + f9) * f13) + ((((f7 * 4.0f) + ((f3 * 2.0f) - (f5 * 5.0f))) - f9) * f12) + xg4.A(f7, f3, f11, f5 * 2.0f)) * 0.5f;
-                float max = Math.max(0.0f, Math.min(1.0f, ((((((f6 * 3.0f) - f4) - (f8 * 3.0f)) + f10) * f13) + ((((4.0f * f8) + ((2.0f * f4) - (5.0f * f6))) - f10) * f12) + xg4.A(f8, f4, f11, f6 * 2.0f)) * 0.5f));
-                if (A > f3) {
-                    arrayList2.add(Float.valueOf(A));
-                    arrayList2.add(Float.valueOf(max));
-                }
-                if ((i9 - 1) % 2 == 0) {
-                    arrayList.add(Float.valueOf(max));
-                }
-                i9++;
-                i2 = 100;
+    public of8(qf8 qf8Var, Context context) {
+        super(context, null);
+        this.V = qf8Var;
+    }
+
+    @Override
+    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.of8.onLayout(boolean, int, int, int, int):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        of8 of8Var;
+        int i3;
+        float f;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        int M = bm.M(20.0f);
+        int i4 = 0;
+        qf8 qf8Var = this.V;
+        if (M >= 0) {
+            if (!bm.E) {
+                size2 -= qf8Var.P.getEmojiPadding();
+                i2 = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
             }
-            arrayList2.add(Float.valueOf(f7));
-            arrayList2.add(Float.valueOf(f8));
-            i3 = i6;
-            c = c4;
-            c2 = c5;
-            c3 = c6;
-            i = 5;
-            i2 = 100;
+        } else {
+            this.U = true;
+            qf8Var.P.k();
+            this.U = false;
         }
-        arrayList2.add(Float.valueOf(fArr[c2]));
-        arrayList2.add(Float.valueOf(fArr[c3]));
-        this.f = new float[arrayList.size()];
-        int i10 = 0;
-        while (true) {
-            float[] fArr2 = this.f;
-            if (i10 >= fArr2.length) {
-                break;
+        int i5 = i2;
+        int childCount = getChildCount();
+        while (i4 < childCount) {
+            View childAt = this.getChildAt(i4);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                xw3 xw3Var = qf8Var.P;
+                if (xw3Var != null && xw3Var.n(childAt)) {
+                    if (!bm.E && !bm.R1()) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
+                    } else if (bm.R1()) {
+                        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+                        if (bm.R1()) {
+                            f = 200.0f;
+                        } else {
+                            f = 320.0f;
+                        }
+                        childAt.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(f), this.getPaddingTop() + (size2 - bm.m)), 1073741824));
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - bm.m), 1073741824));
+                    }
+                } else {
+                    of8Var = this;
+                    i3 = i;
+                    of8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
+                    i4++;
+                    this = of8Var;
+                    i = i3;
+                }
             }
-            fArr2[i10] = ((Float) arrayList.get(i10)).floatValue();
-            i10++;
+            of8Var = this;
+            i3 = i;
+            i4++;
+            this = of8Var;
+            i = i3;
         }
-        int size = arrayList2.size();
-        float[] fArr3 = new float[size];
-        for (int i11 = 0; i11 < size; i11++) {
-            fArr3[i11] = ((Float) arrayList2.get(i11)).floatValue();
-        }
-        return fArr3;
     }
 
-    public final boolean b() {
-        if (Math.abs(this.a - 0.0f) < 1.0E-5d && Math.abs(this.b - 25.0f) < 1.0E-5d && Math.abs(this.c - 50.0f) < 1.0E-5d && Math.abs(this.d - 75.0f) < 1.0E-5d && Math.abs(this.e - 100.0f) < 1.0E-5d) {
-            return true;
+    @Override
+    public final void requestLayout() {
+        if (this.U) {
+            return;
         }
-        return false;
-    }
-
-    public final void c(NativeByteBuffer nativeByteBuffer) {
-        this.a = nativeByteBuffer.readFloat(true);
-        this.b = nativeByteBuffer.readFloat(true);
-        this.c = nativeByteBuffer.readFloat(true);
-        this.d = nativeByteBuffer.readFloat(true);
-        this.e = nativeByteBuffer.readFloat(true);
-    }
-
-    public final void d(NativeByteBuffer nativeByteBuffer) {
-        nativeByteBuffer.writeFloat(this.a);
-        nativeByteBuffer.writeFloat(this.b);
-        nativeByteBuffer.writeFloat(this.c);
-        nativeByteBuffer.writeFloat(this.d);
-        nativeByteBuffer.writeFloat(this.e);
+        super.requestLayout();
     }
 }

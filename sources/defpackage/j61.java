@@ -1,80 +1,42 @@
 package defpackage;
 
-import android.net.Uri;
-public final class j61 extends vg0 {
-    public final i61 a;
-    public Uri b;
-    public byte[] c;
-    public int d;
-    public int e;
-    public boolean f;
+import android.animation.ValueAnimator;
+public final class j61 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final l61 b;
 
-    public j61(byte[] bArr) {
-        super(false);
-        i61 i61Var = new i61(bArr);
-        this.a = i61Var;
-        u4f.f(bArr.length > 0);
+    public j61(l61 l61Var, byte b) {
+        this.a = b;
+        this.b = l61Var;
     }
 
     @Override
-    public final void close() {
-        if (this.f) {
-            this.f = false;
-            transferEnded();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        l61 l61Var = this.b;
+        switch (b) {
+            case 0:
+                l61Var.U = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                l61Var.invalidate();
+                return;
+            case 1:
+                l61Var.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l61Var.invalidate();
+                return;
+            case 2:
+                l61Var.Q = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l61Var.invalidate();
+                return;
+            case 3:
+                l61Var.getClass();
+                l61Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l61Var.invalidate();
+                return;
+            default:
+                l61Var.getClass();
+                l61Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l61Var.invalidate();
+                return;
         }
-        this.b = null;
-        this.c = null;
-    }
-
-    @Override
-    public final Uri getUri() {
-        return this.b;
-    }
-
-    @Override
-    public final long open(r93 r93Var) {
-        transferInitializing(r93Var);
-        Uri uri = r93Var.a;
-        long j = r93Var.f;
-        this.b = uri;
-        byte[] bArr = this.a.a;
-        this.c = bArr;
-        long j2 = r93Var.e;
-        if (j2 <= bArr.length) {
-            int i = (int) j2;
-            this.d = i;
-            int length = bArr.length - i;
-            this.e = length;
-            int i2 = (j > (-1L) ? 1 : (j == (-1L) ? 0 : -1));
-            if (i2 != 0) {
-                this.e = (int) Math.min(length, j);
-            }
-            this.f = true;
-            transferStarted(r93Var);
-            if (i2 != 0) {
-                return j;
-            }
-            return this.e;
-        }
-        throw new o93(2008);
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        int i3 = this.e;
-        if (i3 == 0) {
-            return -1;
-        }
-        int min = Math.min(i2, i3);
-        byte[] bArr2 = this.c;
-        bArr2.getClass();
-        System.arraycopy(bArr2, this.d, bArr, i, min);
-        this.d += min;
-        this.e -= min;
-        bytesTransferred(min);
-        return min;
     }
 }

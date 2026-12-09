@@ -1,24 +1,17 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class s01 {
+import java.util.Comparator;
+public final class s01 implements Comparator {
     public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final long d;
-    public final int e;
-    public final HashMap f;
+    public final Object b;
 
-    public s01(int i, byte[] bArr, int i2, long j, int i3, HashMap hashMap) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = j;
-        this.e = i3;
-        this.f = hashMap;
+    public s01(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public s01(long j, byte[] bArr, int i, int i2) {
-        this(i, bArr, i2, j, 0, null);
+    @Override
+    public final int compare(java.lang.Object r13, java.lang.Object r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s01.compare(java.lang.Object, java.lang.Object):int");
     }
 }

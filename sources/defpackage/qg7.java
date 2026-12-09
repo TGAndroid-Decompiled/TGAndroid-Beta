@@ -1,43 +1,29 @@
 package defpackage;
 
-import android.content.SharedPreferences;
 import org.telegram.tgnet.TLRPC;
-public final class qg7 extends f81 {
-    public final qh7 e;
+public final class qg7 implements Runnable {
+    public final byte a;
+    public final ji7 b;
+    public final TLRPC.TL_error c;
 
-    public qg7(qh7 qh7Var) {
-        this.e = qh7Var;
+    public qg7(ji7 ji7Var, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = ji7Var;
+        this.c = tL_error;
     }
 
     @Override
-    public final boolean b(Object obj) {
-        Integer num = (Integer) obj;
-        return true;
-    }
-
-    @Override
-    public final void e(int i, Object obj, fkc fkcVar) {
-        Integer num = (Integer) obj;
-        this.e.getMessagesStorage().a.b(new mg7(i, (f) fkcVar, (byte) 1));
-    }
-
-    @Override
-    public final void f(int i, Object obj, long j, e81 e81Var) {
-        Integer num = (Integer) obj;
-        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
-        tL_messages_getAvailableEffects.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new ng7(e81Var, (byte) 1));
-    }
-
-    @Override
-    public final void g(int i, Object obj, Object obj2) {
-        Integer num = (Integer) obj;
-        gk7.a0(i).a.b(new kn3(i, (TLRPC.messages_AvailableEffects) obj2, (byte) 27));
-    }
-
-    @Override
-    public final void h(int i, long j) {
-        SharedPreferences.Editor edit = this.e.a4.edit();
-        edit.putLong("effects_last_" + i, j).apply();
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        ji7 ji7Var = this.b;
+        switch (b) {
+            case 0:
+                ji7Var.b(tL_error);
+                return;
+            default:
+                ji7Var.b(tL_error);
+                return;
+        }
     }
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public interface lld {
-    Object zzp();
+public final class lld extends add {
 }

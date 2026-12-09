@@ -1,29 +1,51 @@
 package defpackage;
 
 import android.content.Context;
-import java.io.File;
-public final class mm4 implements yu4 {
-    public final byte a;
-    public final Context b;
+import android.os.Build;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
+public abstract class mm4 {
+    public static im4 a;
 
-    public mm4(Context context, byte b) {
-        this.a = b;
-        this.b = context;
+    public static defpackage.ui0 a(android.content.Context r8, defpackage.mmc r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mm4.a(android.content.Context, mmc):ui0");
     }
 
-    @Override
-    public final Object invoke() {
-        byte b = this.a;
-        Context context = this.b;
-        switch (b) {
-            case 0:
-                File a = cqe.a(context, "firebaseSessions/sessionConfigsDataStore.data");
-                nm4.b(a);
-                return a;
-            default:
-                File a2 = cqe.a(context, "firebaseSessions/sessionDataStore.data");
-                nm4.b(a2);
-                return a2;
+    public static int b(Context context, int i) {
+        try {
+            int i2 = Build.VERSION.SDK_INT;
+            if (i2 >= 34) {
+                return SubscriptionManager.getSubscriptionId(i);
+            }
+            boolean z = false;
+            SubscriptionInfo subscriptionInfo = null;
+            int[] iArr = null;
+            if (i2 >= 29) {
+                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
+                if (subscriptionManager != null) {
+                    iArr = subscriptionManager.getSubscriptionIds(i);
+                }
+                if (iArr != null && iArr.length > 0) {
+                    return iArr[0];
+                }
+            } else {
+                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+                    z = true;
+                }
+                if (z) {
+                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                    if (subscriptionManager2 != null) {
+                        subscriptionInfo = subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i);
+                    }
+                    if (subscriptionInfo != null) {
+                        return subscriptionInfo.getSubscriptionId();
+                    }
+                }
+            }
+            return -1;
+        } catch (Exception e) {
+            mf4.g(e, true);
+            return -1;
         }
     }
 }

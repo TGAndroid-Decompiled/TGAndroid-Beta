@@ -1,58 +1,43 @@
 package defpackage;
 
-import android.text.style.CharacterStyle;
-public final class jr1 extends p11 {
-    public final byte d;
-    public final int e;
-    public final qd2 f;
-    public final gw1 g;
-    public final Object h;
+import org.telegram.ui.ActionBar.e;
+public final class jr1 implements Runnable {
+    public final byte a;
+    public final kr1 b;
+    public final int c;
+    public final boolean d;
+    public final nc9 e;
+    public final float f;
+    public final float h;
+    public final bd9 n;
 
-    public jr1(gw1 gw1Var, int i, Object obj, qd2 qd2Var, byte b) {
-        this.d = b;
-        this.g = gw1Var;
-        this.e = i;
-        this.h = obj;
-        this.f = qd2Var;
+    public jr1(kr1 kr1Var, int i, boolean z, nc9 nc9Var, float f, float f2, bd9 bd9Var, byte b) {
+        this.a = b;
+        this.b = kr1Var;
+        this.c = i;
+        this.d = z;
+        this.e = nc9Var;
+        this.f = f;
+        this.h = f2;
+        this.n = bd9Var;
     }
 
     @Override
-    public final void c(boolean z) {
-        switch (this.d) {
+    public final void run() {
+        int i;
+        switch (this.a) {
             case 0:
-                if (!z) {
-                    ul.f3(new ne(this, this.e, (byte) 14), 240L);
-                    return;
-                }
+                bm.g3(new jr1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
                 return;
             default:
-                if (!z) {
-                    ul.f3(new ne(this, this.e, (byte) 17), 240L);
+                kw1 kw1Var = this.b.s;
+                rg0 L6 = kw1Var.L6(this.c, true);
+                if (this.d) {
+                    i = ((e) kw1Var).currentAccount;
+                    xc9.d(kw1Var, this.e, L6, null, this.f, this.h, this.n, i, 1);
+                    xc9.f();
                     return;
                 }
-                return;
-        }
-    }
-
-    @Override
-    public final void d() {
-        byte b = this.d;
-        qd2 qd2Var = this.f;
-        Object obj = this.h;
-        int i = this.e;
-        gw1 gw1Var = this.g;
-        switch (b) {
-            case 0:
-                gw1Var.uc = i;
-                gw1Var.vc = 1;
-                gw1Var.wc = (CharacterStyle) obj;
-                qd2Var.invalidate();
-                return;
-            default:
-                gw1Var.uc = i;
-                gw1Var.vc = 3;
-                gw1Var.xc = (String) obj;
-                qd2Var.invalidate();
                 return;
         }
     }

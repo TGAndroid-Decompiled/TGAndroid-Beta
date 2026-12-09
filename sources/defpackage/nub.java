@@ -1,54 +1,28 @@
 package defpackage;
 
-import android.content.ClipData;
-import android.content.Context;
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spanned;
-import android.util.Log;
-import android.view.View;
-import android.widget.TextView;
-public final class nub {
-    public static dy2 a(View view, dy2 dy2Var) {
-        CharSequence coerceToStyledText;
-        if (Log.isLoggable("ReceiveContent", 3)) {
-            Log.d("ReceiveContent", "onReceive: " + dy2Var);
-        }
-        cy2 cy2Var = dy2Var.a;
-        if (cy2Var.f() == 2) {
-            return dy2Var;
-        }
-        ClipData b = cy2Var.b();
-        int a = cy2Var.a();
-        TextView textView = (TextView) view;
-        Editable editable = (Editable) textView.getText();
-        Context context = textView.getContext();
-        boolean z = false;
-        for (int i = 0; i < b.getItemCount(); i++) {
-            ClipData.Item itemAt = b.getItemAt(i);
-            if ((a & 1) != 0) {
-                coerceToStyledText = itemAt.coerceToText(context);
-                if (coerceToStyledText instanceof Spanned) {
-                    coerceToStyledText = coerceToStyledText.toString();
-                }
-            } else {
-                coerceToStyledText = itemAt.coerceToStyledText(context);
-            }
-            if (coerceToStyledText != null) {
-                if (!z) {
-                    int selectionStart = Selection.getSelectionStart(editable);
-                    int selectionEnd = Selection.getSelectionEnd(editable);
-                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
-                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
-                    Selection.setSelection(editable, max2);
-                    editable.replace(max, max2, coerceToStyledText);
-                    z = true;
-                } else {
-                    editable.insert(Selection.getSelectionEnd(editable), "\n");
-                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
-                }
-            }
-        }
-        return null;
+import android.view.Menu;
+public final class nub implements w46, v46 {
+    public final gw3 a;
+    public final Menu b;
+
+    public nub(gw3 gw3Var, Menu menu) {
+        this.a = gw3Var;
+        this.b = menu;
+    }
+
+    @Override
+    public final void a(String str) {
+        gw3 gw3Var = this.a;
+        gw3Var.b = str;
+        gw3Var.b(this.b);
+    }
+
+    @Override
+    public final void l(Exception exc) {
+        mf4.d("mlkit: failed to detect language in selection");
+        mf4.g(exc, true);
+        gw3 gw3Var = this.a;
+        gw3Var.b = null;
+        gw3Var.b(this.b);
     }
 }

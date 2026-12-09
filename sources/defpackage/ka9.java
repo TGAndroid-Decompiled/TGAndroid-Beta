@@ -1,21 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-public final class ka9 extends wn4 {
-    public final pa9 V;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class ka9 extends Drawable {
+    public final byte a;
+    public final byte b;
+    public final la9 c;
 
-    public ka9(pa9 pa9Var, Context context, nvb nvbVar) {
-        super(context, nvbVar);
-        this.V = pa9Var;
+    public ka9(la9 la9Var, int i, int i2) {
+        this.c = la9Var;
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final int getAdditionalHeight() {
-        f87 f87Var;
-        pa9 pa9Var = this.V;
-        if (!pa9Var.I.isEmpty() && (f87Var = pa9Var.K) != null) {
-            return ul.M(8.0f) + f87Var.getMeasuredHeight();
-        }
-        return 0;
+    public final void draw(Canvas canvas) {
+        Rect rect = bm.Q;
+        int centerX = getBounds().centerX();
+        float f = this.a;
+        int M = centerX - (bm.M(f) / 2);
+        int centerY = getBounds().centerY();
+        float f2 = this.b;
+        rect.set(M, centerY - (bm.M(f2) / 2), (bm.M(f) / 2) + getBounds().centerX(), (bm.M(f2) / 2) + getBounds().centerY());
+        la9 la9Var = this.c;
+        la9Var.c.j0(rect);
+        la9Var.c.h(canvas, null);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.c.c.setAlpha(i / 255.0f);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.c.p1 = colorFilter;
     }
 }

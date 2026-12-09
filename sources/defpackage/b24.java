@@ -1,19 +1,19 @@
 package defpackage;
 
 import android.content.Context;
-public final class b24 extends k44 {
-    public final w44 I;
+public final class b24 extends o44 {
+    public final a54 I;
 
-    public b24(w44 w44Var, Context context) {
-        super(w44Var, context, 2);
-        this.I = w44Var;
+    public b24(a54 a54Var, Context context) {
+        super(a54Var, context, 1);
+        this.I = a54Var;
     }
 
     @Override
     public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
+        if (f != getTranslationY()) {
             super.setTranslationY(f);
-            this.I.h0.invalidate();
+            this.I.K.invalidate();
         }
     }
 }

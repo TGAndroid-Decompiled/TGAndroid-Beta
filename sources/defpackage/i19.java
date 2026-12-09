@@ -1,139 +1,84 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
-public final class i19 implements k19 {
-    public Bitmap a;
-    public Canvas b;
-    public final Paint c;
-    public final Paint d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public final l19 i;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class i19 implements uqc {
+    public final ny8 a;
 
-    public i19(l19 l19Var) {
-        this.i = l19Var;
-        Paint paint = new Paint();
-        this.c = paint;
-        Paint paint2 = new Paint();
-        this.d = paint2;
-        paint.setFlags(7);
-        paint.setFilterBitmap(true);
-        paint2.setFlags(7);
-        paint2.setFilterBitmap(true);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
-        paint.setColorFilter(new ColorMatrixColorFilter(new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 60.0f, -7500.0f}));
+    public i19(ny8 ny8Var) {
+        this.a = ny8Var;
     }
 
     @Override
-    public final void b(z58 z58Var, Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        int i2;
-        l19 l19Var = (l19) z58Var.b;
-        l19 l19Var2 = this.i;
-        Paint paint = l19Var2.a;
-        Bitmap bitmap = this.a;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            int a = (int) ((1.0f - ((t1f.a(l19Var2.f, 0.2f, 0.3f) - 0.2f) / 0.10000001f)) * 255.0f);
-            float width = (l19Var2.getWidth() - this.f) / 2.0f;
-            canvas.save();
-            canvas.translate(0.0f, -ul.M(32.0f));
-            if (a != 255) {
-                this.a.eraseColor(0);
-                this.b.save();
-                this.b.scale(this.a.getWidth() / this.g, this.a.getHeight() / this.h);
-                float f = -width;
-                this.b.translate(f, 0.0f);
-                l19Var.b(this.b);
-                this.b.restore();
-                this.b.save();
-                this.b.scale(this.a.getWidth() / this.g, this.a.getHeight() / this.h);
-                jt7 jt7Var = l19Var2.n;
-                Canvas canvas3 = this.b;
-                if (jt7Var != null) {
-                    canvas3.save();
-                    this.b.translate(f, ul.M(32.0f));
-                    jt7 jt7Var2 = l19Var2.n;
-                    if (jt7Var2.c) {
-                        Canvas canvas4 = this.b;
-                        float centerX = l19Var2.n.e.centerX();
-                        RectF rectF = l19Var2.n.e;
-                        canvas4.drawCircle(centerX, rectF.bottom - (rectF.width() / 2.0f), Math.min(jt7Var2.e.width(), l19Var2.n.e.height()) / 2.0f, paint);
-                    } else if (jt7Var2.b) {
-                        this.b.drawPath(jt7Var2.d, paint);
-                    } else {
-                        float max = Math.max(jt7Var2.e.width(), l19Var2.n.e.height()) / 2.0f;
-                        this.b.drawRoundRect(l19Var2.n.e, max, max, paint);
+    public final void a(int i) {
+        boolean z;
+        ny8 ny8Var = this.a;
+        int i2 = ny8Var.p1;
+        int i3 = 0;
+        if (i >= i2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (i != i2) {
+            ny8Var.p1 = i;
+        }
+        gi7 gi7Var = ny8Var.T0;
+        if (gi7Var != null) {
+            o19 o19Var = ny8Var.E0;
+            if (o19Var != null) {
+                i3 = o19Var.j();
+            }
+            gi7Var.b(i - i3, z);
+        }
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
+        ws5 ws5Var;
+        ny8 ny8Var = this.a;
+        ny8Var.B(f, i);
+        if (i2 == 0) {
+            int k = ny8Var.E0.k(i);
+            ny8Var.getCurrentItemView();
+            int childCount = ny8Var.getChildCount();
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = ny8Var.getChildAt(i3);
+                if (childAt instanceof lf0) {
+                    o19 o19Var = ny8Var.E0;
+                    int k2 = o19Var.k(o19Var.d.indexOf(childAt));
+                    ImageReceiver imageReceiver = ((lf0) childAt).getImageReceiver();
+                    boolean z = imageReceiver.u0;
+                    if (k2 >= 0 && k2 < ny8Var.X0.size()) {
+                        if (k2 == k) {
+                            if (!z) {
+                                imageReceiver.u0 = true;
+                                imageReceiver.w0(false);
+                            }
+                            ws5 ws5Var2 = (ws5) ny8Var.X0.get(k2);
+                            if (ws5Var2 != null) {
+                                hf4 H = hf4.H(ny8Var.M0);
+                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = ws5Var2.f;
+                                if (tL_fileLocationToBeDeprecated != null) {
+                                    hf4.K.b(new i04(H, tL_fileLocationToBeDeprecated, (byte) 20));
+                                }
+                            }
+                        } else if (z) {
+                            fn m = imageReceiver.m();
+                            if (m != null && (ws5Var = (ws5) ny8Var.X0.get(k2)) != null) {
+                                m.y(ws5Var.j, false, true);
+                            }
+                            imageReceiver.u0 = false;
+                            imageReceiver.x0();
+                        }
                     }
-                    this.b.restore();
-                } else {
-                    canvas3.drawRect(0.0f, 0.0f, this.f, ul.M(32.0f), paint);
-                }
-                this.b.restore();
-                Utilities.stackBlurBitmap(this.a, (int) ((l19Var2.d * 2.0f) / 6.0f));
-                canvas.save();
-                canvas.translate(width, 0.0f);
-                i = 255;
-                canvas2 = canvas;
-                canvas2.saveLayer(0.0f, 0.0f, this.g, this.h, null);
-                canvas2.scale(this.g / this.a.getWidth(), this.h / this.a.getHeight());
-                canvas2.drawBitmap(this.a, 0.0f, 0.0f, this.c);
-                canvas2.drawBitmap(this.a, 0.0f, 0.0f, this.d);
-                canvas2.restore();
-                canvas2.restore();
-            } else {
-                canvas2 = canvas;
-                i = 255;
-            }
-            if (a != 0) {
-                if (a != i) {
-                    Canvas canvas5 = canvas2;
-                    i2 = a;
-                    canvas5.saveLayerAlpha(width, 0.0f, width + this.f, this.e, i2);
-                    canvas2 = canvas5;
-                } else {
-                    i2 = a;
-                }
-                l19Var.b(canvas2);
-                if (i2 != i) {
-                    canvas2.restore();
                 }
             }
-            canvas2.restore();
         }
     }
 
     @Override
-    public final void d(int i, int i2) {
-        Bitmap bitmap = this.a;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.a = null;
-        }
-        this.f = Math.min(ul.M(120.0f), i);
-        int min = Math.min(ul.M(220.0f), i2);
-        this.e = min;
-        this.g = this.f;
-        int M = ul.M(32.0f) + min;
-        this.h = M;
-        this.a = Bitmap.createBitmap((int) (this.g / 6.0f), (int) (M / 6.0f), Bitmap.Config.ARGB_8888);
-        this.b = new Canvas(this.a);
-    }
-
-    @Override
-    public final void a(float f) {
-    }
-
-    @Override
-    public final void c(float f) {
+    public final void c(int i) {
     }
 }

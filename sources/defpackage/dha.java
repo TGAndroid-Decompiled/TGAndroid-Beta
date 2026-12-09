@@ -1,27 +1,24 @@
 package defpackage;
-public final class dha {
-    public static final double f = Math.random();
-    public static final int g = 0;
-    public final ol4 a;
-    public final xl4 b;
-    public final gia c;
-    public final d74 d;
-    public final oz2 e;
 
-    public dha(ol4 ol4Var, xl4 xl4Var, gia giaVar, d74 d74Var, oz2 oz2Var) {
-        ol4Var.getClass();
-        xl4Var.getClass();
-        giaVar.getClass();
-        d74Var.getClass();
-        oz2Var.getClass();
-        this.a = ol4Var;
-        this.b = xl4Var;
-        this.c = giaVar;
-        this.d = d74Var;
-        this.e = oz2Var;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
+public final class dha implements View.OnClickListener {
+    public final m02 a;
+    public final TLRPC.TL_authorization b;
+    public final fha c;
+
+    public dha(fha fhaVar, m02 m02Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = fhaVar;
+        this.a = m02Var;
+        this.b = tL_authorization;
     }
 
-    public final java.lang.Object a(defpackage.cz2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dha.a(cz2):java.lang.Object");
+    @Override
+    public final void onClick(View view) {
+        Switch r3 = (Switch) this.a.f;
+        r3.c(!r3.h, true);
+        this.b.call_requests_disabled = !r3.h;
+        this.c.z0();
     }
 }

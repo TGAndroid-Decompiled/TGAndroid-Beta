@@ -1,101 +1,118 @@
 package defpackage;
 
-import android.content.Intent;
-import android.content.IntentSender;
-import android.graphics.Typeface;
-import android.widget.TextView;
-import com.google.android.gms.vision.clearcut.DynamiteClearcutLogger;
-import java.util.ArrayList;
-public final class br implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.view.ViewTreeObserver;
+import android.widget.ListAdapter;
+public final class br extends ld6 implements dr {
+    public CharSequence T;
+    public yq U;
+    public final Rect V;
+    public int W;
+    public final er X;
 
-    public br(yw6 yw6Var, ArrayList arrayList, int i) {
-        this.a = (byte) 3;
-        this.d = yw6Var;
-        this.c = arrayList;
-        this.b = i;
+    public br(er erVar, Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, 2130968938);
+        this.X = erVar;
+        this.V = new Rect();
+        this.F = erVar;
+        this.O = true;
+        this.P.setFocusable(true);
+        this.G = new zq(this, (byte) 0);
     }
 
     @Override
-    public final void run() {
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                ((TextView) this.c).setTypeface((Typeface) this.d, this.b);
-                return;
-            case 1:
-                es2 es2Var = (es2) this.d;
-                int i2 = this.b;
-                Object obj = ((u9) this.c).a;
-                String str = (String) es2Var.a.get(Integer.valueOf(i2));
-                if (str != null) {
-                    y9 y9Var = (y9) es2Var.e.get(str);
-                    if (y9Var != null) {
-                        t9 t9Var = y9Var.a;
-                        if (es2Var.d.remove(str)) {
-                            t9Var.j(obj);
-                            return;
-                        }
-                        return;
-                    }
-                    es2Var.g.remove(str);
-                    es2Var.f.put(str, obj);
-                    return;
-                }
-                return;
-            case 2:
-                ((es2) this.d).a(this.b, 0, new Intent().setAction("androidx.activity.result.contract.action.INTENT_SENDER_REQUEST").putExtra("androidx.activity.result.contract.extra.SEND_INTENT_EXCEPTION", (IntentSender.SendIntentException) this.c));
-                return;
-            case 3:
-                ArrayList arrayList = (ArrayList) this.c;
-                while (i < arrayList.size()) {
-                    ((ig2) arrayList.get(i)).a.m(this.b);
-                    i++;
-                }
-                ul.e3(new qq6(this, arrayList, (byte) 12));
-                return;
-            case 4:
-                ArrayList arrayList2 = (ArrayList) this.c;
-                while (i < arrayList2.size()) {
-                    if (!((String) this.d).equals(((k97) arrayList2.get(i)).T0())) {
-                        arrayList2.remove(i);
-                        i--;
-                    }
-                    i++;
-                }
-                if (arrayList2.size() > 0) {
-                    df4.H(this.b).m(arrayList2);
-                    return;
-                }
-                return;
-            case 5:
-                DynamiteClearcutLogger.zza((DynamiteClearcutLogger) this.d).zza(this.b, (afe) this.c);
-                return;
-            default:
-                upd updVar = (upd) this.c;
-                r07 r07Var = (r07) this.d;
-                int i3 = this.b;
-                synchronized (updVar.d) {
-                    updVar.U(r07Var, i3);
-                }
-                return;
+    public final CharSequence f() {
+        return this.T;
+    }
+
+    @Override
+    public final void i(CharSequence charSequence) {
+        this.T = charSequence;
+    }
+
+    @Override
+    public final void l(int i) {
+        this.W = i;
+    }
+
+    @Override
+    public final void m(int i, int i2) {
+        ViewTreeObserver viewTreeObserver;
+        mq mqVar = this.P;
+        boolean isShowing = mqVar.isShowing();
+        s();
+        mqVar.setInputMethodMode(2);
+        g();
+        gu3 gu3Var = this.c;
+        gu3Var.setChoiceMode(1);
+        vq.d(gu3Var, i);
+        vq.c(gu3Var, i2);
+        er erVar = this.X;
+        int selectedItemPosition = erVar.getSelectedItemPosition();
+        gu3 gu3Var2 = this.c;
+        if (mqVar.isShowing() && gu3Var2 != null) {
+            gu3Var2.setListSelectionHidden(false);
+            gu3Var2.setSelection(selectedItemPosition);
+            if (gu3Var2.getChoiceMode() != 0) {
+                gu3Var2.setItemChecked(selectedItemPosition, true);
+            }
+        }
+        if (!isShowing && (viewTreeObserver = erVar.getViewTreeObserver()) != null) {
+            tq tqVar = new tq(this, (byte) 1);
+            viewTreeObserver.addOnGlobalLayoutListener(tqVar);
+            mqVar.setOnDismissListener(new ar(this, tqVar, (byte) 0));
         }
     }
 
-    public br(Object obj, Object obj2, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
+    @Override
+    public final void o(ListAdapter listAdapter) {
+        super.o(listAdapter);
+        this.U = (yq) listAdapter;
     }
 
-    public br(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = obj2;
+    public final void s() {
+        int i;
+        int i2;
+        mq mqVar = this.P;
+        Drawable background = mqVar.getBackground();
+        er erVar = this.X;
+        Rect rect = erVar.n;
+        if (background != null) {
+            background.getPadding(rect);
+            if (wrc.a(erVar)) {
+                i = rect.right;
+            } else {
+                i = -rect.left;
+            }
+        } else {
+            i = 0;
+            rect.right = 0;
+            rect.left = 0;
+        }
+        int paddingLeft = erVar.getPaddingLeft();
+        int paddingRight = erVar.getPaddingRight();
+        int width = erVar.getWidth();
+        int i3 = erVar.h;
+        if (i3 == -2) {
+            int a = erVar.a(this.U, mqVar.getBackground());
+            int i4 = (erVar.getContext().getResources().getDisplayMetrics().widthPixels - rect.left) - rect.right;
+            if (a > i4) {
+                a = i4;
+            }
+            r(Math.max(a, (width - paddingLeft) - paddingRight));
+        } else if (i3 == -1) {
+            r((width - paddingLeft) - paddingRight);
+        } else {
+            r(i3);
+        }
+        if (wrc.a(erVar)) {
+            i2 = (((width - paddingRight) - this.e) - this.W) + i;
+        } else {
+            i2 = paddingLeft + this.W + i;
+        }
+        this.f = i2;
     }
 }

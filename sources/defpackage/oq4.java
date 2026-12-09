@@ -1,9 +1,14 @@
 package defpackage;
+public final class oq4 extends hz2 {
+    public sg9 a;
+    public mq4 b;
+    public Object c;
+    public int d;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class oq4 extends AnimatorListenerAdapter {
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.d |= Integer.MIN_VALUE;
+        return ewe.b(null, this);
     }
 }

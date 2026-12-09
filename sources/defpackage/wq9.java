@@ -1,511 +1,416 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
+import android.content.Context;
+import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.RadialProgress2;
-public final class wq9 implements qs3 {
-    public static ColorMatrixColorFilter V;
-    public final boolean E;
-    public final float F;
-    public int G;
-    public int H;
-    public int I;
-    public int J;
-    public boolean K;
-    public int L;
-    public int M;
-    public int N;
-    public final int O;
-    public final int P;
-    public boolean Q;
-    public boolean R;
-    public boolean S;
-    public View T;
-    public final cs9 U;
-    public final gs9 a;
-    public final TL_iv.PageBlock b;
-    public final ImageReceiver c;
-    public final ImageReceiver d;
-    public Bitmap e;
-    public RadialProgress2 f;
-    public final TLRPC.Photo h;
-    public final TLRPC.PhotoSize n;
-    public final TLRPC.TL_photoStrippedSize r;
-    public final TLRPC.Document s;
-    public final TLRPC.PhotoSize w;
-    public final TLRPC.TL_photoStrippedSize x;
-    public final boolean y;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public abstract class wq9 {
+    public static EditTextBoldCursor a(Context context, iwb iwbVar, String str, String str2) {
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        editTextBoldCursor.setTextSize(1, 18.0f);
+        lxb.X(editTextBoldCursor, nwb.j5, iwbVar);
+        editTextBoldCursor.setHintText(str);
+        lxb.l(editTextBoldCursor, 34, nwb.H6, iwbVar);
+        lxb.l(editTextBoldCursor, 35, nwb.L6, iwbVar);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setFocusable(true);
+        editTextBoldCursor.setTransformHintToHeaderOnFocus(false);
+        editTextBoldCursor.setTransformHintToHeader(true);
+        if (str2 == null) {
+            str2 = "";
+        }
+        editTextBoldCursor.setText(str2);
+        lxb.F(editTextBoldCursor, nwb.k6, nwb.l6, nwb.p7, iwbVar);
+        editTextBoldCursor.setImeOptions(5);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        lxb.C(editTextBoldCursor, nwb.lg, iwbVar);
+        lxb.l(editTextBoldCursor, 36, nwb.mg, iwbVar);
+        return editTextBoldCursor;
+    }
 
-    public wq9(gs9 gs9Var, TL_iv.pageBlockVideo pageblockvideo) {
-        boolean z;
-        float f;
-        int i;
-        this.c = new ImageReceiver(null);
-        this.d = new ImageReceiver(null);
-        this.L = -1;
-        this.O = ul.M(48.0f);
-        this.U = new cs9();
-        this.a = gs9Var;
-        this.b = pageblockvideo;
-        this.h = null;
-        this.n = null;
-        this.r = null;
-        TLRPC.Document s = gs9Var.s(pageblockvideo.video_id);
-        this.s = s;
-        boolean K4 = k97.K4(s);
-        this.E = K4;
-        if (!K4 && !k97.t3(s, false)) {
-            z = false;
+    public static wz5 b(wz5 wz5Var, e eVar, final iq9 iq9Var, final boolean z) {
+        TL_keyboard.InlineButtonType inlineButtonType;
+        TL_iv.textButton textbutton;
+        xq9 xq9Var = iq9Var.d;
+        if (xq9Var != null && (textbutton = xq9Var.a) != null) {
+            inlineButtonType = textbutton.type;
         } else {
-            z = true;
+            inlineButtonType = null;
         }
-        this.y = z;
-        if (s != null) {
-            this.w = df4.x(s.thumbs, 320, false, null, true);
-            this.x = df4.S(s.thumbs);
-        } else {
-            this.w = null;
-            this.x = null;
-        }
-        if (s != null) {
-            for (int i2 = 0; i2 < this.s.attributes.size(); i2++) {
-                TLRPC.DocumentAttribute documentAttribute = this.s.attributes.get(i2);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeVideo) && (i = documentAttribute.h) > 0) {
-                    f = documentAttribute.w / i;
-                    break;
-                }
-            }
-        }
-        f = 1.0f;
-        this.F = f;
-        this.P = ss3.q(gs9Var.a).k();
-        ImageReceiver imageReceiver = this.c;
-        imageReceiver.A1 = true;
-        this.d.A1 = true;
-        imageReceiver.h1 = new vq9(this);
-    }
-
-    @Override
-    public final void C(boolean z) {
-        n(this.T, false);
-    }
-
-    @Override
-    public final void O(String str) {
-        RadialProgress2 radialProgress2 = this.f;
-        if (radialProgress2 != null) {
-            radialProgress2.o(true, 1.0f);
-        }
-        if (this.y && (a() || this.S)) {
-            b(true);
-        }
-        n(this.T, true);
-    }
-
-    public final boolean a() {
-        if (this.E) {
-            boolean z = fma.a;
-            return wc6.e(1024);
-        }
-        boolean z2 = fma.a;
-        return wc6.e(2048);
-    }
-
-    public final void b(boolean z) {
-        sr5 sr5Var;
-        TLRPC.PhotoSize photoSize;
-        ImageReceiver imageReceiver = this.c;
-        sr5 sr5Var2 = null;
-        gs9 gs9Var = this.a;
-        TLRPC.Photo photo = this.h;
-        if (photo != null && (photoSize = this.n) != null) {
-            TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.r;
-            if (tL_photoStrippedSize != null) {
-                sr5Var2 = sr5.i(tL_photoStrippedSize, photo);
-            }
-            sr5 sr5Var3 = sr5Var2;
-            imageReceiver.O = sr5.i(photoSize, photo);
-            if (z) {
-                imageReceiver.Y(null, null, sr5.i(photoSize, photo), null, sr5Var3, "b1", null, photoSize.size, null, gs9Var.b, 1);
-                return;
+        if (inlineButtonType != null) {
+            if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
+                i(iq9Var, z);
+                return null;
+            } else if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) {
+                h(iq9Var, z);
+                return null;
             } else {
-                imageReceiver.Y(null, null, null, null, sr5Var3, "b1", null, photoSize.size, null, gs9Var.b, 1);
-                return;
-            }
-        }
-        TLRPC.Document document = this.s;
-        if (document != null) {
-            TLRPC.TL_photoStrippedSize tL_photoStrippedSize2 = this.x;
-            if (tL_photoStrippedSize2 != null) {
-                sr5Var = sr5.c(tL_photoStrippedSize2, document);
-            } else {
-                sr5Var = null;
-            }
-            TLRPC.PhotoSize photoSize2 = this.w;
-            if (photoSize2 != null) {
-                sr5Var2 = sr5.c(photoSize2, document);
-            }
-            imageReceiver.O = sr5.b(document);
-            if (z && this.y && (a() || this.S)) {
-                imageReceiver.u0 = true;
-                imageReceiver.M(1);
-                imageReceiver.Y(sr5.b(document), "g", sr5Var2, null, sr5Var, "b1", null, document.size, "mp4", gs9Var.b, 1);
-                return;
-            }
-            imageReceiver.Y(null, null, sr5Var2, null, sr5Var, "b1", null, document.size, "mp4", gs9Var.b, 1);
-        }
-    }
-
-    public final void c(Canvas canvas) {
-        Bitmap n;
-        ImageReceiver imageReceiver = this.c;
-        zwa zwaVar = null;
-        imageReceiver.h(canvas, null);
-        if (i()) {
-            cs9 cs9Var = this.U;
-            if (!cs9Var.b()) {
-                ImageReceiver imageReceiver2 = this.d;
-                if ((imageReceiver2.n() == null || imageReceiver.m() == null) && (n = imageReceiver.n()) != null && !n.isRecycled() && (n != this.e || imageReceiver2.n() == null)) {
-                    this.e = n;
-                    imageReceiver2.f0(Utilities.D(n, false));
-                    ColorMatrixColorFilter colorMatrixColorFilter = V;
-                    if (colorMatrixColorFilter == null) {
-                        ColorMatrix colorMatrix = new ColorMatrix();
-                        ul.n2(colorMatrix, 0.9f);
-                        ul.i(colorMatrix, 0.6f);
-                        ColorMatrixColorFilter colorMatrixColorFilter2 = new ColorMatrixColorFilter(colorMatrix);
-                        V = colorMatrixColorFilter2;
-                        colorMatrixColorFilter = colorMatrixColorFilter2;
-                    }
-                    imageReceiver2.p1 = colorMatrixColorFilter;
+                if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
+                    iq9Var.f.r3(true);
+                    k(eVar, z, new tq9(iq9Var, (byte) 2));
                 }
-                float f = imageReceiver.L0;
-                float f2 = imageReceiver.M0;
-                float f3 = imageReceiver.N0;
-                float f4 = imageReceiver.O0;
-                if (f3 > 0.0f && f4 > 0.0f) {
-                    canvas.save();
-                    canvas.clipRect(f, f2, f + f3, f2 + f4);
-                    cs9Var.a(canvas);
-                    if (imageReceiver2.n() != null) {
-                        imageReceiver2.i0(f, f2, f3, f4);
-                        imageReceiver2.setAlpha(imageReceiver.i1);
-                        imageReceiver2.h(canvas, null);
-                    }
-                    gs9 gs9Var = this.a;
-                    View view = gs9Var.Q;
-                    if (view != null) {
-                        zwa zwaVar2 = gs9Var.R;
-                        if (zwaVar2 != null && zwaVar2.i) {
-                            gs9Var.R = null;
-                        } else {
-                            zwaVar = zwaVar2;
-                        }
-                        if (zwaVar == null) {
-                            zwaVar = zwa.e(view);
-                            gs9Var.R = zwaVar;
-                        }
-                    }
-                    if (zwaVar != null) {
-                        canvas.translate(f, f2);
-                        zwaVar.c(canvas, this.T, Math.round(f3), Math.round(f4), imageReceiver.i1, false);
-                    }
-                    canvas.restore();
-                    View view2 = this.T;
-                    if (view2 != null) {
-                        view2.invalidate();
+                return null;
+            }
+        }
+        wz5Var.b(2131231753, kh6.M0(2131752184, null), new Runnable() {
+            @Override
+            public final void run() {
+                byte b = r3;
+                boolean z2 = z;
+                iq9 iq9Var2 = iq9Var;
+                switch (b) {
+                    case 0:
+                        wq9.i(iq9Var2, z2);
                         return;
-                    }
-                    return;
+                    default:
+                        wq9.h(iq9Var2, z2);
+                        return;
                 }
-                return;
             }
-        }
-        RadialProgress2 radialProgress2 = this.f;
-        if (radialProgress2 != null && this.L != -1) {
-            radialProgress2.draw(canvas);
-        }
+        }, false);
+        wz5Var.b(2131232113, kh6.M0(2131751725, null), new Runnable() {
+            @Override
+            public final void run() {
+                byte b = r3;
+                boolean z2 = z;
+                iq9 iq9Var2 = iq9Var;
+                switch (b) {
+                    case 0:
+                        wq9.i(iq9Var2, z2);
+                        return;
+                    default:
+                        wq9.h(iq9Var2, z2);
+                        return;
+                }
+            }
+        }, false);
+        wz5Var.b(2131231628, kh6.M0(2131745662, null), new ox6(eVar, iq9Var, z, (byte) 20), false);
+        wz5Var.c0();
+        return wz5Var;
     }
 
-    public final void d(View view) {
-        RadialProgress2 radialProgress2 = this.f;
-        int i = this.O;
-        if (radialProgress2 == null && view != null) {
-            RadialProgress2 radialProgress22 = new RadialProgress2(view, null);
-            this.f = radialProgress22;
-            radialProgress22.d = -1;
-            radialProgress22.setColors(1711276032, 2130706432, -1, -2500135);
-            RadialProgress2 radialProgress23 = this.f;
-            int i2 = this.M;
-            int i3 = this.N;
-            radialProgress23.p(i2, i3, i2 + i, i + i3);
-        } else if (radialProgress2 != null && view != null) {
-            radialProgress2.m(view);
-            RadialProgress2 radialProgress24 = this.f;
-            int i4 = this.M;
-            int i5 = this.N;
-            radialProgress24.p(i4, i5, i4 + i, i + i5);
-        }
-    }
-
-    public final boolean e() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wq9.e():boolean");
-    }
-
-    public final CharSequence f() {
-        int i;
-        if (this.y) {
-            i = 2131753918;
+    public static wz5 c(wz5 wz5Var, e eVar, final Context context, final iwb iwbVar, final gq9 gq9Var, final boolean z) {
+        TL_keyboard.PageButton pageButton;
+        TL_keyboard.InlineButtonType inlineButtonType;
+        int i = gq9Var.b;
+        TL_iv.pageBlockButtonRow d = gq9Var.d();
+        if (d != null && i >= 0 && i < d.buttons.size()) {
+            pageButton = d.buttons.get(i);
         } else {
-            i = 2131753933;
+            pageButton = null;
         }
-        String M0 = fg6.M0(i, null);
-        if (i() && !this.U.b()) {
-            return TextUtils.concat(M0, ", ", fg6.M0(2131744861, null));
+        if (pageButton == null) {
+            inlineButtonType = null;
+        } else {
+            inlineButtonType = pageButton.type;
         }
-        return M0;
-    }
-
-    public final boolean g(float f, float f2) {
-        int i = this.G;
-        if (f >= i && f <= i + this.I) {
-            int i2 = this.H;
-            if (f2 >= i2 && f2 <= i2 + this.J) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final int getObserverTag() {
-        return this.P;
-    }
-
-    @Override
-    public final void h(long j, long j2) {
-        float f;
-        RadialProgress2 radialProgress2 = this.f;
-        if (radialProgress2 != null) {
-            if (j2 <= 0) {
-                f = 0.0f;
+        if (inlineButtonType != null) {
+            if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
+                e(context, iwbVar, gq9Var, z);
+                return null;
+            } else if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) {
+                d(context, iwbVar, gq9Var, z);
+                return null;
             } else {
-                f = ((float) j) / ((float) j2);
-            }
-            radialProgress2.o(true, Math.min(1.0f, f));
-        }
-        if (this.L != 1) {
-            n(this.T, true);
-        }
-    }
-
-    public final boolean i() {
-        TL_iv.PageBlock pageBlock = this.b;
-        if (pageBlock instanceof TL_iv.pageBlockPhoto) {
-            return ((TL_iv.pageBlockPhoto) pageBlock).spoiler;
-        }
-        if (pageBlock instanceof TL_iv.pageBlockVideo) {
-            return ((TL_iv.pageBlockVideo) pageBlock).spoiler;
-        }
-        return false;
-    }
-
-    public final boolean j(View view) {
-        if (i()) {
-            cs9 cs9Var = this.U;
-            if (!cs9Var.b && cs9Var.f == null) {
-                ImageReceiver imageReceiver = this.c;
-                float f = imageReceiver.N0;
-                float f2 = imageReceiver.O0;
-                cs9Var.c(view, (f / 2.0f) + imageReceiver.L0, (f2 / 2.0f) + imageReceiver.M0, f, f2);
-                return true;
+                if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
+                    f(eVar, context, iwbVar, gq9Var, z);
+                }
+                return null;
             }
         }
-        gs9 gs9Var = this.a;
-        kd2 kd2Var = gs9Var.F;
-        if (kd2Var != null) {
-            kd2Var.R0(gs9Var.E, this.b);
-            return true;
-        }
-        return false;
+        wz5Var.b(2131231753, kh6.M0(2131752184, null), new Runnable() {
+            @Override
+            public final void run() {
+                byte b = r5;
+                boolean z2 = z;
+                gq9 gq9Var2 = gq9Var;
+                iwb iwbVar2 = iwbVar;
+                Context context2 = context;
+                switch (b) {
+                    case 0:
+                        wq9.e(context2, iwbVar2, gq9Var2, z2);
+                        return;
+                    default:
+                        wq9.d(context2, iwbVar2, gq9Var2, z2);
+                        return;
+                }
+            }
+        }, false);
+        wz5Var.b(2131232113, kh6.M0(2131751725, null), new Runnable() {
+            @Override
+            public final void run() {
+                byte b = r5;
+                boolean z2 = z;
+                gq9 gq9Var2 = gq9Var;
+                iwb iwbVar2 = iwbVar;
+                Context context2 = context;
+                switch (b) {
+                    case 0:
+                        wq9.e(context2, iwbVar2, gq9Var2, z2);
+                        return;
+                    default:
+                        wq9.d(context2, iwbVar2, gq9Var2, z2);
+                        return;
+                }
+            }
+        }, false);
+        wz5Var.b(2131231628, kh6.M0(2131745662, null), new vg7(eVar, (Object) context, (Object) iwbVar, (Object) gq9Var, z, (byte) 17), false);
+        wz5Var.c0();
+        return wz5Var;
     }
 
-    public final boolean k(android.view.View r13, android.view.MotionEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wq9.k(android.view.View, android.view.MotionEvent):boolean");
-    }
-
-    public final void l(int i, int i2, int i3, int i4) {
-        boolean z;
-        this.G = i;
-        this.H = i2;
-        this.I = i3;
-        this.J = i4;
-        this.c.i0(i, i2, i3, i4);
-        int i5 = this.O;
-        int g = er8.g(i3, i5, 2, i);
-        this.M = g;
-        int g2 = er8.g(i4, i5, 2, i2);
-        this.N = g2;
-        RadialProgress2 radialProgress2 = this.f;
-        if (radialProgress2 != null) {
-            radialProgress2.p(g, g2, g + i5, i5 + g2);
-        }
-        int i6 = this.a.a;
-        boolean z2 = true;
-        TLRPC.Document document = this.s;
-        if (document == null ? (ss3.q(i6).m() & 1) != 0 : !(this.y && (!a() || !ss3.q(i6).c(4, document.size)))) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.K = z;
-        if (!z && !e()) {
-            z2 = false;
-        }
-        b(z2);
-    }
-
-    public final void n(View view, boolean z) {
+    public static void d(Context context, iwb iwbVar, gq9 gq9Var, boolean z) {
+        TL_keyboard.PageButton pageButton;
+        TL_keyboard.InlineButtonType inlineButtonType;
         String str;
-        boolean z2;
-        int i = this.a.a;
-        if (view == null) {
-            view = this.T;
-        }
-        d(view);
-        TLRPC.PhotoSize photoSize = this.n;
-        if (photoSize != null) {
-            str = df4.s(null, photoSize);
+        int i;
+        boolean c = gq9Var.c();
+        int i2 = gq9Var.b;
+        TL_iv.pageBlockButtonRow d = gq9Var.d();
+        if (d != null && i2 >= 0 && i2 < d.buttons.size()) {
+            pageButton = d.buttons.get(i2);
         } else {
-            TLRPC.Document document = this.s;
-            if (document != null) {
-                str = df4.s(null, document);
-            } else {
-                str = null;
-            }
+            pageButton = null;
         }
-        if (TextUtils.isEmpty(str)) {
-            this.L = -1;
-            RadialProgress2 radialProgress2 = this.f;
-            if (radialProgress2 != null) {
-                radialProgress2.setIcon(4, false, false);
-                return;
-            }
+        if (pageButton == null) {
+            inlineButtonType = null;
+        } else {
+            inlineButtonType = pageButton.type;
+        }
+        if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) {
+            str = ((TL_keyboard.TL_inlineButtonTypeCopy) inlineButtonType).copy_text;
+        } else {
+            str = "";
+        }
+        String str2 = str;
+        if (c) {
+            i = 2131745665;
+        } else {
+            i = 2131745669;
+        }
+        g(context, iwbVar, gq9Var, z, kh6.M0(i, null), kh6.M0(2131745673, null), str2, new rq9(gq9Var, (byte) 2));
+    }
+
+    public static void e(Context context, iwb iwbVar, gq9 gq9Var, boolean z) {
+        TL_keyboard.PageButton pageButton;
+        TL_keyboard.InlineButtonType inlineButtonType;
+        String str;
+        int i;
+        boolean c = gq9Var.c();
+        int i2 = gq9Var.b;
+        TL_iv.pageBlockButtonRow d = gq9Var.d();
+        if (d != null && i2 >= 0 && i2 < d.buttons.size()) {
+            pageButton = d.buttons.get(i2);
+        } else {
+            pageButton = null;
+        }
+        if (pageButton == null) {
+            inlineButtonType = null;
+        } else {
+            inlineButtonType = pageButton.type;
+        }
+        if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
+            str = ((TL_keyboard.TL_inlineButtonTypeUrl) inlineButtonType).url;
+        } else {
+            str = "http://";
+        }
+        String str2 = str;
+        if (c) {
+            i = 2131745664;
+        } else {
+            i = 2131745668;
+        }
+        g(context, iwbVar, gq9Var, z, kh6.M0(i, null), kh6.M0(2131745671, null), str2, new rq9(gq9Var, (byte) 0));
+    }
+
+    public static void f(e eVar, Context context, iwb iwbVar, gq9 gq9Var, boolean z) {
+        TL_keyboard.PageButton pageButton;
+        String l;
+        AlertDialog$Builder alertDialog$Builder;
+        int i;
+        boolean c = gq9Var.c();
+        LinearLayout j = op9.j(context, 1);
+        int i2 = 0;
+        j.setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
+        String M0 = kh6.M0(2131745672, null);
+        int i3 = gq9Var.b;
+        TL_iv.pageBlockButtonRow d = gq9Var.d();
+        if (d != null && i3 >= 0 && i3 < d.buttons.size()) {
+            pageButton = d.buttons.get(i3);
+        } else {
+            pageButton = null;
+        }
+        if (pageButton == null) {
+            l = "";
+        } else {
+            l = hu9.l(pageButton.text);
+        }
+        EditTextBoldCursor a = a(context, iwbVar, M0, l);
+        j.addView(a, k1f.o(-1, 64));
+        nh7 nh7Var = new nh7(a, eVar, z, gq9Var, (byte) 13);
+        if (z) {
+            alertDialog$Builder = new AlertDialog$Builder(0, iwbVar, context);
+        } else {
+            alertDialog$Builder = new AlertDialog$Builder(0, iwbVar, context);
+        }
+        if (c) {
+            i = 2131745663;
+        } else {
+            i = 2131745667;
+        }
+        String M02 = kh6.M0(i, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M02;
+        alertDialog$Builder.n(j);
+        alertDialog$Builder.j(kh6.M0(2131747497, null), new ug(c, nh7Var, a, gq9Var, (byte) 7));
+        if (c) {
+            alertDialog$Builder.h(kh6.M0(2131745670, null), new qj9(nh7Var, (byte) 6));
+            String M03 = kh6.M0(2131751556, null);
+            rq9 rq9Var = new rq9(gq9Var, (byte) 1);
+            deVar.q0 = M03;
+            deVar.r0 = rq9Var;
+            alertDialog$Builder.g(kh6.M0(2131752563, null), null);
+            deVar.H0 = true;
+            i2 = -4;
+        } else {
+            alertDialog$Builder.g(kh6.M0(2131752563, null), null);
+        }
+        j(alertDialog$Builder, a, i2, iwbVar);
+    }
+
+    public static void g(Context context, iwb iwbVar, gq9 gq9Var, boolean z, String str, String str2, String str3, rq9 rq9Var) {
+        TL_keyboard.PageButton pageButton;
+        String l;
+        AlertDialog$Builder alertDialog$Builder;
+        LinearLayout j = op9.j(context, 1);
+        int i = 0;
+        j.setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
+        String M0 = kh6.M0(2131745672, null);
+        int i2 = gq9Var.b;
+        TL_iv.pageBlockButtonRow d = gq9Var.d();
+        if (d != null && i2 >= 0 && i2 < d.buttons.size()) {
+            pageButton = d.buttons.get(i2);
+        } else {
+            pageButton = null;
+        }
+        if (pageButton == null) {
+            l = "";
+        } else {
+            l = hu9.l(pageButton.text);
+        }
+        EditTextBoldCursor a = a(context, iwbVar, M0, l);
+        EditTextBoldCursor a2 = a(context, iwbVar, str2, str3);
+        j.addView(a, k1f.o(-1, 64));
+        j.addView(a2, k1f.o(-1, 64));
+        if (z) {
+            alertDialog$Builder = new AlertDialog$Builder(0, iwbVar, context);
+        } else {
+            alertDialog$Builder = new AlertDialog$Builder(0, iwbVar, context);
+        }
+        alertDialog$Builder.a.S = str;
+        alertDialog$Builder.n(j);
+        alertDialog$Builder.j(kh6.M0(2131747497, null), new ic8(a, a2, rq9Var, (byte) 7));
+        if (gq9Var.c()) {
+            alertDialog$Builder.h(kh6.M0(2131751556, null), new rq9(gq9Var, (byte) 3));
+            alertDialog$Builder.g(kh6.M0(2131752563, null), null);
+        } else {
+            alertDialog$Builder.g(kh6.M0(2131752563, null), null);
+        }
+        if (!TextUtils.isEmpty(a.getText())) {
+            a = a2;
+        }
+        if (gq9Var.c()) {
+            i = -3;
+        }
+        j(alertDialog$Builder, a, i, iwbVar);
+    }
+
+    public static void h(iq9 iq9Var, boolean z) {
+        TL_keyboard.InlineButtonType inlineButtonType;
+        String l;
+        int i;
+        TL_iv.textButton textbutton;
+        xq9 xq9Var = iq9Var.d;
+        if (xq9Var != null && (textbutton = xq9Var.a) != null) {
+            inlineButtonType = textbutton.type;
+        } else {
+            inlineButtonType = null;
+        }
+        boolean z2 = inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy;
+        if (z2) {
+            l = ((TL_keyboard.TL_inlineButtonTypeCopy) inlineButtonType).copy_text;
+        } else {
+            l = hu9.l(iq9Var.e);
+        }
+        String str = l;
+        iq9Var.f.r3(false);
+        if (z2) {
+            i = 2131745665;
+        } else {
+            i = 2131745669;
+        }
+        iq9Var.a.J(kh6.M0(i, null), kh6.M0(2131745673, null), str, false, !z, new tq9(iq9Var, (byte) 1));
+    }
+
+    public static void i(iq9 iq9Var, boolean z) {
+        TL_keyboard.InlineButtonType inlineButtonType;
+        String str;
+        int i;
+        TL_iv.textButton textbutton;
+        xq9 xq9Var = iq9Var.d;
+        if (xq9Var != null && (textbutton = xq9Var.a) != null) {
+            inlineButtonType = textbutton.type;
+        } else {
+            inlineButtonType = null;
+        }
+        boolean z2 = inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl;
+        if (z2) {
+            str = ((TL_keyboard.TL_inlineButtonTypeUrl) inlineButtonType).url;
+        } else {
+            str = "http://";
+        }
+        String str2 = str;
+        iq9Var.f.r3(false);
+        if (z2) {
+            i = 2131745664;
+        } else {
+            i = 2131745668;
+        }
+        iq9Var.a.J(kh6.M0(i, null), kh6.M0(2131745671, null), str2, true, !z, new tq9(iq9Var, (byte) 0));
+    }
+
+    public static void j(AlertDialog$Builder alertDialog$Builder, EditTextBoldCursor editTextBoldCursor, int i, iwb iwbVar) {
+        de deVar = alertDialog$Builder.a;
+        deVar.setOnShowListener(new qh4(editTextBoldCursor, (byte) 1));
+        deVar.r(250L);
+        if (i != 0 && (deVar.d(i) instanceof TextView)) {
+            lxb.X((TextView) deVar.d(i), nwb.q7, iwbVar);
+        }
+    }
+
+    public static void k(e eVar, boolean z, vq9 vq9Var) {
+        if (eVar == 0) {
             return;
         }
-        ImageReceiver imageReceiver = this.c;
-        ym m = imageReceiver.m();
-        if (m != null && (m.s() || imageReceiver.F())) {
-            z2 = true;
-        } else {
-            z2 = false;
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("onlySelect", true);
+        bundle.putBoolean("checkCanWrite", false);
+        bundle.putInt("dialogsType", 4);
+        bm3 bm3Var = new bm3(bundle);
+        bm3Var.E2 = new qj9(vq9Var, (byte) 5);
+        if (z) {
+            ?? obj = new Object();
+            obj.a = true;
+            eVar.showAsSheet(bm3Var, obj);
+            return;
         }
-        boolean e = e();
-        boolean z3 = this.E;
-        boolean z4 = this.y;
-        if (!e && (!z4 || !z2)) {
-            ss3.q(i).a(str, null, this);
-            float f = 0.0f;
-            if (!this.K && !this.S && !df4.H(i).U(str)) {
-                if (z3) {
-                    this.L = 3;
-                    RadialProgress2 radialProgress22 = this.f;
-                    if (radialProgress22 != null) {
-                        radialProgress22.setIcon(0, true, z);
-                    }
-                } else {
-                    this.L = 0;
-                    RadialProgress2 radialProgress23 = this.f;
-                    if (radialProgress23 != null) {
-                        radialProgress23.setIcon(2, true, z);
-                    }
-                }
-            } else {
-                this.L = 1;
-                Float s = rr5.z().s(str);
-                if (s != null) {
-                    f = s.floatValue();
-                }
-                RadialProgress2 radialProgress24 = this.f;
-                if (radialProgress24 != null) {
-                    radialProgress24.setIcon(3, true, z);
-                }
-            }
-            RadialProgress2 radialProgress25 = this.f;
-            if (radialProgress25 != null) {
-                radialProgress25.o(false, f);
-            }
-        } else {
-            ss3.q(i).v(this);
-            if (z3 && !z2) {
-                this.L = 3;
-                RadialProgress2 radialProgress26 = this.f;
-                if (radialProgress26 != null) {
-                    radialProgress26.setIcon(0, false, z);
-                }
-            } else if (z4 && !z2 && !a() && !this.S) {
-                this.L = 2;
-                RadialProgress2 radialProgress27 = this.f;
-                if (radialProgress27 != null) {
-                    radialProgress27.setIcon(8, false, z);
-                }
-            } else {
-                this.L = -1;
-                RadialProgress2 radialProgress28 = this.f;
-                if (radialProgress28 != null) {
-                    radialProgress28.setIcon(4, false, z);
-                }
-            }
-        }
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    @Override
-    public final void m(long j, long j2) {
-    }
-
-    public wq9(gs9 gs9Var, TL_iv.pageBlockPhoto pageblockphoto) {
-        TLRPC.PhotoSize photoSize;
-        int i;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.c = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(null);
-        this.d = imageReceiver2;
-        this.L = -1;
-        this.O = ul.M(48.0f);
-        this.U = new cs9();
-        this.a = gs9Var;
-        this.b = pageblockphoto;
-        TLRPC.Photo u = gs9Var.u(pageblockphoto.photo_id);
-        this.h = u;
-        if (u != null) {
-            photoSize = df4.x(u.sizes, ul.Z0(false), false, null, false);
-            this.n = photoSize;
-            this.r = df4.S(u.sizes);
-        } else {
-            this.n = null;
-            this.r = null;
-            photoSize = null;
-        }
-        this.s = null;
-        this.w = null;
-        this.x = null;
-        this.y = false;
-        this.E = false;
-        this.F = (photoSize == null || (i = photoSize.h) <= 0) ? 1.0f : photoSize.w / i;
-        this.P = ss3.q(gs9Var.a).k();
-        imageReceiver.A1 = true;
-        imageReceiver2.A1 = true;
+        eVar.presentFragment(bm3Var);
     }
 }

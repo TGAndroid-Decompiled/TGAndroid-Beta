@@ -1,41 +1,94 @@
 package defpackage;
-public final class qo9 implements Runnable {
-    public final byte a;
-    public final en9 b;
-    public final int c;
 
-    public qo9(en9 en9Var, int i, byte b) {
-        this.a = b;
-        this.b = en9Var;
-        this.c = i;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class qo9 extends Drawable {
+    public final Context a;
+    public final Drawable b;
+    public Drawable c;
+    public int d;
+    public int e;
+    public Drawable f;
+    public boolean g;
+
+    public qo9(Context context, int i) {
+        Drawable e = k10.e(context, i);
+        this.d = nwb.d6;
+        this.g = true;
+        this.a = context;
+        this.b = e;
+    }
+
+    public final void a(boolean z) {
+        if (this.g == z) {
+            return;
+        }
+        this.g = z;
+        invalidateSelf();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        en9 en9Var = this.b;
-        switch (b) {
-            case 0:
-                en9Var.P();
-                en9Var.setSelection(Math.max(0, Math.min(i, en9Var.length())));
-                return;
-            case 1:
-                en9Var.P();
-                en9Var.setSelection(Math.max(0, Math.min(i, en9Var.length())));
-                return;
-            case 2:
-                en9Var.P();
-                en9Var.setSelection(Math.max(0, Math.min(i, en9Var.length())));
-                return;
-            case 3:
-                en9Var.P();
-                en9Var.setSelection(Math.min(i, en9Var.length()));
-                return;
-            default:
-                en9Var.P();
-                en9Var.setSelection(Math.max(0, Math.min(i, en9Var.length())));
-                return;
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int centerX = bounds.centerX();
+        int centerY = bounds.centerY();
+        Drawable drawable = this.b;
+        drawable.setBounds(nq1.A(2, centerX, drawable), nq1.z(2, centerY, drawable), nq1.x(2, centerX, drawable), nq1.k(2, centerY, drawable));
+        drawable.draw(canvas);
+        if (this.g) {
+            int M = bm.M(9.0f) + centerX;
+            int M2 = bm.M(9.0f) + centerY;
+            int x0 = nwb.x0(null, this.d, false);
+            Drawable drawable2 = this.c;
+            Context context = this.a;
+            if (drawable2 == null) {
+                Drawable e = k10.e(context, 2131232784);
+                this.c = e;
+                this.e = x0;
+                e.setColorFilter(new PorterDuffColorFilter(x0, PorterDuff.Mode.SRC_IN));
+            }
+            if (x0 != this.e) {
+                Drawable drawable3 = this.c;
+                this.e = x0;
+                drawable3.setColorFilter(new PorterDuffColorFilter(x0, PorterDuff.Mode.SRC_IN));
+            }
+            if (this.f == null) {
+                this.f = k10.e(context, 2131232783);
+            }
+            this.c.setBounds(M - bm.M(9.0f), M2 - bm.M(9.0f), bm.M(9.0f) + M, bm.M(9.0f) + M2);
+            this.c.draw(canvas);
+            this.f.setBounds(M - bm.M(9.0f), M2 - bm.M(9.0f), bm.M(9.0f) + M, bm.M(9.0f) + M2);
+            this.f.draw(canvas);
         }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return Math.max(bm.M(38.0f), this.b.getIntrinsicHeight());
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return Math.max(bm.M(38.0f), this.b.getIntrinsicWidth());
+    }
+
+    @Override
+    public final int getOpacity() {
+        return this.b.getOpacity();
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
     }
 }

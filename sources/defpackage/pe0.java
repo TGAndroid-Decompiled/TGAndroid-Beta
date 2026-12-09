@@ -1,26 +1,25 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class pe0 implements Parcelable {
-    public static final Parcelable.Creator<pe0> CREATOR = new k41((byte) 5);
-    public final ArrayList a;
-    public final ArrayList b;
+import android.window.BackEvent;
+public final class pe0 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final int d;
 
-    public pe0(Parcel parcel) {
-        this.a = parcel.createStringArrayList();
-        this.b = parcel.createTypedArrayList(oe0.CREATOR);
+    public pe0(BackEvent backEvent) {
+        yo yoVar = yo.a;
+        float d = yoVar.d(backEvent);
+        float e = yoVar.e(backEvent);
+        float b = yoVar.b(backEvent);
+        int c = yoVar.c(backEvent);
+        this.a = d;
+        this.b = e;
+        this.c = b;
+        this.d = c;
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStringList(this.a);
-        parcel.writeTypedList(this.b);
+    public final String toString() {
+        return "BackEventCompat{touchX=" + this.a + ", touchY=" + this.b + ", progress=" + this.c + ", swipeEdge=" + this.d + '}';
     }
 }

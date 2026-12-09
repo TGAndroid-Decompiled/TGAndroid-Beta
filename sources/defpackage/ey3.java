@@ -1,51 +1,55 @@
 package defpackage;
-public final class ey3 implements mkc {
-    public final byte a;
-    public final iz3 b;
 
-    public ey3(iz3 iz3Var, byte b) {
-        this.a = b;
-        this.b = iz3Var;
+import android.view.View;
+public final class ey3 implements Runnable {
+    public final int a;
+    public final int b;
+    public final hy3 c;
+
+    public ey3(hy3 hy3Var, int i, int i2) {
+        this.c = hy3Var;
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        iz3 iz3Var = this.b;
-        Integer num = (Integer) obj;
-        switch (b) {
-            case 0:
-                hy0 hy0Var = iz3Var.c;
-                boolean z = iz3Var.q1;
-                boolean z2 = iz3Var.d;
-                if (z != z2) {
-                    iz3Var.q1 = z2;
-                    hy0Var.clearAnimation();
-                    float f = 0.0f;
-                    if (iz3Var.d) {
-                        int i = ul.q.y;
-                        int i2 = iz3Var.e;
-                        f = Math.min(0.0f, Math.max(((i - i2) * 0.3f) - iz3Var.t1, (-i2) / 3.0f));
+    public final void run() {
+        vd2 vd2Var;
+        kw1 kw1Var;
+        hy3 hy3Var = this.c;
+        hs1 hs1Var = hy3Var.I;
+        if (hy3Var.n) {
+            int i = 0;
+            while (true) {
+                if (i < hs1Var.getChildCount()) {
+                    View childAt = hs1Var.getChildAt(i);
+                    if (childAt instanceof vd2) {
+                        vd2Var = (vd2) childAt;
+                        String W1 = vd2Var.getMessageObject().W1();
+                        if (W1 == null) {
+                            W1 = vd2Var.getMessageObject().k.message;
+                        }
+                        if (vd2Var.getPhotoImage().E() && W1 != null && vd2Var.getMessageObject().f1() == this.a) {
+                            break;
+                        }
                     }
-                    hy0Var.animate().translationY(f).setDuration(250L).setInterpolator(jb.w).start();
-                    return;
+                    i++;
+                } else {
+                    vd2Var = null;
+                    break;
                 }
-                return;
-            case 1:
-                os1 os1Var = iz3Var.l1;
-                if (!os1Var.r() && os1Var.getCurrentPosition() != num.intValue()) {
-                    os1Var.E(num.intValue());
-                    hz3 hz3Var = iz3Var.m1;
-                    hz3Var.G = num.intValue();
-                    hz3Var.invalidate();
-                    return;
+            }
+            if (vd2Var != null && (kw1Var = hy3Var.a) != null) {
+                kw1Var.ib(vd2Var);
+                String W12 = vd2Var.getMessageObject().W1();
+                if (!wz3.a(W12) && !"🍑".equals(W12) && !"⚰".equals(W12) && !vd2Var.getMessageObject().W3() && !vd2Var.getMessageObject().G2()) {
+                    try {
+                        vd2Var.performHapticFeedback(3);
+                    } catch (Exception unused) {
+                    }
                 }
-                return;
-            default:
-                int intValue = num.intValue();
-                int i3 = iz3.y1;
-                iz3Var.C0(intValue);
-                return;
+                hy3Var.n(vd2Var, this.b, false, true);
+            }
         }
     }
 }

@@ -1,19 +1,17 @@
 package defpackage;
+public final class dx6 implements Runnable {
+    public final byte a;
+    public final dy6 b;
+    public final boolean c;
 
-import android.net.Uri;
-import java.io.IOException;
-import java.util.Map;
-public final class dx6 extends IOException {
-    public final r93 a;
-    public final Uri b;
-    public final Map c;
-    public final long d;
+    public dx6(dy6 dy6Var, boolean z, byte b) {
+        this.a = b;
+        this.b = dy6Var;
+        this.c = z;
+    }
 
-    public dx6(r93 r93Var, Uri uri, Map map, long j, Exception exc) {
-        super(exc);
-        this.a = r93Var;
-        this.b = uri;
-        this.c = map;
-        this.d = j;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dx6.run():void");
     }
 }

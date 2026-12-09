@@ -1,29 +1,42 @@
 package defpackage;
-public final class hu5 implements Runnable {
-    public final byte a;
-    public final ku5 b;
 
-    public hu5(ku5 ku5Var, byte b) {
-        this.a = b;
-        this.b = ku5Var;
+import j$.util.Objects;
+import java.util.Map;
+public final class hu5 extends lic {
+    public final lic b;
+    public Object c;
+    public lic d;
+
+    public hu5(du5 du5Var) {
+        super((byte) 0);
+        rh9 rh9Var = du5Var.e;
+        ou5 ou5Var = rh9Var.a;
+        if (ou5Var == null) {
+            ou5Var = rh9Var.c();
+            rh9Var.a = ou5Var;
+        }
+        this.b = ou5Var.n();
+        this.c = null;
+        this.d = f06.e;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ku5 ku5Var = this.b;
-        switch (b) {
-            case 0:
-                z11 z11Var = ku5Var.A;
-                if (z11Var != null) {
-                    ku5Var.a.g(z11Var);
-                    ku5Var.A = null;
-                    return;
-                }
-                return;
-            default:
-                ku5Var.a(null, true, null);
-                return;
+    public final boolean hasNext() {
+        if (!this.d.hasNext() && !this.b.hasNext()) {
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public final Object next() {
+        if (!this.d.hasNext()) {
+            Map.Entry entry = (Map.Entry) this.b.next();
+            this.c = entry.getKey();
+            this.d = ((wt5) entry.getValue()).n();
+        }
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return new xt5(obj, this.d.next());
     }
 }

@@ -1,29 +1,47 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-public final class ei6 extends c4 {
-    public static final Parcelable.Creator<ei6> CREATOR = new zsf((byte) 15);
-    public final ArrayList a;
-    public final boolean b;
-    public final boolean c;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
+public final class ei6 extends d6 {
+    public final qi6 a;
 
-    public ei6(ArrayList arrayList, boolean z, boolean z2) {
-        this.a = arrayList;
-        this.b = z;
-        this.c = z2;
+    public ei6(qi6 qi6Var) {
+        this.a = qi6Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        u6f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        u6f.s(parcel, r);
+    public final void b(int i) {
+        qi6 qi6Var = this.a;
+        if (i == -1) {
+            qi6Var.finishFragment();
+            return;
+        }
+        int i2 = 1;
+        if (i == 1) {
+            try {
+                TLRPC.GeoPoint geoPoint = qi6Var.J0.k.media.geo;
+                double d = geoPoint.lat;
+                double d2 = geoPoint._long;
+                qi6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+            } catch (Exception e) {
+                mf4.g(e, true);
+            }
+        } else if (i == 5) {
+            qi6Var.C0(false);
+        } else if (i == 6) {
+            qi6Var.B0(null);
+        } else if ((i == 2 || i == 3 || i == 4) && qi6Var.F != null) {
+            qi6Var.D0();
+            a65 a65Var = qi6Var.F;
+            if (i != 3) {
+                if (i == 4) {
+                    i2 = 2;
+                } else {
+                    i2 = 0;
+                }
+            }
+            a65Var.j(i2);
+        }
     }
 }

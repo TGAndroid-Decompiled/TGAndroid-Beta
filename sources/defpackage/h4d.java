@@ -1,196 +1,280 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Typeface;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.animation.AnimatorSet;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BlendMode;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.io.File;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.WallpapersListActivity;
-public final class h4d implements td, rl3 {
-    public final i4d a;
+import org.telegram.ui.Components.CheckBox;
+public final class h4d extends FrameLayout implements fwb {
+    public final uc0 a;
+    public final ImageView b;
+    public final CheckBox c;
+    public final View d;
+    public boolean e;
+    public AnimatorSet f;
+    public Object h;
+    public int n;
+    public int r;
+    public final i4d s;
 
-    public h4d(i4d i4dVar) {
-        this.a = i4dVar;
+    public h4d(i4d i4dVar, Context context) {
+        super(context);
+        this.s = i4dVar;
+        setWillNotDraw(false);
+        uc0 uc0Var = new uc0((byte) 11, context, this);
+        this.a = uc0Var;
+        addView(uc0Var, k1f.e(-1, -1, 51));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setImageResource(2131231278);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, k1f.e(-1, -1, 51));
+        View view = new View(context);
+        this.d = view;
+        view.setBackgroundDrawable(nwb.M0(false));
+        addView(view, k1f.c(-1.0f, -1));
+        CheckBox checkBox = new CheckBox(context, 2131232702);
+        this.c = checkBox;
+        checkBox.setVisibility(4);
+        checkBox.c(nwb.x0(null, nwb.i7, false), nwb.x0(null, nwb.k7, false));
+        addView(checkBox, k1f.d(22, 22.0f, 53, 0.0f, 2.0f, 2.0f, 0.0f));
     }
 
-    @Override
-    public final boolean F() {
-        return false;
-    }
-
-    @Override
-    public final void r(wd wdVar, int i) {
-        ata ataVar;
-        ata ataVar2;
-        int i2;
-        String str;
-        i4d i4dVar = this.a;
-        WallpapersListActivity wallpapersListActivity = i4dVar.a;
-        Activity parentActivity = wallpapersListActivity.getParentActivity();
-        LongSparseArray longSparseArray = wallpapersListActivity.f0;
-        wd wdVar2 = new wd(3, null, parentActivity);
-        wallpapersListActivity.M = wdVar2;
-        wdVar2.j0 = false;
-        wdVar2.show();
-        int[] iArr = {0};
-        for (int i3 = 0; i3 < longSparseArray.size(); i3++) {
-            Object valueAt = longSparseArray.valueAt(i3);
-            if (valueAt instanceof k4d) {
-                k4d k4dVar = (k4d) valueAt;
-                TLRPC.WallPaper wallPaper = k4dVar.k;
-                if (wallPaper != null && wallPaper.id < 0) {
-                    gk7 messagesStorage = wallpapersListActivity.getMessagesStorage();
-                    messagesStorage.a.b(new hj7(messagesStorage, k4dVar.k.id, (byte) 3));
-                    wallpapersListActivity.c0.remove(k4dVar);
-                    wallpapersListActivity.a0.remove(k4dVar.a());
-                } else {
-                    valueAt = wallPaper;
-                }
-            }
-            if (valueAt instanceof TLRPC.WallPaper) {
-                iArr[0] = iArr[0] + 1;
-                TLRPC.WallPaper wallPaper2 = (TLRPC.WallPaper) valueAt;
-                TL_account.saveWallPaper savewallpaper = new TL_account.saveWallPaper();
-                savewallpaper.settings = new TLRPC.TL_wallPaperSettings();
-                savewallpaper.unsave = true;
-                if (valueAt instanceof TLRPC.TL_wallPaperNoFile) {
-                    TLRPC.TL_inputWallPaperNoFile tL_inputWallPaperNoFile = new TLRPC.TL_inputWallPaperNoFile();
-                    tL_inputWallPaperNoFile.id = wallPaper2.id;
-                    savewallpaper.wallpaper = tL_inputWallPaperNoFile;
-                } else {
-                    TLRPC.TL_inputWallPaper tL_inputWallPaper = new TLRPC.TL_inputWallPaper();
-                    tL_inputWallPaper.id = wallPaper2.id;
-                    tL_inputWallPaper.access_hash = wallPaper2.access_hash;
-                    savewallpaper.wallpaper = tL_inputWallPaper;
-                }
-                String str2 = wallPaper2.slug;
-                if (str2 != null && str2.equals(wallpapersListActivity.P)) {
-                    if (svb.g1()) {
-                        str = "t";
-                    } else {
-                        str = "d";
-                    }
-                    wallpapersListActivity.P = str;
-                    svb.I.v(null);
-                    svb.u1(true);
-                }
-                i2 = ((e) wallpapersListActivity).currentAccount;
-                ConnectionsManager.getInstance(i2).sendRequest(savewallpaper, new xza(i4dVar, iArr, (byte) 28));
-            }
+    public final void a(Object obj, Object obj2) {
+        boolean z;
+        int W0;
+        long j;
+        long j2;
+        int W02;
+        lf0 lf0Var;
+        this.h = obj;
+        lf0 lf0Var2 = this.a;
+        int i = 0;
+        lf0Var2.setVisibility(0);
+        this.b.setVisibility(4);
+        TLRPC.PhotoSize photoSize = null;
+        lf0Var2.setBackgroundDrawable(null);
+        lf0Var2.getImageReceiver().p1 = null;
+        lf0Var2.getImageReceiver().setAlpha(1.0f);
+        lf0Var2.getImageReceiver().P(null);
+        lf0Var2.getImageReceiver().W(null);
+        if (obj == obj2) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (iArr[0] == 0) {
-            wallpapersListActivity.E0(true);
-        }
-        longSparseArray.clear();
-        ataVar = ((e) wallpapersListActivity).simpleActionBar;
-        ataVar.L();
-        ataVar2 = ((e) wallpapersListActivity).simpleActionBar;
-        ataVar2.x(true);
-    }
-
-    @Override
-    public final boolean s(xl3 xl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, l7c l7cVar) {
-        ata ataVar;
-        ata ataVar2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        String b;
-        WallpapersListActivity wallpapersListActivity = this.a.a;
-        LongSparseArray longSparseArray = wallpapersListActivity.f0;
-        StringBuilder sb = new StringBuilder();
-        for (int i9 = 0; i9 < longSparseArray.size(); i9++) {
-            Object valueAt = longSparseArray.valueAt(i9);
-            if (valueAt instanceof TLRPC.TL_wallPaper) {
-                Typeface typeface = ul.a;
-                TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) valueAt;
-                b = "https://" + qh7.s1(uic.t0).P2 + "/bg/" + tL_wallPaper.slug;
-                StringBuilder sb2 = new StringBuilder();
+        this.e = z;
+        if (obj instanceof TLRPC.TL_wallPaper) {
+            TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) obj;
+            TLRPC.PhotoSize x = hf4.x(tL_wallPaper.document.thumbs, bm.M(100.0f), false, null, false);
+            TLRPC.PhotoSize x2 = hf4.x(tL_wallPaper.document.thumbs, bm.M(180.0f), false, null, false);
+            if (x2 != x) {
+                photoSize = x2;
+            }
+            if (photoSize != null) {
+                j2 = photoSize.size;
+            } else {
+                j2 = tL_wallPaper.document.size;
+            }
+            if (tL_wallPaper.pattern) {
                 TLRPC.WallPaperSettings wallPaperSettings = tL_wallPaper.settings;
-                if (wallPaperSettings != null) {
-                    if (wallPaperSettings.blur) {
-                        sb2.append("blur");
-                    }
-                    if (tL_wallPaper.settings.motion) {
-                        if (sb2.length() > 0) {
-                            sb2.append("+");
+                if (wallPaperSettings.third_background_color != 0) {
+                    TLRPC.WallPaperSettings wallPaperSettings2 = tL_wallPaper.settings;
+                    kn7 kn7Var = new kn7(false, wallPaperSettings2.background_color, wallPaperSettings2.second_background_color, wallPaperSettings2.third_background_color, wallPaperSettings2.fourth_background_color);
+                    if (tL_wallPaper.settings.intensity < 0 && nwb.I.o()) {
+                        lf0Var2.getImageReceiver().W(kn7Var.h);
+                    } else {
+                        lf0Var2.setBackground(kn7Var);
+                        if (Build.VERSION.SDK_INT >= 29) {
+                            lf0Var2.getImageReceiver().P(BlendMode.SOFT_LIGHT);
                         }
-                        sb2.append("motion");
                     }
-                }
-                if (sb2.length() > 0) {
-                    StringBuilder l = f10.l(b, "?mode=");
-                    l.append(sb2.toString());
-                    b = l.toString();
-                }
-            } else if (valueAt instanceof k4d) {
-                b = ((k4d) valueAt).b();
-            }
-            if (!TextUtils.isEmpty(b)) {
-                if (sb.length() > 0) {
-                    sb.append('\n');
-                }
-                sb.append(b);
-            }
-        }
-        longSparseArray.clear();
-        ataVar = ((e) wallpapersListActivity).simpleActionBar;
-        ataVar.L();
-        ataVar2 = ((e) wallpapersListActivity).simpleActionBar;
-        ataVar2.x(true);
-        if (arrayList.size() <= 1) {
-            long j = ((fk7) arrayList.get(0)).a;
-            i5 = ((e) wallpapersListActivity).currentAccount;
-            if (j != uic.h(i5).e() && charSequence == null) {
-                long j2 = ((fk7) arrayList.get(0)).a;
-                Bundle k = gu2.k("scrollToTopOnResume", true);
-                if (ai3.B(j2)) {
-                    k.putInt("enc_id", (int) (4294967295L & j2));
+                    TLRPC.WallPaperSettings wallPaperSettings3 = tL_wallPaper.settings;
+                    W02 = kn7.f(wallPaperSettings3.background_color, wallPaperSettings3.second_background_color, wallPaperSettings3.third_background_color, wallPaperSettings3.fourth_background_color);
                 } else {
-                    if (ai3.D(j2)) {
-                        k.putLong("user_id", j2);
-                    } else if (ai3.y(j2)) {
-                        k.putLong("chat_id", -j2);
-                    }
-                    i6 = ((e) wallpapersListActivity).currentAccount;
-                    if (!qh7.s1(i6).C(k, xl3Var, null, null)) {
-                        return true;
-                    }
+                    lf0Var2.setBackgroundColor(nwb.Z0(wallPaperSettings.background_color));
+                    W02 = bm.W0(tL_wallPaper.settings.background_color, false);
                 }
-                i7 = ((e) wallpapersListActivity).currentAccount;
-                yt7.f(i7).k(yt7.s, new Object[0]);
-                wallpapersListActivity.presentFragment(new gw1(k), true);
-                i8 = ((e) wallpapersListActivity).currentAccount;
-                vea.B(i8).q0(tea.b(sb.toString(), j2, null, null, null, true, null, null, null, true, 0, 0, null, false));
-                return true;
+                if (Build.VERSION.SDK_INT < 29 || tL_wallPaper.settings.third_background_color == 0) {
+                    lf0Var2.getImageReceiver().p1 = new PorterDuffColorFilter(bm.W0(W02, false), PorterDuff.Mode.SRC_IN);
+                }
+                TLRPC.Document document = tL_wallPaper.document;
+                long j3 = j2;
+                if (photoSize != null) {
+                    ws5 c = ws5.c(photoSize, document);
+                    ws5 c2 = ws5.c(x, tL_wallPaper.document);
+                    lf0Var = lf0Var2;
+                    lf0Var.i(1, j3, c, c2, tL_wallPaper, "180_180", null, "jpg");
+                } else {
+                    ws5 c3 = ws5.c(x, document);
+                    lf0Var = lf0Var2;
+                    lf0Var.i(1, j3, c3, null, tL_wallPaper, "180_180", null, "jpg");
+                }
+                lf0Var.getImageReceiver().setAlpha(Math.abs(tL_wallPaper.settings.intensity) / 100.0f);
+                return;
             }
+            TLRPC.Document document2 = tL_wallPaper.document;
+            if (photoSize != null) {
+                lf0Var2.i(1, j2, ws5.c(photoSize, document2), ws5.c(x, tL_wallPaper.document), tL_wallPaper, "180_180", "100_100_b", "jpg");
+                return;
+            }
+            lf0Var2.i(1, j2, ws5.b(document2), ws5.c(x, tL_wallPaper.document), tL_wallPaper, "180_180", "100_100_b", "jpg");
+        } else if (obj instanceof g5d) {
+            g5d g5dVar = (g5d) obj;
+            int i2 = g5dVar.d;
+            int i3 = g5dVar.c;
+            int i4 = g5dVar.b;
+            if (g5dVar.g == null && !"d".equals(g5dVar.a)) {
+                lf0Var2.setImageBitmap(null);
+                if (g5dVar.j) {
+                    lf0Var2.setBackground(new kn7(false, g5dVar.b, g5dVar.c, g5dVar.d, g5dVar.e));
+                    return;
+                } else if (i3 != 0) {
+                    lf0Var2.setBackground(new GradientDrawable(GradientDrawable.Orientation.BL_TR, new int[]{i4 | (-16777216), i3 | (-16777216)}));
+                    return;
+                } else {
+                    lf0Var2.setBackgroundColor(i4 | (-16777216));
+                    return;
+                }
+            }
+            if (i2 != 0) {
+                kn7 kn7Var2 = new kn7(false, g5dVar.b, g5dVar.c, g5dVar.d, g5dVar.e);
+                if (g5dVar.h >= 0.0f) {
+                    lf0Var2.setBackground(new kn7(false, g5dVar.b, g5dVar.c, g5dVar.d, g5dVar.e));
+                    if (Build.VERSION.SDK_INT >= 29) {
+                        lf0Var2.getImageReceiver().P(BlendMode.SOFT_LIGHT);
+                    }
+                } else {
+                    lf0Var2.getImageReceiver().W(kn7Var2.h);
+                }
+                W0 = kn7.f(i4, i3, i2, g5dVar.e);
+            } else {
+                lf0Var2.setBackground(new kn7(false, g5dVar.b, g5dVar.c, 0, 0));
+                W0 = bm.W0(i4, false);
+            }
+            int i5 = W0;
+            if ("d".equals(g5dVar.a)) {
+                Bitmap bitmap = g5dVar.l;
+                if (bitmap == null) {
+                    bitmap = uob.d(2131623998, 100, 180, -16777216);
+                    g5dVar.l = bitmap;
+                }
+                lf0Var2.setImageBitmap(bitmap);
+                lf0Var2.getImageReceiver().setAlpha(Math.abs(g5dVar.h));
+                return;
+            }
+            TLRPC.PhotoSize x3 = hf4.x(g5dVar.g.document.thumbs, 100, false, null, false);
+            if (x3 != null) {
+                j = x3.size;
+            } else {
+                j = g5dVar.g.document.size;
+            }
+            lf0Var2.i(1, j, ws5.c(x3, g5dVar.g.document), null, g5dVar.g, "180_180", null, "jpg");
+            lf0Var2.getImageReceiver().setAlpha(Math.abs(g5dVar.h));
+            if (Build.VERSION.SDK_INT >= 29 && i2 != 0) {
+                return;
+            }
+            lf0Var2.getImageReceiver().p1 = new PorterDuffColorFilter(bm.W0(i5, false), PorterDuff.Mode.SRC_IN);
+        } else if (obj instanceof h5d) {
+            h5d h5dVar = (h5d) obj;
+            File file = h5dVar.e;
+            if (file != null) {
+                lf0Var2.p(file.getAbsolutePath(), "180_180", null);
+                return;
+            }
+            File file2 = h5dVar.d;
+            if (file2 != null) {
+                lf0Var2.p(file2.getAbsolutePath(), "180_180", null);
+            } else if ("t".equals(h5dVar.a)) {
+                lf0Var2.setImageDrawable(nwb.Y0(true));
+            } else {
+                lf0Var2.setImageResource(h5dVar.c);
+            }
+        } else if (obj instanceof lu6) {
+            lu6 lu6Var = (lu6) obj;
+            TLRPC.Photo photo = lu6Var.K;
+            if (photo != null) {
+                TLRPC.PhotoSize x4 = hf4.x(photo.sizes, bm.M(100.0f), false, null, false);
+                TLRPC.PhotoSize x5 = hf4.x(lu6Var.K.sizes, bm.M(180.0f), false, null, false);
+                if (x5 != x4) {
+                    photoSize = x5;
+                }
+                if (photoSize != null) {
+                    i = photoSize.size;
+                }
+                lf0Var2.i(1, i, ws5.i(photoSize, lu6Var.K), ws5.i(x4, lu6Var.K), lu6Var, "180_180", "100_100_b", "jpg");
+                return;
+            }
+            lf0Var2.p(lu6Var.D, "180_180", null);
+        } else {
+            this.e = false;
         }
-        wallpapersListActivity.I0();
-        for (int i10 = 0; i10 < arrayList.size(); i10++) {
-            long j3 = ((fk7) arrayList.get(i10)).a;
-            if (charSequence != null) {
-                i4 = ((e) wallpapersListActivity).currentAccount;
-                vea.B(i4).q0(tea.b(charSequence.toString(), j3, null, null, null, true, null, null, null, true, 0, 0, null, false));
-            }
-            if (!TextUtils.isEmpty(sb)) {
-                i3 = ((e) wallpapersListActivity).currentAccount;
-                vea.B(i3).q0(tea.b(sb.toString(), j3, null, null, null, true, null, null, null, true, 0, 0, null, false));
-            }
-        }
-        xl3Var.finishFragment();
-        return true;
     }
 
     @Override
-    public final boolean u(xl3 xl3Var) {
-        return false;
+    public final void clearAnimation() {
+        super.clearAnimation();
+        AnimatorSet animatorSet = this.f;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.f = null;
+        }
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        i4d i4dVar = this.s;
+        if (!i4dVar.b || !this.c.y) {
+            uc0 uc0Var = this.a;
+            if (uc0Var.getImageReceiver().B() && uc0Var.getImageReceiver().i1 == 1.0f) {
+                return;
+            }
+        }
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), i4dVar.s);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.d.drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            int x0 = nwb.x0(null, nwb.i7, false);
+            int x02 = nwb.x0(null, nwb.k7, false);
+            CheckBox checkBox = this.c;
+            if (checkBox != null && (x0 != this.n || x02 != this.r)) {
+                this.n = x0;
+                this.r = x02;
+                checkBox.c(x0, x02);
+            }
+            invalidate();
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

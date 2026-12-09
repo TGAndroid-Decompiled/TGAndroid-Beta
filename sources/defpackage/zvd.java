@@ -1,104 +1,169 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import j$.util.Map;
+import java.io.Serializable;
 import java.util.Map;
-public abstract class zvd extends mmd {
-    private static Map<Object, zvd> zzjr = new ConcurrentHashMap();
-    protected gbe zzjp;
-    private int zzjq;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public abstract class zvd implements Map, Serializable, j$.util.Map {
+    public static final Map.Entry[] b = new Map.Entry[0];
+    public transient jwd a;
 
-    public zvd() {
-        this.zzex = 0;
-        this.zzjp = gbe.e;
-        this.zzjq = -1;
-    }
-
-    public static Object b(Method method, zvd zvdVar, Object... objArr) {
-        Throwable e;
-        String str;
-        try {
-            return method.invoke(zvdVar, objArr);
-        } catch (IllegalAccessException e2) {
-            e = e2;
-            str = "Couldn't use Java reflection to implement protocol message reflection.";
-            lec.g(str, e);
-            return null;
-        } catch (InvocationTargetException e3) {
-            e = e3.getCause();
-            if (!(e instanceof RuntimeException)) {
-                if (!(e instanceof Error)) {
-                    str = "Unexpected exception thrown by generated accessor method.";
-                    lec.g(str, e);
-                    return null;
-                }
-                throw ((Error) e);
-            }
-            throw ((RuntimeException) e);
-        }
-    }
-
-    public static void c(Class cls, zvd zvdVar) {
-        zzjr.put(cls, zvdVar);
-    }
-
-    public static zvd d(Class cls) {
-        String str;
-        zvd zvdVar = zzjr.get(cls);
-        if (zvdVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                zvdVar = zzjr.get(cls);
-            } catch (ClassNotFoundException e) {
-                du3.e("Class initialization cannot fail.", e);
-                return null;
-            }
-        }
-        if (zvdVar == null) {
-            String name = cls.getName();
-            if (name.length() != 0) {
-                str = "Unable to get default instance for: ".concat(name);
+    @Override
+    public final jwd entrySet() {
+        jwd jwdVar = this.a;
+        if (jwdVar == null) {
+            kxd kxdVar = (kxd) this;
+            if (kxdVar.isEmpty()) {
+                jwdVar = rzd.G;
             } else {
-                str = new String("Unable to get default instance for: ");
+                jwdVar = new cxd(kxdVar);
             }
-            throw new IllegalStateException(str);
+            this.a = jwdVar;
         }
-        return zvdVar;
+        return jwdVar;
     }
 
-    public abstract Object a(int i);
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
 
+    @Override
+    public final Object compute(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$compute(this, obj, biFunction);
+    }
+
+    @Override
+    public final Object computeIfAbsent(Object obj, Function function) {
+        return Map.CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override
+    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        if (get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean containsValue(Object obj) {
+        return ((kxd) this).d.contains(obj);
+    }
+
+    @Override
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (!((zvd) a(6)).getClass().isInstance(obj)) {
+        if (!(obj instanceof java.util.Map)) {
             return false;
         }
-        w6e w6eVar = w6e.c;
-        w6eVar.getClass();
-        return w6eVar.a(getClass()).f(this, (zvd) obj);
+        return ((kxd) this).entrySet().equals(((java.util.Map) obj).entrySet());
     }
 
-    public final int hashCode() {
-        int i = this.zzex;
-        if (i != 0) {
-            return i;
+    @Override
+    public final void forEach(BiConsumer biConsumer) {
+        Map.CC.$default$forEach(this, biConsumer);
+    }
+
+    @Override
+    public abstract Object get(Object obj);
+
+    @Override
+    public final Object getOrDefault(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        if (obj3 != null) {
+            return obj3;
         }
-        w6e w6eVar = w6e.c;
-        w6eVar.getClass();
-        int e = w6eVar.a(getClass()).e(this);
-        this.zzex = e;
-        return e;
+        return obj2;
+    }
+
+    @Override
+    public final int hashCode() {
+        return hff.a(entrySet());
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        if (((kxd) this).size() == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        return Map.CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object replace(Object obj, Object obj2) {
+        return Map.CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override
+    public final void replaceAll(BiFunction biFunction) {
+        Map.CC.$default$replaceAll(this, biFunction);
     }
 
     public final String toString() {
-        String obj = super.toString();
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        urd.b(this, sb, 0);
-        return sb.toString();
+        kxd kxdVar = (kxd) this;
+        int size = kxdVar.size();
+        if (size >= 0) {
+            StringBuilder sb = new StringBuilder((int) Math.min(size << 3, 1073741824L));
+            sb.append('{');
+            boolean z = true;
+            for (Map.Entry entry : kxdVar.entrySet()) {
+                if (!z) {
+                    sb.append(", ");
+                }
+                sb.append(entry.getKey());
+                sb.append('=');
+                sb.append(entry.getValue());
+                z = false;
+            }
+            sb.append('}');
+            return sb.toString();
+        }
+        jh6.j(op9.k(size, "size cannot be negative but was: "));
+        return null;
+    }
+
+    @Override
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override
+    public final boolean remove(Object obj, Object obj2) {
+        return Map.CC.$default$remove(this, obj, obj2);
     }
 }

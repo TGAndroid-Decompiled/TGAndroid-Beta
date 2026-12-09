@@ -1,98 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-public abstract class ljd {
-    public static final Object f = new Object();
-    public static Context g;
-    public static volatile Boolean h;
-    public final ou9 a;
-    public final String b;
-    public final String c;
-    public final Object d;
-    public volatile uid e = null;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class ljd extends c4 {
+    public static final Parcelable.Creator<ljd> CREATOR = new rid((byte) 11);
+    public final long a;
 
-    public ljd(ou9 ou9Var, String str, Object obj) {
-        String str2;
-        String str3;
-        if (((Uri) ou9Var.b) != null) {
-            this.a = ou9Var;
-            String valueOf = String.valueOf((String) ou9Var.c);
-            if (str.length() != 0) {
-                str2 = valueOf.concat(str);
-            } else {
-                str2 = new String(valueOf);
-            }
-            this.c = str2;
-            String valueOf2 = String.valueOf((String) ou9Var.d);
-            if (str.length() != 0) {
-                str3 = valueOf2.concat(str);
-            } else {
-                str3 = new String(valueOf2);
-            }
-            this.b = str3;
-            this.d = obj;
-            return;
+    public ljd(long j) {
+        this.a = j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ljd) || this.a != ((ljd) obj).a) {
+            return false;
         }
-        eg6.i("Must pass a valid SharedPreferences file name or ContentProvider URI");
-        throw null;
+        return true;
     }
 
-    public static void b(Context context) {
-        Context applicationContext;
-        if (g == null) {
-            synchronized (f) {
-                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
-                    context = applicationContext;
-                }
-                if (g != context) {
-                    h = null;
-                }
-                g = context;
-            }
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
     }
 
-    public static Object c(lld lldVar) {
-        try {
-            return lldVar.zzp();
-        } catch (SecurityException unused) {
-            long clearCallingIdentity = Binder.clearCallingIdentity();
-            try {
-                return lldVar.zzp();
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
-            }
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        r7f.s(parcel, r);
     }
-
-    public static boolean e() {
-        String str;
-        if (h == null) {
-            Context context = g;
-            boolean z = false;
-            if (context == null) {
-                return false;
-            }
-            if (Binder.getCallingPid() == Process.myPid()) {
-                str = context.getPackageName();
-            } else {
-                str = null;
-            }
-            if (d4f.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
-                z = true;
-            }
-            h = Boolean.valueOf(z);
-        }
-        return h.booleanValue();
-    }
-
-    public final java.lang.Object a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ljd.a():java.lang.Object");
-    }
-
-    public abstract Object d(String str);
 }

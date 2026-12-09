@@ -1,26 +1,51 @@
 package defpackage;
 
-import android.widget.ImageView;
-public final class ew7 extends ksb {
-    public ImageView a0;
+import android.app.Notification;
+import android.os.Parcel;
+public final class ew7 {
+    public final String a;
+    public final int b;
+    public final String c;
+    public final Notification d;
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M;
-        super.onLayout(z, i, i2, i3, i4);
-        int i5 = i3 - i;
-        if (fg6.a0) {
-            M = ul.M(17.0f);
-        } else {
-            M = i5 - ul.M(41.0f);
-        }
-        int E = er8.E(24.0f, i4 - i2, 2);
-        this.a0.layout(M, E, ul.M(24.0f) + M, ul.M(24.0f) + E);
+    public ew7(String str, int i, String str2, Notification notification) {
+        this.a = str;
+        this.b = i;
+        this.c = str2;
+        this.d = notification;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a0.measure(i, i2);
+    public final void a(mq5 mq5Var) {
+        String str = this.a;
+        int i = this.b;
+        String str2 = this.c;
+        kq5 kq5Var = (kq5) mq5Var;
+        kq5Var.getClass();
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken(mq5.g);
+            obtain.writeString(str);
+            obtain.writeInt(i);
+            obtain.writeString(str2);
+            Notification notification = this.d;
+            if (notification != null) {
+                obtain.writeInt(1);
+                notification.writeToParcel(obtain, 0);
+            } else {
+                obtain.writeInt(0);
+            }
+            kq5Var.a.transact(1, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
+        sb.append(this.a);
+        sb.append(", id:");
+        sb.append(this.b);
+        sb.append(", tag:");
+        return k10.k(sb, this.c, "]");
     }
 }

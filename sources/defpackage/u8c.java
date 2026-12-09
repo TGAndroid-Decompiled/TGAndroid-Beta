@@ -1,33 +1,48 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class u8c extends Drawable {
-    public Paint a;
-    public RectF b;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class u8c extends gf9 {
+    public final ArrayList c = new ArrayList();
+    public String d;
+    public final z8c e;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        RectF rectF = this.b;
-        rectF.set(getBounds());
-        rectF.inset(ul.M(1.0f), (rectF.height() - ul.M(28.0f)) / 2.0f);
-        canvas.drawRoundRect(rectF, ul.M(14.0f), ul.M(14.0f), this.a);
+    public u8c(z8c z8cVar) {
+        this.e = z8cVar;
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final boolean D(ig9 ig9Var) {
+        return true;
+    }
+
+    public final void E(ArrayList arrayList, boolean z) {
+        hf9 hf9Var = this.e.r;
+        if (!z) {
+            f();
+            return;
+        }
+        boolean canScrollVertically = hf9Var.canScrollVertically(-1);
+        x58.a(new d72(this, arrayList, (byte) 7), true).c(this);
+        if (!canScrollVertically) {
+            hf9Var.z0(0);
+        }
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
+    public final int b() {
+        return this.c.size();
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void t(defpackage.ig9 r34, int r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u8c.t(ig9, int):void");
+    }
+
+    @Override
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        y8c y8cVar = new y8c(this.e, viewGroup.getContext());
+        y8cVar.setLayoutParams(new uf9(-1, -2));
+        return new ig9(y8cVar);
     }
 }

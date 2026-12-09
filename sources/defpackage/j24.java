@@ -1,98 +1,84 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class j24 extends e34 {
-    public final e F0;
-    public final boolean G0;
-    public final w44 H0;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import j$.util.Objects;
+public final class j24 extends jf9 {
+    public boolean h3;
+    public final a54 i3;
 
-    public j24(w44 w44Var, Context context, nvb nvbVar, e eVar, boolean z) {
-        super(w44Var, context, nvbVar);
-        this.H0 = w44Var;
-        this.F0 = eVar;
-        this.G0 = z;
+    public j24(a54 a54Var, Context context) {
+        super(context, null);
+        this.i3 = a54Var;
     }
 
     @Override
-    public final void j() {
-        k24 k24Var = this.H0.D0;
-        if (k24Var != null) {
-            k24Var.invalidate();
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.i3.n2.g();
     }
 
     @Override
-    public final void o(int i, int i2) {
-        w44 w44Var = this.H0;
-        lw3 lw3Var = w44Var.g2;
-        int i3 = w44Var.F1;
-        int i4 = i - i3;
-        int i5 = i2 - i3;
-        int i6 = w44Var.d1;
-        yw6 d0 = yw6.d0(i6);
-        ArrayList arrayList = w44Var.e1;
-        arrayList.add(i5, (TLRPC.TL_messages_stickerSet) arrayList.remove(i4));
-        Collections.sort(d0.t0(0), new n01(this, (byte) 4));
-        ArrayList arrayList2 = w44Var.F2;
-        if (arrayList2 != null) {
-            arrayList2.clear();
-            w44Var.F2.addAll(arrayList);
-        }
-        w44Var.C();
-        ul.r(lw3Var);
-        ul.f3(lw3Var, 1500L);
-        yw6 d02 = yw6.d0(i6);
-        d02.Y[0] = yw6.s(d02.H[0]);
-        TLRPC.TL_messages_reorderStickerSets tL_messages_reorderStickerSets = new TLRPC.TL_messages_reorderStickerSets();
-        tL_messages_reorderStickerSets.masks = false;
-        tL_messages_reorderStickerSets.emojis = false;
-        for (int i7 = w44Var.f0; i7 < arrayList.size(); i7 = o7f.c(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, tL_messages_reorderStickerSets.order)) {
-        }
-        ConnectionsManager.getInstance(i6).sendRequest(tL_messages_reorderStickerSets, new sg2((byte) 0));
-        yt7.f(i6).k(yt7.z0, 0, Boolean.TRUE);
-        w44Var.Y(true);
-        if (fma.W) {
-            fma.N();
-            e eVar = this.F0;
-            if (eVar != null) {
-                h41.b0(eVar).L(2131624018, fg6.M0(2131751295, null), fg6.M0(2131751294, null), fg6.N0("Settings"), new fx1(eVar, (byte) 1)).j();
-                return;
+    public final void o0(int i) {
+        int i2;
+        a54 a54Var = this.i3;
+        v44 v44Var = a54Var.A0;
+        if (a54Var.D0 != null) {
+            n24 n24Var = a54Var.C0;
+            if (a54Var.E0.canScrollVertically(-1)) {
+                i2 = bm.h1();
+            } else {
+                i2 = 0;
             }
-            FrameLayout frameLayout = w44Var.r;
-            if (frameLayout != null) {
-                new h41(frameLayout, w44Var.a2).I(2131624018, fg6.M0(2131751295, null), fg6.M0(2131751294, null)).j();
+            n24Var.setUnderlineHeight(i2);
+        }
+        if (v44Var != null && getAdapter() == v44Var && v44Var.d == 0) {
+            v44 v44Var2 = v44Var.P.x;
+            if (!v44Var2.R.H0.G && !v44Var2.E) {
+                if (a54Var.F0.M0() + 50 > v44Var.b()) {
+                    u44 u44Var = v44Var.P;
+                    Objects.requireNonNull(u44Var);
+                    bm.f3(new i24(u44Var, (byte) 0));
+                }
             }
         }
     }
 
     @Override
-    public final void p() {
-        w44 w44Var = this.H0;
-        w44Var.Z();
-        k24 k24Var = w44Var.D0;
-        if (k24Var != null) {
-            k24Var.invalidate();
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a54 a54Var = this.i3;
+        if (!a54Var.f) {
+            yy2 e = yy2.e();
+            j24 j24Var = a54Var.E0;
+            a54Var.getMeasuredHeight();
+            boolean h = e.h(motionEvent, j24Var, a54Var.h2, this.o2);
+            if (!super.onInterceptTouchEvent(motionEvent) && !h) {
+                return false;
+            }
+            return true;
         }
-        invalidate();
-        x34 x34Var = w44Var.u1;
-        if (x34Var != null) {
-            x34Var.t();
-        }
+        return false;
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            if (!this.G0) {
-                this.H0.y0.invalidate();
-            }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        a54 a54Var = this.i3;
+        if (a54Var.J0 && a54Var.z0.b() > 0) {
+            this.h3 = true;
+            a54Var.F0.g1(0, 0);
+            a54Var.J0 = false;
+            this.h3 = false;
         }
+        super.onLayout(z, i, i2, i3, i4);
+        a54Var.n(true);
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.h3) {
+            return;
+        }
+        super.requestLayout();
     }
 }

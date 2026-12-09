@@ -1,29 +1,41 @@
 package defpackage;
-
-import java.util.concurrent.TimeUnit;
 public abstract class gse {
-    public static final long a(long j) {
-        long j2 = (j << 1) + 1;
-        int i = ju3.d;
-        int i2 = lu3.a;
-        return j2;
-    }
-
-    public static final long b(long j) {
-        long j2 = j << 1;
-        int i = ju3.d;
-        int i2 = lu3.a;
-        return j2;
-    }
-
-    public static final long c(int i, nu3 nu3Var) {
-        if (nu3Var.compareTo(nu3.SECONDS) <= 0) {
-            return b(TimeUnit.NANOSECONDS.convert(i, nu3Var.a));
+    public static final void a(gc1 gc1Var, gz2 gz2Var, boolean z) {
+        Object g;
+        ohc ohcVar;
+        Object r = gc1Var.r();
+        Throwable f = gc1Var.f(r);
+        if (f != null) {
+            g = new cm9(f);
+        } else {
+            g = gc1Var.g(r);
         }
-        return d(i, nu3Var);
-    }
-
-    public static final long d(long r5, defpackage.nu3 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gse.d(long, nu3):long");
+        if (z) {
+            gz2Var.getClass();
+            ir3 ir3Var = (ir3) gz2Var;
+            hz2 hz2Var = ir3Var.e;
+            Object obj = ir3Var.h;
+            tz2 context = hz2Var.getContext();
+            Object c = jrd.c(context, obj);
+            if (c != jrd.a) {
+                ohcVar = cne.c(hz2Var, context, c);
+            } else {
+                ohcVar = null;
+            }
+            try {
+                hz2Var.resumeWith(g);
+                if (ohcVar != null && !ohcVar.S()) {
+                    return;
+                }
+                jrd.a(context, c);
+                return;
+            } catch (Throwable th) {
+                if (ohcVar == null || ohcVar.S()) {
+                    jrd.a(context, c);
+                }
+                throw th;
+            }
+        }
+        gz2Var.resumeWith(g);
     }
 }

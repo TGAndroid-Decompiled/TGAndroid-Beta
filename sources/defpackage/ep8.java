@@ -1,55 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class ep8 extends qd2 {
-    public final byte Nd;
-    public final int Od;
-    public final int Pd;
+import org.telegram.messenger.ImageReceiver;
+public final class ep8 extends ap8 {
+    public final hu6 b;
+    public final pfa c;
 
-    public ep8(Context context, int i, nvb nvbVar, int i2, int i3, byte b) {
-        super(context, i, false, null, nvbVar);
-        this.Nd = b;
-        this.Od = i2;
-        this.Pd = i3;
-    }
-
-    @Override
-    public final void i1(Canvas canvas) {
-        switch (this.Nd) {
-            case 0:
-                this.U4 = 0;
-                this.V4 = this.S4.size() - 1;
-                super.i1(canvas);
-                return;
-            default:
-                this.U4 = 0;
-                this.V4 = this.S4.size() - 1;
-                super.i1(canvas);
-                return;
+    public ep8(pfa pfaVar) {
+        ws5 ws5Var;
+        this.c = pfaVar;
+        hu6 hu6Var = pfaVar.y;
+        this.b = hu6Var;
+        this.a.q0(bm.M(7.0f));
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.o0(0, 0, true);
+        String str = hu6Var.g;
+        int i = hu6Var.C;
+        if (str != null) {
+            ws5Var = ws5.g(str);
+        } else {
+            String str2 = hu6Var.c;
+            if (str2 != null) {
+                ws5Var = ws5.g(str2);
+            } else if (hu6Var.I != null) {
+                if (hu6Var.b && !hu6Var.d()) {
+                    StringBuilder m = op9.m(i, "vthumb://", ":");
+                    m.append(hu6Var.I);
+                    ws5Var = ws5.g(m.toString());
+                } else {
+                    StringBuilder m2 = op9.m(i, "thumb://", ":");
+                    m2.append(hu6Var.I);
+                    ws5Var = ws5.g(m2.toString());
+                    imageReceiver.o0(hu6Var.J, hu6Var.K, true);
+                }
+            } else {
+                imageReceiver.f();
+                ws5Var = null;
+            }
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.Nd) {
-            case 0:
-                setMeasuredDimension(this.Od, this.Pd);
-                return;
-            default:
-                setMeasuredDimension(this.Od, this.Pd);
-                return;
+        ws5 ws5Var2 = ws5Var;
+        if (ws5Var2 != null) {
+            imageReceiver.d0(ws5Var2, null, null, null, null, 0);
+        } else {
+            imageReceiver.f();
         }
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
-        byte b = this.Nd;
-    }
-
-    private final void f4(boolean z) {
-    }
-
-    private final void g4(boolean z) {
     }
 }

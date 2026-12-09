@@ -1,32 +1,42 @@
 package defpackage;
-public abstract class ml9 {
-    public final float a;
-    public final float b;
 
-    public ml9(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+public final class ml9 {
+    private volatile AtomicReferenceArray<Object> array;
+
+    public ml9(int i) {
+        this.array = new AtomicReferenceArray<>(i);
     }
 
-    public static float a(ml9 ml9Var, ml9 ml9Var2) {
-        return s1f.a(ml9Var.a, ml9Var.b, ml9Var2.a, ml9Var2.b);
+    public final int a() {
+        return this.array.length();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ml9) {
-            ml9 ml9Var = (ml9) obj;
-            if (this.a == ml9Var.a && this.b == ml9Var.b) {
-                return true;
-            }
+    public final Object b(int i) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        if (i < atomicReferenceArray.length()) {
+            return atomicReferenceArray.get(i);
         }
-        return false;
+        return null;
     }
 
-    public final int hashCode() {
-        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
-    }
-
-    public final String toString() {
-        return "(" + this.a + ',' + this.b + ')';
+    public final void c(int i, yz2 yz2Var) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        int length = atomicReferenceArray.length();
+        if (i < length) {
+            atomicReferenceArray.set(i, yz2Var);
+            return;
+        }
+        int i2 = i + 1;
+        int i3 = length << 1;
+        if (i2 < i3) {
+            i2 = i3;
+        }
+        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
+        for (int i4 = 0; i4 < length; i4++) {
+            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
+        }
+        atomicReferenceArray2.set(i, yz2Var);
+        this.array = atomicReferenceArray2;
     }
 }

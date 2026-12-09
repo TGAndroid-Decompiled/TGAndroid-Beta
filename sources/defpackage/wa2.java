@@ -1,45 +1,32 @@
 package defpackage;
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class wa2 extends qj8 {
-    public final za2 a;
+public final class wa2 implements RequestDelegate {
+    public final byte a;
+    public final eb2 b;
 
-    public wa2(za2 za2Var) {
-        this.a = za2Var;
+    public wa2(eb2 eb2Var, byte b) {
+        this.a = b;
+        this.b = eb2Var;
     }
 
     @Override
-    public final void F() {
-        this.a.e.getImageReceiver().v0(true, true);
-    }
-
-    @Override
-    public final defpackage.xj8 M(defpackage.k97 r7, org.telegram.tgnet.TLRPC.FileLocation r8, int r9, boolean r10, boolean r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wa2.M(k97, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):xj8");
-    }
-
-    @Override
-    public final boolean N() {
-        za2 za2Var = this.a;
-        long j = za2Var.C0;
-        if (j == 0) {
-            return true;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        eb2 eb2Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new yo1(eb2Var, tL_error, tLObject, (byte) 16));
+                return;
+            case 1:
+                bm.f3(new ya2(eb2Var, (byte) 1));
+                return;
+            default:
+                eb2Var.getClass();
+                bm.f3(new ya2(eb2Var, (byte) 4));
+                return;
         }
-        TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
-        tL_photos_updateProfilePhoto.bot = za2Var.getMessagesController().o1(j);
-        tL_photos_updateProfilePhoto.flags |= 2;
-        tL_photos_updateProfilePhoto.id = new TLRPC.TL_inputPhotoEmpty();
-        za2Var.getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new nf(this, (byte) 12));
-        return false;
-    }
-
-    @Override
-    public final void g(String str, String str2, boolean z) {
-        this.a.s.p(str, str2, z);
-    }
-
-    @Override
-    public final int x() {
-        return 1;
     }
 }

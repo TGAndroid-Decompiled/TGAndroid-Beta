@@ -1,55 +1,45 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
-public final class ww8 implements q7, c80 {
-    public final ProfileActivity a;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public final class ww8 {
+    public final String a;
+    public final kq7 b;
 
-    public ww8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
-    }
-
-    @Override
-    public final void Q() {
-        RectF rectF = ProfileActivity.s7;
-        o1a.d(new hp8(this.a, (byte) 5));
-    }
-
-    @Override
-    public final void dismiss() {
-        this.a.T0.U(null, null);
-    }
-
-    @Override
-    public final void p(int i, int i2) {
-        int i3;
-        RectF rectF = ProfileActivity.s7;
-        ProfileActivity profileActivity = this.a;
-        long a = profileActivity.a();
-        profileActivity.getMessagesController().W4(i, a);
-        if (profileActivity.w2 == null && profileActivity.v2 == null) {
-            return;
+    public ww8(JSONObject jSONObject) {
+        jSONObject.optString("basePlanId");
+        jSONObject.optString("offerId").getClass();
+        this.a = jSONObject.getString("offerIdToken");
+        this.b = new kq7(jSONObject.getJSONArray("pricingPhases"));
+        JSONObject optJSONObject = jSONObject.optJSONObject("installmentPlanDetails");
+        if (optJSONObject != null) {
+            optJSONObject.getInt("commitmentPaymentsCount");
+            optJSONObject.optInt("subsequentCommitmentPaymentsCount");
         }
-        UndoView undoView = profileActivity.M;
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(a));
-        TLRPC.UserFull userFull = profileActivity.w2;
-        if (userFull != null) {
-            i3 = userFull.ttl_period;
-        } else {
-            i3 = profileActivity.v2.ttl_period;
+        JSONObject optJSONObject2 = jSONObject.optJSONObject("transitionPlanDetails");
+        if (optJSONObject2 != null) {
+            optJSONObject2.getString("productId");
+            optJSONObject2.optString("title");
+            optJSONObject2.optString("name");
+            optJSONObject2.optString("description");
+            optJSONObject2.optString("basePlanId");
+            JSONObject optJSONObject3 = optJSONObject2.optJSONObject("pricingPhase");
+            if (optJSONObject3 != null) {
+                optJSONObject3.optString("billingPeriod");
+                optJSONObject3.optString("priceCurrencyCode");
+                optJSONObject3.optString("formattedPrice");
+                optJSONObject3.optLong("priceAmountMicros");
+                optJSONObject3.optInt("recurrenceMode");
+                optJSONObject3.optInt("billingCycleCount");
+            }
         }
-        undoView.k(a, i2, X1, Integer.valueOf(i3), null, null);
-    }
-
-    @Override
-    public final void x() {
-        this.a.presentFragment(new z70());
-        dismiss();
-    }
-
-    @Override
-    public final void n() {
+        ArrayList arrayList = new ArrayList();
+        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
+        if (optJSONArray != null) {
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                arrayList.add(optJSONArray.getString(i));
+            }
+        }
     }
 }

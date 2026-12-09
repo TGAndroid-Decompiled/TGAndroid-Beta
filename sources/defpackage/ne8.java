@@ -1,40 +1,62 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class ne8 extends FrameLayout {
-    public ImageView a;
-    public ImageView b;
-    public TextView c;
-    public int d;
+import java.io.ByteArrayOutputStream;
+import java.nio.ByteBuffer;
+import java.util.zip.Deflater;
+import java.util.zip.DeflaterOutputStream;
+public final class ne8 extends a8d {
+    public static final byte[] e = {0, 0, -1, -1};
+    public int c;
+    public qd d;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.d, 1073741824), er8.B(2.0f, this.d, 1073741824));
+    public static byte[] a(byte[] r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ne8.a(byte[]):byte[]");
     }
 
-    public void setItemSize(int i) {
-        this.d = i;
-    }
-
-    public void setType(int i) {
-        TextView textView = this.c;
-        ImageView imageView = this.b;
-        ImageView imageView2 = this.a;
-        if (i == 0) {
-            imageView2.setImageResource(2131232538);
-            imageView.setImageResource(2131232539);
-            textView.setText(fg6.M0(2131752567, null));
-            imageView2.setLayoutParams(n0f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            imageView.setLayoutParams(n0f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            return;
+    public final byte[] b(byte[] bArr) {
+        int i = this.c;
+        if (i == 32768 || bArr.length < i) {
+            try {
+                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+                Deflater deflater = new Deflater(-1, true);
+                DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
+                deflaterOutputStream.write(bArr, 0, bArr.length);
+                deflaterOutputStream.close();
+                deflater.end();
+                return a(byteArrayOutputStream.toByteArray());
+            } catch (Exception e2) {
+                throw new z7d(42, k10.i("Failed to compress the message: ", e2.getMessage()), e2);
+            }
         }
-        imageView2.setImageResource(2131232540);
-        imageView.setImageResource(2131232541);
-        textView.setText(fg6.M0(2131750430, null));
-        imageView2.setLayoutParams(n0f.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
-        imageView.setLayoutParams(n0f.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
+        return bArr;
+    }
+
+    public final byte[] c(byte[] bArr) {
+        qd qdVar = new qd(bArr.length + 4, (byte) 3);
+        qdVar.o0(bArr);
+        qdVar.o0(e);
+        qd qdVar2 = this.d;
+        if (qdVar2 == null) {
+            qdVar2 = new qd(0, (byte) 3);
+            this.d = qdVar2;
+        }
+        int i = qdVar2.b;
+        try {
+            dg3.a(qdVar, qdVar2);
+            qd qdVar3 = this.d;
+            byte[] s0 = qdVar3.s0(i, qdVar3.b);
+            qd qdVar4 = this.d;
+            if (((ByteBuffer) qdVar4.c).capacity() > 0) {
+                int i2 = qdVar4.b;
+                byte[] s02 = qdVar4.s0(i2, i2);
+                ByteBuffer wrap = ByteBuffer.wrap(s02);
+                qdVar4.c = wrap;
+                wrap.position(s02.length);
+                qdVar4.b = s02.length;
+            }
+            return s0;
+        } catch (Exception e2) {
+            throw new z7d(43, k10.i("Failed to decompress the message: ", e2.getMessage()), e2);
+        }
     }
 }

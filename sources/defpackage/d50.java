@@ -1,17 +1,7 @@
 package defpackage;
-
-import android.media.AudioTimestamp;
-import android.media.AudioTrack;
-public final class d50 {
-    public final AudioTrack a;
-    public final AudioTimestamp b = new AudioTimestamp();
-    public long c;
-    public long d;
-    public long e;
-    public boolean f;
-    public long g;
-
-    public d50(AudioTrack audioTrack) {
-        this.a = audioTrack;
+public class d50 extends Exception {
+    public d50(String str) {
+        super(str);
+        o5f.g(str, "Detail message must not be empty");
     }
 }

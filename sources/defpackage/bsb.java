@@ -1,25 +1,16 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class bsb implements po {
-    public static final bsb b = new bsb(null);
-    public final String a;
-
-    public bsb(String str) {
-        this.a = str;
+public final class bsb extends vd2 {
+    @Override
+    public final int getParentWidth() {
+        return js8.E(128.0f, bm.q.x, 2);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof bsb)) {
-            return false;
-        }
-        return o3f.a(this.a, ((bsb) obj).a);
+    @Override
+    public final boolean isPressed() {
+        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override
+    public final void b4() {
     }
 }

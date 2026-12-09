@@ -1,38 +1,22 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import org.telegram.tgnet.TLRPC;
-public abstract class sdc {
-    public String[] a = new String[0];
+import java.util.Set;
+public final class sdc implements rdc {
+    public final Set a;
+    public final bc0 b;
+    public final udc c;
 
-    public boolean a() {
-        return false;
+    public sdc(Set set, bc0 bc0Var, udc udcVar) {
+        this.a = set;
+        this.b = bc0Var;
+        this.c = udcVar;
     }
 
-    public String[] b() {
-        return this.a;
-    }
-
-    public boolean c() {
-        return false;
-    }
-
-    public boolean d(ldc ldcVar, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public boolean e(ldc ldcVar, ua9 ua9Var, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
-
-    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
-
-    public void i(String[] strArr) {
-        this.a = strArr;
-    }
-
-    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
+    public final tdc a(String str, z54 z54Var, kbc kbcVar) {
+        Set set = this.a;
+        if (set.contains(z54Var)) {
+            return new tdc(this.b, str, z54Var, kbcVar, this.c);
+        }
+        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", z54Var, set));
     }
 }

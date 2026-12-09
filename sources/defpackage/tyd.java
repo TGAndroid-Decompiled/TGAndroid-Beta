@@ -1,17 +1,22 @@
 package defpackage;
-public final class tyd implements nx7 {
-    public static final tyd a = new Object();
 
-    static {
-        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class tyd extends w0f {
+    public final TaskCompletionSource b;
+    public final a0e c;
+
+    public tyd(TaskCompletionSource taskCompletionSource, a0e a0eVar) {
+        this.b = taskCompletionSource;
+        this.c = a0eVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(sje sjeVar) {
+        i9f.a(sjeVar.a, null, this.b);
+    }
+
+    @Override
+    public final void zze() {
+        this.c.T();
     }
 }

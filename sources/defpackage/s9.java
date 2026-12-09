@@ -4,7 +4,7 @@ import android.content.Intent;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class s9 implements Parcelable {
-    public static final Parcelable.Creator<s9> CREATOR = new k41((byte) 2);
+    public static final Parcelable.Creator<s9> CREATOR = new p41((byte) 2);
     public final int a;
     public final Intent b;
 

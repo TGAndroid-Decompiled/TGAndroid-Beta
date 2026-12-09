@@ -1,27 +1,20 @@
 package defpackage;
+public final class ls6 {
+    public static final ls6 i = new ls6(-9223372036854775807L, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, 0);
+    public final long a;
+    public final long b;
+    public final long c;
+    public long e;
+    public int f;
+    public boolean g;
+    public final hr d = new hr();
+    public long h = -9223372036854775807L;
 
-import java.io.File;
-public final class ls6 extends File {
-    public final byte a;
-
-    public ls6(File file, String str, byte b) {
-        super(file, str);
-        this.a = b;
-    }
-
-    @Override
-    public final boolean delete() {
-        switch (this.a) {
-            case 0:
-                if (j21.a) {
-                    if4.d("delete voice file (trimmed)");
-                }
-                return super.delete();
-            default:
-                if (j21.a) {
-                    if4.d("delete voice file (from resume)");
-                }
-                return super.delete();
-        }
+    public ls6(long j, long j2, long j3, long j4, int i2) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.e = j4;
+        this.f = i2;
     }
 }

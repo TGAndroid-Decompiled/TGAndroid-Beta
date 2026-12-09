@@ -1,66 +1,74 @@
 package defpackage;
 
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.Socket;
-import java.net.SocketException;
-import java.net.SocketTimeoutException;
-import java.util.List;
-import java.util.logging.Level;
-public final class ap7 implements Runnable {
-    public final InputStream a;
-    public final Socket b;
-    public final hp7 c;
+import java.io.File;
+public final class ap7 implements ax5 {
+    public static final yje j = new Object();
+    public final tz2 a;
+    public final File b;
+    public final uj1 c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final xp7 g;
+    public final gpb h;
+    public final gpb i;
 
-    public ap7(hp7 hp7Var, InputStream inputStream, Socket socket) {
-        this.c = hp7Var;
-        this.a = inputStream;
-        this.b = socket;
+    public ap7(tz2 tz2Var, File file) {
+        tz2Var.getClass();
+        this.a = tz2Var;
+        this.b = file;
+        Object obj = dp7.b;
+        this.c = new uj1(new ja3(file, null, (byte) 1), g54.a, -2, g21.a, (byte) 0);
+        this.d = ".lock";
+        this.e = ".version";
+        this.f = "fcntl failed: EAGAIN";
+        this.g = new xp7();
+        this.h = new gpb(new xo7(this, (byte) 1));
+        this.i = new gpb(new xo7(this, (byte) 0));
+    }
+
+    public static void f(File file) {
+        File parentFile = file.getCanonicalFile().getParentFile();
+        if (parentFile != null) {
+            parentFile.mkdirs();
+            if (!parentFile.isDirectory()) {
+                vg.f(file, "Unable to create parent directories of ");
+                return;
+            }
+        }
+        if (!file.exists()) {
+            file.createNewFile();
+        }
     }
 
     @Override
-    public final void run() {
-        OutputStream outputStream;
-        InputStream inputStream = this.a;
-        hp7 hp7Var = this.c;
-        Socket socket = this.b;
-        OutputStream outputStream2 = null;
-        try {
-            try {
-                outputStream = socket.getOutputStream();
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (Exception e) {
-            e = e;
+    public final Object a(wa3 wa3Var) {
+        if (this.i.b != dl5.d) {
+            return new Integer(cna.b.nativeIncrementAndGetCounterValue(((cna) this.i.getValue()).a));
         }
-        try {
-            dp7 dp7Var = new dp7(hp7Var, new kj2((byte) 2), this.a, outputStream, socket.getInetAddress());
-            while (!socket.isClosed()) {
-                dp7Var.c();
-            }
-            hp7.c(outputStream);
-        } catch (Exception e2) {
-            e = e2;
-            outputStream2 = outputStream;
-            if ((!(e instanceof SocketException) || !"NanoHttpd Shutdown".equals(e.getMessage())) && !(e instanceof SocketTimeoutException)) {
-                hp7.d.log(Level.SEVERE, "Communication with the client broken, or an bug in the handler code", (Throwable) e);
-            }
-            hp7.c(outputStream2);
-            hp7.c(inputStream);
-            hp7.c(socket);
-            ((List) hp7Var.c.c).remove(this);
-        } catch (Throwable th2) {
-            th = th2;
-            outputStream2 = outputStream;
-            hp7.c(outputStream2);
-            hp7.c(inputStream);
-            hp7.c(socket);
-            ((List) hp7Var.c.c).remove(this);
-            throw th;
+        return x3e.c(this.a, new wo7(this, null, (byte) 1), wa3Var);
+    }
+
+    @Override
+    public final Object b(gz2 gz2Var) {
+        if (this.i.b != dl5.d) {
+            return new Integer(cna.b.nativeGetCounterValue(((cna) this.i.getValue()).a));
         }
-        hp7.c(inputStream);
-        hp7.c(socket);
-        ((List) hp7Var.c.c).remove(this);
+        return x3e.c(this.a, new wo7(this, null, (byte) 0), gz2Var);
+    }
+
+    @Override
+    public final java.lang.Object c(defpackage.fv4 r9, defpackage.gz2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ap7.c(fv4, gz2):java.lang.Object");
+    }
+
+    @Override
+    public final wp4 d() {
+        return this.c;
+    }
+
+    @Override
+    public final java.lang.Object e(defpackage.tv4 r18, defpackage.gz2 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ap7.e(tv4, gz2):java.lang.Object");
     }
 }

@@ -1,48 +1,17 @@
 package defpackage;
-public final class ftd implements kvd {
-    public final short a;
+public final class ftd {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    public ftd(int i) {
-        this.a = i;
+    public ftd(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override
-    public final Class annotationType() {
-        return kvd.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof kvd) {
-                kvd kvdVar = (kvd) obj;
-                if (this.a == kvdVar.zza() && evd.a.equals(kvdVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (evd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + evd.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final evd zzb() {
-        return evd.a;
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(j07.o(String.valueOf(obj), "=", String.valueOf(this.c), kwb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

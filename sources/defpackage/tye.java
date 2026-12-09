@@ -1,19 +1,20 @@
 package defpackage;
+public final class tye {
+    public final Long a;
+    public final kye b;
+    public final ixe c;
+    public final Integer d;
+    public final Integer e;
+    public final Integer f;
+    public final Integer g;
 
-import java.io.Serializable;
-import java.util.Arrays;
-public abstract class tye {
-    public static final Object a(ko7 ko7Var, vq8 vq8Var, Serializable serializable) {
-        ko7Var.getClass();
-        vq8Var.getClass();
-        Object obj = ko7Var.a.get(vq8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
-        }
-        if (obj == null) {
-            return serializable;
-        }
-        return obj;
+    public tye(xs2 xs2Var) {
+        this.a = (Long) xs2Var.a;
+        this.b = (kye) xs2Var.b;
+        this.c = (ixe) xs2Var.c;
+        this.d = (Integer) xs2Var.d;
+        this.e = (Integer) xs2Var.e;
+        this.f = (Integer) xs2Var.f;
+        this.g = (Integer) xs2Var.h;
     }
 }

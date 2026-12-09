@@ -1,43 +1,26 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class f48 {
-    public final Object a;
-    public final Object b;
+import android.content.DialogInterface;
+public final class f48 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final y48 b;
 
-    public f48(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public f48(y48 y48Var, byte b) {
+        this.a = b;
+        this.b = y48Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof f48)) {
-            return false;
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        y48 y48Var = this.b;
+        switch (b) {
+            case 0:
+                y48Var.s0(false);
+                return;
+            default:
+                y48Var.s0(false);
+                return;
         }
-        f48 f48Var = (f48) obj;
-        if (!Objects.equals(f48Var.a, this.a) || !Objects.equals(f48Var.b, this.b)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        Object obj2 = this.b;
-        if (obj2 != null) {
-            i = obj2.hashCode();
-        }
-        return hashCode ^ i;
-    }
-
-    public final String toString() {
-        return "Pair{" + this.a + " " + this.b + "}";
     }
 }

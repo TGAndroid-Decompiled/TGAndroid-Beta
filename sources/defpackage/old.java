@@ -1,29 +1,50 @@
 package defpackage;
-public final class old extends er2 {
-    public final byte f;
-    public final gr2 h;
 
-    public old(gr2 gr2Var, byte b) {
-        super(gr2Var, (char) 0);
-        this.f = b;
-        this.h = gr2Var;
+import j$.util.Objects;
+public final class old extends ykd {
+    public static final old w = new old(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
+
+    public old(int i, Object[] objArr) {
+        super((byte) 3);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        gr2 gr2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = gr2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new omd(gr2Var, i);
-            default:
-                Object[] objArr2 = gr2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    public final Object get(int i) {
+        kif.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final Object[] r() {
+        return this.r;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final int t() {
+        return this.s;
+    }
+
+    @Override
+    public final int w(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 }

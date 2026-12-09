@@ -1,55 +1,116 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-public final class yd3 implements Runnable {
-    public final byte a;
-    public final ArrayList b;
-    public final ee3 c;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class yd3 extends kwe implements Map {
+    public final Map b;
 
-    public yd3(ee3 ee3Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = ee3Var;
-        this.b = arrayList;
+    public yd3(Map map) {
+        this.b = map;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.b;
-        ee3 ee3Var = this.c;
-        switch (b) {
-            case 0:
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    de3 de3Var = (de3) obj;
-                    ee3Var.C(de3Var.a, de3Var);
-                    ee3Var.w.add(de3Var);
-                }
-                arrayList.clear();
-                ee3Var.u.remove(arrayList);
-                return;
-            default:
-                int i2 = Integer.MAX_VALUE;
-                for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
-                    i2 = Math.min(i2, ((ef9) arrayList.get(size2)).b());
-                }
-                for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
-                    ef9 ef9Var = (ef9) arrayList.get(size3);
-                    View view = ef9Var.a;
-                    ViewPropertyAnimator animate = view.animate();
-                    ee3Var.y.add(ef9Var);
-                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(ee3Var.h()).setStartDelay((ef9Var.b() - i2) * ee3Var.D).setInterpolator(ee3Var.h);
-                    animate.setUpdateListener(new wd3(ee3Var, ef9Var, (byte) 1));
-                    animate.setListener(new zd3(ee3Var, ef9Var, view, animate)).start();
-                }
-                arrayList.clear();
-                ee3Var.t.remove(arrayList);
-                return;
+    public final void clear() {
+        this.b.clear();
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        if (obj != null && this.b.containsKey(obj)) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean containsValue(Object obj) {
+        jbc jbcVar = new jbc(entrySet().iterator());
+        if (obj == null) {
+            while (jbcVar.hasNext()) {
+                if (jbcVar.next() == null) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        while (jbcVar.hasNext()) {
+            if (obj.equals(jbcVar.next())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final Object d() {
+        return this.b;
+    }
+
+    @Override
+    public final Set entrySet() {
+        return e8f.b(this.b.entrySet(), new xd3((byte) 0));
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != null && j2f.b(this, obj)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        return (List) this.b.get(obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return e8f.c(entrySet());
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        Map map = this.b;
+        if (map.isEmpty() || (map.size() == 1 && map.containsKey(null))) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Set keySet() {
+        return e8f.b(this.b.keySet(), new xd3((byte) 1));
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        return this.b.put(obj, obj2);
+    }
+
+    @Override
+    public final void putAll(Map map) {
+        this.b.putAll(map);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        return this.b.remove(obj);
+    }
+
+    @Override
+    public final int size() {
+        Map map = this.b;
+        return map.size() - (map.containsKey(null) ? 1 : 0);
+    }
+
+    @Override
+    public final Collection values() {
+        return this.b.values();
     }
 }

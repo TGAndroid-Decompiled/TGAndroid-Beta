@@ -1,36 +1,72 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-public final class eo2 extends ScrollView {
-    public final LinearLayout a;
-    public final oo2 b;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.p;
+public final class eo2 extends EditTextBoldCursor {
+    public final byte N1;
+    public final int O1;
+    public final p P1;
 
-    public eo2(oo2 oo2Var, Context context, LinearLayout linearLayout) {
+    public eo2(p pVar, Context context, int i, byte b) {
         super(context);
-        this.b = oo2Var;
-        this.a = linearLayout;
-        setWillNotDraw(false);
+        this.N1 = b;
+        this.P1 = pVar;
+        this.O1 = i;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float y = this.a.getY() + ul.M(1.0f);
-        int M = ul.M(36.0f);
-        RectF rectF = ul.P;
-        rectF.set((getMeasuredWidth() - M) / 2.0f, y, (getMeasuredWidth() + M) / 2.0f, ul.M(4.0f) + y);
-        svb.s0.setColor(-10790053);
-        canvas.drawRoundRect(rectF, ul.M(2.0f), ul.M(2.0f), svb.s0);
+    public final boolean getGlobalVisibleRect(Rect rect, Point point) {
+        switch (this.N1) {
+            case 1:
+                boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
+                rect.bottom = bm.M(40.0f) + rect.bottom;
+                return globalVisibleRect;
+            default:
+                return super.getGlobalVisibleRect(rect, point);
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ((LinearLayout.LayoutParams) this.b.h1.getLayoutParams()).height = (int) (((View.MeasureSpec.getSize(i) - ul.M(24.0f)) * 0.8333333f) + ul.M(88.0f));
+    public final void invalidate() {
+        switch (this.N1) {
+            case 1:
+                super.invalidate();
+                this.P1.F[this.O1 - 1].invalidate();
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.N1) {
+            case 0:
+                EditTextBoldCursor[] editTextBoldCursorArr = this.P1.F;
+                if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
+                    int i = this.O1 + 1;
+                    if (editTextBoldCursorArr[i].isFocused()) {
+                        bm.H3(editTextBoldCursorArr[i]);
+                    } else {
+                        editTextBoldCursorArr[i].requestFocus();
+                    }
+                }
+                return false;
+            default:
+                if (getAlpha() != 1.0f) {
+                    return false;
+                }
+                if (!isFocused()) {
+                    requestFocus();
+                    return false;
+                }
+                bm.H3(this);
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

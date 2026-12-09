@@ -1,11 +1,18 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class xoa extends ViewOutlineProvider {
+import android.content.Context;
+import org.telegram.ui.Components.ClippingImageView;
+public final class xoa extends ClippingImageView {
+    public final ooa S;
+
+    public xoa(Context context, ooa ooaVar) {
+        super(context);
+        this.S = ooaVar;
+    }
+
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), ul.M(24.0f) + view.getHeight(), ul.M(24.0f));
+    public final void invalidate() {
+        super.invalidate();
+        this.S.invalidate();
     }
 }

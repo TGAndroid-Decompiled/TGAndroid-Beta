@@ -1,34 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class a6b extends ClickableSpan {
-    public final qy0[] a;
-    public final Context b;
-    public final boolean c;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class a6b implements Runnable {
+    public final byte a;
+    public final vy0[] b;
+    public final long c;
 
-    public a6b(qy0[] qy0VarArr, Context context, boolean z) {
-        this.a = qy0VarArr;
-        this.b = context;
-        this.c = z;
+    public a6b(vy0[] vy0VarArr, long j, byte b) {
+        this.a = b;
+        this.b = vy0VarArr;
+        this.c = j;
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        this.a[0].dismiss();
-        if (this.c) {
-            i = 2131744526;
-        } else {
-            i = 2131744523;
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        vy0[] vy0VarArr = this.b;
+        switch (b) {
+            case 0:
+                vy0VarArr[0].dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(kw1.ga(j));
+                    return;
+                }
+                return;
+            case 1:
+                vy0VarArr[0].dismiss();
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    S2.presentFragment(new fc(j));
+                    return;
+                }
+                return;
+            case 2:
+                vy0VarArr[0].dismiss();
+                e S3 = LaunchActivity.S();
+                if (S3 != null) {
+                    S3.presentFragment(ProfileActivity.a3(j));
+                    return;
+                }
+                return;
+            case 3:
+                vy0VarArr[0].dismiss();
+                e S4 = LaunchActivity.S();
+                if (S4 != null) {
+                    S4.presentFragment(ProfileActivity.a3(j));
+                    return;
+                }
+                return;
+            case 4:
+                vy0VarArr[0].dismiss();
+                e S5 = LaunchActivity.S();
+                if (S5 != null) {
+                    S5.presentFragment(ProfileActivity.a3(j));
+                    return;
+                }
+                return;
+            case 5:
+                vy0VarArr[0].dismiss();
+                e S6 = LaunchActivity.S();
+                if (S6 != null) {
+                    S6.presentFragment(kw1.ga(j));
+                    return;
+                }
+                return;
+            default:
+                vy0 vy0Var = vy0VarArr[0];
+                if (vy0Var != null) {
+                    vy0Var.dismiss();
+                }
+                e S7 = LaunchActivity.S();
+                if (S7 != null) {
+                    S7.presentFragment(kw1.ga(j));
+                    return;
+                }
+                return;
         }
-        q11.u(this.b, fg6.M0(i, null));
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
     }
 }

@@ -1,35 +1,31 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class gr3 extends l1a {
-    public static final long f = wx.a.objectFieldOffset(gr3.class.getDeclaredField("_decision$volatile"));
-    private volatile int _decision$volatile;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.PriorityBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class gr3 extends ThreadPoolExecutor implements AutoCloseable {
+    public final zy2 a;
 
-    @Override
-    public final void f(Object obj) {
-        g(obj);
+    public gr3(zy2 zy2Var, PriorityBlockingQueue priorityBlockingQueue) {
+        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
+        this.a = zy2Var;
     }
 
     @Override
-    public final void g(Object obj) {
-        while (true) {
-            Unsafe unsafe = wx.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile == 1) {
-                    nfc.c(lye.a(this.e), g7e.a(obj));
-                    return;
-                } else {
-                    fpb.c("Already resumed");
-                    return;
-                }
+    public final void beforeExecute(Thread thread, Runnable runnable) {
+        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
+        if (countDownLatch != null) {
+            try {
+                countDownLatch.await();
+            } catch (InterruptedException e) {
+                mf4.g(e, true);
             }
-            gr3 gr3Var = this;
-            if (unsafe.compareAndSwapInt(gr3Var, j, 0, 2)) {
-                return;
-            }
-            this = gr3Var;
         }
+    }
+
+    @Override
+    public final void close() {
+        a3.d(this);
     }
 }

@@ -1,238 +1,67 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.text.TextUtils;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public class vl1 {
-    public long[] a;
-    public float[] b;
-    public String[] c;
-    public ArrayList d = new ArrayList();
-    public long e = 0;
-    public long f = Long.MAX_VALUE;
-    public float g = 0.0f;
-    public float h = 0.0f;
-    public int i;
-    public int j;
-    public long k;
+import java.nio.charset.Charset;
+import java.util.HashMap;
+public enum vl1 {
+    EF12(new int[]{0, 2}, new String[0]),
+    EF31(new int[]{1, 3}, "ISO-8859-1"),
+    ISO8859_2(4, "ISO-8859-2"),
+    ISO8859_3(5, "ISO-8859-3"),
+    ISO8859_4(6, "ISO-8859-4"),
+    ISO8859_5(7, "ISO-8859-5"),
+    ISO8859_6(8, "ISO-8859-6"),
+    ISO8859_7(9, "ISO-8859-7"),
+    ISO8859_8(10, "ISO-8859-8"),
+    ISO8859_9(11, "ISO-8859-9"),
+    ISO8859_10(12, "ISO-8859-10"),
+    ISO8859_11(13, "ISO-8859-11"),
+    ISO8859_13(15, "ISO-8859-13"),
+    ISO8859_14(16, "ISO-8859-14"),
+    ISO8859_15(17, "ISO-8859-15"),
+    ISO8859_16(18, "ISO-8859-16"),
+    SJIS(20, "Shift_JIS"),
+    Cp1250(21, "windows-1250"),
+    Cp1251(22, "windows-1251"),
+    Cp1252(23, "windows-1252"),
+    Cp1256(24, "windows-1256"),
+    UnicodeBigUnmarked(25, "UTF-16BE", "UnicodeBig"),
+    UTF8(26, "UTF-8"),
+    EF437(new int[]{27, 170}, "US-ASCII"),
+    EF457(new int[]{28}, new String[0]),
+    GB18030(29, "GB2312", "EUC_CN", "GBK"),
+    EUC_KR(30, "EUC-KR");
+    
+    public static final HashMap c = new HashMap();
+    public static final HashMap d = new HashMap();
+    public final int[] a;
+    public final String[] b;
 
-    public vl1(JSONObject jSONObject) {
-        this.i = 0;
-        this.j = 0;
-        JSONArray jSONArray = jSONObject.getJSONArray("columns");
-        jSONArray.length();
-        for (int i = 0; i < jSONArray.length(); i++) {
-            JSONArray jSONArray2 = jSONArray.getJSONArray(i);
-            if (jSONArray2.getString(0).equals("x")) {
-                int length = jSONArray2.length() - 1;
-                this.a = new long[length];
-                int i2 = 0;
-                while (i2 < length) {
-                    int i3 = i2 + 1;
-                    this.a[i2] = jSONArray2.getLong(i3);
-                    i2 = i3;
+    static {
+        vl1[] values;
+        for (vl1 vl1Var : values()) {
+            if (Charset.isSupported(vl1Var.name())) {
+                for (int i : vl1Var.a) {
+                    c.put(Integer.valueOf(i), vl1Var);
                 }
-            } else {
-                ul1 ul1Var = new ul1();
-                this.d.add(ul1Var);
-                int length2 = jSONArray2.length() - 1;
-                ul1Var.c = jSONArray2.getString(0);
-                ul1Var.a = new long[length2];
-                int i4 = 0;
-                while (i4 < length2) {
-                    int i5 = i4 + 1;
-                    ul1Var.a[i4] = jSONArray2.getLong(i5);
-                    long j = ul1Var.a[i4];
-                    if (j > ul1Var.e) {
-                        ul1Var.e = j;
-                    }
-                    if (j < ul1Var.f) {
-                        ul1Var.f = j;
-                    }
-                    i4 = i5;
+                d.put(vl1Var.name(), vl1Var);
+                for (String str : vl1Var.b) {
+                    d.put(str, vl1Var);
                 }
             }
-            long[] jArr = this.a;
-            if (jArr.length > 1) {
-                this.k = jArr[1] - jArr[0];
-            } else {
-                this.k = 86400000L;
-            }
-            e();
-        }
-        JSONObject optJSONObject = jSONObject.optJSONObject("colors");
-        JSONObject optJSONObject2 = jSONObject.optJSONObject("names");
-        try {
-            d(jSONObject.getString("xTickFormatter"));
-            this.i = d(jSONObject.getString("yTickFormatter"));
-            d(jSONObject.getString("xTooltipFormatter"));
-            this.j = d(jSONObject.getString("yTooltipFormatter"));
-        } catch (Exception unused) {
-        }
-        Pattern compile = Pattern.compile("(.*)(#.*)");
-        for (int i6 = 0; i6 < this.d.size(); i6++) {
-            ul1 ul1Var2 = (ul1) this.d.get(i6);
-            if (optJSONObject != null) {
-                Matcher matcher = compile.matcher(optJSONObject.getString(ul1Var2.c));
-                if (matcher.matches()) {
-                    if (!TextUtils.isEmpty(matcher.group(1))) {
-                        ul1Var2.g = x8f.d("statisticChartLine_" + matcher.group(1).toLowerCase());
-                    }
-                    int parseColor = Color.parseColor(matcher.group(2));
-                    ul1Var2.h = parseColor;
-                    ul1Var2.i = qo2.f(0.85f, -1, parseColor);
-                }
-            }
-            if (optJSONObject2 != null) {
-                ul1Var2.d = optJSONObject2.getString(ul1Var2.c);
-            }
         }
     }
 
-    public static int d(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            if (str.contains("TON")) {
-                return 1;
-            }
-            if (str.contains("XTR")) {
-                return 2;
-            }
-            return 0;
-        }
-        return 0;
+    vl1(int i, String... strArr) {
+        this.a = new int[]{i};
+        this.b = strArr;
     }
 
-    public final int a(float f, int i) {
-        int i2 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        int length = this.b.length - 1;
-        if (i2 == 0) {
-            return length;
-        }
-        int i3 = length;
-        while (i <= i3) {
-            int i4 = (i3 + i) >> 1;
-            float[] fArr = this.b;
-            float f2 = fArr[i4];
-            if ((f > f2 && (i4 == length || f < fArr[i4 + 1])) || f == f2) {
-                return i4;
-            }
-            if (f < f2) {
-                i3 = i4 - 1;
-            } else if (f > f2) {
-                i = i4 + 1;
-            }
-        }
-        return i3;
+    public static vl1 a(Charset charset) {
+        return (vl1) d.get(charset.name());
     }
 
-    public final int b(float f, int i, int i2) {
-        float[] fArr = this.b;
-        int length = fArr.length;
-        if (f <= fArr[i]) {
-            return i;
-        }
-        if (f >= fArr[i2]) {
-            return i2;
-        }
-        while (i <= i2) {
-            int i3 = (i2 + i) >> 1;
-            float[] fArr2 = this.b;
-            float f2 = fArr2[i3];
-            if ((f > f2 && (i3 == length - 1 || f < fArr2[i3 + 1])) || f == f2) {
-                return i3;
-            }
-            if (f < f2) {
-                i2 = i3 - 1;
-            } else if (f > f2) {
-                i = i3 + 1;
-            }
-        }
-        return i2;
-    }
-
-    public final int c(float f) {
-        int length;
-        int i = 0;
-        if (f == 0.0f || (length = this.b.length) < 2) {
-            return 0;
-        }
-        int i2 = length - 1;
-        while (i <= i2) {
-            int i3 = (i2 + i) >> 1;
-            float[] fArr = this.b;
-            float f2 = fArr[i3];
-            if ((f < f2 && (i3 == 0 || f > fArr[i3 - 1])) || f == f2) {
-                return i3;
-            }
-            if (f < f2) {
-                i2 = i3 - 1;
-            } else if (f > f2) {
-                i = i3 + 1;
-            }
-        }
-        return i;
-    }
-
-    public void e() {
-        SimpleDateFormat simpleDateFormat;
-        long[] jArr = this.a;
-        int length = jArr.length;
-        if (length == 0) {
-            return;
-        }
-        long j = jArr[0];
-        long j2 = jArr[length - 1];
-        float[] fArr = new float[length];
-        this.b = fArr;
-        if (length == 1) {
-            fArr[0] = 1.0f;
-        } else {
-            for (int i = 0; i < length; i++) {
-                this.b[i] = ((float) (this.a[i] - j)) / ((float) (j2 - j));
-            }
-        }
-        for (int i2 = 0; i2 < this.d.size(); i2++) {
-            if (((ul1) this.d.get(i2)).e > this.e) {
-                this.e = ((ul1) this.d.get(i2)).e;
-            }
-            if (((ul1) this.d.get(i2)).f < this.f) {
-                this.f = ((ul1) this.d.get(i2)).f;
-            }
-            ((ul1) this.d.get(i2)).b = new et4(((ul1) this.d.get(i2)).a);
-        }
-        long j3 = this.k;
-        this.c = new String[((int) ((j2 - j) / j3)) + 10];
-        if (j3 == 1) {
-            simpleDateFormat = null;
-        } else if (j3 < 86400000) {
-            simpleDateFormat = new SimpleDateFormat("HH:mm");
-        } else {
-            simpleDateFormat = new SimpleDateFormat("MMM d");
-        }
-        int i3 = 0;
-        while (true) {
-            String[] strArr = this.c;
-            int length2 = strArr.length;
-            long j4 = this.k;
-            if (i3 < length2) {
-                if (j4 == 1) {
-                    strArr[i3] = String.format(Locale.ENGLISH, "%02d:00", Integer.valueOf(i3));
-                } else {
-                    strArr[i3] = simpleDateFormat.format(new Date((i3 * this.k) + j));
-                }
-                i3++;
-            } else {
-                long[] jArr2 = this.a;
-                this.g = ((float) j4) / ((float) (jArr2[jArr2.length - 1] - jArr2[0]));
-                return;
-            }
-        }
+    vl1(int[] iArr, String... strArr) {
+        this.a = iArr;
+        this.b = strArr;
     }
 }

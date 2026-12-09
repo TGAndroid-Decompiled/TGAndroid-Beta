@@ -1,20 +1,33 @@
 package defpackage;
 
-import android.content.Context;
+import org.telegram.messenger.a;
 public abstract class z0f {
-    public static as2 a(String str, String str2) {
-        db0 db0Var = new db0(str, str2);
-        zr2 b = as2.b(db0.class);
-        b.e = true;
-        b.f = new yr2(db0Var, (byte) 1);
-        return b.b();
+    public static void a(String str, w46 w46Var, v46 v46Var) {
+        b(str, w46Var, v46Var, false);
     }
 
-    public static as2 b(String str, du3 du3Var) {
-        zr2 b = as2.b(db0.class);
-        b.e = true;
-        b.a(vg3.b(Context.class));
-        b.f = new c64(str, du3Var, (byte) 16);
-        return b.b();
+    public static void b(String str, w46 w46Var, v46 v46Var, boolean z) {
+        if (z) {
+            try {
+                mm7.d(a.b);
+            } catch (IllegalStateException e) {
+                if (!z) {
+                    b(str, w46Var, v46Var, true);
+                    return;
+                }
+                v46Var.l(e);
+                mf4.g(e, false);
+                return;
+            } catch (Exception e2) {
+                v46Var.l(e2);
+                mf4.g(e2, true);
+                return;
+            } catch (Throwable th) {
+                v46Var.l(null);
+                mf4.g(th, false);
+                return;
+            }
+        }
+        g1f.a().c(str).addOnSuccessListener(new c35(w46Var, (byte) 21)).addOnFailureListener(new c35(v46Var, (byte) 22));
     }
 }

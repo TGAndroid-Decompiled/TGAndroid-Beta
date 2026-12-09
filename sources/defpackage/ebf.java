@@ -1,13 +1,28 @@
 package defpackage;
 
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import android.util.Log;
-public abstract class ebf {
-    public static void a() {
-        int glGetError = GLES20.glGetError();
-        if (glGetError != 0) {
-            Log.d("Paint", GLUtils.getEGLErrorString(glGetError));
+import java.util.concurrent.Callable;
+public final class ebf implements Callable {
+    public final byte a;
+    public final qra b;
+
+    public ebf(qra qraVar, byte b) {
+        this.a = b;
+        this.b = qraVar;
+    }
+
+    @Override
+    public final Object call() {
+        switch (this.a) {
+            case 0:
+                return this.b.a();
+            case 1:
+                return this.b.a();
+            case 2:
+                return this.b.a();
+            case 3:
+                return this.b.a();
+            default:
+                return this.b.a();
         }
     }
 }

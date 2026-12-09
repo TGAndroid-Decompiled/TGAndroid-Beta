@@ -1,214 +1,123 @@
 package defpackage;
 
-import android.net.Uri;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class ij2 {
-    public int a;
-    public int b;
-    public final Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public Object h;
+import android.util.Log;
+import com.google.android.gms.cast.MediaError;
+import com.google.android.gms.cast.MediaInfo;
+public final class ij2 extends xh9 {
+    public final yh9 a;
+    public final bia b;
+    public final xe1 c;
+    public oj2 d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
 
-    public ij2(RecyclerView recyclerView) {
-        this.h = recyclerView;
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        this.d = null;
-        this.e = new ArrayList();
-        this.f = DesugarCollections.unmodifiableList(arrayList);
-        this.a = 2;
-        this.b = 2;
+    public ij2(xe1 xe1Var, bia biaVar, yh9 yh9Var) {
+        this.c = xe1Var;
+        this.b = biaVar;
+        this.a = yh9Var;
     }
 
-    public final void a(ef9 ef9Var, boolean z) {
-        RecyclerView.n(ef9Var);
-        if (ef9Var.e(16384)) {
-            ef9Var.p(0, 16384);
-            gpc.l(ef9Var.a, null);
+    @Override
+    public final void a() {
+        Log.d("CAST_CLIENT", "onAdBreakStatusUpdated " + this.c.a());
+    }
+
+    @Override
+    public final void b(MediaError mediaError) {
+        int i;
+        StringBuilder sb = new StringBuilder("onMediaError ");
+        sb.append(this.c.a());
+        sb.append(" ");
+        Integer num = mediaError.c;
+        sb.append(num);
+        sb.append(" ");
+        sb.append(mediaError.b);
+        Log.d("CAST_CLIENT", sb.toString());
+        if (num != null) {
+            i = num.intValue();
+        } else {
+            i = -1;
         }
-        if (z) {
-            RecyclerView recyclerView = (RecyclerView) this.h;
-            ie9 ie9Var = recyclerView.x;
-            if (ie9Var != null) {
-                ie9Var.A(ef9Var);
+        this.e = i;
+    }
+
+    @Override
+    public final void c() {
+        Log.d("CAST_CLIENT", "onMetadataUpdated " + this.c.a());
+    }
+
+    @Override
+    public final void d() {
+        Log.d("CAST_CLIENT", "onPreloadStatusUpdated " + this.c.a());
+    }
+
+    @Override
+    public final void e() {
+        Log.d("CAST_CLIENT", "onQueueStatusUpdated " + this.c.a());
+    }
+
+    @Override
+    public final void f() {
+        Log.d("CAST_CLIENT", "onSendingRemoteMediaRequest " + this.c.a());
+    }
+
+    @Override
+    public final void g() {
+        Log.d("CAST_CLIENT", "onStatusUpdated " + this.c.a());
+        int b = this.a.b();
+        if (b != this.f) {
+            Log.d("CAST_CLIENT", "idleReason " + b);
+            this.f = b;
+            if (b == 2) {
+                this.b.b(true);
+            } else if (b == 4) {
+                int i = this.e;
+                if (i == 104) {
+                    q(true);
+                } else if (i == 102) {
+                    q(false);
+                }
             }
-            if (recyclerView.v0 != null) {
-                recyclerView.f.r(ef9Var);
-            }
         }
-        ef9Var.t = null;
-        we9 we9Var = (we9) this.g;
-        if (we9Var == null) {
-            we9Var = new we9();
-            this.g = we9Var;
-        }
-        int i = ef9Var.f;
-        ArrayList arrayList = we9Var.b(i).a;
-        if (((ve9) we9Var.a.get(i)).b <= arrayList.size()) {
+    }
+
+    public final void p() {
+        nj2 nj2Var;
+        this.e = -1;
+        if (this.d == null) {
+            this.d = null;
             return;
         }
-        ef9Var.o();
-        arrayList.add(ef9Var);
+        String h = lj2.h();
+        if (this.g < this.d.a.size()) {
+            nj2Var = this.d.e(this.g);
+        } else {
+            nj2Var = lj2.l;
+        }
+        dz6 dz6Var = new dz6(new MediaInfo(lj2.i(h, nj2Var.d).concat("?index=" + this.g + "&attempt=" + this.h), 1, nj2Var.a, nj2Var.b, -1L, null, null, null, null, null, null, null, -1L, null, null, null, null), null, Boolean.TRUE, -1L, 1.0d, null, null, null, null, null, null, 0L);
+        o5f.e("Must be called from the main thread.");
+        yh9 yh9Var = this.a;
+        if (!yh9Var.w()) {
+            yh9.t();
+        } else {
+            yh9.x(new nnd(yh9Var, dz6Var, (byte) 1));
+        }
     }
 
-    public final int b(int i) {
-        RecyclerView recyclerView = (RecyclerView) this.h;
-        bf9 bf9Var = recyclerView.v0;
-        if (i >= 0 && i < bf9Var.b()) {
-            if (!bf9Var.g) {
-                return i;
+    public final void q(boolean z) {
+        if (z) {
+            this.g++;
+        } else {
+            int i = this.h + 1;
+            this.h = i;
+            if (i > 3) {
+                this.h = 0;
+                this.g++;
             }
-            return recyclerView.d.f(i, 0);
         }
-        StringBuilder m = to9.m(i, "invalid position ", ". State item count is ");
-        m.append(bf9Var.b());
-        m.append(recyclerView.D());
-        throw new IndexOutOfBoundsException(m.toString());
-    }
-
-    public final ij2 c(v10 v10Var) {
-        return new ij2((or4) this.c, (or4) this.d, this.a, this.b, v10Var, (n30) this.f, (uzb) this.g, this.h);
-    }
-
-    public final boolean d() {
-        return Objects.equals(((or4) this.c).t, "audio/raw");
-    }
-
-    public final void e(ie9 ie9Var, ie9 ie9Var2) {
-        ((ArrayList) this.c).clear();
-        f();
-        we9 we9Var = (we9) this.g;
-        if (we9Var == null) {
-            we9Var = new we9();
-            this.g = we9Var;
-        }
-        if (ie9Var != null) {
-            we9Var.b--;
-        }
-        if (we9Var.b == 0) {
-            we9Var.a();
-        }
-        if (ie9Var2 != null) {
-            we9Var.b++;
-        }
-    }
-
-    public final void f() {
-        ArrayList arrayList = (ArrayList) this.e;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            g(size);
-        }
-        arrayList.clear();
-        int[] iArr = RecyclerView.R0;
-        io ioVar = ((RecyclerView) this.h).u0;
-        int[] iArr2 = ioVar.b;
-        if (iArr2 != null) {
-            Arrays.fill(iArr2, -1);
-        }
-        ioVar.e = 0;
-    }
-
-    public final void g(int i) {
-        ArrayList arrayList = (ArrayList) this.e;
-        a((ef9) arrayList.get(i), true);
-        arrayList.remove(i);
-    }
-
-    public final void h(View view) {
-        RecyclerView recyclerView = (RecyclerView) this.h;
-        ef9 V = RecyclerView.V(view);
-        if (V.l()) {
-            recyclerView.removeDetachedView(view, false);
-        }
-        if (V.k()) {
-            V.p.l(V);
-        } else if (V.s()) {
-            V.l &= -33;
-        }
-        i(V);
-        if (recyclerView.d0 != null && !V.i()) {
-            recyclerView.d0.f(V);
-        }
-    }
-
-    public final void i(defpackage.ef9 r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ij2.i(ef9):void");
-    }
-
-    public final void j(View view) {
-        ne9 ne9Var;
-        RecyclerView recyclerView = (RecyclerView) this.h;
-        ef9 V = RecyclerView.V(view);
-        if (!V.e(12) && V.m() && (ne9Var = recyclerView.d0) != null && !ne9Var.c(V, V.d())) {
-            ArrayList arrayList = (ArrayList) this.d;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                this.d = arrayList;
-            }
-            V.p = this;
-            V.q = true;
-            arrayList.add(V);
-        } else if (V.h() && !V.j() && !recyclerView.x.b) {
-            eg6.i("Called scrap view with an invalid view. Invalid views cannot be reused from scrap, they should rebound from recycler pool.".concat(recyclerView.D()));
-        } else {
-            V.p = this;
-            V.q = false;
-            ((ArrayList) this.c).add(V);
-        }
-    }
-
-    public final defpackage.ef9 k(int r29, long r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ij2.k(int, long):ef9");
-    }
-
-    public final void l(ef9 ef9Var) {
-        if (ef9Var.q) {
-            ((ArrayList) this.d).remove(ef9Var);
-        } else {
-            ((ArrayList) this.c).remove(ef9Var);
-        }
-        ef9Var.p = null;
-        ef9Var.q = false;
-        ef9Var.l &= -33;
-    }
-
-    public final void m() {
-        int i;
-        ArrayList arrayList = (ArrayList) this.e;
-        pe9 pe9Var = ((RecyclerView) this.h).y;
-        if (pe9Var != null) {
-            i = pe9Var.i;
-        } else {
-            i = 0;
-        }
-        this.b = this.a + i;
-        for (int size = arrayList.size() - 1; size >= 0 && arrayList.size() > this.b; size--) {
-            g(size);
-        }
-    }
-
-    public ij2(or4 or4Var, or4 or4Var2, int i, int i2, v10 v10Var, n30 n30Var, uzb uzbVar, Object obj) {
-        this.c = or4Var;
-        this.d = or4Var2;
-        this.a = i;
-        this.b = i2;
-        this.e = v10Var;
-        this.f = n30Var;
-        this.g = uzbVar;
-        this.h = obj;
-    }
-
-    public ij2(String str, Uri uri, String str2) {
-        this.c = str;
-        this.g = uri;
-        this.d = str2;
+        Log.e("CAST_CLIENT", "next attempt " + this.e + " " + this.g + " " + this.h);
+        p();
     }
 }

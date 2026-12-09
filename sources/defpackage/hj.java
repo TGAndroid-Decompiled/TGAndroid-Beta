@@ -1,7 +1,12 @@
 package defpackage;
-public final class hj extends ww7 {
+
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+public final class hj extends ck {
     @Override
-    public final CharSequence d(int i) {
-        return fg6.G(i + 1, "Times", new Object[0]);
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+        editorInfo.imeOptions &= -1073741825;
+        return onCreateInputConnection;
     }
 }

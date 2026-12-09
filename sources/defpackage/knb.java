@@ -1,73 +1,43 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.res.XmlResourceParser;
-import android.util.Xml;
-import android.view.InflateException;
-import android.view.Menu;
-import android.view.MenuInflater;
-import java.io.IOException;
-import org.xmlpull.v1.XmlPullParserException;
-public final class knb extends MenuInflater {
-    public static final Class[] e;
-    public static final Class[] f;
-    public final Object[] a;
-    public final Object[] b;
-    public final Context c;
-    public Object d;
+import android.view.MotionEvent;
+public final class knb extends hf9 {
+    public boolean g3;
+    public boolean h3;
+    public final nnb i3;
 
-    static {
-        Class[] clsArr = {Context.class};
-        e = clsArr;
-        f = clsArr;
-    }
-
-    public knb(Context context) {
-        super(context);
-        this.c = context;
-        Object[] objArr = {context};
-        this.a = objArr;
-        this.b = objArr;
-    }
-
-    public static Object a(Object obj) {
-        if (obj instanceof Activity) {
-            return obj;
-        }
-        if (obj instanceof ContextWrapper) {
-            return a(((ContextWrapper) obj).getBaseContext());
-        }
-        return obj;
-    }
-
-    public final void b(android.content.res.XmlResourceParser r17, android.util.AttributeSet r18, android.view.Menu r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.knb.b(android.content.res.XmlResourceParser, android.util.AttributeSet, android.view.Menu):void");
+    public knb(nnb nnbVar, Context context) {
+        super(context, null);
+        this.i3 = nnbVar;
     }
 
     @Override
-    public final void inflate(int i, Menu menu) {
-        if (!(menu instanceof u67)) {
-            super.inflate(i, menu);
+    public final void o0(int i) {
+        boolean canScrollHorizontally = canScrollHorizontally(-1);
+        boolean canScrollHorizontally2 = canScrollHorizontally(1);
+        if (this.g3 == canScrollHorizontally && this.h3 == canScrollHorizontally2) {
             return;
         }
-        XmlResourceParser xmlResourceParser = null;
-        try {
-            try {
-                xmlResourceParser = this.c.getResources().getLayout(i);
-                b(xmlResourceParser, Xml.asAttributeSet(xmlResourceParser), menu);
-                xmlResourceParser.close();
-            } catch (IOException e2) {
-                throw new InflateException("Error inflating menu XML", e2);
-            } catch (XmlPullParserException e3) {
-                throw new InflateException("Error inflating menu XML", e3);
-            }
-        } catch (Throwable th) {
-            if (xmlResourceParser != null) {
-                xmlResourceParser.close();
-            }
-            throw th;
+        rcb rcbVar = this.i3.d;
+        if (rcbVar != null) {
+            rcbVar.invalidate();
         }
+        this.g3 = canScrollHorizontally;
+        this.h3 = canScrollHorizontally2;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        wy2 previewDelegate;
+        yy2 e = yy2.e();
+        nnb nnbVar = this.i3;
+        knb knbVar = nnbVar.e;
+        previewDelegate = nnbVar.getPreviewDelegate();
+        boolean h = e.h(motionEvent, knbVar, previewDelegate, this.o2);
+        if (!super.onInterceptTouchEvent(motionEvent) && !h) {
+            return false;
+        }
+        return true;
     }
 }

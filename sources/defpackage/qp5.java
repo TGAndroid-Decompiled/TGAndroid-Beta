@@ -1,3 +1,3 @@
 package defpackage;
-public interface qp5 {
+public final class qp5 extends rp5 {
 }

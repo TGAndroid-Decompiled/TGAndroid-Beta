@@ -1,201 +1,92 @@
 package defpackage;
 
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
+import java.util.regex.Pattern;
 import org.telegram.tgnet.TLRPC;
-public final class qg3 {
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class qg3 implements Runnable {
     public final byte a;
-    public String b;
-    public final ArrayList c;
-    public final boolean[] d;
-    public boolean[] e;
-    public boolean f;
-    public final int g;
-    public int h;
-    public int i;
-    public final rg3 j;
+    public final wg3 b;
 
-    public qg3(rg3 rg3Var, int i, ArrayList arrayList) {
-        this.j = rg3Var;
-        this.a = i;
-        int size = arrayList.size();
-        this.g = size;
-        this.i = 0;
-        if (size > 0) {
-            this.c = arrayList;
-            this.d = new boolean[size];
-            this.f = true;
-            i();
-        }
+    public qg3(wg3 wg3Var, byte b) {
+        this.a = b;
+        this.b = wg3Var;
     }
 
-    public final boolean a() {
-        boolean[] zArr;
-        for (int i = 0; i < this.g; i++) {
-            if (!this.d[i] || ((zArr = this.e) != null && !zArr[i])) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void b(pkc pkcVar) {
-        for (int i = 0; i < this.g; i++) {
-            boolean[] zArr = this.e;
-            if (zArr == null || zArr[i]) {
-                pkcVar.d(i, (TLObject) this.c.get(i));
-            }
-        }
-    }
-
-    public final void c(pkc pkcVar) {
-        boolean[] zArr;
-        for (int i = 0; i < this.g; i++) {
-            if (this.d[i] && ((zArr = this.e) == null || zArr[i])) {
-                pkcVar.d(i, (TLObject) this.c.get(i));
-            }
-        }
-    }
-
-    public final boolean d() {
-        int i;
-        if (this.e != null) {
-            i = this.h;
-        } else {
-            i = this.g;
-        }
-        if (i > 1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean e() {
-        int i;
-        if (this.e != null) {
-            i = this.h;
-        } else {
-            i = this.g;
-        }
-        if (i > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void f() {
-        boolean[] zArr;
-        boolean[] zArr2;
-        boolean z = false;
-        int i = 0;
-        while (true) {
-            int i2 = this.g;
-            zArr = this.d;
-            if (i >= i2) {
-                break;
-            } else if (!zArr[i] || ((zArr2 = this.e) != null && !zArr2[i])) {
-                i++;
-            }
-        }
-        z = true;
-        Arrays.fill(zArr, !z);
-        h();
-        this.j.O1.O(true);
-    }
-
-    public final void g(int i) {
-        boolean[] zArr = this.e;
-        if (zArr != null && !zArr[i]) {
-            return;
-        }
-        boolean[] zArr2 = this.d;
-        boolean z = zArr2[i];
-        zArr2[i] = !z;
-        int i2 = this.i;
-        if (!z) {
-            this.i = i2 + 1;
-        } else {
-            this.i = i2 - 1;
-        }
-        this.j.O1.O(true);
-    }
-
-    public final void h() {
-        this.i = 0;
-        this.h = 0;
-        for (int i = 0; i < this.g; i++) {
-            boolean[] zArr = this.e;
-            boolean[] zArr2 = this.d;
-            if (zArr == null) {
-                if (zArr2[i]) {
-                    this.i++;
-                }
-            } else if (zArr[i]) {
-                this.h++;
-                if (zArr2[i]) {
-                    this.i++;
-                }
-            }
-        }
-    }
-
-    public final void i() {
-        TLObject tLObject;
-        String o;
-        String a0;
-        String a02;
-        String a03;
-        String a04;
-        int i = this.g;
-        if (i != 0) {
-            for (int i2 = 0; i2 < i; i2++) {
-                boolean[] zArr = this.e;
-                if (zArr == null || zArr[i2]) {
-                    tLObject = (TLObject) this.c.get(i2);
-                    break;
-                }
-            }
-            tLObject = null;
-            if (tLObject instanceof TLRPC.User) {
-                o = ijc.l((TLRPC.User) tLObject);
-            } else {
-                o = nx2.o(tLObject);
-            }
-            byte b = this.a;
-            if (b == 0) {
-                this.b = fg6.M0(2131751460, null);
-            } else if (b == 1) {
-                if (d()) {
-                    a04 = fg6.M0(2131751540, null);
-                } else {
-                    a04 = fg6.a0(null, null, 2131751545, o);
-                }
-                this.b = a04;
-            } else if (b == 3) {
-                if (d()) {
-                    a03 = fg6.M0(2131751535, null);
-                } else {
-                    a03 = fg6.a0(null, null, 2131751536, o);
-                }
-                this.b = a03;
-            } else if (b == 2) {
-                if (this.j.X1) {
-                    if (d()) {
-                        a02 = fg6.M0(2131751458, null);
+    @Override
+    public final void run() {
+        Context context;
+        boolean z;
+        CharSequence charSequence;
+        byte b = this.a;
+        wg3 wg3Var = this.b;
+        boolean z2 = false;
+        switch (b) {
+            case 0:
+                wg3Var.Y0(false);
+                return;
+            default:
+                Context context2 = wg3Var.getContext();
+                iwb iwbVar = wg3Var.H0;
+                int i = wg3Var.a;
+                long j = wg3Var.h2;
+                ArrayList<Long> arrayList = wg3Var.i2.joined_chat_ids;
+                rg3 rg3Var = new rg3(wg3Var, (byte) 5);
+                Pattern pattern = dk.a;
+                LinearLayout j2 = op9.j(context2, 1);
+                de[] deVarArr = new de[1];
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, iwbVar, context2);
+                String M0 = kh6.M0(2131751917, null);
+                de deVar = alertDialog$Builder.a;
+                deVar.S = M0;
+                deVar.U = bm.V2(kh6.G(arrayList.size(), "CommunityBanWillRemoveFromChats", gi3.r(i, j)));
+                alertDialog$Builder.j(kh6.M0(2131747497, null), null);
+                alertDialog$Builder.g(kh6.M0(2131752563, null), null);
+                alertDialog$Builder.n(j2);
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Long l = arrayList.get(i2);
+                    i2++;
+                    Long l2 = l;
+                    de deVar2 = deVar;
+                    long longValue = l2.longValue();
+                    TLRPC.Chat M02 = xi7.s1(i).M0(l2);
+                    TLRPC.ChatFull N0 = xi7.s1(i).N0(longValue);
+                    if (M02 == null) {
+                        deVar = deVar2;
                     } else {
-                        a02 = fg6.a0(null, null, 2131751459, o);
+                        m91 m91Var = new m91(iwbVar, context2, z2);
+                        int i3 = size;
+                        ((TextView) m91Var.c).setText(gi3.l(M02));
+                        TextView textView = (TextView) m91Var.d;
+                        if (N0 != null) {
+                            context = context2;
+                            z = false;
+                            charSequence = kh6.G(N0.participants_count, "Members", new Object[0]);
+                        } else {
+                            context = context2;
+                            z = false;
+                            charSequence = null;
+                        }
+                        textView.setText(charSequence);
+                        ((lf0) m91Var.b).g(M02, new zc0(M02));
+                        m91Var.setBackground(nwb.M0(z));
+                        m91Var.setOnClickListener(new xg(deVarArr, rg3Var, longValue, (byte) 1));
+                        j2.addView(m91Var, k1f.o(-1, -2));
+                        deVar = deVar2;
+                        z2 = z;
+                        context2 = context;
+                        size = i3;
                     }
-                    this.b = a02;
-                    return;
                 }
-                if (d()) {
-                    a0 = fg6.M0(2131751525, null);
-                } else {
-                    a0 = fg6.a0(null, null, 2131751526, o);
-                }
-                this.b = a0;
-            }
+                de deVar3 = deVar;
+                deVarArr[z2 ? 1 : 0] = deVar3;
+                deVar3.show();
+                return;
         }
     }
 }

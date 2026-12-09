@@ -1,24 +1,45 @@
 package defpackage;
-public final class t55 implements Runnable {
-    public final byte a;
-    public final x55 b;
 
-    public t55(x55 x55Var, byte b) {
+import android.location.Location;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+public final class t55 implements OnCompleteListener {
+    public final byte a;
+    public final vv2 b;
+
+    public t55(vv2 vv2Var, byte b) {
         this.a = b;
-        this.b = x55Var;
+        this.b = vv2Var;
     }
 
     @Override
-    public final void run() {
+    public final void onComplete(Task task) {
         byte b = this.a;
-        x55 x55Var = this.b;
+        vv2 vv2Var = this.b;
         switch (b) {
             case 0:
-                y55.d(x55Var);
+                if (task.getException() == null) {
+                    vv2Var.accept((Location) task.getResult());
+                    return;
+                }
                 return;
             default:
-                y55.d(x55Var);
-                return;
+                try {
+                    task.getResult(ap.class);
+                    vv2Var.accept(0);
+                    return;
+                } catch (ap e) {
+                    int statusCode = e.getStatusCode();
+                    if (statusCode != 6) {
+                        if (statusCode == 8502) {
+                            vv2Var.accept(2);
+                            return;
+                        }
+                        return;
+                    }
+                    vv2Var.accept(1);
+                    return;
+                }
         }
     }
 }

@@ -1,20 +1,56 @@
 package defpackage;
-public interface h1a {
-    hy4 a();
 
-    void b(Object obj, Object obj2);
+import android.content.SharedPreferences;
+import android.util.LongSparseArray;
+public final class h1a extends g1a {
+    public byte d;
 
-    void c(Object obj);
+    public static h1a d(String str, SharedPreferences sharedPreferences) {
+        ?? g1aVar = new g1a();
+        g1aVar.a = sharedPreferences.getBoolean(str.concat("_save_gallery_photo"), false);
+        g1aVar.b = sharedPreferences.getBoolean(str.concat("_save_gallery_video"), false);
+        g1aVar.c = sharedPreferences.getLong(str.concat("_save_gallery_limitVideo"), 104857600L);
+        return g1aVar;
+    }
 
-    boolean d(Object obj);
+    @Override
+    public final void b() {
+        super.b();
+        t7f.f(this.d);
+    }
 
-    boolean e(hy4 hy4Var, hy4 hy4Var2);
+    public final CharSequence c(int i) {
+        StringBuilder sb = new StringBuilder();
+        if (a()) {
+            if (this.a) {
+                sb.append(kh6.M0(2131745584, null));
+            }
+            if (this.b) {
+                if (sb.length() != 0) {
+                    sb.append(", ");
+                }
+                sb.append(kh6.M0(2131745577, null));
+                long j = this.c;
+                if (j > 0 && j < 4194304000L) {
+                    sb.append(" (");
+                    sb.append(bm.j0(this.c, true, false));
+                    sb.append(")");
+                }
+            }
+        } else {
+            sb.append(kh6.M0(2131745585, null));
+        }
+        LongSparseArray l = njc.h(i).l(this.d);
+        if (l.size() != 0) {
+            if (sb.length() != 0) {
+                sb.append(", ");
+            }
+            sb.append(kh6.G(l.size(), "Exception", Integer.valueOf(l.size())));
+        }
+        return sb;
+    }
 
-    int f(hy4 hy4Var);
-
-    void g(Object obj, bu9 bu9Var);
-
-    int h(hy4 hy4Var);
-
-    void i(Object obj, fg0 fg0Var, aa4 aa4Var);
+    public final void e(String str, SharedPreferences sharedPreferences) {
+        sharedPreferences.edit().putBoolean(str.concat("_save_gallery_photo"), this.a).putBoolean(str.concat("_save_gallery_video"), this.b).putLong(str.concat("_save_gallery_limitVideo"), this.c).apply();
+    }
 }

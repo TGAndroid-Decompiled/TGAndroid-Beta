@@ -1,70 +1,55 @@
 package defpackage;
-public final class jy4 {
-    public static final jy4 h = new jy4(4201, 4096, 1);
-    public static final jy4 i = new jy4(1033, 1024, 1);
-    public static final jy4 j = new jy4(67, 64, 1);
-    public static final jy4 k = new jy4(19, 16, 1);
-    public static final jy4 l = new jy4(285, 256, 0);
-    public static final jy4 m = new jy4(301, 256, 1);
-    public final int[] a;
-    public final int[] b;
-    public final ky4 c;
-    public final ky4 d;
-    public final short e;
-    public final short f;
-    public final boolean g;
+public abstract class jy4 implements Cloneable {
+    public final ly4 a;
+    public ly4 b;
 
-    public jy4(int i2, int i3, int i4) {
-        this.f = i2;
-        this.e = i3;
-        this.g = i4;
-        this.a = new int[i3];
-        this.b = new int[i3];
-        int i5 = 1;
-        for (int i6 = 0; i6 < i3; i6++) {
-            this.a[i6] = i5;
-            i5 <<= 1;
-            if (i5 >= i3) {
-                i5 = (i5 ^ i2) & (i3 - 1);
-            }
+    public jy4(ly4 ly4Var) {
+        this.a = ly4Var;
+        if (!ly4Var.g()) {
+            this.b = ly4Var.i();
+        } else {
+            jh6.j("Default instance must be immutable.");
+            throw null;
         }
-        for (int i7 = 0; i7 < i3 - 1; i7++) {
-            this.b[this.a[i7]] = i7;
-        }
-        this.c = new ky4(this, new int[]{0});
-        this.d = new ky4(this, new int[]{1});
     }
 
-    public final ky4 a(int i2, int i3) {
-        if (i2 >= 0) {
-            if (i3 == 0) {
-                return this.c;
-            }
-            int[] iArr = new int[i2 + 1];
-            iArr[0] = i3;
-            return new ky4(this, iArr);
+    public final ly4 a() {
+        ly4 b = b();
+        b.getClass();
+        if (ly4.f(b, true)) {
+            return b;
         }
-        hb8.i();
-        return null;
+        throw new vhc();
     }
 
-    public final int b(int i2) {
-        if (i2 != 0) {
-            int i3 = this.b[i2];
-            return this.a[(this.e - i3) - 1];
+    public final ly4 b() {
+        boolean g = this.b.g();
+        ly4 ly4Var = this.b;
+        if (!g) {
+            return ly4Var;
         }
-        throw new ArithmeticException();
+        ly4Var.getClass();
+        z49 z49Var = z49.c;
+        z49Var.getClass();
+        z49Var.a(ly4Var.getClass()).c(ly4Var);
+        ly4Var.h();
+        return this.b;
     }
 
-    public final int c(int i2, int i3) {
-        if (i2 != 0 && i3 != 0) {
-            int[] iArr = this.b;
-            return this.a[(iArr[i2] + iArr[i3]) % (this.e - 1)];
+    public final void c() {
+        if (!this.b.g()) {
+            ly4 i = this.a.i();
+            ly4 ly4Var = this.b;
+            z49 z49Var = z49.c;
+            z49Var.getClass();
+            z49Var.a(i.getClass()).b(i, ly4Var);
+            this.b = i;
         }
-        return 0;
     }
 
-    public final String toString() {
-        return "GF(0x" + Integer.toHexString(this.f) + ',' + ((int) this.e) + ')';
+    public final Object clone() {
+        jy4 jy4Var = (jy4) this.a.c(5);
+        jy4Var.b = b();
+        return jy4Var;
     }
 }

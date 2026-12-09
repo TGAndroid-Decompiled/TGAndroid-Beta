@@ -1,107 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class ae3 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ef9 b;
-    public final int c;
-    public final View d;
-    public final int e;
-    public final ViewPropertyAnimator f;
-    public final rta h;
+import java.util.concurrent.Executor;
+public final class ae3 extends x74 implements Executor {
+    public static final ae3 c = new wz2();
+    public static final wz2 d;
 
-    public ae3(rta rtaVar, ef9 ef9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
-        this.a = b;
-        this.h = rtaVar;
-        this.b = ef9Var;
-        this.c = i;
-        this.d = view;
-        this.e = i2;
-        this.f = viewPropertyAnimator;
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.c;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                if (i2 != 0) {
-                    view.setTranslationX(0.0f);
-                }
-                if (i != 0) {
-                    view.setTranslationY(0.0f);
-                    return;
-                }
-                return;
-            default:
-                if (i2 != 0) {
-                    view.setTranslationX(0.0f);
-                }
-                if (i != 0) {
-                    view.setTranslationY(0.0f);
-                }
-                View view2 = this.b.a;
-                if (view2 instanceof sh3) {
-                    ((sh3) view2).setMoving(false);
-                    return;
-                } else if (view2 instanceof hm3) {
-                    ((hm3) view2).a = false;
-                    return;
-                } else {
-                    return;
-                }
+    static {
+        kic kicVar = kic.c;
+        int i = ppb.a;
+        if (64 >= i) {
+            i = 64;
         }
+        d = kicVar.e(e9f.b(i, 12, "kotlinx.coroutines.io.parallelism"));
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ef9 ef9Var = this.b;
-        rta rtaVar = this.h;
-        ViewPropertyAnimator viewPropertyAnimator = this.f;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                ee3 ee3Var = (ee3) rtaVar;
-                ee3Var.P(ef9Var);
-                ee3Var.v(ef9Var);
-                ee3Var.z.remove(ef9Var);
-                ee3Var.G();
-                ee3Var.z(ef9Var);
-                return;
-            default:
-                viewPropertyAnimator.setListener(null);
-                wj3 wj3Var = (wj3) rtaVar;
-                wj3Var.v(ef9Var);
-                wj3Var.w.remove(ef9Var);
-                wj3Var.A();
-                View view = ef9Var.a;
-                if (view instanceof sh3) {
-                    ((sh3) view).setMoving(false);
-                } else if (view instanceof hm3) {
-                    ((hm3) view).a = false;
-                }
-                View view2 = this.d;
-                view2.setTranslationX(0.0f);
-                view2.setTranslationY(0.0f);
-                return;
-        }
+    public final void close() {
+        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
+    public final void execute(Runnable runnable) {
+        c(g54.a, runnable);
     }
 
-    private final void a(Animator animator) {
-    }
-
-    private final void b(Animator animator) {
+    @Override
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

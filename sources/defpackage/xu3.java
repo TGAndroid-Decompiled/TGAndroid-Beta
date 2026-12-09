@@ -1,4 +1,10 @@
 package defpackage;
-public interface xu3 {
-    void a(jxa jxaVar, boolean z, float f, float f2);
+public final class xu3 {
+    public final int a;
+    public final int b;
+
+    public xu3(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
 }

@@ -1,48 +1,28 @@
 package defpackage;
-public final class izb {
-    public static final hzb Companion = new Object();
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public izb(int i, long j, long j2, long j3) {
-        if (1 == (i & 1)) {
-            this.a = j;
-            this.b = (i & 2) == 0 ? j * 1000 : j2;
-            if ((i & 4) == 0) {
-                this.c = j / 1000;
-                return;
-            } else {
-                this.c = j3;
-                return;
-            }
-        }
-        p4f.a(i, 1, gzb.a.d());
-        throw null;
+import org.telegram.tgnet.TLRPC;
+public final class izb implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+
+    public izb(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof izb) && this.a == ((izb) obj).a) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.izb.run():void");
     }
 
-    public final int hashCode() {
-        long j = this.a;
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public final String toString() {
-        return "Time(ms=" + this.a + ')';
-    }
-
-    public izb(long j) {
-        this.a = j;
-        this.b = j * 1000;
-        this.c = j / 1000;
+    public izb(Object obj, TLRPC.TL_error tL_error, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = tL_error;
+        this.c = obj2;
     }
 }

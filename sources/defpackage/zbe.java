@@ -1,50 +1,98 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
 import java.util.Arrays;
-public final class zbe extends c4 {
-    public static final Parcelable.Creator<zbe> CREATOR = new tbe((byte) 12);
-    public final sne a;
-    public final sne b;
+public final class zbe {
+    public static final zbe e = new zbe(0, new int[0], new Object[0], false);
+    public int a;
+    public int[] b;
+    public Object[] c;
+    public boolean d;
 
-    public zbe(sne sneVar, sne sneVar2) {
-        this.a = sneVar;
-        this.b = sneVar2;
+    public zbe(int i, int[] iArr, Object[] objArr, boolean z) {
+        this.a = i;
+        this.b = iArr;
+        this.c = objArr;
+        this.d = z;
+    }
+
+    public static zbe b() {
+        return new zbe(0, new int[8], new Object[8], true);
+    }
+
+    public final void a(int i, Object obj) {
+        int i2;
+        if (this.d) {
+            int i3 = this.a;
+            int[] iArr = this.b;
+            if (i3 == iArr.length) {
+                if (i3 < 4) {
+                    i2 = 8;
+                } else {
+                    i2 = i3 >> 1;
+                }
+                int i4 = i3 + i2;
+                this.b = Arrays.copyOf(iArr, i4);
+                this.c = Arrays.copyOf(this.c, i4);
+            }
+            int[] iArr2 = this.b;
+            int i5 = this.a;
+            iArr2[i5] = i;
+            this.c[i5] = obj;
+            this.a = i5 + 1;
+            return;
+        }
+        c9d.b();
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof zbe) {
-            zbe zbeVar = (zbe) obj;
-            if (o3f.a(this.a, zbeVar.a) && o3f.a(this.b, zbeVar.b)) {
-                return true;
-            }
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !(obj instanceof zbe)) {
             return false;
+        }
+        zbe zbeVar = (zbe) obj;
+        int i = this.a;
+        if (i == zbeVar.a) {
+            int[] iArr = this.b;
+            int[] iArr2 = zbeVar.b;
+            int i2 = 0;
+            while (true) {
+                if (i2 < i) {
+                    if (iArr[i2] != iArr2[i2]) {
+                        break;
+                    }
+                    i2++;
+                } else {
+                    Object[] objArr = this.c;
+                    Object[] objArr2 = zbeVar.c;
+                    int i3 = this.a;
+                    for (int i4 = 0; i4 < i3; i4++) {
+                        if (objArr[i4].equals(objArr2[i4])) {
+                        }
+                    }
+                    return true;
+                }
+            }
         }
         return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        byte[] p;
-        int r = u6f.r(parcel, 20293);
-        byte[] bArr = null;
-        sne sneVar = this.a;
-        if (sneVar == null) {
-            p = null;
-        } else {
-            p = sneVar.p();
+        int i = this.a;
+        int i2 = (i + 527) * 31;
+        int[] iArr = this.b;
+        int i3 = 17;
+        int i4 = 17;
+        for (int i5 = 0; i5 < i; i5++) {
+            i4 = (i4 * 31) + iArr[i5];
         }
-        u6f.c(parcel, 1, p);
-        sne sneVar2 = this.b;
-        if (sneVar2 != null) {
-            bArr = sneVar2.p();
+        int i6 = (i2 + i4) * 31;
+        Object[] objArr = this.c;
+        int i7 = this.a;
+        for (int i8 = 0; i8 < i7; i8++) {
+            i3 = (i3 * 31) + objArr[i8].hashCode();
         }
-        u6f.c(parcel, 2, bArr);
-        u6f.s(parcel, r);
+        return i6 + i3;
     }
 }

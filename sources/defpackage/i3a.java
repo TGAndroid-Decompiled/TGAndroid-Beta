@@ -1,55 +1,180 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class i3a extends TextView {
-    private final Path a;
-    public final RectF b;
-    public final Paint c;
-    public final r3a d;
-
-    public i3a(r3a r3aVar, Context context) {
-        super(context);
-        this.d = r3aVar;
-        this.a = new Path();
-        this.b = new RectF();
-        this.c = new Paint();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int r1 = svb.r1(0.15f, svb.w0(svb.o6, this.d.c));
-        Paint paint = this.c;
-        paint.setColor(r1);
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        Path path = this.a;
-        Paint paint2 = xb9.S;
-        xb9.h(rectF, ul.P, path);
-        canvas.drawPath(this.a, paint);
-        super.dispatchDraw(canvas);
-    }
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Timer;
+public abstract class i3a extends gf9 {
+    public boolean E;
+    public int F;
+    public int G;
+    public ArrayList H;
+    public ArrayList I;
+    public String J;
+    public int K;
+    public Context c;
+    public ArrayList d;
+    public ArrayList e;
+    public p3a f;
+    public wn6 h;
+    public Timer n;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public boolean x;
+    public long y;
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int width = getWidth();
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            r3a r3aVar = this.d;
-            if (i5 < r3aVar.getChildCount()) {
-                width = Math.min(width, r3aVar.getChildAt(i5).getLeft());
-                i6 = Math.max(i6, r3aVar.getChildAt(i5).getRight());
-                i5++;
+    public final boolean D(ig9 ig9Var) {
+        int i = ig9Var.f;
+        if (i != 0 && i != 2 && i != 3) {
+            return false;
+        }
+        return true;
+    }
+
+    public final Object E(int i) {
+        int size = this.d.size();
+        int size2 = this.I.size();
+        p3a p3aVar = this.f;
+        int size3 = p3aVar.e.size();
+        ArrayList arrayList = p3aVar.j;
+        int size4 = arrayList.size();
+        if (i >= 0 && i < size) {
+            return this.d.get(i);
+        }
+        int i2 = i - size;
+        if (size2 > 0) {
+            if (i2 != 0) {
+                if (i2 > 0 && i2 <= size2) {
+                    return this.I.get(i2 - 1);
+                }
+                i2 -= size2 + 1;
             } else {
-                setPivotX((width + i6) / 2.0f);
-                return;
+                return null;
             }
         }
+        if (i2 >= 0 && i2 < size4) {
+            return arrayList.get(i2);
+        }
+        int i3 = i2 - size4;
+        if (i3 > 0 && i3 <= size3) {
+            return p3aVar.e.get(i3 - 1);
+        }
+        return null;
+    }
+
+    public abstract void F();
+
+    public final void G(String str) {
+        try {
+            Timer timer = this.n;
+            if (timer != null) {
+                timer.cancel();
+            }
+        } catch (Exception e) {
+            mf4.g(e, true);
+        }
+        this.d.clear();
+        this.I.clear();
+        this.e.clear();
+        if (this.r) {
+            this.f.g(null, true, false, this.s, this.w, this.y, this.x, 0, 0);
+        }
+        f();
+        if (!TextUtils.isEmpty(str)) {
+            Timer timer2 = new Timer();
+            this.n = timer2;
+            timer2.schedule(new p03(this, str, (byte) 3), 200L, 300L);
+        }
+    }
+
+    @Override
+    public final int b() {
+        p3a p3aVar = this.f;
+        this.K = -1;
+        int size = this.d.size();
+        if (!this.I.isEmpty()) {
+            this.K = size;
+            size += this.I.size() + 1;
+        }
+        int size2 = p3aVar.e.size();
+        if (size2 != 0) {
+            size += size2 + 1;
+        }
+        int size3 = p3aVar.j.size();
+        if (size3 != 0) {
+            return size + size3;
+        }
+        return size;
+    }
+
+    @Override
+    public final int d(int i) {
+        Object E = E(i);
+        if (E == null) {
+            return 1;
+        }
+        if (E instanceof String) {
+            if ("section".equals((String) E)) {
+                return 1;
+            }
+            return 2;
+        } else if (E instanceof px2) {
+            return 3;
+        } else {
+            return 0;
+        }
+    }
+
+    @Override
+    public final void t(defpackage.ig9 r18, int r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i3a.t(ig9, int):void");
+    }
+
+    @Override
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        m39 m39Var;
+        View view;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            view = new gtb(16, context, false);
+                        } else {
+                            bo4 bo4Var = new bo4(context, null);
+                            bo4Var.setIsSingleCell(true);
+                            bo4Var.setViewType(29);
+                            lxb.h(nwb.d6, null, bo4Var);
+                            m39Var = bo4Var;
+                        }
+                    } else {
+                        view = new q82(context, (byte) 23);
+                        view.setId(9);
+                        view.setTag(-33024);
+                    }
+                    return new ig9(view);
+                }
+                m39 m39Var2 = new m39(context, null);
+                m39Var2.N0 = true;
+                m39Var2.F0 = true;
+                m39Var = m39Var2;
+            } else {
+                bb5 bb5Var = new bb5(26, null, context);
+                bb5Var.setNoBackground(true);
+                m39Var = bb5Var;
+            }
+        } else {
+            m39 m39Var3 = new m39(context, null);
+            m39Var3.N0 = true;
+            m39Var3.F0 = true;
+            m39Var = m39Var3;
+        }
+        view = m39Var;
+        return new ig9(view);
     }
 }

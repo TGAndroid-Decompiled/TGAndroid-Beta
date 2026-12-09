@@ -1,71 +1,102 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.Closeable;
+import java.nio.channels.WritableByteChannel;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-public final class hi0 extends c4 {
-    public static final Parcelable.Creator<hi0> CREATOR = new eed((byte) 19);
-    public final boolean a;
-    public final String b;
-    public final String c;
-    public final boolean d;
-    public final String e;
-    public final ArrayList f;
-    public final boolean h;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+public abstract class hi0 implements xx2, Iterator, Closeable {
+    public static final gi0 c = new z1("eof ");
+    public zz0 a;
+    public ArrayList b;
 
-    public hi0(boolean z, String str, String str2, boolean z2, String str3, ArrayList arrayList, boolean z3) {
-        boolean z4 = true;
-        if (z2 && z3) {
-            z4 = false;
-        }
-        r4f.a("filterByAuthorizedAccounts and requestVerifiedPhoneNumber must not both be true; the Verified Phone Number feature only works in sign-ups.", z4);
-        this.a = z;
-        if (z) {
-            r4f.i(str, "serverClientId must be provided if Google ID tokens are requested");
-        }
-        this.b = str;
-        this.c = str2;
-        this.d = z2;
-        ArrayList arrayList2 = null;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            arrayList2 = new ArrayList(arrayList);
-            Collections.sort(arrayList2);
-        }
-        this.f = arrayList2;
-        this.e = str3;
-        this.h = z3;
+    static {
+        dk6.a(hi0.class);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof hi0) {
-            hi0 hi0Var = (hi0) obj;
-            if (this.a == hi0Var.a && o3f.a(this.b, hi0Var.b) && o3f.a(this.c, hi0Var.c) && this.d == hi0Var.d && o3f.a(this.e, hi0Var.e) && o3f.a(this.f, hi0Var.f) && this.h == hi0Var.h) {
-                return true;
-            }
-            return false;
+    public final void a(zz0 zz0Var) {
+        if (zz0Var != null) {
+            this.b = new ArrayList(this.b);
+            zz0Var.setParent(this);
+            this.b.add(zz0Var);
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, this.c, Boolean.valueOf(this.d), this.e, this.f, Boolean.valueOf(this.h)});
+    public final long b() {
+        long j = 0;
+        for (int i = 0; i < this.b.size(); i++) {
+            j += ((zz0) this.b.get(i)).getSize();
+        }
+        return j;
+    }
+
+    public final void c(WritableByteChannel writableByteChannel) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((zz0) obj).getBox(writableByteChannel);
+        }
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u6f.l(parcel, 2, this.b);
-        u6f.l(parcel, 3, this.c);
-        u6f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        u6f.l(parcel, 5, this.e);
-        u6f.n(parcel, 6, this.f);
-        u6f.q(parcel, 7, 4);
-        parcel.writeInt(this.h ? 1 : 0);
-        u6f.s(parcel, r);
+    public final void close() {
+        throw null;
+    }
+
+    @Override
+    public final boolean hasNext() {
+        zz0 zz0Var = this.a;
+        gi0 gi0Var = c;
+        if (zz0Var == gi0Var) {
+            return false;
+        }
+        if (zz0Var != null) {
+            return true;
+        }
+        try {
+            if (zz0Var != null && zz0Var != gi0Var) {
+                this.a = zz0Var;
+                return true;
+            }
+            this.a = gi0Var;
+            throw new NoSuchElementException();
+        } catch (NoSuchElementException unused) {
+            this.a = gi0Var;
+            return false;
+        }
+    }
+
+    @Override
+    public final Object next() {
+        zz0 zz0Var = this.a;
+        gi0 gi0Var = c;
+        if (zz0Var != null && zz0Var != gi0Var) {
+            this.a = null;
+            return zz0Var;
+        }
+        this.a = gi0Var;
+        pb5.o();
+        return null;
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException();
+    }
+
+    public String toString() {
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[");
+        for (int i = 0; i < this.b.size(); i++) {
+            if (i > 0) {
+                sb.append(";");
+            }
+            sb.append(((zz0) this.b.get(i)).toString());
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }

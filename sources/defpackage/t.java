@@ -62,40 +62,40 @@ public final class t implements View.OnClickListener {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                new tr8(42, (nvb) obj, ((b1) obj2).getContext()).show();
+                new ys8(42, (iwb) obj, ((b1) obj2).getContext()).show();
                 return;
             case 1:
                 final s0 s0Var = (s0) obj2;
-                final nvb nvbVar = (nvb) obj;
-                hw3 hw3Var = s0Var.S1;
-                hw3 hw3Var2 = s0Var.R1;
-                ii2 ii2Var = s0Var.U1;
-                g61 g61Var = s0Var.X1;
-                if (!g61Var.R) {
-                    if (!g61Var.e0) {
+                final iwb iwbVar = (iwb) obj;
+                lw3 lw3Var = s0Var.S1;
+                lw3 lw3Var2 = s0Var.R1;
+                mi2 mi2Var = s0Var.U1;
+                l61 l61Var = s0Var.X1;
+                if (!l61Var.R) {
+                    if (!l61Var.e0) {
                         if (s0Var.Y1 == null) {
                             s0Var.T0();
                             return;
                         }
                         return;
                     }
-                    g61Var.setLoading(true);
+                    l61Var.setLoading(true);
                     if (s0Var.a2 != null) {
                         TL_aicompose.updateTone updatetone = new TL_aicompose.updateTone();
                         updatetone.flags |= 1;
-                        updatetone.display_author = ii2Var.a.q;
+                        updatetone.display_author = mi2Var.a.q;
                         updatetone.tone = TL_aicompose.InputAiComposeTone.from(s0Var.a2);
                         updatetone.flags |= 2;
                         updatetone.emoji_id = s0Var.Y1.longValue();
                         updatetone.flags |= 4;
-                        updatetone.title = hw3Var2.getText().toString();
+                        updatetone.title = lw3Var2.getText().toString();
                         updatetone.flags |= 8;
-                        updatetone.prompt = hw3Var.getText().toString();
-                        ConnectionsManager.getInstance(s0Var.a).sendRequestTyped(updatetone, new sc((byte) 0), new fkc() {
+                        updatetone.prompt = lw3Var.getText().toString();
+                        ConnectionsManager.getInstance(s0Var.a).sendRequestTyped(updatetone, new tc((byte) 0), new zkc() {
                             @Override
                             public final void a(Object obj3, Object obj4) {
                                 byte b2 = r3;
-                                nvb nvbVar2 = nvbVar;
+                                iwb iwbVar2 = iwbVar;
                                 s0 s0Var2 = s0Var;
                                 TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj3;
                                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
@@ -110,7 +110,7 @@ public final class t implements View.OnClickListener {
                                             s0Var2.dismiss();
                                             return;
                                         } else if (tL_error != null) {
-                                            er8.u(s0Var2.W1, nvbVar2, tL_error, false);
+                                            js8.u(s0Var2.W1, iwbVar2, tL_error, false);
                                             return;
                                         } else {
                                             return;
@@ -129,10 +129,10 @@ public final class t implements View.OnClickListener {
                                             boolean equalsIgnoreCase = "TONES_SAVED_TOO_MANY".equalsIgnoreCase(tL_error.text);
                                             FrameLayout frameLayout = s0Var2.W1;
                                             if (equalsIgnoreCase) {
-                                                b1.m1(new h41(frameLayout, nvbVar2), s0Var2.a);
+                                                b1.m1(new m41(frameLayout, iwbVar2), s0Var2.a);
                                                 return;
                                             } else {
-                                                er8.u(frameLayout, nvbVar2, tL_error, false);
+                                                js8.u(frameLayout, iwbVar2, tL_error, false);
                                                 return;
                                             }
                                         } else {
@@ -144,15 +144,15 @@ public final class t implements View.OnClickListener {
                         return;
                     }
                     TL_aicompose.createTone createtone = new TL_aicompose.createTone();
-                    createtone.display_author = ii2Var.a.q;
+                    createtone.display_author = mi2Var.a.q;
                     createtone.emoji_id = s0Var.Y1.longValue();
-                    createtone.title = hw3Var2.getText().toString();
-                    createtone.prompt = hw3Var.getText().toString();
-                    ConnectionsManager.getInstance(s0Var.a).sendRequestTyped(createtone, new sc((byte) 0), new fkc() {
+                    createtone.title = lw3Var2.getText().toString();
+                    createtone.prompt = lw3Var.getText().toString();
+                    ConnectionsManager.getInstance(s0Var.a).sendRequestTyped(createtone, new tc((byte) 0), new zkc() {
                         @Override
                         public final void a(Object obj3, Object obj4) {
                             byte b2 = r3;
-                            nvb nvbVar2 = nvbVar;
+                            iwb iwbVar2 = iwbVar;
                             s0 s0Var2 = s0Var;
                             TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj3;
                             TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
@@ -167,7 +167,7 @@ public final class t implements View.OnClickListener {
                                         s0Var2.dismiss();
                                         return;
                                     } else if (tL_error != null) {
-                                        er8.u(s0Var2.W1, nvbVar2, tL_error, false);
+                                        js8.u(s0Var2.W1, iwbVar2, tL_error, false);
                                         return;
                                     } else {
                                         return;
@@ -186,10 +186,10 @@ public final class t implements View.OnClickListener {
                                         boolean equalsIgnoreCase = "TONES_SAVED_TOO_MANY".equalsIgnoreCase(tL_error.text);
                                         FrameLayout frameLayout = s0Var2.W1;
                                         if (equalsIgnoreCase) {
-                                            b1.m1(new h41(frameLayout, nvbVar2), s0Var2.a);
+                                            b1.m1(new m41(frameLayout, iwbVar2), s0Var2.a);
                                             return;
                                         } else {
-                                            er8.u(frameLayout, nvbVar2, tL_error, false);
+                                            js8.u(frameLayout, iwbVar2, tL_error, false);
                                             return;
                                         }
                                     } else {
@@ -202,18 +202,18 @@ public final class t implements View.OnClickListener {
                 }
                 return;
             case 2:
-                ((mkc) obj2).a((TL_aicompose.AiComposeTone) obj);
+                ((glc) obj2).a((TL_aicompose.AiComposeTone) obj);
                 return;
             case 3:
                 p5 p5Var = (p5) obj2;
-                long n = ai3.n(((TL_stars.TL_StarGiftAuctionAcquiredGift) obj).peer);
+                long n = gi3.n(((TL_stars.TL_StarGiftAuctionAcquiredGift) obj).peer);
                 p5Var.dismiss();
                 e S = LaunchActivity.S();
-                if (S != null && !ijc.C(n)) {
+                if (S != null && !bkc.C(n)) {
                     Bundle bundle = new Bundle();
                     if (n > 0) {
                         bundle.putLong("user_id", n);
-                        if (n == uic.h(p5Var.a).e()) {
+                        if (n == njc.h(p5Var.a).e()) {
                             z = true;
                             bundle.putBoolean("my_profile", true);
                         } else {
@@ -241,7 +241,7 @@ public final class t implements View.OnClickListener {
                         s7Var.setSelectedForDelete(true);
                         return;
                     }
-                    xk4 filter = s7Var.getFilter();
+                    bl4 filter = s7Var.getFilter();
                     t7Var.J(filter);
                     p7 p7Var = t7Var.I;
                     if (p7Var != null) {
@@ -271,113 +271,113 @@ public final class t implements View.OnClickListener {
                 }
                 o7 o7Var = t7Var2.Q;
                 if (o7Var != null) {
-                    o7Var.g(((Integer) view.getTag()).intValue());
+                    o7Var.k(((Integer) view.getTag()).intValue());
                     return;
                 }
                 return;
             case 6:
-                hb hbVar = (hb) obj2;
-                hbVar.b = true;
-                ((xt) obj).run();
-                hbVar.x.h3.O(true);
+                ib ibVar = (ib) obj2;
+                ibVar.b = true;
+                ((du) obj).run();
+                ibVar.x.h3.O(true);
                 return;
             case 7:
-                ((ec) obj2).G0((Context) obj);
+                ((fc) obj2).G0((Context) obj);
                 return;
             case 8:
-                wd wdVar = (wd) obj2;
-                if (!((md) obj).a) {
-                    td tdVar = wdVar.n0;
-                    if (tdVar != null) {
-                        tdVar.r(wdVar, -1);
+                de deVar = (de) obj2;
+                if (!((ld) obj).a) {
+                    vd vdVar = deVar.n0;
+                    if (vdVar != null) {
+                        vdVar.m(deVar, -1);
                     }
-                    if (wdVar.k0) {
-                        wdVar.dismiss();
+                    if (deVar.k0) {
+                        deVar.dismiss();
                         return;
                     }
                     return;
                 }
                 return;
             case 9:
-                wd wdVar2 = (wd) obj2;
-                if (!((md) obj).a) {
-                    td tdVar2 = wdVar2.p0;
-                    if (tdVar2 != null) {
-                        tdVar2.r(wdVar2, -2);
+                de deVar2 = (de) obj2;
+                if (!((ld) obj).a) {
+                    vd vdVar2 = deVar2.p0;
+                    if (vdVar2 != null) {
+                        vdVar2.m(deVar2, -2);
                     }
-                    if (wdVar2.k0) {
-                        wdVar2.cancel();
+                    if (deVar2.k0) {
+                        deVar2.cancel();
                         return;
                     }
                     return;
                 }
                 return;
             case 10:
-                wd wdVar3 = (wd) obj2;
-                if (!((md) obj).a) {
-                    td tdVar3 = wdVar3.t0;
-                    if (tdVar3 != null) {
-                        tdVar3.r(wdVar3, -2);
+                de deVar3 = (de) obj2;
+                if (!((ld) obj).a) {
+                    vd vdVar3 = deVar3.t0;
+                    if (vdVar3 != null) {
+                        vdVar3.m(deVar3, -2);
                     }
-                    if (wdVar3.k0) {
-                        wdVar3.dismiss();
+                    if (deVar3.k0) {
+                        deVar3.dismiss();
                         return;
                     }
                     return;
                 }
                 return;
             case 11:
-                wd wdVar4 = (wd) obj2;
-                if (!((md) obj).a) {
-                    wp9 wp9Var = wdVar4.r0;
-                    if (wp9Var != null) {
-                        wp9Var.r(wdVar4, -2);
+                de deVar4 = (de) obj2;
+                if (!((ld) obj).a) {
+                    rq9 rq9Var = deVar4.r0;
+                    if (rq9Var != null) {
+                        rq9Var.m(deVar4, -2);
                     }
-                    if (wdVar4.k0) {
-                        wdVar4.cancel();
+                    if (deVar4.k0) {
+                        deVar4.cancel();
                         return;
                     }
                     return;
                 }
                 return;
             case 12:
-                ((qy0) ((in6) obj2).a).w0.run();
-                ((mkc) obj).a(null);
+                ((vy0) ((oo6) obj2).a).w0.run();
+                ((glc) obj).a(null);
                 return;
             case 13:
                 t7 t7Var3 = (t7) obj2;
-                uj ujVar = (uj) obj;
+                ak akVar = (ak) obj;
                 t7Var3.U(null, null);
-                t7Var3.O(ujVar.d, false);
-                t7Var3.setupPopupRadialSelectors(ujVar.f);
-                t7Var3.I(ujVar.e);
+                t7Var3.O(akVar.d, false);
+                t7Var3.setupPopupRadialSelectors(akVar.f);
+                t7Var3.I(akVar.e);
                 return;
             case 14:
                 int intValue = ((Integer) view.getTag()).intValue();
                 ((AlertDialog$Builder) obj2).a.J0.run();
-                ((h93) obj).onClick(null, intValue);
+                ((m93) obj).onClick(null, intValue);
                 return;
             case 15:
                 boolean[] zArr = (boolean[]) obj2;
                 boolean z3 = !zArr[0];
                 zArr[0] = z3;
-                ((ni2) view).c(z3, true);
-                ((zg) obj).run();
+                ((ri2) view).c(z3, true);
+                ((fh) obj).run();
                 return;
             case 16:
                 ((boolean[]) obj2)[0] = true;
-                ((dy0) obj).run();
+                ((iy0) obj).run();
                 return;
             case 17:
                 o oVar = (o) obj2;
                 Activity activity = (Activity) obj;
-                kx kxVar = oVar.L;
+                px pxVar = oVar.L;
                 if (!oVar.i0.B0) {
                     m mVar = oVar.v0[0];
                     if (mVar.e()) {
                         if (mVar.getWebView() != null && !oVar.i0.a0) {
                             if (oVar.j0 != null) {
-                                qw0 webView = mVar.getWebView();
+                                vw0 webView = mVar.getWebView();
                                 if (webView != null) {
                                     str = webView.getTitle();
                                     str2 = webView.getUrl();
@@ -385,80 +385,80 @@ public final class t implements View.OnClickListener {
                                     str = null;
                                     str2 = null;
                                 }
-                                String r = uw0.r(str2);
-                                hb hbVar2 = oVar.j0;
+                                String r = zw0.r(str2);
+                                ib ibVar2 = oVar.j0;
                                 if (webView != null) {
                                     bitmap = webView.getFavicon();
                                 } else {
                                     bitmap = null;
                                 }
                                 if (TextUtils.isEmpty(str)) {
-                                    str = fg6.M0(2131742426, null);
+                                    str = kh6.M0(2131742417, null);
                                 }
                                 if (TextUtils.isEmpty(r)) {
                                     str3 = "about:blank";
                                 } else {
                                     str3 = r;
                                 }
-                                xt xtVar = new xt(oVar, r, (byte) 0);
-                                yt ytVar = new yt(oVar, mVar, activity, (byte) 0);
-                                nt ntVar = new nt(oVar, (byte) 1);
-                                nt ntVar2 = new nt(oVar, (byte) 2);
+                                du duVar = new du(oVar, r, (byte) 0);
+                                rd rdVar = new rd(oVar, mVar, activity, (byte) 1);
+                                tt ttVar = new tt(oVar, (byte) 1);
+                                tt ttVar2 = new tt(oVar, (byte) 2);
                                 c0 c0Var = new c0(oVar, r, mVar, (byte) 6);
-                                ya yaVar = hbVar2.x;
-                                ImageView imageView = hbVar2.f;
+                                za zaVar = ibVar2.x;
+                                ImageView imageView = ibVar2.f;
                                 if (bitmap == null) {
-                                    imageView.setImageResource(2131232202);
-                                    imageView.setColorFilter(new PorterDuffColorFilter(hbVar2.I, PorterDuff.Mode.SRC_IN));
+                                    imageView.setImageResource(2131232204);
+                                    imageView.setColorFilter(new PorterDuffColorFilter(ibVar2.I, PorterDuff.Mode.SRC_IN));
                                     r8 = 0;
                                 } else {
-                                    imageView.setImageDrawable(new BitmapDrawable(hbVar2.getContext().getResources(), bitmap));
+                                    imageView.setImageDrawable(new BitmapDrawable(ibVar2.getContext().getResources(), bitmap));
                                     r8 = 0;
                                     imageView.setColorFilter((ColorFilter) null);
                                 }
-                                TextView textView = hbVar2.r;
-                                textView.setText(yx3.m(str, textView.getPaint().getFontMetricsInt(), false, r8, 0));
+                                TextView textView = ibVar2.r;
+                                textView.setText(dy3.m(str, textView.getPaint().getFontMetricsInt(), false, r8, 0));
                                 try {
                                     try {
                                         Uri parse = Uri.parse(str3);
-                                        str3 = q11.x(parse, r8, r8, q11.a(parse.getHost()), r8);
+                                        str3 = v11.x(parse, r8, r8, v11.a(parse.getHost()), r8);
                                     } catch (Exception e) {
-                                        if4.g(e, false);
+                                        mf4.g(e, false);
                                     }
                                     str4 = URLDecoder.decode(str3.replaceAll("\\+", "%2b"), "UTF-8");
                                 } catch (Exception e2) {
-                                    if4.g(e2, true);
+                                    mf4.g(e2, true);
                                     str4 = str3;
                                 }
-                                TextView textView2 = hbVar2.s;
+                                TextView textView2 = ibVar2.s;
                                 i4 = 0;
-                                textView2.setText(yx3.m(str4, textView2.getPaint().getFontMetricsInt(), false, null, 0));
-                                hbVar2.M = ytVar;
-                                hbVar2.N = ntVar;
-                                hbVar2.O = ntVar2;
-                                hbVar2.e.setOnClickListener(new t(hbVar2, xtVar, (byte) 6));
-                                hbVar2.n.setOnClickListener(c0Var);
-                                hbVar2.b = false;
-                                hbVar2.setInput(null);
-                                yaVar.h3.O(true);
-                                yaVar.z0(0);
+                                textView2.setText(dy3.m(str4, textView2.getPaint().getFontMetricsInt(), false, null, 0));
+                                ibVar2.M = rdVar;
+                                ibVar2.N = ttVar;
+                                ibVar2.O = ttVar2;
+                                ibVar2.e.setOnClickListener(new t(ibVar2, duVar, (byte) 6));
+                                ibVar2.n.setOnClickListener(c0Var);
+                                ibVar2.b = false;
+                                ibVar2.setInput(null);
+                                zaVar.h3.O(true);
+                                zaVar.z0(0);
                             }
-                            ou ouVar = oVar.i0;
-                            y0 y0Var = new y0(mVar, activity, (byte) 2);
-                            bu0 bu0Var = ouVar.c0;
-                            bu0Var.setText("");
-                            bu0Var.setSelection(i4, bu0Var.getText().length());
-                            bu0Var.setScrollX(i4);
-                            ouVar.w0 = y0Var;
-                            ouVar.k(true);
+                            tu tuVar = oVar.i0;
+                            y0 y0Var = new y0(mVar, activity, (byte) 3);
+                            gu0 gu0Var = tuVar.c0;
+                            gu0Var.setText("");
+                            gu0Var.setSelection(i4, gu0Var.getText().length());
+                            gu0Var.setScrollX(i4);
+                            tuVar.w0 = y0Var;
+                            tuVar.k(true);
                             return;
                         }
                         return;
-                    } else if (kxVar != null) {
-                        fva fvaVar = new fva(activity);
-                        fvaVar.a = 1;
-                        fvaVar.s = -ul.M(32.0f);
-                        mVar.d.v0(fvaVar);
+                    } else if (pxVar != null) {
+                        bwa bwaVar = new bwa(activity);
+                        bwaVar.a = 1;
+                        bwaVar.s = -bm.M(32.0f);
+                        mVar.d.v0(bwaVar);
                         return;
                     } else {
                         mVar.b.C0(0);
@@ -467,20 +467,20 @@ public final class t implements View.OnClickListener {
                 }
                 return;
             case 18:
-                wu wuVar = (wu) obj2;
-                gn5 gn5Var = (gn5) obj;
-                if (wuVar.h == 0) {
-                    wuVar.a(1, true);
-                    int i5 = ((o) gn5Var).Y;
-                    TLRPC.Chat chat = gn5Var.n;
+                bv bvVar = (bv) obj2;
+                ko5 ko5Var = (ko5) obj;
+                if (bvVar.h == 0) {
+                    bvVar.a(1, true);
+                    int i5 = ((o) ko5Var).Y;
+                    TLRPC.Chat chat = ko5Var.n;
                     TLRPC.TL_channels_joinChannel tL_channels_joinChannel = new TLRPC.TL_channels_joinChannel();
-                    tL_channels_joinChannel.channel = qh7.i1(chat);
-                    ConnectionsManager.getInstance(i5).sendRequestTyped(tL_channels_joinChannel, new f(wuVar, i5, tL_channels_joinChannel, chat, (byte) 2));
+                    tL_channels_joinChannel.channel = xi7.i1(chat);
+                    ConnectionsManager.getInstance(i5).sendRequestTyped(tL_channels_joinChannel, new f(bvVar, i5, tL_channels_joinChannel, chat, (byte) 2));
                     return;
                 }
                 return;
             case 19:
-                l30 l30Var = (l30) obj2;
+                q30 q30Var = (q30) obj2;
                 float[] fArr = (float[]) obj;
                 float f = MediaController.z().r0;
                 int i6 = 0;
@@ -499,144 +499,144 @@ public final class t implements View.OnClickListener {
                 }
                 MediaController.z().o0(true, fArr[i7]);
                 long currentTimeMillis = System.currentTimeMillis();
-                if (currentTimeMillis - l30Var.F2 > 300) {
-                    int i8 = qh7.f1().getInt("speedhint", 0) + 1;
+                if (currentTimeMillis - q30Var.F2 > 300) {
+                    int i8 = xi7.f1().getInt("speedhint", 0) + 1;
                     if (i8 > 2) {
                         i8 = -10;
                     }
-                    qh7.f1().edit().putInt("speedhint", i8).apply();
-                    if (i8 >= 0 && l30Var.b != null) {
-                        ?? vk5Var = new vk5(5, null, l30Var.getContext(), false);
-                        l30Var.E2 = vk5Var;
-                        vk5Var.setExtraTranslationY(ul.M(6.0f));
-                        l30Var.E2.setText(fg6.M0(2131744868, null));
-                        l30Var.t1.addView(l30Var.E2, n0f.d(-2, -2.0f, 48, 0.0f, 0.0f, 6.0f, 0.0f));
-                        l30Var.E2.c(l30Var.K1);
+                    xi7.f1().edit().putInt("speedhint", i8).apply();
+                    if (i8 >= 0 && q30Var.b != null) {
+                        ?? zl5Var = new zl5(5, null, q30Var.getContext(), false);
+                        q30Var.E2 = zl5Var;
+                        zl5Var.setExtraTranslationY(bm.M(6.0f));
+                        q30Var.E2.setText(kh6.M0(2131744859, null));
+                        q30Var.t1.addView(q30Var.E2, k1f.d(-2, -2.0f, 48, 0.0f, 0.0f, 6.0f, 0.0f));
+                        q30Var.E2.c(q30Var.K1);
                     }
                 }
-                l30Var.F2 = currentTimeMillis;
+                q30Var.F2 = currentTimeMillis;
                 return;
             case 20:
-                ((sy5) obj).v();
-                ((l30) obj2).E0(6);
+                ((wz5) obj).v();
+                ((q30) obj2).E0(6);
                 return;
             case 21:
-                xp6 xp6Var = (xp6) obj;
-                l30 l30Var2 = (l30) ((c30) obj2).G;
-                int i9 = l30Var2.a;
-                LaunchActivity launchActivity = l30Var2.v2;
-                ArrayList arrayList = (ArrayList) qh7.s1(i9).w.get(0);
+                er6 er6Var = (er6) obj;
+                q30 q30Var2 = (q30) ((h30) obj2).G;
+                int i9 = q30Var2.a;
+                LaunchActivity launchActivity = q30Var2.v2;
+                ArrayList arrayList = (ArrayList) xi7.s1(i9).w.get(0);
                 if (arrayList != null) {
                     i = arrayList.size();
                 } else {
                     i = 0;
                 }
-                if (i > 10 && !TextUtils.isEmpty(xp6Var.getText().toString())) {
-                    String charSequence = xp6Var.getText().toString();
-                    if (launchActivity.N().getLastFragment() instanceof xl3) {
-                        xl3 xl3Var = (xl3) launchActivity.N().getLastFragment();
-                        ArrayList arrayList2 = (ArrayList) xl3Var.getMessagesController().w.get(0);
+                if (i > 10 && !TextUtils.isEmpty(er6Var.getText().toString())) {
+                    String charSequence = er6Var.getText().toString();
+                    if (launchActivity.N().getLastFragment() instanceof bm3) {
+                        bm3 bm3Var = (bm3) launchActivity.N().getLastFragment();
+                        ArrayList arrayList2 = (ArrayList) bm3Var.getMessagesController().w.get(0);
                         if (arrayList2 != null) {
                             i2 = arrayList2.size();
                         } else {
                             i2 = 0;
                         }
-                        if (!xl3Var.n2 && (i2 > 10 || xl3Var.L)) {
-                            if (!xl3Var.l2) {
-                                xl3Var.y = 3;
-                                xl3Var.Y.r.setText(charSequence);
-                                xl3Var.Y.r.setSelection(charSequence.length());
+                        if (!bm3Var.n2 && (i2 > 10 || bm3Var.L)) {
+                            if (!bm3Var.l2) {
+                                bm3Var.y = 3;
+                                bm3Var.Y.r.setText(charSequence);
+                                bm3Var.Y.r.setSelection(charSequence.length());
                             } else {
-                                xl3Var.Y.r.setText(charSequence);
-                                xl3Var.Y.r.setSelection(charSequence.length());
-                                el3 el3Var = xl3Var.D0;
-                                if (el3Var != null && (N = el3Var.N(3)) >= 0 && xl3Var.D0.getTabsView().getCurrentTabId() != N) {
-                                    xl3Var.D0.getTabsView().e(N, N);
+                                bm3Var.Y.r.setText(charSequence);
+                                bm3Var.Y.r.setSelection(charSequence.length());
+                                il3 il3Var = bm3Var.D0;
+                                if (il3Var != null && (N = il3Var.N(3)) >= 0 && bm3Var.D0.getTabsView().getCurrentTabId() != N) {
+                                    bm3Var.D0.getTabsView().e(N, N);
                                 }
                             }
-                            l30Var2.dismiss();
+                            q30Var2.dismiss();
                             return;
                         }
                     }
-                    xl3 xl3Var2 = new xl3(null);
-                    xl3Var2.p2 = charSequence;
-                    xl3Var2.y = 3;
-                    launchActivity.u0(xl3Var2, false, false);
-                    l30Var2.dismiss();
+                    bm3 bm3Var2 = new bm3(null);
+                    bm3Var2.p2 = charSequence;
+                    bm3Var2.y = 3;
+                    launchActivity.u0(bm3Var2, false, false);
+                    q30Var2.dismiss();
                     return;
                 }
                 return;
             case 22:
-                rc0 rc0Var = (rc0) obj2;
+                wc0 wc0Var = (wc0) obj2;
                 ((boolean[]) obj)[0] = true;
-                rc0Var.K.G1(rc0Var.Z);
-                rc0Var.T.dismiss();
+                wc0Var.K.G1(wc0Var.Z);
+                wc0Var.T.dismiss();
                 return;
             case 23:
-                gd0 gd0Var = (gd0) obj2;
-                gd0Var.b(false);
-                gd0Var.e.k((hd0) obj);
+                ld0 ld0Var = (ld0) obj2;
+                ld0Var.b(false);
+                ld0Var.e.h((md0) obj);
                 return;
             case 24:
-                ((eu0) obj2).r0((Context) obj, view);
+                ((ju0) obj2).r0((Context) obj, view);
                 return;
             case 25:
-                ay0 ay0Var = (ay0) obj2;
-                oq0 oq0Var = (oq0) obj;
-                if (oq0Var.c()) {
-                    oq0Var.a();
+                fy0 fy0Var = (fy0) obj2;
+                tq0 tq0Var = (tq0) obj;
+                if (tq0Var.c()) {
+                    tq0Var.a();
                 } else {
-                    File file = oq0Var.d;
+                    File file = tq0Var.d;
                     if (file != null && file.exists()) {
-                        File file2 = oq0Var.d;
-                        ul.u2(file2, file2.getName(), null, LaunchActivity.H1, null, true);
+                        File file2 = tq0Var.d;
+                        bm.v2(file2, file2.getName(), null, LaunchActivity.H1, null, true);
                     }
                 }
-                sy5 sy5Var = ay0Var.P0;
-                if (sy5Var != null) {
-                    sy5Var.v();
-                    ay0Var.P0 = null;
+                wz5 wz5Var = fy0Var.P0;
+                if (wz5Var != null) {
+                    wz5Var.v();
+                    fy0Var.P0 = null;
                     return;
                 }
                 return;
             case 26:
-                ul.g(((TL_account.TL_businessChatLink) obj2).link);
-                h41.b0((gw1) obj).k(false).j();
+                bm.g(((TL_account.TL_businessChatLink) obj2).link);
+                m41.b0((kw1) obj).k(false).j();
                 return;
             case 27:
-                ((d81) ((b81) obj2).f).w0((ni2) obj);
+                ((i81) ((g81) obj2).f).w0((ri2) obj);
                 return;
             case 28:
-                l81 l81Var = (l81) obj2;
-                t81 t81Var = (t81) obj;
-                p81 p81Var = l81Var.f.G;
-                if (p81Var != null) {
-                    p81Var.g(t81Var.c, t81Var.d, true);
+                q81 q81Var = (q81) obj2;
+                z81 z81Var = (z81) obj;
+                v81 v81Var = q81Var.f.G;
+                if (v81Var != null) {
+                    v81Var.k(z81Var.c, z81Var.d, true);
                 }
-                o8 o8Var = l81Var.a;
+                o8 o8Var = q81Var.a;
                 if (o8Var != null) {
                     o8Var.d(true);
                     return;
                 }
                 return;
             default:
-                oa1 oa1Var = (oa1) obj2;
-                la1 la1Var = (la1) obj;
-                ArrayList arrayList3 = la1Var.b;
+                ta1 ta1Var = (ta1) obj2;
+                qa1 qa1Var = (qa1) obj;
+                ArrayList arrayList3 = qa1Var.b;
                 if (arrayList3.size() == 1) {
                     TLRPC.User user = (TLRPC.User) arrayList3.get(0);
-                    TLRPC.UserFull Y1 = oa1Var.getMessagesController().Y1(user.id);
-                    oa1Var.L = user;
-                    boolean z4 = la1Var.e;
+                    TLRPC.UserFull Y1 = ta1Var.getMessagesController().Y1(user.id);
+                    ta1Var.L = user;
+                    boolean z4 = qa1Var.e;
                     if (!z4 && (Y1 == null || !Y1.video_calls_available)) {
                         z2 = false;
                     } else {
                         z2 = true;
                     }
-                    xsc.m(user, z4, z2, oa1Var.getParentActivity(), null, oa1Var.getAccountInstance());
+                    ptc.m(user, z4, z2, ta1Var.getParentActivity(), null, ta1Var.getAccountInstance());
                     return;
                 }
-                boolean z5 = la1Var.e;
+                boolean z5 = qa1Var.e;
                 HashSet hashSet = new HashSet();
                 int size = arrayList3.size();
                 int i10 = 0;
@@ -646,13 +646,13 @@ public final class t implements View.OnClickListener {
                     hashSet.add(Long.valueOf(((TLRPC.User) obj3).id));
                 }
                 TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage = new TLRPC.TL_inputGroupCallInviteMessage();
-                tL_inputGroupCallInviteMessage.msg_id = ((TLRPC.Message) la1Var.c.get(0)).id;
-                wd wdVar5 = new wd(3, null, oa1Var.getParentActivity());
+                tL_inputGroupCallInviteMessage.msg_id = ((TLRPC.Message) qa1Var.c.get(0)).id;
+                de deVar5 = new de(3, null, ta1Var.getParentActivity());
                 TL_phone.getGroupCall getgroupcall = new TL_phone.getGroupCall();
                 getgroupcall.call = tL_inputGroupCallInviteMessage;
-                getgroupcall.limit = oa1Var.getMessagesController().n4.H3.f();
-                wdVar5.setOnCancelListener(new t91(oa1Var, oa1Var.getConnectionsManager().sendRequest(getgroupcall, new s91(oa1Var, wdVar5, hashSet, tL_inputGroupCallInviteMessage, z5, (byte) 1)), (byte) 1));
-                wdVar5.t(600L);
+                getgroupcall.limit = ta1Var.getMessagesController().n4.H3.f();
+                deVar5.setOnCancelListener(new z91(ta1Var, ta1Var.getConnectionsManager().sendRequest(getgroupcall, new y91(ta1Var, deVar5, hashSet, tL_inputGroupCallInviteMessage, z5, (byte) 1)), (byte) 1));
+                deVar5.r(600L);
                 return;
         }
     }

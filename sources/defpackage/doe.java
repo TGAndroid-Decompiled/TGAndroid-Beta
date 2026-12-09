@@ -1,20 +1,17 @@
 package defpackage;
-public interface doe {
-    void a(Object obj, byte[] bArr, int i, int i2, fq6 fq6Var);
+public final class doe implements sy7 {
+    public static final doe a = new Object();
 
-    boolean b(ffe ffeVar, ffe ffeVar2);
+    static {
+        kwb.y(kwb.p(dwd.class, kwb.t(kwb.p(dwd.class, new xtd(1)), 2)));
+    }
 
-    int c(ffe ffeVar);
-
-    boolean d(Object obj);
-
-    int e(ffe ffeVar);
-
-    void f(Object obj, crd crdVar);
-
-    ffe zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

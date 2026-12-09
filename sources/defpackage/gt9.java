@@ -1,124 +1,108 @@
 package defpackage;
 
-import android.text.Editable;
-import org.telegram.tgnet.tl.TL_iv;
-public final class gt9 implements dn9 {
-    public final kt9 a;
+import android.graphics.Rect;
+import android.text.Layout;
+public final class gt9 implements zub {
+    public final byte a;
+    public final Object b;
+    public final int c;
+    public final int d;
 
-    public gt9(kt9 kt9Var) {
-        this.a = kt9Var;
+    public gt9(Object obj, int i, int i2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final boolean E(en9 en9Var) {
-        en9 en9Var2 = this.a.f;
-        en9Var2.P();
-        en9Var2.setSelection(en9Var2.length());
-        return true;
-    }
-
-    @Override
-    public final void J(CharSequence charSequence) {
-        ht9 ht9Var = this.a.E;
-        if (ht9Var != null) {
-            yo9 yo9Var = (yo9) ht9Var;
-            if (charSequence != null && charSequence.length() > 0) {
-                yo9Var.a.B4(charSequence.toString());
-            }
+    public final Layout a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return (Layout) obj;
+            case 1:
+                return (Layout) obj;
+            case 2:
+                return (Layout) obj;
+            default:
+                return ((zub) obj).a();
         }
     }
 
     @Override
-    public final void M(Editable editable) {
-        kt9 kt9Var = this.a;
-        if (kt9Var.y != null) {
-            kt9Var.v();
-            ht9 ht9Var = kt9Var.E;
-            if (ht9Var != null) {
-                op9 op9Var = ((yo9) ht9Var).a;
-                co9 co9Var = op9Var.S3;
-                if (co9Var != null) {
-                    co9Var.g();
-                }
-                op9Var.q3.onContentChanged();
-            }
-            TL_iv.PageBlock pageBlock = kt9Var.y.b;
-            if (pageBlock instanceof TL_iv.pageBlockPullquote) {
-                kt9Var.invalidate();
-            } else if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
-                kt9Var.invalidate();
-                int measuredWidth = kt9Var.getMeasuredWidth();
-                if (measuredWidth > 0) {
-                    if (kt9Var.e(measuredWidth, kt9Var.getPaddingBottom() + kt9Var.h.getMeasuredHeight() + kt9Var.b.getMeasuredHeight() + kt9Var.getPaddingTop()) == kt9Var.P) {
-                        return;
-                    }
-                }
-                kt9Var.requestLayout();
-            }
+    public final Rect c() {
+        byte b = this.a;
+        return null;
+    }
+
+    @Override
+    public final CharSequence getPrefix() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            default:
+                return ((zub) this.b).getPrefix();
         }
     }
 
     @Override
-    public final void P(en9 en9Var) {
-        ql0 ql0Var;
-        kt9 kt9Var = this.a;
-        ht9 ht9Var = kt9Var.E;
-        if (ht9Var != null && (ql0Var = kt9Var.y) != null) {
-            ((yo9) ht9Var).a.a4(ql0Var);
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return 0;
+            case 2:
+                return 1;
+            default:
+                return ((zub) this.b).getRow();
         }
     }
 
     @Override
-    public final boolean R(boolean z) {
-        return false;
-    }
-
-    @Override
-    public final void d(en9 en9Var) {
-        ht9 ht9Var = this.a.E;
-        if (ht9Var != null) {
-            op9 op9Var = ((yo9) ht9Var).a;
-            op9Var.p4(en9Var);
-            op9Var.q3.k(en9Var, true);
+    public final CharSequence getText() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Layout) obj).getText();
+            case 1:
+                return ((Layout) obj).getText();
+            case 2:
+                return ((Layout) obj).getText();
+            default:
+                return ((zub) obj).getText();
         }
     }
 
     @Override
-    public final boolean i() {
-        kt9 kt9Var = this.a;
-        ht9 ht9Var = kt9Var.E;
-        if (ht9Var != null && kt9Var.y != null) {
-            return ((yo9) ht9Var).a.c5();
-        }
-        return false;
-    }
-
-    @Override
-    public final void m(int i, int i2) {
-        co9 co9Var;
-        kt9 kt9Var = this.a;
-        ht9 ht9Var = kt9Var.E;
-        if (ht9Var != null && kt9Var.y != null && (co9Var = ((yo9) ht9Var).a.S3) != null) {
-            co9Var.f(i, i2);
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return this.c;
+            case 1:
+                return this.c;
+            case 2:
+                return this.c;
+            default:
+                return ((zub) this.b).getX() + this.c;
         }
     }
 
     @Override
-    public final void q(en9 en9Var, int i, int i2) {
-        ht9 ht9Var;
-        ttb textSelectionHelper;
-        kt9 kt9Var = this.a;
-        if (!kt9Var.n && i != i2 && (ht9Var = kt9Var.E) != null && (textSelectionHelper = ((yo9) ht9Var).a.getTextSelectionHelper()) != null) {
-            en9Var.post(new l01(this, en9Var, i2, textSelectionHelper, i, (byte) 7));
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return this.d;
+            case 1:
+                return this.d;
+            case 2:
+                return this.d;
+            default:
+                return ((zub) this.b).getY() + this.d;
         }
-    }
-
-    @Override
-    public final boolean w(en9 en9Var) {
-        return false;
-    }
-
-    @Override
-    public final void F() {
     }
 }

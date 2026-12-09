@@ -1,56 +1,164 @@
 package defpackage;
 
 import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.AbstractList;
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Collection;
 import java.util.List;
-public final class l4f extends b4f {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+import java.util.RandomAccess;
+public final class l4f extends jse implements a5f, RandomAccess {
+    public final ArrayList b;
+
+    static {
+        new l4f(10).a = false;
+    }
+
+    public l4f(int i) {
+        this(new ArrayList(i));
+    }
 
     @Override
-    public final void a(p0f p0fVar, p0f p0fVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) mdf.l(p0fVar2, j);
-        int size = list.size();
-        List list2 = (List) mdf.l(p0fVar, j);
-        if (list2.isEmpty()) {
-            if (list2 instanceof g4f) {
-                list2 = new r3f(size);
-            } else if ((list2 instanceof a9f) && (list2 instanceof m2f)) {
-                list2 = ((m2f) list2).zza(size);
+    public final void add(int i, Object obj) {
+        h();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        h();
+        if (collection instanceof a5f) {
+            collection = ((a5f) collection).zzd();
+        }
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
+    }
+
+    @Override
+    public final void clear() {
+        h();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final Object d(int i) {
+        return this.b.get(i);
+    }
+
+    @Override
+    public final void e(nwe nweVar) {
+        h();
+        this.b.add(nweVar);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final Object get(int i) {
+        String str;
+        ArrayList arrayList = this.b;
+        Object obj = arrayList.get(i);
+        if (obj instanceof String) {
+            return (String) obj;
+        }
+        if (obj instanceof nwe) {
+            nwe nweVar = (nwe) obj;
+            Charset charset = c2f.a;
+            if (nweVar.i() == 0) {
+                str = "";
             } else {
-                list2 = new ArrayList(size);
+                str = new String(nweVar.b, nweVar.m(), nweVar.i(), charset);
             }
-            mdf.d(j, p0fVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                mdf.d(j, p0fVar, arrayList2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof xcf) {
-                xcf xcfVar = (xcf) list2;
-                List r3fVar = new r3f(xcfVar.a.size() + size);
-                r3fVar.addAll(xcfVar);
-                mdf.d(j, p0fVar, r3fVar);
-                arrayList = r3fVar;
-            } else if ((list2 instanceof a9f) && (list2 instanceof m2f)) {
-                m2f m2fVar = (m2f) list2;
-                if (!m2fVar.zza()) {
-                    list2 = m2fVar.zza(list2.size() + size);
-                    mdf.d(j, p0fVar, list2);
-                }
+            int m = nweVar.m();
+            byte[] bArr = nweVar.b;
+            if (nef.a.c(m, nweVar.i() + m, bArr)) {
+                arrayList.set(i, str);
             }
-            list2 = arrayList;
+            return str;
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+        byte[] bArr2 = (byte[]) obj;
+        String str2 = new String(bArr2, c2f.a);
+        if (nef.a.c(0, bArr2.length, bArr2)) {
+            arrayList.set(i, str2);
         }
-        if (size2 > 0) {
-            list = list2;
+        return str2;
+    }
+
+    @Override
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
         }
-        mdf.d(j, p0fVar, list);
+        if (remove instanceof nwe) {
+            nwe nweVar = (nwe) remove;
+            Charset charset = c2f.a;
+            if (nweVar.i() == 0) {
+                return "";
+            }
+            return new String(nweVar.b, nweVar.m(), nweVar.i(), charset);
+        }
+        return new String((byte[]) remove, c2f.a);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
+        }
+        if (obj2 instanceof nwe) {
+            nwe nweVar = (nwe) obj2;
+            Charset charset = c2f.a;
+            if (nweVar.i() == 0) {
+                return "";
+            }
+            return new String(nweVar.b, nweVar.m(), nweVar.i(), charset);
+        }
+        return new String((byte[]) obj2, c2f.a);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
+    }
+
+    @Override
+    public final g3f zza(int i) {
+        ArrayList arrayList = this.b;
+        if (i >= arrayList.size()) {
+            ArrayList arrayList2 = new ArrayList(i);
+            arrayList2.addAll(arrayList);
+            return new l4f(arrayList2);
+        }
+        mc8.i();
+        return null;
+    }
+
+    @Override
+    public final List zzd() {
+        return DesugarCollections.unmodifiableList(this.b);
+    }
+
+    @Override
+    public final a5f zze() {
+        if (this.a) {
+            return new qdf(this);
+        }
+        return this;
+    }
+
+    public l4f(ArrayList arrayList) {
+        this.b = arrayList;
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

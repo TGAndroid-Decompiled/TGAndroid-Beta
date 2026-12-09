@@ -1,10 +1,19 @@
 package defpackage;
-public abstract class lve {
-    public static final java.lang.Object a(defpackage.qp4 r5, defpackage.cz2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lve.a(qp4, cz2):java.lang.Object");
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class lve extends c4 {
+    public static final Parcelable.Creator<lve> CREATOR = new mve((byte) 6);
+    public final byte[] a;
+
+    public lve(byte[] bArr) {
+        this.a = bArr;
     }
 
-    public static final java.lang.Object b(defpackage.qp4 r4, defpackage.cz2 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lve.b(qp4, cz2):java.lang.Object");
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = r7f.r(parcel, 20293);
+        r7f.c(parcel, 2, this.a);
+        r7f.s(parcel, r);
     }
 }

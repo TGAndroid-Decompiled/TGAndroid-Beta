@@ -1,48 +1,37 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class tuc implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.messenger.voip.VoIPService;
+public final class tuc implements Runnable {
     public final byte a;
-    public final vuc b;
+    public final VoIPService b;
 
-    public tuc(vuc vucVar, byte b) {
+    public tuc(VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = vucVar;
+        this.b = voIPService;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        vuc vucVar = this.b;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                vucVar.getClass();
-                vucVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                vucVar.invalidate();
-                vucVar.U.c();
+                voIPService.destroyConverting();
                 return;
             case 1:
-                vucVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vucVar.invalidate();
-                vucVar.U.c();
+                voIPService.lambda$updateConnectionState$79();
                 return;
             case 2:
-                vucVar.getClass();
-                vucVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                vucVar.invalidate();
-                vucVar.U.c();
+                voIPService.lambda$updateConnectionState$80();
                 return;
             case 3:
-                vucVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                vucVar.invalidate();
+                voIPService.lambda$playConnectedSound$85();
                 return;
             case 4:
-                vucVar.G = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                vucVar.invalidate();
+                voIPService.lambda$onConnectionStateChanged$114();
                 return;
             default:
-                vucVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                vucVar.invalidate();
+                voIPService.lambda$onConnectionStateChanged$115();
                 return;
         }
     }

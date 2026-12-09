@@ -1,52 +1,30 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.content.Context;
+import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
-public final class ki3 implements Runnable {
-    public final byte a;
-    public final mk3 b;
+public final class ki3 extends FrameLayout {
+    public e a;
+    public FrameLayout b;
+    public FrameLayout c;
+    public hf9 d;
+    public t3a e;
+    public int f;
+    public final li3 h;
 
-    public ki3(mk3 mk3Var, byte b) {
-        this.a = b;
-        this.b = mk3Var;
+    public ki3(li3 li3Var, Context context) {
+        super(context);
+        this.h = li3Var;
     }
 
     @Override
-    public final void run() {
-        int i;
-        int i2;
-        byte b = this.a;
-        mk3 mk3Var = this.b;
-        switch (b) {
-            case 0:
-                xl3 xl3Var = mk3Var.P0;
-                if (xl3Var.M && xl3Var.u3().H()) {
-                    xl3Var.F0.h();
-                    return;
-                } else {
-                    xl3Var.R4(true, true);
-                    return;
-                }
-            case 1:
-                mk3Var.P0.F0.j(0L);
-                return;
-            case 2:
-                Bundle bundle = new Bundle();
-                xl3 xl3Var2 = mk3Var.P0;
-                i = ((e) xl3Var2).currentAccount;
-                bundle.putLong("dialog_id", uic.h(i).e());
-                bundle.putInt("type", 1);
-                bundle.putInt("start_from", 9);
-                xl3Var2.presentFragment(new vq6(bundle, null));
-                return;
-            default:
-                Bundle bundle2 = new Bundle();
-                xl3 xl3Var3 = mk3Var.P0;
-                i2 = ((e) xl3Var3).currentAccount;
-                bundle2.putLong("dialog_id", uic.h(i2).e());
-                bundle2.putInt("type", 1);
-                xl3Var3.presentFragment(new vq6(bundle2, null));
-                return;
+    public final void setTranslationX(float f) {
+        ki3 ki3Var;
+        super.setTranslationX(f);
+        li3 li3Var = this.h;
+        ki3[] ki3VarArr = li3Var.f;
+        if (li3Var.n && (ki3Var = ki3VarArr[0]) == this) {
+            li3Var.e.i(Math.abs(ki3Var.getTranslationX()) / ki3VarArr[0].getMeasuredWidth(), ki3VarArr[1].f);
         }
     }
 }

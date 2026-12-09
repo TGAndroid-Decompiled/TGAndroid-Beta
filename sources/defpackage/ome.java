@@ -1,23 +1,17 @@
 package defpackage;
+public final class ome implements sy7 {
+    public static final ome a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ome extends c4 {
-    public static final Parcelable.Creator<ome> CREATOR = new tbe((byte) 14);
-    public final int a;
-    public final trd b;
-
-    public ome(int i, trd trdVar) {
-        this.a = i;
-        this.b = trdVar;
+    static {
+        kwb.y(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, kwb.u(kwb.q(hyd.class, new zwd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u6f.r(parcel, 20293);
-        u6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u6f.k(parcel, 3, this.b, i);
-        u6f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ty7 ty7Var = (ty7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

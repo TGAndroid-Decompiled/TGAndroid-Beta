@@ -1,181 +1,204 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.SessionsActivity;
-public final class dia extends FrameLayout implements kvb, ut7 {
-    public final gf0 a;
-    public final iy0 b;
-    public final mf1 c;
-    public int d;
-    public int e;
-    public final SessionsActivity f;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class dia {
+    public static final do8 k;
+    public static final dia l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public static final String q;
+    public static final String r;
+    public static final String s;
+    public static final String t;
+    public static final String u;
+    public static final String v;
+    public final do8 a;
+    public final boolean b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final int f;
+    public final long g;
+    public final long h;
+    public final long i;
+    public final long j;
 
-    public dia(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.f = sessionsActivity;
-        mf1 mf1Var = new mf1();
-        this.c = mf1Var;
-        gf0 gf0Var = new gf0(context);
-        this.a = gf0Var;
-        addView(gf0Var, n0f.d(120, 120.0f, 1, 0.0f, 16.0f, 0.0f, 0.0f));
-        mf1Var.j = false;
-        mf1Var.n = 1.2f;
-        gf0Var.setOnClickListener(new h6(this, (byte) 14));
-        int i = svb.G6;
-        svb.x0(null, i, false);
-        int i2 = svb.d6;
-        svb.x0(null, i2, false);
-        int i3 = svb.Di;
-        svb.x0(null, i3, false);
-        svb.x0(null, i2, false);
-        db6 db6Var = new db6(context, null);
-        addView(db6Var, n0f.d(-1, -2.0f, 0, 36.0f, 152.0f, 36.0f, 0.0f));
-        db6Var.setGravity(1);
-        qwb.X(db6Var, i, null);
-        db6Var.setTextSize(1, 15.0f);
-        qwb.G(db6Var, svb.J6, null);
-        qwb.C(db6Var, svb.K6, null);
-        String M0 = fg6.M0(2131753874, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-        int indexOf = M0.indexOf(42);
-        int i4 = indexOf + 1;
-        int indexOf2 = M0.indexOf(42, i4);
-        if (indexOf != -1 && indexOf2 != -1 && indexOf != indexOf2) {
-            db6Var.setMovementMethod(new ql((byte) 0));
-            spannableStringBuilder.replace(indexOf2, indexOf2 + 1, (CharSequence) "");
-            spannableStringBuilder.replace(indexOf, i4, (CharSequence) "");
-            spannableStringBuilder.setSpan(new cgc(fg6.M0(2131753878, null), (jub) null), indexOf, indexOf2 - 1, 33);
-        }
-        String spannableStringBuilder2 = spannableStringBuilder.toString();
-        int indexOf3 = spannableStringBuilder2.indexOf(42);
-        int i5 = indexOf3 + 1;
-        int indexOf4 = spannableStringBuilder2.indexOf(42, i5);
-        if (indexOf3 != -1 && indexOf4 != -1 && indexOf3 != indexOf4) {
-            db6Var.setMovementMethod(new ql((byte) 0));
-            spannableStringBuilder.replace(indexOf4, indexOf4 + 1, (CharSequence) "");
-            spannableStringBuilder.replace(indexOf3, i5, (CharSequence) "");
-            spannableStringBuilder.setSpan(new cgc(fg6.M0(2131753868, null), (jub) null), indexOf3, indexOf4 - 1, 33);
-        }
-        db6Var.setText(spannableStringBuilder);
-        iy0 iy0Var = new iy0((byte) 6, context, this);
-        this.b = iy0Var;
-        iy0Var.setPadding(ul.M(34.0f), 0, ul.M(34.0f), 0);
-        iy0Var.setGravity(17);
-        iy0Var.setTextSize(1, 14.0f);
-        iy0Var.setTypeface(ul.o());
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder();
-        spannableStringBuilder3.append((CharSequence) ".  ").append((CharSequence) fg6.M0(2131748661, null));
-        spannableStringBuilder3.setSpan(new ro2(0, getContext().getDrawable(2131232254)), 0, 1, 0);
-        iy0Var.setText(spannableStringBuilder3);
-        qwb.X(iy0Var, svb.Hi, null);
-        int M = ul.M(24.0f);
-        int x0 = svb.x0(null, i3, false);
-        int x02 = svb.x0(null, svb.Fi, false);
-        iy0Var.setBackground(svb.i0(M, M, M, M, x0, x02, x02));
-        iy0Var.setOnClickListener(new gu8(this, (byte) 24));
-        addView(iy0Var, n0f.d(-1, 48.0f, 80, 16.0f, 15.0f, 16.0f, 16.0f));
-        a();
+    static {
+        do8 do8Var = new do8(null, 0, null, null, 0, 0L, 0L, -1, -1);
+        k = do8Var;
+        l = new dia(do8Var, false, -9223372036854775807L, -9223372036854775807L, 0L, 0, 0L, -9223372036854775807L, -9223372036854775807L, 0L);
+        String str = wkc.a;
+        m = "0";
+        n = "1";
+        o = "2";
+        p = "3";
+        q = "4";
+        r = "5";
+        s = "6";
+        t = "7";
+        u = "8";
+        v = "9";
     }
 
-    public final void a() {
-        int i;
-        TLRPC.Document document;
-        int i2;
-        boolean z;
-        int i3;
-        SessionsActivity sessionsActivity = this.f;
-        i = ((e) sessionsActivity).currentAccount;
-        TLRPC.TL_messages_stickerSet q0 = yw6.d0(i).q0("tg_placeholders_android");
-        if (q0 == null) {
-            i3 = ((e) sessionsActivity).currentAccount;
-            q0 = yw6.d0(i3).o0("tg_placeholders_android");
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
-        xnb xnbVar = null;
-        if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() > 6) {
-            document = tL_messages_stickerSet.documents.get(6);
+    public dia(do8 do8Var, boolean z, long j, long j2, long j3, int i, long j4, long j5, long j6, long j7) {
+        boolean z2;
+        if (do8Var.h != -1) {
+            z2 = true;
         } else {
-            document = null;
+            z2 = false;
         }
-        if (document != null) {
-            xnbVar = sr3.d(document.thumbs, svb.c7, 0.2f, false);
+        p5f.f(z == z2);
+        this.a = do8Var;
+        this.b = z;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
+        this.f = i;
+        this.g = j4;
+        this.h = j5;
+        this.i = j6;
+        this.j = j7;
+    }
+
+    public final dia a(boolean z, boolean z2) {
+        boolean z3;
+        do8 do8Var;
+        long j;
+        long j2;
+        long j3;
+        long j4;
+        long j5;
+        long j6;
+        if (z && z2) {
+            return this;
         }
-        xnb xnbVar2 = xnbVar;
-        if (xnbVar2 != null) {
-            xnbVar2.e = 512;
-            xnbVar2.f = 512;
+        do8 b = this.a.b(z, z2);
+        int i = 0;
+        if (z && this.b) {
+            z3 = true;
+        } else {
+            z3 = false;
         }
-        if (document == null) {
-            i2 = ((e) sessionsActivity).currentAccount;
-            yw6 d0 = yw6.d0(i2);
-            if (tL_messages_stickerSet == null) {
-                z = true;
-            } else {
-                z = false;
+        if (z) {
+            j = this.d;
+            long j7 = this.e;
+            i = this.f;
+            j4 = this.g;
+            j2 = this.h;
+            j3 = this.i;
+            do8Var = b;
+            j5 = this.j;
+            j6 = j7;
+        } else {
+            do8Var = b;
+            j = -9223372036854775807L;
+            j2 = -9223372036854775807L;
+            j3 = -9223372036854775807L;
+            j4 = 0;
+            j5 = 0;
+            j6 = 0;
+        }
+        return new dia(do8Var, z3, this.c, j, j6, i, j4, j2, j3, j5);
+    }
+
+    public final Bundle b(int i) {
+        Bundle bundle = new Bundle();
+        do8 do8Var = this.a;
+        if (i < 3 || !k.a(do8Var)) {
+            bundle.putBundle(m, do8Var.c(i));
+        }
+        boolean z = this.b;
+        if (z) {
+            bundle.putBoolean(n, z);
+        }
+        long j = this.c;
+        if (j != -9223372036854775807L) {
+            bundle.putLong(o, j);
+        }
+        long j2 = this.d;
+        if (j2 != -9223372036854775807L) {
+            bundle.putLong(p, j2);
+        }
+        long j3 = this.e;
+        if (i < 3 || j3 != 0) {
+            bundle.putLong(q, j3);
+        }
+        int i2 = this.f;
+        if (i2 != 0) {
+            bundle.putInt(r, i2);
+        }
+        long j4 = this.g;
+        if (j4 != 0) {
+            bundle.putLong(s, j4);
+        }
+        long j5 = this.h;
+        if (j5 != -9223372036854775807L) {
+            bundle.putLong(t, j5);
+        }
+        long j6 = this.i;
+        if (j6 != -9223372036854775807L) {
+            bundle.putLong(u, j6);
+        }
+        long j7 = this.j;
+        if (i >= 3 && j7 == 0) {
+            return bundle;
+        }
+        bundle.putLong(v, j7);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && dia.class == obj.getClass()) {
+                dia diaVar = (dia) obj;
+                if (this.c == diaVar.c && this.a.equals(diaVar.a) && this.b == diaVar.b && this.d == diaVar.d && this.e == diaVar.e && this.f == diaVar.f && this.g == diaVar.g && this.h == diaVar.h && this.i == diaVar.i && this.j == diaVar.j) {
+                    return true;
+                }
+                return false;
             }
-            d0.e1("tg_placeholders_android", false, z);
-            return;
+            return false;
         }
-        sr5 b = sr5.b(document);
-        gf0 gf0Var = this.a;
-        gf0Var.o(b, "130_130", "tgs", xnbVar2, tL_messages_stickerSet);
-        gf0Var.getImageReceiver().M(2);
+        return true;
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yt7.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
-            a();
-        }
+    public final int hashCode() {
+        return Objects.hash(this.a, Boolean.valueOf(this.b));
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        int i;
-        super.onAttachedToWindow();
-        a();
-        i = ((e) this.f).currentAccount;
-        yt7.f(i).b(this, yt7.A0);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        int i;
-        super.onDetachedFromWindow();
-        i = ((e) this.f).currentAccount;
-        yt7.f(i).n(this, yt7.A0);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(276.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int x0 = svb.x0(null, svb.Di, false);
-            int x02 = svb.x0(null, svb.Fi, false);
-            iy0 iy0Var = this.b;
-            if (iy0Var != null && (x0 != this.d || x02 != this.e)) {
-                this.d = x0;
-                this.e = x02;
-                int M = ul.M(24.0f);
-                iy0Var.setBackground(svb.i0(M, M, M, M, x0, x02, x02));
-            }
-            invalidate();
-        } catch (Exception e) {
-            if4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("SessionPositionInfo {PositionInfo {mediaItemIndex=");
+        do8 do8Var = this.a;
+        sb.append(do8Var.b);
+        sb.append(", periodIndex=");
+        sb.append(do8Var.e);
+        sb.append(", positionMs=");
+        sb.append(do8Var.f);
+        sb.append(", contentPositionMs=");
+        sb.append(do8Var.g);
+        sb.append(", adGroupIndex=");
+        sb.append(do8Var.h);
+        sb.append(", adIndexInAdGroup=");
+        sb.append(do8Var.i);
+        sb.append("}, isPlayingAd=");
+        sb.append(this.b);
+        sb.append(", eventTimeMs=");
+        sb.append(this.c);
+        sb.append(", durationMs=");
+        sb.append(this.d);
+        sb.append(", bufferedPositionMs=");
+        sb.append(this.e);
+        sb.append(", bufferedPercentage=");
+        sb.append(this.f);
+        sb.append(", totalBufferedDurationMs=");
+        sb.append(this.g);
+        sb.append(", currentLiveOffsetMs=");
+        sb.append(this.h);
+        sb.append(", contentDurationMs=");
+        sb.append(this.i);
+        sb.append(", contentBufferedPositionMs=");
+        return j07.p(sb, this.j, "}");
     }
 }

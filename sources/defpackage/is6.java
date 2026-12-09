@@ -1,10 +1,8 @@
 package defpackage;
+public class is6 extends zb3 {
+    public final int a;
 
-import org.telegram.messenger.MediaController;
-public final class is6 {
-    public final MediaController a;
-
-    public is6(MediaController mediaController) {
-        this.a = mediaController;
+    public is6(java.lang.IllegalStateException r3, defpackage.js6 r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.is6.<init>(java.lang.IllegalStateException, js6):void");
     }
 }

@@ -1,42 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
-public final class eyc extends TextView {
-    public final unc a;
-    public final o75 b;
+import android.text.TextUtils;
+public final class eyc implements glc {
+    public final byte a;
+    public final l61 b;
+    public final vy0 c;
+    public final iwb d;
 
-    public eyc(Context context, o75 o75Var) {
-        super(context);
-        this.b = o75Var;
-        this.a = new unc(this, (byte) 18);
-    }
-
-    public final void a() {
-        String M0;
-        unc uncVar = this.a;
-        removeCallbacks(uncVar);
-        int k = this.b.k();
-        if (k > 0) {
-            M0 = fg6.a0(null, null, 2131742533, o75.a(k));
-        } else {
-            M0 = fg6.M0(2131742532, null);
-        }
-        setText(M0);
-        if (k > 0 && isAttachedToWindow()) {
-            postDelayed(uncVar, 1000L);
-        }
+    public eyc(l61 l61Var, vy0 vy0Var, iwb iwbVar, byte b) {
+        this.a = b;
+        this.b = l61Var;
+        this.c = vy0Var;
+        this.d = iwbVar;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.a);
-        super.onDetachedFromWindow();
+    public final void a(Object obj) {
+        byte b = this.a;
+        iwb iwbVar = this.d;
+        vy0 vy0Var = this.c;
+        l61 l61Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                l61Var.setLoading(false);
+                if (!TextUtils.isEmpty(str)) {
+                    new m41(vy0Var.E, iwbVar).f0(str, false);
+                    return;
+                } else {
+                    vy0Var.dismiss();
+                    return;
+                }
+            default:
+                l61Var.setLoading(false);
+                if (str != null) {
+                    new m41(vy0Var.E, iwbVar).f0(str, false);
+                    return;
+                } else {
+                    vy0Var.dismiss();
+                    return;
+                }
+        }
     }
 }

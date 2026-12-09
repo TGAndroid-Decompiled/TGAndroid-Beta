@@ -1,189 +1,377 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.os.Bundle;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.UserInfoActivity;
-public final class ma6 implements Runnable {
-    public final byte a;
-    public final ProfileActivity b;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.LinearLayout;
+public abstract class ma6 extends ViewGroup {
+    public int E;
+    public int F;
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public float h;
+    public boolean n;
+    public int[] r;
+    public int[] s;
+    public Drawable w;
+    public int x;
+    public int y;
 
-    public ma6(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public ma6(Context context, AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
+        this.a = true;
+        this.b = -1;
+        this.c = 0;
+        this.e = 8388659;
+        int[] iArr = da9.n;
+        kv9 v = kv9.v(context, attributeSet, iArr, i);
+        aqc.k(this, context, iArr, attributeSet, (TypedArray) v.c, i);
+        TypedArray typedArray = (TypedArray) v.c;
+        int i2 = typedArray.getInt(1, -1);
+        if (i2 >= 0) {
+            setOrientation(i2);
+        }
+        int i3 = typedArray.getInt(0, -1);
+        if (i3 >= 0) {
+            setGravity(i3);
+        }
+        boolean z = typedArray.getBoolean(2, true);
+        if (!z) {
+            setBaselineAligned(z);
+        }
+        this.h = typedArray.getFloat(4, -1.0f);
+        this.b = typedArray.getInt(3, -1);
+        this.n = typedArray.getBoolean(7, false);
+        setDividerDrawable(v.n(5));
+        this.E = typedArray.getInt(8, 0);
+        this.F = typedArray.getDimensionPixelSize(6, 0);
+        v.y();
+    }
+
+    public final void c(Canvas canvas, int i) {
+        this.w.setBounds(getPaddingLeft() + this.F, i, (getWidth() - getPaddingRight()) - this.F, this.y + i);
+        this.w.draw(canvas);
     }
 
     @Override
-    public final void run() {
-        vy8 vy8Var;
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                vw8 vw8Var = profileActivity.O;
-                if (vw8Var != null) {
-                    vw8Var.j1(14);
-                    profileActivity.u3(false);
-                    return;
-                }
-                return;
-            case 1:
-                vw8 vw8Var2 = profileActivity.O;
-                if (vw8Var2 != null) {
-                    vw8Var2.j1(14);
-                    profileActivity.u3(false);
-                    return;
-                }
-                return;
-            case 2:
-                ul.f3(new ma6(profileActivity, (byte) 0), 200L);
-                return;
-            case 3:
-                ul.f3(new ma6(profileActivity, (byte) 1), 200L);
-                return;
-            case 4:
-                RectF rectF = ProfileActivity.s7;
-                profileActivity.u3(true);
-                return;
-            case 5:
-                RectF rectF2 = ProfileActivity.s7;
-                TLRPC.UserFull userFull = profileActivity.w2;
-                if (userFull != null) {
-                    ul.g(k97.h0(userFull.note, false));
-                    h41.b0(profileActivity).i(fg6.M0(2131743789, null)).j();
-                    return;
-                }
-                return;
-            case 6:
-                RectF rectF3 = ProfileActivity.s7;
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", profileActivity.e1);
-                bundle.putBoolean("focus_notes", true);
-                profileActivity.presentFragment(new dw2(bundle, profileActivity.A0));
-                return;
-            case 7:
-                RectF rectF4 = ProfileActivity.s7;
-                profileActivity.n3(false);
-                return;
-            case 8:
-                RectF rectF5 = ProfileActivity.s7;
-                profileActivity.presentFragment(new UserInfoActivity());
-                return;
-            case 9:
-                RectF rectF6 = ProfileActivity.s7;
-                profileActivity.n3(true);
-                return;
-            case 10:
-                RectF rectF7 = ProfileActivity.s7;
-                profileActivity.presentFragment(new i08());
-                return;
-            case 11:
-                RectF rectF8 = ProfileActivity.s7;
-                profileActivity.presentFragment(new kh6());
-                return;
-            case 12:
-                RectF rectF9 = ProfileActivity.s7;
-                profileActivity.presentFragment(new cg1(null));
-                return;
-            case 13:
-                RectF rectF10 = ProfileActivity.s7;
-                profileActivity.presentFragment(new UserInfoActivity());
-                return;
-            case 14:
-                RectF rectF11 = ProfileActivity.s7;
-                profileActivity.presentFragment(new w8(3));
-                return;
-            case 15:
-                RectF rectF12 = ProfileActivity.s7;
-                ?? obj = new Object();
-                obj.a = true;
-                profileActivity.showAsSheet(new PrivacyControlActivity(11, false), obj);
-                return;
-            case 16:
-                RectF rectF13 = ProfileActivity.s7;
-                profileActivity.Y2(true);
-                if (profileActivity.k2.isRunning()) {
-                    profileActivity.k2.cancel();
-                }
-                profileActivity.y3(1.0f);
-                return;
-            case 17:
-                RectF rectF14 = ProfileActivity.s7;
-                profileActivity.E5.setVisibility(8);
-                return;
-            case 18:
-                RectF rectF15 = ProfileActivity.s7;
-                qh7 messagesController = profileActivity.getMessagesController();
-                long a = profileActivity.a();
-                messagesController.getClass();
-                TLRPC.TL_users_getUsers tL_users_getUsers = new TLRPC.TL_users_getUsers();
-                tL_users_getUsers.id.add(messagesController.o1(a));
-                ConnectionsManager.getInstance(messagesController.currentAccount).sendRequest(tL_users_getUsers, new dc7(messagesController, (byte) 3));
-                return;
-            case 19:
-                RectF rectF16 = ProfileActivity.s7;
-                profileActivity.j4(false, false);
-                return;
-            case 20:
-                RectF rectF17 = ProfileActivity.s7;
-                profileActivity.S1();
-                return;
-            case 21:
-                RectF rectF18 = ProfileActivity.s7;
-                vw8 vw8Var3 = profileActivity.O;
-                if (vw8Var3 != null) {
-                    vw8Var3.S1(true);
-                    profileActivity.O.H1();
-                    return;
-                }
-                return;
-            case 22:
-                RectF rectF19 = ProfileActivity.s7;
-                if (!profileActivity.a.e0() && (vy8Var = profileActivity.d) != null) {
-                    vy8Var.f();
-                    return;
-                }
-                return;
-            case 23:
-                RectF rectF20 = ProfileActivity.s7;
-                profileActivity.E1();
-                return;
-            case 24:
-                RectF rectF21 = ProfileActivity.s7;
-                profileActivity.j4(false, false);
-                return;
-            case 25:
-                RectF rectF22 = ProfileActivity.s7;
-                profileActivity.Q2();
-                return;
-            case 26:
-                RectF rectF23 = ProfileActivity.s7;
-                profileActivity.getClass();
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("chat_id", profileActivity.f1);
-                bundle2.putLong("user_id", profileActivity.e1);
-                profileActivity.presentFragment(new u69(bundle2));
-                return;
-            case 27:
-                RectF rectF24 = ProfileActivity.s7;
-                profileActivity.getClass();
-                profileActivity.presentFragment(new cg1(null));
-                return;
-            case 28:
-                RectF rectF25 = ProfileActivity.s7;
-                profileActivity.getSendMessagesHelper().q0(tea.b("/start", profileActivity.e1, null, null, null, false, null, null, null, true, 0, 0, null, false));
-                return;
-            default:
-                vw8 vw8Var4 = profileActivity.O;
-                if (vw8Var4 != null) {
-                    vw8Var4.j1(14);
-                    profileActivity.u3(false);
-                    return;
-                }
-                return;
+    public boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
+        return layoutParams instanceof la6;
+    }
+
+    public final void d(Canvas canvas, int i) {
+        this.w.setBounds(i, getPaddingTop() + this.F, this.x + i, (getHeight() - getPaddingBottom()) - this.F);
+        this.w.draw(canvas);
+    }
+
+    @Override
+    public la6 generateDefaultLayoutParams() {
+        int i = this.d;
+        if (i == 0) {
+            return new LinearLayout.LayoutParams(-2, -2);
         }
+        if (i == 1) {
+            return new LinearLayout.LayoutParams(-1, -2);
+        }
+        return null;
+    }
+
+    @Override
+    public la6 generateLayoutParams(AttributeSet attributeSet) {
+        return new LinearLayout.LayoutParams(getContext(), attributeSet);
+    }
+
+    @Override
+    public la6 generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
+        return new LinearLayout.LayoutParams(layoutParams);
+    }
+
+    @Override
+    public int getBaseline() {
+        int i;
+        if (this.b < 0) {
+            return super.getBaseline();
+        }
+        int childCount = getChildCount();
+        int i2 = this.b;
+        if (childCount > i2) {
+            View childAt = getChildAt(i2);
+            int baseline = childAt.getBaseline();
+            if (baseline == -1) {
+                if (this.b == 0) {
+                    return -1;
+                }
+                ul4.j("mBaselineAlignedChildIndex of LinearLayout points to a View that doesn't know how to get its baseline.");
+                return 0;
+            }
+            int i3 = this.c;
+            if (this.d == 1 && (i = this.e & 112) != 48) {
+                if (i != 16) {
+                    if (i == 80) {
+                        i3 = ((getBottom() - getTop()) - getPaddingBottom()) - this.f;
+                    }
+                } else {
+                    i3 = js8.g(((getBottom() - getTop()) - getPaddingTop()) - getPaddingBottom(), this.f, 2, i3);
+                }
+            }
+            return i3 + ((LinearLayout.LayoutParams) ((la6) childAt.getLayoutParams())).topMargin + baseline;
+        }
+        ul4.j("mBaselineAlignedChildIndex of LinearLayout set to an index that is out of bounds.");
+        return 0;
+    }
+
+    public int getBaselineAlignedChildIndex() {
+        return this.b;
+    }
+
+    public Drawable getDividerDrawable() {
+        return this.w;
+    }
+
+    public int getDividerPadding() {
+        return this.F;
+    }
+
+    public int getDividerWidth() {
+        return this.x;
+    }
+
+    public int getGravity() {
+        return this.e;
+    }
+
+    public int getOrientation() {
+        return this.d;
+    }
+
+    public int getShowDividers() {
+        return this.E;
+    }
+
+    public int getVirtualChildCount() {
+        return getChildCount();
+    }
+
+    public float getWeightSum() {
+        return this.h;
+    }
+
+    public final boolean h(int i) {
+        if (i == 0) {
+            if ((this.E & 1) == 0) {
+                return false;
+            }
+            return true;
+        }
+        int childCount = getChildCount();
+        int i2 = this.E;
+        if (i == childCount) {
+            if ((i2 & 4) == 0) {
+                return false;
+            }
+            return true;
+        }
+        if ((i2 & 2) != 0) {
+            for (int i3 = i - 1; i3 >= 0; i3--) {
+                if (getChildAt(i3).getVisibility() != 8) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int right;
+        int left;
+        int i;
+        int left2;
+        int bottom;
+        if (this.w != null) {
+            int i2 = 0;
+            if (this.d == 1) {
+                int virtualChildCount = getVirtualChildCount();
+                while (i2 < virtualChildCount) {
+                    View childAt = getChildAt(i2);
+                    if (childAt != null && childAt.getVisibility() != 8 && h(i2)) {
+                        c(canvas, (childAt.getTop() - ((LinearLayout.LayoutParams) ((la6) childAt.getLayoutParams())).topMargin) - this.y);
+                    }
+                    i2++;
+                }
+                if (h(virtualChildCount)) {
+                    View childAt2 = getChildAt(virtualChildCount - 1);
+                    if (childAt2 == null) {
+                        bottom = (getHeight() - getPaddingBottom()) - this.y;
+                    } else {
+                        bottom = childAt2.getBottom() + ((LinearLayout.LayoutParams) ((la6) childAt2.getLayoutParams())).bottomMargin;
+                    }
+                    c(canvas, bottom);
+                    return;
+                }
+                return;
+            }
+            int virtualChildCount2 = getVirtualChildCount();
+            boolean a = wrc.a(this);
+            while (i2 < virtualChildCount2) {
+                View childAt3 = getChildAt(i2);
+                if (childAt3 != null && childAt3.getVisibility() != 8 && h(i2)) {
+                    la6 la6Var = (la6) childAt3.getLayoutParams();
+                    if (a) {
+                        left2 = childAt3.getRight() + ((LinearLayout.LayoutParams) la6Var).rightMargin;
+                    } else {
+                        left2 = (childAt3.getLeft() - ((LinearLayout.LayoutParams) la6Var).leftMargin) - this.x;
+                    }
+                    d(canvas, left2);
+                }
+                i2++;
+            }
+            if (h(virtualChildCount2)) {
+                View childAt4 = getChildAt(virtualChildCount2 - 1);
+                if (childAt4 == null) {
+                    if (a) {
+                        right = getPaddingLeft();
+                    } else {
+                        left = getWidth() - getPaddingRight();
+                        i = this.x;
+                        right = left - i;
+                    }
+                } else {
+                    la6 la6Var2 = (la6) childAt4.getLayoutParams();
+                    if (a) {
+                        left = childAt4.getLeft() - ((LinearLayout.LayoutParams) la6Var2).leftMargin;
+                        i = this.x;
+                        right = left - i;
+                    } else {
+                        right = childAt4.getRight() + ((LinearLayout.LayoutParams) la6Var2).rightMargin;
+                    }
+                }
+                d(canvas, right);
+            }
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+        super.onInitializeAccessibilityEvent(accessibilityEvent);
+        accessibilityEvent.setClassName("androidx.appcompat.widget.LinearLayoutCompat");
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("androidx.appcompat.widget.LinearLayoutCompat");
+    }
+
+    @Override
+    public void onLayout(boolean r23, int r24, int r25, int r26, int r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ma6.onLayout(boolean, int, int, int, int):void");
+    }
+
+    @Override
+    public void onMeasure(int r39, int r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ma6.onMeasure(int, int):void");
+    }
+
+    public void setBaselineAligned(boolean z) {
+        this.a = z;
+    }
+
+    public void setBaselineAlignedChildIndex(int i) {
+        if (i >= 0 && i < getChildCount()) {
+            this.b = i;
+            return;
+        }
+        int childCount = getChildCount();
+        throw new IllegalArgumentException("base aligned child index out of range (0, " + childCount + ")");
+    }
+
+    public void setDividerDrawable(Drawable drawable) {
+        if (drawable == this.w) {
+            return;
+        }
+        this.w = drawable;
+        boolean z = false;
+        if (drawable != null) {
+            this.x = drawable.getIntrinsicWidth();
+            this.y = drawable.getIntrinsicHeight();
+        } else {
+            this.x = 0;
+            this.y = 0;
+            z = true;
+        }
+        setWillNotDraw(z);
+        requestLayout();
+    }
+
+    public void setDividerPadding(int i) {
+        this.F = i;
+    }
+
+    public void setGravity(int i) {
+        if (this.e != i) {
+            if ((8388615 & i) == 0) {
+                i |= 8388611;
+            }
+            if ((i & 112) == 0) {
+                i |= 48;
+            }
+            this.e = i;
+            requestLayout();
+        }
+    }
+
+    public void setHorizontalGravity(int i) {
+        int i2 = i & 8388615;
+        int i3 = this.e;
+        if ((8388615 & i3) != i2) {
+            this.e = (i3 & (-8388616)) | i2;
+            requestLayout();
+        }
+    }
+
+    public void setMeasureWithLargestChildEnabled(boolean z) {
+        this.n = z;
+    }
+
+    public void setOrientation(int i) {
+        if (this.d != i) {
+            this.d = i;
+            requestLayout();
+        }
+    }
+
+    public void setShowDividers(int i) {
+        if (i != this.E) {
+            requestLayout();
+        }
+        this.E = i;
+    }
+
+    public void setVerticalGravity(int i) {
+        int i2 = i & 112;
+        int i3 = this.e;
+        if ((i3 & 112) != i2) {
+            this.e = (i3 & (-113)) | i2;
+            requestLayout();
+        }
+    }
+
+    public void setWeightSum(float f) {
+        this.h = Math.max(0.0f, f);
+    }
+
+    @Override
+    public final boolean shouldDelayChildPressedState() {
+        return false;
     }
 }

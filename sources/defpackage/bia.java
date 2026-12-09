@@ -1,57 +1,68 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SessionsActivity;
-public final class bia implements qb1 {
-    public TLObject a = null;
-    public TLRPC.TL_error b = null;
-    public final SessionsActivity c;
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+public final class bia {
+    public static final ek6 c = new ek6("SessionManager", null);
+    public final mod a;
+    public final Context b;
 
-    public bia(SessionsActivity sessionsActivity) {
-        this.c = sessionsActivity;
+    public bia(mod modVar, Context context) {
+        this.a = modVar;
+        this.b = context;
     }
 
-    @Override
-    public final void C(String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.TL_authorization) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
-            boolean z = tL_authorization.password_pending;
-            SessionsActivity sessionsActivity = this.c;
-            if (z) {
-                sessionsActivity.e.add(0, tL_authorization);
-                sessionsActivity.V = 4;
-                sessionsActivity.p0(false);
-            } else {
-                sessionsActivity.d.add(0, tL_authorization);
-            }
-            sessionsActivity.r0();
-            sessionsActivity.a.f();
-            sessionsActivity.r.m(0L, this.a, 11);
-        } else if (this.b != null) {
-            ul.e3(new aia(this, (byte) 0));
+    public final void a(cia ciaVar) {
+        o5f.e("Must be called from the main thread.");
+        try {
+            mod modVar = this.a;
+            grd grdVar = new grd(ciaVar);
+            Parcel R = modVar.R();
+            fud.d(R, grdVar);
+            modVar.V(R, 2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", mod.class.getSimpleName());
         }
     }
 
-    @Override
-    public final boolean L(String str, jb1 jb1Var) {
-        this.a = null;
-        this.b = null;
-        ul.f3(new et9(this, str, jb1Var, (byte) 19), 750L);
-        return true;
+    public final void b(boolean z) {
+        ek6 ek6Var = c;
+        o5f.e("Must be called from the main thread.");
+        try {
+            Log.i(ek6Var.a, ek6Var.d("End session for %s", this.b.getPackageName()));
+            mod modVar = this.a;
+            Parcel R = modVar.R();
+            int i = fud.a;
+            R.writeInt(1);
+            R.writeInt(z ? 1 : 0);
+            modVar.V(R, 6);
+        } catch (RemoteException e) {
+            ek6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", mod.class.getSimpleName());
+        }
     }
 
-    @Override
-    public final String c0() {
+    public final xe1 c() {
+        o5f.e("Must be called from the main thread.");
+        vga d = d();
+        if (d != null && (d instanceof xe1)) {
+            return (xe1) d;
+        }
         return null;
     }
 
-    @Override
-    public final void onDismiss() {
-    }
-
-    @Override
-    public final void w0(ym7 ym7Var) {
+    public final vga d() {
+        o5f.e("Must be called from the main thread.");
+        try {
+            mod modVar = this.a;
+            Parcel T = modVar.T(modVar.R(), 1);
+            nq5 T2 = uy7.T(T.readStrongBinder());
+            T.recycle();
+            return (vga) uy7.U(T2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", mod.class.getSimpleName());
+            return null;
+        }
     }
 }

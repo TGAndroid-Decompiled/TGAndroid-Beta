@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class v87 {
+public interface v87 {
+    void b(y77 y77Var);
 }

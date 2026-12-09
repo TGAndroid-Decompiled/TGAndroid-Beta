@@ -1,183 +1,113 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Paint;
+import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class tqa extends FrameLayout implements kvb {
-    public pqa[] a;
-    public k97[] b;
-    public int[] c;
-    public qqa d;
-    public int e;
-    public boolean f;
-    public boolean h;
-    public Paint n;
-    public boolean r;
-    public int s;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Calendar;
+import org.telegram.tgnet.TLRPC;
+public final class tqa extends gf9 {
+    public final Context c;
+    public final int d;
+    public final iwb e;
+    public final rqa f;
+    public final ArrayList h = new ArrayList(10);
+    public final ArrayList n = new ArrayList();
+    public ooa r;
+    public final kra s;
 
-    public static int a(int i) {
-        if (ul.Q1()) {
-            return (ul.M(490.0f) - (ul.M(2.0f) * (i - 1))) / i;
-        }
-        return (ul.q.x - (ul.M(2.0f) * (i - 1))) / i;
-    }
-
-    public final void b(int i, boolean z, boolean z2) {
-        float f;
-        pqa pqaVar = this.a[i];
-        FrameLayout frameLayout = pqaVar.f;
-        ii2 ii2Var = pqaVar.e;
-        if (ii2Var.getVisibility() != 0) {
-            ii2Var.setVisibility(0);
-        }
-        ii2Var.a(z, true);
-        AnimatorSet animatorSet = pqaVar.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            pqaVar.h = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        pqaVar.h = animatorSet2;
-        float f2 = 0.81f;
-        if (z) {
-            f = 0.81f;
-        } else {
-            f = 1.0f;
-        }
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(frameLayout, View.SCALE_X, f);
-        if (!z) {
-            f2 = 1.0f;
-        }
-        animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(frameLayout, View.SCALE_Y, f2));
-        pqaVar.h.setDuration(200L);
-        pqaVar.h.addListener(new g59(pqaVar, (byte) 20));
-        pqaVar.h.start();
-    }
-
-    public final void c(int i, int i2, k97 k97Var) {
-        k97[] k97VarArr = this.b;
-        k97VarArr[i] = k97Var;
-        this.c[i] = i2;
-        pqa[] pqaVarArr = this.a;
-        if (k97Var != null) {
-            pqaVarArr[i].setVisibility(0);
-            pqaVarArr[i].setMessageObject(k97Var);
-            return;
-        }
-        pqaVarArr[i].clearAnimation();
-        pqaVarArr[i].setVisibility(4);
-        k97VarArr[i] = null;
-    }
-
-    public qqa getDelegate() {
-        return this.d;
+    public tqa(kra kraVar, Context context, int i, iwb iwbVar) {
+        this.s = kraVar;
+        this.c = context;
+        this.d = i;
+        this.e = iwbVar;
+        this.f = new rqa(this, i, iwbVar);
+        E();
     }
 
     @Override
-    public final void invalidate() {
-        for (int i = 0; i < 6; i++) {
-            this.a[i].invalidate();
-        }
-        super.invalidate();
+    public final boolean D(ig9 ig9Var) {
+        return false;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int a;
-        int M;
-        View[] viewArr = this.a;
-        if (this.r) {
-            a = (View.MeasureSpec.getSize(i) - (ul.M(2.0f) * (this.e - 1))) / this.e;
-        } else {
-            a = a(this.e);
-        }
-        this.h = true;
-        int i3 = 0;
-        for (int i4 = 0; i4 < this.e; i4++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i4].getLayoutParams();
-            if (this.f) {
-                M = 0;
-            } else {
-                M = ul.M(2.0f);
+    public final void E() {
+        ArrayList arrayList = this.n;
+        arrayList.clear();
+        ArrayList c = this.s.w1[8].c();
+        int i = 0;
+        for (int i2 = 0; i2 < c.size(); i2++) {
+            pa7 pa7Var = (pa7) c.get(i2);
+            if (pa7Var.X != i) {
+                int i3 = pa7Var.k.date;
+                TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                long j = i3;
+                tL_message.message = kh6.u(j, false);
+                tL_message.id = 0;
+                Calendar calendar = Calendar.getInstance();
+                calendar.setTimeInMillis(j * 1000);
+                calendar.set(11, 0);
+                calendar.set(12, 0);
+                calendar.set(13, 0);
+                calendar.set(14, 0);
+                tL_message.date = (int) (calendar.getTimeInMillis() / 1000);
+                pa7 pa7Var2 = new pa7(this.d, tL_message, false, false);
+                pa7Var2.D = 10;
+                pa7Var2.U = 1;
+                pa7Var2.l0 = true;
+                arrayList.add(pa7Var2);
+                i = pa7Var.X;
             }
-            layoutParams.topMargin = M;
-            layoutParams.leftMargin = (ul.M(2.0f) + a) * i4;
-            if (i4 == this.e - 1) {
-                if (ul.Q1()) {
-                    layoutParams.width = ul.M(490.0f) - ((ul.M(2.0f) + a) * (this.e - 1));
+            arrayList.add(pa7Var);
+        }
+    }
+
+    @Override
+    public final int b() {
+        return this.n.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.n;
+            if (i < arrayList.size()) {
+                return ((pa7) arrayList.get(i)).U;
+            }
+            return 0;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void f() {
+        E();
+        super.f();
+    }
+
+    @Override
+    public final void t(ig9 ig9Var, int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.n;
+            if (i < arrayList.size()) {
+                pa7 pa7Var = (pa7) arrayList.get(i);
+                int i2 = ig9Var.f;
+                View view = ig9Var.a;
+                if (i2 == 0) {
+                    ((vd2) view).w3(pa7Var, null, false, false, false, false);
                 } else {
-                    layoutParams.width = ul.q.x - ((ul.M(2.0f) + a) * (this.e - 1));
+                    ((pm1) view).setMessageObject(pa7Var);
                 }
-            } else {
-                layoutParams.width = a;
             }
-            layoutParams.height = a;
-            layoutParams.gravity = 51;
-            viewArr[i4].setLayoutParams(layoutParams);
-        }
-        this.h = false;
-        if (!this.f) {
-            i3 = ul.M(2.0f);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3 + a, 1073741824));
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setDelegate(qqa qqaVar) {
-        this.d = qqaVar;
-    }
-
-    public void setIsFirst(boolean z) {
-        this.f = z;
-    }
-
-    public void setItemsCount(int i) {
-        int i2;
-        pqa[] pqaVarArr = this.a;
-        for (int i3 = 0; i3 < pqaVarArr.length; i3++) {
-            pqaVarArr[i3].clearAnimation();
-            pqa pqaVar = pqaVarArr[i3];
-            if (i3 < i) {
-                i2 = 0;
-            } else {
-                i2 = 4;
-            }
-            pqaVar.setVisibility(i2);
-        }
-        this.e = i;
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.n.setColor(svb.x0(null, svb.Ai, false));
-            invalidate();
-        } catch (Exception e) {
-            if4.g(e, true);
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final ig9 x(ViewGroup viewGroup, int i) {
+        if (i == 0) {
+            sqa sqaVar = new sqa(this.c, this.d, false, null, this.e);
+            sqaVar.setDelegate(this.f);
+            return new ig9(sqaVar);
+        }
+        return new ig9(new pm1(this.e, this.c, false));
     }
 }

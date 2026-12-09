@@ -1,196 +1,327 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class o54 extends LinearLayout implements kvb {
-    public final nvb a;
-    public final FrameLayout[] b;
-    public final gf0[] c;
-    public final FrameLayout[] d;
-    public final FrameLayout[] e;
-    public final float[] f;
-    public final int[] h;
-    public mkc n;
-    public yfc r;
-    public int s;
-    public ValueAnimator w;
-    public int x;
-    public static final int[] y = {2131624296, 2131624294, 2131624295};
-    public static final int[] E = {2131743582, 2131743583, 2131743579};
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Environment;
+import android.text.TextUtils;
+import android.util.SparseArray;
+import android.view.Window;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class o54 implements hw4 {
+    public static HashMap E;
+    public static final String[] e = {"/dev/socket/genyd", "/dev/socket/baseband_genyd"};
+    public static final String[] f = {"goldfish"};
+    public static final String[] h = {"/dev/socket/qemud", "/dev/qemu_pipe"};
+    public static final String[] n = {"ueventd.android_x86.rc", "x86.prop", "ueventd.ttVM_x86.rc", "init.ttVM_x86.rc", "fstab.ttVM_x86", "fstab.vbox86", "init.vbox86.rc", "ueventd.vbox86.rc"};
+    public static final String[] r = {"fstab.andy", "ueventd.andy.rc"};
+    public static final String[] s = {"fstab.nox", "init.nox.rc", "ueventd.nox.rc", "/BigNoxGameHD", "/YSLauncher"};
+    public static final String[] w = {"/Android/data/com.bluestacks.home", "/Android/data/com.bluestacks.settings"};
+    public static final j5[] x = {new j5("init.svc.qemud", null, (byte) 2), new j5("init.svc.qemu-props", null, (byte) 2), new j5("qemu.hw.mainkeys", null, (byte) 2), new j5("qemu.sf.fake_camera", null, (byte) 2), new j5("qemu.sf.lcd_density", null, (byte) 2), new j5("ro.bootloader", "unknown", (byte) 2), new j5("ro.bootmode", "unknown", (byte) 2), new j5("ro.hardware", "goldfish", (byte) 2), new j5("ro.kernel.android.qemud", null, (byte) 2), new j5("ro.kernel.qemu.gles", null, (byte) 2), new j5("ro.kernel.qemu", "1", (byte) 2), new j5("ro.product.device", "generic", (byte) 2), new j5("ro.product.model", "sdk", (byte) 2), new j5("ro.product.name", "sdk", (byte) 2), new j5("ro.serialno", null, (byte) 2)};
+    public static o54 y;
+    public boolean a;
+    public boolean b;
+    public Object c;
+    public Object d;
 
-    public o54(Context context, nvb nvbVar) {
-        super(context);
-        int i = 3;
-        this.b = new FrameLayout[3];
-        this.c = new gf0[3];
-        this.d = new FrameLayout[3];
-        this.e = new FrameLayout[3];
-        this.f = new float[3];
-        this.h = new int[3];
-        int i2 = -1;
-        this.s = -1;
-        this.a = nvbVar;
-        ?? r5 = 0;
-        setOrientation(0);
-        setPadding(ul.M(8.0f), 0, ul.M(8.0f), 0);
-        setClipChildren(false);
-        int i3 = 0;
-        while (i3 < i) {
-            FrameLayout frameLayout = new FrameLayout(context);
-            frameLayout.setClipChildren(r5);
-            b7f.b(frameLayout, 0.05f, 1.25f);
-            frameLayout.setOnClickListener(new w0(this, i3, (byte) 6));
-            addView(frameLayout, n0f.p(r5, i2, 1.0f, 119));
-            this.b[i3] = frameLayout;
-            gf0 gf0Var = new gf0(context);
-            gf0Var.setImageDrawable(new d99(y[i3], ul.M(160.0f), ul.M(160.0f)));
-            frameLayout.addView(gf0Var, n0f.d(160, 160.0f, 49, 0.0f, 12.0f, 0.0f, 0.0f));
-            this.c[i3] = gf0Var;
-            FrameLayout frameLayout2 = new FrameLayout(context);
-            TextView b = s8f.b(context, 14.0f, svb.z6, true, null);
-            int[] iArr = E;
-            b.setText(fg6.M0(iArr[i3], null));
-            b.setSingleLine();
-            b.setPadding(ul.M(10.0f), r5, ul.M(10.0f), r5);
-            frameLayout2.addView(b, n0f.e(-2, -2, 17));
-            FrameLayout frameLayout3 = new FrameLayout(context);
-            frameLayout3.setPadding(ul.M(10.0f), r5, ul.M(10.0f), r5);
-            int M = ul.M(13.0f);
-            int i4 = svb.Di;
-            ShapeDrawable b0 = svb.b0(M, svb.w0(i4, nvbVar));
-            mwb M2 = qwb.M(i4);
-            frameLayout3.setBackground(b0);
-            qwb.j(frameLayout3, b0, M2, null, nvbVar);
-            frameLayout2.addView(frameLayout3, n0f.e(-2, 26, 17));
-            TextView b2 = s8f.b(context, 14.0f, svb.g6, true, null);
-            b2.setText(fg6.M0(iArr[i3], null));
-            b2.setSingleLine();
-            frameLayout3.addView(b2, n0f.e(-2, -2, 17));
-            frameLayout.addView(frameLayout2, n0f.e(-2, 26, 49));
-            this.d[i3] = frameLayout2;
-            this.e[i3] = frameLayout3;
-            i3++;
-            i = 3;
-            i2 = -1;
-            r5 = 0;
+    public o54(Window window, sn4 sn4Var) {
+        this.a = false;
+        this.b = false;
+        this.c = window;
+        this.d = sn4Var;
+    }
+
+    public static boolean d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o54.d():boolean");
+    }
+
+    public static o54 l(Context context) {
+        if (context != null) {
+            o54 o54Var = y;
+            if (o54Var == null) {
+                Context applicationContext = context.getApplicationContext();
+                ?? obj = new Object();
+                ArrayList arrayList = new ArrayList();
+                obj.d = arrayList;
+                obj.c = applicationContext;
+                arrayList.add("com.google.android.launcher.layouts.genymotion");
+                arrayList.add("com.bluestacks");
+                arrayList.add("com.bignox.app");
+                arrayList.add("com.vphone.launcher");
+                y = obj;
+                return obj;
+            }
+            return o54Var;
         }
-        boolean z = r5;
-        b(z ? 1 : 0, z);
+        jh6.j("Context must not be null.");
+        return null;
     }
 
     public final void a() {
-        for (int i = 0; i < 3; i++) {
-            int i2 = svb.C6;
-            nvb nvbVar = this.a;
-            int f = qo2.f(this.f[i], svb.w0(i2, nvbVar), svb.w0(svb.Di, nvbVar));
-            int[] iArr = this.h;
-            if (f != iArr[i]) {
-                iArr[i] = f;
-                gf0[] gf0VarArr = this.c;
-                gf0VarArr[i].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
-                gf0VarArr[i].invalidate();
+        if (this.a) {
+            return;
+        }
+        this.a = true;
+        i();
+    }
+
+    public final boolean b(int i) {
+        SparseArray sparseArray = (SparseArray) this.c;
+        boolean z = this.b;
+        kw1 kw1Var = (kw1) this.d;
+        ArrayList arrayList = kw1Var.M6;
+        int i2 = i - kw1Var.D0.K;
+        if (i2 >= 0 && i2 < arrayList.size()) {
+            pa7 pa7Var = (pa7) arrayList.get(i2);
+            if (pa7Var.U == 0) {
+                if (!z) {
+                    if (sparseArray.get(pa7Var.f1(), null) == null) {
+                        return true;
+                    }
+                    return false;
+                } else if (sparseArray.get(pa7Var.f1(), null) != null) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final boolean c() {
+        String str;
+        String[] split;
+        Context context = (Context) this.c;
+        td.b(context, "android.permission.READ_PHONE_STATE");
+        if (e(1, e) || e(2, r) || e(3, s) || e(4, w)) {
+            return true;
+        }
+        File[] fileArr = {new File("/proc/tty/drivers"), new File("/proc/cpuinfo")};
+        for (int i = 0; i < 2; i++) {
+            File file = fileArr[i];
+            if (file.exists() && file.canRead()) {
+                byte[] bArr = new byte[1024];
+                try {
+                    FileInputStream fileInputStream = new FileInputStream(file);
+                    fileInputStream.read(bArr);
+                    fileInputStream.close();
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                }
+                if (new String(bArr).contains(f[0])) {
+                    return true;
+                }
             }
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(svb.C6));
-    }
-
-    public final void b(int i, boolean z) {
-        float f;
-        if (this.s != i) {
-            this.s = i;
-            ValueAnimator valueAnimator = this.w;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.w = null;
+        if (e(5, h)) {
+            return true;
+        }
+        if (td.b(context, "android.permission.INTERNET") == 0) {
+            String[] strArr = {"/system/bin/netcfg"};
+            StringBuilder sb = new StringBuilder();
+            try {
+                ProcessBuilder processBuilder = new ProcessBuilder(strArr);
+                processBuilder.directory(new File("/system/bin/"));
+                processBuilder.redirectErrorStream(true);
+                InputStream inputStream = processBuilder.start().getInputStream();
+                byte[] bArr2 = new byte[1024];
+                while (inputStream.read(bArr2) != -1) {
+                    sb.append(new String(bArr2));
+                }
+                inputStream.close();
+            } catch (Exception unused) {
             }
-            int i2 = 0;
-            while (true) {
-                float f2 = 1.0f;
-                if (i2 >= 3) {
-                    break;
+            String sb2 = sb.toString();
+            if (!TextUtils.isEmpty(sb2)) {
+                for (String str2 : sb2.split("\n")) {
+                    if ((str2.contains("wlan0") || str2.contains("tunl0") || str2.contains("eth0")) && str2.contains("10.0.2.15")) {
+                        return true;
+                    }
                 }
-                if (i2 != i) {
-                    f2 = 0.0f;
-                }
-                FrameLayout[] frameLayoutArr = this.e;
-                if (z) {
-                    er8.t(frameLayoutArr[i2].animate().scaleX(f2).scaleY(f2).alpha(f2), n63.h, 320L);
-                } else {
-                    frameLayoutArr[i2].animate().cancel();
-                    frameLayoutArr[i2].setScaleX(f2);
-                    frameLayoutArr[i2].setScaleY(f2);
-                    frameLayoutArr[i2].setAlpha(f2);
-                }
+            }
+        }
+        int i2 = 0;
+        for (int i3 = 0; i3 < 15; i3++) {
+            j5 j5Var = x[i3];
+            String str3 = j5Var.b;
+            try {
+                Class<?> loadClass = context.getClassLoader().loadClass("android.os.SystemProperties");
+                str = (String) loadClass.getMethod("get", String.class).invoke(loadClass, str3);
+            } catch (Exception unused2) {
+                str = null;
+            }
+            String str4 = j5Var.c;
+            if (str4 == null && str != null) {
                 i2++;
             }
-            float[] fArr = this.f;
-            if (z) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.w = ofFloat;
-                ofFloat.addUpdateListener(new m54(this, (float[]) fArr.clone(), i, (byte) 0));
-                this.w.addListener(new ji2(this, (byte) 21));
-                this.w.setInterpolator(n63.h);
-                this.w.setDuration(320L);
-                this.w.start();
+            if (str4 != null && str.contains(str4)) {
+                i2++;
+            }
+        }
+        if (i2 >= 5 && e(6, n)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean e(int i, String[] strArr) {
+        File file;
+        for (String str : strArr) {
+            if (td.b((Context) this.c, "android.permission.READ_EXTERNAL_STORAGE") == 0) {
+                if ((str.contains("/") && i == 3) || i == 4) {
+                    file = new File(Environment.getExternalStorageDirectory() + str);
+                } else {
+                    file = new File(str);
+                }
             } else {
-                for (int i3 = 0; i3 < 3; i3++) {
-                    if (i3 == i) {
-                        f = 1.0f;
-                    } else {
-                        f = 0.0f;
-                    }
-                    fArr[i3] = f;
-                }
-                a();
+                file = new File(str);
             }
-            d99 y2 = this.c[i].getImageReceiver().y();
-            if (y2 != null) {
-                if (y2.p() > 0.8f) {
-                    y2.P(false, 0.0f);
-                }
-                y2.D(true);
+            if (file.exists()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void f() {
+        if (!this.a) {
+            this.a = true;
+            ok4 ok4Var = (ok4) this.c;
+            if (ok4Var != null) {
+                ok4Var.run();
+            }
+            j75 j75Var = (j75) this.d;
+            if (j75Var != null && !this.b) {
+                j75Var.run();
             }
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int max = Math.max(ul.M(48.0f), Math.min(ul.M(160.0f), (int) (((((size - getPaddingLeft()) - getPaddingRight()) / 3) - ul.M(8.0f)) / 0.61f)));
-        if (max != this.x) {
-            this.x = max;
-            for (int i3 = 0; i3 < 3; i3++) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c[i3].getLayoutParams();
-                layoutParams.height = max;
-                layoutParams.width = max;
-                ((FrameLayout.LayoutParams) this.d[i3].getLayoutParams()).topMargin = ul.M(22.0f) + max;
-            }
+    public final void g() {
+        if (!this.a) {
+            return;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(66.0f) + max, 1073741824));
+        this.a = false;
+        i();
     }
 
-    @Override
-    public final void updateColors() {
+    public final boolean h() {
+        if (this.a) {
+            return this.b;
+        }
+        boolean z = true;
         try {
-            ValueAnimator valueAnimator = this.w;
-            if (valueAnimator != null && valueAnimator.isRunning()) {
-                return;
+            this.a = true;
+            boolean z2 = this.b;
+            if (!z2) {
+                z2 = d();
+                this.b = z2;
             }
-            a();
-        } catch (Exception e) {
-            if4.g(e, true);
+            if (!z2) {
+                z2 = c();
+                this.b = z2;
+            }
+            if (!z2) {
+                ArrayList arrayList = (ArrayList) this.d;
+                if (!arrayList.isEmpty()) {
+                    PackageManager packageManager = ((Context) this.c).getPackageManager();
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        Intent launchIntentForPackage = packageManager.getLaunchIntentForPackage((String) obj);
+                        if (launchIntentForPackage != null && !packageManager.queryIntentActivities(launchIntentForPackage, 65536).isEmpty()) {
+                            break;
+                        }
+                    }
+                }
+                z = false;
+                this.b = z;
+                z2 = z;
+            }
+            if (!z2) {
+                boolean a = rmd.a();
+                this.b = a;
+                return a;
+            }
+            return z2;
+        } catch (Exception unused) {
+            return false;
         }
+    }
+
+    public final void i() {
+        boolean z;
+        int intValue;
+        int i = 1;
+        if (this.a && ((sn4) this.d).run()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z != this.b) {
+            this.b = z;
+            if (!z) {
+                i = -1;
+            }
+            Window window = (Window) this.c;
+            HashMap hashMap = E;
+            if (hashMap == null) {
+                hashMap = new HashMap();
+                E = hashMap;
+            }
+            Integer num = (Integer) hashMap.get(window);
+            if (num == null) {
+                intValue = 0;
+            } else {
+                intValue = num.intValue();
+            }
+            int max = Math.max(0, intValue + i);
+            HashMap hashMap2 = E;
+            if (max <= 0) {
+                hashMap2.remove(window);
+            } else {
+                hashMap2.put(window, Integer.valueOf(max));
+            }
+            if (window != null) {
+                HashMap hashMap3 = E;
+                if (hashMap3 != null && hashMap3.get(window) != null) {
+                    window.addFlags(8192);
+                    bm.i2();
+                    return;
+                }
+                window.clearFlags(8192);
+                bm.i2();
+            }
+        }
+    }
+
+    public final void j(float r8, float r9, int r10, boolean r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o54.j(float, float, int, boolean):void");
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        q27 q27Var = (q27) obj;
+        q37 q37Var = ((i47) this.d).j;
+        e47 e47Var = new e47(this, q27Var, this.a, this.b, (p27) this.c, (byte) 0);
+        q37Var.getClass();
+        e47Var.run();
+    }
+
+    public o54(ok4 ok4Var, j75 j75Var) {
+        this.c = ok4Var;
+        this.d = j75Var;
+    }
+
+    @Override
+    public final void k(Throwable th) {
     }
 }

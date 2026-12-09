@@ -1,46 +1,10 @@
 package defpackage;
+public final class hg4 {
+    public final String a;
+    public final String b;
 
-import java.io.File;
-public final class hg4 extends m36 implements yu4 {
-    public final byte b;
-    public final Object c;
-
-    public hg4(Object obj, byte b) {
-        super(0);
-        this.b = b;
-        this.c = obj;
-    }
-
-    @Override
-    public final Object invoke() {
-        switch (this.b) {
-            case 0:
-                Object obj = ig4.e;
-                File file = (File) this.c;
-                synchronized (obj) {
-                    ig4.d.remove(file.getAbsolutePath());
-                }
-                return chc.a;
-            case 1:
-                ((ti5) this.c).dispose();
-                return chc.a;
-            case 2:
-                File file2 = (File) ((uq8) this.c).invoke();
-                String name = file2.getName();
-                name.getClass();
-                String str = "";
-                int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
-                if (lastIndexOf != -1) {
-                    str = name.substring(lastIndexOf + 1, name.length());
-                }
-                if (str.equals("preferences_pb")) {
-                    File absoluteFile = file2.getAbsoluteFile();
-                    absoluteFile.getClass();
-                    return absoluteFile;
-                }
-                throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
-            default:
-                return ypd.c((qpc) this.c);
-        }
+    public hg4(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 }

@@ -1,198 +1,50 @@
 package defpackage;
-public final class wo6 {
-    public final uo3 a;
 
-    public wo6(jbd jbdVar, lbd lbdVar, fr8 fr8Var) {
-        this.a = new uo3(jbdVar, lbdVar, fr8Var, (byte) 16);
-    }
+import android.os.Looper;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
+public abstract class wo6 {
+    public static final yj5 a;
 
-    public static int a(uo3 uo3Var, Object obj, Object obj2) {
-        int i;
-        int size;
-        int h;
-        int size2;
-        int h2;
-        jbd jbdVar = (jbd) uo3Var.b;
-        int i2 = zd4.c;
-        int i3 = 1;
-        int g = sm2.g(1);
-        kbd kbdVar = nbd.d;
-        if (jbdVar == kbdVar) {
-            g <<= 1;
+    static {
+        Object obj;
+        int i = ppb.a;
+        try {
+            System.getProperty("kotlinx.coroutines.fast.service.loader");
+        } catch (SecurityException unused) {
         }
-        switch (jbdVar.ordinal()) {
-            case 0:
-                ((Double) obj).getClass();
-                i = 8;
-                break;
-            case 1:
-                ((Float) obj).getClass();
-                i = 4;
-                break;
-            case 2:
-                i = sm2.i(((Long) obj).longValue());
-                break;
-            case 3:
-                i = sm2.i(((Long) obj).longValue());
-                break;
-            case 4:
-                i = sm2.i(((Integer) obj).intValue());
-                break;
-            case 5:
-                ((Long) obj).getClass();
-                i = 8;
-                break;
-            case 6:
-                ((Integer) obj).getClass();
-                i = 4;
-                break;
-            case 7:
-                ((Boolean) obj).getClass();
-                i = 1;
-                break;
-            case 8:
-                if (obj instanceof r61) {
-                    size = ((r61) obj).size();
-                    h = sm2.h(size);
-                    i = size + h;
-                    break;
+        try {
+            Iterator it = Arrays.asList(new Object()).iterator();
+            it.getClass();
+            Iterator it2 = kga.a(new rv2(new lga(it, (byte) 1))).iterator();
+            if (!it2.hasNext()) {
+                obj = null;
+            } else {
+                Object next = it2.next();
+                if (it2.hasNext()) {
+                    ((xk) next).getClass();
+                    do {
+                        ((xk) it2.next()).getClass();
+                    } while (it2.hasNext());
+                    obj = next;
                 } else {
-                    i = sm2.f((String) obj);
-                    break;
+                    obj = next;
                 }
-            case 9:
-                i = ((hy4) ((p3) obj)).a(null);
-                break;
-            case 10:
-                size = ((hy4) ((p3) obj)).a(null);
-                h = sm2.h(size);
-                i = size + h;
-                break;
-            case 11:
-                if (obj instanceof r61) {
-                    size = ((r61) obj).size();
-                    h = sm2.h(size);
+            }
+            if (((xk) obj) != null) {
+                Looper mainLooper = Looper.getMainLooper();
+                if (mainLooper != null) {
+                    a = new yj5(zj5.a(mainLooper), false);
+                    return;
                 } else {
-                    size = ((byte[]) obj).length;
-                    h = sm2.h(size);
+                    bqb.d("The main looper is not available");
+                    return;
                 }
-                i = size + h;
-                break;
-            case 12:
-                i = sm2.h(((Integer) obj).intValue());
-                break;
-            case 13:
-                i = sm2.i(((Integer) obj).intValue());
-                break;
-            case 14:
-                ((Integer) obj).getClass();
-                i = 4;
-                break;
-            case 15:
-                ((Long) obj).getClass();
-                i = 8;
-                break;
-            case 16:
-                int intValue = ((Integer) obj).intValue();
-                i = sm2.h((intValue << 1) ^ (intValue >> 31));
-                break;
-            case 17:
-                long longValue = ((Long) obj).longValue();
-                i = sm2.i((longValue << 1) ^ (longValue >> 63));
-                break;
-            default:
-                ql4.i("There is no way to get here, but the compiler thinks otherwise.");
-                return 0;
+            }
+            bqb.d("Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. 'kotlinx-coroutines-android' and ensure it has the same version as 'kotlinx-coroutines-core'");
+        } catch (Throwable th) {
+            throw new ServiceConfigurationError(th.getMessage(), th);
         }
-        int i4 = i + g;
-        lbd lbdVar = (lbd) uo3Var.c;
-        int g2 = sm2.g(2);
-        if (lbdVar == kbdVar) {
-            g2 <<= 1;
-        }
-        switch (lbdVar.ordinal()) {
-            case 0:
-                ((Double) obj2).getClass();
-                i3 = 8;
-                break;
-            case 1:
-                ((Float) obj2).getClass();
-                i3 = 4;
-                break;
-            case 2:
-                i3 = sm2.i(((Long) obj2).longValue());
-                break;
-            case 3:
-                i3 = sm2.i(((Long) obj2).longValue());
-                break;
-            case 4:
-                i3 = sm2.i(((Integer) obj2).intValue());
-                break;
-            case 5:
-                ((Long) obj2).getClass();
-                i3 = 8;
-                break;
-            case 6:
-                ((Integer) obj2).getClass();
-                i3 = 4;
-                break;
-            case 7:
-                ((Boolean) obj2).getClass();
-                break;
-            case 8:
-                if (obj2 instanceof r61) {
-                    size2 = ((r61) obj2).size();
-                    h2 = sm2.h(size2);
-                    i3 = h2 + size2;
-                    break;
-                } else {
-                    i3 = sm2.f((String) obj2);
-                    break;
-                }
-            case 9:
-                i3 = ((hy4) ((p3) obj2)).a(null);
-                break;
-            case 10:
-                size2 = ((hy4) ((p3) obj2)).a(null);
-                h2 = sm2.h(size2);
-                i3 = h2 + size2;
-                break;
-            case 11:
-                if (obj2 instanceof r61) {
-                    size2 = ((r61) obj2).size();
-                    h2 = sm2.h(size2);
-                } else {
-                    size2 = ((byte[]) obj2).length;
-                    h2 = sm2.h(size2);
-                }
-                i3 = h2 + size2;
-                break;
-            case 12:
-                i3 = sm2.h(((Integer) obj2).intValue());
-                break;
-            case 13:
-                i3 = sm2.i(((Integer) obj2).intValue());
-                break;
-            case 14:
-                ((Integer) obj2).getClass();
-                i3 = 4;
-                break;
-            case 15:
-                ((Long) obj2).getClass();
-                i3 = 8;
-                break;
-            case 16:
-                int intValue2 = ((Integer) obj2).intValue();
-                i3 = sm2.h((intValue2 << 1) ^ (intValue2 >> 31));
-                break;
-            case 17:
-                long longValue2 = ((Long) obj2).longValue();
-                i3 = sm2.i((longValue2 << 1) ^ (longValue2 >> 63));
-                break;
-            default:
-                ql4.i("There is no way to get here, but the compiler thinks otherwise.");
-                return 0;
-        }
-        return i3 + g2 + i4;
     }
 }

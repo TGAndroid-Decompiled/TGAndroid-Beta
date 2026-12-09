@@ -1,56 +1,90 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.ProfileActivity;
-public final class uw8 implements bjb {
-    public final ProfileActivity a;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public final class uw8 {
+    public final String a;
+    public final long b;
+    public final String c;
+    public final String d;
+    public final ArrayList e;
+    public final String f;
+    public final ckd g;
 
-    public uw8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
-    }
-
-    @Override
-    public final fjb a(long j) {
-        float f;
-        ProfileActivity profileActivity = this.a;
-        if (j == profileActivity.a()) {
-            profileActivity.f0.setRoundRadiusForExpand((int) ul.T1(profileActivity.v2(), 0.0f, profileActivity.l2));
-            gx8 gx8Var = profileActivity.f0;
-            boolean c0 = se2.c0(profileActivity.F2);
-            if (gx8Var != null && gx8Var.getRootView() != null) {
-                float scaleX = ((View) gx8Var.getParent()).getScaleX();
-                float f2 = gx8Var.getImageReceiver().N0 * scaleX;
-                if (c0) {
-                    f = 0.32f * f2;
-                } else {
-                    f = f2;
-                }
-                djb djbVar = new djb(gx8Var, (byte) 0);
-                int[] iArr = new int[2];
-                float[] fArr = new float[2];
-                gx8Var.getRootView().getLocationOnScreen(iArr);
-                ul.r1(gx8Var, (ViewGroup) gx8Var.getRootView(), fArr);
-                float f3 = (gx8Var.getImageReceiver().L0 * scaleX) + iArr[0] + fArr[0];
-                float f4 = (gx8Var.getImageReceiver().M0 * scaleX) + iArr[1] + fArr[1];
-                djbVar.c.set(f3, f4, f3 + f2, f2 + f4);
-                djbVar.e = gx8Var.getImageReceiver();
-                djbVar.b = f;
-                return djbVar;
+    public uw8(JSONObject jSONObject) {
+        this.a = jSONObject.optString("formattedPrice");
+        this.b = jSONObject.optLong("priceAmountMicros");
+        this.c = jSONObject.optString("priceCurrencyCode");
+        String optString = jSONObject.optString("offerIdToken");
+        ckd ckdVar = null;
+        this.d = true == optString.isEmpty() ? null : optString;
+        jSONObject.optString("offerId").getClass();
+        jSONObject.optString("purchaseOptionId").getClass();
+        jSONObject.optInt("offerType");
+        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
+        this.e = new ArrayList();
+        if (optJSONArray != null) {
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                this.e.add(optJSONArray.getString(i));
             }
-            return null;
         }
-        return null;
-    }
-
-    @Override
-    public final void b(long j, dya dyaVar) {
-        ProfileActivity profileActivity = this.a;
-        profileActivity.f0.setHasStories(profileActivity.X2());
-        if (j == profileActivity.a() && profileActivity.p2 && profileActivity.l2 > 0.0f) {
-            profileActivity.c.g1(0, profileActivity.n2() - profileActivity.a.getPaddingTop());
-            profileActivity.a.post(new ma6(profileActivity, (byte) 16));
+        if (jSONObject.has("fullPriceMicros")) {
+            jSONObject.optLong("fullPriceMicros");
         }
-        ul.f3(dyaVar, 30L);
+        JSONObject optJSONObject = jSONObject.optJSONObject("discountDisplayInfo");
+        if (optJSONObject != null) {
+            if (optJSONObject.has("percentageDiscount")) {
+                optJSONObject.optInt("percentageDiscount");
+            }
+            JSONObject optJSONObject2 = optJSONObject.optJSONObject("discountAmount");
+            if (optJSONObject2 != null) {
+                optJSONObject2.optString("formattedDiscountAmount");
+                optJSONObject2.optLong("discountAmountMicros");
+                optJSONObject2.optString("discountAmountCurrencyCode");
+            }
+        }
+        JSONObject optJSONObject3 = jSONObject.optJSONObject("validTimeWindow");
+        if (optJSONObject3 != null) {
+            if (optJSONObject3.has("startTimeMillis")) {
+                optJSONObject3.optLong("startTimeMillis");
+            }
+            if (optJSONObject3.has("endTimeMillis")) {
+                optJSONObject3.optLong("endTimeMillis");
+            }
+        }
+        JSONObject optJSONObject4 = jSONObject.optJSONObject("limitedQuantityInfo");
+        if (optJSONObject4 != null) {
+            optJSONObject4.getInt("maximumQuantity");
+            optJSONObject4.getInt("remainingQuantity");
+        }
+        this.f = jSONObject.optString("serializedDocid");
+        JSONObject optJSONObject5 = jSONObject.optJSONObject("preorderDetails");
+        if (optJSONObject5 != null) {
+            optJSONObject5.getLong("preorderReleaseTimeMillis");
+            optJSONObject5.getLong("preorderPresaleEndTimeMillis");
+        }
+        JSONObject optJSONObject6 = jSONObject.optJSONObject("rentalDetails");
+        if (optJSONObject6 != null) {
+            optJSONObject6.getString("rentalPeriod");
+            optJSONObject6.optString("rentalExpirationPeriod").getClass();
+        }
+        JSONObject optJSONObject7 = jSONObject.optJSONObject("autoPayDetails");
+        if (optJSONObject7 != null) {
+            Object obj = new Object();
+            optJSONObject7.getString("type");
+            ckdVar = obj;
+        }
+        this.g = ckdVar;
+        JSONArray optJSONArray2 = jSONObject.optJSONArray("pricingPhases");
+        if (optJSONArray2 != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                JSONObject optJSONObject8 = optJSONArray2.optJSONObject(i2);
+                if (optJSONObject8 != null) {
+                    arrayList.add(new vw8(optJSONObject8));
+                }
+            }
+        }
     }
 }

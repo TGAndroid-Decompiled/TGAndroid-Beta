@@ -1,51 +1,79 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.view.GestureDetector;
-import android.view.animation.OvershootInterpolator;
-import android.widget.Scroller;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import java.util.ArrayList;
-public final class eba extends kaa {
-    public final dkb O;
-    public final kba P;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stories;
+public final class eba {
+    public final ImageReceiver a;
+    public int b;
+    public StaticLayout c;
+    public final TextPaint d;
+    public dca e;
+    public final fba f;
 
-    public eba(kba kbaVar, dkb dkbVar, Context context) {
-        super(context);
-        this.P = kbaVar;
-        this.O = dkbVar;
-        this.x = -1;
-        this.F = new ArrayList();
-        this.G = new ArrayList();
-        this.H = new ArrayList();
-        this.J = new GestureDetector(new iaa(this));
-        this.d = new Scroller(context, new OvershootInterpolator());
-        this.I = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, qo2.o(-16777216, 160)});
+    public eba(fba fbaVar) {
+        this.f = fbaVar;
+        ImageReceiver imageReceiver = new ImageReceiver(fbaVar);
+        this.a = imageReceiver;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        imageReceiver.A1 = true;
+        imageReceiver.q0(bm.M(6.0f));
+        textPaint.setColor(-1);
+        textPaint.setTextSize(bm.M(13.0f));
     }
 
-    @Override
-    public final void b(int i) {
-        zjb zjbVar;
-        kba kbaVar = this.P;
-        fba fbaVar = kbaVar.F;
-        if (!kbaVar.x) {
-            if (fbaVar.getCurrentItem() != i) {
-                try {
-                    fbaVar.x(i, false);
-                } catch (Throwable th) {
-                    if4.g(th, true);
-                    fbaVar.getAdapter().g();
-                    fbaVar.x(i, false);
+    public final void a(int i) {
+        fba fbaVar = this.f;
+        ArrayList arrayList = fbaVar.F;
+        if (i >= 0 && i < arrayList.size()) {
+            this.e = (dca) arrayList.get(i);
+            boolean z = fbaVar.w;
+            ImageReceiver imageReceiver = this.a;
+            if (z) {
+                imageReceiver.I();
+            }
+            dca dcaVar = this.e;
+            TL_stories.StoryItem storyItem = dcaVar.a;
+            if (storyItem != null) {
+                hfb.x(imageReceiver, storyItem);
+            } else {
+                qeb qebVar = dcaVar.b;
+                r65[] r65VarArr = hfb.a;
+                if (qebVar.c.K) {
+                    imageReceiver.Z(ws5.g(qebVar.f), "320_180", null, null, null, 0L, null, null, 0);
+                } else {
+                    imageReceiver.Z(ws5.g(qebVar.e), "320_180", null, null, null, 0L, null, null, 0);
                 }
             }
-            dkb dkbVar = this.O;
-            if (dkbVar.O0 != null && (zjbVar = dkbVar.u0) != null) {
-                if (i < 10) {
-                    zjbVar.h(false);
-                } else if (i >= this.F.size() - 10) {
-                    dkbVar.u0.h(true);
-                }
-            }
+            b();
+        }
+    }
+
+    public final void b() {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        TL_stories.StoryItem storyItem = this.e.a;
+        if (storyItem != null) {
+            fba.a(spannableStringBuilder, storyItem.views, false);
+        }
+        if (spannableStringBuilder.length() == 0) {
+            this.c = null;
+            return;
+        }
+        fba fbaVar = this.f;
+        int i = (int) (fbaVar.K + 1.0f);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        TextPaint textPaint = this.d;
+        StaticLayout c = z8b.c(spannableStringBuilder, textPaint, i, alignment, 0.0f, null, Integer.MAX_VALUE, 1, true);
+        this.c = c;
+        if (c.getLineCount() > 1) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("");
+            fba.a(spannableStringBuilder2, this.e.a.views, true);
+            this.c = z8b.c(spannableStringBuilder2, textPaint, (int) (fbaVar.K + 1.0f), alignment, 0.0f, null, Integer.MAX_VALUE, 2, true);
         }
     }
 }

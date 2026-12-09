@@ -1,149 +1,107 @@
 package defpackage;
 
-import android.util.SparseIntArray;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-public final class m71 implements mkc {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
+public class m71 extends e {
+    public k71 a;
+    public hf9 b;
+    public final ArrayList c;
+    public ArrayList d;
+    public int e;
 
-    public m71(int i, c1 c1Var, hg7 hg7Var) {
-        this.a = (byte) 7;
-        this.b = i;
-        this.c = c1Var;
-        this.d = hg7Var;
+    public m71(Bundle bundle) {
+        super(bundle);
+        this.c = new ArrayList();
+        this.d = new ArrayList();
     }
 
-    @Override
-    public final void a(Object obj) {
-        switch (this.a) {
-            case 0:
-                float f = this.b;
-                ((p) this.c).a(Float.valueOf((t1f.a(((Float) obj).floatValue(), 0.0f, 1.0f) * (1.0f / f)) + (((int[]) this.d)[0] / f)), Boolean.FALSE);
-                return;
-            case 1:
-                e eVar = (e) this.c;
-                TLRPC.Chat chat = (TLRPC.Chat) this.d;
-                TLRPC.Chat chat2 = (TLRPC.Chat) obj;
-                eVar.showDialog(new ep2(eVar.getContext(), chat, -chat2.id, new uq2(eVar, this.b, chat2, chat, (byte) 0)));
-                return;
-            case 2:
-                tq4 tq4Var = (tq4) this.c;
-                int i = this.b;
-                tq4Var.r2 = ((Boolean) obj).booleanValue();
-                tq4Var.dismiss();
-                ((mkc) this.d).a(Integer.valueOf(i));
-                return;
-            case 3:
-                rr7 rr7Var = (rr7) this.c;
-                nr7 nr7Var = (nr7) this.d;
-                int i2 = this.b;
-                bk7 bk7Var = (bk7) obj;
-                if (!rr7Var.h) {
-                    nr7Var.A = false;
-                    nr7Var.B = true;
-                    if (bk7Var != null) {
-                        ArrayList arrayList = bk7Var.a;
-                        ArrayList arrayList2 = bk7Var.c;
-                        ArrayList arrayList3 = bk7Var.b;
-                        if (!arrayList3.isEmpty()) {
-                            rr7Var.getMessagesController().k4(arrayList3, true);
-                        }
-                        if (!arrayList2.isEmpty()) {
-                            rr7Var.getMessagesController().d4(arrayList2, true);
-                        }
-                        if (nr7Var.a.isEmpty() && !arrayList.isEmpty()) {
-                            int size = arrayList.size();
-                            int i3 = 0;
-                            while (i3 < size) {
-                                Object obj2 = arrayList.get(i3);
-                                i3++;
-                                rr7Var.i0(nr7Var, (TLRPC.Message) obj2, -1);
-                            }
-                            nr7Var.G = bk7Var.d;
-                            nr7Var.H = bk7Var.e;
-                            nr7Var.t = true;
-                            mr7 mr7Var = nr7Var.g;
-                            if (mr7Var != null) {
-                                mr7Var.h3.O(false);
-                                nr7Var.g.post(new qq7(rr7Var, i2, (byte) 4));
-                            }
-                            rr7Var.s1(i2);
-                            return;
-                        }
-                    }
-                    if (!nr7Var.t) {
-                        rr7Var.q1(i2, false);
-                        return;
-                    } else if (nr7Var.D) {
-                        rr7Var.s1(i2);
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            case 4:
-                f19 f19Var = (f19) this.c;
-                int i4 = this.b;
-                ArrayList arrayList4 = (ArrayList) obj;
-                e eVar2 = f19Var.a;
-                n4b n4bVar = f19Var.e;
-                n4bVar.a(i4, arrayList4);
-                ((b19) this.d).g(true);
-                f19Var.f(true);
-                f19Var.r();
-                TL_stars.TL_starGiftCollection c = n4bVar.c(i4);
-                if (c != null) {
-                    if (arrayList4.size() > 1) {
-                        z31 R = h41.b0(eVar2).R(((TL_stars.SavedStarGift) arrayList4.get(0)).gift.getDocument(), ul.U2(fg6.K("Gift2AddedToCollectionMany", arrayList4.size(), ',', c.title)));
-                        R.s = false;
-                        R.j();
-                        return;
-                    } else if (arrayList4.size() == 1) {
-                        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList4.get(0);
-                        z31 R2 = h41.b0(eVar2).R(savedStarGift.gift.getDocument(), ul.U2(fg6.a0(null, null, 2131750347, m2b.o1(savedStarGift.gift), c.title)));
-                        R2.s = false;
-                        R2.j();
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            case 5:
-                ul.e3(new l86((TLRPC.UserFull) obj, (cv0) this.c, this.b, (TLRPC.User) this.d, (byte) 28));
-                return;
-            case 6:
-                Utilities.i.b(new hc7((bbb) this.c, this.b, (List) obj, new ArrayList(), (ug8) this.d, (byte) 29));
-                return;
-            case 7:
-                ul.e3(new xla(this.b, (c1) this.c, (SparseIntArray) obj, (hg7) this.d, (byte) 10));
-                return;
-            default:
-                ((boolean[]) this.c)[this.b] = ((Boolean) obj).booleanValue();
-                ((Runnable) this.d).run();
-                return;
+    public final void Z() {
+        ArrayList arrayList;
+        boolean z = this.isPaused;
+        ArrayList arrayList2 = this.c;
+        if (!z && this.a != null) {
+            arrayList = new ArrayList();
+            arrayList.addAll(arrayList2);
+        } else {
+            arrayList = null;
+        }
+        arrayList2.clear();
+        arrayList2.add(new l71(1, null));
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        boolean z2 = false;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList3.get(i);
+            i++;
+            arrayList2.add(new l71(2, (d71) obj));
+            z2 = true;
+        }
+        if (z2) {
+            arrayList2.add(new l71(3, null));
+            arrayList2.add(new l71(4, null));
+        }
+        arrayList2.add(new l71(3, null));
+        k71 k71Var = this.a;
+        if (k71Var != null) {
+            if (arrayList != null) {
+                k71Var.E(arrayList, arrayList2);
+            } else {
+                k71Var.f();
+            }
         }
     }
 
-    public m71(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        this.simpleActionBar.setBackButtonDrawable(new oe0(false));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new t8(this, (byte) 13));
+        this.simpleActionBar.setTitle(kh6.M0(2131747578, null));
+        hf9 hf9Var = new hf9(context, null);
+        this.b = hf9Var;
+        hf9Var.y1();
+        this.b.setSectionsDrawBackground(true);
+        je3 je3Var = new je3();
+        je3Var.C = false;
+        je3Var.m = false;
+        this.b.setItemAnimator(je3Var);
+        this.b.setLayoutManager(new ra6());
+        hf9 hf9Var2 = this.b;
+        k71 k71Var = new k71(this);
+        this.a = k71Var;
+        hf9Var2.setAdapter(k71Var);
+        this.b.setOnItemClickListener(new lh0(this, (byte) 20));
+        frameLayout.addView(this.b);
+        Z();
+        return this.fragmentView;
     }
 
-    public m71(Object obj, Object obj2, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
+    @Override
+    public final hf9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        this.e = getArguments().getInt("type");
+        Z();
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

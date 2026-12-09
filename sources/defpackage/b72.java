@@ -1,77 +1,70 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.messenger.camera.CameraView;
+import android.content.Context;
+import android.view.MotionEvent;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class b72 implements CameraView.CameraViewDelegate {
-    public final ChatAttachAlertPhotoLayout a;
+import org.telegram.ui.PhotoViewer;
+public final class b72 extends hf9 {
+    public final byte g3;
+    public final ChatAttachAlertPhotoLayout h3;
 
-    public b72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.a = chatAttachAlertPhotoLayout;
+    public b72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, iwb iwbVar, byte b) {
+        super(context, iwbVar);
+        this.g3 = b;
+        this.h3 = chatAttachAlertPhotoLayout;
     }
 
     @Override
-    public final void onCameraInit() {
-        int i;
-        float f;
-        int i2;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
-        ImageView imageView = chatAttachAlertPhotoLayout.D0;
-        ImageView[] imageViewArr = chatAttachAlertPhotoLayout.h0;
-        h72 h72Var = chatAttachAlertPhotoLayout.e0;
-        if (h72Var != null && h72Var.getCameraSession() != null) {
-            String currentFlashMode = chatAttachAlertPhotoLayout.e0.getCameraSession().getCurrentFlashMode();
-            String nextFlashMode = chatAttachAlertPhotoLayout.e0.getCameraSession().getNextFlashMode();
-            if (currentFlashMode != null && nextFlashMode != null) {
-                int i3 = 4;
-                if (currentFlashMode.equals(nextFlashMode)) {
-                    for (int i4 = 0; i4 < 2; i4++) {
-                        imageViewArr[i4].setVisibility(4);
-                        imageViewArr[i4].setAlpha(0.0f);
-                        imageViewArr[i4].setTranslationY(0.0f);
-                    }
-                } else {
-                    ChatAttachAlertPhotoLayout.H0(imageViewArr[0], chatAttachAlertPhotoLayout.e0.getCameraSession().getCurrentFlashMode());
-                    for (int i5 = 0; i5 < 2; i5++) {
-                        ImageView imageView2 = imageViewArr[i5];
-                        if (i5 == 0) {
-                            i = 0;
-                        } else {
-                            i = 4;
-                        }
-                        imageView2.setVisibility(i);
-                        ImageView imageView3 = imageViewArr[i5];
-                        if (i5 == 0 && chatAttachAlertPhotoLayout.n0) {
-                            f = 1.0f;
-                        } else {
-                            f = 0.0f;
-                        }
-                        imageView3.setAlpha(f);
-                        imageViewArr[i5].setTranslationY(0.0f);
-                    }
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.g3) {
+            case 1:
+                if (motionEvent.getAction() == 0 && motionEvent.getY() < this.h3.d.f3.b[0] - bm.M(80.0f)) {
+                    return false;
                 }
-                if (chatAttachAlertPhotoLayout.e0.isFrontface()) {
-                    i2 = 2131230932;
-                } else {
-                    i2 = 2131230933;
+                return super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.g3) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                PhotoViewer.r0().s();
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.g3) {
+            case 1:
+                if (motionEvent.getAction() == 0 && motionEvent.getY() < this.h3.d.f3.b[0] - bm.M(80.0f)) {
+                    return false;
                 }
-                imageView.setImageResource(i2);
-                if (chatAttachAlertPhotoLayout.e0.hasFrontFaceCamera()) {
-                    i3 = 0;
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void requestLayout() {
+        switch (this.g3) {
+            case 0:
+                if (!this.h3.V0) {
+                    super.requestLayout();
+                    return;
                 }
-                imageView.setVisibility(i3);
-                if (!chatAttachAlertPhotoLayout.n0) {
-                    AnimatorSet animatorSet = new AnimatorSet();
-                    chatAttachAlertPhotoLayout.d0 = animatorSet;
-                    animatorSet.playTogether(ObjectAnimator.ofFloat(chatAttachAlertPhotoLayout.e0, View.ALPHA, 0.0f, 1.0f));
-                    chatAttachAlertPhotoLayout.d0.setDuration(180L);
-                    chatAttachAlertPhotoLayout.d0.addListener(new f91(this, (byte) 18));
-                    chatAttachAlertPhotoLayout.d0.start();
-                }
-            }
+                return;
+            default:
+                super.requestLayout();
+                return;
         }
     }
 }

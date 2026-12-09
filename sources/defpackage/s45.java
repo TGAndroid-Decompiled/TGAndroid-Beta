@@ -1,27 +1,20 @@
 package defpackage;
 
-import com.google.android.gms.location.LocationRequest;
-public final class s45 implements zn5 {
-    public LocationRequest a;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class s45 implements q45 {
+    public final Paint a = new Paint(1);
+    public int b;
 
-    public final void a() {
-        this.a.c = 1000L;
+    @Override
+    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.drawRect(f, f2, f3, f4, this.a);
     }
 
-    public final void b() {
-        LocationRequest locationRequest = this.a;
-        long j = locationRequest.c;
-        long j2 = locationRequest.b;
-        if (j == j2 / 6) {
-            locationRequest.c = 166L;
+    public final void a(int i) {
+        if (this.b != i) {
+            this.b = i;
+            this.a.setColor(i);
         }
-        if (locationRequest.r == j2) {
-            locationRequest.r = 1000L;
-        }
-        locationRequest.b = 1000L;
-    }
-
-    public final void c() {
-        this.a.a = 100;
     }
 }

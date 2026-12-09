@@ -1,19 +1,21 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class dsc implements RendererCommon.RendererEvents {
-    public final msc a;
+import android.opengl.EGLContext;
+import org.webrtc.EglBase14;
+public final class dsc implements EglBase14.Context {
+    public final EGLContext a;
 
-    public dsc(msc mscVar) {
-        this.a = mscVar;
+    public dsc(EGLContext eGLContext) {
+        this.a = eGLContext;
     }
 
     @Override
-    public final void onFirstFrameRendered() {
-        ul.e3(new unc(this, (byte) 4));
+    public final long getNativeEglContext() {
+        return this.a.getNativeHandle();
     }
 
     @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+    public final EGLContext getRawContext() {
+        return this.a;
     }
 }

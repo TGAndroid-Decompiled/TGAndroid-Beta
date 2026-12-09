@@ -1,124 +1,139 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.GradientDrawable;
+import android.app.Activity;
+import android.content.Context;
 import android.view.View;
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class wy8 extends View implements c09 {
-    public final float[] E;
-    public boolean F;
-    public float G;
-    public float H;
-    public float[] I;
-    public long J;
-    public float K;
-    public int L;
-    public float M;
-    public int N;
-    public float O;
-    public int P;
-    public final ProfileActivity Q;
-    public final int a;
-    public final Rect b;
-    public final Rect c;
-    public final RectF d;
-    public final GradientDrawable e;
-    public final GradientDrawable f;
-    public final ValueAnimator h;
-    public final float[] n;
-    public final Paint r;
-    public final Paint s;
-    public final Paint w;
-    public final GradientDrawable[] x;
-    public final boolean[] y;
+public final class wy8 extends m9a {
+    public final c9a[] f2;
+    public final ProfileActivity g2;
 
-    public wy8(org.telegram.ui.ProfileActivity r7, android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wy8.<init>(org.telegram.ui.ProfileActivity, android.content.Context):void");
+    public wy8(ProfileActivity profileActivity, ProfileActivity profileActivity2, Activity activity, Integer num, int i, iwb iwbVar, int i2, c9a[] c9aVarArr) {
+        super(profileActivity2, activity, true, num, i, true, iwbVar, i2);
+        this.g2 = profileActivity;
+        this.f2 = c9aVarArr;
     }
 
     @Override
-    public final void a() {
-        Arrays.fill(this.y, false);
-        postInvalidateOnAnimation();
-    }
-
-    @Override
-    public final void b(boolean z) {
-        this.y[!z ? 1 : 0] = true;
-        postInvalidateOnAnimation();
-    }
-
-    @Override
-    public final void c() {
-        RectF rectF = ProfileActivity.s7;
-        this.Q.o4(false);
-    }
-
-    @Override
-    public final void d() {
-        invalidate();
-    }
-
-    public final void e(boolean z, float f) {
-        int i = (int) (255.0f * f);
-        this.e.setAlpha(i);
-        this.f.setAlpha(i);
-        this.r.setAlpha((int) (66.0f * f));
-        this.s.setAlpha((int) (85.0f * f));
-        this.w.setAlpha(i);
-        this.H = f;
-        if (!z) {
-            this.G = f;
+    public final boolean F(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        int i;
+        if (tL_starGiftUnique != null) {
+            i = ((e) this.g2).currentAccount;
+            if (s5b.v(i, false).k(tL_starGiftUnique.id) != null && xi7.e1().getInt("statusgiftpage", 0) < 2) {
+                return false;
+            }
+            return true;
         }
-        invalidate();
+        return true;
     }
 
-    public final void f(boolean z, float f) {
-        if (z != this.F) {
-            this.F = z;
-            ValueAnimator valueAnimator = this.h;
-            valueAnimator.cancel();
-            float f2 = this.G;
-            float[] fArr = this.n;
-            float U1 = ul.U1(f2, fArr);
-            float f3 = 1.0f;
-            if (z) {
-                valueAnimator.setDuration(((1.0f - U1) * 250.0f) / f);
+    @Override
+    public final long getDialogId() {
+        return this.g2.a();
+    }
+
+    @Override
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible;
+        Long l2;
+        long j;
+        boolean z;
+        int i;
+        int i2;
+        int i3;
+        c9a[] c9aVarArr = this.f2;
+        ProfileActivity profileActivity = this.g2;
+        if (tL_starGiftUnique != null) {
+            i = ((e) profileActivity).currentAccount;
+            TL_stars.SavedStarGift k = s5b.v(i, false).k(tL_starGiftUnique.id);
+            if (k != null && xi7.e1().getInt("statusgiftpage", 0) < 2) {
+                xi7.e1().edit().putInt("statusgiftpage", xi7.e1().getInt("statusgiftpage", 0) + 1).apply();
+                Context context = getContext();
+                i2 = ((e) profileActivity).currentAccount;
+                i3 = ((e) profileActivity).currentAccount;
+                h3b h3bVar = new h3b(context, i2, njc.h(i3).e(), profileActivity.A0, null);
+                h3bVar.i2(k, null);
+                h3bVar.o2();
+                h3bVar.show();
+                c9a c9aVar = c9aVarArr[0];
+                if (c9aVar != null) {
+                    profileActivity.k6 = null;
+                    c9aVar.dismiss();
+                    return;
+                }
+                return;
+            }
+            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible2 = new TLRPC.TL_inputEmojiStatusCollectible();
+            tL_inputEmojiStatusCollectible2.collectible_id = tL_starGiftUnique.id;
+            tL_inputEmojiStatusCollectible = tL_inputEmojiStatusCollectible2;
+            if (num != null) {
+                tL_inputEmojiStatusCollectible2.flags |= 1;
+                tL_inputEmojiStatusCollectible2.until = num.intValue();
+                tL_inputEmojiStatusCollectible = tL_inputEmojiStatusCollectible2;
+            }
+        } else if (l == null) {
+            tL_inputEmojiStatusCollectible = new TLRPC.TL_emojiStatusEmpty();
+        } else {
+            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+            tL_emojiStatus.document_id = l.longValue();
+            tL_inputEmojiStatusCollectible = tL_emojiStatus;
+            if (num != null) {
+                tL_emojiStatus.flags |= 1;
+                tL_emojiStatus.until = num.intValue();
+                tL_inputEmojiStatusCollectible = tL_emojiStatus;
+            }
+        }
+        TLRPC.TL_emojiStatus tL_emojiStatus2 = tL_inputEmojiStatusCollectible;
+        if (tL_starGiftUnique != null) {
+            l2 = Long.valueOf(tL_starGiftUnique.id);
+        } else {
+            l2 = null;
+        }
+        profileActivity.F = l2;
+        xi7 messagesController = profileActivity.getMessagesController();
+        TLRPC.Chat chat = profileActivity.F2;
+        if (chat == null) {
+            j = 0;
+        } else {
+            j = -chat.id;
+        }
+        messagesController.v5(j, tL_emojiStatus2, tL_starGiftUnique, null);
+        om omVar = profileActivity.G;
+        if (omVar != null) {
+            if (l == null) {
+                if (profileActivity.F2 == null) {
+                    omVar.g(profileActivity.r2(), true);
+                } else {
+                    omVar.g(null, true);
+                }
             } else {
-                valueAnimator.setDuration((250.0f * U1) / f);
+                omVar.j(l.longValue(), true);
             }
-            fArr[0] = U1;
-            if (!z) {
-                f3 = 0.0f;
+            om omVar2 = profileActivity.G;
+            if (tL_starGiftUnique != null) {
+                z = true;
+            } else {
+                z = false;
             }
-            fArr[1] = f3;
-            valueAnimator.start();
+            omVar2.m(z, true);
         }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wy8.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        int currentActionBarHeight = a.getCurrentActionBarHeight() + this.a;
-        Rect rect = this.b;
-        rect.set(0, 0, i, (int) (currentActionBarHeight * 0.5f));
-        Rect rect2 = this.c;
-        rect2.set(0, (int) (i2 - (ul.M(72.0f) * 0.5f)), i, i2);
-        this.e.setBounds(0, rect.bottom, i, ul.M(16.0f) + currentActionBarHeight);
-        RectF rectF = ProfileActivity.s7;
-        this.f.setBounds(0, ((i2 - this.Q.d2()) - ul.M(72.0f)) - ul.M(24.0f), i, rect2.top);
-        GradientDrawable[] gradientDrawableArr = this.x;
-        int i5 = i / 5;
-        gradientDrawableArr[0].setBounds(0, 0, i5, i2);
-        gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
+        if (l != null) {
+            yn ynVar = profileActivity.e0;
+            ?? obj = new Object();
+            long longValue = l.longValue();
+            obj.g = longValue;
+            obj.h = longValue;
+            ynVar.a(obj);
+        }
+        profileActivity.W3();
+        profileActivity.Y3();
+        c9a c9aVar2 = c9aVarArr[0];
+        if (c9aVar2 != null) {
+            profileActivity.k6 = null;
+            c9aVar2.dismiss();
+        }
     }
 }

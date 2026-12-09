@@ -1,7 +1,26 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class joc {
-    public Bitmap a;
-    public float b;
+import org.telegram.messenger.video.VideoPlayerRewinder;
+public final class joc implements Runnable {
+    public final byte a;
+    public final VideoPlayerRewinder b;
+
+    public joc(VideoPlayerRewinder videoPlayerRewinder, byte b) {
+        this.a = b;
+        this.b = videoPlayerRewinder;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerRewinder videoPlayerRewinder = this.b;
+        switch (b) {
+            case 0:
+                VideoPlayerRewinder.a(videoPlayerRewinder);
+                return;
+            default:
+                VideoPlayerRewinder.b(videoPlayerRewinder);
+                return;
+        }
+    }
 }

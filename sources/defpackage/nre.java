@@ -1,41 +1,35 @@
 package defpackage;
+
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
 public abstract class nre {
-    public static final void a(bc1 bc1Var, bz2 bz2Var, boolean z) {
-        Object g;
-        ugc ugcVar;
-        Object r = bc1Var.r();
-        Throwable f = bc1Var.f(r);
-        if (f != null) {
-            g = new il9(f);
-        } else {
-            g = bc1Var.g(r);
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
+
+    public static boolean a(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = a;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+            a = bool;
         }
-        if (z) {
-            bz2Var.getClass();
-            fr3 fr3Var = (fr3) bz2Var;
-            cz2 cz2Var = fr3Var.e;
-            Object obj = fr3Var.h;
-            oz2 context = cz2Var.getContext();
-            Object c = qqd.c(context, obj);
-            if (c != qqd.a) {
-                ugcVar = jme.c(cz2Var, context, c);
-            } else {
-                ugcVar = null;
+        if (!bool.booleanValue() || Build.VERSION.SDK_INT >= 24) {
+            Boolean bool2 = b;
+            if (bool2 == null) {
+                bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
+                b = bool2;
             }
-            try {
-                cz2Var.resumeWith(g);
-                if (ugcVar != null && !ugcVar.S()) {
-                    return;
+            if (bool2.booleanValue()) {
+                if (!j5f.a() || Build.VERSION.SDK_INT >= 30) {
+                    return true;
                 }
-                qqd.a(context, c);
-                return;
-            } catch (Throwable th) {
-                if (ugcVar == null || ugcVar.S()) {
-                    qqd.a(context, c);
-                }
-                throw th;
+                return false;
             }
+            return false;
         }
-        bz2Var.resumeWith(g);
+        return true;
     }
 }

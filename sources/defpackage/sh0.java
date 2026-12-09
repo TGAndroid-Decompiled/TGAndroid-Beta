@@ -1,19 +1,23 @@
 package defpackage;
-public abstract class sh0 extends wq6 {
-    public int[] E;
-    public final long w;
-    public final long x;
-    public fj2 y;
 
-    public sh0(l93 l93Var, r93 r93Var, or4 or4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
-        super(l93Var, r93Var, or4Var, i, obj, j, j2, j5, null);
-        this.w = j3;
-        this.x = j4;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+public abstract class sh0 extends BasePendingResult implements th0 {
+    public final xo o;
+    public final zo p;
+
+    public sh0(zo zoVar, tfd tfdVar) {
+        super(tfdVar);
+        o5f.i(tfdVar, "GoogleApiClient must not be null");
+        o5f.i(zoVar, "Api must not be null");
+        this.o = zoVar.b;
+        this.p = zoVar;
     }
 
-    public final int e(int i) {
-        int[] iArr = this.E;
-        iArr.getClass();
-        return iArr[i];
+    public abstract void n(h55 h55Var);
+
+    public final void o(Status status) {
+        o5f.a("Failed result must not be success", !status.b());
+        a(d(status));
     }
 }

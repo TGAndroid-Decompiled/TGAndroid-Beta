@@ -1,19 +1,11 @@
 package defpackage;
-public final class t4c implements Runnable {
-    public final byte a;
-    public final u4c b;
-    public final String c;
-    public final int d;
-
-    public t4c(u4c u4cVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = u4cVar;
-        this.c = str;
-        this.d = i;
+public enum t4c extends g5c {
+    public t4c() {
+        super("Rawtext", 4);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t4c.run():void");
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        g5c.d(q2cVar, ul1Var, this, g5c.y);
     }
 }

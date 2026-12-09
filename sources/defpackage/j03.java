@@ -1,183 +1,146 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Build;
-import android.view.View;
-import android.view.ViewGroup;
-import j$.util.Objects;
-import java.io.BufferedReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.text.Collator;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.Locale;
-import org.telegram.messenger.a;
-public final class j03 extends xd9 {
-    public final Context r;
-    public final HashMap s = new HashMap();
-    public final ArrayList w = new ArrayList();
-    public final m03 x;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+public final class j03 extends Drawable {
+    public final byte a = 0;
+    public final TextPaint b;
+    public String c;
+    public final RectF d;
+    public float e;
+    public final Paint f;
+    public final Object g;
 
-    public j03(m03 m03Var, Context context, ArrayList arrayList, boolean z) {
-        Comparator vaVar;
-        Locale locale;
-        this.x = m03Var;
-        this.r = context;
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                i03 i03Var = (i03) arrayList.get(i);
-                String upperCase = i03Var.a.substring(0, 1).toUpperCase();
-                ArrayList arrayList2 = (ArrayList) this.s.get(upperCase);
-                if (arrayList2 == null) {
-                    arrayList2 = new ArrayList();
-                    this.s.put(upperCase, arrayList2);
-                    this.w.add(upperCase);
+    public j03(dz9 dz9Var) {
+        this.g = dz9Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        this.f = new Paint(1);
+        String M0 = kh6.M0(2131743059, null);
+        this.c = M0;
+        this.d = new RectF();
+        textPaint.setTextSize(bm.M(11.0f));
+        textPaint.setTypeface(bm.o());
+        textPaint.setColor(-1);
+        this.e = textPaint.measureText(M0);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        TextPaint textPaint = this.b;
+        Object obj = this.g;
+        Paint paint = this.f;
+        RectF rectF = this.d;
+        switch (b) {
+            case 0:
+                Rect bounds = getBounds();
+                rectF.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
+                canvas.drawRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), (TextPaint) paint);
+                Drawable drawable = (Drawable) obj;
+                drawable.setBounds(bm.M(2.0f) + bounds.left, bm.M(1.0f) + bounds.top, drawable.getIntrinsicWidth() + bm.M(2.0f) + bounds.left, drawable.getIntrinsicHeight() + bm.M(1.0f) + getBounds().top);
+                drawable.draw(canvas);
+                String str = this.c;
+                if (str != null) {
+                    canvas.drawText(str, bm.M(16.5f) + bounds.left, bm.M(13.0f) + bounds.top, textPaint);
+                    return;
                 }
-                arrayList2.add(i03Var);
-            }
-        } else {
-            try {
-                InputStream open = a.b.getResources().getAssets().open("countries.txt");
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(open));
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
-                    }
-                    String[] split = readLine.split(";");
-                    ?? obj = new Object();
-                    obj.a = split[2];
-                    obj.c = split[0];
-                    String str = split[1];
-                    obj.d = str;
-                    if (!str.equals("FT") || !z) {
-                        String upperCase2 = obj.a.substring(0, 1).toUpperCase();
-                        ArrayList arrayList3 = (ArrayList) this.s.get(upperCase2);
-                        if (arrayList3 == null) {
-                            arrayList3 = new ArrayList();
-                            this.s.put(upperCase2, arrayList3);
-                            this.w.add(upperCase2);
-                        }
-                        arrayList3.add(obj);
-                    }
+                return;
+            default:
+                Rect bounds2 = getBounds();
+                int i = bounds2.left;
+                int M = bm.M(6.0f) + bounds2.left;
+                float f = this.e;
+                rectF.set(bm.M(6.0f) + i, bounds2.top, op9.w(16.0f, (int) Math.ceil(f), M), bounds2.bottom);
+                dz9 dz9Var = (dz9) obj;
+                paint.setColor(vo2.f(dz9Var.x0, -12761513, -1163700));
+                canvas.drawRoundRect(rectF, bm.M(9.0f), bm.M(9.0f), paint);
+                Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+                canvas.drawText(this.c, rectF.centerX() - (f / 2.0f), lu2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, rectF.centerY()), textPaint);
+                if (dz9Var.w0) {
+                    paint.setColor(-1163700);
+                    canvas.drawCircle(rectF.right + bm.M(10.0f), rectF.centerY(), bm.M(4.0f), paint);
+                    return;
                 }
-                bufferedReader.close();
-                open.close();
-            } catch (Exception e) {
-                if4.g(e, true);
-            }
-        }
-        if (Build.VERSION.SDK_INT >= 24) {
-            if (fg6.D0().y != null) {
-                locale = fg6.D0().y;
-            } else {
-                locale = Locale.getDefault();
-            }
-            Collator collator = Collator.getInstance(locale);
-            Objects.requireNonNull(collator);
-            vaVar = new no0(collator, (byte) 0);
-        } else {
-            vaVar = new va((byte) 9);
-        }
-        Collections.sort(this.w, vaVar);
-        for (ArrayList arrayList4 : this.s.values()) {
-            Collections.sort(arrayList4, new oo0(vaVar, (byte) 2));
+                return;
         }
     }
 
     @Override
-    public final String F(int i) {
-        int S = S(i);
-        ArrayList arrayList = this.w;
-        if (S == -1) {
-            S = arrayList.size() - 1;
-        }
-        return (String) arrayList.get(S);
-    }
-
-    @Override
-    public final void G(ce9 ce9Var, float f, int[] iArr) {
-        iArr[0] = (int) (b() * f);
-        iArr[1] = 0;
-    }
-
-    @Override
-    public final int M(int i) {
-        ArrayList arrayList = this.w;
-        int size = ((ArrayList) this.s.get(arrayList.get(i))).size();
-        if (i != arrayList.size() - 1) {
-            return size + 1;
-        }
-        return size;
-    }
-
-    @Override
-    public final int P(int i, int i2) {
-        if (i2 < ((ArrayList) this.s.get(this.w.get(i))).size()) {
-            return 0;
-        }
-        return 1;
-    }
-
-    @Override
-    public final int R() {
-        return this.w.size();
-    }
-
-    @Override
-    public final View T(int i, View view) {
-        return null;
-    }
-
-    @Override
-    public final boolean V(int i, int i2, ef9 ef9Var) {
-        if (i2 < ((ArrayList) this.s.get(this.w.get(i))).size()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void W(int i, int i2, ef9 ef9Var) {
-        if (ef9Var.f == 0) {
-            i03 i03Var = (i03) ((ArrayList) this.s.get(this.w.get(i))).get(i2);
-            iub iubVar = (iub) ef9Var.a;
-            String str = null;
-            CharSequence m = yx3.m(m03.a0(i03Var), iubVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
-            if (this.x.h) {
-                str = "+" + i03Var.c;
-            }
-            iubVar.c(m, str, false, false);
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return bm.M(18.0f);
+            default:
+                return bm.M(18.0f);
         }
     }
 
     @Override
-    public final i03 O(int i, int i2) {
-        if (i >= 0) {
-            ArrayList arrayList = this.w;
-            if (i < arrayList.size()) {
-                ArrayList arrayList2 = (ArrayList) this.s.get(arrayList.get(i));
-                if (i2 >= 0 && i2 < arrayList2.size()) {
-                    return (i03) arrayList2.get(i2);
+    public final int getIntrinsicWidth() {
+        int i;
+        switch (this.a) {
+            case 0:
+                return (int) (bm.M(23.0f) + this.e);
+            default:
+                int w = op9.w(16.0f, (int) Math.ceil(this.e), bm.M(6.0f));
+                if (((dz9) this.g).w0) {
+                    i = bm.M(14.0f);
+                } else {
+                    i = 0;
                 }
-            }
+                return w + i;
         }
-        return null;
     }
 
     @Override
-    public final ef9 x(ViewGroup viewGroup, int i) {
-        View Z;
-        Context context = this.r;
-        if (i != 0) {
-            Z = new or3(context, null);
-            Z.setPadding(ul.M(24.0f), ul.M(8.0f), ul.M(24.0f), ul.M(8.0f));
-        } else {
-            Z = m03.Z(context);
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -1;
+            default:
+                return -3;
         }
-        return new ef9(Z);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
+    }
+
+    public j03(Context context) {
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.f = textPaint2;
+        this.d = new RectF();
+        textPaint.setColor(-1);
+        textPaint.setTypeface(bm.o());
+        textPaint.setTextSize(bm.M(12.0f));
+        textPaint2.setColor(-6915073);
+        this.g = context.getDrawable(2131231936);
     }
 }

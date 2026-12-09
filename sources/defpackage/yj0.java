@@ -1,15 +1,45 @@
 package defpackage;
-public final class yj0 implements qx7 {
-    public final byte a;
-    public final fk0 b;
+public final class yj0 extends m2c {
+    public final int c;
+    public final int d;
 
-    public yj0(fk0 fk0Var, byte b) {
-        this.a = b;
-        this.b = fk0Var;
+    public yj0(m2c m2cVar, int i, int i2) {
+        super(m2cVar);
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void W(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yj0.W(java.lang.Object):void");
+    public final void a(zk0 zk0Var, byte[] bArr) {
+        int i = 0;
+        while (true) {
+            int i2 = this.d;
+            if (i < i2) {
+                if (i == 0 || (i == 31 && i2 <= 62)) {
+                    zk0Var.b(31, 5);
+                    if (i2 > 62) {
+                        zk0Var.b(i2 - 31, 16);
+                    } else if (i == 0) {
+                        zk0Var.b(Math.min(i2, 31), 5);
+                    } else {
+                        zk0Var.b(i2 - 31, 5);
+                    }
+                }
+                zk0Var.b(bArr[this.c + i], 8);
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("<");
+        int i = this.c;
+        sb.append(i);
+        sb.append("::");
+        sb.append((i + this.d) - 1);
+        sb.append('>');
+        return sb.toString();
     }
 }

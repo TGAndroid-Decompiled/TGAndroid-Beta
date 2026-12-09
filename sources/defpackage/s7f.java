@@ -1,17 +1,15 @@
 package defpackage;
-public final class s7f implements nx7 {
-    public static final s7f a = new Object();
 
-    static {
-        pvb.y(pvb.p(kvd.class, new ftd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ox7 ox7Var = (ox7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class s7f {
+    public static n0a a(byte[] bArr, Parcelable.Creator creator) {
+        o5f.h(creator);
+        Parcel obtain = Parcel.obtain();
+        obtain.unmarshall(bArr, 0, bArr.length);
+        obtain.setDataPosition(0);
+        n0a n0aVar = (n0a) creator.createFromParcel(obtain);
+        obtain.recycle();
+        return n0aVar;
     }
 }

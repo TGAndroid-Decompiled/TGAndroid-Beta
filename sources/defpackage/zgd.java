@@ -1,98 +1,60 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Set;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Semaphore;
-public final class zgd {
-    public if6 a;
-    public boolean b = false;
-    public boolean c = false;
-    public boolean d = true;
-    public boolean e = false;
-    public Executor f;
-    public volatile gy g;
-    public volatile gy h;
-    public final Semaphore i;
-    public final Set j;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class zgd implements Handler.Callback {
+    public final dk9 a;
+    public final eh9 n;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public volatile boolean e = false;
+    public final AtomicInteger f = new AtomicInteger(0);
+    public boolean h = false;
+    public final Object r = new Object();
 
-    public zgd(SignInHubActivity signInHubActivity, Set set) {
-        signInHubActivity.getApplicationContext();
-        this.i = new Semaphore(0);
-        this.j = set;
+    public zgd(Looper looper, dk9 dk9Var) {
+        this.a = dk9Var;
+        this.n = new eh9(looper, this);
     }
 
-    public final void a() {
-        if (this.h == null && this.g != null) {
-            this.g.getClass();
-            if (this.f == null) {
-                this.f = AsyncTask.THREAD_POOL_EXECUTOR;
-            }
-            gy gyVar = this.g;
-            Executor executor = this.f;
-            if (gyVar.b != 1) {
-                int F = er8.F(gyVar.b);
-                if (F != 1) {
-                    if (F != 2) {
-                        fpb.c("We should never reach this state");
-                        return;
-                    } else {
-                        fpb.c("Cannot execute task: the task has already been executed (a task can be executed only once)");
-                        return;
-                    }
-                }
-                fpb.c("Cannot execute task: the task is already running.");
-                return;
-            }
-            gyVar.b = 2;
-            executor.execute(gyVar.a);
-        }
-    }
-
-    public final boolean b() {
-        if (this.g == null) {
-            return false;
-        }
-        boolean z = this.b;
-        if (!z) {
-            if (z) {
-                c();
+    public final void a(o55 o55Var) {
+        o5f.h(o55Var);
+        synchronized (this.r) {
+            ArrayList arrayList = this.d;
+            if (arrayList.contains(o55Var)) {
+                String valueOf = String.valueOf(o55Var);
+                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
+                sb.append("registerConnectionFailedListener(): listener ");
+                sb.append(valueOf);
+                sb.append(" is already registered");
+                Log.w("GmsClientEvents", sb.toString());
             } else {
-                this.e = true;
+                arrayList.add(o55Var);
             }
         }
-        gy gyVar = this.h;
-        gy gyVar2 = this.g;
-        if (gyVar != null) {
-            gyVar2.getClass();
-            this.g = null;
-            return false;
-        }
-        gyVar2.getClass();
-        gy gyVar3 = this.g;
-        gyVar3.c.set(true);
-        boolean cancel = gyVar3.a.cancel(false);
-        if (cancel) {
-            this.h = this.g;
-        }
-        this.g = null;
-        return cancel;
     }
 
-    public final void c() {
-        b();
-        this.g = new gy(this);
-        a();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        Class<?> cls = getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append(" id=0}");
-        return sb.toString();
+    @Override
+    public final boolean handleMessage(Message message) {
+        int i = message.what;
+        if (i == 1) {
+            n55 n55Var = (n55) message.obj;
+            synchronized (this.r) {
+                if (this.e && this.a.m() && this.b.contains(n55Var)) {
+                    n55Var.onConnected(null);
+                }
+            }
+            return true;
+        }
+        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
+        sb.append("Don't know how to handle message: ");
+        sb.append(i);
+        Log.wtf("GmsClientEvents", sb.toString(), new Exception());
+        return false;
     }
 }

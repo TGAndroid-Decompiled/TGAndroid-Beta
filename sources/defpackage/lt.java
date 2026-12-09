@@ -1,105 +1,93 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-public abstract class lt extends zzd {
-    public static boolean a(Object[] objArr, Object obj) {
-        int i;
-        objArr.getClass();
-        if (obj == null) {
-            int length = objArr.length;
-            i = 0;
-            while (i < length) {
-                if (objArr[i] == null) {
+import java.util.Iterator;
+public final class lt implements Iterator {
+    public int a;
+    public int b;
+    public boolean c;
+    public final byte d;
+    public final Object e;
+
+    public lt(ot otVar, byte b) {
+        this(otVar.c);
+        this.d = b;
+        switch (b) {
+            case 1:
+                this.e = otVar;
+                this(otVar.c);
+                return;
+            default:
+                this.e = otVar;
+                return;
+        }
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.b < this.a) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        Object f;
+        if (hasNext()) {
+            int i = this.b;
+            byte b = this.d;
+            Object obj = this.e;
+            switch (b) {
+                case 0:
+                    f = ((ot) obj).f(i);
                     break;
-                }
-                i++;
-            }
-            i = -1;
-        } else {
-            int length2 = objArr.length;
-            for (int i2 = 0; i2 < length2; i2++) {
-                if (obj.equals(objArr[i2])) {
-                    i = i2;
+                case 1:
+                    f = ((ot) obj).i(i);
                     break;
-                }
+                default:
+                    f = ((qt) obj).b[i];
+                    break;
             }
-            i = -1;
+            this.b++;
+            this.c = true;
+            return f;
         }
-        if (i < 0) {
-            return false;
-        }
-        return true;
+        pb5.o();
+        return null;
     }
 
-    public static void b(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        iArr.getClass();
-        iArr2.getClass();
-        System.arraycopy(iArr, i2, iArr2, i, i3 - i2);
-    }
-
-    public static void c(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        objArr.getClass();
-        objArr2.getClass();
-        System.arraycopy(objArr, i2, objArr2, i, i3 - i2);
-    }
-
-    public static void d(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        if ((i3 & 4) != 0) {
-            i = 0;
-        }
-        c(0, i, i2, objArr, objArr2);
-    }
-
-    public static final void e(int i, int i2, Object[] objArr) {
-        objArr.getClass();
-        Arrays.fill(objArr, i, i2, (Object) null);
-    }
-
-    public static String f(Object[] objArr) {
-        objArr.getClass();
-        StringBuilder sb = new StringBuilder();
-        sb.append((CharSequence) "[");
-        int i = 0;
-        for (Object obj : objArr) {
-            i++;
-            if (i > 1) {
-                sb.append((CharSequence) ",");
+    @Override
+    public final void remove() {
+        if (this.c) {
+            int i = this.b - 1;
+            this.b = i;
+            byte b = this.d;
+            Object obj = this.e;
+            switch (b) {
+                case 0:
+                    ((ot) obj).g(i);
+                    break;
+                case 1:
+                    ((ot) obj).g(i);
+                    break;
+                default:
+                    ((qt) obj).h(i);
+                    break;
             }
-            wkb.a(sb, obj, null);
+            this.a--;
+            this.c = false;
+            return;
         }
-        sb.append((CharSequence) "]");
-        return sb.toString();
+        bqb.d("Call next() before removing an element.");
     }
 
-    public static List g(long[] jArr) {
-        jArr.getClass();
-        int length = jArr.length;
-        if (length != 0) {
-            int i = 0;
-            if (length != 1) {
-                ArrayList arrayList = new ArrayList(jArr.length);
-                int length2 = jArr.length;
-                while (i < length2) {
-                    i = o7f.c(i, 1, jArr[i], arrayList);
-                }
-                return arrayList;
-            }
-            return on2.a(Long.valueOf(jArr[0]));
-        }
-        return f54.a;
+    public lt(qt qtVar) {
+        this(qtVar.c);
+        this.d = (byte) 2;
+        this.e = qtVar;
     }
 
-    public static List h(Object[] objArr) {
-        objArr.getClass();
-        int length = objArr.length;
-        if (length != 0) {
-            if (length != 1) {
-                return new ArrayList(new bt(objArr));
-            }
-            return on2.a(objArr[0]);
-        }
-        return f54.a;
+    public lt(int i) {
+        this.a = i;
     }
 }

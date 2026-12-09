@@ -1,36 +1,33 @@
 package defpackage;
+public final class wha extends lob implements tv4 {
+    public aw5 a;
+    public yha b;
+    public vha c;
+    public sl4 d;
+    public sha e;
+    public bja f;
+    public byte h;
+    public final yha n;
+    public final sha r;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.SessionsActivity;
-public final class wha implements td {
-    public final byte a;
-    public final SessionsActivity b;
-
-    public wha(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    public wha(yha yhaVar, sha shaVar, gz2 gz2Var) {
+        super(2, gz2Var);
+        this.n = yhaVar;
+        this.r = shaVar;
     }
 
     @Override
-    public final void r(wd wdVar, int i) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    sessionsActivity.getParentActivity().startActivity(intent);
-                    return;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    return;
-                }
-            default:
-                sessionsActivity.j0();
-                return;
-        }
+    public final gz2 create(Object obj, gz2 gz2Var) {
+        return new wha(this.n, this.r, gz2Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((wha) create((b03) obj, (gz2) obj2)).invokeSuspend(whc.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wha.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

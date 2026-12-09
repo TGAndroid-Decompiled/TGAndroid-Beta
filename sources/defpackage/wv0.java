@@ -1,32 +1,40 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.json.JSONObject;
-public final class wv0 extends xl3 {
-    public final boolean[] J4;
-    public final sw0 K4;
-    public final uw0 L4;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Wallet.c;
+public final class wv0 implements zkc {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public wv0(uw0 uw0Var, Bundle bundle, boolean[] zArr, sw0 sw0Var) {
-        super(bundle);
-        this.L4 = uw0Var;
-        this.J4 = zArr;
-        this.K4 = sw0Var;
+    public wv0(i3d i3dVar, c cVar, TLRPC.User user, String str) {
+        this.a = (byte) 18;
+        this.b = i3dVar;
+        this.c = cVar;
+        this.e = user;
+        this.d = str;
     }
 
     @Override
-    public final void onFragmentDestroy() {
-        JSONObject jSONObject;
-        super.onFragmentDestroy();
-        boolean[] zArr = this.J4;
-        if (!zArr[0]) {
-            zArr[0] = true;
-            try {
-                jSONObject = new JSONObject();
-            } catch (Exception unused) {
-                jSONObject = null;
-            }
-            this.L4.u(this.K4, "requested_chat_failed", jSONObject);
-        }
+    public final void a(java.lang.Object r25, java.lang.Object r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wv0.a(java.lang.Object, java.lang.Object):void");
+    }
+
+    public wv0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    public wv0(Object obj, String str, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = str;
+        this.c = obj2;
+        this.e = obj3;
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public final class ox5 extends ee3 {
+public final class ox5 extends px5 {
 }

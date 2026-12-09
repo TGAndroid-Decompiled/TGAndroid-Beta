@@ -1,29 +1,18 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class x8d {
-    public final ArrayList a = new ArrayList();
+    public CharSequence c;
+    public long a = 0;
+    public long b = 0;
+    public byte d = 2;
+    public float e = -3.4028235E38f;
+    public boolean f = true;
+    public int g = 0;
+    public float h = -3.4028235E38f;
+    public int i = Integer.MIN_VALUE;
+    public float j = 1.0f;
+    public int k = Integer.MIN_VALUE;
 
-    public final synchronized boolean a(int i, int i2, boolean z) {
-        int i3 = 0;
-        while (true) {
-            if (i3 >= this.a.size()) {
-                break;
-            }
-            int[] iArr = (int[]) this.a.get(i3);
-            if (iArr[0] != i) {
-                i3++;
-            } else if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
-                return false;
-            } else {
-                this.a.remove(i3);
-            }
-        }
-        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
-        while (this.a.size() > 4) {
-            ArrayList arrayList = this.a;
-            arrayList.remove(arrayList.size() - 1);
-        }
-        return true;
+    public final defpackage.u63 a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x8d.a():u63");
     }
 }

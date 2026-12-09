@@ -1,19 +1,25 @@
 package defpackage;
-public final class t93 extends cz2 {
-    public zfa a;
-    public Object b;
-    public final zfa c;
-    public int d;
 
-    public t93(zfa zfaVar, cz2 cz2Var) {
-        super(cz2Var);
-        this.c = zfaVar;
+import java.io.IOException;
+public class t93 extends IOException {
+    public final int a;
+
+    public t93(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.i(this);
+    public t93(Exception exc, int i) {
+        super(exc);
+        this.a = i;
+    }
+
+    public t93(String str, int i) {
+        super(str);
+        this.a = i;
+    }
+
+    public t93(String str, Exception exc, int i) {
+        super(str, exc);
+        this.a = i;
     }
 }

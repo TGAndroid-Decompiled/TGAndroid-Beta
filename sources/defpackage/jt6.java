@@ -1,93 +1,102 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.Parcel;
-import java.lang.ref.WeakReference;
-public final class jt6 extends Binder implements so5 {
-    public final WeakReference a;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
+public final class jt6 implements Runnable {
+    public final MediaController a;
+    public final boolean b;
+    public final boolean c;
+    public final mu6 d;
+    public final File e;
+    public final float f;
+    public final long h;
+    public final boolean n;
+    public final long r;
 
-    public jt6() {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(null);
+    public jt6(MediaController mediaController, boolean z, boolean z2, mu6 mu6Var, File file, float f, long j, boolean z3, long j2) {
+        this.a = mediaController;
+        this.b = z;
+        this.c = z2;
+        this.d = mu6Var;
+        this.e = file;
+        this.f = f;
+        this.h = j;
+        this.n = z3;
+        this.r = j2;
     }
 
     @Override
-    public final void g(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        lec.d();
-    }
-
-    @Override
-    public final void i(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        lec.d();
-    }
-
-    @Override
-    public final void j(mm8 mm8Var) {
-        if (this.a.get() == null) {
-            return;
-        }
-        lec.d();
-    }
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        mm8 mm8Var;
-        if (i != 3) {
-            if (i != 9) {
-                if (i != 1598968902) {
-                    WeakReference weakReference = this.a;
-                    switch (i) {
-                        case 11:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            parcel.readInt();
-                            if (weakReference.get() != null) {
-                                lec.d();
-                                return false;
-                            }
-                            break;
-                        case 12:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            i(parcel.readInt());
-                            return true;
-                        case 13:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            if (weakReference.get() != null) {
-                                lec.d();
-                                return false;
-                            }
-                            break;
-                        default:
-                            return super.onTransact(i, parcel, parcel2, i2);
-                    }
-                    return true;
-                }
-                parcel2.getClass();
-                parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-                return true;
+    public final void run() {
+        boolean z;
+        VideoEncodingService videoEncodingService;
+        char c;
+        long j;
+        MediaController mediaController = this.a;
+        boolean z2 = this.b;
+        boolean z3 = this.c;
+        mu6 mu6Var = this.d;
+        File file = this.e;
+        float f = this.f;
+        long j2 = this.h;
+        boolean z4 = this.n;
+        long j3 = this.r;
+        ConcurrentHashMap concurrentHashMap = MediaController.W1;
+        if (z2 || z3) {
+            boolean z5 = mu6Var.b.V;
+            synchronized (mediaController.b) {
+                mu6Var.b.V = false;
             }
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-            g(parcel.readInt());
-            return true;
+            mediaController.c0.remove(mu6Var);
+            mediaController.a0.remove(mu6Var);
+            if (!z5 && !z2) {
+                z = false;
+            } else {
+                z = true;
+            }
+            mediaController.f(z);
+            if (mu6Var.d && (videoEncodingService = VideoEncodingService.e) != null && videoEncodingService.b == mu6Var) {
+                mu6 mu6Var2 = MediaController.z().b0;
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                if (mu6Var2 != null) {
+                    videoEncodingService2.a(mu6Var2);
+                } else {
+                    videoEncodingService2.stopSelf();
+                }
+            }
+            mediaController.C0();
         }
-        parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-        if (parcel.readInt() != 0) {
-            mm8Var = mm8.CREATOR.createFromParcel(parcel);
+        if (z2) {
+            dv7.f(mu6Var.c).k(dv7.e2, mu6Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j2));
+            return;
+        }
+        if (z4) {
+            c = 1;
+            dv7.f(mu6Var.c).k(dv7.c2, mu6Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j2));
         } else {
-            mm8Var = null;
+            c = 1;
         }
-        j(mm8Var);
-        return true;
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this;
+        dv7 f2 = dv7.f(mu6Var.c);
+        int i = dv7.d2;
+        pa7 pa7Var = mu6Var.a;
+        String file2 = file.toString();
+        Long valueOf = Long.valueOf(j3);
+        if (z3) {
+            j = file.length();
+        } else {
+            j = 0;
+        }
+        Long valueOf2 = Long.valueOf(j);
+        Float valueOf3 = Float.valueOf(f);
+        Long valueOf4 = Long.valueOf(j2);
+        Object[] objArr = new Object[6];
+        objArr[0] = pa7Var;
+        objArr[c] = file2;
+        objArr[2] = valueOf;
+        objArr[3] = valueOf2;
+        objArr[4] = valueOf3;
+        objArr[5] = valueOf4;
+        f2.k(i, objArr);
     }
 }

@@ -1,85 +1,20 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.logging.Logger;
-public final class sb3 extends wg0 {
-    public static final Logger m = Logger.getLogger(sb3.class.getName());
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public long h;
-    public long i;
-    public b50 j;
-    public ArrayList k;
-    public byte[] l;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class sb3 extends nma {
+    public final tb3 Q2;
 
-    @Override
-    public final void b(ByteBuffer byteBuffer) {
-        wg0 a;
-        this.d = pye.a(byteBuffer.get());
-        int a2 = pye.a(byteBuffer.get());
-        this.e = a2 >>> 2;
-        this.f = (a2 >> 1) & 1;
-        this.g = pye.a(byteBuffer.get()) + (pye.f(byteBuffer) << 8);
-        this.h = pye.g(byteBuffer);
-        this.i = pye.g(byteBuffer);
-        int remaining = byteBuffer.remaining();
-        Logger logger = m;
-        if (remaining > 2) {
-            int position = byteBuffer.position();
-            wg0 a3 = mx7.a(this.d, byteBuffer);
-            int position2 = byteBuffer.position() - position;
-            logger.finer(a3 + " - DecoderConfigDescr1 read: " + position2 + ", size: " + Integer.valueOf(a3.a()));
-            int a4 = a3.a();
-            if (position2 < a4) {
-                byte[] bArr = new byte[a4 - position2];
-                this.l = bArr;
-                byteBuffer.get(bArr);
-            }
-            if (a3 instanceof b50) {
-                this.j = (b50) a3;
-            }
-        }
-        while (byteBuffer.remaining() > 2) {
-            long position3 = byteBuffer.position();
-            logger.finer(mx7.a(this.d, byteBuffer) + " - DecoderConfigDescr2 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a.a()));
-        }
+    public sb3(tb3 tb3Var, Activity activity, String str) {
+        super(activity, null, str, false, null, false, null);
+        this.Q2 = tb3Var;
     }
 
-    public final String toString() {
-        String obj;
-        StringBuilder sb = new StringBuilder("DecoderConfigDescriptor{objectTypeIndication=");
-        sb.append(this.d);
-        sb.append(", streamType=");
-        sb.append(this.e);
-        sb.append(", upStream=");
-        sb.append(this.f);
-        sb.append(", bufferSizeDB=");
-        sb.append(this.g);
-        sb.append(", maxBitRate=");
-        sb.append(this.h);
-        sb.append(", avgBitRate=");
-        sb.append(this.i);
-        sb.append(", decoderSpecificInfo=null, audioSpecificInfo=");
-        sb.append(this.j);
-        sb.append(", configDescriptorDeadBytes=");
-        byte[] bArr = this.l;
-        if (bArr == null) {
-            bArr = new byte[0];
+    @Override
+    public final void G0(wn6 wn6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
         }
-        sb.append(lnd.a(0, bArr));
-        sb.append(", profileLevelIndicationDescriptors=");
-        ArrayList arrayList = this.k;
-        if (arrayList == null) {
-            obj = "null";
-        } else {
-            obj = Arrays.asList(arrayList).toString();
-        }
-        sb.append(obj);
-        sb.append('}');
-        return sb.toString();
+        bm.g3(new ix2(this, wn6Var, i), 250L);
     }
 }

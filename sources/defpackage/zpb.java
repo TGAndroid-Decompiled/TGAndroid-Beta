@@ -1,256 +1,89 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TableRow;
-import android.widget.TextView;
-public final class zpb extends FrameLayout {
-    public final TableRow E;
-    public final TextView a;
-    public final TextView b;
-    public final TextView c;
-    public final TextView d;
-    public final TextView e;
-    public final gf0 f;
-    public final gf0 h;
-    public final nvb n;
-    public final Paint r;
-    private final Path s;
-    public final RectF w;
-    public final FrameLayout x;
-    public final FrameLayout y;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.tgnet.tl.TL_communities;
+import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
+public final class zpb implements Vector.TLDeserializer {
+    public final byte a;
 
-    public zpb(Context context, nvb nvbVar) {
-        super(context);
-        float f;
-        int i;
-        float f2;
-        int i2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        int i3;
-        float f7;
-        float f8;
-        float f9;
-        float f10;
-        boolean z;
-        Paint paint = new Paint();
-        this.r = paint;
-        this.s = new Path();
-        this.w = new RectF();
-        paint.setStyle(Paint.Style.STROKE);
-        this.n = nvbVar;
-        TextView b = b(fg6.M0(2131753509, null), false);
-        TextView b2 = b(fg6.M0(2131753165, null), false);
-        TextView b3 = b(fg6.M0(2131753487, null), false);
-        TextView b4 = b(fg6.M0(2131753308, null), false);
-        TextView b5 = b(fg6.M0(2131753526, null), false);
-        TextView b6 = b(null, true);
-        this.a = b6;
-        TextView b7 = b(null, true);
-        this.b = b7;
-        TextView b8 = b(null, false);
-        this.c = b8;
-        TextView b9 = b(null, true);
-        this.d = b9;
-        TextView b10 = b(null, false);
-        this.e = b10;
-        gf0 gf0Var = new gf0(context);
-        this.f = gf0Var;
-        gf0Var.setRoundRadius(ul.M(12.0f));
-        gf0 gf0Var2 = new gf0(context);
-        this.h = gf0Var2;
-        gf0Var2.setRoundRadius(ul.M(12.0f));
-        TableRow tableRow = new TableRow(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.x = frameLayout;
-        boolean z2 = fg6.a0;
-        if (z2) {
-            i = 5;
-            f = 0.0f;
-        } else {
-            f = 12.0f;
-            i = 3;
-        }
-        if (z2) {
-            f2 = 12.0f;
-        } else {
-            f2 = 0.0f;
-        }
-        frameLayout.addView(gf0Var, n0f.d(24, 24.0f, i, f, 0.0f, f2, 0.0f));
-        boolean z3 = fg6.a0;
-        if (z3) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        int i4 = i2 | 16;
-        if (z3) {
-            f3 = 0.0f;
-        } else {
-            f3 = 29.0f;
-        }
-        if (z3) {
-            f4 = 29.0f;
-        } else {
-            f4 = 0.0f;
-        }
-        frameLayout.addView(b6, n0f.d(-2, -2.0f, i4, f3, 0.0f, f4, 0.0f));
-        if (fg6.a0) {
-            f5 = 1.0f;
-        } else {
-            f5 = 0.0f;
-        }
-        TableRow.LayoutParams layoutParams = new TableRow.LayoutParams(-2, -2, f5);
-        layoutParams.gravity = 16;
-        if (fg6.a0) {
-            tableRow.addView(frameLayout, layoutParams);
-            tableRow.addView(b, new TableRow.LayoutParams(-2, -2));
-        } else {
-            tableRow.addView(b, new TableRow.LayoutParams(-2, -2));
-            tableRow.addView(frameLayout, layoutParams);
-        }
-        frameLayout.setPadding(0, ul.M(6.0f), 0, ul.M(6.0f));
-        TableRow tableRow2 = new TableRow(context);
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.y = frameLayout2;
-        boolean z4 = fg6.a0;
-        if (z4) {
-            i3 = 5;
-            f6 = 0.0f;
-        } else {
-            f6 = 12.0f;
-            i3 = 3;
-        }
-        if (z4) {
-            f7 = 12.0f;
-        } else {
-            f7 = 0.0f;
-        }
-        frameLayout2.addView(gf0Var2, n0f.d(24, 24.0f, i3, f6, 0.0f, f7, 0.0f));
-        boolean z5 = fg6.a0;
-        int i5 = (z5 ? 5 : 3) | 16;
-        if (z5) {
-            f8 = 0.0f;
-        } else {
-            f8 = 29.0f;
-        }
-        if (z5) {
-            f9 = 29.0f;
-        } else {
-            f9 = 0.0f;
-        }
-        frameLayout2.addView(b7, n0f.d(-2, -2.0f, i5, f8, 0.0f, f9, 0.0f));
-        if (fg6.a0) {
-            f10 = 1.0f;
-        } else {
-            f10 = 0.0f;
-        }
-        TableRow.LayoutParams layoutParams2 = new TableRow.LayoutParams(-2, -2, f10);
-        layoutParams2.gravity = 16;
-        if (fg6.a0) {
-            tableRow2.addView(frameLayout2, layoutParams2);
-            tableRow2.addView(b2, new TableRow.LayoutParams(-2, -2));
-        } else {
-            tableRow2.addView(b2, new TableRow.LayoutParams(-2, -2));
-            tableRow2.addView(frameLayout2, layoutParams2);
-        }
-        frameLayout2.setPadding(0, ul.M(6.0f), 0, ul.M(6.0f));
-        TableRow tableRow3 = new TableRow(context);
-        if (fg6.a0) {
-            tableRow3.addView(b8, new TableRow.LayoutParams(-2, -2, 1.0f));
-            tableRow3.addView(b3, new TableRow.LayoutParams(-2, -2));
-        } else {
-            tableRow3.addView(b3, new TableRow.LayoutParams(-2, -2));
-            tableRow3.addView(b8, new TableRow.LayoutParams(-2, -2));
-        }
-        TableRow tableRow4 = new TableRow(context);
-        this.E = tableRow4;
-        if (fg6.a0) {
-            tableRow4.addView(b9, new TableRow.LayoutParams(-2, -2, 1.0f));
-            tableRow4.addView(b4, new TableRow.LayoutParams(-2, -2));
-        } else {
-            tableRow4.addView(b4, new TableRow.LayoutParams(-2, -2));
-            tableRow4.addView(b9, new TableRow.LayoutParams(-2, -2));
-        }
-        TableRow tableRow5 = new TableRow(context);
-        if (fg6.a0) {
-            tableRow5.addView(b10, new TableRow.LayoutParams(-2, -2, 1.0f));
-            tableRow5.addView(b5, new TableRow.LayoutParams(-2, -2));
-        } else {
-            tableRow5.addView(b5, new TableRow.LayoutParams(-2, -2));
-            tableRow5.addView(b10, new TableRow.LayoutParams(-2, -2));
-        }
-        xpb xpbVar = new xpb(this, context, nvbVar);
-        xpbVar.addView(tableRow);
-        xpbVar.addView(tableRow2);
-        xpbVar.addView(tableRow3);
-        xpbVar.addView(tableRow4);
-        xpbVar.addView(tableRow5);
-        if (fg6.a0) {
-            z = true;
-            xpbVar.setColumnShrinkable(0, true);
-        } else {
-            z = true;
-            xpbVar.setColumnShrinkable(1, true);
-        }
-        addView(xpbVar, n0f.c(-2.0f, -1));
-        xpbVar.setOutlineProvider(new mj((byte) 18));
-        xpbVar.setClipToOutline(z);
-        setPaddingRelative(ul.M(14.0f), ul.M(18.0f), ul.M(14.0f), 0);
+    public zpb(byte b) {
+        this.a = b;
     }
 
-    public final TextView b(String str, boolean z) {
-        TextView textView;
-        int i;
-        float f;
-        int i2;
-        nvb nvbVar = this.n;
-        if (z) {
-            textView = new db6(getContext(), nvbVar);
-            qwb.G(textView, svb.J6, nvbVar);
-            i = svb.m5;
-        } else {
-            textView = new TextView(getContext());
-            i = svb.j5;
+    @Override
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TLRPC.TL_webAuthorization.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TL_aicompose.AiComposeTone.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TLRPC.BotCommand.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TL_bots.botPreviewMedia.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TL_chatlists.TL_exportedChatlistInvite.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TL_communities.CommunityPeerRequest.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TL_feed.FeedItem.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TL_feed.HiddenChannel.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TL_feed.InterestCategory.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TL_iv.PageBlock.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TLRPC.InputPhoto.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TL_keyboard.PageButton.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TL_iv.PageListItem.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TL_iv.PageListOrderedItem.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TL_iv.pageRelatedArticle.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TL_iv.pageTableRow.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TL_iv.pageTableCell.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TL_keyboard.KeyboardButton.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TL_keyboard.KeyboardInlineButton.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TL_stars.TL_StarGiftAuctionAcquiredGift.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TL_stars.TL_StarGiftActiveAuctionState.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TL_payments.connectedBotStarRef.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TL_payments.starRefProgram.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TLRPC.PhoneConnection.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TLRPC.GroupCallParticipant.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TL_phone.groupCallDonor.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TL_phone.TL_groupCallStreamChannel.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_stars.TL_starsGiftOption.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TL_stars.TL_starsGiveawayOption.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TL_stars.TL_starsTopupOption.TLdeserialize(inputSerializedData, i, z);
         }
-        qwb.X(textView, i, nvbVar);
-        textView.setTextSize(1, 14.0f);
-        if (!z) {
-            if (fg6.a0) {
-                i2 = 5;
-            } else {
-                i2 = 3;
-            }
-            textView.setGravity(i2);
-        }
-        if (str != null) {
-            textView.setTypeface(ul.o());
-            textView.setText(str);
-            qwb.h(svb.e7, nvbVar, textView);
-            float f2 = 12.0f;
-            if (fg6.a0) {
-                f = 32.0f;
-            } else {
-                f = 12.0f;
-            }
-            int M = ul.M(f);
-            int M2 = ul.M(11.0f);
-            if (!fg6.a0) {
-                f2 = 32.0f;
-            }
-            textView.setPadding(M, M2, ul.M(f2), ul.M(11.0f));
-            return textView;
-        }
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setPadding(ul.M(14.0f), 0, ul.M(14.0f), 0);
-        return textView;
     }
 }

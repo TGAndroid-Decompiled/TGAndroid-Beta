@@ -1,16 +1,46 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-public abstract class sl1 {
-    public static final Charset a;
+import java.util.Iterator;
+public final class sl1 implements Iterator {
+    public final int a;
+    public boolean b;
+    public int c;
 
-    static {
-        Charset charset = StandardCharsets.US_ASCII;
-        Charset charset2 = StandardCharsets.ISO_8859_1;
-        a = StandardCharsets.UTF_8;
-        Charset charset3 = StandardCharsets.UTF_16BE;
-        Charset charset4 = StandardCharsets.UTF_16LE;
-        Charset charset5 = StandardCharsets.UTF_16;
+    public sl1(char c, char c2) {
+        boolean z;
+        this.a = c2;
+        if (hx5.b(c, c2) <= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.b = z;
+        this.c = z ? c : c2;
+    }
+
+    @Override
+    public final boolean hasNext() {
+        return this.b;
+    }
+
+    @Override
+    public final Object next() {
+        int i = this.c;
+        if (i == this.a) {
+            if (this.b) {
+                this.b = false;
+            } else {
+                pb5.o();
+                return null;
+            }
+        } else {
+            this.c = i + 1;
+        }
+        return Character.valueOf((char) i);
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

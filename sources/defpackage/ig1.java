@@ -1,14 +1,8 @@
 package defpackage;
-public final class ig1 implements fd9, p25 {
-    public final dh1 a;
 
-    @Override
-    public final void e() {
-        this.a.h1();
-    }
+import java.util.concurrent.CancellationException;
+public interface ig1 extends mca {
+    public static final hg1 p = hg1.a;
 
-    @Override
-    public final void j(int i) {
-        this.a.R0(i);
-    }
+    void cancel(CancellationException cancellationException);
 }

@@ -1,29 +1,20 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
+import android.util.Size;
 public final class iv9 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final Object f;
+    public final yw9 a;
+    public final zw9 b;
+    public final ax9 c;
+    public final Size d;
+    public final float e;
+    public final boolean f;
 
-    public iv9(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
-        this.a = i2;
-        this.b = i3;
-        this.c = i4;
-        this.d = i5;
-        this.f = bArr;
-        this.e = i6;
-    }
-
-    public iv9(int i, int i2, int i3, int i4, int i5, ByteBuffer byteBuffer) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = byteBuffer;
+    public iv9(yw9 yw9Var, zw9 zw9Var, ax9 ax9Var, Size size, float f, boolean z) {
+        this.a = yw9Var;
+        this.b = zw9Var;
+        this.c = ax9Var;
+        this.d = size;
+        this.e = f;
+        this.f = z;
     }
 }

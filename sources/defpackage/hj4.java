@@ -1,37 +1,53 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class hj4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final nj4 b;
+import android.graphics.RectF;
+import android.view.View;
+public final class hj4 implements we9, xe9 {
+    public final rj4 a;
 
-    public hj4(nj4 nj4Var, byte b) {
-        this.a = b;
-        this.b = nj4Var;
+    public hj4(rj4 rj4Var) {
+        this.a = rj4Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        nj4 nj4Var = this.b;
-        switch (b) {
-            case 0:
-                if (nj4Var.D0 == animator) {
-                    nj4Var.D0 = null;
-                    return;
+    public final void c(float f, float f2, int i, View view) {
+        mj4 mj4Var;
+        rj4 rj4Var = this.a;
+        if (rj4Var.K.b()) {
+            pj4 pj4Var = (pj4) view;
+            if (rj4Var.n) {
+                if (i != 0) {
+                    int M = bm.M(6.0f);
+                    RectF rectF = pj4Var.f;
+                    float f3 = M;
+                    if (rectF.left - f3 < f && rectF.right + f3 > f) {
+                        rj4Var.K.i(pj4Var.b.a);
+                    }
                 }
-                return;
-            default:
-                nj4Var.W = nj4Var.e0;
-                nj4Var.d0 = nj4Var.h0;
-                nj4Var.a0 = nj4Var.f0;
-                nj4Var.b0 = nj4Var.g0;
-                nj4Var.e0 = -1;
-                nj4Var.f0 = -1;
-                nj4Var.g0 = -1;
-                nj4Var.h0 = -1;
-                return;
+            } else if (i == rj4Var.L && (mj4Var = rj4Var.K) != null) {
+                mj4Var.d();
+            } else {
+                rj4Var.i(pj4Var.b, i);
+            }
         }
+    }
+
+    @Override
+    public final boolean d(int i, View view) {
+        rj4 rj4Var = this.a;
+        if (rj4Var.K.b() && !rj4Var.n && rj4Var.K.f((pj4) view)) {
+            rj4Var.G.i1(true);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean p0(View view) {
+        return false;
+    }
+
+    @Override
+    public final void Q(View view, float f, float f2) {
     }
 }

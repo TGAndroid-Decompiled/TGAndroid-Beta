@@ -1,12 +1,17 @@
 package defpackage;
-public final class dhe {
-    public final Object a;
-    public final Object b;
-    public final Object c;
 
-    public dhe(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class dhe {
+    public static final Charset a;
+    public static final byte[] b;
+
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
     }
 }

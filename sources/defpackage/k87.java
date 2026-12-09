@@ -1,6 +1,9 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public interface k87 {
-    void a(Canvas canvas);
+import android.graphics.Point;
+import android.view.Display;
+public abstract class k87 {
+    public static void a(Display display, Point point) {
+        display.getRealSize(point);
+    }
 }

@@ -1,97 +1,134 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
 import android.view.View;
-public final class as9 extends cr9 implements Drawable.Callback {
-    public final bic Z;
-    public final int a0;
-    public final int b0;
-    public final int c0;
-    public final int d0;
-    public esf e0;
-    public Bitmap f0;
+import org.telegram.tgnet.tl.TL_iv;
+public final class as9 extends ReplacementSpan {
+    public final yr9 a;
+    public final TL_iv.textButton b;
+    public final RectF c = new RectF();
+    public float d;
+    public boolean e;
+    public int f;
+    public View h;
 
-    public as9(gs9 gs9Var, Rect rect, int i, int i2, int i3) {
-        super(gs9Var, rect, i);
-        this.c0 = i2;
-        this.d0 = i3;
-        bic bicVar = new bic();
-        this.Z = bicVar;
-        bicVar.setCallback(this);
-        bicVar.n = fg6.M0(2131743428, null);
-        bicVar.o = fg6.M0(2131743429, null);
-        bicVar.p = fg6.M0(2131743423, null);
-        bicVar.j = new u79(gs9Var, (byte) 21);
-        int i4 = this.c;
-        this.a0 = i4;
-        this.b0 = bicVar.a(i4);
+    public as9(defpackage.bt9 r21, int r22, org.telegram.tgnet.tl.TL_iv.textButton r23, java.lang.Boolean r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.as9.<init>(bt9, int, org.telegram.tgnet.tl.TL_iv$textButton, java.lang.Boolean):void");
     }
 
     @Override
-    public final int J() {
-        Rect rect = this.b;
-        return rect.top + this.b0 + rect.bottom;
-    }
-
-    @Override
-    public final boolean Z(MotionEvent motionEvent) {
-        View view = this.Y;
-        if (view != null) {
-            return this.Z.i.a(view, motionEvent);
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float f2;
+        yr9 yr9Var = this.a;
+        int i7 = yr9Var.a.s;
+        int i8 = 0;
+        if (i7 > 0 && this.f > 0) {
+            i6 = 1;
+        } else {
+            i6 = 0;
         }
-        return false;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        View view = this.Y;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    public final float j0(xd2 xd2Var) {
-        int i;
-        if (xd2Var != null) {
-            gs9 gs9Var = this.a;
-            if (gs9Var.s || gs9Var.u) {
-                i = ul.W1(Math.max(0.0f, Math.min(1.0f, xd2Var.L1)), this.S, this.Q);
-                return i;
+        if (i6 == 0 && i7 > 0 && (charSequence instanceof Spanned)) {
+            ys9[] ys9VarArr = (ys9[]) ((Spanned) charSequence).getSpans(i, i2, ys9.class);
+            int length = ys9VarArr.length;
+            int i9 = 0;
+            while (true) {
+                if (i9 >= length) {
+                    break;
+                } else if ((ys9VarArr[i9].b & 15) == 14) {
+                    i6 = 1;
+                    break;
+                } else {
+                    i9++;
+                }
             }
         }
-        i = this.Q;
-        return i;
+        if (i6 != 0) {
+            f2 = (i3 + i5) / 2.0f;
+        } else {
+            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
+        }
+        canvas.save();
+        if (!yr9Var.s) {
+            i8 = bm.M(1.0f);
+        }
+        int round = Math.round(f + i8);
+        int ceil = (int) Math.ceil((f2 - (yr9Var.d() / 2.0f)) + (i6 ^ 1));
+        float f3 = round;
+        float f4 = ceil;
+        this.c.set(f3, f4, round + yr9Var.e, yr9Var.d() + ceil);
+        canvas.translate(f3, f4);
+        yr9Var.b(canvas);
+        canvas.restore();
     }
 
-    public final float k0(xd2 xd2Var) {
-        if (xd2Var != null) {
-            gs9 gs9Var = this.a;
-            if (gs9Var.s || gs9Var.u) {
-                return ul.T1(this.R, this.P, Math.max(0.0f, Math.min(1.0f, xd2Var.L1)));
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        boolean z;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8 = 0;
+        if (this.e && fontMetricsInt != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            i3 = fontMetricsInt.top;
+            i4 = fontMetricsInt.ascent;
+            i5 = fontMetricsInt.descent;
+            i6 = fontMetricsInt.bottom;
+            i7 = fontMetricsInt.leading;
+        } else {
+            i3 = 0;
+            i4 = 0;
+            i5 = 0;
+            i6 = 0;
+            i7 = 0;
+        }
+        int M = bm.M(8.0f);
+        int M2 = bm.M(10.0f);
+        yr9 yr9Var = this.a;
+        if (fontMetricsInt != null && yr9Var.s) {
+            float f = this.d;
+            int i9 = (int) (((-M2) - M) * f);
+            fontMetricsInt.top = i9;
+            int i10 = (int) ((M2 - M) * f);
+            fontMetricsInt.bottom = i10;
+            fontMetricsInt.ascent = i9;
+            fontMetricsInt.descent = i10;
+            fontMetricsInt.leading = 0;
+        }
+        if (z) {
+            fontMetricsInt.top = i3;
+            fontMetricsInt.ascent = i4;
+            fontMetricsInt.descent = i5;
+            fontMetricsInt.bottom = i6;
+            fontMetricsInt.leading = i7;
+            int i11 = this.f;
+            int i12 = i5 - i4;
+            if (i11 > i12) {
+                int i13 = i11 - i12;
+                int i14 = (i13 + 1) / 2;
+                int i15 = i4 - i14;
+                fontMetricsInt.ascent = i15;
+                fontMetricsInt.descent = i5 + (i13 - i14);
+                fontMetricsInt.top = Math.min(i3, i15);
+                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
             }
         }
-        return this.P;
-    }
-
-    @Override
-    public final void r(Canvas canvas) {
-        Rect rect = this.b;
-        int i = rect.left;
-        int i2 = rect.top;
-        bic bicVar = this.Z;
-        bicVar.setBounds(i, i2, this.a0 + i, this.b0 + i2);
-        bicVar.draw(canvas);
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        int i16 = yr9Var.e;
+        if (!yr9Var.s) {
+            i8 = bm.M(1.0f) << 1;
+        }
+        return i16 + i8;
     }
 }

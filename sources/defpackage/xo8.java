@@ -1,61 +1,104 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class xo8 implements Runnable {
-    public final byte a = 1;
-    public final fp8 b;
-    public final boolean c;
-    public final TLRPC.PollAnswer d;
-    public final e e;
-    public final ArrayList f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+public final class xo8 extends mp8 implements ab4 {
+    public final nn0 d;
+    public final int[] e;
+    public final Drawable f;
+    public final TextPaint h;
+    public StaticLayout n;
+    public int r;
+    public int s;
 
-    public xo8(fp8 fp8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
-        this.b = fp8Var;
-        this.c = z;
-        this.d = pollAnswer;
-        this.e = eVar;
-        this.f = arrayList;
+    public xo8(Context context, iwb iwbVar) {
+        super(iwbVar);
+        this.d = new nn0(0, this, t63.h, 320L, false);
+        this.e = new int[]{16842910, 16842919};
+        this.f = k10.e(context, 2131232514);
+        this.h = new TextPaint(nwb.P2);
+        int w0 = nwb.w0(nwb.i6, iwbVar);
+        if (this.b != w0) {
+            nwb.H1(this.a, w0, false);
+            this.b = w0;
+        }
+        b();
+        c();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.f;
-        e eVar = this.e;
-        TLRPC.PollAnswer pollAnswer = this.d;
-        boolean z = this.c;
-        fp8 fp8Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    eVar.getSendMessagesHelper().v0(fp8Var.I, null, null);
-                } else {
-                    arrayList.remove(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(fp8Var.I, arrayList, null);
-                }
-                fp8Var.b(true);
-                return;
-            default:
-                if (!z) {
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(fp8Var.I, arrayList2, null);
-                } else {
-                    arrayList.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(fp8Var.I, arrayList, null);
-                }
-                fp8Var.b(true);
-                return;
+    public final void a(int i) {
+        this.a.setAlpha(i);
+        b();
+        c();
+    }
+
+    public final void b() {
+        Drawable drawable = this.f;
+        drawable.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void c() {
+        TextPaint textPaint = this.h;
+        textPaint.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void d(boolean z, boolean z2) {
+        this.d.a(z, z2);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        this.a.draw(canvas);
+        mt3.b(canvas, this.f, 1.0f - this.d.e);
+        if (this.n != null) {
+            canvas.save();
+            canvas.translate(bm.M(44.0f) + bounds.left, bm.M(13.66f) + bounds.top);
+            this.n.draw(canvas);
+            canvas.restore();
         }
     }
 
-    public xo8(fp8 fp8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
-        this.b = fp8Var;
-        this.c = z;
-        this.e = eVar;
-        this.f = arrayList;
-        this.d = pollAnswer;
+    public final void e(int i) {
+        if (this.s != i) {
+            this.s = i;
+            this.h.setColor(i);
+            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+            c();
+        }
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        float exactCenterY = rect.exactCenterY();
+        float M = bm.M(22.33f) + rect.left;
+        bm.M(27.0f);
+        mt3.d(this.f, M, exactCenterY, 17);
+        int width = rect.width() - bm.M(56.0f);
+        if (this.n != null && this.r == width) {
+            return;
+        }
+        this.r = width;
+        this.n = new StaticLayout(kh6.M0(2131746850, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+    }
+
+    @Override
+    public final void t(int i, float f, float f2, bb4 bb4Var) {
+        b();
+        c();
+        invalidateSelf();
+    }
+
+    @Override
+    public final void D(float f, int i) {
     }
 }

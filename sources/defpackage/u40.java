@@ -1,48 +1,33 @@
 package defpackage;
+public final class u40 implements Runnable {
+    public final byte a;
+    public final jj2 b;
+    public final dl5 c;
 
-import j$.util.Objects;
-public final class u40 {
-    public final or4 a;
-    public final us5 b;
-    public final uzb c;
-    public final j47 d;
-
-    public u40(zfa zfaVar) {
-        this.a = (or4) zfaVar.a;
-        this.b = (us5) zfaVar.b;
-        this.c = (uzb) zfaVar.c;
-        this.d = (j47) zfaVar.d;
+    public u40(jj2 jj2Var, dl5 dl5Var, byte b) {
+        this.a = b;
+        this.b = jj2Var;
+        this.c = dl5Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof u40) {
-                u40 u40Var = (u40) obj;
-                if (this.a.equals(u40Var.a) && Objects.equals(this.b, u40Var.b) && this.c.equals(u40Var.c) && Objects.equals(this.d, u40Var.d)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        dl5 dl5Var = this.c;
+        jj2 jj2Var = this.b;
+        switch (b) {
+            case 0:
+                String str = wkc.a;
+                nc3 nc3Var = ((w84) ((w40) jj2Var.c)).a.s;
+                ok U = nc3Var.U();
+                nc3Var.V(U, 1032, new mc3(U, dl5Var, (byte) 7));
+                return;
+            default:
+                String str2 = wkc.a;
+                nc3 nc3Var2 = ((w84) ((w40) jj2Var.c)).a.s;
+                ok U2 = nc3Var2.U();
+                nc3Var2.V(U2, 1031, new jc3(U2, dl5Var, (byte) 20));
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2 = this.a.hashCode() * 961;
-        int i = 0;
-        us5 us5Var = this.b;
-        if (us5Var == null) {
-            hashCode = 0;
-        } else {
-            hashCode = us5Var.hashCode();
-        }
-        int hashCode3 = (this.c.hashCode() + ((hashCode2 + hashCode) * 31)) * 31;
-        j47 j47Var = this.d;
-        if (j47Var != null) {
-            i = j47Var.hashCode();
-        }
-        return hashCode3 + i;
     }
 }

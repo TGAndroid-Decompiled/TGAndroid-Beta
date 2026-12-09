@@ -1,78 +1,47 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class ed5 implements hs5 {
-    public float a;
-    public TLRPC.FileLocation b;
-    public TLRPC.FileLocation c;
-    public sr5 d;
-    public final long e;
-    public final td5 f;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class ed5 implements TextWatcher {
+    public final xe5 a;
 
-    public ed5(td5 td5Var, long j) {
-        this.f = td5Var;
-        this.e = j;
+    public ed5(xe5 xe5Var) {
+        this.a = xe5Var;
     }
 
     @Override
-    public final void I(float f) {
-        this.f.h1.O(this.d, f);
-        a(f);
-    }
-
-    @Override
-    public final void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
-        ul.e3(new fj1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize, (byte) 3));
-    }
-
-    public final void a(float f) {
-        this.a = f;
-        bd5 bd5Var = this.f.F1;
-        if (bd5Var != null) {
-            for (int i = 0; i < bd5Var.getChildCount(); i++) {
-                View childAt = bd5Var.getChildAt(i);
-                if (childAt instanceof ig5) {
-                    ig5 ig5Var = (ig5) childAt;
-                    if (ig5Var.c()) {
-                        eg5 eg5Var = ig5Var.y;
-                        eg5Var.setProgress(f);
-                        if (f < 1.0f) {
-                            ul.V3(eg5Var, true, 1.0f, true, true);
-                        } else {
-                            ul.V3(eg5Var, false, 1.0f, true, true);
-                        }
-                    }
-                }
-            }
+    public final void afterTextChanged(Editable editable) {
+        String str;
+        int i;
+        xe5 xe5Var = this.a;
+        io ioVar = xe5Var.B1;
+        xe5Var.l5.a(TextUtils.isEmpty(editable), true);
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        int i2 = xe5Var.S1;
+        if (codePointCount + 25 > i2) {
+            str = String.valueOf(i2 - codePointCount);
+        } else {
+            str = null;
+        }
+        ioVar.a();
+        ioVar.setText(str);
+        if (codePointCount >= i2) {
+            i = -1280137;
+        } else {
+            i = -1;
+        }
+        ioVar.setTextColor(i);
+        if (codePointCount > i2) {
+            gy0.APP_ERROR.a();
         }
     }
 
     @Override
-    public final boolean e() {
-        return true;
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
     @Override
-    public final xj8 getCloseIntoObject() {
-        return null;
-    }
-
-    @Override
-    public final String getInitialSearchString() {
-        return null;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
-    }
-
-    @Override
-    public final void U() {
-    }
-
-    @Override
-    public final void P(boolean z, boolean z2) {
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

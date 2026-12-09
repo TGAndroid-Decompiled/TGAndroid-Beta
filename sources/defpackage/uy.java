@@ -1,40 +1,64 @@
 package defpackage;
 
-import android.os.Build;
-public final class uy extends ibd {
-    public final byte J;
-    public final Object K;
+import org.telegram.tgnet.ConnectionsManager;
+public final class uy implements ewa {
+    public final byte a = 2;
+    public final long b;
+    public final int c;
+    public final byte d;
 
-    public uy(Object obj, Runnable runnable, byte b) {
-        super(runnable);
-        this.J = b;
-        this.K = obj;
+    public uy(int i, long j, int i2) {
+        this.c = i;
+        this.b = j;
+        this.d = i2;
     }
 
-    @Override
-    public final zad b(zad zadVar) {
-        pad ladVar;
-        byte b = this.J;
-        Object obj = this.K;
-        switch (b) {
-            case 0:
-                if (zadVar != null && !((cz) obj).i(zadVar)) {
-                    int i = Build.VERSION.SDK_INT;
-                    if (i >= 34) {
-                        ladVar = new oad(zadVar);
-                    } else if (i >= 30) {
-                        ladVar = new nad(zadVar);
-                    } else if (i >= 29) {
-                        ladVar = new mad(zadVar);
-                    } else {
-                        ladVar = new lad(zadVar);
-                    }
-                    ladVar.c(8, uu5.e);
-                    return ladVar.b();
-                }
-                return zadVar;
-            default:
-                return ((gw1) obj).Q6(zadVar);
+    public final boolean a(int i, int i2) {
+        byte b = this.d;
+        if (b != 1) {
+            if ((b == 2 || b == 3) && ConnectionsManager.getInstance(i).getCurrentTime() >= this.b) {
+                return false;
+            }
+        } else if (this.c >= i2) {
+            return false;
         }
+        return true;
+    }
+
+    public final int b() {
+        byte b = this.d;
+        if (b != 2) {
+            if (b != 3) {
+                return 14;
+            }
+            return 16;
+        }
+        return 15;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
+                sb.append(wkc.f0(this.c));
+                sb.append(", size=");
+                sb.append(this.b);
+                sb.append(", minHeaderSize=");
+                return op9.l(sb, this.d, "}");
+            default:
+                return super.toString();
+        }
+    }
+
+    public uy(long j, int i, int i2) {
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+    }
+
+    public uy(int i, int i2, long j) {
+        this.d = i;
+        this.b = j;
+        this.c = i2;
     }
 }

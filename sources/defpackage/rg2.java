@@ -1,29 +1,19 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-public final class rg2 implements Runnable {
+public final class rg2 implements zkc {
     public final byte a;
-    public final long b;
-    public final Bitmap c;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
 
-    public rg2(long j, Bitmap bitmap, byte b) {
+    public rg2(Object obj, Object obj2, boolean z, byte b) {
         this.a = b;
-        this.b = j;
-        this.c = bitmap;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Bitmap bitmap = this.c;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                qbf.d(qbf.c(j), bitmap);
-                return;
-            default:
-                qbf.d("thumb_" + j, bitmap);
-                return;
-        }
+    public final void a(java.lang.Object r12, java.lang.Object r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rg2.a(java.lang.Object, java.lang.Object):void");
     }
 }

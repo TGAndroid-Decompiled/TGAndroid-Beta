@@ -1,20 +1,35 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import org.xmlpull.v1.XmlPullParser;
-public abstract class or2 {
-    public static Drawable a(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        return Drawable.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
+import java.util.Comparator;
+public final class or2 extends pr2 {
+    public final int d;
+
+    public or2(int i) {
+        this.d = i;
     }
 
-    public static int b(TypedArray typedArray) {
-        return typedArray.getChangingConfigurations();
+    @Override
+    public final int e() {
+        return this.d;
     }
 
-    public static void c(Drawable drawable, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        drawable.inflate(resources, xmlPullParser, attributeSet, theme);
+    @Override
+    public final pr2 a(int i, int i2) {
+        return this;
+    }
+
+    @Override
+    public final pr2 c(boolean z, boolean z2) {
+        return this;
+    }
+
+    @Override
+    public final pr2 d(boolean z, boolean z2) {
+        return this;
+    }
+
+    @Override
+    public final pr2 b(Object obj, Object obj2, Comparator comparator) {
+        return this;
     }
 }

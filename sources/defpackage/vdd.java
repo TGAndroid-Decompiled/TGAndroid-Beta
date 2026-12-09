@@ -1,36 +1,36 @@
 package defpackage;
+public final class vdd {
+    public final byte a;
+    public final long b;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public abstract class vdd implements Runnable {
-    private final TaskCompletionSource a;
-
-    public vdd() {
-        this.a = null;
+    public vdd(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    public void a(Exception exc) {
-        TaskCompletionSource taskCompletionSource = this.a;
-        if (taskCompletionSource != null) {
-            taskCompletionSource.trySetException(exc);
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof vdd) {
+                vdd vddVar = (vdd) obj;
+                if (this.a == vddVar.a && this.b == vddVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    public abstract void b();
-
-    public final TaskCompletionSource c() {
-        return this.a;
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
-    @Override
-    public final void run() {
-        try {
-            b();
-        } catch (Exception e) {
-            a(e);
-        }
-    }
-
-    public vdd(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return j07.p(sb, this.b, "}");
     }
 }

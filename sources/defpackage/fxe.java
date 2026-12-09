@@ -1,18 +1,19 @@
 package defpackage;
-public enum fxe {
-    BROADCAST_ACTION_UNSPECIFIED(0),
-    PURCHASES_UPDATED_ACTION(1),
-    LOCAL_PURCHASES_UPDATED_ACTION(2),
-    ALTERNATIVE_BILLING_ACTION(3);
-    
-    public final byte a;
 
-    fxe(int i) {
-        this.a = i;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public abstract class fxe {
+    public abstract void b();
+
+    public abstract void c(Canvas canvas);
+
+    public boolean d() {
+        return false;
     }
 
-    @Override
-    public final String toString() {
-        return Integer.toString(this.a);
+    public abstract void e(float f);
+
+    public void a(Rect rect, RectF rectF) {
     }
 }

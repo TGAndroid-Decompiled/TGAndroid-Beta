@@ -1,3 +1,4 @@
 package defpackage;
-public interface d1f {
+public final class d1f {
+    public final a0f a;
 }

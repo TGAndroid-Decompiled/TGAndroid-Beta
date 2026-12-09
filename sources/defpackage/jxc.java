@@ -1,125 +1,226 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestTimeDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.c;
-public final class jxc implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.PowerManager;
+import android.os.SystemClock;
+import android.os.WorkSource;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class jxc {
+    public static volatile ScheduledExecutorService n;
+    public static final Object o = new Object();
+    public final Object a;
+    public final PowerManager.WakeLock b;
+    public int c;
+    public ScheduledFuture d;
+    public long e;
+    public final HashSet f;
+    public boolean g;
+    public fpd h;
+    public final yje i;
+    public final String j;
+    public final HashMap k;
+    public final AtomicInteger l;
+    public final ScheduledExecutorService m;
 
-    public jxc(c cVar, boolean[] zArr, c8 c8Var, jxc jxcVar) {
-        this.a = (byte) 1;
-        this.b = cVar;
-        this.c = zArr;
-        this.d = c8Var;
-        this.e = jxcVar;
+    public jxc(Context context) {
+        String packageName = context.getPackageName();
+        this.a = new Object();
+        this.c = 0;
+        this.f = new HashSet();
+        this.g = true;
+        this.i = yje.a;
+        this.k = new HashMap();
+        this.l = new AtomicInteger(0);
+        o5f.g("wake:com.google.firebase.iid.WakeLockHolder", "WakeLock: wakeLockName must not be empty");
+        context.getApplicationContext();
+        WorkSource workSource = null;
+        this.h = null;
+        if (!"com.google.android.gms".equals(context.getPackageName())) {
+            this.j = "*gcore*:wake:com.google.firebase.iid.WakeLockHolder";
+        } else {
+            this.j = "wake:com.google.firebase.iid.WakeLockHolder";
+        }
+        PowerManager powerManager = (PowerManager) context.getSystemService("power");
+        if (powerManager != null) {
+            this.b = powerManager.newWakeLock(1, "wake:com.google.firebase.iid.WakeLockHolder");
+            if (mcd.b(context)) {
+                int i = qlb.a;
+                packageName = (packageName == null || packageName.trim().isEmpty()) ? context.getPackageName() : packageName;
+                if (context.getPackageManager() != null && packageName != null) {
+                    try {
+                        ApplicationInfo applicationInfo = ncd.a(context).a.getPackageManager().getApplicationInfo(packageName, 0);
+                        if (applicationInfo == null) {
+                            Log.e("WorkSourceUtil", "Could not get applicationInfo from package: ".concat(packageName));
+                        } else {
+                            int i2 = applicationInfo.uid;
+                            workSource = new WorkSource();
+                            mcd.a(workSource, i2, packageName);
+                        }
+                    } catch (PackageManager.NameNotFoundException unused) {
+                        Log.e("WorkSourceUtil", "Could not find package: ".concat(packageName));
+                    }
+                }
+                if (workSource != null) {
+                    try {
+                        this.b.setWorkSource(workSource);
+                    } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
+                        Log.wtf("WakeLock", e.toString());
+                    }
+                }
+            }
+            ScheduledExecutorService scheduledExecutorService = n;
+            if (scheduledExecutorService == null) {
+                synchronized (o) {
+                    scheduledExecutorService = n;
+                    if (scheduledExecutorService == null) {
+                        scheduledExecutorService = Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(1));
+                        n = scheduledExecutorService;
+                    }
+                }
+            }
+            this.m = scheduledExecutorService;
+            return;
+        }
+        StringBuilder sb = new StringBuilder(29);
+        sb.append((CharSequence) "expected a non-null reference", 0, 29);
+        throw new RuntimeException(sb.toString());
     }
 
-    @Override
-    public final void run() {
-        j3d g;
-        Object putIfAbsent;
-        String str;
-        TLRPC.TL_wallPaper tL_wallPaper;
-        TLRPC.Document document;
-        switch (this.a) {
-            case 0:
-                ((wyc) this.c).G0((LinearLayout) this.d, (c) this.b, (sy5) this.e);
-                return;
-            case 1:
-                boolean[] zArr = (boolean[]) this.c;
-                c8 c8Var = (c8) this.d;
-                jxc jxcVar = (jxc) this.e;
-                v63 v63Var = ((c) this.b).h;
-                if (v63Var.f() != null && !zArr[0]) {
-                    c8Var.setSubtext(v63Var.i());
-                    jxcVar.run();
-                    zArr[0] = true;
-                    return;
+    public final void a() {
+        this.l.incrementAndGet();
+        synchronized (this.a) {
+            if (!b()) {
+                this.h = fpd.a;
+                this.b.acquire();
+                this.i.getClass();
+                SystemClock.elapsedRealtime();
+            }
+            this.c++;
+            zud zudVar = (zud) this.k.get(null);
+            zud zudVar2 = zudVar;
+            if (zudVar == null) {
+                Object obj = new Object();
+                this.k.put(null, obj);
+                zudVar2 = obj;
+            }
+            zudVar2.a++;
+            this.i.getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = Long.MAX_VALUE;
+            if (Long.MAX_VALUE - elapsedRealtime > 60000) {
+                j = elapsedRealtime + 60000;
+            }
+            if (j > this.e) {
+                this.e = j;
+                ScheduledFuture scheduledFuture = this.d;
+                if (scheduledFuture != null) {
+                    scheduledFuture.cancel(false);
                 }
-                return;
-            case 2:
-                ((WalletEngine2) this.c).lambda$signMessage$13((fkc) this.d, (String) this.b, (String) this.e);
-                return;
-            case 3:
-                ((WalletEngine2) this.c).lambda$decryptTransactionComment$48((String) this.d, (byte[]) this.b, (fkc) this.e);
-                return;
-            case 4:
-                ((WalletEngine2) this.c).lambda$prepareRotateKey$38((byte[]) this.d, (String) this.b, (jkc) this.e);
-                return;
-            case 5:
-                WalletEngine2.lambda$emulateSend$18((AtomicBoolean) this.c, (fkc) this.d, (TL_wallet.walletTransaction) this.b, (String) this.e);
-                return;
-            case 6:
-                v3d v3dVar = (v3d) this.c;
-                ym5 ym5Var = (ym5) this.b;
-                u3d u3dVar = (u3d) this.e;
-                ConcurrentHashMap concurrentHashMap = x3d.a;
-                if ("fqv01SQemVIBAAAApND8LDRUhRU".equals((String) this.d)) {
-                    g = x3d.c();
-                } else {
-                    String a = ym5Var.a();
-                    ConcurrentHashMap concurrentHashMap2 = x3d.a;
-                    Object obj = concurrentHashMap2.get(a);
-                    if (obj == null && (putIfAbsent = concurrentHashMap2.putIfAbsent(a, (obj = new Object()))) != null) {
-                        obj = putIfAbsent;
-                    }
-                    synchronized (obj) {
-                        g = x3d.g(x3d.b(ym5Var));
-                    }
-                }
-                ul.e3(new t3d(v3dVar, g, u3dVar));
-                return;
-            case 7:
-                v3d v3dVar2 = (v3d) this.c;
-                TLObject tLObject = (TLObject) this.d;
-                u3d u3dVar2 = (u3d) this.b;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
-                if ((tLObject instanceof TLRPC.TL_wallPaper) && (document = (tL_wallPaper = (TLRPC.TL_wallPaper) tLObject).document) != null) {
-                    u3dVar2.e = document;
-                    u3dVar2.f = tL_wallPaper;
-                    v3dVar2.c(u3dVar2);
-                    return;
-                }
-                if (tL_error != null) {
-                    String str2 = u3dVar2.b;
-                    boolean isTestBackend = ConnectionsManager.getInstance(v3dVar2.a).isTestBackend();
-                    Context context = a.b;
-                    if (isTestBackend) {
-                        str = "wallpaper_patterns_test";
-                    } else {
-                        str = "wallpaper_patterns";
-                    }
-                    context.getSharedPreferences(str, 0).edit().putLong(f10.i("rejected_", str2), System.currentTimeMillis()).apply();
-                }
-                v3dVar2.a(u3dVar2, null);
-                return;
-            default:
-                z6d z6dVar = (z6d) this.c;
-                ((ArrayDeque) z6dVar.b).addLast(new y6d((gf1) this.d, (k49) this.b, (RequestTimeDelegate) this.e));
-                z6dVar.L();
-                return;
+                this.d = this.m.schedule(new fsa(this, (byte) 26), 60000L, TimeUnit.MILLISECONDS);
+            }
         }
     }
 
-    public jxc(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = obj3;
-        this.e = obj4;
+    public final boolean b() {
+        boolean z;
+        synchronized (this.a) {
+            if (this.c > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+        }
+        return z;
+    }
+
+    public final void c() {
+        if (this.l.decrementAndGet() < 0) {
+            Log.e("WakeLock", String.valueOf(this.j).concat(" release without a matched acquire!"));
+        }
+        synchronized (this.a) {
+            if (this.k.containsKey(null)) {
+                zud zudVar = (zud) this.k.get(null);
+                if (zudVar != null) {
+                    int i = zudVar.a - 1;
+                    zudVar.a = i;
+                    if (i == 0) {
+                        this.k.remove(null);
+                    }
+                }
+            } else {
+                Log.w("WakeLock", String.valueOf(this.j).concat(" counter does not exist"));
+            }
+            e();
+        }
+    }
+
+    public final void d() {
+        HashSet hashSet = this.f;
+        if (!hashSet.isEmpty()) {
+            ArrayList arrayList = new ArrayList(hashSet);
+            hashSet.clear();
+            if (arrayList.size() <= 0) {
+                return;
+            }
+            arrayList.get(0).getClass();
+            ffc.d();
+        }
+    }
+
+    public final void e() {
+        synchronized (this.a) {
+            if (!b()) {
+                return;
+            }
+            if (this.g) {
+                int i = this.c - 1;
+                this.c = i;
+                if (i > 0) {
+                    return;
+                }
+            } else {
+                this.c = 0;
+            }
+            d();
+            for (zud zudVar : this.k.values()) {
+                zudVar.a = 0;
+            }
+            this.k.clear();
+            ScheduledFuture scheduledFuture = this.d;
+            if (scheduledFuture != null) {
+                scheduledFuture.cancel(false);
+                this.d = null;
+                this.e = 0L;
+            }
+            if (this.b.isHeld()) {
+                try {
+                    this.b.release();
+                    if (this.h != null) {
+                        this.h = null;
+                    }
+                } catch (RuntimeException e) {
+                    if (e.getClass().equals(RuntimeException.class)) {
+                        Log.e("WakeLock", String.valueOf(this.j).concat(" failed to release!"), e);
+                        if (this.h != null) {
+                            this.h = null;
+                        }
+                    } else {
+                        throw e;
+                    }
+                }
+            } else {
+                Log.e("WakeLock", String.valueOf(this.j).concat(" should be held!"));
+            }
+        }
     }
 }

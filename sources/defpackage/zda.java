@@ -1,30 +1,27 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class zda implements Runnable {
-    public final byte a = 0;
-    public final vea b;
-    public final boolean c;
-    public final TLRPC.TL_error d;
-    public final TLRPC.Message e;
-    public final TLObject f;
-    public final k97 h;
-    public final HashMap n;
-    public final String r;
-    public final TLObject s;
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final boolean e;
+    public final zu7 f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public zda(vea veaVar, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, k97 k97Var, String str, HashMap hashMap, boolean z, TLObject tLObject2) {
-        this.b = veaVar;
-        this.d = tL_error;
-        this.e = message;
-        this.f = tLObject;
-        this.h = k97Var;
-        this.r = str;
-        this.n = hashMap;
-        this.c = z;
-        this.s = tLObject2;
+    public zda(qfa qfaVar, int i, TLRPC.Message message, int i2, int i3, TLRPC.Message message2, pa7 pa7Var, int i4) {
+        this.a = (byte) 0;
+        this.f = qfaVar;
+        this.b = i;
+        this.h = message;
+        this.d = i2;
+        this.e = i3;
+        this.n = message2;
+        this.r = pa7Var;
+        this.c = i4;
     }
 
     @Override
@@ -32,15 +29,15 @@ public final class zda implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.zda.run():void");
     }
 
-    public zda(vea veaVar, boolean z, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, k97 k97Var, HashMap hashMap, String str, TLObject tLObject2) {
-        this.b = veaVar;
-        this.c = z;
-        this.d = tL_error;
-        this.e = message;
-        this.f = tLObject;
-        this.h = k97Var;
-        this.n = hashMap;
-        this.r = str;
-        this.s = tLObject2;
+    public zda(gkb gkbVar, kjb kjbVar, int i, int i2, pgb pgbVar, boolean z, boolean z2, Runnable runnable, byte b) {
+        this.a = b;
+        this.f = gkbVar;
+        this.h = kjbVar;
+        this.b = i;
+        this.c = i2;
+        this.n = pgbVar;
+        this.d = z;
+        this.e = z2;
+        this.r = runnable;
     }
 }

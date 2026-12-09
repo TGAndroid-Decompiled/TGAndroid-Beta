@@ -1,37 +1,26 @@
 package defpackage;
-public enum a4c extends m4c {
+public enum a4c extends g5c {
     public a4c() {
-        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
+        super("SelfClosingStartTag", 41);
     }
 
     @Override
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        char d = pl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    h2c h2cVar = m4c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            w1cVar.m(this);
-                            w1cVar.c = m4c.D0;
-                            return;
-                        }
-                        w1cVar.l(this);
-                        w1cVar.j();
-                        w1cVar.c = h2cVar;
-                        return;
-                    }
-                    w1cVar.j();
-                    w1cVar.c = h2cVar;
-                    return;
-                }
-                w1cVar.m(this);
-                w1cVar.c = m4c.B0;
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        char d = ul1Var.d();
+        b3c b3cVar = g5c.a;
+        if (d != '>') {
+            if (d != 65535) {
+                q2cVar.m(this);
+                ul1Var.q();
+                q2cVar.c = g5c.X;
                 return;
             }
-            w1cVar.m(this);
-            w1cVar.c = m4c.A0;
+            q2cVar.l(this);
+            q2cVar.c = b3cVar;
+            return;
         }
+        q2cVar.i.l = true;
+        q2cVar.k();
+        q2cVar.c = b3cVar;
     }
 }

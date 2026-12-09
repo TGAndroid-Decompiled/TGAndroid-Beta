@@ -1,38 +1,11 @@
 package defpackage;
-public enum j3c extends m4c {
+public enum j3c extends g5c {
     public j3c() {
-        super("CommentStart", 44);
+        super("ScriptDataEscapedEndTagName", 26);
     }
 
     @Override
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        m1c m1cVar = w1cVar.n;
-        char d = pl1Var.d();
-        l3c l3cVar = m4c.k0;
-        if (d != 0) {
-            if (d != '-') {
-                h2c h2cVar = m4c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        m1cVar.e.append(d);
-                        w1cVar.c = l3cVar;
-                        return;
-                    }
-                    w1cVar.l(this);
-                    w1cVar.i();
-                    w1cVar.c = h2cVar;
-                    return;
-                }
-                w1cVar.m(this);
-                w1cVar.i();
-                w1cVar.c = h2cVar;
-                return;
-            }
-            w1cVar.c = m4c.j0;
-            return;
-        }
-        w1cVar.m(this);
-        m1cVar.e.append((char) 65533);
-        w1cVar.c = l3cVar;
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        g5c.b(q2cVar, ul1Var, g5c.L);
     }
 }

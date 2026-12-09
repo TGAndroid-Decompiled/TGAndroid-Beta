@@ -1,36 +1,75 @@
 package defpackage;
 
-import android.content.ComponentName;
+import android.content.IntentFilter;
+import android.os.Bundle;
+import android.os.Parcelable;
 import java.util.ArrayList;
+import java.util.HashSet;
 public final class w07 {
-    public final p07 a;
-    public final ArrayList b = new ArrayList();
-    public final boolean c;
-    public final xu4 d;
-    public jr4 e;
+    public final Bundle a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final HashSet d;
 
-    public w07(p07 p07Var, boolean z) {
-        this.a = p07Var;
-        this.d = (xu4) p07Var.d;
-        this.c = z;
-    }
-
-    public final x07 a(String str) {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            x07 x07Var = (x07) obj;
-            if (x07Var.b.equals(str)) {
-                return x07Var;
+    public w07(String str, String str2) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        Bundle bundle = new Bundle();
+        this.a = bundle;
+        if (str != null) {
+            bundle.putString("id", str);
+            if (str2 != null) {
+                bundle.putString("name", str2);
+                return;
+            } else {
+                c9d.i("name must not be null");
+                throw null;
             }
         }
-        return null;
+        c9d.i("id must not be null");
+        throw null;
     }
 
-    public final String toString() {
-        return "MediaRouter.RouteProviderInfo{ packageName=" + ((ComponentName) this.d.b).getPackageName() + " }";
+    public final void a(ArrayList arrayList) {
+        if (arrayList != null) {
+            if (!arrayList.isEmpty()) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    IntentFilter intentFilter = (IntentFilter) obj;
+                    if (intentFilter != null) {
+                        ArrayList arrayList2 = this.c;
+                        if (!arrayList2.contains(intentFilter)) {
+                            arrayList2.add(intentFilter);
+                        }
+                    }
+                }
+                return;
+            }
+            return;
+        }
+        jh6.j("filters must not be null");
+    }
+
+    public final x07 b() {
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.c);
+        Bundle bundle = this.a;
+        bundle.putParcelableArrayList("controlFilters", arrayList);
+        bundle.putStringArrayList("groupMemberIds", new ArrayList<>(this.b));
+        bundle.putStringArrayList("allowedPackages", new ArrayList<>(this.d));
+        return new x07(bundle);
+    }
+
+    public w07(x07 x07Var) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        this.a = new Bundle(x07Var.a);
+        this.b = x07Var.c();
+        this.c = x07Var.b();
+        this.d = x07Var.a();
     }
 }

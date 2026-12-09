@@ -1,46 +1,30 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class aoa extends ue9 {
-    public final qna a;
-    public final rna b;
-    public final oqa c;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+public final class aoa implements vd, kl7 {
+    public final kra a;
+    public final TL_stories.StoryItem b;
 
-    public aoa(oqa oqaVar, qna qnaVar, rna rnaVar) {
-        this.c = oqaVar;
-        this.a = qnaVar;
-        this.b = rnaVar;
+    public aoa(kra kraVar, TL_stories.StoryItem storyItem) {
+        this.a = kraVar;
+        this.b = storyItem;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        boolean z;
-        if (i != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c.e1 = z;
+    public final void a(String str) {
+        this.a.C0(this.b, str);
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3;
-        int i4;
-        oqa oqaVar = this.c;
-        dqa[] dqaVarArr = oqaVar.w1;
-        rna rnaVar = this.b;
-        qna qnaVar = this.a;
-        oqaVar.A(qnaVar, (ce9) recyclerView, rnaVar);
-        if (i2 != 0 && ((i4 = oqaVar.n0[0].F) == 0 || i4 == 5)) {
-            dqaVarArr[0].a.isEmpty();
-        }
-        if (i2 != 0 && ((i3 = qnaVar.F) == 0 || oqa.m0(i3))) {
-            oqa.q1(qnaVar, dqaVarArr, true);
-        }
-        qnaVar.h.Q0(true);
-        if (qnaVar.G != null) {
-            qnaVar.invalidate();
-        }
+    public final void m(de deVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        kra kraVar = this.a;
+        e eVar = kraVar.y1;
+        eVar.getMessagesController().O1().r(arrayList, kraVar.m1);
+        m41.b0(eVar).Q(2131624053, 36, kh6.G(1, "StoriesDeleted", new Object[0])).j();
+        kraVar.F(false);
     }
 }

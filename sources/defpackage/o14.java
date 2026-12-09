@@ -1,67 +1,75 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-public final class o14 implements Runnable {
-    public final byte a;
-    public final w44 b;
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import android.widget.EditText;
+public final class o14 implements TextWatcher {
+    public final EditText a;
+    public n14 b;
+    public boolean c = true;
 
-    public o14(w44 w44Var, byte b) {
-        this.a = b;
-        this.b = w44Var;
+    public o14(EditText editText) {
+        this.a = editText;
+    }
+
+    public static void a(EditText editText, int i) {
+        int length;
+        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
+            Editable editableText = editText.getEditableText();
+            int selectionStart = Selection.getSelectionStart(editableText);
+            int selectionEnd = Selection.getSelectionEnd(editableText);
+            tz3 a = tz3.a();
+            if (editableText == null) {
+                length = 0;
+            } else {
+                a.getClass();
+                length = editableText.length();
+            }
+            a.e(0, length, editableText);
+            if (selectionStart >= 0) {
+                if (selectionEnd >= 0) {
+                    Selection.setSelection(editableText, selectionStart, selectionEnd);
+                } else {
+                    Selection.setSelection(editableText, selectionStart);
+                }
+            } else if (selectionEnd >= 0) {
+                Selection.setSelection(editableText, selectionEnd);
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        w44 w44Var = this.b;
-        switch (b) {
-            case 0:
-                w44Var.Y(false);
-                w44Var.C();
-                return;
-            case 1:
-                g34 g34Var = w44Var.S;
-                if (g34Var != null) {
-                    g34Var.F(true);
-                    return;
-                }
-                return;
-            case 2:
-                x34 x34Var = w44Var.u1;
-                if (x34Var != null) {
-                    x34Var.s(w44Var.S.h);
-                    return;
-                }
-                return;
-            case 3:
-                ArrayList<k34> emojipacks = w44Var.getEmojipacks();
-                for (int i = 0; i < emojipacks.size(); i++) {
-                    if (emojipacks.get(i).i) {
-                        SparseIntArray sparseIntArray = w44Var.S.s;
-                        char[] cArr = sz3.a;
-                        int i2 = sparseIntArray.get(i + 8);
-                        w44Var.Q.G0();
-                        w44Var.V(i2);
-                        w44Var.E(i2, ul.M(-9.0f));
-                        w44Var.j(0, null);
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        EditText editText = this.a;
+        if (!editText.isInEditMode() && this.c && tz3.j != null && i2 <= i3 && (charSequence instanceof Spannable)) {
+            int b = tz3.a().b();
+            if (b != 0) {
+                if (b != 1) {
+                    if (b != 3) {
+                        return;
                     }
-                }
-                return;
-            case 4:
-                x34 x34Var2 = w44Var.u1;
-                if (x34Var2 != null) {
-                    x34Var2.p();
+                } else {
+                    tz3.a().e(i, i3 + i, (Spannable) charSequence);
                     return;
                 }
-                return;
-            default:
-                w44Var.getClass();
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", uic.h(w44Var.d1).e());
-                w44Var.Z1.presentFragment(new gw1(bundle));
-                return;
+            }
+            tz3 a = tz3.a();
+            n14 n14Var = this.b;
+            if (n14Var == null) {
+                n14Var = new n14(editText);
+                this.b = n14Var;
+            }
+            a.f(n14Var);
         }
+    }
+
+    @Override
+    public final void afterTextChanged(Editable editable) {
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

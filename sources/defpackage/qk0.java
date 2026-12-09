@@ -1,64 +1,40 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.concurrent.Executor;
-public class qk0 extends lpc {
-    public Executor b;
-    public q1e c;
-    public mk0 d;
-    public lk0 e;
-    public y50 f;
-    public fj2 g;
-    public pk0 h;
-    public String i;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public jo7 p;
-    public jo7 q;
-    public jo7 r;
-    public jo7 s;
-    public jo7 t;
-    public jo7 v;
-    public jo7 x;
-    public jo7 y;
-    public byte j = 0;
-    public boolean u = true;
-    public int w = 0;
+import android.security.identity.IdentityCredential;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
+public final class qk0 {
+    public final Signature a;
+    public final Cipher b;
+    public final Mac c;
+    public final IdentityCredential d;
 
-    public static void f(jo7 jo7Var, Object obj) {
-        if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
-            jo7Var.i(obj);
-        } else {
-            jo7Var.g(obj);
-        }
+    public qk0(Signature signature) {
+        this.a = signature;
+        this.b = null;
+        this.c = null;
+        this.d = null;
     }
 
-    public final int c() {
-        mk0 mk0Var = this.d;
-        if (mk0Var != null) {
-            return x0e.a(mk0Var, this.e);
-        }
-        return 0;
+    public qk0(Cipher cipher) {
+        this.a = null;
+        this.b = cipher;
+        this.c = null;
+        this.d = null;
     }
 
-    public final void d(int i) {
-        jo7 jo7Var = this.x;
-        if (jo7Var == null) {
-            jo7Var = new jo7();
-            this.x = jo7Var;
-        }
-        f(jo7Var, Integer.valueOf(i));
+    public qk0(Mac mac) {
+        this.a = null;
+        this.b = null;
+        this.c = mac;
+        this.d = null;
     }
 
-    public final void e(boolean z) {
-        jo7 jo7Var = this.t;
-        if (jo7Var == null) {
-            jo7Var = new jo7();
-            this.t = jo7Var;
-        }
-        f(jo7Var, Boolean.valueOf(z));
+    public qk0(IdentityCredential identityCredential) {
+        this.a = null;
+        this.b = null;
+        this.c = null;
+        this.d = identityCredential;
     }
 }

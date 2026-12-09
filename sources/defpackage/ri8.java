@@ -1,29 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
+import android.graphics.Canvas;
 import org.telegram.ui.PhotoViewer;
-public final class ri8 extends boc {
-    public final PhotoViewer i0;
+public final class ri8 implements q45, rm0 {
+    public final fn0 a;
+    public final PhotoViewer b;
 
-    public ri8(PhotoViewer photoViewer, Context context, vg8 vg8Var) {
-        super(context, vg8Var);
-        this.i0 = photoViewer;
+    public ri8(PhotoViewer photoViewer) {
+        this.b = photoViewer;
+        this.a = new fn0(photoViewer.c0, photoViewer.f0, 0, false);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        Drawable[] drawableArr = PhotoViewer.e9;
-        this.i0.R2();
+    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        this.b.Q(canvas, this.a, -14277082, 855638016, false, true, true);
+        canvas.drawColor(637534208);
+        canvas.restore();
     }
 
     @Override
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 0) {
-            Drawable[] drawableArr = PhotoViewer.e9;
-            this.i0.R2();
-        }
+    public final qm0 b() {
+        qm0 qm0Var = new qm0(this, this, this);
+        this.b.a0.add(qm0Var);
+        return qm0Var;
+    }
+
+    @Override
+    public final void c(qm0 qm0Var) {
     }
 }

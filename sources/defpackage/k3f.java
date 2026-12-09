@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class k3f {
-    public static String[] a;
+public final class k3f extends aee {
 }

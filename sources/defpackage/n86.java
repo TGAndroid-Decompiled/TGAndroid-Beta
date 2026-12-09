@@ -1,19 +1,24 @@
 package defpackage;
+public final class n86 {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final long b;
+    public final tha c;
 
-import android.content.Context;
-public final class n86 extends kr8 {
-    public final z86 S;
-
-    public n86(z86 z86Var, Context context, nvb nvbVar) {
-        super(nvbVar, context, true);
-        this.S = z86Var;
+    static {
+        String str = wkc.a;
+        d = "0";
+        e = "1";
+        f = "4";
+        g = "5";
     }
 
-    @Override
-    public final void invalidate() {
-        if (this.S.W1) {
-            return;
-        }
-        super.invalidate();
+    public n86(int i, long j, tha thaVar) {
+        this.a = i;
+        this.b = j;
+        this.c = thaVar;
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class a64 {
+public final class a64 extends RuntimeException {
 }

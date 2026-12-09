@@ -1,19 +1,37 @@
 package defpackage;
 
-import android.view.View;
-public final class fhc extends View {
-    public int a;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+public final class fhc extends OutputStream {
+    public final FileOutputStream a;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public fhc(FileOutputStream fileOutputStream) {
+        this.a = fileOutputStream;
     }
 
-    public void setHeight(int i) {
-        if (this.a == i) {
-            return;
-        }
-        this.a = i;
-        requestLayout();
+    @Override
+    public final void flush() {
+        this.a.flush();
+    }
+
+    @Override
+    public final void write(byte[] bArr) {
+        bArr.getClass();
+        this.a.write(bArr);
+    }
+
+    @Override
+    public final void write(int i) {
+        this.a.write(i);
+    }
+
+    @Override
+    public final void write(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        this.a.write(bArr, i, i2);
+    }
+
+    @Override
+    public final void close() {
     }
 }

@@ -1,49 +1,40 @@
 package defpackage;
-public final class ib0 extends aq7 {
-    public final zp7 a;
-    public final yp7 b;
+public final class ib0 {
+    public final String a;
+    public final String b;
 
-    public ib0(zp7 zp7Var, yp7 yp7Var) {
-        this.a = zp7Var;
-        this.b = yp7Var;
+    public ib0(String str, String str2) {
+        this.a = str;
+        if (str2 != null) {
+            this.b = str2;
+        } else {
+            c9d.i("Null version");
+            throw null;
+        }
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof aq7) {
-            aq7 aq7Var = (aq7) obj;
-            zp7 zp7Var = this.a;
-            if (zp7Var != null ? zp7Var.equals(((ib0) aq7Var).a) : ((ib0) aq7Var).a == null) {
-                yp7 yp7Var = this.b;
-                ib0 ib0Var = (ib0) aq7Var;
-                if (yp7Var != null ? yp7Var.equals(ib0Var.b) : ib0Var.b == null) {
+        if (obj != this) {
+            if (obj instanceof ib0) {
+                ib0 ib0Var = (ib0) obj;
+                if (this.a.equals(ib0Var.a) && this.b.equals(ib0Var.b)) {
                     return true;
                 }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        zp7 zp7Var = this.a;
-        if (zp7Var == null) {
-            hashCode = 0;
-        } else {
-            hashCode = zp7Var.hashCode();
-        }
-        int i2 = (hashCode ^ 1000003) * 1000003;
-        yp7 yp7Var = this.b;
-        if (yp7Var != null) {
-            i = yp7Var.hashCode();
-        }
-        return i2 ^ i;
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
+        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
+        sb.append(this.a);
+        sb.append(", version=");
+        return k10.k(sb, this.b, "}");
     }
 }

@@ -1,41 +1,54 @@
 package defpackage;
 
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.tl.TL_update;
-public final class oc7 implements Runnable {
-    public final byte a;
-    public final qh7 b;
-    public final TL_update.TL_updatePeerBlocked c;
+import android.content.Context;
+public final class oc7 extends vd2 {
+    public int Nd;
+    public int Od;
+    public int Pd;
+    public final pc7 Qd;
 
-    public oc7(qh7 qh7Var, TL_update.TL_updatePeerBlocked tL_updatePeerBlocked, byte b) {
-        this.a = b;
-        this.b = qh7Var;
-        this.c = tL_updatePeerBlocked;
+    public oc7(pc7 pc7Var, Context context, int i, iwb iwbVar) {
+        super(context, i, true, null, iwbVar);
+        this.Qd = pc7Var;
+        this.Nd = Integer.MAX_VALUE;
+        this.Od = Integer.MAX_VALUE;
+        this.Pd = -1;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TL_update.TL_updatePeerBlocked tL_updatePeerBlocked = this.c;
-        qh7 qh7Var = this.b;
-        switch (b) {
-            case 0:
-                ul.e3(new oc7(qh7Var, tL_updatePeerBlocked, (byte) 1));
-                return;
-            default:
-                long C1 = k97.C1(tL_updatePeerBlocked.peer_id);
-                boolean z = tL_updatePeerBlocked.blocked;
-                LongSparseIntArray longSparseIntArray = qh7Var.z0;
-                if (z) {
-                    if (longSparseIntArray.indexOfKey(C1) < 0) {
-                        longSparseIntArray.put(C1, 1);
-                    }
-                } else {
-                    longSparseIntArray.delete(C1);
+    public final vxa W2() {
+        return vxa.d(1, this, this.Qd.F);
+    }
+
+    @Override
+    public final boolean isPressed() {
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int f1;
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.xb.x0 && i2 != 0 && this.Nd != Integer.MAX_VALUE && i4 != 0 && this.Od != Integer.MAX_VALUE) {
+            int i5 = this.Pd;
+            int i6 = 0;
+            if (getMessageObject() == null) {
+                f1 = 0;
+            } else {
+                f1 = getMessageObject().f1();
+            }
+            if (i5 == f1) {
+                if (!this.Qd.A0) {
+                    setTranslationY(-(i2 - this.Nd));
+                    animate().translationY(0.0f).setDuration(320L).setInterpolator(t63.h).start();
                 }
-                qh7Var.getNotificationCenter().k(46, new Object[0]);
-                qh7Var.O1().m0(C1, tL_updatePeerBlocked.blocked_my_stories_from, false);
-                return;
+                this.Nd = getTop();
+                this.Od = getBottom();
+                if (getMessageObject() != null) {
+                    i6 = getMessageObject().f1();
+                }
+                this.Pd = i6;
+            }
         }
     }
 }

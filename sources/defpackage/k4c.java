@@ -1,31 +1,28 @@
 package defpackage;
-public enum k4c extends m4c {
+public enum k4c extends g5c {
     public k4c() {
-        super("TagOpen", 7);
+        super("Doctype", 50);
     }
 
     @Override
-    public final void c(w1c w1cVar, pl1 pl1Var) {
-        char i = pl1Var.i();
-        if (i != '!') {
-            if (i != '/') {
-                if (i != '?') {
-                    if (pl1Var.o()) {
-                        w1cVar.d(true);
-                        w1cVar.c = m4c.r;
-                        return;
-                    }
-                    w1cVar.m(this);
-                    w1cVar.f('<');
-                    w1cVar.c = m4c.a;
+    public final void c(q2c q2cVar, ul1 ul1Var) {
+        char d = ul1Var.d();
+        l4c l4cVar = g5c.p0;
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '>') {
+                if (d != 65535) {
+                    q2cVar.m(this);
+                    q2cVar.c = l4cVar;
                     return;
                 }
-                w1cVar.a(m4c.g0);
-                return;
+                q2cVar.l(this);
             }
-            w1cVar.a(m4c.n);
+            q2cVar.m(this);
+            q2cVar.m.s();
+            q2cVar.j();
+            q2cVar.c = g5c.a;
             return;
         }
-        w1cVar.a(m4c.h0);
+        q2cVar.c = l4cVar;
     }
 }

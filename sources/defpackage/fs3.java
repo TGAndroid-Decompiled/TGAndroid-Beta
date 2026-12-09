@@ -1,38 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-public final class fs3 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public final LimitPreviewView c;
+import java.math.RoundingMode;
+public abstract class fs3 {
+    public static final int[] a;
 
-    public fs3(Context context, nvb nvbVar) {
-        super(context);
-        setOrientation(1);
-        setPadding(ul.M(6.0f), 0, ul.M(6.0f), 0);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        gu2.s(textView, 1, 15.0f);
-        qwb.X(textView, svb.G6, nvbVar);
-        addView(textView, n0f.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        qwb.X(textView2, svb.y6, nvbVar);
-        textView2.setTextSize(1, 14.0f);
-        addView(textView2, n0f.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
-        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, nvbVar);
-        this.c = limitPreviewView;
-        addView(limitPreviewView, n0f.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
-    }
-
-    public final void a(es3 es3Var) {
-        this.a.setText(es3Var.a);
-        this.b.setText(es3Var.b);
-        LimitPreviewView limitPreviewView = this.c;
-        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(es3Var.d)));
-        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(es3Var.c)));
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
+        try {
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[RoundingMode.UP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
     }
 }

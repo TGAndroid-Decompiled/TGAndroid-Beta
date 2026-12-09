@@ -1,49 +1,49 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-public final class uw5 implements mkc {
-    public final byte a;
-    public final Object b;
-    public final long c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import java.util.Iterator;
+public final class uw5 implements Iterator {
+    public final int a;
+    public final int b;
+    public boolean c;
+    public int d;
 
-    public uw5(qh7 qh7Var, wd wdVar, gw1 gw1Var, nn1 nn1Var, long j, rz rzVar) {
-        this.a = (byte) 1;
-        this.d = qh7Var;
-        this.b = wdVar;
-        this.e = gw1Var;
-        this.f = nn1Var;
-        this.c = j;
-        this.g = rzVar;
+    public uw5(int i, int i2, int i3) {
+        this.a = i3;
+        this.b = i2;
+        boolean z = false;
+        if (i3 <= 0 ? i >= i2 : i <= i2) {
+            z = true;
+        }
+        this.c = z;
+        this.d = z ? i : i2;
     }
 
     @Override
-    public final void a(java.lang.Object r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uw5.a(java.lang.Object):void");
+    public final boolean hasNext() {
+        return this.c;
     }
 
-    public uw5(m2b m2bVar, boolean[] zArr, wd wdVar, z05 z05Var, long j, TL_stars.starGiftDepositPayload stargiftdepositpayload) {
-        this.a = (byte) 2;
-        this.d = m2bVar;
-        this.e = zArr;
-        this.b = wdVar;
-        this.f = z05Var;
-        this.c = j;
-        this.g = stargiftdepositpayload;
+    @Override
+    public final Object next() {
+        return Integer.valueOf(nextInt());
     }
 
-    public uw5(KeyEvent.Callback callback, Object obj, Object obj2, long j, TLObject tLObject, TLObject tLObject2, byte b) {
-        this.a = b;
-        this.d = callback;
-        this.b = obj;
-        this.e = obj2;
-        this.c = j;
-        this.f = tLObject;
-        this.g = tLObject2;
+    public final int nextInt() {
+        int i = this.d;
+        if (i == this.b) {
+            if (this.c) {
+                this.c = false;
+                return i;
+            }
+            pb5.o();
+            return 0;
+        }
+        this.d = this.a + i;
+        return i;
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

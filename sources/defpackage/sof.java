@@ -1,53 +1,35 @@
 package defpackage;
+public final class sof extends qsf {
+    private static final sof zzb;
+    private int zzd;
+    private int zze;
+    private long zzf;
+    private long zzg;
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class sof extends rhf {
-    public final AtomicReferenceFieldUpdater a;
-    public final AtomicReferenceFieldUpdater b;
-    public final AtomicReferenceFieldUpdater c;
-    public final AtomicReferenceFieldUpdater d;
-    public final AtomicReferenceFieldUpdater e;
-
-    public sof(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
-        this.a = atomicReferenceFieldUpdater;
-        this.b = atomicReferenceFieldUpdater2;
-        this.c = atomicReferenceFieldUpdater3;
-        this.d = atomicReferenceFieldUpdater4;
-        this.e = atomicReferenceFieldUpdater5;
+    static {
+        ?? qsfVar = new qsf();
+        zzb = qsfVar;
+        qsf.e(sof.class, qsfVar);
     }
 
     @Override
-    public final rof a(xof xofVar) {
-        return (rof) this.d.getAndSet(xofVar, rof.d);
-    }
-
-    @Override
-    public final vof b(xof xofVar) {
-        return (vof) this.c.getAndSet(xofVar, vof.c);
-    }
-
-    @Override
-    public final void c(vof vofVar, vof vofVar2) {
-        this.b.lazySet(vofVar, vofVar2);
-    }
-
-    @Override
-    public final void d(vof vofVar, Thread thread) {
-        this.a.lazySet(vofVar, thread);
-    }
-
-    @Override
-    public final boolean e(xof xofVar, rof rofVar, rof rofVar2) {
-        return uhf.a(this.d, xofVar, rofVar, rofVar2);
-    }
-
-    @Override
-    public final boolean f(xof xofVar, Object obj, Object obj2) {
-        return uhf.a(this.e, xofVar, obj, obj2);
-    }
-
-    @Override
-    public final boolean g(xof xofVar, vof vofVar, vof vofVar2) {
-        return uhf.a(this.c, xofVar, vofVar, vofVar2);
+    public final Object h(int i, qsf qsfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new psf(zzb);
+                }
+                return new qsf();
+            }
+            return new nuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", yje.x, "zzf", "zzg"});
+        }
+        return (byte) 1;
     }
 }

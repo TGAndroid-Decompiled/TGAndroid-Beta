@@ -1,68 +1,40 @@
 package defpackage;
+public final class w79 implements Runnable {
+    public final byte a;
+    public final a89 b;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-public final class w79 implements TextView.OnEditorActionListener {
-    public final s52 a;
-    public final int b;
-    public final c89 c;
-    public final TextView d;
-    public final ov0 e;
-    public final mkc f;
-    public final wd[] g;
-    public final View h;
-
-    public w79(s52 s52Var, int i, c89 c89Var, TextView textView, ov0 ov0Var, mkc mkcVar, wd[] wdVarArr, View view) {
-        this.a = s52Var;
-        this.b = i;
-        this.c = c89Var;
-        this.d = textView;
-        this.e = ov0Var;
-        this.f = mkcVar;
-        this.g = wdVarArr;
-        this.h = view;
+    public w79(a89 a89Var, byte b) {
+        this.a = b;
+        this.b = a89Var;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        int i2;
-        if (i != 6) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        a89 a89Var = this.b;
+        switch (b) {
+            case 0:
+                if (a89Var.h == null && a89Var.d != null && !a89Var.isFinished && a89Var.getParentActivity() != null) {
+                    a89Var.g0(a89Var.d.H0(), 0.0f, true);
+                    a89Var.h.setVisibility(4);
+                    a14 a14Var = a89Var.y;
+                    if (a14Var != null) {
+                        a14Var.setVisibility(4);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                a14 a14Var2 = a89Var.y;
+                if (a14Var2 != null) {
+                    a14Var2.invalidate();
+                }
+                a89Var.n0();
+                return;
+            default:
+                a89Var.l0();
+                return;
         }
-        s52 s52Var = this.a;
-        String obj = s52Var.getText().toString();
-        if (obj.length() > 0 && obj.length() <= 32) {
-            d89 f = d89.f(this.b);
-            c89 c89Var = this.c;
-            if (c89Var == null) {
-                i2 = -1;
-            } else {
-                i2 = c89Var.a;
-            }
-            c89 d = f.d(obj);
-            if (d != null && d.a != i2) {
-                ul.B3(s52Var);
-                this.d.setText(fg6.M0(2131752636, null));
-                this.e.a(Boolean.TRUE);
-                return true;
-            }
-            this.f.a(obj);
-            wd[] wdVarArr = this.g;
-            wd wdVar = wdVarArr[0];
-            if (wdVar != null) {
-                wdVar.dismiss();
-            }
-            if (wdVarArr[0] == z79.f) {
-                z79.f = null;
-            }
-            View view = this.h;
-            if (view != null) {
-                view.requestFocus();
-            }
-            return true;
-        }
-        ul.B3(s52Var);
-        return true;
     }
 }

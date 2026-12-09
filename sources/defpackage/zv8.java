@@ -1,93 +1,48 @@
 package defpackage;
+public final class zv8 implements uqc {
+    public int a = 0;
+    public byte b;
+    public final bw8 c;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Intent;
-import android.graphics.RectF;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class zv8 implements Runnable {
-    public final byte a;
-    public final ProfileActivity b;
-    public final TLRPC.User c;
-
-    public zv8(ProfileActivity profileActivity, TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-        this.c = user;
+    public zv8(bw8 bw8Var) {
+        this.c = bw8Var;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        switch (this.a) {
-            case 0:
-                ProfileActivity profileActivity = this.b;
-                TLRPC.User user = this.c;
-                RectF rectF = ProfileActivity.s7;
-                profileActivity.presentFragment(gw1.ga(user.id));
-                return;
-            case 1:
-                ProfileActivity profileActivity2 = this.b;
-                TLRPC.User user2 = this.c;
-                RectF rectF2 = ProfileActivity.s7;
-                if (profileActivity2.getParentActivity() != null) {
-                    TLRPC.UserFull userFull = profileActivity2.w2;
-                    if (userFull != null && userFull.video_calls_available) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    xsc.m(user2, false, z, profileActivity2.getParentActivity(), profileActivity2.w2, profileActivity2.getAccountInstance());
-                    return;
-                }
-                return;
-            case 2:
-                ProfileActivity profileActivity3 = this.b;
-                TLRPC.User user3 = this.c;
-                RectF rectF3 = ProfileActivity.s7;
-                if (profileActivity3.getParentActivity() != null) {
-                    TLRPC.UserFull userFull2 = profileActivity3.w2;
-                    if (userFull2 != null && userFull2.video_calls_available) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    xsc.m(user3, true, z2, profileActivity3.getParentActivity(), profileActivity3.w2, profileActivity3.getAccountInstance());
-                    return;
-                }
-                return;
-            case 3:
-                ProfileActivity profileActivity4 = this.b;
-                TLRPC.User user4 = this.c;
-                RectF rectF4 = ProfileActivity.s7;
-                try {
-                    Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:+" + user4.phone));
-                    intent.addFlags(268435456);
-                    profileActivity4.getParentActivity().startActivityForResult(intent, 500);
-                    return;
-                } catch (Exception e) {
-                    if4.g(e, true);
-                    return;
-                }
-            default:
-                ProfileActivity profileActivity5 = this.b;
-                TLRPC.User user5 = this.c;
-                RectF rectF5 = ProfileActivity.s7;
-                try {
-                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "+" + user5.phone));
-                    if (ul.E3()) {
-                        h41.b0(profileActivity5).i(fg6.M0(2131746970, null)).j();
-                        return;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    if4.g(e2, true);
-                    return;
-                }
+    public final void a(int i) {
+        int i2 = this.a;
+        bw8 bw8Var = this.c;
+        ?? r2 = bw8Var.E;
+        if (i2 == 0) {
+            if (i <= r2) {
+                bw8Var.n = (byte) 1;
+            } else {
+                bw8Var.n = (byte) 2;
+            }
+            bw8Var.b();
+        } else if (i <= r2) {
+            this.b = (byte) 1;
+        } else {
+            this.b = (byte) 2;
+        }
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
+        bw8 bw8Var = this.c;
+        bw8Var.y = i;
+        bw8Var.x = f;
+        bw8Var.d();
+    }
+
+    @Override
+    public final void c(int i) {
+        this.a = i;
+        if (i == 0) {
+            byte b = this.b;
+            bw8 bw8Var = this.c;
+            bw8Var.n = b;
+            bw8Var.b();
         }
     }
 }

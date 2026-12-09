@@ -1,64 +1,30 @@
 package defpackage;
-public final class eq3 {
+public final class eq3 implements Runnable {
     public final byte a;
-    public final jq3 b;
+    public final mq3 b;
 
-    public eq3(jq3 jq3Var, byte b) {
+    public eq3(mq3 mq3Var, byte b) {
         this.a = b;
-        this.b = jq3Var;
+        this.b = mq3Var;
     }
 
-    public final void a(final float f) {
+    @Override
+    public final void run() {
         byte b = this.a;
-        final jq3 jq3Var = this.b;
+        mq3 mq3Var = this.b;
         switch (b) {
             case 0:
-                jq3Var.f.post(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        float f2 = f;
-                        jq3 jq3Var2 = jq3Var;
-                        switch (b2) {
-                            case 0:
-                                if (!jq3Var2.i) {
-                                    jq3Var2.d.e(f2);
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (!jq3Var2.i) {
-                                    jq3Var2.d.e(f2);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                mq3Var.h = true;
+                mq3Var.d(null);
+                return;
+            case 1:
+                mq3Var.d(null);
+                return;
+            case 2:
+                mq3Var.d(null);
                 return;
             default:
-                jq3Var.f.post(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        float f2 = f;
-                        jq3 jq3Var2 = jq3Var;
-                        switch (b2) {
-                            case 0:
-                                if (!jq3Var2.i) {
-                                    jq3Var2.d.e(f2);
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (!jq3Var2.i) {
-                                    jq3Var2.d.e(f2);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                mq3Var.f(2, "I recorded it this morning on my way to the office.");
                 return;
         }
     }

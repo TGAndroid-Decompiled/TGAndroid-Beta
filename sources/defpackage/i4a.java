@@ -1,26 +1,33 @@
 package defpackage;
+public final class i4a extends fse {
+    public final m4a a;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class i4a extends ue9 {
-    public final byte a;
-    public final el3 b;
-
-    public i4a(el3 el3Var, byte b) {
-        this.a = b;
-        this.b = el3Var;
+    public i4a(m4a m4aVar) {
+        this.a = m4aVar;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        el3 el3Var = this.b;
-        switch (b) {
-            case 0:
-                el3Var.T();
-                return;
-            default:
-                el3Var.T();
-                return;
+    public final boolean a(int i, int i2) {
+        m4a m4aVar = this.a;
+        return ((j4a) m4aVar.n.get(i)).equals(m4aVar.r.get(i2));
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        m4a m4aVar = this.a;
+        if (((j4a) m4aVar.n.get(i)).a.h == ((j4a) m4aVar.r.get(i2)).a.h) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final int c() {
+        return this.a.r.size();
+    }
+
+    @Override
+    public final int d() {
+        return this.a.n.size();
     }
 }

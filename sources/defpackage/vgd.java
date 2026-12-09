@@ -1,62 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class vgd extends c45 {
-    public final Bundle F;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class vgd extends ved {
+    public final byte c;
+    public final TaskCompletionSource d;
 
-    public vgd(ng4 ng4Var, j45 j45Var, k45 k45Var, Context context, Looper looper) {
-        super(212, ng4Var, j45Var, k45Var, context, looper);
-        this.F = new Bundle();
+    public vgd(ae4 ae4Var, TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void T(Status status, xm7 xm7Var) {
+        switch (this.c) {
+            case 0:
+                i9f.b(status, xm7Var, this.d);
+                return;
+            default:
+                super.T(status, xm7Var);
+                return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
-        if (queryLocalInterface instanceof phd) {
-            return (phd) queryLocalInterface;
+    }
+
+    @Override
+    public final void V(Status status, zm7 zm7Var) {
+        switch (this.c) {
+            case 1:
+                i9f.b(status, zm7Var, this.d);
+                return;
+            default:
+                super.V(status, zm7Var);
+                return;
         }
-        return new hcd(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
-    }
-
-    @Override
-    public final eb4[] f() {
-        return jrd.b;
-    }
-
-    @Override
-    public final Bundle h() {
-        return this.F;
-    }
-
-    @Override
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.identity.service.signin.START";
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
     }
 }

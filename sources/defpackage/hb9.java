@@ -1,18 +1,19 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public interface hb9 {
-    boolean E();
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class hb9 {
+    public final TLObject a;
+    public final long b;
+    public int c;
 
-    void p(View view, wb9 wb9Var, boolean z, boolean z2);
-
-    boolean r();
-
-    boolean s();
-
-    void v(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
-
-    void z();
+    public hb9(int i, TLObject tLObject) {
+        this.a = tLObject;
+        this.c = i;
+        if (tLObject instanceof TLRPC.User) {
+            this.b = ((TLRPC.User) tLObject).id;
+        } else if (tLObject instanceof TLRPC.Chat) {
+            this.b = -((TLRPC.Chat) tLObject).id;
+        }
+    }
 }

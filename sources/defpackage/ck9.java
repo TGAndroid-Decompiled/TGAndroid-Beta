@@ -1,12 +1,9 @@
 package defpackage;
-public final class ck9 extends jm {
-    @Override
-    public final int getIntrinsicHeight() {
-        return ul.M(24.0f);
-    }
 
+import java.util.concurrent.ThreadFactory;
+public final class ck9 implements ThreadFactory {
     @Override
-    public final int getIntrinsicWidth() {
-        return ul.M(24.0f);
+    public final Thread newThread(Runnable runnable) {
+        return new bk9(runnable);
     }
 }

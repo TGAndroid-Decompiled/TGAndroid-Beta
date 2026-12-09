@@ -1,46 +1,43 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class n58 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final o58 b;
+import j$.util.Objects;
+public final class n58 {
+    public final Object a;
+    public final Object b;
 
-    public n58(o58 o58Var, byte b) {
-        this.a = b;
-        this.b = o58Var;
+    public n58(Object obj, Object obj2) {
+        this.a = obj;
+        this.b = obj2;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        o58 o58Var = this.b;
-        switch (b) {
-            case 0:
-                v58 v58Var = o58Var.d;
-                if (!v58Var.Q) {
-                    v58Var.b0 = 1.0f;
-                    v58Var.h(1.0f);
-                    return;
-                }
-                return;
-            default:
-                v58 v58Var2 = o58Var.d;
-                if (!v58Var2.Q) {
-                    uh5 uh5Var = o58Var.c;
-                    if (uh5Var != null) {
-                        uh5Var.run();
-                    }
-                    if (fma.q == 1 && v58Var2.y.getVisibility() != 0 && (editTextBoldCursor = v58Var2.r) != null) {
-                        editTextBoldCursor.requestFocus();
-                        ul.G3(v58Var2.r);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof n58)) {
+            return false;
         }
+        n58 n58Var = (n58) obj;
+        if (!Objects.equals(n58Var.a, this.a) || !Objects.equals(n58Var.b, this.b)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        Object obj = this.a;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
+        }
+        Object obj2 = this.b;
+        if (obj2 != null) {
+            i = obj2.hashCode();
+        }
+        return hashCode ^ i;
+    }
+
+    public final String toString() {
+        return "Pair{" + this.a + " " + this.b + "}";
     }
 }

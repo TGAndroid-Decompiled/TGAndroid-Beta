@@ -1,115 +1,122 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public final class sv8 {
-    public final String a;
-    public final JSONObject b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final ArrayList h;
-    public final ArrayList i;
+import android.app.Dialog;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.PrivacySettingsActivity;
+public final class sv8 implements vd {
+    public final byte a;
+    public final PrivacySettingsActivity b;
 
-    public sv8(String str) {
-        ArrayList arrayList;
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject;
-        String optString = jSONObject.optString("productId");
-        this.c = optString;
-        String optString2 = jSONObject.optString("type");
-        this.d = optString2;
-        if (!TextUtils.isEmpty(optString)) {
-            if (!TextUtils.isEmpty(optString2)) {
-                this.e = jSONObject.optString("title");
-                jSONObject.optString("name");
-                jSONObject.optString("description");
-                jSONObject.optString("packageDisplayName");
-                jSONObject.optString("iconUrl");
-                this.f = jSONObject.optString("skuDetailsToken");
-                this.g = jSONObject.optString("serializedDocid");
-                JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
-                if (optJSONArray != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < optJSONArray.length(); i++) {
-                        arrayList2.add(new rv8(optJSONArray.getJSONObject(i)));
+    public sv8(PrivacySettingsActivity privacySettingsActivity, byte b) {
+        this.a = b;
+        this.b = privacySettingsActivity;
+    }
+
+    public final void a() {
+        int i;
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 2:
+                tv8 tv8Var = privacySettingsActivity.a;
+                if (tv8Var != null && (i = privacySettingsActivity.s) >= 0) {
+                    tv8Var.g(i);
+                    return;
+                }
+                return;
+            default:
+                privacySettingsActivity.D0();
+                return;
+        }
+    }
+
+    @Override
+    public final void m(de deVar, int i) {
+        String M0;
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                privacySettingsActivity.getClass();
+                try {
+                    Dialog dialog = privacySettingsActivity.visibleDialog;
+                    if (dialog != null) {
+                        dialog.dismiss();
                     }
-                    this.h = arrayList2;
-                } else {
-                    if (!optString2.equals("subs") && !optString2.equals("play_pass_subs")) {
-                        arrayList = null;
+                } catch (Exception e) {
+                    mf4.g(e, true);
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(privacySettingsActivity.getParentActivity());
+                String M02 = kh6.M0(2131746462, "PrivacyPaymentsClearAlertTitle");
+                de deVar2 = alertDialog$Builder.a;
+                deVar2.S = M02;
+                deVar2.U = kh6.M0(2131746464, "PrivacyPaymentsClearAlert");
+                alertDialog$Builder.j(kh6.M0(2131752057, "ClearButton"), new sv8(privacySettingsActivity, (byte) 1));
+                alertDialog$Builder.g(kh6.M0(2131752563, "Cancel"), null);
+                privacySettingsActivity.showDialog(deVar2);
+                privacySettingsActivity.showDialog(deVar2);
+                TextView textView = (TextView) deVar2.d(-1);
+                if (textView != null) {
+                    lxb.X(textView, nwb.q7, null);
+                    return;
+                }
+                return;
+            case 1:
+                privacySettingsActivity.getClass();
+                TLRPC.TL_payments_clearSavedInfo tL_payments_clearSavedInfo = new TLRPC.TL_payments_clearSavedInfo();
+                boolean[] zArr = privacySettingsActivity.a0;
+                tL_payments_clearSavedInfo.credentials = zArr[1];
+                tL_payments_clearSavedInfo.info = zArr[0];
+                privacySettingsActivity.getUserConfig().y = null;
+                privacySettingsActivity.getUserConfig().u(false);
+                privacySettingsActivity.getConnectionsManager().sendRequest(tL_payments_clearSavedInfo, new wg2((byte) 0));
+                if (zArr[0]) {
+                    if (zArr[1]) {
+                        M0 = kh6.M0(2131746460, "PrivacyPaymentsPaymentShippingCleared");
                     } else {
-                        arrayList = new ArrayList();
+                        M0 = kh6.M0(2131746459, "PrivacyPaymentsShippingInfoCleared");
                     }
-                    this.h = arrayList;
-                }
-                JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
-                JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
-                ArrayList arrayList3 = new ArrayList();
-                if (optJSONArray2 != null) {
-                    for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
-                        arrayList3.add(new pv8(optJSONArray2.getJSONObject(i2)));
-                    }
-                    this.i = arrayList3;
-                    return;
-                } else if (optJSONObject != null) {
-                    arrayList3.add(new pv8(optJSONObject));
-                    this.i = arrayList3;
-                    return;
+                } else if (zArr[1]) {
+                    M0 = kh6.M0(2131746461, "PrivacyPaymentsPaymentInfoCleared");
                 } else {
-                    this.i = null;
                     return;
                 }
-            }
-            eg6.i("Product type cannot be empty.");
-            throw null;
+                m41.b0(privacySettingsActivity).Q(2131623982, 36, M0).j();
+                return;
+            case 2:
+            case 3:
+            default:
+                de o = new AlertDialog$Builder(3, null, privacySettingsActivity.getParentActivity()).o();
+                privacySettingsActivity.c = o;
+                o.j0 = false;
+                if (privacySettingsActivity.T != privacySettingsActivity.U) {
+                    njc userConfig = privacySettingsActivity.getUserConfig();
+                    boolean z = privacySettingsActivity.U;
+                    userConfig.V = z;
+                    privacySettingsActivity.T = z;
+                    privacySettingsActivity.getUserConfig().u(false);
+                }
+                sx2 contactsController = privacySettingsActivity.getContactsController();
+                rv8 rv8Var = new rv8(privacySettingsActivity, (byte) 1);
+                contactsController.K();
+                TLRPC.TL_contacts_deleteContacts tL_contacts_deleteContacts = new TLRPC.TL_contacts_deleteContacts();
+                int size = contactsController.f0.size();
+                for (int i2 = 0; i2 < size; i2++) {
+                    tL_contacts_deleteContacts.id.add(contactsController.getMessagesController().o1(((TLRPC.TL_contact) contactsController.f0.get(i2)).user_id));
+                }
+                contactsController.getConnectionsManager().sendRequest(tL_contacts_deleteContacts, new km(contactsController, rv8Var, (byte) 26));
+                return;
+            case 4:
+                privacySettingsActivity.getClass();
+                nn6 nn6Var = new nn6();
+                rv8 rv8Var2 = new rv8(privacySettingsActivity, (byte) 2);
+                nn6Var.G = (byte) 3;
+                nn6Var.a = 12;
+                nn6Var.g0 = rv8Var2;
+                privacySettingsActivity.presentFragment(nn6Var);
+                return;
         }
-        eg6.i("Product id cannot be empty.");
-        throw null;
-    }
-
-    public final pv8 a() {
-        ArrayList arrayList = this.i;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            return (pv8) arrayList.get(0);
-        }
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof sv8)) {
-            return false;
-        }
-        return TextUtils.equals(this.a, ((sv8) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        String obj = this.b.toString();
-        String valueOf = String.valueOf(this.h);
-        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
-        ez6.u(sb, this.a, "', parsedJson=", obj, ", productId='");
-        sb.append(this.c);
-        sb.append("', productType='");
-        sb.append(this.d);
-        sb.append("', title='");
-        sb.append(this.e);
-        sb.append("', productDetailsToken='");
-        sb.append(this.f);
-        sb.append("', subscriptionOfferDetails=");
-        sb.append(valueOf);
-        sb.append("}");
-        return sb.toString();
     }
 }

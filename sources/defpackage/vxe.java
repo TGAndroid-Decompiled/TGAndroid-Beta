@@ -1,14 +1,12 @@
 package defpackage;
 
-import java.io.Closeable;
-import java.io.IOException;
+import android.content.SharedPreferences;
 public abstract class vxe {
-    public static void a(Closeable closeable) {
-        if (closeable != null) {
-            try {
-                closeable.close();
-            } catch (IOException unused) {
-            }
+    public static void a() {
+        SharedPreferences.Editor edit = xi7.e1().edit();
+        for (am5 am5Var : am5.values()) {
+            edit.remove(am5Var.a);
         }
+        edit.apply();
     }
 }

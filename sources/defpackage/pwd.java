@@ -1,11 +1,50 @@
 package defpackage;
-public final class pwd {
-    public static final pwd b = new pwd(new owd("Failure occurred while trying to finish a future.", (byte) 0));
-    public static final pwd c = new pwd(new owd("Failure.exception is unexpectedly null.", (byte) 1));
-    public final Throwable a;
+public final class pwd implements l4e {
+    public static final pwd b = new pwd((byte) 0);
+    public final byte a;
 
-    public pwd(Throwable th) {
-        th.getClass();
-        this.a = th;
+    public pwd(byte b2) {
+        this.a = b2;
+    }
+
+    @Override
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return swd.class.isAssignableFrom(cls);
+            default:
+                return false;
+        }
+    }
+
+    @Override
+    public final b8e zzb(Class cls) {
+        String str;
+        String str2;
+        switch (this.a) {
+            case 0:
+                if (!swd.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    if (name.length() != 0) {
+                        str2 = "Unsupported message type: ".concat(name);
+                    } else {
+                        str2 = new String("Unsupported message type: ");
+                    }
+                    throw new IllegalArgumentException(str2);
+                }
+                try {
+                    return (b8e) swd.d(cls.asSubclass(swd.class)).a(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    if (name2.length() != 0) {
+                        str = "Unable to get message info for ".concat(name2);
+                    } else {
+                        str = new String("Unable to get message info for ");
+                    }
+                    throw new RuntimeException(str, e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

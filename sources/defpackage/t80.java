@@ -1,24 +1,14 @@
 package defpackage;
-
-import android.os.Build;
-public final class t80 implements nx7 {
+public final class t80 implements sy7 {
     public static final t80 a = new Object();
-    public static final yd4 b = yd4.c("packageName");
-    public static final yd4 c = yd4.c("versionName");
-    public static final yd4 d = yd4.c("appBuildVersion");
-    public static final yd4 e = yd4.c("deviceManufacturer");
-    public static final yd4 f = yd4.c("currentProcessDetails");
-    public static final yd4 g = yd4.c("appProcessDetails");
+    public static final ce4 b = new ce4("currentCacheSizeBytes", k10.n(k10.m(y49.class, new ty(1))));
+    public static final ce4 c = new ce4("maxCacheSizeBytes", k10.n(k10.m(y49.class, new ty(2))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        mk mkVar = (mk) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, mkVar.a);
-        ox7Var.a(c, mkVar.b);
-        ox7Var.a(d, mkVar.c);
-        ox7Var.a(e, Build.MANUFACTURER);
-        ox7Var.a(f, mkVar.d);
-        ox7Var.a(g, mkVar.e);
+        qdb qdbVar = (qdb) obj;
+        ty7 ty7Var = (ty7) obj2;
+        ty7Var.g(b, qdbVar.a);
+        ty7Var.g(c, qdbVar.b);
     }
 }

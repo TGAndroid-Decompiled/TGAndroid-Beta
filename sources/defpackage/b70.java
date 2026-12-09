@@ -1,25 +1,35 @@
 package defpackage;
-public final class b70 implements nx7 {
+public final class b70 implements sy7 {
     public static final b70 a = new Object();
-    public static final yd4 b = yd4.c("identifier");
-    public static final yd4 c = yd4.c("version");
-    public static final yd4 d = yd4.c("displayVersion");
-    public static final yd4 e = yd4.c("organization");
-    public static final yd4 f = yd4.c("installationUuid");
-    public static final yd4 g = yd4.c("developmentPlatform");
-    public static final yd4 h = yd4.c("developmentPlatformVersion");
+    public static final ce4 b = ce4.c("sdkVersion");
+    public static final ce4 c = ce4.c("gmpAppId");
+    public static final ce4 d = ce4.c("platform");
+    public static final ce4 e = ce4.c("installationUuid");
+    public static final ce4 f = ce4.c("firebaseInstallationId");
+    public static final ce4 g = ce4.c("firebaseAuthenticationToken");
+    public static final ce4 h = ce4.c("appQualitySessionId");
+    public static final ce4 i = ce4.c("buildVersion");
+    public static final ce4 j = ce4.c("displayVersion");
+    public static final ce4 k = ce4.c("session");
+    public static final ce4 l = ce4.c("ndkPayload");
+    public static final ce4 m = ce4.c("appExitInfo");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        k13 k13Var = (k13) obj;
-        ox7 ox7Var = (ox7) obj2;
-        ox7Var.a(b, ((r90) k13Var).a);
-        r90 r90Var = (r90) k13Var;
-        ox7Var.a(c, r90Var.b);
-        ox7Var.a(d, r90Var.c);
-        ox7Var.a(e, null);
-        ox7Var.a(f, r90Var.d);
-        ox7Var.a(g, r90Var.e);
-        ox7Var.a(h, r90Var.f);
+        i23 i23Var = (i23) obj;
+        ty7 ty7Var = (ty7) obj2;
+        ty7Var.a(b, ((k90) i23Var).b);
+        k90 k90Var = (k90) i23Var;
+        ty7Var.a(c, k90Var.c);
+        ty7Var.e(d, k90Var.d);
+        ty7Var.a(e, k90Var.e);
+        ty7Var.a(f, k90Var.f);
+        ty7Var.a(g, k90Var.g);
+        ty7Var.a(h, k90Var.h);
+        ty7Var.a(i, k90Var.i);
+        ty7Var.a(j, k90Var.j);
+        ty7Var.a(k, k90Var.k);
+        ty7Var.a(l, k90Var.l);
+        ty7Var.a(m, k90Var.m);
     }
 }
